@@ -5765,6 +5765,22 @@ mod tests {
         )
     }
 
+    /// Text sizes are measured in the bundled font (`IWR_FONT_REGULAR`), as the
+    /// overlay draws them. Without it, measuring falls back to whatever fonts the
+    /// machine has, so a test of sizes is only meaningful with it loaded.
+    fn bundled_font() -> bool {
+        let Ok(bytes) = std::env::var("IWR_FONT_REGULAR").map(std::fs::read) else {
+            return false;
+        };
+        let Ok(bytes) = bytes else {
+            return false;
+        };
+        if let Ok(mut fs) = iced::advanced::graphics::text::font_system().write() {
+            fs.load_font(std::borrow::Cow::Owned(bytes));
+        }
+        true
+    }
+
     fn covers(outer: &Rect, inner: &Rect) -> bool {
         outer.x <= inner.x + 0.5
             && outer.y <= inner.y + 0.5
@@ -5778,6 +5794,10 @@ mod tests {
         // apart): "この手紙、" and "だれが書いたの？" are one block of two
         // columns in a bubble 240 px wide. Before, each column got its own
         // translation, clipped ("Wh / wr / it?") or 11 px.
+        if !bundled_font() {
+            eprintln!("skipping: IWR_FONT_REGULAR not set");
+            return;
+        }
         let page = Rect::new(0.0, 0.0, 1200.0, 1700.0);
         let columns = Rect::new(584.0, 140.0, 140.0, 500.0);
         let bubble = Rect::new(525.0, 70.0, 230.0, 700.0);
