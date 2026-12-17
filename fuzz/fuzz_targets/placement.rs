@@ -24,10 +24,7 @@ fn r(v: [f32; 4]) -> Rect {
 
 fuzz_target!(|i: Input| {
     let (a, b, c, o) = (r(i.a), r(i.b), r(i.c), r(i.out));
-    let outputs = [Output {
-        name: "A".into(),
-        rect: o,
-    }];
+    let outputs = [Output::new("A", o)];
     let _ = snap(a, &o, &[b, c], 10.0);
     let _ = clamp_to_outputs(a, &outputs);
     let _ = resize(a, Handle::BottomRight, b.x, b.y, Size::new(c.width, c.height));
