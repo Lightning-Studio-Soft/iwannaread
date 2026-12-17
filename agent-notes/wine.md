@@ -4,7 +4,7 @@ Read before working on Windows builds and tests, cross-compiling, Textractor (ho
 ## Tests that fail only elsewhere
 
 - Run new crates' tests as Windows binaries under Wine: `nix develop .#windows -c cargo test --target x86_64-pc-windows-gnu -p <crate>`. They catch what Linux hides; in Phase 1, a SQLite WAL race at open.
-- The `.#windows` shell has the MinGW linker and Wine (`wine64`). It clears `DISPLAY`/`WAYLAND_DISPLAY` so Wine never opens dialogs on the live desktop, and keeps its prefix in `/tmp/claude-1000/iwr-wineprefix`.
+- The `.#windows` shell has the MinGW linker and Wine (`wine64`). It clears `DISPLAY`/`WAYLAND_DISPLAY` so Wine never opens dialogs on the live desktop, and keeps its prefix in `/tmp/iwr-wineprefix-<uid>` (set `IWR_WINEPREFIX` for another place), which the shell creates.
 - Type-check other targets with `for t in x86_64-pc-windows-msvc aarch64-apple-darwin; do nix develop -c cargo check --target $t -p iwr-ui -p iwannaread; done`.
 - Crates that compile C (bundled rusqlite, `ring`) can't be `cargo check`ed for MSVC or darwin from Linux; use the Windows PC, Wine and the Mac (agent-notes/machines.md).
 - **Native MSVC builds and tests on the Windows PC:** `IWR_WIN_HOST=… scripts/windows/sync.sh build` (every workspace target), `… sync.sh test --workspace`. Since 2026-12-01 the whole workspace builds there with no errors and no warnings in our crates (the vendored `iced_winit` warns); Linux-only code stays behind `cfg(target_os = "linux")`, Wayland-only tools print "Linux only". 473 of 475 tests passed on the first native run; the two failures were real (a test unwrapping a parse that Windows refuses by design, and a process-relative debug clock, now `QueryPerformanceCounter`).

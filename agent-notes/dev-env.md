@@ -9,7 +9,7 @@ Everything runs through the flake from the repo root: `nix develop -c <command>`
 - `.#llm`: llama.cpp with Vulkan;
 - `.#flatpak`: flatpak-builder, plus `appstreamcli` (agent-notes/packaging.md "Flatpak builds");
 - `.#nightly`: the latest nightly Rust that ships Miri, plus cargo-fuzz (L0: `scripts/fuzz.sh`, `scripts/asan.sh`, `cargo miri test`). Its target dirs (`target/asan`, `target/miri`, `fuzz/target`) are large: delete them when done;
-- `.#windows`: MinGW linker and Wine. `cargo test --target x86_64-pc-windows-gnu` runs Windows test binaries under Wine. The shell clears `DISPLAY`/`WAYLAND_DISPLAY` so Wine never opens dialogs on the live desktop, and keeps its prefix in `/tmp/claude-1000/iwr-wineprefix` (agent-notes/wine.md).
+- `.#windows`: MinGW linker and Wine. `cargo test --target x86_64-pc-windows-gnu` runs Windows test binaries under Wine. The shell clears `DISPLAY`/`WAYLAND_DISPLAY` so Wine never opens dialogs on the live desktop, and keeps its prefix in `/tmp/iwr-wineprefix-<uid>`, or `IWR_WINEPREFIX` (agent-notes/wine.md).
 
 The shell sets `LD_LIBRARY_PATH` for the libraries wgpu, winit and iced dlopen. `IWR_FONT_REGULAR`/`IWR_FONT_BOLD` point at Noto Sans CJK, which the overlay loads explicitly so text renders the same everywhere.
 
