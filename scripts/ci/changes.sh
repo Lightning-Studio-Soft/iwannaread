@@ -65,6 +65,7 @@ rules='
 ^(patches|fuzz|spikes|agent-notes|reports|research_notes)/   -
 ^(README|AGENTS|CLAUDE|CHANGELOG|CONTRIBUTING|ROADMAP|SECURITY)\.md$   docs
 ^\.gitignore$                                           -
+^\.gitattributes$                                       full
 '
 
 # Quality sub-checks a changed package brings with it (its own files, not its reverse
