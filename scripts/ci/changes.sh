@@ -34,6 +34,7 @@ rules='
 ^\.github/(workflows|actions)/                          full
 ^\.github/                                              -
 ^scripts/github/                                        -
+^scripts/publish/                                       -
 ^scripts/ci/                                            full
 ^(Cargo\.toml|Cargo\.lock|flake\.nix|flake\.lock|clippy\.toml)$   full
 ^(rust-toolchain(\.toml)?|rustfmt\.toml|\.rustfmt\.toml)$   full
