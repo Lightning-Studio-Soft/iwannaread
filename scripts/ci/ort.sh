@@ -48,7 +48,8 @@ lib=$dir/pkg/runtimes/$platform/native
 if [ ! -d "$lib" ]; then
     mkdir -p "$dir/pkg"
     case "$platform" in
-        win-x64) if command -v unzip > /dev/null; then unzip -q -o "$pkg" -d "$dir/pkg"; else powershell -NoProfile -Command "Expand-Archive -Force -Path '$(cygpath -w "$pkg" 2> /dev/null || echo "$pkg")' -DestinationPath '$(cygpath -w "$dir/pkg" 2> /dev/null || echo "$dir/pkg")'" > /dev/null; fi ;;
+        # Expand-Archive takes only a .zip name, and a .nupkg is a zip.
+        win-x64) if command -v unzip > /dev/null; then unzip -q -o "$pkg" -d "$dir/pkg"; else cp "$pkg" "$dir/ort.zip" && powershell -NoProfile -Command "Expand-Archive -Force -Path '$(cygpath -w "$dir/ort.zip" 2> /dev/null || echo "$dir/ort.zip")' -DestinationPath '$(cygpath -w "$dir/pkg" 2> /dev/null || echo "$dir/pkg")'" > /dev/null; fi ;;
         *) unzip -q -o "$pkg" -d "$dir/pkg" ;;
     esac
 fi
