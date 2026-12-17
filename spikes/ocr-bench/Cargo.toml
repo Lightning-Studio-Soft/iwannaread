@@ -1,0 +1,29 @@
+[workspace]
+
+[package]
+name = "ocr-bench"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "S2 spike: local OCR latency and CER on the synthetic dialogue-box set"
+publish = false
+
+[dependencies]
+anyhow = "1.0"
+libc = "0.2"
+clap = { version = "4.6", features = ["derive"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+imageproc = "0.27"
+ab_glyph = "0.2"
+ndarray = "0.17"
+# ort 2.0.0-rc.13 targets ONNX Runtime 1.28; `api-27` makes it request the C API
+# version that the nixpkgs onnxruntime 1.27.1 in the dev shell provides.
+ort = { version = "=2.0.0-rc.13", default-features = false, features = ["std", "ndarray", "api-27"] }
+oar-ocr = { version = "0.10", default-features = false }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml_ng = "0.10"
+unicode-normalization = "0.1"
+
+[profile.release]
+debug = 1

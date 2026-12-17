@@ -1,0 +1,372 @@
+== windows
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+    Checking windows-link v0.2.1
+    Checking once_cell v1.21.4
+    Checking cfg-if v1.0.5
+    Checking pin-project-lite v0.2.17
+    Checking memchr v2.8.3
+    Checking log v0.4.34
+--
+warning: unused imports: `UserInterface` and `self`
+    --> third_party/iced_winit/src/lib.rs:2566:42
+     |
+2566 |     use crate::runtime::user_interface::{self, UserInterface};
+     |                                          ^^^^  ^^^^^^^^^^^^^
+     |
+     = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+    Checking tokio-rustls v0.26.6
+--
+warning: unused variable: `duration_ms`
+    --> third_party/iced_winit/src/lib.rs:2657:63
+     |
+2657 |             window::Action::AnimatedResize(id, width, height, duration_ms) => {
+     |                                                               ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_duration_ms`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `x`
+    --> third_party/iced_winit/src/lib.rs:2699:60
+     |
+2699 |             window::Action::AnimatedResizeWithPosition(id, x, y, width, height, duration_ms) => {
+     |                                                            ^ help: if this is intentional, prefix it with an underscore: `_x`
+
+warning: unused variable: `y`
+    --> third_party/iced_winit/src/lib.rs:2699:63
+     |
+2699 |             window::Action::AnimatedResizeWithPosition(id, x, y, width, height, duration_ms) => {
+     |                                                               ^ help: if this is intentional, prefix it with an underscore: `_y`
+
+warning: unused variable: `duration_ms`
+    --> third_party/iced_winit/src/lib.rs:2699:81
+     |
+2699 |             window::Action::AnimatedResizeWithPosition(id, x, y, width, height, duration_ms) => {
+     |                                                                                 ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_duration_ms`
+
+warning: unused variable: `id`
+    --> third_party/iced_winit/src/lib.rs:3076:17
+     |
+3076 |                 id,
+     |                 ^^ help: if this is intentional, prefix it with an underscore: `_id`
+
+warning: unused variable: `pid`
+    --> third_party/iced_winit/src/lib.rs:3077:17
+     |
+3077 |                 pid,
+     |                 ^^^ help: if this is intentional, prefix it with an underscore: `_pid`
+
+warning: unused variable: `app_id`
+    --> third_party/iced_winit/src/lib.rs:3078:17
+     |
+3078 |                 app_id,
+     |                 ^^^^^^ help: if this is intentional, prefix it with an underscore: `_app_id`
+
+warning: unused variable: `x`
+    --> third_party/iced_winit/src/lib.rs:3079:17
+     |
+3079 |                 x,
+     |                 ^ help: if this is intentional, prefix it with an underscore: `_x`
+
+warning: unused variable: `y`
+    --> third_party/iced_winit/src/lib.rs:3080:17
+     |
+3080 |                 y,
+     |                 ^ help: if this is intentional, prefix it with an underscore: `_y`
+
+warning: unused variable: `width`
+    --> third_party/iced_winit/src/lib.rs:3081:17
+     |
+3081 |                 width,
+     |                 ^^^^^ help: if this is intentional, prefix it with an underscore: `_width`
+
+warning: unused variable: `height`
+    --> third_party/iced_winit/src/lib.rs:3082:17
+     |
+3082 |                 height,
+     |                 ^^^^^^ help: if this is intentional, prefix it with an underscore: `_height`
+
+warning: unused variable: `interactive`
+    --> third_party/iced_winit/src/lib.rs:3083:17
+     |
+3083 |                 interactive,
+     |                 ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_interactive`
+
+warning: unused variable: `id`
+    --> third_party/iced_winit/src/lib.rs:3128:46
+     |
+3128 |             window::Action::SetEmbedGeometry(id, embed_id, x, y, width, height) => {
+     |                                              ^^ help: if this is intentional, prefix it with an underscore: `_id`
+
+warning: unused variable: `embed_id`
+    --> third_party/iced_winit/src/lib.rs:3128:50
+     |
+3128 |             window::Action::SetEmbedGeometry(id, embed_id, x, y, width, height) => {
+     |                                                  ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_embed_id`
+
+warning: unused variable: `x`
+    --> third_party/iced_winit/src/lib.rs:3128:60
+     |
+3128 |             window::Action::SetEmbedGeometry(id, embed_id, x, y, width, height) => {
+     |                                                            ^ help: if this is intentional, prefix it with an underscore: `_x`
+
+warning: unused variable: `y`
+    --> third_party/iced_winit/src/lib.rs:3128:63
+     |
+3128 |             window::Action::SetEmbedGeometry(id, embed_id, x, y, width, height) => {
+     |                                                               ^ help: if this is intentional, prefix it with an underscore: `_y`
+
+warning: unused variable: `width`
+    --> third_party/iced_winit/src/lib.rs:3128:66
+     |
+3128 |             window::Action::SetEmbedGeometry(id, embed_id, x, y, width, height) => {
+     |                                                                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_width`
+
+warning: unused variable: `height`
+    --> third_party/iced_winit/src/lib.rs:3128:73
+     |
+3128 |             window::Action::SetEmbedGeometry(id, embed_id, x, y, width, height) => {
+     |                                                                         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_height`
+
+warning: unused variable: `id`
+    --> third_party/iced_winit/src/lib.rs:3147:17
+     |
+3147 |                 id,
+     |                 ^^ help: if this is intentional, prefix it with an underscore: `_id`
+
+warning: unused variable: `embed_id`
+    --> third_party/iced_winit/src/lib.rs:3148:17
+     |
+3148 |                 embed_id,
+     |                 ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_embed_id`
+
+warning: unused variable: `anchor`
+    --> third_party/iced_winit/src/lib.rs:3149:17
+     |
+3149 |                 anchor,
+     |                 ^^^^^^ help: if this is intentional, prefix it with an underscore: `_anchor`
+
+warning: unused variable: `margin_top`
+    --> third_party/iced_winit/src/lib.rs:3150:17
+     |
+3150 |                 margin_top,
+     |                 ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_margin_top`
+
+warning: unused variable: `margin_right`
+    --> third_party/iced_winit/src/lib.rs:3151:17
+     |
+3151 |                 margin_right,
+     |                 ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_margin_right`
+
+warning: unused variable: `margin_bottom`
+    --> third_party/iced_winit/src/lib.rs:3152:17
+     |
+3152 |                 margin_bottom,
+     |                 ^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_margin_bottom`
+
+warning: unused variable: `margin_left`
+    --> third_party/iced_winit/src/lib.rs:3153:17
+     |
+3153 |                 margin_left,
+     |                 ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_margin_left`
+
+warning: unused variable: `width`
+    --> third_party/iced_winit/src/lib.rs:3154:17
+     |
+3154 |                 width,
+     |                 ^^^^^ help: if this is intentional, prefix it with an underscore: `_width`
+
+warning: unused variable: `height`
+    --> third_party/iced_winit/src/lib.rs:3155:17
+     |
+3155 |                 height,
+     |                 ^^^^^^ help: if this is intentional, prefix it with an underscore: `_height`
+
+warning: unused variable: `id`
+    --> third_party/iced_winit/src/lib.rs:3184:17
+     |
+3184 |                 id,
+     |                 ^^ help: if this is intentional, prefix it with an underscore: `_id`
+
+warning: unused variable: `embed_id`
+    --> third_party/iced_winit/src/lib.rs:3185:17
+     |
+3185 |                 embed_id,
+     |                 ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_embed_id`
+
+warning: unused variable: `top_left`
+    --> third_party/iced_winit/src/lib.rs:3186:17
+     |
+3186 |                 top_left,
+     |                 ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_top_left`
+
+warning: unused variable: `top_right`
+    --> third_party/iced_winit/src/lib.rs:3187:17
+     |
+3187 |                 top_right,
+     |                 ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_top_right`
+
+warning: unused variable: `bottom_right`
+    --> third_party/iced_winit/src/lib.rs:3188:17
+     |
+3188 |                 bottom_right,
+     |                 ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_bottom_right`
+
+warning: unused variable: `bottom_left`
+    --> third_party/iced_winit/src/lib.rs:3189:17
+     |
+3189 |                 bottom_left,
+     |                 ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_bottom_left`
+
+warning: unused variable: `id`
+    --> third_party/iced_winit/src/lib.rs:3214:49
+     |
+3214 |             window::Action::SetEmbedInteractive(id, embed_id, interactive) => {
+     |                                                 ^^ help: if this is intentional, prefix it with an underscore: `_id`
+
+warning: unused variable: `embed_id`
+    --> third_party/iced_winit/src/lib.rs:3214:53
+     |
+3214 |             window::Action::SetEmbedInteractive(id, embed_id, interactive) => {
+     |                                                     ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_embed_id`
+
+warning: unused variable: `interactive`
+    --> third_party/iced_winit/src/lib.rs:3214:63
+     |
+3214 |             window::Action::SetEmbedInteractive(id, embed_id, interactive) => {
+     |                                                               ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_interactive`
+
+warning: unused variable: `id`
+    --> third_party/iced_winit/src/lib.rs:3232:41
+     |
+3232 |             window::Action::RemoveEmbed(id, embed_id) => {
+     |                                         ^^ help: if this is intentional, prefix it with an underscore: `_id`
+
+warning: unused variable: `embed_id`
+    --> third_party/iced_winit/src/lib.rs:3232:45
+     |
+3232 |             window::Action::RemoveEmbed(id, embed_id) => {
+     |                                             ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_embed_id`
+
+warning: unused variable: `id`
+    --> third_party/iced_winit/src/lib.rs:3250:45
+     |
+3250 |             window::Action::SetCornerRadius(id, top_left, top_right, bottom_right, bottom_left) => {
+     |                                             ^^ help: if this is intentional, prefix it with an underscore: `_id`
+
+warning: unused variable: `top_left`
+    --> third_party/iced_winit/src/lib.rs:3250:49
+     |
+3250 |             window::Action::SetCornerRadius(id, top_left, top_right, bottom_right, bottom_left) => {
+     |                                                 ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_top_left`
+
+warning: unused variable: `top_right`
+    --> third_party/iced_winit/src/lib.rs:3250:59
+     |
+3250 |             window::Action::SetCornerRadius(id, top_left, top_right, bottom_right, bottom_left) => {
+     |                                                           ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_top_right`
+
+warning: unused variable: `bottom_right`
+    --> third_party/iced_winit/src/lib.rs:3250:70
+     |
+3250 |             window::Action::SetCornerRadius(id, top_left, top_right, bottom_right, bottom_left) => {
+     |                                                                      ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_bottom_right`
+
+warning: unused variable: `bottom_left`
+    --> third_party/iced_winit/src/lib.rs:3250:84
+     |
+3250 |             window::Action::SetCornerRadius(id, top_left, top_right, bottom_right, bottom_left) => {
+     |                                                                                    ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_bottom_left`
+
+warning: unused variable: `id`
+    --> third_party/iced_winit/src/lib.rs:3273:46
+     |
+3273 |             window::Action::SetBackdropColor(id, r, g, b, a) => {
+     |                                              ^^ help: if this is intentional, prefix it with an underscore: `_id`
+
+warning: unused variable: `r`
+    --> third_party/iced_winit/src/lib.rs:3273:50
+     |
+3273 |             window::Action::SetBackdropColor(id, r, g, b, a) => {
+     |                                                  ^ help: if this is intentional, prefix it with an underscore: `_r`
+
+warning: unused variable: `g`
+    --> third_party/iced_winit/src/lib.rs:3273:53
+     |
+3273 |             window::Action::SetBackdropColor(id, r, g, b, a) => {
+     |                                                     ^ help: if this is intentional, prefix it with an underscore: `_g`
+
+warning: unused variable: `b`
+    --> third_party/iced_winit/src/lib.rs:3273:56
+     |
+3273 |             window::Action::SetBackdropColor(id, r, g, b, a) => {
+     |                                                        ^ help: if this is intentional, prefix it with an underscore: `_b`
+
+warning: unused variable: `a`
+    --> third_party/iced_winit/src/lib.rs:3273:59
+     |
+3273 |             window::Action::SetBackdropColor(id, r, g, b, a) => {
+     |                                                           ^ help: if this is intentional, prefix it with an underscore: `_a`
+
+warning: unused variable: `id`
+    --> third_party/iced_winit/src/lib.rs:3296:51
+     |
+3296 |             window::Action::RegisterSpecialAction(id, is_default) => {
+     |                                                   ^^ help: if this is intentional, prefix it with an underscore: `_id`
+
+warning: unused variable: `is_default`
+    --> third_party/iced_winit/src/lib.rs:3296:55
+     |
+3296 |             window::Action::RegisterSpecialAction(id, is_default) => {
+     |                                                       ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_is_default`
+
+warning: unused variable: `id`
+    --> third_party/iced_winit/src/lib.rs:3314:53
+     |
+3314 |             window::Action::UnregisterSpecialAction(id) => {
+     |                                                     ^^ help: if this is intentional, prefix it with an underscore: `_id`
+
+    Checking iced_selector v0.15.0-dev (https://github.com/playtron-os/iced.git#00fd4d44)
+    Checking reqwest v0.13.5
+   Compiling g2poly v1.2.2
+warning: `iced_winit` (lib) generated 52 warnings (run `cargo fix --lib -p iced_winit` to apply 52 suggestions)
+    Checking if-addrs v0.15.0
+   Compiling g2gen v1.2.2
+    Checking lru v0.18.5
+    Checking qrcode v0.14.1
+    Checking iwr-surface v0.1.0 (/home/user/dev/iwannaread-wt/x11-settings/crates/surface)
+    Checking iwr-remote v0.1.0 (/home/user/dev/iwannaread-wt/x11-settings/crates/remote)
+    Checking iwr-models v0.1.0 (/home/user/dev/iwannaread-wt/x11-settings/crates/models)
+    Checking derive_builder v0.20.2
+--
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5m 36s
+exit 
+== fmt
+== deny
+          │   └── (dev) iwr-remote v0.1.0 (*)
+          ├── winit v0.30.12 (*)
+          └── zbus v5.19.0 (*)
+
+advisories ok, bans ok, licenses ok, sources ok
+== test
+135.67 126.00 109.79 128/12807 1414632
+     22 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+      2 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+      2 test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+      1 test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.77s
+      1 test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.67s
+      1 test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+      1 test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.53s
+      1 test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.03s
+      1 test result: ok. 72 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+      1 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.77s
+      1 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+      1 test result: ok. 64 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+      1 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+      1 test result: ok. 4 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.23s
+      1 test result: ok. 40 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.72s
+      1 test result: ok. 40 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+      1 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.13s
+      1 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.12s
+      1 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+      1 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

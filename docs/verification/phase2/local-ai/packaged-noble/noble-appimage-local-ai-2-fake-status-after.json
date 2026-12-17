@@ -1,0 +1,17 @@
+{
+  "model": "Qwen3-0.6B-Q4_K_M",
+  "phase": "ready",
+  "pid": 58514,
+  "reason": null,
+  "retry_helps": null,
+  "speed": {
+    "cold_ms": 16974,
+    "first_text_p50_ms": 2686,
+    "line_p50_ms": 7526,
+    "line_p95_ms": 34751,
+    "loadavg": "10.89 6.62 4.75 12/412 61381",
+    "slow": true
+  },
+  "url": "http://127.0.0.1:46329/v1",
+  "way": "managed"
+}

@@ -1,0 +1,3 @@
+[build]
+# Keep build output in the repo-level, gitignored .cache/.
+target-dir = "../../.cache/target/x11-overlay"

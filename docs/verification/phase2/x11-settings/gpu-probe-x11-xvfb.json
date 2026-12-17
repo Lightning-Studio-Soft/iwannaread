@@ -1,0 +1,24 @@
+{
+  "backend": "x11",
+  "blur": null,
+  "gpu": {
+    "nvidia": false,
+    "overlay_backend": "default",
+    "probe_target": "x11",
+    "user_backend": null,
+    "vulkan_adapter": "llvmpipe (LLVM 21.1.8, 256 bits) (llvmpipe)",
+    "vulkan_alpha_modes": [
+      "PreMultiplied",
+      "Inherit"
+    ]
+  },
+  "implemented": true,
+  "layer_shell_version": null,
+  "ocr": {
+    "gpu": false,
+    "why": "this ONNX Runtime has no WebGPU provider"
+  },
+  "reason": "X11 session",
+  "wayland_display": null,
+  "x11_display": ":271"
+}

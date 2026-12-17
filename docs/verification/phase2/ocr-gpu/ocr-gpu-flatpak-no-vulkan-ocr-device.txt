@@ -1,0 +1,1 @@
+2026-10-18T19:04:52.068611Z  INFO iwannaread::run: OCR device report={"gpu":false,"why":"Vulkan lists no device"}

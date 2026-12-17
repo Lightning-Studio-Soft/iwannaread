@@ -1,0 +1,34 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only th menoves it into
+# the platform data directory. The app embeds this file at build time.
+#
+# Rules (enforced by `iwr-models check--icences`, which CI runs):
+#   - `default_download = true` models must have2.5-14B-Instruct (Apache-2.0)."
+files = [
+  { path = "Sugoi-14B-Ultra-Q4_K_M.gguf", size = 89883adb40ee2e53ad1a3d2f7e372584c5c665b038adeb74ae6d" },
+]
+
+[[model]]
+id = "meikiocr-rec"
+repo = "rtr."
+files = [
+  { path = "meiki.text.detect.v0.1.960x544.onnx", size =" }110080, sha256 ndled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only th menoves it into
+# the platform data directory. The app embeds this file at build time.
+#
+# Rules (enforced by `iwr-models check--icences`, which CI runs):
+#   - `default_download = true` models must have2.5-14B-Instruct (Apache-2.0)."
+files = [
+  { path = "Sugoi-14B-Ultra-Q4_K_M.gguf", size = 89883adb40ee2e53ad1a3d2f7e372584c5c665b038adeb74ae6d" },
+]
+
+[[model]]
+id = "meikiocr-rec"
+repo = "rtr."
+files = [
+  { p= "d34cdc5f1be98091fdef6cedaf0a84978ca17c785a7b99c57ca22e44d4687b77" },
+]

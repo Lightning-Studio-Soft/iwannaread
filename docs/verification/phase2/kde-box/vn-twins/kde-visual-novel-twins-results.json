@@ -1,0 +1,80 @@
+{
+  "compositor": "kde",
+  "preset": "visual-novel",
+  "window": "twins",
+  "first_translation_s": 42.0,
+  "checks": [
+    {
+      "check": "game_window_found",
+      "pass": true
+    },
+    {
+      "check": "setup_opens_on_first_run",
+      "pass": true
+    },
+    {
+      "check": "preset_step_second",
+      "pass": true
+    },
+    {
+      "check": "permission_preview_on_the_pc_path",
+      "pass": true
+    },
+    {
+      "check": "nothing_captured_during_the_sheet",
+      "pass": true
+    },
+    {
+      "check": "portal_dialog_is_the_window_step",
+      "pass": true
+    },
+    {
+      "check": "nothing_captured_before_the_pick",
+      "pass": true
+    },
+    {
+      "check": "capture_started_on_a_window_stream",
+      "pass": true
+    },
+    {
+      "check": "pipeline_said_it_cannot_place_the_game",
+      "pass": true
+    },
+    {
+      "check": "setup_area_step_skipped",
+      "pass": true
+    },
+    {
+      "check": "notice_shown",
+      "pass": true
+    },
+    {
+      "check": "no_area_no_picker",
+      "pass": true
+    },
+    {
+      "check": "no_window_rect_sent",
+      "pass": true
+    },
+    {
+      "check": "no_setup_box",
+      "pass": true
+    },
+    {
+      "check": "picker_refused",
+      "pass": true
+    },
+    {
+      "check": "picker_stays_shut",
+      "pass": true
+    },
+    {
+      "check": "translated_in_the_subtitle_bar",
+      "pass": true
+    },
+    {
+      "check": "still_no_area",
+      "pass": true
+    }
+  ]
+}

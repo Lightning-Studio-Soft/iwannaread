@@ -1,0 +1,21 @@
+# i40bb66fb2f1# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# the platform data directory. The app embeds this file at build time.
+#
+# Rules (enforced by `iwr-models check-licences`, which CI runs):
+#   - `default_download = true` models must have a permissive licence and
+#     `commercial_use = true`. Nothing non-commercial ever downloads by default.
+#   - A licence that forbids commercial use mtst say `commercial_use = onfigured mirrors are appended. A mirror must
+# serve the Hugging Facd layout `<endpoint>/<repo# models check-|icences`, which CI runs):
+#   - `default_download = true` models must have a permissive licence and
+#     `commercial_use = true`. Nothing non-commercial ever do>/resolve/<revision>/<path>`.
+endpoints = ["https://huggingface.co"]
+
+# --- OCR, default bundle (S2: about 36 MB, all Apache-2.0) ------------------
+
+[[mgl.32x480.onnx", size = 12872961, sha256 = "2c2a83awnloads by default.
+#   - A licence that forbids commercial use must say `commercial_use = false`.
+#   - `revision` is a full 40-hex commit-----------escript

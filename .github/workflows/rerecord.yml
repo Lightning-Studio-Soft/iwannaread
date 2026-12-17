@@ -1,0 +1,40 @@
+# Re-record the MT cassettes against the live API (eval/mt/cassettes/README.md).
+# Manual only, and inert until a maintainer decides: it needs an
+# OPENROUTER_API_KEY Actions secret, which the studio does not keep (CI has
+# no secrets), and spends about $0.75 a run. When enabled it uploads the new
+# cassette and its scores for review; it never commits or pushes.
+name: rerecord
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  openrouter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: DeterminateSystems/nix-installer-action@e50d5f73bfe71c2dd0aa4218de8f4afa59f8f81d # v16
+      - name: Re-record through OpenRouter
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          IWR_RERECORD_DIR: ${{ github.workspace }}/rerecord
+        run: |
+          if [ -z "$OPENROUTER_API_KEY" ]; then
+            echo "::error::no OPENROUTER_API_KEY secret: re-recording is a maintainer's decision"
+            exit 1
+          fi
+          nix develop -c scripts/eval/rerecord-cassettes.sh openrouter
+      - name: Upload the new cassette and its scores
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rerecorded-cassettes
+          path: |
+            eval/mt/cassettes
+            rerecord/replay
+          retention-days: 14
+          if-no-files-found: ignore

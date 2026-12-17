@@ -1,0 +1,134 @@
+Received disconnect from 10.0.2.2 port 45342:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 45342
+Input method is trying to show itself but without a context. Aborting.
+No default firefox profile found
+Started app-<old-app-id>@5043ae9c39a548c3ae9f6c89b314360e.service - iwannaread - Screen Translator.
+Started app-flatpak-<old-app-id>-1311449070.scope.
+2026-12-05T19:19:20.607598Z  INFO iwannaread: graphics gpu={"nvidia":false,"overlay_backend":"default","user_backend":null}
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+2026-12-05T19:19:20.642438Z  INFO iwannaread::run: OCR device report={"gpu":false,"why":"Vulkan lists no GPU, only llvmpipe (LLVM 22.1.8, 256 bits), llvmpipe (LLVM 22.1.8, 256 bits)"}
+2026-12-05T19:19:20.683302Z  INFO iwannaread::shell: tray item registered
+2026-12-05T19:19:20.686051Z  INFO iwannaread::overlay: compositor blur capability blurs=false
+2026-12-05T19:19:20.686240Z  INFO iwannaread::overlay: control socket listening path=/run/user/1000/app/<old-app-id>/iwannaread.sock
+2026-12-05T19:19:20.689127Z  INFO iwannaread::shell: hotkeys provider="portal-global-shortcuts" reason=org.freedesktop.portal.GlobalShortcuts version 2 is available
+2026-12-05T19:19:20.691500Z  WARN zbus::proxy: Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/request/1_141/ashpd_Sc3LdlANUo”. Property change streams will not produce values.
+2026-12-05T19:19:20.691717Z  WARN zbus::proxy: Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/session/1_141/ashpd_WIDxbnC8iE”. Property change streams will not produce values.
+2026-12-05T19:19:20.705513Z  WARN zbus::proxy: Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/request/1_141/ashpd_IUihNBMA1l”. Property change streams will not produce values.
+2026-12-05T19:19:20.711702Z  INFO iwannaread::shell: hotkey id=snapshot how=Alt+Shift+S
+2026-12-05T19:19:20.711732Z  INFO iwannaread::shell: hotkey id=hold-peek how=Alt+Shift+P
+2026-12-05T19:19:20.711739Z  INFO iwannaread::shell: hotkey id=retranslate how=Alt+Shift+R
+2026-12-05T19:19:20.711742Z  INFO iwannaread::shell: hotkey id=toggle-arrange how=Alt+Shift+A
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: error: ZINK: failed to choose pdev
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+2026-12-05T19:19:20.890276Z  WARN wgpu_hal::gles::egl: Re-initializing Gles context due to Wayland window
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: error: ZINK: failed to choose pdev
+MESA-EGL: warning: egl: failed to create dri2 screen
+Received disconnect from 10.0.2.2 port 46776:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 46776
+Received disconnect from 10.0.2.2 port 46778:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 46778
+Received disconnect from 10.0.2.2 port 46794:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 46794
+Received disconnect from 10.0.2.2 port 46804:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 46804
+Received disconnect from 10.0.2.2 port 38694:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 38694
+Received disconnect from 10.0.2.2 port 38706:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 38706
+Received disconnect from 10.0.2.2 port 38718:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 38718
+Received disconnect from 10.0.2.2 port 38722:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 38722
+2026-12-05T19:19:34.542797Z  WARN iwannaread::run: saved engine unavailable; using the built-in one error=Local AI is starting… Translating with the built-in engine until then.
+2026-12-05T19:19:34.542835Z  INFO iwannaread::run: Local AI changed; switching translator translator="opus-mt"
+Received disconnect from 10.0.2.2 port 38734:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 38734
+2026-12-05T19:19:34.603634Z  WARN iwr_local_ai::manager: local AI cannot run why=this PC has no graphics card, and only Hy-MT3 1.8B runs without one (on the processor)
+2026-12-05T19:19:34.650964Z  WARN iwannaread::run: saved engine unavailable; using the built-in one error=Local AI is not available: this PC has no graphics card, and only Hy-MT3 1.8B runs without one (on the processor). Translating with the built-in engine.
+2026-12-05T19:19:34.651109Z  INFO iwannaread::run: translating target_language=en
+2026-12-05T19:19:34.651583Z  WARN iwannaread::run: saved engine unavailable; using the built-in one error=Local AI is not available: this PC has no graphics card, and only Hy-MT3 1.8B runs without one (on the processor). Translating with the built-in engine.
+Started app-flatpak-<old-app-id>-670629164.scope.
+Received disconnect from 10.0.2.2 port 38736:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 38736
+Started app-flatpak-<old-app-id>-196567015.scope.
+Received disconnect from 10.0.2.2 port 38744:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 38744
+Received disconnect from 10.0.2.2 port 38754:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 38754

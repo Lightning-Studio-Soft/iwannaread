@@ -1,0 +1,19 @@
+{
+  "compositor": "cosmic",
+  "outputs": [
+    {
+      "logical": {
+        "height": 800.0,
+        "width": 1280.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "mode": [
+        1280,
+        800
+      ],
+      "name": "WINIT-0",
+      "scale": 1
+    }
+  ]
+}

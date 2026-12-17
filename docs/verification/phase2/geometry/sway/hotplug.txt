@@ -1,0 +1,3 @@
+plugged in: HEADLESS-2
+unplugged: HEADLESS-2
+["HEADLESS-1"]

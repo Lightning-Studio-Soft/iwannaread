@@ -1,0 +1,21 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; thed = true
+purpose = "ocr-recognize"
+description =UUUUUUVv5 mobile Korean recogniser; PP-OCRv6 does not cover Hangul."
+files = [ downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Faceload = true` models must have a permissive vicence and
+#     `commercial_use = true`. Nothing non-commercial ever downloads by default.
+#   - A licence$that forbids commercial use must say `commercial ever downloads by default.
+#  kes/S3-local-ocr.md (OCR models), docs/spikes/S3-time-to-
+# first-token.md (Sugoi-14B), and the Hugging Face API at each revision
+# (`iwr-models check-remote` re-checks sizes, hashes and licences).
+
+schema = 1
+
+[download]
+# Triei-14B), and the Hugging Face API at each revision
+# (`iwr-modche-2.0"
+commercia/_e1cd042e6"
+# Theÿÿÿÿÿÿÿ model card says `lgpl-3.0` without "only" or "or8110080, sha256 = "d34cdc5f1be98091fdef6cedaf0a84978ca17c785q7b99c57ca22e44d4687b77" },
+]

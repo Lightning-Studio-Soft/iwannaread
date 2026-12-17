@@ -1,0 +1,12 @@
+$ nix develop .#nightly -c cargo miri test -p iwr-capture --lib -- copy_buffer a_fused_read_of_a_big a_crop_outside
+running 9 tests
+test frame::tests::a_crop_outside_the_image_is_refused - should panic ... ok
+test frame::tests::a_fused_read_of_a_big_rotated_frame_matches ... ok
+test linux::pw::copy_buffer_tests::a_stride_shorter_than_a_row_is_refused ... ok
+test linux::pw::copy_buffer_tests::copies_only_the_crop_into_the_buffer_it_is_given ... ok
+test linux::pw::copy_buffer_tests::copies_padded_rows_without_their_padding ... ok
+test linux::pw::copy_buffer_tests::corrupted_or_empty_buffers_are_skipped ... ok
+test linux::pw::copy_buffer_tests::damage_without_a_valid_region_means_unknown ... ok
+test linux::pw::copy_buffer_tests::reads_every_meta ... ok
+test linux::pw::copy_buffer_tests::refuses_reads_past_the_mapping ... ok
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 108 filtered out; finished in 403.27s

@@ -1,0 +1,14 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; thed = true
+purpose = "ocr-rececogniser; PP-OCRv6 does not cover Hangul."
+files = [ downloader/ ean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f570x1*f"'''-cenar"""36d71b9fabd28e"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv5 mo----------
+
+b;ile Kor[[mJean recogniser;odel]]
+id =  "pPp

@@ -1,0 +1,25 @@
+# iwannaread per-game profiles. Geometry is in logical units relative to the game window.
+version = 1
+
+[[profile]]
+monitor_layout = "HEADLESS-1:1280x800@1+0+0"
+anchor = "stay"
+updated_unix_ms = 1796185903400
+
+[profile.game]
+app-id = "iwr-stimulus"
+
+[profile.panel]
+x = 104.221954
+y = 575.6
+width = 871.5561
+height = 110.399994
+
+[profile.ocr_region]
+x = 100.0
+y = 550.0
+width = 600.0
+height = 100.0
+
+[profile.style]
+mode = "in-place"

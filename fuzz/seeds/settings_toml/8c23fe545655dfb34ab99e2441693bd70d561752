@@ -1,0 +1,8 @@
+version = 2
+get_language = "en"
+mode = "id-place"
+texdri.ginal = "below"
+
+[hotkeys]
+toggle-arraversion = 1
+äûçòet_l = 2

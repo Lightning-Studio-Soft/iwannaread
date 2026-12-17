@@ -1,0 +1,5 @@
+verguage = "sugoi-lb1-u"
+
+[advanced]
+presttle_ms = 151
+ion = true

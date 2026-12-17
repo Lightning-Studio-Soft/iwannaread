@@ -1,0 +1,24 @@
+name: Idea
+description: Something iwannaread should do, or do better.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you are trying to read or translate
+      description: The game, manga or book, and where iwannaread gets in the way today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you would like
+      description: How it would work for you. Another tool that does it well is a good example.
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Building it
+      options:
+        - label: I would like to work on this myself

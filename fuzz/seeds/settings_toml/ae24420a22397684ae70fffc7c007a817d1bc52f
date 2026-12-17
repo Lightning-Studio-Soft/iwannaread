@@ -1,0 +1,6 @@
+verguage = "sugoi-lb1-u"
+
+[advanced]
+preset = "visual-novel"
+s.ttle_ms = 151
+ion = true

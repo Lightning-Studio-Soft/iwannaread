@@ -1,0 +1,15 @@
+== build start 16:37:55 load 4.01 7.84 10.79
+== build exit 0 16:38:11
+== fmt start 16:38:11 load 4.46 7.75 10.71
+== fmt exit 0 16:38:13
+== clippy start 16:38:13 load 4.46 7.75 10.71
+== clippy exit 0 16:38:17
+== test start 16:38:17 load 4.43 7.69 10.67
+== test exit 0 16:39:45
+== deny start 16:39:45 load 8.17 8.09 10.54
+== deny exit 0 16:39:46
+== windows start 16:39:46 load 8.17 8.09 10.54
+== windows exit 0 16:39:50
+== examples start 16:39:50 load 9.28 8.32 10.60
+== examples exit 0 16:40:00
+DONE

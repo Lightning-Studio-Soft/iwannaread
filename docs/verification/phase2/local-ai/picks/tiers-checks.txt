@@ -1,0 +1,13 @@
+sway ready: WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt322 
+game at 82,75 1116x673
+PASS game_window_found
+PASS six_gb_gets_hy_mt3_only
+PASS best_for_card-12gb
+card-12gb: Gemma 4 12B (very good) | Gemma 4 E4B (good) | Hy-MT3 1.8B (small and fast)
+PASS best_for_card-16gb
+card-16gb: Gemma 4 12B (very good) | Gemma 4 E4B (good) | Hy-MT3 1.8B (small and fast)
+PASS best_for_card-24gb
+card-24gb: Gemma 4 26B (best) | Gemma 4 12B (very good) | Gemma 4 E4B (good) | Hy-MT3 1.8B (small and fast)
+PASS best_for_card-8gb
+card-8gb: Gemma 4 E4B (good) | Hy-MT3 1.8B (small and fast)
+tiers: fail=0

@@ -1,0 +1,18 @@
+[package]
+name = "iwr-pipeline-report"
+description = "Turns a pipeline end-to-end run's logs into latency tables and pass/fail checks"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+iwr-core.workspace = true
+iwr-vision.workspace = true
+iwr-pipeline.workspace = true
+serde_json.workspace = true
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[lints]
+workspace = true

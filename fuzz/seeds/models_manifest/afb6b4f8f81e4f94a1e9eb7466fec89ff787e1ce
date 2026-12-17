@@ -1,0 +1,8 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-modene."
+files = [
+  { path = "vocab.txt", size = 12036, sha256n= "344fbb6b8bf18c57839e924e2c9365434697e0227fkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkac00b88bb4899b78aa594d" },
+  { p|||||||||||||||||||||||||||||||||||||||||||||||||||,
+]

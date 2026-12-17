@@ -1,0 +1,4 @@
+# 2026-10-18T14:43:58-04:00 load: 23.10 34.85 40.31 model: mistralai/mistral-small-2603 extra: {"provider":{"order":["Mistral"],"allow_fallbacks":false}} scenes: s01 limit: 10 prompt: S3 built-in
+10 lines, 1 errors; TTFT p50 473.4 ms, p95 610.2 ms (min 352.8, max 616.8)
+first error: HTTP 429 Too Many Requests: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"mistralai/mistral-small-2603 is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations","provider_name":"Mistral","is_byok":false,"limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key (https://openrouter.ai/settings/integrations), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing","previous_errors":[{"code":429,"message"
+# end 2026-10-18T14:44:05-04:00 load: 21.57 34.34 40.12

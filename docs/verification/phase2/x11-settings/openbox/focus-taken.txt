@@ -1,0 +1,1 @@
+2026-12-02T23:19:06.588451Z  INFO iced_layershell::x11: x11 keyboard focus taken on click xid="0xc00006" from=Some(("0x600002", "0x600002"))

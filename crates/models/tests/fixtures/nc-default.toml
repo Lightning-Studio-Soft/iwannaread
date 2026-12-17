@@ -1,0 +1,38 @@
+# A manifest that must FAIL `iwr-models check-licences`: a non-commercial
+# model marked for default download (NLLB's real licence; the revision and
+# hashes in this file are placeholders), and a default model whose flag says
+# commercial use is not allowed.
+schema = 1
+
+[download]
+endpoints = ["https://huggingface.co"]
+
+[[model]]
+id = "ok-default"
+repo = "example/ok"
+revision = "0123456789abcdef0123456789abcdef01234567"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-detect"
+files = [{ path = "m.onnx", size = 1, sha256 = "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d" }]
+
+[[model]]
+id = "nllb-200-distilled-600m"
+repo = "facebook/nllb-200-distilled-600M"
+revision = "f8d333a098d19b4fd9a8b18f94170487ad3f821d"
+license = "CC-BY-NC-4.0"
+commercial_use = false
+default_download = true
+purpose = "translate"
+files = [{ path = "model.bin", size = 1, sha256 = "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d" }]
+
+[[model]]
+id = "flag-says-no"
+repo = "example/flag"
+revision = "0123456789abcdef0123456789abcdef01234567"
+license = "MIT"
+commercial_use = false
+default_download = true
+purpose = "translate"
+files = [{ path = "m.bin", size = 1, sha256 = "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d" }]

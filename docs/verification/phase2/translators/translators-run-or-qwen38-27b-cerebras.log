@@ -1,0 +1,3 @@
+# 2026-10-18T14:54:50-04:00 load: 32.00 29.49 33.93 model: qwen/qwen3.8-27b extra: {"provider":{"order":["Cerebras"],"allow_fallbacks":false},"reasoning":{"enabled":false}} scenes: all limit: 100 prompt: S3 built-in
+100 lines, 0 errors; TTFT p50 339.3 ms, p95 964.6 ms (min 268.7, max 9733.8)
+# end 2026-10-18T14:55:47-04:00 load: 73.29 41.33 37.69

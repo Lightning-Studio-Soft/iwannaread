@@ -1,0 +1,9 @@
+version = 2
+ze = 46.0
+bange = "Alt+Sft+A"
+
+[engine]
+kind = "local"
+model0= "sugl-novel"
+settle_2ms = 1¶0
+receWmotion = true

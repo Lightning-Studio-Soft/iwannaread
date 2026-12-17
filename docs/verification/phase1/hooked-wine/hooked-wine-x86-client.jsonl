@@ -1,0 +1,36 @@
+{"clock":{"monotonic_ns":119002032518481,"monotonic_raw_ns":119000795252969,"realtime_ns":1791523003679715201},"clock_name":"CLOCK_MONOTONIC","config":{"backoff":{"factor":2.0,"initial":{"nanos":250000000,"secs":0},"max":{"nanos":0,"secs":5}},"connect_timeout":{"nanos":0,"secs":5},"drop_repeats":true,"filters":{"filters":[{"filter":"chars","keep_unrepeated":true,"repeats":"auto"},{"filter":"line","repeats":"auto"}]},"language":null,"url":"ws://127.0.0.1:6677"},"event":"start"}
+{"clock":{"monotonic_ns":119002032947024,"monotonic_raw_ns":119000795681330,"realtime_ns":1791523003680143814},"event":"disconnected","reason":"IO error: Connection refused (os error 111)","retry_in_ms":250}
+{"clock":{"monotonic_ns":119002284420972,"monotonic_raw_ns":119001047154902,"realtime_ns":1791523003931617641},"event":"disconnected","reason":"IO error: Connection refused (os error 111)","retry_in_ms":500}
+{"clock":{"monotonic_ns":119002786736655,"monotonic_raw_ns":119001549469431,"realtime_ns":1791523004433933395},"event":"disconnected","reason":"IO error: Connection refused (os error 111)","retry_in_ms":1000}
+{"clock":{"monotonic_ns":119003788705417,"monotonic_raw_ns":119002551436268,"realtime_ns":1791523005435902087},"event":"disconnected","reason":"IO error: Connection refused (os error 111)","retry_in_ms":2000}
+{"clock":{"monotonic_ns":119004060707875,"monotonic_raw_ns":119002823438004,"realtime_ns":1791523005707904634},"event":"raw_connected","url":"ws://127.0.0.1:6677"}
+{"clock":{"monotonic_ns":119005791186790,"monotonic_raw_ns":119004553913496,"realtime_ns":1791523007438383460},"event":"connected","url":"ws://127.0.0.1:6677"}
+{"clock":{"monotonic_ns":119024002857810,"monotonic_raw_ns":119022765545624,"realtime_ns":1791523025650054580},"event":"raw_frame","t_ns":119024002841700,"text":"ぼくらの放課後　― クリックで開始 ―"}
+{"clock":{"monotonic_ns":119024002992452,"monotonic_raw_ns":119022765680235,"realtime_ns":1791523025650189262},"event":"text","raw":"ぼくらの放課後　― クリックで開始 ―","received_ns":119024002951776,"seq":1,"source":"textractor","text":"ぼくらの放課後　― クリックで開始 ―"}
+{"clock":{"monotonic_ns":119025003009847,"monotonic_raw_ns":119023765695560,"realtime_ns":1791523026650206637},"event":"raw_frame","t_ns":119025002986583,"text":"ぼくらの放課後　― クリックで開始 ―"}
+{"clock":{"monotonic_ns":119026003361493,"monotonic_raw_ns":119024766045101,"realtime_ns":1791523027650558163},"event":"raw_frame","t_ns":119026003337919,"text":"ぼくらの放課後　― クリックで開始 ―"}
+{"clock":{"monotonic_ns":119027002359789,"monotonic_raw_ns":119025765041038,"realtime_ns":1791523028649556569},"event":"raw_frame","t_ns":119027002342256,"text":"ぼくらの放課後　― クリックで開始 ―"}
+{"clock":{"monotonic_ns":119028003097520,"monotonic_raw_ns":119026765776591,"realtime_ns":1791523029650294300},"event":"raw_frame","t_ns":119028003081139,"text":"ぼくらの放課後　― クリックで開始 ―"}
+{"clock":{"monotonic_ns":119028562810708,"monotonic_raw_ns":119027325488517,"realtime_ns":1791523030210007478},"event":"raw_frame","t_ns":119028562794147,"text":"「おはようございます。今日もいい天気ですね。」"}
+{"clock":{"monotonic_ns":119028562937496,"monotonic_raw_ns":119027325615305,"realtime_ns":1791523030210134306},"event":"text","raw":"「おはようございます。今日もいい天気ですね。」","received_ns":119028562897240,"seq":2,"source":"textractor","text":"「おはようございます。今日もいい天気ですね。」"}
+{"clock":{"monotonic_ns":119030062400888,"monotonic_raw_ns":119028825075409,"realtime_ns":1791523031709597638},"event":"raw_frame","t_ns":119030062381582,"text":"窓の外では、桜の花びらが静かに舞っていた。"}
+{"clock":{"monotonic_ns":119030062563643,"monotonic_raw_ns":119028825238163,"realtime_ns":1791523031709760443},"event":"text","raw":"窓の外では、桜の花びらが静かに舞っていた。","received_ns":119030062511064,"seq":3,"source":"textractor","text":"窓の外では、桜の花びらが静かに舞っていた。"}
+{"clock":{"monotonic_ns":119031562636248,"monotonic_raw_ns":119030325307517,"realtime_ns":1791523033209832858},"event":"raw_frame","t_ns":119031562612073,"text":"「……あれ？　鍵、どこに置いたっけ」"}
+{"clock":{"monotonic_ns":119031562866870,"monotonic_raw_ns":119030325538109,"realtime_ns":1791523033210063620},"event":"text","raw":"「……あれ？　鍵、どこに置いたっけ」","received_ns":119031562788093,"seq":4,"source":"textractor","text":"「……あれ？　鍵、どこに置いたっけ」"}
+{"clock":{"monotonic_ns":119033054435946,"monotonic_raw_ns":119031817103900,"realtime_ns":1791523034701632576},"event":"raw_frame","t_ns":119033054411891,"text":"「コーヒーを淹れてくるね。ミルクは要る？」"}
+{"clock":{"monotonic_ns":119033054682849,"monotonic_raw_ns":119031817350772,"realtime_ns":1791523034701879589},"event":"text","raw":"「コーヒーを淹れてくるね。ミルクは要る？」","received_ns":119033054592199,"seq":5,"source":"textractor","text":"「コーヒーを淹れてくるね。ミルクは要る？」"}
+{"clock":{"monotonic_ns":119034554503817,"monotonic_raw_ns":119033317168415,"realtime_ns":1791523036201700497},"event":"raw_frame","t_ns":119034554482046,"text":"午前９時１５分、駅前の喫茶店で待ち合わせ。"}
+{"clock":{"monotonic_ns":119034554702840,"monotonic_raw_ns":119033317367387,"realtime_ns":1791523036201899600},"event":"text","raw":"午前９時１５分、駅前の喫茶店で待ち合わせ。","received_ns":119034554634672,"seq":6,"source":"textractor","text":"午前９時１５分、駅前の喫茶店で待ち合わせ。"}
+{"clock":{"monotonic_ns":119036053609888,"monotonic_raw_ns":119034816271130,"realtime_ns":1791523037700806558},"event":"raw_frame","t_ns":119036053587235,"text":"「𠮷野家の牛丼、久しぶりに食べたいな」"}
+{"clock":{"monotonic_ns":119036053809412,"monotonic_raw_ns":119034816470613,"realtime_ns":1791523037701006161},"event":"text","raw":"「𠮷野家の牛丼、久しぶりに食べたいな」","received_ns":119036053744290,"seq":7,"source":"textractor","text":"「𠮷野家の牛丼、久しぶりに食べたいな」"}
+{"clock":{"monotonic_ns":119037563907408,"monotonic_raw_ns":119036326565178,"realtime_ns":1791523039211104198},"event":"raw_frame","t_ns":119037563891709,"text":"彼女は少し考えてから、ゆっくりと首を横に振った。"}
+{"clock":{"monotonic_ns":119037564056207,"monotonic_raw_ns":119036326713986,"realtime_ns":1791523039211252987},"event":"text","raw":"彼女は少し考えてから、ゆっくりと首を横に振った。","received_ns":119037563994501,"seq":8,"source":"textractor","text":"彼女は少し考えてから、ゆっくりと首を横に振った。"}
+{"clock":{"monotonic_ns":119039054380940,"monotonic_raw_ns":119037817035429,"realtime_ns":1791523040701577609},"event":"raw_frame","t_ns":119039054358127,"text":"「ねえ、聞いてる？　今の話、ちゃんと覚えておいてよ！」"}
+{"clock":{"monotonic_ns":119039054601683,"monotonic_raw_ns":119037817256142,"realtime_ns":1791523040701798443},"event":"text","raw":"「ねえ、聞いてる？　今の話、ちゃんと覚えておいてよ！」","received_ns":119039054521874,"seq":9,"source":"textractor","text":"「ねえ、聞いてる？　今の話、ちゃんと覚えておいてよ！」"}
+{"clock":{"monotonic_ns":119040554438248,"monotonic_raw_ns":119039317089344,"realtime_ns":1791523042201634918},"event":"raw_frame","t_ns":119040554415326,"text":"ＡＢＣ商事の山田さんから、Fax 03-1234-5678 で連絡があった。"}
+{"clock":{"monotonic_ns":119040554643403,"monotonic_raw_ns":119039317294448,"realtime_ns":1791523042201840153},"event":"text","raw":"ＡＢＣ商事の山田さんから、Fax 03-1234-5678 で連絡があった。","received_ns":119040554570837,"seq":10,"source":"textractor","text":"ＡＢＣ商事の山田さんから、Fax 03-1234-5678 で連絡があった。"}
+{"clock":{"monotonic_ns":119042054358693,"monotonic_raw_ns":119040817006303,"realtime_ns":1791523043701555483},"event":"raw_frame","t_ns":119042054342403,"text":"「ありがとう。……また明日」"}
+{"clock":{"monotonic_ns":119042054493997,"monotonic_raw_ns":119040817141606,"realtime_ns":1791523043701690816},"event":"text","raw":"「ありがとう。……また明日」","received_ns":119042054453090,"seq":11,"source":"textractor","text":"「ありがとう。……また明日」"}
+{"event":"done","expected":11,"texts":11}
+{"event":"raw_closed","handshake":true}
+{"event":"closed"}

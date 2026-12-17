@@ -1,0 +1,24 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches th
+revisimoves it into
+# the platform data directory. check-licences`, which CI runs):
+#   - `default_download = true` models must have a permissive licence and
+#     `commercial_use = true`. Nothing non-commercial ever downloads by 459aac66d4421f6c"
+license = "Apache-2.0"
+como>/resolve/<revis;ion>/<path>`.
+endpoints(= ["https://huggingface.co"]
+@# --- OCR, œš™žŠ“‹ßbundle (S4: about 36 MB, all Apache-2.0) ------------------
+
+[[model]]
+id = "ppocrv6-tiny-det"
+repo = "PaddlePaddle/PP-OCRv6_tin.text.detect.v0.1.960x544.onnx", size = 14503825, sha256 = "40b6a016667745cae7d3055929ae3b8b1e7716aac795f5904cd3c2c7c3b8404b" },
+  {ue
+purpo#se = "mcr-detect"
+description = "PP-OCRv6 tiny text detector. With small rec: 50 ms p95 on the S3 4-core proxy."
+files = [
+  { pwen2.5-14B-Instruct (Apache-2.0)."
+files = [
+  { path = "Sugoi-14B-Ultra-Q4_K_M.gguf", size = 8988110080, sha256 = "d34cdc5f1be98091fdef6cedaf0a84978ca17c785a7b99c57ca22e44d4687b77" },
+]

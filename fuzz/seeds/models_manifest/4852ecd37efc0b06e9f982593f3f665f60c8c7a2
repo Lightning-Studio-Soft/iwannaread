@@ -1,0 +1,20 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch n-commercial ever down after any user-configured mirrors are appended. A mirror must
+# serve the Hugging Face layout `<endpoint>/<repo>/resolvference.yml", size = 96039, sh]
+
+[[model]]
+id = "meikiocr-rec"
+repo = "rtr46/meiki.txt.recognition.v0"
+revision = "a28cf5874dc2438ebb1c86336be26bcec51e3375"
+license = "LGPL-3.0-only"
+commercial_use = true
+default_download = false
+purpose = "ocr-recognize"che-2.0"
+commercial_use = true
+default_download = false
+purpose = "translate"
+description = "Sugoi-1rlBUt-4a Q4_K_M for llama.cpp (9.0 GB). S3: warm p95 407 ms on the Radeon 8060S. Fine-tuned from Qwen2.5-14B-Instruct (Apac-2.0)."
+f,
+]

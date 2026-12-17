@@ -1,0 +1,127 @@
+warning: Git tree '/home/user/dev/iwannaread/.claude/worktrees/agent-a5cbd589f998bf7e9' is dirty
+# Packaging facts, 2026-10-09T18:34:47-04:00, commit a9cc14b
+
+## Flatpak
+bundle: 40747240 bytes (/home/user/dev/iwannaread/.claude/worktrees/agent-a5cbd589f998bf7e9/.cache/packaging/iwannaread.flatpak)
+
+iwannaread - Translate games, visual novels and manga on your screen
+
+            ID: <old-app-id>
+           Ref: app/<old-app-id>/x86_64/stable
+          Arch: x86_64
+        Branch: stable
+       Version: 0.1.0
+        Origin: iwannaread-origin
+    Collection: 
+  Installation: user
+Installed Size: 112.9 MB
+       Runtime: org.freedesktop.Platform/x86_64/26.08
+           Sdk: org.freedesktop.Sdk/x86_64/26.08
+
+        Commit: ca60a98820e14d8dd6becc44a310e94697ab8231408e12b034bd15a7d5148e03
+        Parent: 7cb76e64d19622e92a65164086d0d91caac253a29428ec72d64664a62865f304
+       Subject: Export <old-app-id>
+          Date: 1980-01-01 00:00:00 +0000
+### permissions (flatpak info --show-permissions)
+[Context]
+shared=network;
+sockets=wayland;
+devices=all;
+
+[Session Bus Policy]
+org.kde.StatusNotifierWatcher=talk
+org.kde.StatusNotifierItem-2-1=own
+org.freedesktop.secrets=talk
+
+[Environment]
+IWR_FONT_REGULAR=/app/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc
+IWR_FONT_BOLD=/app/share/fonts/noto-cjk/NotoSansCJK-Bold.ttc
+### /app
+/app/bin:
+total 4
+-rwxr-xr-x 2 user users 1656 Dec 31  1969 iwannaread
+
+/app/lib:
+total 25596
+drwxr-xr-x 2 user users     4096 Dec 31  1969 debug
+-rwxr-xr-x 2 user users    14176 Dec 31  1969 libonnxruntime_providers_shared.so
+lrwxrwxrwx 1 user users       19 Oct  9 18:31 libonnxruntime.so -> libonnxruntime.so.1
+lrwxrwxrwx 1 user users       24 Oct  9 18:31 libonnxruntime.so.1 -> libonnxruntime.so.1.27.1
+-rwxr-xr-x 2 user users 26187024 Dec 31  1969 libonnxruntime.so.1.27.1
+
+/app/libexec:
+total 45224
+-rwxr-xr-x 2 user users 46302608 Dec 31  1969 iwannaread
+
+/app/share/fonts/noto-cjk:
+total 38616
+-rw-r--r-- 2 user users 20050760 Dec 31  1969 NotoSansCJK-Bold.ttc
+-rw-r--r-- 2 user users 19484784 Dec 31  1969 NotoSansCJK-Regular.ttc
+/app/share/licenses/<old-app-id>/onnxruntime/ThirdPartyNotices.txt
+/app/share/licenses/<old-app-id>/onnxruntime/LICENSE
+/app/share/licenses/<old-app-id>/noto-sans-cjk/OFL.txt
+### linkage of /app/libexec/iwannaread (ldd inside the sandbox)
+	linux-vdso.so.1 (0x00007d04452ef000)
+	libpipewire-0.3.so.0 => /usr/lib/x86_64-linux-gnu/libpipewire-0.3.so.0 (0x00007d0442513000)
+	libonnxruntime.so.1 => /app/lib/libonnxruntime.so.1 (0x00007d0440c00000)
+	libgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007d04452ae000)
+	libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x00007d0440ada000)
+	libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007d0440800000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007d04452f1000)
+	libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007d0440400000)
+### fontconfig inside the sandbox sees the bundled font (and any host fonts Flatpak exposes)
+faces from /app/share/fonts: 2
+faces from the host (/run/host): 367
+:file=/run/host/fonts/NotoSansCJK-VF.otf.ttc
+### the runtime has no CJK font of its own
+dejavu
+gnu-free
+google-crosextra-caladea
+google-crosextra-carlito
+liberation-fonts
+noto-emoji
+tex-gyre
+
+## Nix package
+out: /nix/store/jhygwshsc6awhisx8nxrjfh89f5b9l3x-iwannaread-0.1.0
+/nix/store/jhygwshsc6awhisx8nxrjfh89f5b9l3x-iwannaread-0.1.0	   1.0 GiB
+### references
+/nix/store/0kkqz4afz9b0pj5m38yc2i4ckf4gijh8-noto-fonts-cjk-sans-2.004
+/nix/store/h4wfwic161kxrr74jlzla5lsm28hgary-glibc-2.44-25
+/nix/store/10dxp0qxqxxsyiljrh2kp0xqhz6arhcx-bash-5.3p15
+/nix/store/j7qx4s4mr17j1wqgvqdzj33lmrnzb387-gcc-16.2.0-lib
+/nix/store/3rkximc0lgq702845dwk0j5s3dix0gyn-onnxruntime-1.27.1
+/nix/store/81xfxjiw58spk795jgcc7z1diwmy3xmi-freetype-2.14.3
+/nix/store/cvr8yyrrqnjxgd7bs6lwgra4qma7kwl9-libxcb-1.17.0
+/nix/store/vjdqsn0bz2llabfqa746zfgk4kmswba5-vulkan-loader-1.4.357.0
+/nix/store/znrm90algr0fvnnnp130am1qfg59nl1f-libx11-1.8.13
+/nix/store/dsa4ky2h1m6khl1hf0g1vvl4bvx4hxg8-pipewire-1.6.9
+/nix/store/g5p3gslpl160yagi4bzai5yhpcg0di5l-fontconfig-2.18.3-lib
+/nix/store/li1008zymvj7sz8jkdk9brkslfq9jy8w-wayland-1.26.0
+/nix/store/mj9klbkhzal0vc1aazsajrydkimhc0h2-libglvnd-1.7.0
+/nix/store/nvrv5w6rhc39h8snrsw03nqs679cf7rh-libxkbcommon-1.13.2
+/nix/store/sp7qi6d789jbkbn0mpzna06gbxlm5gzi-libxi-1.8.3
+/nix/store/w8szff2i3dyf21v08j9yvpznfr7518wi-libxrandr-1.5.5
+/nix/store/whxlfzj7z07i69qypz8dbi2d7ziv0xy1-libxcursor-1.2.3
+/nix/store/jhygwshsc6awhisx8nxrjfh89f5b9l3x-iwannaread-0.1.0
+### RUNPATH/NEEDED
+warning: Git tree '/home/user/dev/iwannaread/.claude/worktrees/agent-a5cbd589f998bf7e9' is dirty
+ 0x000000000000001d (RUNPATH)            Library runpath: [/nix/store/dsa4ky2h1m6khl1hf0g1vvl4bvx4hxg8-pipewire-1.6.9/lib:/nix/store/3rkximc0lgq702845dwk0j5s3dix0gyn-onnxruntime-1.27.1/lib:/nix/store/h4wfwic161kxrr74jlzla5lsm28hgary-glibc-2.44-25/lib:/nix/store/j7qx4s4mr17j1wqgvqdzj33lmrnzb387-gcc-16.2.0-lib/lib]
+ 0x0000000000000001 (NEEDED)             Shared library: [libpipewire-0.3.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libonnxruntime.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]
+### the toolchain is not referenced (disallowedReferences)
+0
+
+## NixOS module check
+/nix/store/8fbjigsf9vcmxvd9sagyyva5awai8f2m-iwannaread-nixos-module-check
+
+## AppImage
+size: 452901408 bytes (nix-appimage of the Nix closure)
+
+## Lints
+desktop-file-validate: ok
+✔ Validation was successful.

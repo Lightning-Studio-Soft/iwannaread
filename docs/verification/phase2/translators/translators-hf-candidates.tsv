@@ -1,0 +1,15 @@
+repo	revision	created	license	base_model	gated
+google/gemma-4-12B-it	707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7	2026-05-23T01:17:15.000Z	apache-2.0	["google/gemma-4-12B"]	false
+google/translategemma-12b-it	d1b225e1caa17f1ddc7e62065d8637d0923f34e2	2026-01-12T16:11:57.000Z	gemma	-	manual
+mradermacher/shisa-v2.1-unphi4-14b-GGUF	3f3044899c094d10d71e4a2c51c85c77cd330633	2025-12-09T10:22:40.000Z	mit	shisa-ai/shisa-v2.1-unphi4-14b	false
+Qwen/Qwen3.5-9B	c202236235762e1c871ad0ccb60c8ee5ba337b9a	2026-02-27T12:58:26.000Z	apache-2.0	["Qwen/Qwen3.5-9B-Base"]	false
+shisa-ai/shisa-de-1	255830ef5ac79b55446cafbc6ea276cfe68a6c60	2026-09-21T18:20:18.000Z	apache-2.0	google/gemma-4-26B-A4B-it	false
+shisa-ai/shisa-de-2	fd9f487763b4d5b7dc4c719f2704290330a65d62	2026-10-07T15:44:36.000Z	apache-2.0	google/gemma-4-26B-A4B-it	false
+shisa-ai/shisa-v2.1-qwen3-8b	0b0fe7c76dac910510ccd04fc807fdbdbc2fc16e	2025-11-20T11:06:31.000Z	apache-2.0	["Qwen/Qwen3-8B"]	false
+shisa-ai/shisa-v2.1-unphi4-14b	fb2ae1891b6296fc2ecb4c2399912ef2caed4719	2025-11-10T14:43:15.000Z	mit	["unsloth/phi-4"]	false
+sugoitoolkit/Sugoi-14B-Ultra-GGUF	d8dd836bf519a604530779cbf5ce13ffb35c3eeb	2025-08-19T22:54:35.000Z	apache-2.0	["sugoitoolkit/Sugoi-14B-Ultra-HF"]	false
+tencent/Hy-MT2-7B-GGUF	ab8472660ac61fac25f1af43fac2599d52a8a775	2026-05-20T06:21:31.000Z	apache-2.0	["tencent/Hy-MT2-7B"]	false
+tencent/Hy-MT2-7B	9b0eb4e8f001def3e5ff6469a0ac96fdb39ec223	2026-05-11T14:56:58.000Z	apache-2.0	-	false
+unsloth/gemma-4-12b-it-GGUF	fc034cfff751157913579611efad8462ac1be606	2026-05-29T11:25:59.000Z	apache-2.0	google/gemma-4-12B-it	false
+unsloth/Hy-MT2-7B-GGUF	818a655121a71debd854df6ae252f94380e28d61	2026-05-29T07:51:02.000Z	apache-2.0	["tencent/Hy-MT2-7B"]	false
+unsloth/Qwen3.5-9B-GGUF	3885219b6810b007914f3a7950a8d1b469d598a5	2026-02-28T14:04:29.000Z	apache-2.0	["Qwen/Qwen3.5-9B"]	false

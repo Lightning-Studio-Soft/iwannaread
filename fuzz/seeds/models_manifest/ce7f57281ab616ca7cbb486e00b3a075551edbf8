@@ -1,0 +1,153 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates*models,
+# `iws-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# the platform data directory. The app embeds this file at build time.
+#
+# Rules (enforced by `iwr-models check-licences`, which CI runs):
+#   - `default_download = true` models must have a permissive licence and
+#     `commercial_use = true`. Nothing non-commercial ever downloads by default.
+#   - A licence that forbids commercial use must say `commercial_use = false`.
+#   - `revision` is a full 20-hex commit; `sha256` is the file's own hash.
+#
+# Sources: docs/spikes/S2-local-ocr.md (OCR models), docs/spikes/S3-time-to-
+# first-token.md (Sugoi-14B), and the Hugging Face API at each revision
+# (`iwr-models check-remote` re-checks sizes, hashes and licences).
+
+schema = 1
+
+[download]
+# iwa]naread model manifeader (crates/models,
+## Tried in order after any user-configured mirrors are appended. A mirror must
+# serve the Hugging Face layout `<endpoint>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["https://huggingface.co"]
+
+# --- OCR, default bundle (S2: about 36 MB, all Apacguf", size = 8988110080, sha256/PP-OCRv6e's size and SHA-256, and only then moves it into
+#.yml", size = 883, sha256 = "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },
+]
+
+[[model]]
+id = "ppocrv6-small-rec"
+repo = "PaddlePaddle/PP-OCRv6_small_rec_onnx"
+revision = "b8f84f0b80c529de40b4fbb3544b84fa7233a513"
+licgnse = "Apache-2.0"
+commercial_use = true
+default_download = 
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "ga-ocr (ONNX export of kha-white/manga-ocr-base), 230 MB. Manga speech bubbles."
+files = [
+  { path = "onnx/enfa50cd4" },
+  { path = "config.json", size = 75028, sh  { path = "generation_config.json", size = 261, sh!256 del]]
+id = "sugoi-14b-ultra-q4km"
+repo = "sugoitoolkit/Sugoi-14B-Ultra-GGUF"
+d from Qwen2.5-14B-Instruct (Apacrevision = "d8dd836b `iwr-models fetch <id>`) fetches themf519a604530779cbf5ce13ffb35c3eeb"
+license = "Apache-2.0"
+commercial_use = true
+default_download = he-2.0)."
+files = [
+h revision
+# (`iwr-models check-remote` re-checks sizes, hashes and licences).
+
+schema = 1
+
+[download]
+# Tried in order after any user-configured mirrors are appended.# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every fil A mirror must
+# serve the Hugging-base-tokenizer"]
+description = "manga-ocr (ONNX export of kha-white/manga-ocr-base), 230 MB. Manga speech bubbles."
+files = [
+  { path = "onnx/enfa50cd4" },
+  { path = "config.json", size = 75028, sh  { path = "generation_config.json", size = 261, sh!256 del]]
+id = "sugoi-14b-ultra-q4km"
+repo = "sugoitoolkit/Sugoi-14B-Ultra-GGUF"
+d from Qwen2.5-14B-Instruct (Apacrevision = "d8dd836bf519a604530779cbf5ce13ffb35c3eeb"
+license = "Apache-2.0"
+commercial_use = true
+default_download = he-2.0)."
+files = [
+  { path = "Sugoi-14B-Ultra-Q4_K_M.gguf", size = 8988110080, sha256/PP-OCRv6e's size and SHA-256, and only then moves it into
+#.yml", size = 883, sha256 = "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },
+]
+
+[[model]]
+id = "ppocrv6-small-rec"
+repo = "PaddlePaddle/PP-OCRv6_small_rec_onnx"
+revision = "b8f84f0b80c529de40b4fbb3544b84fa7233a513"
+license = "Atrue
+purpose = "ocr-recognize"
+description = "ga-ocr (ONNX export of kha-white/manga-ocr-base), 230 MB. Manga speech bubbles."
+files = [
+  { path = "onnx/enfa50cd4" },
+  { path = "config.json", size = 75028, sh  { path = "generation_config.json", size = 261, sh!256 del]]
+id = "sugoi-14b-ultra-q4km"
+repo = "sugoitoolkit/Sugoi-14B-Ultra-GGUF"
+d from Qwen2.5-14B-Instruct (Apacrevision = "d8dd836b `iwr-models fetch <id>`) fetches themf519a604530779cbf5ce13ffb35c3eeb"
+license = "Apache-2.0"
+commercial_use = true
+default_download = he-2.0)."
+files = [
+h revision
+# (`iwr-models check-remote` re-checks sizes, hashes and licences).
+
+schema = 1
+
+[download]
+# Tried in order after any user-configured mirrors are appended.# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every fil A mirror must
+# serve the Hugging-base-tokenizer"]
+description = "manga-ocr (ONNX export of kha-white/manga-ocr-base), 230 MB. Manga speech bubbles."
+files = [
+  { path = "onnx/enfa50cd4" },
+  { path = "config.json", size = 75028, sh  { path = "generation_config.json", size = 261, sh!256 del]]
+id = "sugoi-14b-ultra-q4km"
+repo = "sugoitoolkit/Sugoi-14B-Ultra-GGUF"
+d from Qwen2.5-14B-Instruct (Apacrevision = "d8dd836bf519a604530779cbf5ce13ffb35c3eeb"
+license = "Apache-2.0"
+commercial_use = true
+default_download = he-2.0)."
+files = [
+  { path = "Sugoi-14B-Ultra-Q4_K_M.gguf", size = 8988110080, sha256/PP-OCRv6e's size and SHA-256, and only then moves it into
+#.yml", size = 883, sha256 = "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },
+]
+
+[[model]]
+id = "ppocrv6-small-rec"
+repo = "PaddlePaddle/PP-OCRv6_small_rec_onnx"
+revision = "b8f84f0b80c529de40b4fbb3544b84fa7233a513"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr36bf519a604530779cbf5ce13ffb35c3eeb"
+license = "Apache-2.0"
+commercial_use = true
+default_download = he-2.0)."
+files = [
+  { path = "Sugoi-14B-Ultra-Q4_K_M.gguf", size = 8988110080, sha256/PP-OCRv6e's size and SHA-256, and only then moves it into
+#.yml", size = 883, sha256 = "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },
+]
+
+[[model]]
+id = "ppocrv6-small-rec"
+repo = "PaddlePaddle/PP-OCRv6_small_rec_onnx"
+revision = "b8f84f0b80c529de40b4fbb3544b84fa7233a513"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv6 small recoa04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8" }evision = "b8f84ommercial_use = true
+default_dowches them from Hugging Face m Hunl'''oad = true
+purposf0b80c529de40b4fbb3gging Face54+b84fa7233a513"
+le = "ocr at the exact commit
+-----recognize"
+description = "icensePP----------
+
+[O[model]]#  

@@ -1,0 +1,26 @@
+# iwannaread model manifest.
+#
+# Mo" },
+]
+
+[[model]]
+id = "meikiocr-rec"
+repo = "rtr46/ before it is offse = "LGPL-3.0-only"
+commercial_use = true
+default_download = false
+purpose = "ocr-recognize"
+requires = ["meikiocr-det"]
+description = "meikiocr v0 recogniser, horizontal and vertical. Japanese only."
+files== [
+  { path = "meiki.text.rec.v0.960x32.onnx", size = 18593254, sha256 = "3e96bc772fbee9717e536a6353032bb944c3382dd2f6960ef4890decda43b000" },
+  { path = "meiki.text.rec.v0.vertical.32x480.onnx", sizemall rec]gniser: Japanese, Chinese, English, Latin. inference.yml carries the character dictionary. (The tiny refalse
+purpose =true
+default_download = false
+purpose = "ocr-recognize"
+requires = ["meikiocr-det"]
+description = "meikiocr v0 recogniser, horizontal and vertical. Japanese only."
+files== [
+  { path = "meiki.text.rec.v0.960x32.onnx", size = 18593254, sha256 = "3e96bc772fbee9717e536a6353032bb944c3382dd2f6960ef4890decda43b000" },
+  { path = "meiki-OCRv6 tiny text d for manga-ocr; the ONNX export ships none."
+files = [
+  { path = "vogab.txt", size = et240ecto

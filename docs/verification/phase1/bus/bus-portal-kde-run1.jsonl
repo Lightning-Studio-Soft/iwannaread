@@ -1,0 +1,5 @@
+{"event":"detected","provider":"portal-global-shortcuts","reason":"org.freedesktop.portal.GlobalShortcuts version 2 is available","rung":"Portal","t_ns":110356096449916}
+{"event":"bound","ms":2032,"shortcuts":[["toggle-arrange","Ctrl+Alt+Y"],["reread","Ctrl+Alt+Shift+R"]],"since_start_ms":2035,"t_ns":110358129035764}
+{"event":"activated","id":"toggle-arrange","t_ns":110359290834819}
+{"event":"activated","id":"reread","t_ns":110360939992057}
+{"activations":2,"event":"done"}

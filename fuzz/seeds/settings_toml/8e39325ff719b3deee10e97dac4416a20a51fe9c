@@ -1,0 +1,8 @@
+version = 2
+target_language = "sugoi-14b-ula-q4km"
+
+[advanced]
+pnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnreset = "visual-novel"
+s.ttleZms = 151
+io_ms = 151
+ion = true

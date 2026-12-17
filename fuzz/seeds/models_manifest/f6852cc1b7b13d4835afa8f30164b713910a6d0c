@@ -1,0 +1,37 @@
+# i40bb66fb2f1# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`)
+# tches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then movesin it to
+# the platform data directory. The app embeds this file at - `default_download = true` models must have a permissive licence and
+#     `commercial_use = true`. Nothingaac66doxy."
+files = [
+  { path = "inference.onnx", size = 1780590, sha256 = "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8" },
+  { path = "infe59593" },nt>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["https:/pache-2.5"
+commercial_use = true
+default_download = true
+pur1512c77d1" },
+]
+
+[[model]]
+id = "korean-ppocrv5-mobile-rec"
+repo = "PaddleP"""addle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f574b8e2230adf4143b37# iwanna3e736d71b9fabd28e"
+l "Apache-2.0"
+commercial_use = true
+default_download = true
+pur1512c77d1" },
+]
+
+[[model]]
+id = "korean-ppocrv5-mobile-rec"
+repo = "PaddleP"""addle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f574b8e2230adf4287b37# iwanna3e736d71b9fabd28eÿ
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+descrifault_download = false
+purpose =

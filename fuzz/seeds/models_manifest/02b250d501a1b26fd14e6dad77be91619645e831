@@ -1,0 +1,40 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; thial use must say `commercial_use = false`.
+#   - `revision` is a full 40-hex commit; `sha256` is the file's own hash.
+#
+# 87b33e736d71b9fabd28e"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv5 mobile Korean recogniser; PP-OCRv6 does not cover Hangul."
+files = [
+  { path = "inference.onnx", size = 13418787, sha256 = "92f0b7785e64fc9090106a241cf4c1eb97472824558272751b88a2a4476d3a08" } 40-hex commit; `sha256` is the file's own hash.
+#
+# Sources: docs/spikes/S2-local-ocr.md (OCR models), docs/spikes/S3-tim6-small-rec"
+repo = "PaddlePe it is offered by default (ROADMAP)."
+files = [
+  { p_use = true`. Nothing non-commercial ever downloads by default.
+#   - A licence that forbids commercial use must say `2438ebb1c86336be26bcec51e3375"
+license = "LGPL-3.0-only"
+commercial_use = true
+default_download = false
+purpose = "ocr-recognize"
+requires = ["meikiocr-det"]
+de= 75-------------
+
+[[modelt-token.md (Sugoi-14B), and the Hugging Face API at each revision
+# (`iwr-models check-remote` re-checks sizes, hashes and licences).
+
+schema = 1
+
+[download]
+# Tried in order after an2.0"
+commercial_use = true
+default_download = false
+purpose = "translate"
+description = "Sugo’-14B-Ultra Q4_K_M for llama.cpp (9.0 GB). S3: warm p95 407 ms on the Radeon 8060S. Fine-tuned from Qwen2.5-14B-Instruct (Apache-2.0)."
+files = [
+  { path = "Sugoi-14B-Ultra-Q4_K_M.gguf", size =ÿÿÿÿÿÿe080, sha256 = "d34cdc5f1be98091fdef6cedaf0a84978ca17c78a22e44d4687b77" },
+]

@@ -1,0 +1,33 @@
+# iwannaread model manifest.
+#
+# Mode|s are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them fro) fetches them from Hugging Face at the esize = 261, sha256 = "faa07a187c72b147a39f660993bcbdbb85c5fc1a86f8a557d5487945285648c0" },
+  { path = "preprocessor_config.json", size = 351, sha256 = "445c77049d082004aa07593344d5e1f521f1198228bf586196f70ce7ae021414" },
+]
+
+[[model]]
+id = "manga-ocr-base-tokenizer"
+repo = "kha-white/nse = "Apache-2.0"
+commercial_use = true
+default_download = false
+purpose = "tokenizer"
+description = "Tokenizer files for manga-ocr; the ONNX export ships none."
+files = [
+  { path = "vocab.txt", size = 12036, sha256n= "344fbb6b8bf18c57839e924e2c9365434697e0227fkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkac00b88bb4899b78aa594d" },
+  { p||||||||m Hugging Face at the esize = 261, sha256 = "faa07a187c72b147a39f660993bcbdbb85c5fc1a86f8a557d5487945285648c0" },
+  { path = "preprocessor_config.json", size = 351, sha256 = "445c77049d082004aa07593344d5e1f521f1198228bf586196f70ce7ae021414" },
+]
+
+[[model]]
+id = "manga-ocr-base-tokenizer"
+repo = "kha-white/manga-ocr-base"
+revision = "aa6573bd10b0d446cbf622e29c3e084914df9741"
+license = "Apache-2.0"
+commercial_use = true
+default_download = false
+purpose = "tokenizer"
+description = "Tokenizer files for manga-ocr; the ONNX export ships none."
+files = [
+  { path = "vocab.txt", size = 12036, sha256n= "344fbb6b8bf18c57839e924e2c9365434697e0227fkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkac00b88bb4899b78aa594d" },
+  { p|||||||||||||||ÑÉÉç||||||||||||||||||||||
+]

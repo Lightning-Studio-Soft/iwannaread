@@ -1,0 +1,67 @@
+{
+  "id": 8,
+  "type": "floating_con",
+  "orientation": "none",
+  "percent": 1.0,
+  "urgent": false,
+  "marks": [],
+  "focused": true,
+  "layout": "none",
+  "border": "normal",
+  "current_border_width": 2,
+  "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 800,
+    "height": 1280
+  },
+  "deco_rect": {
+    "x": 0,
+    "y": 0,
+    "width": 0,
+    "height": 0
+  },
+  "window_rect": {
+    "x": 0,
+    "y": 0,
+    "width": 800,
+    "height": 1280
+  },
+  "geometry": {
+    "x": 0,
+    "y": 0,
+    "width": 500,
+    "height": 300
+  },
+  "name": "iwr-game-x11",
+  "window": 6291456,
+  "nodes": [],
+  "floating_nodes": [],
+  "focus": [],
+  "fullscreen_mode": 1,
+  "sticky": false,
+  "floating": "user_on",
+  "scratchpad_state": "none",
+  "pid": 38170,
+  "app_id": null,
+  "foreign_toplevel_identifier": "856d80eb1028ac0344903260a1fd1d03",
+  "visible": true,
+  "max_render_time": 0,
+  "allow_tearing": false,
+  "shell": "xwayland",
+  "inhibit_idle": false,
+  "sandbox_engine": null,
+  "sandbox_app_id": null,
+  "sandbox_instance_id": null,
+  "tag": null,
+  "idle_inhibitors": {
+    "user": "none",
+    "application": "none"
+  },
+  "window_properties": {
+    "class": "iwr-game",
+    "instance": "iwr-game",
+    "title": "iwr-game-x11",
+    "transient_for": null
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "refs": "eval/mt/vn-lines-v1.jsonl",
+  "hyps": "docs/verification/phase2/translators/translators-screen-qwen37-flash.jsonl",
+  "scored": 10,
+  "reference_lines": 300,
+  "missing": 290,
+  "missing_policy": "skipped",
+  "chrf_name": "chrF2",
+  "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|impl:mt-eval-0.1.0 (sacreBLEU-2.6.0-compatible)",
+  "chrf": 47.559213635100136,
+  "chrf_pp_name": "chrF2++",
+  "chrf_pp_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|impl:mt-eval-0.1.0 (sacreBLEU-2.6.0-compatible)",
+  "chrf_pp": 47.67751073718249,
+  "by_register": {
+    "casual": {
+      "n": 9,
+      "chrf": 45.74251062823619,
+      "chrf_pp": 46.33910871257651
+    },
+    "narration": {
+      "n": 1,
+      "chrf": 63.22540751232878,
+      "chrf_pp": 59.24851665428373
+    }
+  },
+  "by_honorific": {
+    "no-honorific": {
+      "n": 10,
+      "chrf": 47.559213635100136,
+      "chrf_pp": 47.67751073718249
+    }
+  },
+  "by_scene": {
+    "s01": {
+      "n": 10,
+      "chrf": 47.559213635100136,
+      "chrf_pp": 47.67751073718249
+    }
+  }
+}

@@ -1,0 +1,15 @@
+# iwannaread model manifest.
+#
+#$ Models are never bundled with the app; theUdownloader (crates/models,
+# wannaread mode157f7a047095ffb943ba81512c77d1" },
+]
+
+[[model]]
+sh = "korean-ppocrv5-mobile-rec"
+repo = """"dlePaddle/korean_PP-AAAAAAAAAAAAAAAOCRv5_mobile_rec_onnx"
+revision = "5c6f57b8e2230adf4287b33e736d71b9fabd28e"
+license = "Aÿÿÿðpache-2.0
+meorc"mcial_use = true
+default_downloadtrue
+purpose = "ocr-recognize"
+description = "PP-OCRv5 mobile bundled whit the ñare nevm f

@@ -1,0 +1,27 @@
+pid 1049855 (dbus-daemon): DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus 
+  WARN: the live bus address is in its environment (no connection to it above)
+pid 1049866 (Xvfb): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-NdC5U22qwy,guid=9f70c3a35bf1b3ca87c9b0f96ac83bb2 
+pid 1050112 (.cosmic-comp-wr): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-NdC5U22qwy,guid=9f70c3a35bf1b3ca87c9b0f96ac83bb2 
+      1   ok   -> /tmp/dbus-NdC5U22qwy
+      1   ok   -> @/tmp/.X11-unix/X142
+pid 1050824 (iwr-stimulus): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-NdC5U22qwy,guid=9f70c3a35bf1b3ca87c9b0f96ac83bb2 
+      1   ok   -> /tmp/claude-1000/iwr-rt142/wayland-1
+      1   ok   -> /tmp/dbus-NdC5U22qwy
+pid 1053368 (pipewire): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-NdC5U22qwy,guid=9f70c3a35bf1b3ca87c9b0f96ac83bb2 
+      6   ok   -> /tmp/dbus-NdC5U22qwy
+pid 1053372 (wireplumber): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-NdC5U22qwy,guid=9f70c3a35bf1b3ca87c9b0f96ac83bb2 
+      1   ok   -> /tmp/claude-1000/iwr-rt142/pipewire-0-manager
+      1   ok   -> /tmp/dbus-NdC5U22qwy
+pid 1053373 (.xdg-permission): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-NdC5U22qwy,guid=9f70c3a35bf1b3ca87c9b0f96ac83bb2 
+      1   ok   -> /tmp/dbus-NdC5U22qwy
+pid 1053390 (bwrap): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-NdC5U22qwy,guid=9f70c3a35bf1b3ca87c9b0f96ac83bb2 
+pid 1053394 (.xdg-desktop-po): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-NdC5U22qwy,guid=9f70c3a35bf1b3ca87c9b0f96ac83bb2 
+      1   ok   -> /tmp/claude-1000/iwr-rt142/pipewire-0
+      1   ok   -> /tmp/claude-1000/iwr-rt142/wayland-1
+      3   ok   -> /tmp/dbus-NdC5U22qwy
+pid 1053650 (.xdg-desktop-po): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-NdC5U22qwy,guid=9f70c3a35bf1b3ca87c9b0f96ac83bb2 
+      1   ok   -> /tmp/claude-1000/iwr-rt142/pipewire-0
+      1   ok   -> /tmp/dbus-NdC5U22qwy
+pid 1054059 (iwr-portal-wind): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-NdC5U22qwy,guid=9f70c3a35bf1b3ca87c9b0f96ac83bb2 
+      1   ok   -> /tmp/dbus-NdC5U22qwy
+audit: PASS (no connection to the live session bus, system bus or any other outside socket; no login session named); WARN live bus address inherited by: dbus-daemon

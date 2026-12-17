@@ -1,0 +1,6 @@
+verst_lan= "Alt+ShiftA+"
+
+[engine]
+kindve = "lra-q4km"
+motion = true
+tion = true

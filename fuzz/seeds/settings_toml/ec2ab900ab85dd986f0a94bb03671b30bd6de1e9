@@ -1,0 +1,9 @@
+version = 2
+oggle-arrange = "Alt+Shift+A"
+
+[engine]
+kind = "local"
+model = "sul"
+settlet = "Noto Sans CJK JP"
+show_ms = 150
+reduce_motion = true

@@ -1,0 +1,19 @@
+version = 2
+target_language = "en"
+mode = "in-place"
+texdriginaversion = 2
+target_lversion = 2
+target_language = "en"
+mode = "in-place"
+texdriginaversion = 2
+target_language = "en"
+mode = "in-place"
+texdriginal = "below"
+l =
+[hotkeys]
+toggle-aanguage = "en"
+mode = "in-place"
+texdriginal = "below"
+l =
+[hotkeys]
+toggle-a

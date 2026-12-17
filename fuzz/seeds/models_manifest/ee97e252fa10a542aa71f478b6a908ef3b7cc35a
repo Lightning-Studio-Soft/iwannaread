@@ -1,0 +1,13 @@
+# iwannaread modeema = 1
+
+[download]
+# Tried i#s,
+# `iwr-models fetch <id>`) fetches them from Huggiiwannaread modiel fnamest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then eoves it dle/PP-OCRv6_tiny_det_onnx"
+revision(= "2ba1ue
+default_d517356, sha256 = "193bab7a04fca699a6c82e6abb5# iwannaread model manifest.
+#
+#  Model { s arpath e

@@ -1,0 +1,64 @@
+mode: NATIVE
+tag: gnome
+env WAYLAND_DISPLAY: wayland-gnome
+env XDG_RUNTIME_DIR: /tmp/claude-1000/iwr-rt138
+env FLATPAK_ID: <unset>
+globals.count: 40
+global: gtk_shell1 v7 (name 10)
+global: wl_compositor v6 (name 1)
+global: wl_data_device_manager v3 (name 5)
+global: wl_fixes v1 (name 40)
+global: wl_output v4 (name 3)
+global: wl_seat v10 (name 16)
+global: wl_shm v2 (name 2)
+global: wl_subcompositor v1 (name 8)
+global: wp_color_manager_v1 v2 (name 32)
+global: wp_color_representation_manager_v1 v1 (name 39)
+global: wp_commit_timing_manager_v1 v1 (name 36)
+global: wp_cursor_shape_manager_v1 v2 (name 38)
+global: wp_drm_lease_device_v1 v1 (name 35)
+global: wp_fifo_manager_v1 v1 (name 37)
+global: wp_fractional_scale_manager_v1 v1 (name 12)
+global: wp_linux_drm_syncobj_manager_v1 v1 (name 30)
+global: wp_pointer_warp_v1 v1 (name 15)
+global: wp_presentation v2 (name 27)
+global: wp_single_pixel_buffer_manager_v1 v1 (name 24)
+global: wp_viewporter v1 (name 11)
+global: xdg_activation_v1 v1 (name 28)
+global: xdg_system_bell_v1 v1 (name 33)
+global: xdg_toplevel_drag_manager_v1 v1 (name 6)
+global: xdg_toplevel_tag_manager_v1 v1 (name 34)
+global: xdg_wm_base v7 (name 9)
+global: xdg_wm_dialog_v1 v1 (name 31)
+global: zwp_idle_inhibit_manager_v1 v1 (name 29)
+global: zwp_keyboard_shortcuts_inhibit_manager_v1 v1 (name 25)
+global: zwp_linux_dmabuf_v1 v5 (name 23)
+global: zwp_pointer_constraints_v1 v1 (name 18)
+global: zwp_pointer_gestures_v1 v3 (name 13)
+global: zwp_primary_selection_device_manager_v1 v1 (name 7)
+global: zwp_relative_pointer_manager_v1 v1 (name 17)
+global: zwp_tablet_manager_v2 v2 (name 14)
+global: zwp_text_input_manager_v3 v2 (name 26)
+global: zxdg_exporter_v1 v1 (name 21)
+global: zxdg_exporter_v2 v1 (name 19)
+global: zxdg_importer_v1 v1 (name 22)
+global: zxdg_importer_v2 v1 (name 20)
+global: zxdg_output_manager_v1 v3 (name 4)
+watch: zwlr_layer_shell_v1 = no
+watch: ext_image_copy_capture_manager_v1 = no
+watch: ext_output_image_capture_source_manager_v1 = no
+watch: ext_foreign_toplevel_image_capture_source_manager_v1 = no
+watch: ext_foreign_toplevel_list_v1 = no
+watch: zwlr_screencopy_manager_v1 = no
+watch: zwlr_foreign_toplevel_manager_v1 = no
+watch: wp_security_context_manager_v1 = no
+watch: zxdg_output_manager_v1 = yes v3
+watch: xdg_wm_base = yes v7
+output: name=Some("Meta-0") mode=Some((1280, 800)) scale=1
+toplevels.count: 0
+surface.kind: xdg_toplevel fallback
+surface.drawn: yes configured=960x260
+capture.output: unavailable (manager or output source hidden)
+capture.toplevel: unavailable (manager or toplevel source hidden)
+holding for 2s
+result: ok

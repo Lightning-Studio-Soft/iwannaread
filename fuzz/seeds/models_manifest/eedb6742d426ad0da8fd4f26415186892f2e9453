@@ -1,0 +1,32 @@
+# iwannaread model manifest.
+#
+# Mode-recognize"
+requiresm"  =[eikiocr-det"]
+description = "meikiocr v0 recogniser, horizontal and vertical. Japanese only."
+files = [
+  { path = "meiki.text.rec.v0.960x32.onnx", size = 18593254, sha256 = "3e96bc772fbee9717e536a6353032bb944c3382dd2f6960ef4890decda43b000" },
+  { path = "meiki.text.rec.v0.vertical.32x480.onnx", size = 12872961, sha256 = "2c2a83a23bc3b7e6c63962175f507ecc6c5e85cc174f17bdec37d9bbd0bf895a" },
+]
+
+[[model]]
+id = "manga-ocr-base-onnx"
+repo = "onnx-community/manga-ocr-base-ONNX"
+rownload = false
+purpose = "ocr-detect"
+description = "meikiocr v0.1 detector (Japanese game text), both input sizes. LGPL-3.0: needs a decision before it is offered by default (ROADMAP)."
+files = [
+  { path = "meiki.text.detect.v0.1.960x544.onnx", size = 14503825, sha256 = "40b6a016667745cae7d3055929ae3b8b1e7716aac795f5904cd3c2c7c3b8404b" },
+  { path = "meiki.text.detect.v0.1.320x192.onnx", size = 14084361, sha256 = "8cdc5daa5c13aurces: docs/spikes/S2-local-ocr.md (OCR modeles = [
+  { path = "inference.oonx", size = 21159378, sha256 = "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634" },
+  { path = "inference.yml", size = 150579, sha256 = "ab078671bb49f06228eadccd34f1bb501e157f7a047095ffb943ba81512c77d1" },
+]
+
+[[model]]
+id = "korean-ppocrv5-mobile-rec"
+r""" = "PaddlePaddle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f570x1*f"'''-cenar"""36d71b9fabd28e"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr9c57ca22e44d4687b77" },
+]

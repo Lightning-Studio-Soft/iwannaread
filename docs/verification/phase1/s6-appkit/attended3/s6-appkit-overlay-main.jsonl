@@ -1,0 +1,222 @@
+{"ev":"ignores","px":943.0,"py":696.0,"set_ms":0.009033203125,"source":"start","t":1791553267282.573,"tag":"main","tm":0.100542,"value":true}
+{"ev":"ready","frontmost_before_show":37279,"panel_defaults":{"becomes_key_only_if_needed":false,"collection":0,"floating_panel":false,"has_shadow":true,"hides_on_deactivate":false,"ignores_mouse_events":false,"level":0,"opaque":true,"sharing_type":1},"screens":[{"backing_scale":2.0,"display_id":1,"frame":[0.0,0.0,1710.0,1107.0],"frame_appkit":[0.0,0.0,1710.0,1107.0],"index":0,"max_fps":60,"name":"Built-in Retina Display","pixels":[3420.0,2214.0],"safe_area_insets":{"bottom":0.0,"left":0.0,"right":0.0,"top":33.0},"visible_frame":[0.0,34.0,1710.0,983.0]}],"state":{"ack":0,"activation_policy":1,"app_active":false,"can_become_key":false,"can_become_main":false,"collection":262481,"content":"DrawRect","counts":{"key_down":0,"mouse_down_main":0,"mouse_down_proxy":0,"toggles":1,"window_mouse_down":0},"frame":[0.0,0.0,1710.0,1107.0],"frontmost_pid":37279,"grip":[823.0,699.0,64.0,16.0],"has_shadow":false,"hides_on_deactivate":false,"ignoring":true,"is_key":false,"is_main":false,"is_visible":true,"key_on_demand":false,"level":1000,"mode":"Reading","occlusion_visible":false,"on_active_space":true,"opaque":false,"panel":[495.0,693.0,720.0,120.0],"pid":37312,"proxy":null,"region":[],"region_kind":"Empty","screen":[0.0,0.0,1710.0,1107.0],"screen_scale":2.0,"sharing_type":1,"strategy":"toggle-poll","style_mask":128,"tag":"main","window_number":2164,"window_scale":2.0},"t":1791553267284.169,"tag":"main","tm":1.696042}
+{"ev":"cmd","line":"id 1","t":1791553269445.558,"tag":"main","tm":2163.088083}
+{"ev":"cmd","line":"strategy toggle-poll","t":1791553269445.581,"tag":"main","tm":2163.107708}
+{"ev":"cmd","line":"region grip","t":1791553269445.678,"tag":"main","tm":2163.205708}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.083984375,"source":"cmd","t":1791553269445.781,"tag":"main","tm":2163.308625,"value":true}
+{"ev":"ignores","px":854.0,"py":707.0,"set_ms":0.113037109375,"source":"poll","t":1791553269781.101,"tag":"main","tm":2498.628333,"value":false}
+{"ev":"window_mouse_down","role":0,"t":1791553269891.743,"tag":"main","tm":2609.2715000000003,"x":855.0,"y":707.0}
+{"ev":"mouse_down","in_grip":true,"in_panel":true,"mode":"Reading","strategy":"toggle-poll","t":1791553269893.81,"tag":"main","tm":2611.337417,"window":"main","x":855.0,"y":707.0}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553269920.017,"tag":"main","tm":2637.544542,"window":"main","x":855.0,"y":707.0}
+{"ev":"ignores","px":614.0,"py":733.0,"set_ms":0.1240234375,"source":"poll","t":1791553270316.843,"tag":"main","tm":3034.3689170000002,"value":true}
+{"ev":"cmd","line":"id 2","t":1791553271334.82,"tag":"main","tm":4052.3444580000005}
+{"ev":"cmd","line":"strategy toggle-monitor","t":1791553271334.831,"tag":"main","tm":4052.354125}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.0419921875,"source":"cmd","t":1791553271334.877,"tag":"main","tm":4052.4007500000002,"value":true}
+{"ev":"cmd","line":"region grip","t":1791553271334.902,"tag":"main","tm":4052.425625}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.007080078125,"source":"cmd","t":1791553271334.913,"tag":"main","tm":4052.4361249999997,"value":true}
+{"ev":"ignores","px":854.0,"py":707.0,"set_ms":0.090087890625,"source":"global_monitor","t":1791553271654.762,"tag":"main","tm":4372.286542000001,"value":false}
+{"ev":"window_mouse_down","role":0,"t":1791553271758.273,"tag":"main","tm":4475.797292,"x":855.0,"y":707.0}
+{"ev":"mouse_down","in_grip":true,"in_panel":true,"mode":"Reading","strategy":"toggle-monitor","t":1791553271759.632,"tag":"main","tm":4477.155208,"window":"main","x":855.0,"y":707.0}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553271793.479,"tag":"main","tm":4511.004083,"window":"main","x":855.0,"y":707.0}
+{"ev":"ignores","px":614.0,"py":733.0,"set_ms":0.058837890625,"source":"global_monitor","t":1791553272166.3699,"tag":"main","tm":4883.89225,"value":true}
+{"ev":"cmd","line":"id 3","t":1791553273195.31,"tag":"main","tm":5912.830583}
+{"ev":"cmd","line":"strategy hittest","t":1791553273195.3262,"tag":"main","tm":5912.845792}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.10107421875,"source":"cmd","t":1791553273195.43,"tag":"main","tm":5912.9505,"value":false}
+{"ev":"cmd","line":"region grip","t":1791553273195.448,"tag":"main","tm":5912.968375}
+{"ev":"window_mouse_down","role":0,"t":1791553273604.2769,"tag":"main","tm":6321.798417,"x":855.0,"y":707.0}
+{"ev":"mouse_down","in_grip":true,"in_panel":true,"mode":"Reading","strategy":"hittest","t":1791553273605.864,"tag":"main","tm":6323.3841250000005,"window":"main","x":855.0,"y":707.0}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553273638.194,"tag":"main","tm":6355.714042,"window":"main","x":855.0,"y":707.0}
+{"ev":"window_mouse_down","role":0,"t":1791553274120.134,"tag":"main","tm":6837.653417,"x":615.0,"y":733.0}
+{"ev":"window_mouse_down","role":0,"t":1791553274634.305,"tag":"main","tm":7351.823208,"x":855.0,"y":633.0}
+{"ev":"cmd","line":"id 4","t":1791553275025.085,"tag":"main","tm":7742.602792}
+{"ev":"cmd","line":"strategy alpha","t":1791553275025.095,"tag":"main","tm":7742.612042}
+{"ev":"cmd","line":"region grip","t":1791553275025.137,"tag":"main","tm":7742.6534169999995}
+{"ev":"window_mouse_down","role":0,"t":1791553275451.709,"tag":"main","tm":8169.227917,"x":855.0,"y":707.0}
+{"ev":"mouse_down","in_grip":true,"in_panel":true,"mode":"Reading","strategy":"alpha","t":1791553275453.5051,"tag":"main","tm":8171.022292,"window":"main","x":855.0,"y":707.0}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553275486.918,"tag":"main","tm":8204.435583,"window":"main","x":855.0,"y":707.0}
+{"ev":"window_mouse_down","role":0,"t":1791553275968.592,"tag":"main","tm":8686.108666999999,"x":615.0,"y":733.0}
+{"ev":"mouse_down","in_grip":false,"in_panel":true,"mode":"Reading","strategy":"alpha","t":1791553275969.34,"tag":"main","tm":8686.856,"window":"main","x":615.0,"y":733.0}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553276003.613,"tag":"main","tm":8721.128833,"window":"main","x":615.0,"y":733.0}
+{"ev":"window_mouse_down","role":0,"t":1791553276477.97,"tag":"main","tm":9195.485917,"x":855.0,"y":633.0}
+{"ev":"mouse_down","in_grip":false,"in_panel":false,"mode":"Reading","strategy":"alpha","t":1791553276478.636,"tag":"main","tm":9196.150958,"window":"main","x":855.0,"y":633.0}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553276513.0242,"tag":"main","tm":9230.539833,"window":"main","x":855.0,"y":633.0}
+{"ev":"cmd","line":"id 5","t":1791553276885.59,"tag":"main","tm":9603.104792}
+{"ev":"cmd","line":"strategy proxy","t":1791553276885.6,"tag":"main","tm":9603.114375000001}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.1220703125,"source":"cmd","t":1791553276885.727,"tag":"main","tm":9603.241167,"value":true}
+{"ev":"cmd","line":"region grip","t":1791553276886.951,"tag":"main","tm":9604.464875}
+{"ev":"window_mouse_down","role":1,"t":1791553277305.969,"tag":"main","tm":10023.483750000001,"x":855.0,"y":707.0}
+{"ev":"mouse_down","in_grip":true,"in_panel":true,"mode":"Reading","strategy":"proxy","t":1791553277307.563,"tag":"main","tm":10025.077083,"window":"proxy","x":855.0,"y":707.0}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553277341.674,"tag":"main","tm":10059.18975,"window":"proxy","x":855.0,"y":707.0}
+{"ev":"cmd","line":"id 6","t":1791553278745.1748,"tag":"main","tm":11462.687417}
+{"ev":"cmd","line":"proxy-alpha 0.01","t":1791553278745.188,"tag":"main","tm":11462.699083}
+{"ev":"cmd","line":"strategy proxy","t":1791553278745.231,"tag":"main","tm":11462.742708}
+{"ev":"cmd","line":"region grip","t":1791553278745.4219,"tag":"main","tm":11462.933625}
+{"ev":"window_mouse_down","role":1,"t":1791553279161.63,"tag":"main","tm":11879.142458,"x":855.0,"y":707.0}
+{"ev":"mouse_down","in_grip":true,"in_panel":true,"mode":"Reading","strategy":"proxy","t":1791553279162.944,"tag":"main","tm":11880.455833,"window":"proxy","x":855.0,"y":707.0}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553279191.842,"tag":"main","tm":11909.353792,"window":"proxy","x":855.0,"y":707.0}
+{"ev":"cmd","line":"id 7","t":1791553280065.016,"tag":"main","tm":12782.525749999999}
+{"ev":"cmd","line":"proxy-alpha 0","t":1791553280065.024,"tag":"main","tm":12782.533833000001}
+{"ev":"cmd","line":"id 8","t":1791553280094.843,"tag":"main","tm":12812.352875}
+{"ev":"cmd","line":"strategy toggle-poll","t":1791553280094.854,"tag":"main","tm":12812.363041999999}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.0419921875,"source":"cmd","t":1791553280094.904,"tag":"main","tm":12812.413292000001,"value":true}
+{"ev":"cmd","line":"region grip","t":1791553280095.155,"tag":"main","tm":12812.664}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.006103515625,"source":"cmd","t":1791553280095.166,"tag":"main","tm":12812.675458,"value":true}
+{"ev":"ignores","px":855.0,"py":707.0,"set_ms":0.19482421875,"source":"tracking_moved","t":1791553280548.2632,"tag":"main","tm":13265.773417,"value":false}
+{"ev":"window_mouse_down","role":0,"t":1791553281066.388,"tag":"main","tm":13783.899583,"x":855.0,"y":633.0}
+{"ev":"mouse_down","in_grip":false,"in_panel":false,"mode":"Reading","strategy":"toggle-poll","t":1791553281068.2422,"tag":"main","tm":13785.751417,"window":"main","x":855.0,"y":633.0}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.173095703125,"source":"poll","t":1791553281069.662,"tag":"main","tm":13787.171125,"value":true}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553281091.551,"tag":"main","tm":13809.059917,"window":"main","x":855.0,"y":633.0}
+{"ev":"ignores","px":855.0,"py":707.0,"set_ms":0.129150390625,"source":"poll","t":1791553281581.1301,"tag":"main","tm":14298.639041999999,"value":false}
+{"ev":"window_mouse_down","role":0,"t":1791553282091.6199,"tag":"main","tm":14809.129292,"x":855.0,"y":633.0}
+{"ev":"mouse_down","in_grip":false,"in_panel":false,"mode":"Reading","strategy":"toggle-poll","t":1791553282093.4739,"tag":"main","tm":14810.981667,"window":"main","x":855.0,"y":633.0}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.161865234375,"source":"poll","t":1791553282094.6309,"tag":"main","tm":14812.138333,"value":true}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553282124.943,"tag":"main","tm":14842.451332999999,"window":"main","x":855.0,"y":633.0}
+{"ev":"ignores","px":855.0,"py":707.0,"set_ms":0.18603515625,"source":"poll","t":1791553282605.766,"tag":"main","tm":15323.273792,"value":false}
+{"ev":"window_mouse_down","role":0,"t":1791553283124.929,"tag":"main","tm":15842.437125,"x":855.0,"y":633.0}
+{"ev":"mouse_down","in_grip":false,"in_panel":false,"mode":"Reading","strategy":"toggle-poll","t":1791553283126.799,"tag":"main","tm":15844.305292,"window":"main","x":855.0,"y":633.0}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.166748046875,"source":"poll","t":1791553283128.1829,"tag":"main","tm":15845.689667,"value":true}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553283158.195,"tag":"main","tm":15875.701375,"window":"main","x":855.0,"y":633.0}
+{"ev":"ignores","px":855.0,"py":707.0,"set_ms":0.202392578125,"source":"poll","t":1791553283621.669,"tag":"main","tm":16339.175874999999,"value":false}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.216796875,"source":"poll","t":1791553284141.692,"tag":"main","tm":16859.198125,"value":true}
+{"ev":"ignores","px":855.0,"py":707.0,"set_ms":0.197265625,"source":"poll","t":1791553284677.6682,"tag":"main","tm":17395.173583,"value":false}
+{"ev":"window_mouse_down","role":0,"t":1791553284691.531,"tag":"main","tm":17409.035750000003,"x":855.0,"y":707.0}
+{"ev":"mouse_down","in_grip":true,"in_panel":true,"mode":"Reading","strategy":"toggle-poll","t":1791553284693.1738,"tag":"main","tm":17410.678333,"window":"main","x":855.0,"y":707.0}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553284708.323,"tag":"main","tm":17425.827875,"window":"main","x":855.0,"y":707.0}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.202880859375,"source":"poll","t":1791553285205.781,"tag":"main","tm":17923.286,"value":true}
+{"ev":"window_mouse_down","role":0,"t":1791553285224.864,"tag":"main","tm":17942.369,"x":855.0,"y":633.0}
+{"ev":"mouse_down","in_grip":false,"in_panel":false,"mode":"Reading","strategy":"toggle-poll","t":1791553285226.6519,"tag":"main","tm":17944.155625,"window":"main","x":855.0,"y":633.0}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553285241.504,"tag":"main","tm":17959.008542,"window":"main","x":855.0,"y":633.0}
+{"ev":"ignores","px":855.0,"py":707.0,"set_ms":0.134033203125,"source":"tracking_moved","t":1791553285732.498,"tag":"main","tm":18450.002333,"value":false}
+{"ev":"window_mouse_down","role":0,"t":1791553285742.2769,"tag":"main","tm":18459.781499999997,"x":855.0,"y":707.0}
+{"ev":"mouse_down","in_grip":true,"in_panel":true,"mode":"Reading","strategy":"toggle-poll","t":1791553285743.638,"tag":"main","tm":18461.141583,"window":"main","x":855.0,"y":707.0}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553285766.629,"tag":"main","tm":18484.132375,"window":"main","x":855.0,"y":707.0}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.197998046875,"source":"poll","t":1791553286261.689,"tag":"main","tm":18979.193,"value":true}
+{"ev":"window_mouse_down","role":0,"t":1791553286274.8562,"tag":"main","tm":18992.359792,"x":855.0,"y":633.0}
+{"ev":"mouse_down","in_grip":false,"in_panel":false,"mode":"Reading","strategy":"toggle-poll","t":1791553286276.658,"tag":"main","tm":18994.160792,"window":"main","x":855.0,"y":633.0}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553286292.438,"tag":"main","tm":19009.941542,"window":"main","x":855.0,"y":633.0}
+{"ev":"ignores","px":855.0,"py":707.0,"set_ms":0.2001953125,"source":"poll","t":1791553286789.219,"tag":"main","tm":19506.722125,"value":false}
+{"ev":"window_mouse_down","role":0,"t":1791553286827.404,"tag":"main","tm":19544.906167,"x":855.0,"y":707.0}
+{"ev":"mouse_down","in_grip":true,"in_panel":true,"mode":"Reading","strategy":"toggle-poll","t":1791553286829.122,"tag":"main","tm":19546.624542,"window":"main","x":855.0,"y":707.0}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553286852.629,"tag":"main","tm":19570.130625,"window":"main","x":855.0,"y":707.0}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.224853515625,"source":"poll","t":1791553287349.388,"tag":"main","tm":20066.890958,"value":true}
+{"ev":"ignores","px":855.0,"py":707.0,"set_ms":0.201171875,"source":"poll","t":1791553287909.6912,"tag":"main","tm":20627.193167,"value":false}
+{"ev":"window_mouse_down","role":0,"t":1791553287949.7039,"tag":"main","tm":20667.206083,"x":855.0,"y":707.0}
+{"ev":"mouse_down","in_grip":true,"in_panel":true,"mode":"Reading","strategy":"toggle-poll","t":1791553287951.478,"tag":"main","tm":20668.979375,"window":"main","x":855.0,"y":707.0}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553287974.962,"tag":"main","tm":20692.463,"window":"main","x":855.0,"y":707.0}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.1962890625,"source":"poll","t":1791553288469.216,"tag":"main","tm":21186.718042,"value":true}
+{"ev":"ignores","px":855.0,"py":707.0,"set_ms":0.19921875,"source":"poll","t":1791553289029.351,"tag":"main","tm":21746.851875,"value":false}
+{"ev":"window_mouse_down","role":0,"t":1791553289070.4739,"tag":"main","tm":21787.974667,"x":855.0,"y":707.0}
+{"ev":"mouse_down","in_grip":true,"in_panel":true,"mode":"Reading","strategy":"toggle-poll","t":1791553289072.157,"tag":"main","tm":21789.657167,"window":"main","x":855.0,"y":707.0}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553289095.748,"tag":"main","tm":21813.248125000002,"window":"main","x":855.0,"y":707.0}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.195068359375,"source":"poll","t":1791553289589.7168,"tag":"main","tm":22307.217167000003,"value":true}
+{"ev":"cmd","line":"id 9","t":1791553292005.7832,"tag":"main","tm":24723.282542}
+{"ev":"cmd","line":"strategy toggle-monitor","t":1791553292005.817,"tag":"main","tm":24723.313625}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.089111328125,"source":"cmd","t":1791553292005.935,"tag":"main","tm":24723.431375,"value":true}
+{"ev":"cmd","line":"region grip","t":1791553292006.1892,"tag":"main","tm":24723.685708}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.012939453125,"source":"cmd","t":1791553292006.211,"tag":"main","tm":24723.707208,"value":true}
+{"ev":"ignores","px":855.0,"py":707.0,"set_ms":0.191162109375,"source":"global_monitor","t":1791553292482.009,"tag":"main","tm":25199.5065,"value":false}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.23193359375,"source":"global_monitor","t":1791553292989.076,"tag":"main","tm":25706.573458000003,"value":true}
+{"ev":"window_mouse_down","role":0,"t":1791553292989.229,"tag":"main","tm":25706.724792,"x":855.0,"y":633.0}
+{"ev":"mouse_down","in_grip":false,"in_panel":false,"mode":"Reading","strategy":"toggle-monitor","t":1791553292991.028,"tag":"main","tm":25708.524333,"window":"main","x":855.0,"y":633.0}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553293013.562,"tag":"main","tm":25731.058375,"window":"main","x":855.0,"y":633.0}
+{"ev":"ignores","px":855.0,"py":707.0,"set_ms":0.168212890625,"source":"global_monitor","t":1791553293504.792,"tag":"main","tm":26222.288958,"value":false}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.196044921875,"source":"global_monitor","t":1791553294018.641,"tag":"main","tm":26736.137082999998,"value":true}
+{"ev":"window_mouse_down","role":0,"t":1791553294018.807,"tag":"main","tm":26736.301792,"x":855.0,"y":633.0}
+{"ev":"mouse_down","in_grip":false,"in_panel":false,"mode":"Reading","strategy":"toggle-monitor","t":1791553294020.51,"tag":"main","tm":26738.00475,"window":"main","x":855.0,"y":633.0}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553294042.4731,"tag":"main","tm":26759.969042,"window":"main","x":855.0,"y":633.0}
+{"ev":"ignores","px":855.0,"py":707.0,"set_ms":0.18994140625,"source":"global_monitor","t":1791553294536.541,"tag":"main","tm":27254.036375,"value":false}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.196044921875,"source":"global_monitor","t":1791553295050.7158,"tag":"main","tm":27768.211208,"value":true}
+{"ev":"window_mouse_down","role":0,"t":1791553295050.882,"tag":"main","tm":27768.376125,"x":855.0,"y":633.0}
+{"ev":"mouse_down","in_grip":false,"in_panel":false,"mode":"Reading","strategy":"toggle-monitor","t":1791553295052.624,"tag":"main","tm":27770.117792,"window":"main","x":855.0,"y":633.0}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553295075.0598,"tag":"main","tm":27792.555207999998,"window":"main","x":855.0,"y":633.0}
+{"ev":"ignores","px":855.0,"py":707.0,"set_ms":0.199951171875,"source":"global_monitor","t":1791553295562.689,"tag":"main","tm":28280.183917,"value":false}
+{"ev":"window_mouse_down","role":0,"t":1791553295574.796,"tag":"main","tm":28292.290708,"x":855.0,"y":707.0}
+{"ev":"mouse_down","in_grip":true,"in_panel":true,"mode":"Reading","strategy":"toggle-monitor","t":1791553295576.551,"tag":"main","tm":28294.044416999997,"window":"main","x":855.0,"y":707.0}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553295600.0,"tag":"main","tm":28317.494042,"window":"main","x":855.0,"y":707.0}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.247802734375,"source":"global_monitor","t":1791553296092.555,"tag":"main","tm":28810.049792,"value":true}
+{"ev":"ignores","px":855.0,"py":707.0,"set_ms":0.2041015625,"source":"global_monitor","t":1791553296621.5461,"tag":"main","tm":29339.039291999998,"value":false}
+{"ev":"window_mouse_down","role":0,"t":1791553296633.076,"tag":"main","tm":29350.570125000002,"x":855.0,"y":707.0}
+{"ev":"mouse_down","in_grip":true,"in_panel":true,"mode":"Reading","strategy":"toggle-monitor","t":1791553296634.862,"tag":"main","tm":29352.354875,"window":"main","x":855.0,"y":707.0}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553296658.345,"tag":"main","tm":29375.838542,"window":"main","x":855.0,"y":707.0}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.2138671875,"source":"global_monitor","t":1791553297148.9912,"tag":"main","tm":29866.483875,"value":true}
+{"ev":"ignores","px":855.0,"py":707.0,"set_ms":0.19970703125,"source":"global_monitor","t":1791553297679.9878,"tag":"main","tm":30397.481125,"value":false}
+{"ev":"window_mouse_down","role":0,"t":1791553297692.105,"tag":"main","tm":30409.597583,"x":855.0,"y":707.0}
+{"ev":"mouse_down","in_grip":true,"in_panel":true,"mode":"Reading","strategy":"toggle-monitor","t":1791553297693.8938,"tag":"main","tm":30411.386416999998,"window":"main","x":855.0,"y":707.0}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553297717.305,"tag":"main","tm":30434.79675,"window":"main","x":855.0,"y":707.0}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.202880859375,"source":"global_monitor","t":1791553298209.3389,"tag":"main","tm":30926.832000000002,"value":true}
+{"ev":"ignores","px":855.0,"py":707.0,"set_ms":0.201904296875,"source":"global_monitor","t":1791553298734.57,"tag":"main","tm":31452.062667,"value":false}
+{"ev":"window_mouse_down","role":0,"t":1791553298779.0352,"tag":"main","tm":31496.527332999998,"x":855.0,"y":707.0}
+{"ev":"mouse_down","in_grip":true,"in_panel":true,"mode":"Reading","strategy":"toggle-monitor","t":1791553298780.8472,"tag":"main","tm":31498.33825,"window":"main","x":855.0,"y":707.0}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553298804.273,"tag":"main","tm":31521.764625,"window":"main","x":855.0,"y":707.0}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.241943359375,"source":"global_monitor","t":1791553299287.951,"tag":"main","tm":32005.442666999996,"value":true}
+{"ev":"ignores","px":855.0,"py":707.0,"set_ms":0.198974609375,"source":"global_monitor","t":1791553299850.064,"tag":"main","tm":32567.555249999998,"value":false}
+{"ev":"window_mouse_down","role":0,"t":1791553299894.6099,"tag":"main","tm":32612.101125,"x":855.0,"y":707.0}
+{"ev":"mouse_down","in_grip":true,"in_panel":true,"mode":"Reading","strategy":"toggle-monitor","t":1791553299896.2148,"tag":"main","tm":32613.705,"window":"main","x":855.0,"y":707.0}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553299918.288,"tag":"main","tm":32635.778041999998,"window":"main","x":855.0,"y":707.0}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.2080078125,"source":"global_monitor","t":1791553300408.272,"tag":"main","tm":33125.763083000005,"value":true}
+{"ev":"ignores","px":855.0,"py":707.0,"set_ms":0.197998046875,"source":"global_monitor","t":1791553300960.282,"tag":"main","tm":33677.773042,"value":false}
+{"ev":"window_mouse_down","role":0,"t":1791553301004.9082,"tag":"main","tm":33722.398125,"x":855.0,"y":707.0}
+{"ev":"mouse_down","in_grip":true,"in_panel":true,"mode":"Reading","strategy":"toggle-monitor","t":1791553301006.653,"tag":"main","tm":33724.142833000005,"window":"main","x":855.0,"y":707.0}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553301028.0781,"tag":"main","tm":33745.567375,"window":"main","x":855.0,"y":707.0}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.15625,"source":"global_monitor","t":1791553301522.257,"tag":"main","tm":34239.746625,"value":true}
+{"ev":"cmd","line":"id 10","t":1791553303945.2231,"tag":"main","tm":36662.711792}
+{"ev":"cmd","line":"strategy toggle-poll","t":1791553303945.2551,"tag":"main","tm":36662.74112499999}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.107177734375,"source":"cmd","t":1791553303945.384,"tag":"main","tm":36662.870167,"value":true}
+{"ev":"cmd","line":"region grip","t":1791553303945.642,"tag":"main","tm":36663.128125}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.012939453125,"source":"cmd","t":1791553303945.668,"tag":"main","tm":36663.154542000004,"value":true}
+{"ev":"cmd","line":"mode arrange","t":1791553303945.7048,"tag":"main","tm":36663.191333}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.02001953125,"source":"cmd","t":1791553303945.7332,"tag":"main","tm":36663.219750000004,"value":false}
+{"ev":"window_mouse_down","role":0,"t":1791553304541.394,"tag":"main","tm":37258.880708,"x":615.0,"y":733.0}
+{"ev":"mouse_down","in_grip":false,"in_panel":true,"mode":"Arrange","strategy":"toggle-poll","t":1791553304541.863,"tag":"main","tm":37259.349542,"window":"main","x":615.0,"y":733.0}
+{"drag_ended":true,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553304575.0562,"tag":"main","tm":37292.542042,"window":"main","x":615.0,"y":733.0}
+{"ev":"window_mouse_down","role":0,"t":1791553305058.0361,"tag":"main","tm":37775.522207999995,"x":855.0,"y":633.0}
+{"ev":"mouse_down","in_grip":false,"in_panel":false,"mode":"Arrange","strategy":"toggle-poll","t":1791553305058.762,"tag":"main","tm":37776.247583,"window":"main","x":855.0,"y":633.0}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553305094.115,"tag":"main","tm":37811.601417,"window":"main","x":855.0,"y":633.0}
+{"ev":"window_mouse_down","role":0,"t":1791553306080.073,"tag":"main","tm":38797.559417000004,"x":1185.0,"y":753.0}
+{"ev":"mouse_down","in_grip":false,"in_panel":true,"mode":"Arrange","strategy":"toggle-poll","t":1791553306081.861,"tag":"main","tm":38799.34625,"window":"main","x":1185.0,"y":753.0}
+{"ev":"drag","panel":[513.75,685.5,720.0,120.0],"t":1791553306145.4722,"tag":"main","tm":38862.957582999996,"x":1203.75,"y":745.5}
+{"ev":"drag","panel":[532.5,678.0,720.0,120.0],"t":1791553306184.071,"tag":"main","tm":38901.557583,"x":1222.5,"y":738.0}
+{"ev":"drag","panel":[551.25,670.5,720.0,120.0],"t":1791553306204.694,"tag":"main","tm":38922.181333,"x":1241.25,"y":730.5}
+{"ev":"drag","panel":[570.0,663.0,720.0,120.0],"t":1791553306232.876,"tag":"main","tm":38950.363417,"x":1260.0,"y":723.0}
+{"ev":"drag","panel":[588.75,655.5,720.0,120.0],"t":1791553306262.6318,"tag":"main","tm":38980.119,"x":1278.75,"y":715.5}
+{"ev":"drag","panel":[607.5,648.0,720.0,120.0],"t":1791553306293.548,"tag":"main","tm":39011.034208,"x":1297.5,"y":708.0}
+{"ev":"drag","panel":[626.25,640.5,720.0,120.0],"t":1791553306317.918,"tag":"main","tm":39035.404667,"x":1316.25,"y":700.5}
+{"ev":"drag","panel":[645.0,633.0,720.0,120.0],"t":1791553306346.241,"tag":"main","tm":39063.727417,"x":1335.0,"y":693.0}
+{"drag_ended":true,"ev":"mouse_up","panel":[645.0,633.0,720.0,120.0],"t":1791553306437.69,"tag":"main","tm":39155.176333,"window":"main","x":1335.0,"y":693.0}
+{"ev":"cmd","line":"id 11","t":1791553306885.601,"tag":"main","tm":39603.085875}
+{"ev":"cmd","line":"panel 495 693 720 120","t":1791553306885.612,"tag":"main","tm":39603.096583000006}
+{"ev":"cmd","line":"mode reading","t":1791553306885.783,"tag":"main","tm":39603.267042}
+{"ev":"ignores","px":1335.0,"py":693.0,"set_ms":0.01611328125,"source":"cmd","t":1791553306885.8071,"tag":"main","tm":39603.2915,"value":true}
+{"ev":"cmd","line":"region empty","t":1791553306885.823,"tag":"main","tm":39603.307417}
+{"ev":"cmd","line":"id 12","t":1791553307485.613,"tag":"main","tm":40203.097624999995}
+{"ev":"cmd","line":"sharing none","t":1791553307485.625,"tag":"main","tm":40203.108875}
+{"ev":"cmd","line":"id 13","t":1791553307995.416,"tag":"main","tm":40712.900792}
+{"ev":"cmd","line":"sharing readonly","t":1791553307995.427,"tag":"main","tm":40712.91025}
+{"ev":"cmd","line":"id 14","t":1791553308054.791,"tag":"main","tm":40772.274292}
+{"ev":"cmd","line":"keyboard ondemand","t":1791553308054.7969,"tag":"main","tm":40772.279875}
+{"ev":"cmd","line":"mode arrange","t":1791553308054.8,"tag":"main","tm":40772.283}
+{"ev":"ignores","px":615.0,"py":733.0,"set_ms":0.090087890625,"source":"cmd","t":1791553308054.892,"tag":"main","tm":40772.375458,"value":false}
+{"ev":"window_mouse_down","role":0,"t":1791553308428.096,"tag":"main","tm":41145.58225,"x":615.0,"y":733.0}
+{"ev":"mouse_down","in_grip":false,"in_panel":true,"mode":"Arrange","strategy":"toggle-poll","t":1791553308444.571,"tag":"main","tm":41162.055541999995,"window":"main","x":615.0,"y":733.0}
+{"drag_ended":true,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553308461.511,"tag":"main","tm":41178.995375,"window":"main","x":615.0,"y":733.0}
+{"chars":"q","ev":"key_down","t":1791553309094.805,"tag":"main","tm":41812.28875}
+{"ev":"cmd","line":"id 15","t":1791553309465.102,"tag":"main","tm":42182.58725}
+{"ev":"cmd","line":"keyboard none","t":1791553309465.128,"tag":"main","tm":42182.610167}
+{"ev":"cmd","line":"mode reading","t":1791553309465.135,"tag":"main","tm":42182.617333}
+{"ev":"ignores","px":615.0,"py":733.0,"set_ms":0.19091796875,"source":"cmd","t":1791553309465.333,"tag":"main","tm":42182.815583,"value":true}
+{"ev":"cmd","line":"region empty","t":1791553309465.508,"tag":"main","tm":42182.9905}
+{"ev":"cmd","line":"id 16","t":1791553311865.203,"tag":"main","tm":44582.685249999995}
+{"ev":"cmd","line":"noop","t":1791553311865.222,"tag":"main","tm":44582.702792}
+{"ev":"unknown_cmd","line":"noop","t":1791553311865.232,"tag":"main","tm":44582.712667}
+{"ev":"cmd","line":"id 17","t":1791553312614.877,"tag":"main","tm":45332.358499999995}
+{"ev":"cmd","line":"mode arrange","t":1791553312614.8901,"tag":"main","tm":45332.37025}
+{"ev":"ignores","px":615.0,"py":733.0,"set_ms":0.1162109375,"source":"cmd","t":1791553312615.01,"tag":"main","tm":45332.490167,"value":false}
+{"ev":"window_mouse_down","role":0,"t":1791553313128.9402,"tag":"main","tm":45846.421042,"x":615.0,"y":733.0}
+{"ev":"mouse_down","in_grip":false,"in_panel":true,"mode":"Arrange","strategy":"toggle-poll","t":1791553313131.1929,"tag":"main","tm":45848.672875,"window":"main","x":615.0,"y":733.0}
+{"drag_ended":true,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553313164.125,"tag":"main","tm":45881.605333,"window":"main","x":615.0,"y":733.0}
+{"ev":"cmd","line":"id 18","t":1791553313545.147,"tag":"main","tm":46262.628083}
+{"ev":"cmd","line":"mode reading","t":1791553313545.1592,"tag":"main","tm":46262.638833}
+{"ev":"ignores","px":615.0,"py":733.0,"set_ms":0.1103515625,"source":"cmd","t":1791553313545.2722,"tag":"main","tm":46262.752042,"value":true}
+{"ev":"cmd","line":"region empty","t":1791553313545.327,"tag":"main","tm":46262.807}
+{"ev":"cmd","line":"quit","t":1791553322125.894,"tag":"main","tm":54843.371083}
+{"ev":"quit","t":1791553322125.952,"tag":"main","tm":54843.426833000005,"why":"cmd"}

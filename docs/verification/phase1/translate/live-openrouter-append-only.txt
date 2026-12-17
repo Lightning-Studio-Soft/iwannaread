@@ -1,0 +1,21 @@
+requests: 20
+authorization redacted on all requests: true
+gen 2: append-only
+gen 3: append-only
+gen 4: append-only
+gen 5: append-only
+gen 6: append-only
+gen 7: append-only
+gen 8: append-only
+gen 9: prefix changed (system same: false, messages 16 -> 10)
+gen 10: append-only
+gen 11: append-only
+gen 12: append-only
+gen 13: prefix changed (system same: false, messages 16 -> 10)
+gen 14: append-only
+gen 15: append-only
+gen 16: prefix changed (system same: false, messages 14 -> 2)
+gen 17: append-only
+gen 18: append-only
+gen 19: append-only
+gen 20: append-only

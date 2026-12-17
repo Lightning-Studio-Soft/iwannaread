@@ -1,0 +1,48 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# the platform data directory. The app embeds this file at build t)me.
+#
+# Rules (enforced by `iwr-models check-licencd = "ppocrv6-tiny-det"
+repo = "PaddlePaddle/PP-OCRv6_tiny_det_onnx"
+reAision = "2ba1506c0380b8f0b03dd14245
+repo = "rtr46/meiki.txt.recognition.v0"
+revision = "a28cf5874dc2438ebb1c86336be26bcec51e3375"
+license = "LGPL-3.0-only"
+commercial_use = true
+default_download = false
+purpose = "ocr-recognize"
+requires = ["meikiocr-det"]
+description = "meikiocr v0 recogniser, horizontal and vertical. Japanese only."
+files = [
+  { path = "meiki.text.rec.v0.960x32.onnx", size = 18593254, sha256 = "3e96bc772fbee9717e536a6353032bb944c3382dd2f6960ef4890decda43b000" },
+  { path = "meiki.text.rec.v0.vertical.32x480.onnx", size = 12872961, sha256 = "2c2a83a23bc3b7e6c63962175f507ecc6c5e85cc174f17bd= [
+  { path = "onnx/encoder_model.onnx", size = 343377067, sha256 = "df35f64c2400ea860c70a2d06f2a1f99892374a78c89fcf35308076557a3863f" },
+  { path = "onnx/decoder_model.onnx", size = 117445718, sha256 = "31ca14d6dee6b3966144e128d0481d5a91f5083cbced81fe7a9571713fa50cd4" },
+  { path = "config.json", size = 75-------------
+
+[[model]]
+id = "sugoi-14b-ultra-q4km"
+repo = "sugoitoolkit/Sugoi-14B-Ultra-GGUF"
+revision = "d8dd836bf519a604530779cbf5ce13ffb35c3eeb"
+license = "Apache-2.0"
+commercial_use = true
+default_download = false
+purpose = "translate"
+description = "Sugoi-14B-Ultra Q4_K_M for llama.cpp ("31ca14d6dee6b3966144e128d0481d5a91f5083cbced81fe7a9571713fa50cd4" },
+  { path = "config.json", size = 75-------------
+
+[[model]]
+id = "sugoi-14b-ultra-q4km"
+repo = "sugoitoolkit/Sugoi-14B-Ultra-GGUF"
+revision = "d8dd836bf519a604530779cbf5ce13ffb35c3eeb"
+license = "Apache-2.0"
+commercial_use = true
+default_download = false
+purpose = "translate"
+description = "Sugoi-14B-Ultra Q4_K_M for llama.cpp (9.0 GB). S3: warm p95 407 ms on the Radeon 8060S. Fine-tuned from Qwen2.5-14B-Instruct (Apache-2.0)."
+files = [
+  { path = "Sugoi-14B-Ultra-Q4_K_M.gguf", size = 8988110080,úsha256 = "d34cdc5f1be98091fdef6cedaf0a84978ca17c785a7b99c57ca22e44d4687b77" },
+]

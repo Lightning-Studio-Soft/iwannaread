@@ -1,0 +1,14 @@
+{"event":"resized","height":640.0,"width":1024.0}
+{"event":"resized","height":640.0,"width":1024.0}
+{"event":"focus","focused":false}
+{"event":"focus","focused":true}
+{"event":"resized","height":1043.0,"width":1920.0}
+{"event":"resized","height":1080.0,"width":1920.0}
+{"event":"pointer_press","x":959.0,"y":909.0}
+{"event":"key_press","key":"Character(\"a\")"}
+{"event":"key_press","key":"Character(\"b\")"}
+{"event":"key_press","key":"Character(\"c\")"}
+{"event":"pointer_press","x":960.0,"y":509.0}
+{"event":"key_press","key":"Character(\"c\")"}
+{"event":"pointer_press","x":960.0,"y":509.0}
+{"event":"focus","focused":false}

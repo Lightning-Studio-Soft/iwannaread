@@ -1,0 +1,34 @@
+repo	revision	created	license	base_model	gated	downloads	note
+tencent/Hy-MT3-7B-GGUF	4447cb3fa166b0a9b7219fe942a7fa979ac46423	2026-11-17	apache-2.0	["tencent/Hy-MT3-7B"]	False	112669	
+tencent/Hy-MT3-1.8B-GGUF	02969629feae5b30a9c084179517a5de188f8862	2026-11-17	apache-2.0	["tencent/Hy-MT3-1.8B"]	False	77995	
+tencent/Hy-MT3-30B-A3B-GGUF	f42e8581c94e4d1b2259d6171fa199a7fae56edd	2026-11-17	apache-2.0	["tencent/Hy-MT3-30B-A3B"]	False	100567	
+tencent/Hy-MT3-7B	769b1a2c00af445807aa1b623a43f21549b9feae	2026-11-17	apache-2.0	-	False	2351	
+tencent/Hy-SimulMT-30B-A3B-GGUF	8d4e9381419ac17d17e29359a297109afce02066	2026-10-22	-	-	False	6128	
+tencent/TiMiHOKGameTranslator	4af172ce9761d06c200dd0a35f35ffdf6db58555	2026-11-16	-	-	False	0	
+IndexTeam/Index-Translate-omni-9B-GGUF	69f4182223e55eb3e636fc7ae6b83bc6e7c5d87f	2026-11-05	apache-2.0	-	False	3578	
+IndexTeam/Index-Translate-omni-2B-GGUF	41eb7bb3ad13308d2c2c07be76775d2fa31c43a5	2026-11-05	apache-2.0	-	False	2549	
+IndexTeam/Index-Translate-omni-35B-GGUF	7f065c67e4026f1f56696bcbef1b6ecc778e7ea2	2026-11-06	apache-2.0	-	False	6791	
+pfnet/plamo-3-translate-8b-GGUF	724c63780fbdbd821c86d7b3378a630b10176246	2026-10-27	other (plamo-community-license)	"pfnet/plamo-3-translate-8b"	False	76970	
+pfnet/plamo-3-translate-31b-GGUF	7d170d025221a9301f2eec5e38cb3d2361814339	2026-10-27	other (plamo-community-license)	"pfnet/plamo-3-translate-31b"	False	21191	
+pfnet/plamo-3-translate-2b-GGUF	caf0267797e8a4ae418e7d8c480746be2ea6040c	2026-10-27	other (plamo-community-license)	"pfnet/plamo-3-translate-2b"	False	95356	
+google/gemma-4-12B-it-qat-q4_0-gguf	29d097773436b69ff9feafd636ab4cf873786537	2026-06-05	apache-2.0	["google/gemma-4-12B-it-qat-q4_0-unquantized"]	False	1242767	
+google/gemma-4-E4B-it-qat-q4_0-gguf	4b4a2c1d584be7264f87aac328a1bc739ce81b6c	2026-05-01	apache-2.0	["google/gemma-4-E4B-it-qat-q4_0-unquantized"]	False	937051	
+google/gemma-4-26B-A4B-it-qat-q4_0-gguf	d1c082be9cf3c8a514acf63b8761f4b41935842e	2026-05-01	apache-2.0	["google/gemma-4-26B-A4B-it-qat-q4_0-unquantized"]	False	394714	
+google/gemma-4-31B-it-qat-q4_0-gguf	59dde24573e7e61570dba08b18a2e1fe246955ed	2026-05-01	apache-2.0	["google/gemma-4-31B-it-qat-q4_0-unquantized"]	False	178523	
+unsloth/gemma-4-12b-it-GGUF	fc034cfff751157913579611efad8462ac1be606	2026-05-29	apache-2.0	"google/gemma-4-12B-it"	False	2093537	
+unsloth/Qwen3.8-27B-GGUF	4af51b3542f775b0a8e4b310bfb3f17e01c306c9	2026-08-13	apache-2.0	["Qwen/Qwen3.8-27B"]	False	8965700	
+unsloth/Qwen4-35B-A3B-GGUF	85a51187d937d87d799be9a10fa30732ee31432c	2026-12-03	apache-2.0	["Qwen/Qwen4-35B-A3B"]	False	7423061	
+Qwen/Qwen4-35B-A3B	849378c8db0d4537b7c6731738147378729d8920	2026-12-03	apache-2.0	-	False	63617	
+mradermacher/Qwen3.8-27B-Ultra-Uncensored-Heretic-Japanese-to-English-Translator-GGUF	fe90bfbe4b164d6d82e2183b975622e5e297e097	2026-12-01	apache-2.0	"llmfan46/Qwen3.8-27B-Ultra-Uncensored-Heretic-Japanese-to-English-Translator"	False	4579	
+llmfan46/Qwen3.8-27B-Ultra-Uncensored-Heretic-Japanese-to-English-Translator	62486b3d649918dd434b57ef493769ed3a13a6bf	2026-11-30	apache-2.0	["Qwen/Qwen3.8-27B"]	False	141	
+fumetodev/Index-Translate-2B-JP-Manga-Finetune-v1-GGUF	f920fe5b75390165b5b3bac508e7aeee7f64db39	2026-10-11	apache-2.0	["IndexTeam/Index-Translate-2B"]	False	251	
+rikai-translate/rikai-jp-eng-Bench-265-1.4B	a5f6a57b8496f04f36352d308abd579bc054624b	2026-11-04	mit	"cyberagent/CAT-Translate-1.4b"	False	991	
+athomeow/gemma4-26b-a4b-vn-translate-test-GGUF	18252cb9055870e5136212a62a605c57b55d0818	2026-10-22	-	-	False	37	
+enjay27/Hy-MT3-Blue-Protocol-Translator-JA-KO	ccaf6b48a08e9f4bb1b907bf5587fa68200cfdfb	2026-12-05	-	-	False	13	
+catsaiagency/Noir-0.8B-ja-en-GGUF	eab0346d0e73f9ca1164d7658aa2bfb94895217e	2026-11-15	other (catsai-model-license)	"catsaiagency/Noir-0.8B-ja-en"	False	201	
+LiquidAI/LFM3-1.7B-GGUF	cd0c74c575b5c416f3011b5b4c298077f26ca8c2	2026-10-24	other (lfm1.0)	["LiquidAI/LFM3-1.7B", "LiquidAI/LFM3-1.7B-NVFP4"]	False	372483	
+shisa-ai/shisa-de-2.1	9084fca74aeb70a1d219ed0a0c382d4e35c3d1e6	2026-10-19	apache-2.0	"google/gemma-4-26B-A4B-it"	False	258	
+google/translategemma-12b-it	d1b225e1caa17f1ddc7e62065d8637d0923f34e2	2026-01-12	gemma	-	manual	6876	
+Menterium/translategemma-12b-it-GGUF	3581fb4d72ccfab0a0c71e7708e82e14496a62dc	2026-10-28	gemma	"google/translategemma-12b-it"	False	2378	
+anaaaaaa13421312/gemma-4-31B-it-abliterated-Japanese-RP-GGUF	9cb640322305cdca11c319751a77d3e26505fcff	2026-11-10	apache-2.0	["anaaaaaa13421312/gemma-4-31B-it-abliterated-Japanese-RP"]	False	2743	
+FieldMouse-AI/llm-jp-4.1-8b-Sakura-Sovereign-Series	7689d9ba3db5888c8e9555e37c39a6e08634a447	2026-11-10	-	-	False	2018	

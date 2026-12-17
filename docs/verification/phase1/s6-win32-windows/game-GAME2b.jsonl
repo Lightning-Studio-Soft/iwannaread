@@ -1,0 +1,13 @@
+{"t":5366354.749,"pid":35688,"event":"activateapp","active":true}
+{"t":5366363.643,"pid":35688,"event":"ncactivate","active":false}
+{"t":5366364.086,"pid":35688,"event":"activate","state":"active","other":null}
+{"t":5366382.746,"pid":35688,"event":"setfocus","from":null}
+{"t":5366385.384,"pid":35688,"event":"window_created","hwnd":"0x1b171a","title":"GAME2b","rect":[0,0,3840,2160],"fullscreen":true,"ex_style":["TOPMOST"],"dpi_awareness_v2":true,"set_foreground":false,"raised":true,"color":[200,60,40],"monitors":[{"device":"\\\\.\\DISPLAY2","rect":[3840,0,2560,1440],"work":[3840,0,2560,1392],"enum_rect":[3840,0,2560,1440],"primary":false,"dpi":[96,96],"dpi_hr":"0x0"},{"device":"\\\\.\\DISPLAY1","rect":[0,0,3840,2160],"work":[0,0,3840,2076],"enum_rect":[0,0,3840,2160],"primary":true,"dpi":[168,168],"dpi_hr":"0x0"}],"arch":"x86_64"}
+{"t":5366444.581,"pid":35688,"event":"foreground","self":false,"fg":{"hwnd":"0x331a4a","title":"GAME","class":"IwrW32Game","pid":53144}}
+{"t":5366892.309,"pid":35688,"event":"ncactivate","active":true}
+{"t":5366892.762,"pid":35688,"event":"click","n":1,"x":1920,"y":720,"screen":[1920,720],"fg_self":true,"active_self":true,"focus_self":true,"fg":{"hwnd":"0x1b171a","title":"GAME2b","class":"IwrW32Game","pid":35688}}
+{"t":5366893.505,"pid":35688,"event":"foreground","self":true,"fg":{"hwnd":"0x1b171a","title":"GAME2b","class":"IwrW32Game","pid":35688}}
+{"t":5366914.708,"pid":35688,"event":"ncactivate","active":true}
+{"t":5367388.092,"pid":35688,"event":"heartbeat","fg_samples":15,"fg_self_samples":8,"clicks":1,"keys":0}
+{"t":5368395.110,"pid":35688,"event":"heartbeat","fg_samples":31,"fg_self_samples":24,"clicks":1,"keys":0}
+{"t":5369387.044,"pid":35688,"event":"heartbeat","fg_samples":47,"fg_self_samples":40,"clicks":1,"keys":0}

@@ -1,0 +1,40 @@
+{
+  "refs": "eval/mt/vn-lines-v1.jsonl",
+  "hyps": "docs/verification/phase2/translators/translators-screen-qwen38-27b-cerebras.jsonl",
+  "scored": 10,
+  "reference_lines": 300,
+  "missing": 290,
+  "missing_policy": "skipped",
+  "chrf_name": "chrF2",
+  "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|impl:mt-eval-0.1.0 (sacreBLEU-2.6.0-compatible)",
+  "chrf": 49.628373016927036,
+  "chrf_pp_name": "chrF2++",
+  "chrf_pp_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|impl:mt-eval-0.1.0 (sacreBLEU-2.6.0-compatible)",
+  "chrf_pp": 49.03139665633754,
+  "by_register": {
+    "casual": {
+      "n": 9,
+      "chrf": 47.37113707358074,
+      "chrf_pp": 47.111637550979815
+    },
+    "narration": {
+      "n": 1,
+      "chrf": 69.29655799545714,
+      "chrf_pp": 65.72745767032963
+    }
+  },
+  "by_honorific": {
+    "no-honorific": {
+      "n": 10,
+      "chrf": 49.628373016927036,
+      "chrf_pp": 49.03139665633754
+    }
+  },
+  "by_scene": {
+    "s01": {
+      "n": 10,
+      "chrf": 49.628373016927036,
+      "chrf_pp": 49.03139665633754
+    }
+  }
+}

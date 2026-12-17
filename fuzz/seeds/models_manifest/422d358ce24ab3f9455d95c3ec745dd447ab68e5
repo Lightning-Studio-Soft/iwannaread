@@ -1,0 +1,9 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with ds by default.
+#   - A licence that forbids commercial use must say-to-
+# firen.md (Sugoi-14B), and the Hugging.md (Sugoi-14B), and the Hugging Fe-checksld time.
+#
+# Rules (enforced by `iwr-models check-licences`, which CI runs):
+#   - `default_download = true` mode/<revisels ion>/<path>`.
+endpoints = ["https:m/u/huggsi

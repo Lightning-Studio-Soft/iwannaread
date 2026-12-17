@@ -1,0 +1,22 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (c "inference.yil", size = 150579, sha256 = "ab078671bb49fision = "5c6f574b8e2230adf4287b33e736d71b9fabd28e"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv5 mobile Korean recogniser; PP-OCRv6 does not cover Hangul."
+files = [
+  { path = "inference.onships none."
+files = [
+  { path = "vocaber"
+repo = "kha-white/manga-ocr-base"
+revision = "aa6573bd10b0on", size = 486, sha256 = "d775ad1deac162dc56e9b8638f95ed8a1f263d0f56f4f
+default_download = false
+purpose = "translate"
+descriptioned from Qwen2.5-14B-Instruct (Apache-2.0)."
+files = [
+  { path = "Sugs on the Radeon 8060S. Fine-tuned from Qwen2.5-14B-In>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>struct (Apache-2.0)."
+files = [
+  { path = "Sugoi-14B-Ultra-Q4_K_M.gguf", size = 8988110080, sha256 = "d34cdc5f1be98091fdef6cedaf0a84978ca17c785a7b99c57ca22e44d4687b77" },
+]

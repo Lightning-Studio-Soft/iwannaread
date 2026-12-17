@@ -1,0 +1,17 @@
+# A settings file in the v1 (pre-release draft) layout: no `version` key,
+# flat engine string, `font_size`/`opacity`, boolean `show_original`.
+target_language = "de"
+mode = "subtitle"
+font_size = 52
+opacity = 0.7
+font = "Noto Sans CJK KR"
+show_original = true
+engine = "local"
+local_model = "sugoi-14b-ultra-q4km"
+
+[hotkeys]
+toggle-arrange = "Ctrl+Alt+A"
+
+[advanced]
+source_language = "ja"
+settle_ms = 200

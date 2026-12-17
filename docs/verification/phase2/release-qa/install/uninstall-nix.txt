@@ -1,0 +1,11 @@
+== nix profile install /nix/store/6by3s1hnigg3f9g8nrif488c022cj4wg-iwannaread-0.1.0
+warning: 'install' is a deprecated alias for 'add'
+== profile contents
+<profile>/share/applications/<old-app-id>.desktop
+<profile>/bin/iwannaread
+<profile>/bin/.iwannaread-wrapped
+== nix profile remove
+removing 'iwannaread'
+removed 1 packages, kept 0 packages
+== profile contents after
+<profile>/manifest.json

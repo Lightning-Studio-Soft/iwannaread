@@ -1,0 +1,12 @@
+{"event":"heartbeat","filled":false,"input_region":[],"live_frames":0,"mode":"reading","mono_ns":587760748698848,"outputs":[],"panel":{"height":120.0,"width":896.0,"x":0.0,"y":0.0},"presses":0,"surface":null}
+{"event":"layout","mono_ns":587760798828718,"outputs":[{"id":"HEADLESS-1","name":"HEADLESS-1","rect":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"safe_area":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"scale":null,"work_area":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0}}]}
+{"event":"surface_requested","mono_ns":587760799668113,"output":"HEADLESS-1"}
+{"event":"frame","height":673,"mono_ns":587760998992590,"rect":{"height":673.0,"width":1116.0,"x":82.0,"y":75.0},"width":1116}
+{"event":"surface","mono_ns":587760999571095,"output":"HEADLESS-1","size":{"height":800.0,"width":1280.0}}
+{"event":"frame","height":673,"mono_ns":587766474913105,"rect":{"height":673.0,"width":1116.0,"x":82.0,"y":75.0},"width":1116}
+{"event":"frame","height":673,"mono_ns":587770168519679,"rect":{"height":673.0,"width":1116.0,"x":82.0,"y":75.0},"width":1116}
+{"event":"frame","height":673,"mono_ns":587773991802658,"rect":{"height":673.0,"width":1116.0,"x":82.0,"y":75.0},"width":1116}
+{"event":"frame","height":673,"mono_ns":587777817920759,"rect":{"height":673.0,"width":1116.0,"x":82.0,"y":75.0},"width":1116}
+{"event":"frame","height":673,"mono_ns":587781576574866,"rect":{"height":673.0,"width":1116.0,"x":82.0,"y":75.0},"width":1116}
+{"event":"frame","height":673,"mono_ns":587785228812111,"rect":{"height":673.0,"width":1116.0,"x":82.0,"y":75.0},"width":1116}
+{"event":"frame","height":673,"mono_ns":587789000033496,"rect":{"height":673.0,"width":1116.0,"x":82.0,"y":75.0},"width":1116}

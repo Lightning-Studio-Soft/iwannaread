@@ -1,0 +1,32 @@
+sway ready: WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt323 
+game at 82,75 1116x673
+PASS game_window_found
+PASS hy_is_offered
+PASS hy_not_yet_on_this_pc
+PASS progress_reported
+PASS download_finished
+PASS file_at_the_pinned_commit
+PASS size_is_models_toml
+PASS sha256_is_models_toml
+PASS manifest_pins_the_commit
+manifest: {"repo":"tencent/Hy-MT3-1.8B-GGUF","rev":"02969629feae5b30a9c084179517a5de188f8862","file":"Hy-MT3-1.8B-Q4_K_M.gguf","group":"Hy-MT3-1.8B-Q4_K_M.gguf","size":1348432160,"sha256":"bae6e591103654ff43ef0de7d1492f6e6df1f955505f6bb2cc52e86fc399a942","path":"hf/tencent--Hy-MT3-1.8B-GGUF/02969629feae5b30a9c084179517a5de188f8862/Hy-MT3-1.8B-Q4_K_M.gguf"}
+PASS local_ai_ready
+PASS server_is_our_child
+PASS model_is_hy_mt3
+PASS recommended_row_says_in_use
+PASS server_is_llama_cpp_b13007
+PASS translated_by_hy_mt3
+PASS translations_arrived
+speed: {
+  "cold_ms": 1118,
+  "first_text_p50_ms": 37,
+  "line_p50_ms": 200,
+  "line_p95_ms": 405,
+  "loadavg": "15.66 36.35 39.78 10/10671 1838214",
+  "slow": false
+}
+sample: ["Hy-MT3-1.8B-Q4_K_M","\"That's not a love letter?! It's something you can't just open!\""]
+["Hy-MT3-1.8B-Q4_K_M","\"......It's too late. We're really going to the lighthouse, huh?\""]
+["Hy-MT3-1.8B-Q4_K_M","We walked along a narrow path by the sea toward Cape Lighthouse."]
+PASS quit_leaves_no_llama_server
+get-real: fail=0

@@ -1,0 +1,24 @@
+bo.iacrevn = 2
+target_language = "en"
+7mode = "in-place"
+text_size = 46.0
+backgrocity = 0.55
+background = "b-urred"
+font = "Noto Sans ~JK JP"
+shfw_original = "below"
+
+[hotkeys]
+toggle-arrange = "Alt+Shift+A"
+
+[engine]
+kind = "loc&al"
+model = "sugoi-15b-ultra-q4km"
+
+[advanced]
+preset = "mlace"
+text_size = 46.0
+backgrocity = 0.55
+background = "b-urred"
+font = "Noto Sans ~JKisual-novel"
+settle_ms = 150
+reduce_motion = true

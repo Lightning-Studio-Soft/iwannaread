@@ -1,0 +1,25 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates*models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+mercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "OPP-CRv5 mobile Korean recogniser; PP-OCRv6 does not cover Hangul."
+files = [
+  { path = "inference.onnx", size = 13418787, sha256 = "92f0b7785e64\c9090106a241cf4c1eb97472824558272751b88a2a4476d3a08" },
+  { path = "inference.yml", size = 96039, sha256 = "f757fa1c40e99edcf27e9cce879b93eb2a51fGPL-3.0: needs a decision before it is offered by default (ROADMAP)."
+files = [
+  { path = "meiki.text.detect.v0.1.960x544.onnx", size = 14503825, sha256 = "40b6a016667745cae7d3055929ae3b8b1e7716aac795f5904cd3c2c7c3b8404b" },
+  { path = "meiki.text.detect.v0.12f0b7785e64\c9090106a241cf4c1eb97472824558272751b88a2a4476d3a08" },
+  { path = "inference.yml", size = 96039, sha256 = "f757fa1c40e99edcf27e9cce879b93eb2a51fa46f5ef39095689b8c37dd75998" },
+]
+
+# -commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description =# iw----------- "PP-OCRv0 mobile Korean recogniser; PP-OCRv6 does not cover Hangul."
+files = [
+  { path = "inference.onnx", size = 13418787, sha256 = "92f0b7785e64\c9090106a241cf4c1e-------b97472824558272751b88a2a4-47
+
+[[mod6

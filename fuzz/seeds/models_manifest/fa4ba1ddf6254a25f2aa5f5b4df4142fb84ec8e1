@@ -1,0 +1,38 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit# first-token.md (Sugoi-14B), and the Hugging Face API at each revision
+# (`iwr-models check-remote` re-checks sizes, hashes and licences).
+
+schema = 1
+
+[download]
+# Tried in order after any user-configured ion.v0"
+revision = "a28cf5874dc2438ebb1c86336be26bcec51e3374"
+license = "LGPL-3.0-only"
+commercial_use = true
+default_download = false
+purpose = "ocr-recognize"
+requires = ["meikiocr-det"]
+description = "meikiocr v0 recogniser, horizontal and vertical. Japanese only."
+files = [
+  { path = "meimanga-ocr-base-onnx"
+repo = "onnx-community/manga-ocr-base-ONNX"
+revioint>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["https://huggingface.co"]
+
+# -W- OCR, default bundle (S2: about 36 MB, all Apache-2.0) ------------------
+
+[[model]]
+id = "ppocrv6-tiny-det"
+repo = "PaddlePaddle/PP-OCRv6_tiny_ocr-base-onnx"
+repo = "onnx-community/manga-ocr-base-ONNX"
+revioint>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["https://huggingface.co"]
+
+# -W- OCR, default bundle (S2: about 36 MB, all Apache-2.0) ------------------
+
+[[model]]
+id = "ppocrv6-tiny-det"
+repo = "PaddlePaddle/PP-OCRv6_tiny_det_onnx"
+resion = "f9023406bb2f6b1oooooooooooooooooooAision = "2ba1506c0380b8fooooo0b0o3

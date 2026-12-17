@@ -1,0 +1,46 @@
+store: do the key property tests fail when the key is wrong? (mutation check)
+============================================================================
+
+Date: 2026-10-08. The proptests (crates/store/tests/key_props.rs) run 2,000
+cases each and finish in about 0.3 s, so they were checked against two
+deliberately broken versions of crates/store/src/normalize.rs. Each mutant was
+applied to a copy, tested, and the original restored byte for byte (cmp).
+Command for each: nix develop -c cargo test -p iwr-store --test key_props
+
+Mutant 1: fold '-' to '一' instead of 'ー'
+------------------------------------------
+'一' is itself a confusable source (it folds to 'ー'), so folding is no longer
+idempotent.
+
+  test confusable_folding_is_idempotent ... FAILED
+  test confusable_folding_is_idempotent_for_any_unicode ... FAILED
+  test confusable_swaps_share_a_key ... ok
+  test key_is_idempotent_for_any_unicode ... ok
+  test whitespace_collapse_is_idempotent ... ok
+  test key_is_idempotent ... ok
+  test key_ignores_whitespace_layout ... ok
+  test key_is_stable_under_every_normal_form ... ok
+  test tm_key_is_stable_under_variants ... ok
+  minimal failing input: s = "-"
+  minimal failing input: s = "-"
+  test result: FAILED. 7 passed; 2 failed
+
+(key_text itself stays idempotent here because it repeats to a fixed point;
+the unit test canonical_forms_are_never_folded_again also catches this.)
+
+Mutant 2: one pass, and no NFKC after collapsing whitespace
+-----------------------------------------------------------
+key_text ran fold -> collapse once and returned without the final NFKC.
+
+  test key_is_idempotent ... FAILED
+  (the other 8 properties passed)
+  minimal failing input: s = "八\u{3099}"
+  test result: FAILED. 8 passed; 1 failed
+
+The shrunk input shows why the fixed point is needed: 八 folds to ハ, and only
+then can NFKC compose ハ + U+3099 into バ. It is now an explicit unit test
+(normalize::tests::detached_voicing_mark_composes), and proptest keeps both
+inputs in crates/store/tests/key_props.proptest-regressions, which re-runs
+them first on every run.
+
+With the original file restored, all 9 properties pass (tests-linux.txt).

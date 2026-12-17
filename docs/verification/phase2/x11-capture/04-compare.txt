@@ -1,0 +1,1 @@
+04 covered: capture vs screen at geometry differ in 244081 of 245760 px; capture vs the uncovered capture: 0

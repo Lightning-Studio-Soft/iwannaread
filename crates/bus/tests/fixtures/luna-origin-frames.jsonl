@@ -1,0 +1,5 @@
+{"after_ms":0,"text":"恵麻さんは再び液タブへ視線を落とす。","expect":"恵麻さんは再び液タブへ視線を落とす。","why":"Luna sends text after its own processing"}
+{"after_ms":15,"text":"なんてニヤニヤしていると、恵麻さんが振り返った。","expect":"なんてニヤニヤしていると、恵麻さんが振り返った。","why":"no second filtering pass on Luna text by default"}
+{"after_ms":15,"text":"なんてニヤニヤしていると、恵麻さんが振り返った。","expect":null,"why":"repeat dropped"}
+{"after_ms":15,"text":"ううう……","expect":"ううう……","why":"unfiltered: Luna's chain already ran"}
+{"after_ms":15,"text":"「私は恵麻さんの目元を優しくハンカチで拭う。」","expect":"「私は恵麻さんの目元を優しくハンカチで拭う。」","why":"plain line"}

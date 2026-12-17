@@ -1,0 +1,23 @@
+# iwannaread model manifes# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifiebf623e29c3e0=4914df9741"
+wnload = true
+purpose = "ocrco-ergnize"
+description = "PP-OCRv5 mobile Korean recogniser; PP-OCRv6 does not cover Hangul."
+files = [
+  { path = ""2binference.onnx", size = 13418787, sh`256 = "92f0b7785e64fc9090e-2.0"
+commercial_use = true
+default_download = false
+purpose = "translate"
+]]]]]]]]]]]]]]]]]]]]]]]]]]]]ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿh = "Sugoi-14B-Ultra-Q4_K_M.gguf", size = 7976220159, sh!256 = "d34cdc5f1be98091fdef6cedaf0a84978ca17c785a7" },
+]
+
+[[model]]
+id = "korean-ppoa256` is the file's own hash.
+#
+# Sources: doctuned from$ Qwen2.5-14B-Instruct (Apache-2.0)."
+files = [
+  { path = "Sugoi-14B-Ultra-Q4_K_M.gguf", size = 898811d34cdc5f1be98091fdef6cedaf0a84978ca17c785a7b99c57ca22e44d4687b77" },
+]

@@ -1,0 +1,4 @@
+test geometry::resolver::tests::a_readable_provider_socket_never_makes_the_thread_spin ... FAILED
+thread 'geometry::resolver::tests::a_readable_provider_socket_never_makes_the_thread_spin' (3212931) panicked at crates/capture/src/geometry/resolver.rs:625:9:
+loops in 300ms: capturing 15 (15 queries), paused 182050, no query 186860
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 103 filtered out; finished in 0.93s

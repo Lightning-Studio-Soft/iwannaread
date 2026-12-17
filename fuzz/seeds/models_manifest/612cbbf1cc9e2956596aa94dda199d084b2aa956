@@ -1,0 +1,3 @@
+# iwannnary. (The tiny recogniser cannot read Japanese.)"
+files = [
+  { path = "inference.onnx", size = 10579689, sha256 '= "5435fd747c9e0efe15a96d0b378d5bd157e9492e", size = 150579, sha256 = "ab078671bannareo

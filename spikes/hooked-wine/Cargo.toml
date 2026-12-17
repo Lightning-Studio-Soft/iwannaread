@@ -1,0 +1,14 @@
+# hooked-wine spike: Textractor under Wine feeding iwr-bus on the Linux host.
+# See docs/phase1/hooked-wine.md.
+#
+#   game      a tiny Win32 "visual novel" that draws one Japanese line at a time
+#             with GDI TextOutW (built for x86_64-pc-windows-gnu, run under Wine)
+#   receiver  a Linux client: iwr_bus::hooked::TextractorSource on 127.0.0.1:6677
+[workspace]
+resolver = "3"
+members = ["game", "receiver"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false

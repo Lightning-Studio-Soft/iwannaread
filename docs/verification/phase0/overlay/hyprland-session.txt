@@ -1,0 +1,169 @@
+# Hyprland harness session facts, 2026-10-08. Display 155.
+# Produced by: WAYLAND_DEBUG=client scripts/nested/session.sh start hyprland 155 <state>, then the queries below; see the end of this file.
+
+## Versions
+Hyprland 0.56.2 built from branch v0.56.2-b at commit efb50993780079460b0cbed1363e2166a2de1d9f clean ([gha] Nix: update inputs).
+aquamarine: aquamarine-0.15.1
+labwc: /nix/store/dlv7rn9j25yg5p09fgk8bzy01xzs20xc-labwc-0.20.2 (wlroots-0.20.2)
+
+## Host (labwc headless, WAYLAND_DISPLAY=wayland-0): what Hyprland's Wayland backend needs
+interface: 'wl_shm',                                     version:  2, name:  2
+interface: 'zwp_linux_dmabuf_v1',                        version:  4, name:  4
+interface: 'wl_compositor',                              version:  6, name: 11
+interface: 'wl_seat',                                    version:  9, name: 17
+interface: 'xdg_wm_base',                                version:  6, name: 22
+	main device: 0xE280 (/dev/dri/card1 or /dev/dri/renderD128)
+HEADLESS-1 "Headless output 1"
+  Enabled: yes
+  Modes:
+    1280x800 px (current)
+
+## Hyprland (WAYLAND_DISPLAY=wayland-1): globals
+ext_background_effect_manager_v1 v1 ext_data_control_manager_v1 v1 ext_foreign_toplevel_image_capture_source_manager_v1 
+v1 ext_foreign_toplevel_list_v1 v1 ext_idle_notifier_v1 v2 ext_image_copy_capture_manager_v1 v1 
+ext_output_image_capture_source_manager_v1 v1 ext_session_lock_manager_v1 v1 ext_workspace_manager_v1 v1 
+hyprland_ctm_control_manager_v1 v2 hyprland_focus_grab_manager_v1 v1 hyprland_global_shortcuts_manager_v1 v1 
+hyprland_input_capture_manager_v1 v1 hyprland_lock_notifier_v1 v1 hyprland_surface_manager_v1 v2 
+hyprland_toplevel_export_manager_v1 v2 hyprland_toplevel_mapping_manager_v1 v1 org_kde_kwin_server_decoration_manager 
+v1 vicinae_hotkey_manager_v1 v1 wl_compositor v6 wl_data_device_manager v3 wl_drm v2 wl_output v4 wl_seat v9 wl_shm v2 
+wl_subcompositor v1 wp_alpha_modifier_v1 v1 wp_color_manager_v1 v3 wp_commit_timing_manager_v1 v1 
+wp_content_type_manager_v1 v1 wp_cursor_shape_manager_v1 v2 wp_fifo_manager_v1 v1 wp_fractional_scale_manager_v1 v1 
+wp_pointer_warp_v1 v1 wp_presentation v2 wp_security_context_manager_v1 v1 wp_single_pixel_buffer_manager_v1 v1 
+wp_tearing_control_manager_v1 v1 wp_viewporter v1 xdg_activation_v1 v1 xdg_system_bell_v1 v1 
+xdg_toplevel_tag_manager_v1 v1 xdg_wm_base v7 xdg_wm_dialog_v1 v1 xwayland_shell_v1 v1 zwlr_data_control_manager_v1 v2 
+zwlr_foreign_toplevel_manager_v1 v3 zwlr_gamma_control_manager_v1 v1 zwlr_layer_shell_v1 v5 zwlr_output_manager_v1 v4 
+zwlr_output_power_manager_v1 v1 zwlr_screencopy_manager_v1 v3 zwlr_virtual_pointer_manager_v1 v2 
+zwp_idle_inhibit_manager_v1 v1 zwp_input_method_manager_v2 v1 zwp_keyboard_shortcuts_inhibit_manager_v1 v1 
+zwp_linux_dmabuf_v1 v5 zwp_pointer_constraints_v1 v1 zwp_pointer_gestures_v1 v3 zwp_primary_selection_device_manager_v1 
+v1 zwp_relative_pointer_manager_v1 v1 zwp_tablet_manager_v2 v1 zwp_text_input_manager_v1 v1 zwp_text_input_manager_v3 
+v1 zwp_virtual_keyboard_manager_v1 v1 zxdg_decoration_manager_v1 v2 zxdg_exporter_v2 v1 zxdg_importer_v2 v1 
+zxdg_output_manager_v1 v3
+
+## hyprctl monitors -j
+{"name":"WAYLAND-1","description":"","width":1280,"height":800,"refreshRate":60.00000,"x":0,"y":0,"scale":1,"disabled":false}
+
+## Startup order on Hyprland's host connection (WAYLAND_DEBUG=client, xdg/surface requests and events only)
+# The output's xdg_toplevel is created, configured and acked before the first wl_buffer is attached.
+wl_seat#9.capabilities(0)
+-> xdg_wm_base#10.get_xdg_surface(new id xdg_surface#3, wl_surface#7)
+-> xdg_surface#3.get_toplevel(new id xdg_toplevel#11)
+-> xdg_toplevel#11.set_app_id("aquamarine")
+-> wl_surface#7.attach(nil, 0, 0)
+-> wl_surface#7.commit()
+wl_seat#9.capabilities(1)
+wl_seat#9.capabilities(3)
+xdg_toplevel#11.configure_bounds(1280, 800)
+xdg_toplevel#11.configure(0, 0, array[0])
+xdg_surface#3.configure(3)
+-> xdg_surface#3.ack_configure(3)
+-> wl_surface#7.attach(wl_buffer#15, 0, 0)
+-> wl_surface#7.commit()
+-> wl_surface#17.attach(wl_buffer#19, 0, 0)
+
+## Isolation of the running Hyprland (pid 952637, comm .Hyprland-wrapp)
+# Open device files:
+      9 /dev/dri/renderD128
+# /dev/dri and /dev/input inside its mount namespace:
+/dev/dri:
+renderD128
+
+/dev/input:
+# Own mount namespace: yes
+# Environment (bus, seat, session); absent = unset:
+DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-8hNze4V9Ge,guid=d5abed9cda094c38263ea6556ac83574
+DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus
+HYPRLAND_NO_RT=1
+HYPRLAND_NO_SD_NOTIFY=1
+HYPRLAND_NO_SD_VARS=1
+LIBSEAT_BACKEND=seatd
+SEATD_SOCK=/nonexistent/iwr-no-seatd
+WAYLAND_DISPLAY=wayland-0
+XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt155
+# Host labwc (pid 952440) open device files:
+      9 /dev/dri/renderD128
+
+## Capture cross-check: Hyprland's screencopy vs the host's capture of Hyprland's window, with the fullscreen game
+game: {"event":"resized","height":800.0,"width":1280.0}
+sizes: via-hyprland.png 1280x800; via-host.png 1280x800; 
+differing pixels (magick compare -metric AE): 0 (0)
+
+## Host log: protocol errors (expect none)
+0
+
+## After session.sh stop
+pgrep -x labwc: 
+pgrep -x .Hyprland-wrapp: 623766 630795  (623766 and 630795 predate this harness: leaked by the 2026-10-08 S5 attempt, runtime dirs iwr-rt121/123)
+session pids still alive: 
+
+## The commands
+    WAYLAND_DEBUG=client scripts/nested/session.sh start hyprland "$disp" "$S" 2>"$S.helpers-trace.log" || exit 1
+    (
+      # shellcheck disable=SC1091
+      source "$S/env"
+      hp=$(sed -n 4p "$S/pids"); lp=$(sed -n 2p "$S/pids")
+      echo "# Hyprland harness session facts, $(date -I). Display $disp."
+      echo "# Produced by: WAYLAND_DEBUG=client scripts/nested/session.sh start hyprland $disp <state>, then the queries below; see the end of this file."
+      echo
+      echo "## Versions"
+      Hyprland --version | sed -n 1p
+      echo "aquamarine: $(nix-store -q --references "$(dirname "$(dirname "$(command -v Hyprland)")")" | grep -o 'aquamarine-[0-9.]*')"
+      labwc=$(nix build --no-link --print-out-paths nixpkgs#labwc 2>/dev/null | grep -v -- -man$ | head -n1)
+      echo "labwc: $labwc ($(nix-store -q --references "$labwc" | grep -o 'wlroots-[0-9.]*'))"
+      echo
+      echo "## Host (labwc headless, WAYLAND_DISPLAY=$IWR_HOST_WAYLAND_DISPLAY): what Hyprland's Wayland backend needs"
+      WAYLAND_DISPLAY=$IWR_HOST_WAYLAND_DISPLAY wayland-info 2>/dev/null | grep -E "interface: '(xdg_wm_base|zwp_linux_dmabuf_v1|wl_compositor|wl_seat|wl_shm)'"
+      WAYLAND_DISPLAY=$IWR_HOST_WAYLAND_DISPLAY wayland-info 2>/dev/null | grep -m1 'main device'
+      WAYLAND_DISPLAY=$IWR_HOST_WAYLAND_DISPLAY "$(nix build --no-link --print-out-paths nixpkgs#wlr-randr 2>/dev/null | grep -v -- -man$ | head -n1)/bin/wlr-randr" | sed -n '1,4p'
+      echo
+      echo "## Hyprland (WAYLAND_DISPLAY=$WAYLAND_DISPLAY): globals"
+      wayland-info 2>/dev/null | grep -oE "interface: '[a-z0-9_]+', +version: +[0-9]+" \
+        | sed -E "s/interface: '([^']+)', +version: +([0-9]+)/\1 v\2/" | sort | paste -sd' ' | fold -s -w 120
+      echo
+      echo "## hyprctl monitors -j"
+      hyprctl monitors -j | jq -c '.[] | {name, description, width, height, refreshRate, x, y, scale, disabled}'
+      echo
+      echo "## Startup order on Hyprland's host connection (WAYLAND_DEBUG=client, xdg/surface requests and events only)"
+      echo "# The output's xdg_toplevel is created, configured and acked before the first wl_buffer is attached."
+      grep -E 'xdg_wm_base#[0-9]+\.get_xdg_surface|xdg_surface#[0-9]+\.(get_toplevel|configure|ack_configure)|xdg_toplevel#[0-9]+\.(configure|set_app_id)|wl_surface#[0-9]+\.(attach|commit)|wl_seat#[0-9]+\.capabilities' \
+        "$S/log/compositor.log" | sed -E 's/^\[[0-9:.]+\] \{Default Queue\} +//' | awk '{print} /attach\(wl_buffer/ {n++} n >= 1 && ++m >= 3 {exit}'
+      echo
+      echo "## Isolation of the running Hyprland (pid $hp, comm $(cat /proc/$hp/comm))"
+      echo "# Open device files:"
+      ls -l /proc/"$hp"/fd 2>/dev/null | grep -oE '/dev/(dri|input)/[^ ]+' | sort | uniq -c
+      echo "# /dev/dri and /dev/input inside its mount namespace:"
+      ls /proc/"$hp"/root/dev/dri /proc/"$hp"/root/dev/input 2>&1 | sed "s|/proc/$hp/root||"
+      echo "# Own mount namespace: $([ "$(readlink /proc/"$hp"/ns/mnt)" != "$(readlink /proc/self/ns/mnt)" ] && echo yes || echo NO)"
+      echo "# Environment (bus, seat, session); absent = unset:"
+      tr '\0' '\n' </proc/"$hp"/environ | grep -E '^(DBUS_[A-Z_]+|XDG_RUNTIME_DIR|WAYLAND_DISPLAY|LIBSEAT_BACKEND|SEATD_SOCK|HYPRLAND_NO_[A-Z_]+|XDG_SESSION_ID|XDG_CURRENT_DESKTOP|NOTIFY_SOCKET|DISPLAY)=' | sort
+      echo "# Host labwc (pid $lp) open device files:"
+      ls -l /proc/"$lp"/fd 2>/dev/null | grep -oE '/dev/(dri|input)/[^ ]+' | sort | uniq -c
+      echo
+      echo "## Capture cross-check: Hyprland's screencopy vs the host's capture of Hyprland's window, with the fullscreen game"
+      "$root/target/debug/iwr-stimulus" --fullscreen --log "$S/game.jsonl" --title "Stimulus VN" >"$S/game.stderr" 2>&1 &
+      g=$!
+      for _ in $(seq 100); do grep -q resized "$S/game.jsonl" 2>/dev/null && break; sleep 0.1; done
+      sleep 1
+      grim "$S/via-hyprland.png"
+      WAYLAND_DISPLAY=$IWR_HOST_WAYLAND_DISPLAY grim "$S/via-host.png"
+      kill "$g"; wait "$g" 2>/dev/null
+      echo "game: $(grep resized "$S/game.jsonl" | tail -n1)"
+      echo "sizes: $(magick identify -format '%f %wx%h; ' "$S/via-hyprland.png" "$S/via-host.png")"
+      echo "differing pixels (magick compare -metric AE): $(magick compare -metric AE "$S/via-hyprland.png" "$S/via-host.png" null: 2>&1)"
+      echo
+      echo "## Host log: protocol errors (expect none)"
+      grep -c 'error in client' "$S/log/host.log" || true
+    ) >"$out" 2>&1
+    P=$(cat "$S/pids")
+    scripts/nested/session.sh stop "$S"
+    sleep 1
+    {
+      echo
+      echo "## After session.sh stop"
+      echo "pgrep -x labwc: $(pgrep -x labwc | tr '\n' ' ')"
+      echo "pgrep -x .Hyprland-wrapp: $(pgrep -x .Hyprland-wrapp | tr '\n' ' ') (623766 and 630795 predate this harness: leaked by the 2026-10-08 S5 attempt, runtime dirs iwr-rt121/123)"
+      echo "session pids still alive: $(for p in $P; do kill -0 "$p" 2>/dev/null && echo "$p"; done)"
+      echo
+      echo "## The commands"
+      sed -n '/^WAYLAND_DEBUG=client/,$p' "$0" | sed 's/^/    /'
+    } >>"$out"
+    cat "$out"

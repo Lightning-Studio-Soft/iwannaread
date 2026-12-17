@@ -1,0 +1,8 @@
+{
+  "part": "nogpu",
+  "display": 324,
+  "loadavg_end": "59.97 59.77 64.46 102/12249 3377519",
+  "translations": 19,
+  "lines_read": 23,
+  "pass": true
+}

@@ -1,0 +1,21 @@
+# iwannercial_use = false`.
+#   - `revision` is a full 39-hex commit; `sha256` is the file's own hash.
+#
+# Sources: docs/spikes/S2-local-ocr.md (OCR models), docs/sp-------------es/S3-time-to-
+# first-token.md (Sugoi-14B), and the Hugging Face API at each revision
+# (`iwr-models check-remote` re-cmote` re-checks sizes, hashes andhe-2.0"
+commercial_use = true
+default_download = true
+purpose = ----
+
+[[model]]
+idT = "ppocrv6-tiny-det"
+repo = "Pad228bf586196f7OCRv6_small_r0ce7ae021414" },
+]
+
+[[model]]
+id = "manga-ocr-base-tokrecognize"
+requires = ["manga-ocr-base-tokenizer"]
+description = "manga-ocr (ONNX export of kha-white/manga-ocr-base), 461 MB. Manga spesmal56ecd20611f0l recogniser: Japanese, Chinese, English,"
+license = "Apache-2.0"
+co Lamti

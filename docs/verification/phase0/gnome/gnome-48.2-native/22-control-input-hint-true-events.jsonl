@@ -1,0 +1,16 @@
+{"above":true,"event":"ready","font":"Noto Sans CJK JP","font_weight":700.0,"mode":"interactive","panel_rect":[0,0,760,196],"pid":848147,"root":[1920,1080],"scale":1.0,"scale_source":"Xft.dpi","surface":"panel","t_ms":14,"take_focus":false,"type":"normal","unix_ms":1791500948524,"visual":"0x70","window":"0x800001","window_rect":[580,824,760,196],"wm_hints_input":true}
+{"event":"net-wm-state","state":["_NET_WM_STATE_ABOVE","_NET_WM_STATE_STICKY","_NET_WM_STATE_SKIP_TASKBAR","_NET_WM_STATE_SKIP_PAGER"],"t_ms":14,"unix_ms":1791500948524}
+{"above_sibling":"0x0","event":"configure","height":196,"t_ms":14,"unix_ms":1791500948524,"width":760,"x":580,"y":824}
+{"event":"net-wm-state","state":["_NET_WM_STATE_SKIP_PAGER","_NET_WM_STATE_SKIP_TASKBAR","_NET_WM_STATE_ABOVE","_NET_WM_STATE_STICKY"],"t_ms":15,"unix_ms":1791500948525}
+{"event":"map-notify","t_ms":26,"unix_ms":1791500948536}
+{"event":"expose","t_ms":29,"unix_ms":1791500948539,"uploaded":[760,196]}
+{"event":"enter","t_ms":29,"unix_ms":1791500948539,"x":380,"y":98}
+{"event":"net-wm-state","state":["_NET_WM_STATE_SKIP_PAGER","_NET_WM_STATE_SKIP_TASKBAR","_NET_WM_STATE_ABOVE","_NET_WM_STATE_DEMANDS_ATTENTION","_NET_WM_STATE_STICKY"],"t_ms":29,"unix_ms":1791500948539}
+{"event":"net-wm-state","state":["_NET_WM_STATE_SKIP_PAGER","_NET_WM_STATE_SKIP_TASKBAR","_NET_WM_STATE_ABOVE","_NET_WM_STATE_DEMANDS_ATTENTION","_NET_WM_STATE_STICKY"],"t_ms":45,"unix_ms":1791500948554}
+{"event":"motion","t_ms":60,"unix_ms":1791500948570,"x":380,"y":98}
+{"event":"motion","t_ms":925,"unix_ms":1791500949434,"x":380,"y":98}
+{"detail":"NONLINEAR","event":"focus-in","mode":"NORMAL","t_ms":955,"unix_ms":1791500949465}
+{"event":"net-wm-state","state":["_NET_WM_STATE_SKIP_PAGER","_NET_WM_STATE_SKIP_TASKBAR","_NET_WM_STATE_ABOVE","_NET_WM_STATE_STICKY","_NET_WM_STATE_FOCUSED"],"t_ms":955,"unix_ms":1791500949465}
+{"event":"net-wm-state","state":["_NET_WM_STATE_SKIP_PAGER","_NET_WM_STATE_SKIP_TASKBAR","_NET_WM_STATE_ABOVE","_NET_WM_STATE_STICKY","_NET_WM_STATE_FOCUSED"],"t_ms":956,"unix_ms":1791500949465}
+{"button":1,"event":"button-press","mode":"interactive","root_x":960,"root_y":922,"t_ms":956,"unix_ms":1791500949465,"x":380,"y":98}
+{"button":1,"event":"button-release","root_x":960,"root_y":922,"t_ms":1005,"unix_ms":1791500949515,"x":380,"y":98}

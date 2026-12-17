@@ -1,0 +1,164 @@
+{
+  "blocks_on_text": 36,
+  "blocks_seen": 36,
+  "checks": {
+    "blocks_land_on_the_text": true,
+    "cer_of_read_lines_le_0.02": true,
+    "lines_shown": true,
+    "no_partial_reads": true,
+    "read_90pct_of_lines": true
+  },
+  "kinds": [
+    "dialogue"
+  ],
+  "lines": [
+    {
+      "cer": 0.0,
+      "en": "A ship's horn echoed long over the harbor town at dusk.",
+      "id": "line-01",
+      "read": "夕暮れの港町に、汽笛が長く響いた。",
+      "read_ok": true,
+      "speaker": null,
+      "speaker_read": null,
+      "translations": 0,
+      "truth": "夕暮れの港町に、汽笛が長く響いた。"
+    },
+    {
+      "cer": 0.0,
+      "en": "\"Minato, you're late! The sun's about to set.\"",
+      "id": "line-02",
+      "read": "「湊くん、遅いよ! もう日が沈んじゃう」",
+      "read_ok": true,
+      "speaker": "灯",
+      "speaker_read": null,
+      "translations": 0,
+      "truth": "「湊くん、遅いよ！ もう日が沈んじゃう」"
+    },
+    {
+      "cer": 0.0,
+      "en": "\"Sorry. A weird cat blocked my way at the top of the hill.\"",
+      "id": "line-03",
+      "read": "「ごめん。坂の上で、変な猫に道をふさがれてさ」",
+      "read_ok": true,
+      "speaker": "湊",
+      "speaker_read": null,
+      "translations": 0,
+      "truth": "「ごめん。坂の上で、変な猫に道をふさがれてさ」"
+    },
+    {
+      "cer": 0.0,
+      "en": "\"Blaming the cat again. ...So, where's the letter?\"",
+      "id": "line-04",
+      "read": "「また猫のせいにする。……それで、例の手紙は？」",
+      "read_ok": true,
+      "speaker": "灯",
+      "speaker_read": null,
+      "translations": 0,
+      "truth": "「また猫のせいにする。……それで、例の手紙は？」"
+    },
+    {
+      "cer": 0.0,
+      "en": "I took a faded envelope out of my pocket.",
+      "id": "line-05",
+      "read": "僕はポケットから、色あせた封筒を取り出した。",
+      "read_ok": true,
+      "speaker": null,
+      "speaker_read": null,
+      "translations": 0,
+      "truth": "僕はポケットから、色あせた封筒を取り出した。"
+    },
+    {
+      "cer": 0.0,
+      "en": "The address said only: \"To the Lighthouse Keeper.\"",
+      "id": "line-06",
+      "read": "宛名には「灯台守様」とだけ書いてある。",
+      "read_ok": true,
+      "speaker": null,
+      "speaker_read": null,
+      "translations": 0,
+      "truth": "宛名には「灯台守様」とだけ書いてある。"
+    },
+    {
+      "cer": 0.0,
+      "en": "\"It turned up in your grandpa's desk, right?\"",
+      "id": "line-07",
+      "read": "「おじいちゃんの机から出てきたんでしょ？」",
+      "read_ok": true,
+      "speaker": "灯",
+      "speaker_read": null,
+      "translations": 0,
+      "truth": "「おじいちゃんの机から出てきたんでしょ？」"
+    },
+    {
+      "cer": 0.0,
+      "en": "\"Yeah. The postmark is thirty years old. But it was never opened.\"",
+      "id": "line-08",
+      "read": "「うん。消印は三十年前。でも、まだ封が開いてない」",
+      "read_ok": true,
+      "speaker": "湊",
+      "speaker_read": null,
+      "translations": 0,
+      "truth": "「うん。消印は三十年前。でも、まだ封が開いてない」"
+    },
+    {
+      "cer": 0.0,
+      "en": "\"...What do we do?\"",
+      "id": "line-09",
+      "read": "「……どうする?」",
+      "read_ok": true,
+      "speaker": "灯",
+      "speaker_read": null,
+      "translations": 0,
+      "truth": "「……どうする？」"
+    },
+    {
+      "cer": 0.0,
+      "en": "I gently broke the seal. Inside was a single sheet of letter paper.",
+      "id": "line-12",
+      "read": "僕はそっと封を切った。中には一枚の便箋。",
+      "read_ok": true,
+      "speaker": null,
+      "speaker_read": null,
+      "translations": 0,
+      "truth": "僕はそっと封を切った。中には一枚の便箋。"
+    },
+    {
+      "cer": 0.0,
+      "en": "\"'When the light blinks three times, I'll come for you'... it says.\"",
+      "id": "line-13",
+      "read": "「『光が三度またたいたら、迎えに行く』……だって」",
+      "read_ok": true,
+      "speaker": "湊",
+      "speaker_read": null,
+      "translations": 0,
+      "truth": "「『光が三度またたいたら、迎えに行く』……だって」"
+    },
+    {
+      "cer": 0.0,
+      "en": "\"Isn't that a love letter!? That's the kind you're not supposed to open!\"",
+      "id": "line-14",
+      "read": "「それ、ラブレターじゃない!？開けちゃだめなやつだよ!」",
+      "read_ok": true,
+      "speaker": "灯",
+      "speaker_read": null,
+      "translations": 0,
+      "truth": "「それ、ラブレターじゃない！？ 開けちゃだめなやつだよ！」"
+    }
+  ],
+  "lines_read": 12,
+  "lines_shown": 12,
+  "mode": "area",
+  "panel_on_game": [
+    0,
+    0
+  ],
+  "partial_reads": [],
+  "pass": true,
+  "reads": 12,
+  "speakers": 8,
+  "speakers_read": 0,
+  "status_samples": 54,
+  "total_cer_of_read_lines": 0.0,
+  "translated_once": 0,
+  "unmatched_reads": []
+}

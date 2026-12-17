@@ -1,0 +1,70 @@
+{
+  "phases": [
+    {
+      "n": 1,
+      "tag": "x11-s1-windowed",
+      "pass": true,
+      "checks": {
+        "content_matches_sway": true,
+        "origin_matches_screenshot": true,
+        "screenshot_match": "plain",
+        "scale_is_frame_over_logical": true,
+        "output_matches": true,
+        "fullscreen_matches": true,
+        "to_logical_lands_on_the_box": true,
+        "xwayland_alone_matches_sway": true
+      },
+      "provider": "sway-ipc"
+    },
+    {
+      "n": 2,
+      "tag": "x11-s1-fullscreen",
+      "pass": true,
+      "checks": {
+        "content_matches_sway": true,
+        "origin_matches_screenshot": true,
+        "screenshot_match": "plain",
+        "scale_is_frame_over_logical": true,
+        "output_matches": true,
+        "fullscreen_matches": true,
+        "to_logical_lands_on_the_box": true,
+        "xwayland_alone_matches_sway": true
+      },
+      "provider": "fullscreen"
+    },
+    {
+      "n": 3,
+      "tag": "x11-s2-windowed",
+      "pass": true,
+      "checks": {
+        "content_matches_sway": true,
+        "origin_matches_screenshot": true,
+        "screenshot_match": "logical",
+        "scale_is_frame_over_logical": true,
+        "output_matches": true,
+        "fullscreen_matches": true,
+        "to_logical_lands_on_the_box": true,
+        "xwayland_alone_matches_sway": true
+      },
+      "provider": "sway-ipc"
+    },
+    {
+      "n": 4,
+      "tag": "x11-s2-fullscreen",
+      "pass": true,
+      "checks": {
+        "content_matches_sway": true,
+        "origin_matches_screenshot": true,
+        "screenshot_match": "logical",
+        "scale_is_frame_over_logical": true,
+        "output_matches": true,
+        "fullscreen_matches": true,
+        "to_logical_lands_on_the_box": true,
+        "xwayland_alone_matches_sway": true
+      },
+      "provider": "fullscreen"
+    }
+  ],
+  "phases_passed": 4,
+  "phases_total": 4
+}

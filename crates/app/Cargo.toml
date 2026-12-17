@@ -1,0 +1,63 @@
+[package]
+name = "iwannaread"
+description = "Real-time screen translator"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "iwannaread"
+path = "src/main.rs"
+
+[dependencies]
+iwr-core.workspace = true
+iwr-bus.workspace = true
+iwr-surface.workspace = true
+iwr-ui.workspace = true
+iwr-store.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+ashpd = { version = "0.13", default-features = false, features = ["tokio", "file_chooser", "open_uri"] }
+iced = { workspace = true, features = ["image-without-codecs", "selector"] }
+iced_layershell.workspace = true
+futures.workspace = true
+serde.workspace = true
+# User theme files (`themes/*.toml`).
+toml = "1.1"
+# Decodes `ctl frame PATH` and `card:frames:DIR` test pictures; the pipeline
+# hands over raw RGBA.
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+# `iwannaread run`: capture, OCR and translation in the same process.
+iwr-pipeline.workspace = true
+# The capture cards the settings sheet offers.
+iwr-capture.workspace = true
+# gpu.rs: asks a hidden Vulkan surface whether it can be transparent (the
+# same wgpu as iced's), on a raw Wayland surface (libwayland, `system`).
+wgpu = { git = "https://github.com/playtron-os/wgpu.git", rev = "1b9a82c33", default-features = false, features = ["vulkan"] }
+wayland-client = { workspace = true, features = ["system"] }
+# gpu.rs: the same probe on a hidden depth-32 X window (X11 sessions, GNOME).
+x11rb = { version = "0.14", features = ["allow-unsafe-code", "dl-libxcb"] }
+# gpu.rs: whether the loaded ONNX Runtime can run OCR on the GPU.
+iwr-vision.workspace = true
+# The model ids Settings suggests for the API-key engine.
+iwr-translate.workspace = true
+# The phone view (translations on phones and tablets on the LAN).
+iwr-remote.workspace = true
+# First run of a package: download the OCR and OPUS-MT models (first_run.rs).
+iwr-models.workspace = true
+# Local AI: the managed llama-server, Ollama and running servers.
+iwr-local-ai.workspace = true
+tokio = { version = "1.53", features = ["rt", "time"] }
+
+[lints]
+workspace = true
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+# Headless renders of the settings sheet in every theme (L1 goldens).
+iced_test = { git = "https://github.com/playtron-os/iced.git" }
+tempfile = "3.27"

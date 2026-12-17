@@ -1,0 +1,12 @@
+2026-12-05 evening, win-final2 lane, commit 758af7db. windows.sh without -Force (idle 202969 ms, so the idle check passed).
+Monitors this run: monitor 0 = \\.\DISPLAY2 rect [3840,0,2560,1440] dpi 96 (1440p, not primary); monitor 1 = \\.\DISPLAY1 rect [0,0,3840,2160] dpi 168 (4K, primary, the main-suite monitor).
+The driver stopped at "the game covers the test monitor" (5 s timeout) on monitor 1: nothing clicked, nothing captured.
+Read-only follow-up (iwr-w32-probe covered 0 0 3840 2160 and windows; titles never printed):
+ covered: points 8160, foreign 8160, covered false
+ windows overlapping monitor 1, z-order, rect (x,y,w,h), ex_style:
+  z=4   0,2076,3840,84      TOPMOST,TOOLWINDOW  the taskbar
+  z=12  -12,-12,3864,2100   (none)              (an app window)  <- an app window that covers the monitor
+  z=30  3828,-12,2584,1416  (none)              (an app window) (on the 1440p, 12 px onto the 4K)
+  z=31  -12,-12,3864,2100   (none)              (an app window) (maximised on the 4K, below the covering window)
+  z=55,57,107 and others: shell windows
+The other windows were not moved or closed.

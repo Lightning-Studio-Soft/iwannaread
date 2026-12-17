@@ -1,0 +1,4 @@
+/target/
+# `cargo vendor` output used by the offline flatpak-builder build.
+/vendor/
+/.flatpak-builder/

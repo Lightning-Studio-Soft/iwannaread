@@ -1,0 +1,30 @@
+XDP: portal implementation supports org.freedesktop.impl.portal.ScreenCast
+(/nix/store/q8dr0mbn9r3kfqi41a4zfmii0cwl8ivw-xdg-desktop-portal-1.22.1/libexec/xdg-desktop-portal:761774): xdg-desktop-portal-WARNING **: 18:44:10.618: Choosing wlr.portal for org.freedesktop.impl.portal.ScreenCast via the deprecated UseIn 
+XDP: Using wlr.portal for org.freedesktop.impl.portal.ScreenCast in sway (fallback)
+XDP: Providing portal org.freedesktop.portal.ScreenCast
+XDP: Adding XdpAppInfo: org.flatpak app 'dev.iwannaread.FlatpakProbe' for :1.15
+XDP: Found XdpAppInfo in cache: org.flatpak app 'dev.iwannaread.FlatpakProbe' for :1.15
+XDP: Found XdpAppInfo in cache: org.flatpak app 'dev.iwannaread.FlatpakProbe' for :1.15
+XDP: Replacing restore data received from portal impl with a token
+XDP: Found XdpAppInfo in cache: org.flatpak app 'dev.iwannaread.FlatpakProbe' for :1.15
+XDP: Deleting XdpAppInfo: org.flatpak app 'dev.iwannaread.FlatpakProbe' for :1.15
+XDP: Adding XdpAppInfo: org.flatpak app 'dev.iwannaread.FlatpakProbe' for :1.20
+XDP: Found XdpAppInfo in cache: org.flatpak app 'dev.iwannaread.FlatpakProbe' for :1.20
+XDP: Replacing 'restore_token' with portal-specific data
+XDP: Found XdpAppInfo in cache: org.flatpak app 'dev.iwannaread.FlatpakProbe' for :1.20
+XDP: Replacing restore data received from portal impl with a token
+XDP: Found XdpAppInfo in cache: org.flatpak app 'dev.iwannaread.FlatpakProbe' for :1.20
+XDP: Deleting XdpAppInfo: org.flatpak app 'dev.iwannaread.FlatpakProbe' for :1.20
+XDP: Adding XdpAppInfo: XdpAppInfoHost app '' for :1.22
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app '' for :1.22
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app '' for :1.22
+XDP: Replacing restore data received from portal impl with a token
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app '' for :1.22
+XDP: Deleting XdpAppInfo: XdpAppInfoHost app '' for :1.22
+XDP: Adding XdpAppInfo: XdpAppInfoHost app '' for :1.24
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app '' for :1.24
+XDP: Replacing 'restore_token' with portal-specific data
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app '' for :1.24
+XDP: Replacing restore data received from portal impl with a token
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app '' for :1.24
+XDP: Deleting XdpAppInfo: XdpAppInfoHost app '' for :1.24

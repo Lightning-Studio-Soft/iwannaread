@@ -1,0 +1,13 @@
+{"event":"heartbeat","filled":false,"input_region":[],"live_frames":0,"mode":"reading","mono_ns":587789214494579,"outputs":[],"panel":{"height":120.0,"width":896.0,"x":0.0,"y":0.0},"presses":0,"surface":null}
+{"event":"layout","mono_ns":587789264641100,"outputs":[{"id":"HEADLESS-1","name":"HEADLESS-1","rect":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"safe_area":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"scale":null,"work_area":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0}}]}
+{"event":"surface_requested","mono_ns":587789265122002,"output":"HEADLESS-1"}
+{"event":"settings_saved","mono_ns":587789327701575,"path":"/home/user/dev/iwannaread-wt/live-langs/.cache/sessions/e2e-live-langs-sway-321/config/iwannaread/config.toml"}
+{"event":"frame","height":673,"mono_ns":587789551838284,"rect":{"height":673.0,"width":1116.0,"x":82.0,"y":75.0},"width":1116}
+{"event":"surface","mono_ns":587789552060381,"output":"HEADLESS-1","size":{"height":800.0,"width":1280.0}}
+{"event":"frame","height":673,"mono_ns":587816764165144,"rect":{"height":673.0,"width":1116.0,"x":82.0,"y":75.0},"width":1116}
+{"event":"frame","height":673,"mono_ns":587822461864577,"rect":{"height":673.0,"width":1116.0,"x":82.0,"y":75.0},"width":1116}
+{"event":"frame","height":673,"mono_ns":587828234031447,"rect":{"height":673.0,"width":1116.0,"x":82.0,"y":75.0},"width":1116}
+{"event":"frame","height":673,"mono_ns":587834057489911,"rect":{"height":673.0,"width":1116.0,"x":82.0,"y":75.0},"width":1116}
+{"event":"frame","height":673,"mono_ns":587839840298660,"rect":{"height":673.0,"width":1116.0,"x":82.0,"y":75.0},"width":1116}
+{"event":"frame","height":673,"mono_ns":587845481905905,"rect":{"height":673.0,"width":1116.0,"x":82.0,"y":75.0},"width":1116}
+{"event":"heartbeat","filled":false,"input_region":[{"height":24.0,"width":24.0,"x":628.0,"y":669.7999877929688}],"live_frames":0,"mode":"reading","mono_ns":587849207145136,"outputs":[["HEADLESS-1",{"height":800.0,"width":1280.0,"x":0.0,"y":0.0}]],"panel":{"height":66.19999694824219,"width":853.9440307617188,"x":213.02798461914062,"y":669.7999877929688},"presses":0,"surface":["HEADLESS-1",{"height":800.0,"width":1280.0}]}

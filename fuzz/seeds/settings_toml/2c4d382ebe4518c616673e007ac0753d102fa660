@@ -1,0 +1,7 @@
+version = 2
+target_language = "ent+A"
+
+[ennced]
+preset = "misual-novel"
+settle_ms = 150
+reduce_motion = true

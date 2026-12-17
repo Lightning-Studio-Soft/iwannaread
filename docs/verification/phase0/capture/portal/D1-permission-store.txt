@@ -1,0 +1,4 @@
+# PermissionStore.List("screencast")
+method return time=1791498835.743440 sender=:1.2 -> destination=:1.15 serial=4 reply_serial=2
+   array [
+   ]

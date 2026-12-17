@@ -1,0 +1,23 @@
+# The one place the llama.cpp release every package ships is named
+# (docs/phase2/local-ai.md "Part 3"). `scripts/packaging/llama-pin.sh check`
+# fails when a manifest names anything else.
+#
+# llama-server is the engine behind Settings > Local AI > "Run by iwannaread"
+# (crates/local-ai/src/server.rs). MIT, "Copyright (c) 2023-2026 The ggml
+# authors" (packaging/notices/llama-cpp.txt).
+#
+# Built from source (Flatpak, Nix): the commit's source archive. Shipped as
+# binaries (.deb, AppImage): the official Vulkan tarball of the same tag.
+# The AUR package uses Arch's own llama-cpp + ggml-vulkan instead.
+tag = "b13007"
+number = "13007"
+commit = "8f50b1db9a53059029f35bb6ae0084c01cee7b0b"
+# sha256 of https://codeload.github.com/ggml-org/llama.cpp/tar.gz/<commit>
+source_sha256 = "b81181b4735c6944dd1941af3e0d209238c17452ab537a3105cdc0875bb94971"
+# The same tree as Nix hashes it (fetchFromGitHub); filled in by the Nix step.
+source_nix_hash = "sha256-zOpV/Hs7gyd06eH2pY8pIJ7fnzMrQgx7VCeWjL9H1Xw="
+# sha256 of https://github.com/ggml-org/llama.cpp/releases/download/<tag>/llama-<tag>-bin-ubuntu-vulkan-x64.tar.gz
+vulkan_x64_sha256 = "4370a434692765106f6be3f57992286e4193bd868c282ee99e82a6b2c7275379"
+# Vulkan headers' SPIR-V companion that the Flatpak SDK lacks (Flatpak only).
+spirv_headers_tag = "vulkan-sdk-1.4.357.0"
+spirv_headers_sha256 = "4d703067a7e06331ccb37bdfed3f9b7879cc61969a2689ae95c95db34a47ff07"

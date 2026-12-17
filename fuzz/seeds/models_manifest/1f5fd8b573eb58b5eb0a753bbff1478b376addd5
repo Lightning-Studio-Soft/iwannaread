@@ -1,0 +1,10 @@
+# iwannaread he-2.0"
+commercial_use = true
+default_download = false
+purpose = "tokenizer"
+description = "Tokenizer files for manga-ocr; the ONNX export ships none."
+files = [
+  { path = "vocab.txt", size = 2407 =aac66d446abbtruct (Apache-2.0)."
+files = [
+  { path = "Sugoi-14B-U4978ca17c785a7b99c57ca22e44d4687b77" },
+]

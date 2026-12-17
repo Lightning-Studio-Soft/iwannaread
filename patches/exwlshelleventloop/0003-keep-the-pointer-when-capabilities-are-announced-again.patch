@@ -1,0 +1,42 @@
+diff --git a/third_party/layershellev/src/lib.rs b/third_party/layershellev/src/lib.rs
+index cd0d8ad..c07d341 100644
+--- a/third_party/layershellev/src/lib.rs
++++ b/third_party/layershellev/src/lib.rs
+@@ -4056,25 +4056,27 @@ impl<T: 'static> Dispatch<wl_seat::WlSeat, ()> for WindowState<T> {
+                     }
+                 }
+             }
++            // A pointer (or touch) is released only when the capability goes.
++            // Releasing it whenever the capabilities were announced again
++            // with the pointer still there left the app with no pointer after
++            // every other announcement: no clicks at all from then on.
+             if capabilities.contains(wl_seat::Capability::Pointer) {
+                 if state.pointer.is_none() {
+                     state.pointer = Some(seat.get_pointer(qh, ()));
+-                } else {
+-                    let pointer = state.pointer.take().unwrap();
+-                    if pointer.version() >= 3 {
+-                        pointer.release();
+-                    }
+                 }
++            } else if let Some(pointer) = state.pointer.take()
++                && pointer.version() >= 3
++            {
++                pointer.release();
+             }
+             if capabilities.contains(wl_seat::Capability::Touch) {
+                 if state.touch.is_none() {
+                     state.touch = Some(seat.get_touch(qh, ()));
+-                } else {
+-                    let touch = state.touch.take().unwrap();
+-                    if touch.version() >= 3 {
+-                        touch.release();
+-                    }
+                 }
++            } else if let Some(touch) = state.touch.take()
++                && touch.version() >= 3
++            {
++                touch.release();
+             }
+             if keyboard_installing {
+                 let text_input = state

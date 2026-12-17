@@ -1,0 +1,102 @@
+PASS 01-midnight-dark-phone: the late joiner shows the current line from the snapshot
+PASS 01-midnight-dark-phone: the scrollback has every earlier line (4)
+PASS 01-midnight-dark-phone: oldest first, newest at the bottom
+PASS 01-midnight-dark-phone: page background is the dark palette's #0f1117 (rgb(15, 17, 23))
+PASS 01-midnight-dark-phone: speaker name in the palette's speaker colour #ffd98c (rgb(255, 217, 140))
+PASS 01-midnight-dark-phone: the original is marked lang=ja (ja)
+PASS 01-midnight-dark-phone: scrolled to the newest line
+PASS 01-midnight-dark-phone: WCAG AA contrast of every visible text (4.5:1) and the status dot (3:1) (status 6.8, log text 16.0, log speaker 14.0, log source 7.4, current text 14.5, current speaker 12.7, current source 6.8, button 12.4, pressed button 7.6, ui: status dot 8.6)
+PASS 01-midnight-dark-phone: no CSP violations ([])
+PASS 01-midnight-dark-phone: no console errors, exceptions or dialogs
+PASS 01-midnight-dark-phone: every button has an accessible name (原文 Show the original text | Smaller text | Larger text | Colours: automatic)
+PASS 01-midnight-dark-phone: a page heading, a polite live region, landmarks (headings ["iwannaread: live translations"])
+PASS 02-midnight-light-phone: the late joiner shows the current line from the snapshot
+PASS 02-midnight-light-phone: the scrollback has every earlier line (4)
+PASS 02-midnight-light-phone: oldest first, newest at the bottom
+PASS 02-midnight-light-phone: page background is the light palette's #f7fbff (rgb(247, 251, 255))
+PASS 02-midnight-light-phone: speaker name in the palette's speaker colour #4076b3 (rgb(64, 118, 179))
+PASS 02-midnight-light-phone: the original is marked lang=ja (ja)
+PASS 02-midnight-light-phone: scrolled to the newest line
+PASS 02-midnight-light-phone: WCAG AA contrast of every visible text (4.5:1) and the status dot (3:1) (status 5.1, log text 18.1, log speaker 4.5, log source 4.9, current text 18.9, current speaker 4.7, current source 5.1, button 17.1, pressed button 5.9, ui: status dot 5.0)
+PASS 02-midnight-light-phone: no CSP violations ([])
+PASS 02-midnight-light-phone: no console errors, exceptions or dialogs
+PASS 03-sakura-light-streaming-phone: connected
+PASS 03-sakura-light-streaming-phone: a new line shows 'Translating…' before any text
+PASS 03-sakura-light-streaming-phone: delta 1 appears live
+PASS 03-sakura-light-streaming-phone: delta 2 appears live
+PASS 03-sakura-light-streaming-phone: a caret marks the line as still streaming
+PASS 03-sakura-light-streaming-phone: WCAG AA contrast of every visible text (4.5:1) and the status dot (3:1) (status 5.3, log text 12.0, log speaker 4.6, log source 5.0, current text 12.8, current speaker 4.9, current source 5.3, button 10.9, pressed button 4.9, ui: status dot 5.0)
+PASS 03-sakura-light-streaming-phone: delta 3 appears live
+PASS 03-sakura-light-streaming-phone: delta 4 appears live
+PASS 03-sakura-light-streaming-phone: when done, the polite live region announces the whole line once
+PASS 14-scrolled-back-phone: a new line while reading back shows 'Newest ↓' and keeps the position
+PASS 14-scrolled-back-phone: WCAG AA contrast of every visible text (4.5:1) and the status dot (3:1) (status 5.3, log text 12.0, log speaker 4.6, log source 5.0, current text 12.8, current speaker 4.9, current source 5.3, button 10.9, pressed button 4.9, newest button 4.9, ui: status dot 5.0)
+PASS 14-scrolled-back-phone: 'Newest' scrolls to the newest line and hides itself
+PASS 15-theme-switch: set_theme restyles the open page in place (Sakura → Midnight, light)
+PASS 03-sakura-light-streaming-phone: no CSP violations ([])
+PASS 03-sakura-light-streaming-phone: no console errors, exceptions or dialogs
+PASS 04-sakura-dark-phone: the late joiner shows the current line from the snapshot
+PASS 04-sakura-dark-phone: the scrollback has every earlier line (4)
+PASS 04-sakura-dark-phone: oldest first, newest at the bottom
+PASS 04-sakura-dark-phone: page background is the dark palette's #2a0f1c (rgb(42, 15, 28))
+PASS 04-sakura-dark-phone: speaker name in the palette's speaker colour #ffb7cb (rgb(255, 183, 203))
+PASS 04-sakura-dark-phone: the original is marked lang=ja (ja)
+PASS 04-sakura-dark-phone: scrolled to the newest line
+PASS 04-sakura-dark-phone: WCAG AA contrast of every visible text (4.5:1) and the status dot (3:1) (status 6.2, log text 16.7, log speaker 10.9, log source 7.0, current text 14.9, current speaker 9.7, current source 6.2, button 12.6, pressed button 4.9, ui: status dot 7.9)
+PASS 04-sakura-dark-phone: no CSP violations ([])
+PASS 04-sakura-dark-phone: no console errors, exceptions or dialogs
+PASS 05-error-badge-phone: the badge shows and the last good text stays, dimmed
+PASS 05-error-badge-phone: WCAG AA contrast of every visible text (4.5:1) and the status dot (3:1) (status 6.8, log text 16.0, log speaker 14.0, log source 7.4, current text 7.7, current speaker 12.7, current source 6.8, badge 6.5, button 12.4, pressed button 7.6, ui: status dot 8.6)
+PASS 05-error-badge-phone: the next line clears the badge
+PASS 05-error-badge-phone: pausing on the PC shows in the status
+PASS 05-error-badge-phone: no CSP violations ([])
+PASS 05-error-badge-phone: no console errors, exceptions or dialogs
+PASS 06-midnight-dark-tablet: the late joiner shows the current line from the snapshot
+PASS 06-midnight-dark-tablet: the scrollback has every earlier line (7)
+PASS 06-midnight-dark-tablet: oldest first, newest at the bottom
+PASS 06-midnight-dark-tablet: page background is the dark palette's #0f1117 (rgb(15, 17, 23))
+PASS 06-midnight-dark-tablet: speaker name in the palette's speaker colour #ffd98c (rgb(255, 217, 140))
+PASS 06-midnight-dark-tablet: the original is marked lang=ja (ja)
+PASS 06-midnight-dark-tablet: scrolled to the newest line
+PASS 06-midnight-dark-tablet: WCAG AA contrast of every visible text (4.5:1) and the status dot (3:1) (status 6.8, log text 16.0, log speaker 14.0, log source 7.4, current text 14.5, current speaker 12.7, current source 6.8, button 12.4, pressed button 7.6, ui: status dot 8.6)
+PASS 06-midnight-dark-tablet: no CSP violations ([])
+PASS 06-midnight-dark-tablet: no console errors, exceptions or dialogs
+PASS 07-area-mode-phone: connected
+PASS 07-area-mode-phone: blocks appear as 'Translating…' first
+PASS 07-area-mode-phone: translations stream into the blocks, listed in reading order
+PASS 07-area-mode-phone: the map numbers each block where it is on screen ([["1",3.125,4.16667],["2",4.6875,22.2222],["3",64.0625,22.2222],["4",4.6875,31.9444],["5",64.0625,31.9444],["6",4.6875,41.6667],["7",76.5625,88.8889]])
+PASS 07-area-mode-phone: a block list taller than the screen is shown from its title and map, not its end
+PASS 07-area-mode-phone: the last subtitle line is shown as history in area mode
+PASS 07-area-mode-phone: WCAG AA contrast of every visible text (4.5:1) and the status dot (3:1) (status 6.8, log text 16.0, log speaker 14.0, log source 7.4, current text 14.5, current speaker 12.7, current source 6.8, button 12.4, pressed button 7.6, area title 6.8, area text 14.5, area source 6.8, block number 7.6, ui: status dot 8.6)
+PASS 07-area-mode-phone: clearing the area hides the blocks
+PASS 07-area-mode-phone: no CSP violations ([])
+PASS 07-area-mode-phone: no console errors, exceptions or dialogs
+PASS 08-disconnected-phone: connected
+PASS 08-disconnected-phone: when the app stops, the page says so, keeps the text and counts down to a retry
+PASS 08-disconnected-phone: WCAG AA contrast of every visible text (4.5:1) and the status dot (3:1) (status 6.8, log text 16.0, log speaker 14.0, log source 7.4, current text 14.5, current speaker 12.7, current source 6.8, button 12.4, pressed button 7.6, toast 14.5, toast countdown 6.8, ui: status dot 6.2)
+PASS 08b-reconnected: the page reconnects on its own and shows the new state
+PASS 09-expired-link-phone: a page with an old token learns its link expired
+PASS 09-expired-link-phone: WCAG AA contrast of every visible text (4.5:1) and the status dot (3:1) (status 6.8, log text 16.0, log speaker 14.0, log source 7.4, current text 14.5, current source 6.8, button 12.4, pressed button 7.6, toast 14.5, toast countdown 6.8, ui: status dot 6.2)
+PASS 08-disconnected-phone: no CSP violations ([])
+PASS 08-disconnected-phone: no console errors, exceptions or dialogs (expected while the server is down or has a new token: "network": "WebSocket connection to 'ws://127.0.0.1:39011/ws?t=PhoneViewDemoToken0001' failed: Error during WebSocket handshake: Unexpected response code: 403" | "network": "WebSocket connection to 'ws://127.0.0.1:39011/ws?t=PhoneViewDemoToken0001' failed: Error during WebSocket handshake: Unexpected response code: 403" | "network": "Failed to load resource: the server responded with a status of 403 (Forbidden)")
+PASS 10-untrusted-text-phone: markup in OCR or translated text is shown as text
+PASS 10-untrusted-text-phone: no element was created from the text (0)
+PASS 10-untrusted-text-phone: no script ran (title unchanged) (iwannaread)
+PASS 10-untrusted-text-phone: Trusted Types (CSP) refuse HTML from strings ("TypeError")
+PASS 10-untrusted-text-phone: the only CSP violation is the deliberate innerHTML probe (["require-trusted-types-for trusted-types-sink"])
+PASS 11-no-wake-lock-notice-phone: without the Wake Lock API the page says the screen may turn off, and why
+PASS 11-no-wake-lock-notice-phone: WCAG AA contrast of every visible text (4.5:1) and the status dot (3:1) (status 6.8, log text 16.0, log speaker 14.0, log source 7.4, current text 14.5, current source 6.8, button 12.4, pressed button 7.6, notice 6.8, ui: status dot 8.6)
+PASS 11-no-wake-lock-notice-phone: 'Got it' hides the notice
+PASS 11-no-wake-lock-notice-phone: no CSP violations ([])
+PASS 11-no-wake-lock-notice-phone: no console errors, exceptions or dialogs
+PASS 12-original-hidden-larger-text-phone: connected
+PASS 12-original-hidden-larger-text-phone: the 原文 button hides the original and says so (aria-pressed=false)
+PASS 12-original-hidden-larger-text-phone: A+ twice makes the text 1.2× (1.2)
+PASS 12-original-hidden-larger-text-phone: WCAG AA contrast of every visible text (4.5:1) and the status dot (3:1) (status 6.8, log text 16.0, log speaker 14.0, current text 14.5, current speaker 12.7, button 12.4, ui: status dot 8.6)
+PASS 12-original-hidden-larger-text-phone: the colours button forces the light palette (rgb(247, 251, 255))
+PASS 12-original-hidden-larger-text-phone: preferences survive a reload
+PASS 12-original-hidden-larger-text-phone: no CSP violations ([])
+PASS 12-original-hidden-larger-text-phone: no console errors, exceptions or dialogs
+PASS 403-without-token: the page without ?t= is 403 Forbidden (status 403, body "403 Forbidden\n")
+PASS 13-qr: the QR code PNG decodes to the page URL (http://192.168.1.20:47615/?t=PhoneViewDemoToken0001)
+101/101 checks passed

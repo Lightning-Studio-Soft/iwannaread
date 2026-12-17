@@ -1,0 +1,21 @@
+$ iwr-capture-probe v4l2 list   # host: sysfs only, nothing opened
+[{"bus":"usb","by_id":["/dev/v4l/by-id/usb-046d_C922_Pro_Stream_Webcam_SERIAL-video-index0"],"dev":"81:0","driver":"uvcvideo","index":0,"loopback":false,"name":"C922 Pro Stream Webcam","node":"video0","path":"/dev/video0","usb":{"bus_path":"3-2.2","id":"046d:085c","manufacturer":null,"product":"C922 Pro Stream Webcam","serial":"(redacted)","speed_mbps":480}},{"bus":"usb","by_id":["/dev/v4l/by-id/usb-046d_C922_Pro_Stream_Webcam_SERIAL-video-index1"],"dev":"81:1","driver":"uvcvideo","index":1,"loopback":false,"name":"C922 Pro Stream Webcam","node":"video1","path":"/dev/video1","usb":{"bus_path":"3-2.2","id":"046d:085c","manufacturer":null,"product":"C922 Pro Stream Webcam","serial":"(redacted)","speed_mbps":480}}]
+$ iwr-capture-probe v4l2 info --device '/dev/video0'
+error: refusing /dev/video0: iwr-capture-probe never opens video0 or video1
+{"error":"refusing /dev/video0: iwr-capture-probe never opens video0 or video1"}
+exit 1
+$ iwr-capture-probe v4l2 info --device '/dev/video1'
+error: refusing /dev/video1: iwr-capture-probe never opens video0 or video1
+{"error":"refusing /dev/video1: iwr-capture-probe never opens video0 or video1"}
+exit 1
+$ iwr-capture-probe v4l2 info --device 'video1'
+error: refusing /dev/video1: iwr-capture-probe never opens video0 or video1
+{"error":"refusing /dev/video1: iwr-capture-probe never opens video0 or video1"}
+exit 1
+$ iwr-capture-probe v4l2 info --device 'C922'
+error: refusing /dev/video0: iwr-capture-probe never opens video0 or video1
+{"error":"refusing /dev/video0: iwr-capture-probe never opens video0 or video1"}
+exit 1
+$ iwr-capture-probe v4l2 list   # in the live session environment
+refusing to run: XDG_RUNTIME_DIR="/run/user/1000" is not an isolated harness session (source <state>/env)
+exit 3

@@ -1,0 +1,26 @@
+# PermissionStore.List("screencast")
+method return time=1791507350.423694 sender=:1.6 -> destination=:1.21 serial=8 reply_serial=2
+   array [
+      string "PiKW0tlPqWL6QO6_4oE4Jg"
+   ]
+# PermissionStore.Lookup("screencast", "PiKW0tlPqWL6QO6_4oE4Jg")
+method return time=1791507350.428388 sender=:1.6 -> destination=:1.23 serial=10 reply_serial=2
+   array [
+      dict entry(
+         string "io.github.iwannaread.PortalWindow"
+         array [
+            string "yes"
+         ]
+      )
+   ]
+   variant       struct {
+         string "COSMIC"
+         uint32 1
+         variant             struct {
+               array [
+               ]
+               array [
+                  string "gMr1aW1vRT6A4OsRPtfV5KRIb0kF8HZB"
+               ]
+            }
+      }

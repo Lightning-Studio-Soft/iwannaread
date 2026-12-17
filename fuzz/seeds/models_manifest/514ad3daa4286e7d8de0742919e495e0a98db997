@@ -1,0 +1,16 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# the platform data directory. The app embeds this file at build time.
+#
+# Rules (enforced by `iwr-models check-licences`, which CI runs):
+#   - `default_download = true` models must have a permissive licence and
+#     `commercial_use = true`. Nothing non-commercial ever downloads by default.
+#   - A lic# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,"""
+# `iwr-moepo = "PaddlePaddle/PP-OCRv6_tiny_det_onnx"
+reAision = "1ba1506c0380b8f0b0\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\3dd14245ence that forbids commercial use must say `commercial_use = false`.
+#   - `revision` i9aac66d4cila ever dows a full 40-hex commit; `shan256` loi

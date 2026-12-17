@@ -1,0 +1,73 @@
+01:42:49 base1 novel-area load 7.08 8.07 19.73
+  rc=0 area: 12/12 lines read (CER of read lines 0.0000), 0 partial, 0 unmatched reads, translated once 0, speakers 0/8, blocks on text 32/32, panel on game 0/0
+  end load 10.92 8.95 19.29
+01:43:50 new1 novel-area load 10.92 8.95 19.29
+  rc=0 area: 12/12 lines read (CER of read lines 0.0000), 0 partial, 0 unmatched reads, translated once 0, speakers 0/8, blocks on text 34/34, panel on game 0/0
+  end load 20.07 11.62 19.49
+01:44:51 base1 novel-default load 20.07 11.62 19.49
+  rc=0 subtitle: 28/30 lines read (CER of read lines 0.0053), 0 partial, 2 unmatched reads, translated once 28, speakers 21/21, blocks on text 0/0, panel on game 119/119
+  end load 35.17 20.56 21.77
+01:47:01 new1 novel-default load 35.17 20.56 21.77
+  rc=0 subtitle: 28/30 lines read (CER of read lines 0.0053), 0 partial, 2 unmatched reads, translated once 28, speakers 21/21, blocks on text 0/0, panel on game 118/118
+  end load 38.75 27.22 24.09
+01:49:12 base2 novel-area load 38.75 27.22 24.09
+  rc=0 area: 12/12 lines read (CER of read lines 0.0000), 0 partial, 0 unmatched reads, translated once 0, speakers 0/8, blocks on text 30/30, panel on game 0/0
+  end load 37.93 29.03 24.91
+01:50:14 new2 novel-area load 37.93 29.03 24.91
+  rc=0 area: 12/12 lines read (CER of read lines 0.0000), 0 partial, 0 unmatched reads, translated once 0, speakers 0/8, blocks on text 30/30, panel on game 0/0
+  end load 39.47 31.25 25.97
+01:51:24 base2 novel-default load 39.47 31.25 25.97
+  rc=0 subtitle: 28/30 lines read (CER of read lines 0.0053), 0 partial, 2 unmatched reads, translated once 28, speakers 21/21, blocks on text 0/0, panel on game 118/118
+  end load 47.85 37.51 29.01
+01:53:38 new2 novel-default load 47.85 37.51 29.01
+  rc=0 subtitle: 28/30 lines read (CER of read lines 0.0053), 0 partial, 2 unmatched reads, translated once 28, speakers 21/21, blocks on text 0/0, panel on game 118/118
+  end load 51.45 42.47 31.95
+01:55:49 base3 novel-area load 51.45 42.47 31.95
+  rc=0 area: 12/12 lines read (CER of read lines 0.0000), 0 partial, 0 unmatched reads, translated once 0, speakers 0/8, blocks on text 32/32, panel on game 0/0
+  end load 50.44 43.95 33.18
+01:56:52 new3 novel-area load 50.44 43.95 33.18
+  rc=0 area: 12/12 lines read (CER of read lines 0.0000), 0 partial, 0 unmatched reads, translated once 0, speakers 0/8, blocks on text 30/30, panel on game 0/0
+  end load 50.61 45.14 34.26
+01:57:54 base3 novel-default load 50.61 45.14 34.26
+  rc=1 subtitle: 28/30 lines read (CER of read lines 0.0053), 1 partial, 2 unmatched reads, translated once 28, speakers 21/21, blocks on text 0/0, panel on game 118/118
+  end load 59.31 50.36 37.60
+02:00:05 new3 novel-default load 59.31 50.36 37.60
+  rc=0 subtitle: 28/30 lines read (CER of read lines 0.0053), 0 partial, 2 unmatched reads, translated once 28, speakers 21/21, blocks on text 0/0, panel on game 117/117
+  end load 60.27 53.73 40.50
+02:02:15 base4 novel-area load 60.27 53.73 40.50
+  rc=0 area: 12/12 lines read (CER of read lines 0.0000), 0 partial, 0 unmatched reads, translated once 0, speakers 0/8, blocks on text 30/30, panel on game 0/0
+  end load 61.02 55.29 41.94
+02:03:18 new4 novel-area load 61.02 55.29 41.94
+  rc=0 area: 12/12 lines read (CER of read lines 0.0000), 0 partial, 0 unmatched reads, translated once 0, speakers 0/8, blocks on text 29/29, panel on game 0/0
+  end load 60.31 56.15 43.14
+02:04:21 base4 novel-default load 60.31 56.15 43.14
+  rc=0 subtitle: 28/30 lines read (CER of read lines 0.0053), 0 partial, 2 unmatched reads, translated once 28, speakers 21/21, blocks on text 0/0, panel on game 118/118
+  end load 62.87 58.62 45.76
+02:06:32 new4 novel-default load 62.87 58.62 45.76
+  rc=0 subtitle: 28/30 lines read (CER of read lines 0.0053), 0 partial, 2 unmatched reads, translated once 28, speakers 21/21, blocks on text 0/0, panel on game 117/117
+  end load 63.07 60.41 48.12
+02:08:43 base5 novel-area load 63.07 60.41 48.12
+  rc=0 area: 12/12 lines read (CER of read lines 0.0000), 0 partial, 0 unmatched reads, translated once 0, speakers 0/8, blocks on text 30/30, panel on game 0/0
+  end load 62.02 60.66 48.98
+02:09:45 new5 novel-area load 62.02 60.66 48.98
+  rc=0 area: 12/12 lines read (CER of read lines 0.0000), 0 partial, 0 unmatched reads, translated once 0, speakers 0/8, blocks on text 31/31, panel on game 0/0
+  end load 63.47 61.36 50.02
+02:10:48 base5 novel-default load 63.47 61.36 50.02
+  rc=1 subtitle: 28/30 lines read (CER of read lines 0.0053), 2 partial, 2 unmatched reads, translated once 28, speakers 21/21, blocks on text 0/0, panel on game 118/118
+  end load 61.80 61.52 51.57
+02:12:59 new5 novel-default load 61.80 61.52 51.57
+  rc=0 subtitle: 28/30 lines read (CER of read lines 0.0053), 0 partial, 2 unmatched reads, translated once 28, speakers 21/21, blocks on text 0/0, panel on game 116/116
+  end load 59.95 60.96 52.73
+02:15:11 base6 novel-area load 59.95 60.96 52.73
+  rc=0 area: 12/12 lines read (CER of read lines 0.0000), 0 partial, 0 unmatched reads, translated once 0, speakers 0/8, blocks on text 29/29, panel on game 0/0
+  end load 57.99 60.17 52.97
+02:16:14 new6 novel-area load 57.99 60.17 52.97
+  rc=0 area: 12/12 lines read (CER of read lines 0.0000), 0 partial, 0 unmatched reads, translated once 0, speakers 0/8, blocks on text 29/29, panel on game 0/0
+  end load 57.46 59.64 53.28
+02:17:16 base6 novel-default load 57.46 59.64 53.28
+  rc=0 subtitle: 28/30 lines read (CER of read lines 0.0053), 0 partial, 2 unmatched reads, translated once 28, speakers 21/21, blocks on text 0/0, panel on game 116/116
+  end load 50.12 56.40 52.95
+02:19:27 new6 novel-default load 50.12 56.40 52.95
+  rc=0 subtitle: 28/30 lines read (CER of read lines 0.0053), 0 partial, 2 unmatched reads, translated once 28, speakers 21/21, blocks on text 0/0, panel on game 118/118
+  end load 44.46 51.91 51.73
+DONE

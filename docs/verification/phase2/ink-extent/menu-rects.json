@@ -1,0 +1,273 @@
+{
+  "blocks": [
+    {
+      "after": {
+        "height": 57,
+        "width": 267,
+        "x": 0,
+        "y": 158
+      },
+      "before": {
+        "height": 57,
+        "width": 787,
+        "x": 0,
+        "y": 158
+      },
+      "room_after": null,
+      "room_before": null,
+      "source": "title button 1 (English word, Japanese label)"
+    },
+    {
+      "after": {
+        "height": 41.3,
+        "width": 202.3,
+        "x": 12.8,
+        "y": 240.8
+      },
+      "before": {
+        "height": 41.3,
+        "width": 220.3,
+        "x": 12.8,
+        "y": 240.8
+      },
+      "room_after": null,
+      "room_before": null,
+      "source": "title button 2"
+    },
+    {
+      "after": {
+        "height": 29.6,
+        "width": 440.6,
+        "x": 399.7,
+        "y": 394.7
+      },
+      "before": {
+        "height": 29.6,
+        "width": 440.6,
+        "x": 399.7,
+        "y": 394.7
+      },
+      "room_after": null,
+      "room_before": null,
+      "source": "menu item"
+    },
+    {
+      "after": {
+        "height": 26.1,
+        "width": 69.1,
+        "x": 75.4,
+        "y": 300.4
+      },
+      "before": {
+        "height": 26.1,
+        "width": 69.1,
+        "x": 75.4,
+        "y": 300.4
+      },
+      "room_after": {
+        "height": 26.1,
+        "width": 97.1,
+        "x": 63.4,
+        "y": 300.4
+      },
+      "room_before": {
+        "height": 26.1,
+        "width": 97.1,
+        "x": 63.4,
+        "y": 300.4
+      },
+      "source": "menu description line"
+    },
+    {
+      "after": {
+        "height": 38.6,
+        "width": 208.6,
+        "x": 9.7,
+        "y": 365.7
+      },
+      "before": {
+        "height": 38.6,
+        "width": 259.6,
+        "x": 9.7,
+        "y": 365.7
+      },
+      "room_after": {
+        "height": 52.6,
+        "width": 212.6,
+        "x": 5.7,
+        "y": 355.7
+      },
+      "room_before": {
+        "height": 52.6,
+        "width": 263.6,
+        "x": 5.7,
+        "y": 355.7
+      },
+      "source": "name plate"
+    },
+    {
+      "after": {
+        "height": 38.6,
+        "width": 272.6,
+        "x": 1.7,
+        "y": 119.7
+      },
+      "before": {
+        "height": 38.6,
+        "width": 275.3,
+        "x": 0,
+        "y": 119.7
+      },
+      "room_after": {
+        "height": 60.6,
+        "width": 273.6,
+        "x": 0.7,
+        "y": 111.7
+      },
+      "room_before": {
+        "height": 65.9,
+        "width": 275.3,
+        "x": 0,
+        "y": 106.4
+      },
+      "source": "footer hint line"
+    },
+    {
+      "after": {
+        "height": 29.6,
+        "width": 88.6,
+        "x": 159.2,
+        "y": 66.2
+      },
+      "before": {
+        "height": 29.6,
+        "width": 88.6,
+        "x": 159.2,
+        "y": 66.2
+      },
+      "room_after": {
+        "height": 32.6,
+        "width": 181.6,
+        "x": 107.2,
+        "y": 64.2
+      },
+      "room_before": {
+        "height": 32.6,
+        "width": 181.6,
+        "x": 107.2,
+        "y": 64.2
+      },
+      "source": "block 7"
+    },
+    {
+      "after": {
+        "height": 30.8,
+        "width": 68.8,
+        "x": 4.6,
+        "y": 498.6
+      },
+      "before": {
+        "height": 30.8,
+        "width": 68.8,
+        "x": 4.6,
+        "y": 498.6
+      },
+      "room_after": {
+        "height": 30.8,
+        "width": 68.8,
+        "x": 4.6,
+        "y": 498.6
+      },
+      "room_before": {
+        "height": 30.8,
+        "width": 68.8,
+        "x": 4.6,
+        "y": 498.6
+      },
+      "source": "block 8"
+    },
+    {
+      "after": {
+        "height": 23.8,
+        "width": 139.8,
+        "x": 686.1,
+        "y": 12.1
+      },
+      "before": {
+        "height": 23.8,
+        "width": 139.8,
+        "x": 686.1,
+        "y": 12.1
+      },
+      "room_after": {
+        "height": 40.8,
+        "width": 202.4,
+        "x": 634.1,
+        "y": 10.1
+      },
+      "room_before": {
+        "height": 40.8,
+        "width": 202.4,
+        "x": 634.1,
+        "y": 10.1
+      },
+      "source": "block 9"
+    },
+    {
+      "after": {
+        "height": 53.3,
+        "width": 221.3,
+        "x": 339.4,
+        "y": 344.4
+      },
+      "before": {
+        "height": 53.3,
+        "width": 532.3,
+        "x": 339.4,
+        "y": 344.4
+      },
+      "room_after": {
+        "height": 53.3,
+        "width": 241.3,
+        "x": 328.4,
+        "y": 344.4
+      },
+      "room_before": {
+        "height": 53.3,
+        "width": 543.3,
+        "x": 328.4,
+        "y": 344.4
+      },
+      "source": "block 10"
+    },
+    {
+      "after": {
+        "height": 38.6,
+        "width": 762.3,
+        "x": 184.7,
+        "y": 489.7
+      },
+      "before": {
+        "height": 38.6,
+        "width": 762.3,
+        "x": 184.7,
+        "y": 489.7
+      },
+      "room_after": {
+        "height": 38.6,
+        "width": 762.3,
+        "x": 184.7,
+        "y": 489.7
+      },
+      "room_before": {
+        "height": 38.6,
+        "width": 762.3,
+        "x": 184.7,
+        "y": 489.7
+      },
+      "source": "block 11"
+    }
+  ],
+  "command": "replay <frames dir> --fps 5 --seconds 25 --translator opus-mt, once at d34e54f6 and once with the fix",
+  "frame": "1st-system4_1.jpg, 947x533 (not committed: the game art)"
+}

@@ -1,0 +1,119 @@
+2026-12-02T23:18:57.907130Z  INFO iwannaread: graphics gpu={"nvidia":false,"overlay_backend":"default","user_backend":null}
+2026-12-02T23:18:57.929831Z  INFO iwannaread::overlay: control socket listening path=/tmp/claude-1000/iwr-rt270/iwannaread.sock
+2026-12-02T23:18:57.929947Z  INFO iced_layershell::x11: x11 backend compositing=true visual="0x40" xft_dpi=96.0 wm="Openbox" outputs=[Output { name: "screen", px: Rect { x: 0.0, y: 0.0, width: 1280.0, height: 800.0 }, mm: 339, primary: false, scale: 1.0, logical: Rect { x: 0.0, y: 0.0, width: 1280.0, height: 800.0 } }] override_redirect=true
+MESA-EGL: warning: DRI3 error: Could not get DRI3 device
+MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
+2026-12-02T23:18:58.143232Z  INFO iced_wgpu::window::compositor: Settings {
+    present_mode: AutoVsync,
+    backends: Backends(
+        NOOP | VULKAN | GL | METAL | DX12 | BROWSER_WEBGPU,
+    ),
+    default_font: Font {
+        family: Name(
+            "Noto Sans CJK JP",
+        ),
+        weight: Normal,
+        stretch: Normal,
+        style: Normal,
+    },
+    default_text_size: Pixels(
+        16.0,
+    ),
+    antialiasing: None,
+}
+2026-12-02T23:18:58.193813Z  INFO iced_wgpu::window::compositor: Available adapters: [
+    AdapterInfo {
+        name: "AMD Radeon 8060S Graphics (RADV STRIX_HALO)",
+        vendor: 4098,
+        device: 5510,
+        device_type: IntegratedGpu,
+        device_pci_bus_id: "0000:c3:00.0",
+        driver: "radv",
+        driver_info: "Mesa 26.2.4",
+        backend: Vulkan,
+        subgroup_min_size: 32,
+        subgroup_max_size: 64,
+        transient_saves_memory: false,
+    },
+    AdapterInfo {
+        name: "llvmpipe (LLVM 21.1.8, 256 bits)",
+        vendor: 65541,
+        device: 0,
+        device_type: Cpu,
+        device_pci_bus_id: "",
+        driver: "llvmpipe",
+        driver_info: "Mesa 26.2.4 (LLVM 21.1.8)",
+        backend: Vulkan,
+        subgroup_min_size: 8,
+        subgroup_max_size: 8,
+        transient_saves_memory: false,
+    },
+    AdapterInfo {
+        name: "llvmpipe (LLVM 21.1.8, 256 bits)",
+        vendor: 65541,
+        device: 0,
+        device_type: Cpu,
+        device_pci_bus_id: "",
+        driver: "",
+        driver_info: "4.6 (Core Profile) Mesa 26.2.4",
+        backend: Gl,
+        subgroup_min_size: 4,
+        subgroup_max_size: 128,
+        transient_saves_memory: false,
+    },
+]
+MESA: info: vulkan: No DRI3 support detected - required for presentation
+Note: you can probably enable DRI3 in your Xorg config
+2026-12-02T23:18:58.198295Z  INFO iced_wgpu::window::compositor: Selected: AdapterInfo {
+    name: "llvmpipe (LLVM 21.1.8, 256 bits)",
+    vendor: 65541,
+    device: 0,
+    device_type: Cpu,
+    device_pci_bus_id: "",
+    driver: "llvmpipe",
+    driver_info: "Mesa 26.2.4 (LLVM 21.1.8)",
+    backend: Vulkan,
+    subgroup_min_size: 8,
+    subgroup_max_size: 8,
+    transient_saves_memory: false,
+}
+2026-12-02T23:18:58.199538Z  INFO iced_wgpu::window::compositor: Available formats: Copied {
+    it: Iter(
+        [
+            Bgra8UnormSrgb,
+            Bgra8Unorm,
+        ],
+    ),
+}
+2026-12-02T23:18:58.199601Z  INFO iced_wgpu::window::compositor: Filtered formats (no special features): [
+    Bgra8UnormSrgb,
+    Bgra8Unorm,
+]
+2026-12-02T23:18:58.199614Z  INFO iced_wgpu::window::compositor: Available alpha modes: [
+    PreMultiplied,
+    Inherit,
+]
+2026-12-02T23:18:58.199633Z  INFO iced_wgpu::window::compositor: Selected format: Bgra8Unorm with alpha mode: PreMultiplied
+2026-12-02T23:18:58.519294Z  INFO iced_layershell::x11: x11 window opened xid="0xc00001" namespace="iwannaread-overlay" x=0 y=0 width=1280 height=800 output="screen" scale=1.0 override_redirect=true takes_keys=false
+2026-12-02T23:18:58.583739Z  INFO iced_layershell::x11: x11 input region xid="0xc00001" rects=1 remap=false
+2026-12-02T23:18:58.846912Z  INFO iced_layershell::x11: x11 window opened xid="0xc00006" namespace="iwannaread-settings" x=760 y=0 width=520 height=800 output="screen" scale=1.0 override_redirect=true takes_keys=true
+2026-12-02T23:19:01.482890Z DEBUG iced_layershell::x11: x11 cursor interaction=Pointer cursor=12582926
+2026-12-02T23:19:03.447258Z DEBUG iced_layershell::x11: x11 cursor interaction=Grab cursor=12582930
+2026-12-02T23:19:04.421241Z DEBUG iced_layershell::x11: x11 cursor interaction=None cursor=12582934
+2026-12-02T23:19:04.776161Z DEBUG iced_layershell::x11: x11 cursor interaction=Pointer cursor=12582926
+2026-12-02T23:19:05.407636Z DEBUG iced_layershell::x11: x11 cursor interaction=None cursor=12582934
+2026-12-02T23:19:06.253495Z DEBUG iced_layershell::x11: x11 cursor interaction=Text cursor=12582938
+2026-12-02T23:19:06.634630Z  INFO iced_layershell::x11: x11 re-raised windows=2
+2026-12-02T23:19:08.792304Z DEBUG iced_layershell::x11: x11 clipboard read ok=true
+2026-12-02T23:19:11.216608Z DEBUG iced_layershell::x11: x11 clipboard read ok=true
+2026-12-02T23:19:11.438338Z DEBUG iced_layershell::x11: x11 cursor interaction=None cursor=12582934
+2026-12-02T23:19:12.762972Z DEBUG iced_layershell::x11: x11 cursor interaction=Text cursor=12582938
+2026-12-02T23:19:13.643564Z  INFO iced_layershell::x11: x11 focus handed back (activate) window="0x600002"
+2026-12-02T23:19:13.645611Z  INFO iced_layershell::x11: x11 window closed xid="0xc00006"
+2026-12-02T23:19:15.894951Z DEBUG iced_layershell::x11: x11 cursor interaction=Pointer cursor=12582926
+2026-12-02T23:19:16.611870Z  INFO iced_layershell::x11: x11 input region xid="0xc00001" rects=1 remap=false
+2026-12-02T23:19:16.619653Z DEBUG iced_layershell::x11: x11 cursor interaction=Grab cursor=12582930
+2026-12-02T23:19:16.721880Z DEBUG iced_layershell::x11: x11 cursor interaction=ResizingDiagonallyDown cursor=12582942
+2026-12-02T23:19:17.545354Z  INFO iced_layershell::x11: x11 input region xid="0xc00001" rects=1 remap=false
+2026-12-02T23:19:17.585236Z DEBUG iced_layershell::x11: x11 cursor interaction=None cursor=12582934
+2026-12-02T23:19:17.647021Z  INFO iced_layershell::x11: x11 window closed xid="0xc00001"

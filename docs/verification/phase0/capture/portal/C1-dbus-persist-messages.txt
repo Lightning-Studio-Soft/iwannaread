@@ -1,0 +1,98 @@
+method call time=1791498804.258842 sender=:1.13 -> destination=org.freedesktop.portal.Desktop serial=31 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.ScreenCast; member=SelectSources
+   object path "/org/freedesktop/portal/desktop/session/1_13/ashpd_lD3F6obKgn"
+   array [
+      dict entry(
+         string "handle_token"
+         variant             string "ashpd_NaiW7AMpec"
+      )
+      dict entry(
+         string "types"
+         variant             uint32 1
+      )
+      dict entry(
+         string "multiple"
+         variant             boolean false
+      )
+      dict entry(
+         string "cursor_mode"
+         variant             uint32 1
+      )
+      dict entry(
+         string "persist_mode"
+         variant             uint32 2
+      )
+   ]
+
+method call time=1791498804.259379 sender=:1.10 -> destination=:1.6 serial=63 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.impl.portal.ScreenCast; member=SelectSources
+   object path "/org/freedesktop/portal/desktop/request/1_13/ashpd_NaiW7AMpec"
+   object path "/org/freedesktop/portal/desktop/session/1_13/ashpd_lD3F6obKgn"
+   string "io.github.iwannaread.Spike"
+   array [
+      dict entry(
+         string "types"
+         variant             uint32 1
+      )
+      dict entry(
+         string "multiple"
+         variant             boolean false
+      )
+      dict entry(
+         string "cursor_mode"
+         variant             uint32 1
+      )
+      dict entry(
+         string "persist_mode"
+         variant             uint32 2
+      )
+   ]
+
+method return time=1791498804.321614 sender=:1.6 -> destination=:1.10 serial=10 reply_serial=71
+   uint32 0
+   array [
+      dict entry(
+         string "streams"
+         variant             array [
+               struct {
+                  uint32 42
+                  array [
+                     dict entry(
+                        string "position"
+                        variant                            struct {
+                              int32 0
+                              int32 0
+                           }
+                     )
+                     dict entry(
+                        string "size"
+                        variant                            struct {
+                              int32 1280
+                              int32 800
+                           }
+                     )
+                     dict entry(
+                        string "source_type"
+                        variant                            uint32 1
+                     )
+                  ]
+               }
+            ]
+      )
+      dict entry(
+         string "persist_mode"
+         variant             uint32 21845
+      )
+      dict entry(
+         string "restore_data"
+         variant             struct {
+               string "wlroots"
+               uint32 1
+               variant                   array [
+                     dict entry(
+                        string "output_name"
+                        variant                            string "HEADLESS-1"
+                     )
+                  ]
+            }
+      )
+   ]
+

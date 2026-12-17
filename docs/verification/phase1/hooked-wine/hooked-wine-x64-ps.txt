@@ -1,0 +1,15 @@
+    PID COMMAND         COMMAND
+      1 bwrap           bwrap --dev-bind / / --dev /dev --tmpfs /dev/shm --tmpfs /run/user --tmpfs /tmp --bind /tmp/claude-1000 /tmp/claude-1000 --unshare-net --unshare-pid --proc /proc --die-with-parent --tmpfs /run/dbus --tmpfs /run/systemd/journal -- env HW_SCRATCH=/tmp/claude-1000/iwr-hw-x64 HW_DISPLAY=222 HW_SPIKE=/home/user/dev/iwannaread/.claude/worktrees/agent-a385c301ced0d8be6/spikes/hooked-wine HW_WINE=/nix/store/iqz6znvsfry5rv20pbypmmy93fxm4g45-wine64-11.0 HW_RUN=/tmp/claude-1000/iwr-hw-x64/run HW_GAME_EXE=/home/user/dev/iwannaread/.claude/worktrees/agent-a385c301ced0d8be6/target/x86_64-pc-windows-gnu/debug/iwr-vn-gdi.exe HW_BIN=/home/user/dev/iwannaread/.claude/worktrees/agent-a385c301ced0d8be6/target/debug HW_TXSTAGE=/tmp/claude-1000/iwr-hw-x64/tx HW_HOOKMODE=hcode HW_AUTO_MS=1500 HW_EXPECT=11 HW_SELECT_UNTIL=title bash /home/user/dev/iwannaread/.claude/worktrees/agent-a385c301ced0d8be6/spikes/hooked-wine/scripts/inner.sh
+      2 bash            bash /home/user/dev/iwannaread/.claude/worktrees/agent-a385c301ced0d8be6/spikes/hooked-wine/scripts/inner.sh
+     16 Xvfb            Xvfb :222 -screen 0 1280x800x24 -nolisten tcp
+    194 main            iwr-vn-gdi.exe --script C:\games\iwr-vn-gdi\script.txt --log Z:/tmp/claude-1000/iwr-hw-x64/run/game.jsonl --auto-ms 1500 --pos 16,16 --size 900,200
+    198 wineserver      /nix/store/iqz6znvsfry5rv20pbypmmy93fxm4g45-wine64-11.0/lib/wine/../../bin/wineserver
+    204 services.exe    C:\windows\system32\services.exe
+    207 winedevice.exe  C:\windows\system32\winedevice.exe
+    216 plugplay.exe    C:\windows\system32\plugplay.exe
+    222 svchost.exe     C:\windows\system32\svchost.exe -k LocalServiceNetworkRestricted
+    228 winedevice.exe  C:\windows\system32\winedevice.exe
+    247 explorer.exe    C:\windows\system32\explorer.exe /desktop
+    254 rpcss.exe       C:\windows\system32\rpcss.exe
+    295 Textractor.exe  Textractor.exe -piwr-vn-gdi.exe
+    825 ps              ps -eo pid,comm,args

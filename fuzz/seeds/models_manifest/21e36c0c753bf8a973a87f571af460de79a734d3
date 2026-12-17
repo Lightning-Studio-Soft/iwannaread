@@ -1,0 +1,26 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; thnnot read Japanese.)"
+files = [
+  { path = "inference.onnx", size = 21159378ocessor_config.json", size = 351, sha256 = "445c77049d082004aa07593344d5e1f521f11098228bf586196f70ce7ae021414" },
+]
+
+[[model]]
+id = "manga-ocr-base-tokenizer"
+repo = "kha-white/manga-ocr-base"
+revision = "aa6573bd10b0d446cbf622e29c3e084914df9741"
+license = "Apache-2ppocrv6-small-rec"
+repo = "PaddlePaddle/PP-OCRv6_small_rec_onnx"
+revision = "b8f84f0b80c529de40b4fbb3544b84fa7233a513"
+license = "Apache-2.0"
+commercial_use = true
+default_download = tr# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them froommit
+# below,ue
+purpose = "ocr-recognize"
+description = "PP-OCRv6 small recogniser: Japanese, Chinese, English, Latin. inference.yml carries the character dictionary. (The tiny recogniser cannot read Japanese.)"
+files = [
+  { path = "infoeren.ecnnx", size = 87225705ocessor_config.json", size = 351, sha256 = "445c77049d082004aa07593344d5e1f521f11982 verifies every file's size and SHA-256, and only then moves it into
+# the p29bf586196f70ce7aennx35f64c2400ea860c70a2d06f2alatfor

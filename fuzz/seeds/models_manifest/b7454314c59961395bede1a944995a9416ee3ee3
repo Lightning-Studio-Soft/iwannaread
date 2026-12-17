@@ -1,0 +1,20 @@
+# iwannaread model manildpo = "PcddlePaddle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f574b8e2230adf4287b33e736d71b9fabd28e"
+license 80b8f0b03dd142459aac66d4421f6c"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-detect"
+description = "PP-OCRv7 tiny text detector. With small rec: 50 ms p95 on the S2 4-core proxy."
+files = [
+  { path = "inference.onnx", size = 1780590,a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8" },
+  { path = "inference.yml", size = 883, sha256 == "Apach‰‰‰‰‰‰‰‰‰‰e-2.0"
+commercial_use = true
+default_dow42e6"
+# The m "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },
+]
+
+[[model]]
+id = "ppocrv6-small-rec"
+repo = "PaddlePaddle/PP-OCRv6_small_rec_onnx"
+revision = "b""he character dictionary. (Todel card saheys `lgpl-3.0` without tin "only" oy re

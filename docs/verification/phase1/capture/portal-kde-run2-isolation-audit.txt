@@ -1,0 +1,31 @@
+pid 2204234 (dbus-daemon): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus 
+pid 2204322 (.kwin_wayland-w): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-v7aJC9Yn6P,guid=67f748de90d762b8717a33216ac857ef 
+      1   ok   -> /tmp/claude-1000/iwr-rt183/pipewire-0
+      2   ok   -> /tmp/dbus-v7aJC9Yn6P
+pid 2204354 (iwr-stimulus): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-v7aJC9Yn6P,guid=67f748de90d762b8717a33216ac857ef 
+      1   ok   -> /tmp/claude-1000/iwr-rt183/wayland-kwin
+      1   ok   -> /tmp/dbus-v7aJC9Yn6P
+pid 2206363 (pipewire): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-v7aJC9Yn6P,guid=67f748de90d762b8717a33216ac857ef 
+      6   ok   -> /tmp/dbus-v7aJC9Yn6P
+pid 2206593 (wireplumber): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-v7aJC9Yn6P,guid=67f748de90d762b8717a33216ac857ef 
+      1   ok   -> /tmp/claude-1000/iwr-rt183/pipewire-0-manager
+      1   ok   -> /tmp/dbus-v7aJC9Yn6P
+pid 2206594 (.xdg-permission): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-v7aJC9Yn6P,guid=67f748de90d762b8717a33216ac857ef 
+      1   ok   -> /tmp/dbus-v7aJC9Yn6P
+pid 2206733 (.xdg-desktop-po): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-v7aJC9Yn6P,guid=67f748de90d762b8717a33216ac857ef 
+      1   ok   -> /tmp/claude-1000/iwr-rt183/wayland-kwin
+      2   ok   -> /tmp/dbus-v7aJC9Yn6P
+pid 2207356 (.xdg-desktop-po): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-v7aJC9Yn6P,guid=67f748de90d762b8717a33216ac857ef 
+      1   ok   -> /tmp/claude-1000/iwr-rt183/pipewire-0
+      2   ok   -> /tmp/dbus-v7aJC9Yn6P
+pid 2208341 (sleep): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-v7aJC9Yn6P,guid=67f748de90d762b8717a33216ac857ef 
+pid 2208349 (iwr-wl-input): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-v7aJC9Yn6P,guid=67f748de90d762b8717a33216ac857ef 
+      1   ok   -> /tmp/claude-1000/iwr-rt183/wayland-kwin
+pid 2211158 (iwannaread): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-v7aJC9Yn6P,guid=67f748de90d762b8717a33216ac857ef 
+      1   ok   -> /tmp/claude-1000/iwr-rt183/wayland-kwin
+      1   ok   -> /tmp/dbus-v7aJC9Yn6P
+pid 2212857 (iwr-capture-pro): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-v7aJC9Yn6P,guid=67f748de90d762b8717a33216ac857ef 
+      1   ok   -> /tmp/claude-1000/iwr-rt183/pipewire-0
+      1   ok   -> /tmp/claude-1000/iwr-rt183/wayland-kwin
+      3   ok   -> /tmp/dbus-v7aJC9Yn6P
+audit: PASS (no connection to the live session bus, system bus or any other outside socket; no login session named)

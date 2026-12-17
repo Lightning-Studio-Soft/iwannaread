@@ -1,0 +1,91 @@
+{
+  "tag": "05-ipc-wl",
+  "compositor": "niri",
+  "pass": true,
+  "source": "niri-ipc",
+  "content_origin": [
+    130.0,
+    70.0
+  ],
+  "known_position": [
+    130,
+    70
+  ],
+  "matches_known_position": true,
+  "check": {
+    "image": "/home/user/dev/iwannaread/.claude/worktrees/agent-ad82da74eb950be64/.cache/sessions/geometry-niri-187/geo/05-ipc-wl.png",
+    "rect": [
+      170,
+      410,
+      720,
+      120
+    ],
+    "ring_pixels": 3344,
+    "ring_magenta": 3344,
+    "yellow_pixels": 0,
+    "first_yellow": null,
+    "inside": [
+      26,
+      42,
+      108
+    ],
+    "inside_is_navy": true,
+    "outside": [
+      34,
+      89,
+      84
+    ],
+    "outside_ok": true,
+    "pass": true
+  },
+  "geometry": {
+    "chain_errors": [],
+    "extra": {},
+    "found": true,
+    "geometry": {
+      "decorated": [
+        130.0,
+        70.0,
+        800.0,
+        768.0
+      ],
+      "fullscreen": false,
+      "global": [
+        130.0,
+        70.0,
+        800.0,
+        768.0
+      ],
+      "output": "winit",
+      "output_rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "rect": [
+        130.0,
+        70.0,
+        800.0,
+        768.0
+      ],
+      "source": "niri-ipc"
+    },
+    "provider": "niri",
+    "query": {
+      "app_id": "iwr-game",
+      "frame_size": null,
+      "handle": null,
+      "pid": null,
+      "title": null
+    },
+    "query_ms": {
+      "max": 0.376,
+      "n": 5,
+      "p50": 0.088
+    },
+    "setup_ms": 0.01,
+    "x": 130.0,
+    "y": 70.0
+  }
+}

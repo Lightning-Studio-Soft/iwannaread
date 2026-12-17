@@ -1,0 +1,3 @@
+# 2026-10-18T16:17:23-04:00 load: 73.80 58.52 65.91 model: google/gemini-3.1-flash-lite extra: {"provider":{"order":["Google AI Studio"],"allow_fallbacks":false},"reasoning":{"effort":"minimal"}} scenes: all limit: 20 prompt: docs/verification/phase2/translators/translators-product-system-prompt.txt clean: strict
+20 lines, 0 errors; TTFT p50 530.9 ms, p95 811.1 ms (min 441.6, max 938.0)
+# end 2026-10-18T16:17:36-04:00 load: 78.55 60.05 66.33

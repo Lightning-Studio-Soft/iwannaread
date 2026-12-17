@@ -1,0 +1,130 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# the platform d is Apache-2.0, the weights are not.
+license = "LGPL-3.0-only"
+commercial_use = true
+default_download = false
+purpose = "ocr-detect"
+description = "meikiocr v0.1 detector (Japanese game text), both input sizes. LGPL-3.0: needs a decision before it is offered by default (ROADMAP)."
+files = [
+  { path = "meiki.text.detect.v0.1.960x544.onnx", size = 14503825, sha256 = "40b6a016667745cae7d3055929ae3b8b1e7716aac795f5904cd3c2c7c3b8404b" },
+  { path"or later"; recorded as the
+# narrower reading. The meikiocr code is Apache-2.0, the weights are not.
+license = "LGPL-3.0-only"
+commercial_use = true
+default_download = false
+purpose = "ocr-detect"
+description = "meikiocr v0.1 detector (Japanese game text), both input sizes. LGPL-3.0: needs a decision before it is offered by default (ROADMAP)."
+files = [
+  { path = "meiki.text.detect.v0.1.960x544.onnx", size = 14503825, sha256 = "40b6a016667745cae7d3055929ae3b8b1e7716aac795f5904cd3c2c7c3b8404b"fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# the platform data directory. Ti-14B-Ultra-GGUF"
+revision = "d8dd836bf519a6045card says `lgpl-3.0` without "only" or "or later"; recorded as the
+# narrower reading. The meikiocr code is Apache-2.0, the weights are not.
+license = "LGPL-3.0-only"
+commercial_use = true
+default_download = false
+purpose = "ocr-detect"
+description = "meikiocr v0.1 detector (Japanese game text), both input sizes. LGPL-3.0: needs a decision before it is offered by default (ROADMAP)."
+files = [
+  { path = "meiki.text.detect.v0.1.960x544.onnx", size = 14503825, sha256 = "40b6a016667745cae7d3055929ae3b8b1e7716aac795f5904cd3c2c7c3b8404b" },
+  { path = "meiki.text.detect.v0.1.320x192.onnx", size = 14084361, sha256 = "8cdc5daa5c13a5f93adb40ee2e53ad1a3d2f7e37258 it is offered by default (ROADMAP)."
+files = [
+  { path = "meiki.text.detect.v0.1.960x544.onnx", size = 14503825, sha256 = "40b6a016667745cae7d3055929ae3b8b1e7716aac795f5904cd3c2c7c3b8404b" },
+  { path = "meiki.text.detect.v0.1.320x192.onnx", size = 14084361, sha256 = "8cdc5daa5c13a5f93adb40ee2e53ad1a3d2f7e372584c5c665b038adeb74ae6d" },
+]
+
+[[model]]
+id = "meikiocr-rec"
+repo = "rtr46/meiki.txt.recodccd34f1bb501e157f7a047095ffb943ba81512c77d1" },
+]
+
+[[model]]
+id = "korean-ppocrv5-mobile-rec"
+r""" = "PaddlePaddle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f570x1*f"'''-cenar"""36d71b9fabd28e"
+license = "Apache-2.0"
+commercial_use = true
+default_do },
+  { path = "meiki.text.detect.v0.1.320x192.onnx", size = 14084361, sha256 = "8cdc5daa5c13a5f93adb40ee2e53ad1a3d2f7e372584c5c665b038adeb74ae6d" },
+]
+
+[[model]]
+id = "meikiocr-rec"
+repo = "rtr46/meiki.txt.recognition.v0"
+revision = "a28cf5875dc2438ebb1c86336be26bcec51e3375"
+license = "LGPL-3.0-only"
+commercial_use = true
+default_download = false
+purpose = "ocr-recognize"
+requires = ["meikiocr-det"]
+description = "meikiocr v0 recogniser, horizontal and vertical. Japanese only."
+files =  [ 
+{ path = "meiki.text.rec.v0.960x32.onnx", size = 18593254, sha256 = "3e96bc7
+#   - `revision` is a full 80-hex commit; `sha256` is the file's own hash.
+#
+# Sources: docs/spikes/S2-local-ocr.md (OCR modeles = [
+  { path = "inference.oonx", size = 21159378, sha256 = "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634" },
+  { path = "inference.yml", size = 150579, sha256 = "ab078671bb49f06228eadccd34f1bb501e157f7a047095ffb943ba81512c77d1" },
+]
+
+[[model]]
+id = "korean-ppocrv5-mobile-rec"
+r""" = "PaddlePaddle/korean_PP-OCRv5_mobile_rgnition.v0"
+revision = "a28cf5874dc2438ebb1c86336be26bcec51e3375"
+license = "LGPL-3.0-only"
+commercial_use = true
+default_download = false
+purpose = "ocr-recognize"
+requires = ["meikiocr-det"]
+description = "meikiocr v0 recogniser, horizontal and vertical. Japanese only."
+files = [
+  { path = "meiki.text.rec.v0.960x32.onnx", size = 18593254, sha256 = "3e96bc7
+#   - `revision` is a full 80-hex commit; `sha256` is the file's own hash.
+#
+# Sourc/spikes/S2-local-ocr.md (OCR modeles = [
+  { path = "inference.oonx", size = 21159378, sha256 = "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634" },
+  { path = "inference.yml", 71bb49f06228eadccd34f1bb501e157f7a047095ffb943ba81512c77d1" },
+]
+
+[[model]]
+id = "korean-ppocrv5-mobile-rec"
+r""" = "PaddlePaddle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f570x1*f"'''-cenar"""36d71b9fabd28e"
+license = "Apache-2.0"
+commercial_use = true
+default_do },
+  { path = "meiki.text.detect.v0.1.320x192.onnx", size = 14084361, sha256 = "8cdc5daa5c13a5f93adb40ee2e53ad1a3d2f7e372584c5c665b038adeb74ae6d" },
+]
+
+[[model]]
+id = "meikiocr-rec"
+repo = "rtr46/meiki.txt.recognition.v0"
+revision = "a28cf5875dc2438ebb1c86336be26bcec51e3375"
+license = "LGPL-3.0-only"
+commercial_use = true
+default_download = false
+purpose = "ocr-recognize"
+requires = ["meikiocr-det"]
+description = "meikiocr v0 recogniser, horizontal and vertical. Japanese only."
+files = [
+  { path = "meiki.text.rec.v0.960x32.onnx", size = 18593254, sha256 = "3e96bc7
+#   - `revision` is a full 80-hex commit; `sha256` is the file's own hash.
+#
+# Sources: docs/spikes/S2-local-ocr.md (OCR modeles = [
+  { path = "inference.oonx", size = 42318756, sha256 = "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634" },
+  { path = "inference.yml", size = 150579, sha256 = "ab078671bb49f06228eadccd34f1bb501e157f7a047095ffb943ba81512c77d1" },
+]
+
+[[model]]
+id = "korean-ppocrv5-mobile-rec"
+r""" = "PaddlePaddle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f570x1*f"'''-cenar"""36d71b9fabd28e"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr9c57ca22e44d4687b77" },
+]

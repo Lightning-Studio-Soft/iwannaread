@@ -1,0 +1,13 @@
+{
+  "elapsed_ms": 758,
+  "events": [
+    "Connected { url: \"ws://127.0.0.1:45907\" }",
+    "Text(HookedText { segment: Segment { text: \"一つ目\", speaker: None, source_rect: None, language: None }, received_ns: 110336600058756, source: Textractor, raw: \"一つ目\" })",
+    "Disconnected { reason: \"closed by the server\", retry_in: 50ms }",
+    "Disconnected { reason: \"IO error: Connection refused (os error 111)\", retry_in: 100ms }",
+    "Disconnected { reason: \"IO error: Connection refused (os error 111)\", retry_in: 200ms }",
+    "Disconnected { reason: \"IO error: Connection refused (os error 111)\", retry_in: 400ms }",
+    "Connected { url: \"ws://127.0.0.1:45907\" }",
+    "Text(HookedText { segment: Segment { text: \"二つ目\", speaker: None, source_rect: None, language: None }, received_ns: 110337356833483, source: Textractor, raw: \"二つ目\" })"
+  ]
+}

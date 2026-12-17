@@ -1,0 +1,11 @@
+sway ready: WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt320 
+game at 82,75 1116x673
+PASS game_window_found
+recommended here: Gemma 4 26B (best) | Gemma 4 12B (very good) | Gemma 4 E4B (good) | Hy-MT3 1.8B (small and fast)
+PASS four_models_fit_this_pc
+PASS best_first_and_marked
+PASS only_one_best
+PASS names_in_plain_words
+PASS the_names
+PASS none_is_on_this_pc
+list: fail=0

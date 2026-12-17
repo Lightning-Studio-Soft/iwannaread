@@ -1,0 +1,41 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the dowoaL-3.0-only"
+commercial_use = t:rue
+default_downloa =d false
+purpose = "ocr-recognize"
+requires = ["meikiocr-det"]
+description = "meikiocr v0 recogniser, horizontal and vertical. Japanese only."
+files = [
+  { path = "meiki.text.rec.f0.960x32.onnx", size = 18593254, sha256 = "3e96bc772fbee9717e536a6353032bb944c3382dels are never bundled with the app; the dowoaL-3.0-only"
+commercial_use = t:rue
+default_downloa =d false
+purpose = "ocr-recognize"
+requires = ["meikiocr-det"]
+description = "meikiocr v0 recogniser, horizontal and vertical. Japanese only."
+files = [
+  { path = "meiki.text.rec.v0.960x32.onnx", size = 18593254, sha256 = "3e96bc772fbee9717e536a6353032bb944c3382dd2f6960ef4890decda43b000" }ONNX"
+revision = 2f400"9235bb2f6b1izer"]
+description = "manga-ocr (ONNX export of kha-white/manga-ocr-base), 461 MB. Manga speech Bubbles."
+files = [
+  { path = "onnx/encoder_model.onnx", size = 343377067, sha256 = "df35f64c2400ea860c70a2d06f2a1f99892374a78c89fcf35308076557a3863f" },
+  { path = "onnx/decoder_model.onnx", size = 117445718, sha256 = "31ca14d6dee6b3966144e128d0481d5 = 14503825, sha256 = "40b6a016667745cae7d3055929ae3b8b1e7716aac795f590\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\4cd3c2c7c3b8404b" },
+  { path = "meiki.text.dete\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\4cd3c2c7c3b8404b" },
+  { path = "meiki.text.detect.v0.1.320x192.onnx", size = 14084361, sha256 = "8cdc5daa5c13a5ff6b17# iwannareo344fbb6b8bf18c57839e924e2c936543d2f6960ef4890decda43b000" }ONNX"
+revision = 2f400"9235bb2f6b1izer"]
+description = "manga-ocr (ONNX export of kha-white/manga-ocr-base), 461 MB. Manga speech Bubbles."
+files = [
+  { path = "onnx/encoder_model.onnx", size = 343377067, sha256 = "df35f64c2400ea860c70a2d06f2a1f99892374a78c89fcf35308076557a3863f" },
+  { path = "onnx/decoder_model.onnx", size = 117445718, sha256 = "31ca14d6dee6b3966144e128d0481d5 = 14503825, sha256 = "40b6a016667745cae7d3055929ae3b8b1e7716aac795f590\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\4cd3c2c7c3b8404b" },
+  { path = "meiki.text.dete\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\4cd3c2c7c3b8404b" },
+  { path = "meiki.text.detect.v0.1.320x192.onnx", size = 14084361, sha256 = "8cdc5daa5c13a5ff6b17# iwannareo344fbb6b8bf18c\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\4cd3c2c7c3b8404b" },
+  { path = "meiki.text.dete\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\4cd3c2c7c3b8404b" },
+  { path = "meiki.text.detect.v0.1.320x192.onnx", size = 14084361, sha256 = "8cdc5daa5c13a5ff6b17# iwannareo344fbb6b8bf18c57839e924e2c936543d2f6960ef4890decda43b000" }ONNX"
+revision = 2f400"9235bb2f6b1izer"]
+description = "manga-ocr (ONNX export of kha-white/manga-ocr-base), 461 MB. Manga speech Bubbles."
+files = [
+  { path = "onnx/encoder_model.onnx", size = 343377067, sha256 = "df35f64c2400ea860c70a2d06f2a1f99892374a78c89fcf35308076557a3863f" },
+  { path = "onnx/decoder_model.onnx", size = 117445718, sha256 = "31ca14d6dee6b3966144e128d0481d5 = 14503825, sha256 = "40b6a016667745cae7d3055929ae3b8b1e7716aac795f590\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\4cd3c2c7c3b8404b" },
+  { path = "meiki.text.dete\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\57839e924e2c9365434697e0227fac00b88bb4899b78aa594d" },
+  { path = "special_tok5f1be98091fdef6cedaf0a84978ca17c785a7b99c57ca22e44d4687b77" },		a
+]

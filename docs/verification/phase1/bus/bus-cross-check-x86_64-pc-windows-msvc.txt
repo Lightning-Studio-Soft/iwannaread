@@ -1,0 +1,4 @@
+$ cargo check --target x86_64-pc-windows-msvc -p iwr-bus --lib --examples
+# 2026-10-08T22:52:23-04:00 commit cd1fbc7
+    Checking iwr-bus v0.1.0 (/home/user/dev/iwannaread/.claude/worktrees/agent-a7ea37e763b19341f/crates/bus)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.10s

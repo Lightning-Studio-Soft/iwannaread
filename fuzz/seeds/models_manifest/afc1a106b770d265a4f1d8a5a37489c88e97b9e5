@@ -1,0 +1,32 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the awnload = true` models must have a permissive licence and
+#   529de40b4fbb3544b84fa7233a513"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv6 small recogniser: Japanese, Chinese, English, Latin. inference.yml carries the character dictionary. (The tiny recogniser cannot read Japanese.)"
+files = [
+  { path = "inferencnce.yml", size = 96039, sha256 = "f757fa1c40e99edcf27e9cce879b93eb2a51fa46f5ef39095689b8c37dd75998" },
+]
+
+# --- OCR, optional ---------------------------------------------------------
+
+256 = "0b45d5253cef67122d2d35b32408ccffa406a87d560e2ize = 261, sha256 = "faa07a187c72b147a39f660993bcbdbb85c5fc1a86f8a557d5487945285648c0" },
+  { path = "preprocessor_config.json", size = 351, sha256 = "445c77049d082004aa07593344d5e1f521f1198228bf586196f70ce7ae021414" },
+]
+
+[[model]]
+id = "manga-ocr-base-tokenizer"
+repo = "kha-white/manga-ocr-base"
+revision = """6573bd10b0d446cbf622e29c3e084914df9741"
+license = "Apache-2.0"
+commercial_use = true
+default_download = false
+purpose = "tokenizer"
+description = "Tokenizer fil[s for manga-ocr; the ONNX export ships none."
+files = [
+  { path = "vocab.txt"# i406bfb2f6b17# iwannareo344fbb6b8bf18c57839e924e2c9365434697e0227fac00b88bb4899b78aa594d" },
+  { path = "specialtok5f1be98091fdef6cedaf0a84978ca17c785a7b99c57ca22e44d4687b77" },
+]

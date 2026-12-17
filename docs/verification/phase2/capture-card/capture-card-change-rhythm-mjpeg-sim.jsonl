@@ -1,0 +1,11 @@
+{"colorimetry":"explicit","device":"/dev/video20","event":"start","format":"MJPG","fps":60,"interval_ms":2000,"kr_kb":[0.2125999927520752,0.0722000002861023],"mono_ns":1447607993531,"noise":2,"output":{"bytesperline":0,"caps":["video-output","readwrite","streaming"],"card":"iwr HDMI sim","colorspace":7,"driver":"v4l2 loopback","format":"MJPG","height":1080,"interval":[1,60],"quantization":0,"sizeimage":8294400,"width":1920,"ycbcr_enc":0},"quality":85,"quality_jitter":6,"range":"limited","rows":6,"scene":"Rhythm","script":"/repo/scripts/e2e/pipeline-lyrics.txt","static":false,"stdin":false,"strip_dht":false,"ticks":false,"workers":6}
+{"event":"line_shown","frame":0,"mono_ns":1447908633248,"n":0,"row":0,"speaker":null,"text":"言葉の弾丸で夜を撃ち抜け"}
+{"event":"line_shown","frame":120,"mono_ns":1449908657069,"n":1,"row":1,"speaker":null,"text":"マイクを握れば俺たちは自由"}
+{"event":"line_shown","frame":240,"mono_ns":1451908608263,"n":2,"row":2,"speaker":null,"text":"止まらない鼓動を刻め"}
+{"event":"line_shown","frame":360,"mono_ns":1453908585998,"n":3,"row":3,"speaker":null,"text":"この街の光を全部集めて"}
+{"event":"line_shown","frame":480,"mono_ns":1455908561588,"n":4,"row":4,"speaker":null,"text":"明日なんて待っていられない"}
+{"event":"line_shown","frame":600,"mono_ns":1457908607009,"n":5,"row":5,"speaker":null,"text":"声が枯れるまで叫び続けろ"}
+{"event":"line_shown","frame":720,"mono_ns":1459908570116,"n":6,"row":0,"speaker":null,"text":"言葉の弾丸で夜を撃ち抜け"}
+{"event":"line_shown","frame":840,"mono_ns":1461908618102,"n":7,"row":1,"speaker":null,"text":"マイクを握れば俺たちは自由"}
+{"event":"line_shown","frame":960,"mono_ns":1463908621775,"n":8,"row":2,"speaker":null,"text":"止まらない鼓動を刻め"}
+{"event":"stop","fps":60.06,"frames":1021,"late_frames":0,"lines_shown":9,"loadavg":"2.22 1.25 0.85 7/489 2208","make_frame_ms":{"max":64.434,"p50":39.297,"p95":45.099},"max_late_ms":0.0,"mean_frame_bytes":132291,"mono_ns":1464908685979,"seconds":17.0,"short_writes":0}

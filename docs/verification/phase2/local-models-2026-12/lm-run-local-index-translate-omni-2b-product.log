@@ -1,0 +1,5 @@
+# 2026-12-05T09:47:01-05:00 load: 62.69 70.47 61.95 model: index-translate-omni-2b gguf: /home/user/dev/iwannaread-wt/model-survey/.cache/models/IndexTeam__Index-Translate-omni-2B-GGUF/Index-Translate-omni-2B.Q4_K_M.gguf server args: none
+# gtt_used before load: 33030262784, after load: 34791211008 (delta 1679 MiB)
+# sampling: temperature 0.1 + {"top_k":40,"top_p":0.95,"min_p":0.05,"repeat_penalty":1.1,"seed":42,"chat_template_kwargs":{"enable_thinking":false}}; prompt: docs/verification/phase2/translators/translators-product-system-prompt.txt; clean: strict
+300 lines, 0 errors; TTFT p50 120.3 ms, p95 331.5 ms (min 51.0, max 709.0)
+# end 2026-12-05T09:49:23-05:00 load: 49.44 63.09 60.41

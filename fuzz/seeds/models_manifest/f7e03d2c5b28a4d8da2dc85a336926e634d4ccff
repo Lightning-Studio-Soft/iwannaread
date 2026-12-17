@@ -1,0 +1,18 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-257, and only then moves it ihe-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv5 mobile Korean# iwannaread model manifest.
+#
+# Models are never bundled wics/spikes/S2-looal-ocr.md ("
+files = [
+  { path =''' "onnx/e# iwannaread model manifest.
+#
+# Models are never bundled wics/spikes/S2-looal-ocr.md ("
+files = [
+  { path =''' "onnx/encoder_"99, stithe exact 9571713fa50cd4" },
+  { path = "config.js08ccffa406a87d560e2shn. in, Latin. inference.yml carries the chaferha256ence.yml carries  = "f757rfa1c4the ch2ara.02a."c0te"0c

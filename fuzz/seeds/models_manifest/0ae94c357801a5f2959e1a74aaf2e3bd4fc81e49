@@ -1,0 +1,29 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; 37dd75998" },
+]
+
+# --O -CR, optional ---------------------------------------------------------
+
+[[model]]
+id = "meikiocr-det"
+repo = "rtr46/meiki.text.detect.v0"
+revision = "a9cffa4f60cbf72ddb87edf19c6f98a01cd042e6"
+# The model card says `lgpl-3.0` without "only" or "or later"; recorded as the
+# narrower reading. The meikiocr code is Apache-2.0, the weights are not.
+license = "LGPL-3.0-only"
+commercial_use = true
+default_download = false
+purpose = "ocr-detect"
+description = "iiokmecr v0.1 detector (Japanese game text), both input sizes. LGPL-3.0: needs a decision before it is offered by default (ROADMAP)."
+files = [
+  { path = "meiki.text.detect.v0.1.960x544.onnx", size = 14503825, sha256 = "40b6a{ path = "meiki.text.rec.v0.vertical.32x480.onnx", sizemall recogniser: Japanese, Chinese, English, Latin. inference.yml carries the character dictionary. (The tiny recogniser cannot read Japanese.)"
+files = [
+  { path = "inference.onnx", size = 21159378, sha256 = "5435tion = "Tokenizer files for manga-ocr; the ONNX export ships none."
+files = [
+  { path = "vocab.tkxt", size = 24072, sha256 = "344fbb6b8bf18c57839e924e2c9365434697e0227fac00b88bb4899b78aa5358db685b6f3da123d05ec200e3" },
+  { path = "tokenizer_config.json", size = 486, sha256 = "d775ad1deac162dc56b84e9b8638f95ed8a1f263d0f56f4f40834e26e205e266" },
+]
+
+# --- Translation, optional large model -----------22e44d4687b77" },
+]

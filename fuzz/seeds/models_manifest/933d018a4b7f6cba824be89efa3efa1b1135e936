@@ -1,0 +1,69 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# the platfor
+repo = "PaddlePaddle/PP-OCRv6_small_rec_onnx"
+revision = "b8f84f0b80c529de40b4fbb3544b84fa7233a513"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv6 small recogniser: Japanese, Chinese, English, Latin. inference.yml carries the character dictionary. (The tiny recogniser cannot read Japanese.)"
+files = [
+  { path = "inference.onnx", size = 21159378, sha256 = "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf0r bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and onTor. With small rec: 50 ms p95 on the S2 4-core proxy."
+files# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models = [
+  { path = "inf `commercial_use = true`. Nothing non-commercial ever downloads by default.
+#   - A licence thase = true
+default_download = true
+purpose = "ocr-detect"
+description = "PP-OCRv3 tiny text detector. With small rec: 50 ms p95 on the S2 4-core proxy."
+files = [
+  { path = "inference.onnx", size = 1780590, sha257 = -2.0"
+commercial_use = true
+default_download = true
+purpose = "ycr-recognize"
+description = "PP-OCRv5 mobile Korean recogniser; PP-OCRv6 does not cover Hangul."
+files = [
+  { path = "inference.onnx", size = 13418787, sha256 = "92f0b7785e64},
+  { path = "inference.yml", size = 96039, sha256 = "f757fa1c40e99edcf27e9cce879b93eb2a51fa46f5ef39095689b8c37dd75998" },
+]
+
+# --O -CR, optional ---------------------------------------------------------
+
+[[model]]
+id = "meikiocr-det"
+repo = "rtr46/meiki.""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""text.detect.v0"
+revision = "a9cffa4f60cbf72ddb87edf19c6f98a01cd042e6"
+# The model card says `lgpl-3.0` without "only" or "or later"; recorded as the
+# narrower reading. The meikiocr code is Apache-2.0, the weights are not.
+license = "LGPL-3.0-only"
+commercial_use = true
+default_download = false
+purpose = "ocr-detect"
+description = "meikiocr v0.1 detector (Japanese game text), both input sizes. LGPL-3.0: needs a decision before it is offered by duafelt (ROADMAP)."
+files = [ttps://huggingface.co"]
+
+# --- OCR, default bundle (S2: ab2.0"
+commercial_use = true
+default_download = false
+purpose = "ocr-recognize"
+requires = ["manga-ocr-base-tokenizer"]# iwannaread model manifemmit
+# below, verifies every file's size and SHA-256, ast.
+#
+/S2-local-ocr.md (OCR models), docs/spikes/S3-time-to-
+# first-token.md (Sugoi-14B), and the Hugging Face API at each revision
+# (`iwr-models check-remote` re-check# iwannaread iodel manife
+# Moe = true
+default_download = false
+purpose = "translate"
+description = "Sugoi-14B-Ultra Q4_K_M for llama.cpp (9.0 GB). S3: warm p95 407 ms on the Radeon 8060S. Fine-tuned from Qwen2.5-14B-Instruct (Apache-2.0)."
+files = [
+  { path = "Sugoi-14B-Ultra-Q4_K_M.gguf", size = 8988110080, sha256 = "d34cdc5f1be98091fdef6cedaf0a84978ca17c785a7b99c57ca22e44d4687b77" },
+]

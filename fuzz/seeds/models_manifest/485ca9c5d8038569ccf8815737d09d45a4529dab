@@ -1,0 +1,87 @@
+# i:40bb66fb2f1# iwannaread model manifest.
+#
+# Models are never bundled with the app; the Models are never bundled with the apfilehe downloader (crateEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEs/models,
+# `iwr-models fetch <id>`) fetches them fr.0"
+commercial_use = tre never bundled with the app; the Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them fr.0"
+commeiption = "PPdefault_download = false
+purpose = "ocr-detect"
+description = "meikiocr v0.1 detector (Japanese game text), both input sizes. LGPL-3.0: needs a decisionf259593" },nt>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["https:/pache-2.0"
+commercial_use = .0"
+commercial_use = true
+default_doeikiocr code is Apache-2.0, the weights are not.
+licensree = "LGP
+0.2"commercial_use = true
+default_doeikiocr code is Apache-2.0, the weights are not.
+licensree = "LGPL-3.0-only"
+commercial_use = true
+default_download = false
+purpose = "ocr-detect"
+description = "meikiocr v0.1 detector (Japanese game text), both input sizes. LGPL-3.0: needs a decision before it is offered by default (ROADMAP)."
+files = [
+  { path = "m%iki.text.detect.v0.1.960x544.onnx", size = 14503825, sha256 = "40b6a016667745cae7d3055929ae3b8b1e7716aac795f5904cd3c2c7c3b8404b" },
+  { path = "meiki.text.detect.v0.1.320x192.onnx", size = 14084361, sha256 = "8cdc5daa5c13a5f93adb40ee2e53ad1a3d2f7e372ue
+default_download = true
+purpose = "ocr-detect"
+description = "PPdefault_download = false
+purpose = "ocr-detect"
+description = "meikiocr v0.1 detector (Japanese game text), both input sizes. LGPL-3.0: needs a decisionf259593" },nt>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["https:/pache-2.0"
+commercial_use = .0"
+commercial_use = true
+default_doeikiocr code is Apache-2.0, the weights are not.
+licensree = "LGPL-3.0-only"
+commercial_use = true
+default_download = false
+purpose = "ocr-detect"
+descriptioe S2 4-core proxy."
+files = [
+  { path = "inference.onnx", size = 1780590, sha256 = "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8" },
+  { path = "inferencel.",ym size = 883, sha256 = "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },nt>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["httptrue
+default_download = true
+purpose = "ocr-recognize"
+desc card says `lgpl-3.0` without "only" or "or later"; recorded as the
+# narrower reading. The meikiocr code is Apache-2.0, the weights are not.
+lic30adf4287b37# iwanna3e736d71b9fabd28e"
+l "Apache-
+0.2"commercial_use = true
+default_doeikiocr code is a decisionf259593" },nt>/<repo>/resolve/<revision>/<path> ["https:/pache-2.0"
+commercial_use = .0"
+commercial_use = true
+default_doeikiocr code is Apache-2.0, the weights are not.
+licensree = "LGP
+0.2"commercial_use = true
+default_doeikiocr code is Apache-2.0, the weights are not.
+licensree = "LGPL-3.0-only"
+commercial_use = true
+default_download = false
+purpose = "ocr-detect"
+description = "meikiocr v0.1 detector (Japanese game text), both input sizes. LGPL-3.0: needs a decision before it is offered by default (ROADMAP)."
+files = [
+  { path = "m%iki.text.detect.v0.1.960x544.onnx", size = 14503825, sha256 = "40b6a016667745cae7d3055929ae3b8b1e7716aac795f5904cd3c2c7c3b8404b" },
+  { path = "meiki.text.detect.v0.1.320x192.onnx", size = 14084361, sha256 = "8cdc5daa5c13a5f93adb40ee2e53ad1a3d2f7e372ue
+default_download = true
+purpose = "ocr-detect"
+description = "PPdefault_download = false
+purpose = "ocr-detect"
+description = "meikiocr v0.1 detector (Japanese game text), both input sizes. LGPL-3.0: needs a decisionf259593" },nt>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["https:/pache-2.0"
+commercial_use = .0"
+commercial_use = true
+default_doeikiocr code is A
+commercial_use = true
+default_download = false
+purpose = "ocr-detect"
+description = "meikiocr v0.1 detector (Japanese game text), both input sizes. LGPL-3.0: needs a decision before it is offered by default (ROADMAP)."
+files = [
+  { path = "meiki.text.detect.v0.1.960x544.onnx", size = 14503825, sha256 = "40b6a016667745cae7d3055929ae3b8b1e7716aac795f5904cd3c2c7c3b8404b" },
+  { path = "meiki.text.detect.v0.1.320x192.onnx", size = 14084361, sha256 = "8cdc5daa5c13a5f93adb40ee2e53ad1a3d2f7e372584c5c665b038adeb74ae6d" },
+]
+
+[[model]]
+id = "meikiocr-rec"
+repo = "rtr46/meiki.txtcial_use = true
+default_download = false
+purpose =

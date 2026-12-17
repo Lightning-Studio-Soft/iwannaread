@@ -1,0 +1,21 @@
+[workspace]
+
+[package]
+name = "s5-geometry"
+version = "0.0.0"
+edition = "2024"
+publish = false
+description = "Spike S5: where is the game window on Wayland? Probe overlay, test games and geometry sources."
+
+[dependencies]
+smithay-client-toolkit = { version = "0.21", default-features = false, features = ["calloop"] }
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client", "staging"] }
+cosmic-protocols = { git = "https://github.com/pop-os/cosmic-protocols", rev = "c0cff4db14c37ed954983158e4055aa94c7741d9", default-features = false, features = ["client"] }
+x11rb = { version = "0.14", features = ["allow-unsafe-code", "dl-libxcb"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+serde_json = "1"
+zbus = { version = "5", default-features = false, features = ["blocking-api", "async-io"] }
+
+[profile.release]
+debug = false

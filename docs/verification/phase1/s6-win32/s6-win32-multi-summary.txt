@@ -1,0 +1,36 @@
+# s6-win32-multi 2026-10-09T08:45:51-04:00
+commit afae231
+host Linux 7.2.9, loadavg 3.78 2.28 2.54
+wine /nix/store/iqz6znvsfry5rv20pbypmmy93fxm4g45-wine64-11.0
+compositing manager (DWM stand-in) /nix/store/zxqchjp4cls5pw9hi36xyna3k1gvqzdd-xcompmgr-1.1.10
+X server: Xorg /nix/store/s67rywcyd8xhvy4gq1l30scppidgksn2-xorg-server-21.1.24 with /nix/store/xx6w7f4adi3ybpq9c6bip2z4dd0z7vsq-xf86-video-dummy-0.4.1
+  a24645c1bf719df47eb816e483767141ceb1f70d2c8b4c27b3df66921215c4b8  iwr-w32-overlay.exe
+  4f3cea2d924d36e870f552f09a46e060b67e1bd0cec1d86b6728586ab0b18968  iwr-w32-game.exe
+  81c9c49a43c6f51d2aeb89de0489caec5f1de2e25f825f73b439e6ceeeb28818  iwr-w32-probe.exe
+sandbox exit 0
+wine --version: wine-11.0
+X server: vendor string: The X.Org Foundation X.Org version: 21.1.24
+PASS Wine reports both RandR outputs: DISPLAY1 1280x800 at 0,0 (primary), DISPLAY2 1024x768 at 1280,0
+PASS GAME-M1, on the second monitor, is the foreground window
+PASS --monitor active picks the foreground game's monitor (DISPLAY2) and covers it
+PASS the panel is drawn on the second monitor, blended over its game (20,43,73 +-3)
+PASS second monitor, split: m1-reading-panel-body reaches the game
+PASS second monitor, split: m1-reading-grip reaches the overlay
+PASS second monitor, split: m1-arrange-panel reaches the overlay
+PASS second monitor, split: m1-arrange-outside reaches the game
+PASS ctl monitor 0 moves the same HWND to DISPLAY1 (window rect 0,0 1280x800)
+PASS the panel is now over GAME-M0 (blend 20,55,40 +-3)
+PASS on DISPLAY1 the panel body passes clicks to GAME-M0 and the grip's input window moved along
+PASS ctl monitor \\.\DISPLAY2 (by device name) moves it back
+INFO GAME-M1 lost the foreground to GAME-M0 when GAME-M0 was clicked (expected); never to the overlay:
+PASS no foreground change or activation in either game's log went to an overlay window
+PASS the overlay was never activated, focused or sent a key
+INFO WM_DPICHANGED: not testable here; Wine gives every monitor the same DPI (one X server)
+PASS at LogPixels 144 a Per-Monitor V2 process sees 144 DPI on both monitors and physical rects
+PASS a DPI-unaware process sees virtualized rects (853x533; 683x512 at 853,0)
+PASS at 144 DPI the overlay scales panel and grip by 1.5 (panel height 255, grip 54)
+PASS at 144 DPI the panel body is click-through and the grip takes the click
+PASS screenshot not blank: s6-win32-multi-10-active-monitor.png
+PASS screenshot not blank: s6-win32-multi-11-moved-to-monitor-0.png
+PASS screenshot not blank: s6-win32-multi-12-dpi-144.png
+result: PASS

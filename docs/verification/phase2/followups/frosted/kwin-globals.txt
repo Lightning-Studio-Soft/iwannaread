@@ -1,0 +1,3 @@
+KDE Plasma VM, KWin 6.7.5, llvmpipe. wayland-info (wayland-utils 1.3.0), blur-related globals, blur effect loaded via org.kde.kwin.Effects.loadEffect blur (isEffectLoaded true) and before it (false): both times only
+interface: 'ext_background_effect_manager_v1', version: 1
+No org_kde_kwin_blur_manager either way. iwannaread probe: "blur": "ext_background_effect_manager_v1". The overlay's stderr (layershellev): 'No blur protocol available - compositor may not support blur' at every blur region.

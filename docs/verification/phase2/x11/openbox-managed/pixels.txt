@@ -1,0 +1,7 @@
+grip 628.0,599.6 24.0x24.0; input shape 628,599 24x25
+panel corner probe (266,698): game 29,31,64, overlay 29,31,64
+drag: panel y 600 -> 600
+top after the game was raised:   
+panel probe after raise: game 29,31,64, screen 29,31,64
+top after a second fullscreen window was mapped:   
+re-raises logged: 0

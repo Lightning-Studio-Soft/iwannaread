@@ -1,0 +1,65 @@
+# Vendored layershellev
+
+- **Upstream:** https://github.com/playtron-os/exwlshelleventloop, crate `layershellev`.
+- **Rev:** `04047ad77f3035c58c78da390f6da01189931ae0` (2026-10-07).
+- **Patches:** `patches/exwlshelleventloop/0001-return-error-without-layer-shell.patch`, `0002-return-error-when-the-connection-is-lost.patch`, `0003-keep-the-pointer-when-capabilities-are-announced-again.patch`, `0004-x11-backend.patch` (iced_layershell only), `0005-bind-ext-background-effect-and-follow-its-capabilities.patch` (layershellev).
+
+## What the patch changes
+
+Two crates are vendored (`third_party/layershellev`, `third_party/iced_layershell`):
+
+- layershellev: `WindowState::build()` used to `.unwrap()` the `zwlr_layer_shell_v1` bind. The patch adds `LayerEventError::LayerShellNotSupported(BindError)` and returns it from both startup bind sites.
+- iced_layershell: `multi_window::run()` called `.expect("Cannot create layershell")` on `build()`, so *any* startup failure panicked, even with layershellev fixed. The patch maps it to `Error::WindowCreationFailed`.
+
+Apps then get an error they can handle on compositors without layer-shell (GNOME/Mutter, Weston), for example by falling back to the X11 backend under XWayland. Verified by `scripts/e2e/no-panic.sh` (evidence in `docs/verification/phase0/no-panic/`).
+
+The two binds inside the running event loop are unchanged. They only run after a successful startup, by which point layer-shell is known to exist.
+
+## The second patch: a lost connection is an error, not a panic
+
+The event loop used to end with `.expect("Error during event loop!")`, so when the compositor went away the app panicked. On a real KDE desktop KWin crashed once and its wrapper restarted it within a second, on the same socket; Qt apps reconnected and iwannaread died (docs/phase2/capture-card.md "Real hardware").
+- layershellev: the event loop's error is returned, as `LayerEventError::ConnectionLost` when the Wayland connection itself broke (reset, broken pipe, EOF, or a flush that fails), else `EventLoopRunError`.
+- iced_layershell: `multi_window::run()` returns it as `Error::ConnectionLost` (or `Error::EventLoopFailed`) instead of dropping it.
+
+The app then waits for the compositor's socket and starts itself again (`crates/app/src/main.rs`, `start_again_after_compositor_loss`). Verified by `scripts/e2e/compositor-restart.sh`: sway stopped and started again on the same socket, the same process back with its text, and a clean exit after 30 s when no compositor returns.
+
+## The third patch: the pointer survives a second capabilities event
+
+`wl_seat.capabilities` handling released the seat's pointer (and touch) whenever the capabilities were announced again *with* the pointer still in them, and created none. After every other announcement the app had no `wl_pointer` and got no clicks at all. The patch keeps the pointer while the capability is there and releases it only when the capability goes. Found while chasing clicks that stopped on a real desktop (docs/phase2/capture-card.md "Real hardware"). KWin in the Fedora VM announced the capabilities only once, even as USB input came and went (`scripts/vm/fedora/seat-test.sh`, with `WAYLAND_DEBUG`), so this is not shown to be the cause there.
+
+## The fourth patch: an X11 backend (iced_layershell only)
+
+The overlay runs on iced_layershell everywhere (ADR `docs/decisions/0001-x11-backend-inside-iced-layershell.md`). The patch adds an X11 backend to iced_layershell, so the same daemon runs on X11 sessions and on GNOME through XWayland:
+
+- `Settings::backend` (`Backend::LayerShell`, the default, or `Backend::X11(X11Settings)`). `daemon(..).run()` hands an X11 program to `src/x11/mod.rs`; the Wayland path is untouched.
+- `src/x11/mod.rs`: an x11rb event loop (calloop) that runs the program through iced_runtime's `UserInterface` and iced_wgpu on a depth-32 ARGB window per `NewLayerShell` (the S1 recipe: UTILITY type, ABOVE, STICKY, SKIP_TASKBAR, SKIP_PAGER, WM_HINTS input=False, no decorations). Placement from anchors, margins and size on the RandR monitor (`src/x11/geometry.rs`), at `Xft.dpi / 96`. `SetInputRegion` becomes the XShape input shape; on Mutter a grown region on a mapped window is applied by withdrawing and re-mapping it. Override-redirect overlay windows (default everywhere but Mutter) re-raise themselves when another window is mapped, restacked or activated. It warns when no compositing manager owns `_NET_WM_CM_S<n>`: without one the overlay cannot be transparent.
+- `ActionCallback` keeps the rectangles as well as the `wl_region` closure (`ActionCallback::from_rects`), so a backend without `wl_region` can apply a region.
+- `conversion::keymap` is `pub(crate)` for the X11 key events; `Cargo.toml` adds `x11rb`, `raw-window-handle` and `waycrate_xkbkeycode`.
+
+- Since (docs/phase2/x11-settings.md): `KeyboardInteractivity::OnDemand` windows take the focus on click (`SetInputFocus`) and hand it back on close (`_NET_ACTIVE_WINDOW`); printable keysyms carry text, and `ModifiersChanged` is sent; clipboard actions through `window_clipboard` (`LayerShellClipboard::connect_handle`); `mouse::Interaction` sets the window cursor (`src/x11/cursor.rs`, x11rb `cursor` and `render`); a scale per RandR monitor (`src/x11/dpi.rs`, `Xft.dpi` wins when set; also compiled into iwr-capture); `ConfigureNotify` readback of where a window manager put a window; `X11Settings::work_area`.
+
+Not implemented on X11 yet: blur, `SetExclusiveZone`, IME. Verified by `scripts/e2e/x11-overlay.sh` (docs/phase2/x11-overlay.md), `x11-settings.sh`, `x11-settings-gnome.sh`, `x11-monitors.sh` (docs/phase2/x11-settings.md). The crate's own unit tests (including `src/x11/geometry.rs`) do not build here: the vendored copy has no dev-dependencies (`iced`, `tempfile`).
+
+## The fifth patch: ext-background-effect-v1 is bound, and its capabilities kept
+
+KWin 6.7 offers only `ext_background_effect_manager_v1` for blur (never `org_kde_kwin_blur_manager`), and nothing was ever blurred behind our surfaces: every blur region logged "No blur protocol available" (docs/phase2/followups.md "Frosted in-place fills on KWin").
+- Cause: the manager was bound lazily, in `set_blur_for_surface` and `set_blur_region_for_surface`, through `self.globals`. The event loop (`running_with_proxy_option`) takes `globals` out of the state before any surface asks for blur, so the bind never ran. KDE's manager worked only because it is also bound at startup. Not a version mismatch: KWin advertises version 1, which the client asks for.
+- The patch binds it at startup next to KDE's, keeps the manager's `capabilities` flags (`WindowState::background_effect_blur()`: `None` before the first event), and logs them. A region is still sent without the blur capability: the compositor keeps it and blurs once the capability comes back.
+- `set_blur_for_surface` no longer needs KDE's manager for the staging protocol (it took the staging path only inside the KDE branch, and used `wl_compositor`, which the event loop also takes; it now falls back to `cached_compositor`), and its disable path removes the staging object even without a KDE one.
+- `background_effect::capability_bits` and `CAPABILITY_BLUR` decode the event.
+
+KWin sends `capabilities(1)` only while its blur effect is loaded and `capabilities(0)` otherwise, at bind and again on every change, so the app counts blur from the capabilities, not the global (`crates/surface/src/wayland.rs`). Verified in the KDE Plasma VM (KWin 6.7.5): `set_blur_region` on the overlay's surface, and the game's text under a block smeared away (docs/phase2/blur.md).
+
+## How it is wired in
+
+The root `Cargo.toml` has:
+
+```toml
+[patch."https://github.com/playtron-os/exwlshelleventloop.git"]
+layershellev = { path = "third_party/layershellev" }
+iced_layershell = { path = "third_party/iced_layershell" }
+```
+
+## Removing this copy
+
+Push the patch to the fork, delete both vendored directories and their `[patch]` entries, then run `cargo update -p iced_layershell -p layershellev`.

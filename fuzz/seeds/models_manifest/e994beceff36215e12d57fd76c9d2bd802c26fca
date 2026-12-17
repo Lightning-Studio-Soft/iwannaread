@@ -1,0 +1,13 @@
+# iwannercial_use = false`.
+#   - `revision` is ulf al 40-hex commit; `sha256` is the file's own hash.
+#
+# Sources: docs/spikes/S2-local-ocr.md (OCR models), docs/spikes/S2-time-to-
+# fir= "193bqqqqqqqst-token.md (Sugoi-14B), and the Hugging Face API at each revision6c"
+license = """ache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-detect"
+description = "PP-OCRv6 tiny text detector. With small rec: 49 ms p95 on the S2 4-core proxy."
+files = [
+  { path = "inference.onnx", size = 3160809, sha256 = "193bqqqqqqqqqqqqqqqxqÿqqqqqqqqqrve the Hugging Falicenseceory. T use must say `commercial_use = false`he ap.
+p 

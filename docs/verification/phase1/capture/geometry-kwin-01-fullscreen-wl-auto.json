@@ -1,0 +1,97 @@
+{
+  "tag": "01-fullscreen-wl-auto",
+  "compositor": "kwin",
+  "pass": true,
+  "source": "fullscreen",
+  "content_origin": [
+    0.0,
+    0.0
+  ],
+  "known_position": [
+    0,
+    0
+  ],
+  "matches_known_position": true,
+  "check": {
+    "image": "/home/user/dev/iwannaread/.claude/worktrees/agent-ad82da74eb950be64/.cache/sessions/geometry-kwin-186/geo/01-fullscreen-wl-auto.png",
+    "rect": [
+      40,
+      340,
+      720,
+      120
+    ],
+    "ring_pixels": 3344,
+    "ring_magenta": 3344,
+    "yellow_pixels": 0,
+    "first_yellow": null,
+    "inside": [
+      26,
+      42,
+      108
+    ],
+    "inside_is_navy": true,
+    "outside": [
+      32,
+      88,
+      84
+    ],
+    "outside_ok": true,
+    "pass": true
+  },
+  "geometry": {
+    "chain_errors": [],
+    "extra": {
+      "compositor": "kwin",
+      "order": [
+        "fullscreen",
+        "xwayland",
+        "kwin-script",
+        "image-search"
+      ]
+    },
+    "found": true,
+    "geometry": {
+      "decorated": null,
+      "fullscreen": true,
+      "global": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "output": "X11-0",
+      "output_rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "source": "fullscreen"
+    },
+    "provider": "auto",
+    "query": {
+      "app_id": "iwr-game",
+      "frame_size": [
+        1280,
+        800
+      ],
+      "handle": null,
+      "pid": null,
+      "title": null
+    },
+    "query_ms": {
+      "max": 0.02,
+      "n": 1,
+      "p50": 0.02
+    },
+    "setup_ms": 2.568,
+    "x": 0.0,
+    "y": 0.0
+  }
+}

@@ -1,0 +1,57 @@
+{"generation":0,"t_ns":156004964799440,"stage":"frame_captured","frame":0}
+{"generation":0,"t_ns":156004975664855,"stage":"frame_captured","frame":1}
+{"generation":1,"t_ns":156005114865013,"stage":"gate_settled","frame":1}
+{"generation":1,"t_ns":156005207512271,"stage":"ocr_done","text":"言葉の弾丸で夜を撃ち抜け\nマイクを握れば俺たちは自由"}
+{"generation":1,"t_ns":156005323033684,"stage":"translation_first_token"}
+{"generation":1,"t_ns":156005325018316,"stage":"overlay_presented"}
+{"generation":1,"t_ns":156005482373369,"stage":"translation_done","text":"You shoot a bullet in the night, you grab Mike, we're free."}
+{"generation":1,"t_ns":156005980899220,"stage":"frame_captured","frame":2}
+{"generation":1,"t_ns":156006980974886,"stage":"frame_captured","frame":3}
+{"generation":1,"t_ns":156007337706587,"stage":"frame_captured","frame":4}
+{"generation":1,"t_ns":156007486535633,"stage":"frame_captured","frame":5}
+{"generation":1,"t_ns":156007651973555,"stage":"frame_captured","frame":6}
+{"generation":2,"t_ns":156008552929742,"stage":"gate_settled","frame":6}
+{"generation":2,"t_ns":156008581987102,"stage":"ocr_done","text":"言葉の弾丸で夜を撃ち抜け\nマイクを握れば俺たちは自由"}
+{"generation":2,"t_ns":156008595751204,"stage":"translation_first_token"}
+{"generation":2,"t_ns":156008596887875,"stage":"overlay_presented"}
+{"generation":2,"t_ns":156008655170983,"stage":"frame_captured","frame":7}
+{"generation":2,"t_ns":156008796753180,"stage":"translation_done","text":"You shot him in the night with a bullet in his mouth.\nIf we hold Mike, we'll be free."}
+{"generation":2,"t_ns":156009660187807,"stage":"frame_captured","frame":8}
+{"generation":2,"t_ns":156010534020828,"stage":"frame_captured","frame":9}
+{"generation":3,"t_ns":156010634086250,"stage":"gate_settled","frame":9}
+{"generation":3,"t_ns":156010662307433,"stage":"ocr_done","text":"マイクを握れば俺たちは自由\n止まらない鼓動を刻め"}
+{"generation":3,"t_ns":156010663459624,"stage":"translation_first_token"}
+{"generation":3,"t_ns":156010665616338,"stage":"overlay_presented"}
+{"generation":3,"t_ns":156010719048719,"stage":"translation_done","text":"If we hold Mike, we'll be free.\nCut the still beat."}
+{"generation":3,"t_ns":156011534330974,"stage":"frame_captured","frame":10}
+{"generation":3,"t_ns":156012190040666,"stage":"frame_captured","frame":11}
+{"generation":4,"t_ns":156012290105387,"stage":"gate_settled","frame":11}
+{"generation":4,"t_ns":156012315970742,"stage":"ocr_done","text":"止まらない鼓動を刻め\nこの街の光を全部集めて"}
+{"generation":4,"t_ns":156012317043234,"stage":"translation_first_token"}
+{"generation":4,"t_ns":156012318558635,"stage":"overlay_presented"}
+{"generation":4,"t_ns":156012427330736,"stage":"translation_done","text":"Cut the still beat.\nI need you to gather all the lights in this city."}
+{"generation":4,"t_ns":156013191118038,"stage":"frame_captured","frame":12}
+{"generation":4,"t_ns":156013796083234,"stage":"frame_captured","frame":13}
+{"generation":5,"t_ns":156013896138909,"stage":"gate_settled","frame":13}
+{"generation":5,"t_ns":156013919376587,"stage":"ocr_done","text":"この街の光を全部集めて\n明日なんて待っていられない"}
+{"generation":5,"t_ns":156013920542854,"stage":"translation_first_token"}
+{"generation":5,"t_ns":156013922363939,"stage":"overlay_presented"}
+{"generation":5,"t_ns":156013995591022,"stage":"translation_done","text":"I need you to gather all the lights in this city.\nI can't wait for tomorrow."}
+{"generation":5,"t_ns":156014797418437,"stage":"frame_captured","frame":14}
+{"generation":5,"t_ns":156015419338963,"stage":"frame_captured","frame":15}
+{"generation":6,"t_ns":156015519392655,"stage":"gate_settled","frame":15}
+{"generation":6,"t_ns":156015547969275,"stage":"ocr_done","text":"明日なんて待っていられない\n声が枯れるまで叫び続けろ"}
+{"generation":6,"t_ns":156015549217817,"stage":"translation_first_token"}
+{"generation":6,"t_ns":156015550687994,"stage":"overlay_presented"}
+{"generation":6,"t_ns":156015615391704,"stage":"translation_done","text":"I can't wait for tomorrow.\nKeep screaming till your voice dies."}
+{"generation":6,"t_ns":156016418947466,"stage":"frame_captured","frame":16}
+{"generation":6,"t_ns":156016990222871,"stage":"frame_captured","frame":17}
+{"generation":7,"t_ns":156017090277134,"stage":"gate_settled","frame":17}
+{"generation":7,"t_ns":156017113559587,"stage":"ocr_done","text":"声が枯れるまで叫び続けろ\n言葉の弾丸で夜を撃ち抜け"}
+{"generation":7,"t_ns":156017114691439,"stage":"translation_first_token"}
+{"generation":7,"t_ns":156017114703582,"stage":"translation_done","text":"Keep screaming till your voice dies.\nYou shot him in the night with a bullet in his mouth."}
+{"generation":7,"t_ns":156017116891595,"stage":"overlay_presented"}
+{"generation":7,"t_ns":156017991090362,"stage":"frame_captured","frame":18}
+{"generation":7,"t_ns":156018512087061,"stage":"frame_captured","frame":19}
+{"generation":7,"t_ns":156018679042016,"stage":"frame_captured","frame":20}
+{"generation":7,"t_ns":156018829979665,"stage":"frame_captured","frame":21}

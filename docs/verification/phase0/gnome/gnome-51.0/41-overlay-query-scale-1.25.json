@@ -1,0 +1,65 @@
+{
+  "net_active_window": "0x200003",
+  "net_active_window_name": "",
+  "net_client_list_stacking": [
+    "0x800001"
+  ],
+  "overlays": [
+    {
+      "depth": 32,
+      "geometry": {
+        "height": 392,
+        "width": 1520,
+        "x": 776,
+        "y": 1216
+      },
+      "has_input_focus": false,
+      "is_active_window": false,
+      "iwr_mode": "click-through",
+      "map_state": "VIEWABLE",
+      "motif_wm_hints": [
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "net_frame_extents": null,
+      "net_wm_state": [
+        "_NET_WM_STATE_SKIP_PAGER",
+        "_NET_WM_STATE_SKIP_TASKBAR",
+        "_NET_WM_STATE_ABOVE",
+        "_NET_WM_STATE_DEMANDS_ATTENTION",
+        "_NET_WM_STATE_STICKY"
+      ],
+      "net_wm_user_time": [
+        0
+      ],
+      "net_wm_window_type": [
+        "_NET_WM_WINDOW_TYPE_UTILITY"
+      ],
+      "override_redirect": false,
+      "parent": "0x408",
+      "parent_is_root": true,
+      "shape_bounding_shaped": false,
+      "shape_input_rectangles": [],
+      "stacking_index": 0,
+      "visual": "0x70",
+      "window": "0x800001",
+      "wm_hints": {
+        "flags": 3,
+        "input": false
+      },
+      "wm_protocols": [
+        "WM_DELETE_WINDOW"
+      ]
+    }
+  ],
+  "root": {
+    "height": 1728,
+    "width": 3072
+  },
+  "shape_version": "1.1",
+  "x_input_focus": "0x200003",
+  "xft_scale": 2.0
+}

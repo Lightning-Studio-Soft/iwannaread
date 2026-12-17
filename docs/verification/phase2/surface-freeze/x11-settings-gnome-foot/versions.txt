@@ -1,0 +1,4 @@
+gnome-shell: GNOME Shell 50.4
+mutter: 50.4
+game: foot
+date: 2026-12-02T19:10:40-05:00

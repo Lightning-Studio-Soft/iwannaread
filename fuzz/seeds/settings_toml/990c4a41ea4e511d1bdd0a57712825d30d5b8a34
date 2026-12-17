@@ -1,0 +1,10 @@
+version = 2
+tarackground = "blurred"
+font = "Noto Sant+A"
+
+[engine]
+mind = "local"
+model = "sul"
+settlet = "Noto Sans CJK JP"
+show_ms = 150
+reduce_motion = true

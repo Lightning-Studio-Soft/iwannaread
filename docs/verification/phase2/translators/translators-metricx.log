@@ -1,0 +1,76 @@
+== local-sugoi-14b-ultra 2026-10-18T16:30:27-04:00 load: 67.29 74.70 72.95
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/300 inputs
+MetricX-24 mean 2.430 over 300 lines in 228.2 s (0.761 s/line, 4 threads)
+== local-hy-mt2-7b 2026-10-18T16:34:31-04:00 load: 42.29 58.66 67.05
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/300 inputs
+MetricX-24 mean 2.288 over 300 lines in 69.1 s (0.230 s/line, 4 threads)
+== local-qwen35-9b 2026-10-18T16:35:50-04:00 load: 26.62 50.82 63.66
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/300 inputs
+MetricX-24 mean 2.565 over 300 lines in 81.6 s (0.272 s/line, 4 threads)
+== local-gemma4-12b 2026-10-18T16:37:18-04:00 load: 18.40 42.53 59.57
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/300 inputs
+MetricX-24 mean 3.756 over 300 lines in 121.8 s (0.406 s/line, 4 threads)
+== local-shisa21-14b 2026-10-18T16:39:40-04:00 load: 32.35 39.41 56.05
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/300 inputs
+MetricX-24 mean 8.365 over 300 lines in 81.0 s (0.270 s/line, 4 threads)
+== local-sugoi-14b-ultra-product 2026-10-18T16:41:15-04:00 load: 16.46 32.20 51.87
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/300 inputs
+MetricX-24 mean 2.223 over 300 lines in 130.4 s (0.435 s/line, 4 threads)
+== local-hy-mt2-7b-product 2026-10-18T16:43:39-04:00 load: 65.09 43.17 52.86
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/300 inputs
+MetricX-24 mean 2.084 over 300 lines in 495.4 s (1.651 s/line, 4 threads)
+== or-haiku55-product 2026-10-18T16:52:12-04:00 load: 70.06 95.07 76.84
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/300 inputs
+MetricX-24 mean 2.349 over 300 lines in 43.0 s (0.143 s/line, 4 threads)
+== or-gemini31-flash-lite-product 2026-10-18T16:53:01-04:00 load: 38.95 83.34 73.73
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/300 inputs
+MetricX-24 mean 1.914 over 300 lines in 88.1 s (0.294 s/line, 4 threads)
+== local-gemma4-12b-product 2026-10-18T16:54:36-04:00 load: 34.39 69.79 69.83
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/300 inputs
+MetricX-24 mean 1.843 over 300 lines in 97.7 s (0.326 s/line, 4 threads)
+== or-gptoss120b-groq-product 2026-10-18T16:56:27-04:00 load: 36.51 60.01 66.29
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/300 inputs
+MetricX-24 mean 2.161 over 300 lines in 41.2 s (0.137 s/line, 4 threads)
+== or-qwen38-27b-cerebras-product 2026-10-18T16:57:14-04:00 load: 19.00 51.62 63.11
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/98 inputs
+MetricX-24 mean 2.075 over 98 lines in 12.7 s (0.130 s/line, 4 threads)
+== local-qwen35-9b-product 2026-10-18T16:57:33-04:00 load: 14.82 48.55 61.85
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/300 inputs
+MetricX-24 mean 2.306 over 300 lines in 723.2 s (2.411 s/line, 4 threads)
+== local-shisa21-14b-product 2026-10-18T17:09:44-04:00 load: 54.56 50.49 54.51
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/300 inputs
+MetricX-24 mean 2.427 over 300 lines in 356.3 s (1.188 s/line, 4 threads)
+== local-gemma4-12b-product-tuned 2026-10-18T17:16:00-04:00 load: 58.95 60.47 57.91
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/300 inputs
+MetricX-24 mean 1.819 over 300 lines in 169.9 s (0.566 s/line, 4 threads)
+== or-haiku55 2026-10-18T17:19:06-04:00 load: 68.68 60.87 58.24
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/300 inputs
+MetricX-24 mean 2.569 over 300 lines in 302.1 s (1.007 s/line, 4 threads)
+== or-gemini31-flash-lite 2026-10-18T17:24:26-04:00 load: 63.09 66.23 61.61
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/300 inputs
+MetricX-24 mean 2.089 over 300 lines in 222.7 s (0.742 s/line, 4 threads)
+== or-gptoss120b-groq 2026-10-18T17:28:23-04:00 load: 71.16 67.33 63.05
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/300 inputs
+MetricX-24 mean 2.149 over 300 lines in 221.8 s (0.739 s/line, 4 threads)
+== or-qwen38-27b-cerebras 2026-10-18T17:32:22-04:00 load: 74.45 70.10 65.17
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/100 inputs
+MetricX-24 mean 2.594 over 100 lines in 51.1 s (0.511 s/line, 4 threads)

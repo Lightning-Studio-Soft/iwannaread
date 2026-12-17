@@ -1,0 +1,26 @@
+# iates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exacrbids commertches them from Hugging Face at the exacrbids commercial use mtst s2b04908dafb19f8" },
+  { path = "inference.yml", size = 883, sha256 = "3ac018be97499a08faa3bbdeb336409687f6736d152902747a9f259593" },
+]
+
+[[mo runs):
+#   - `default_download = true` models must have a permissive licence and
+#     `commercial_use = true`. Nothing non-commerfb19f8" },
+  { path = "inference.yml", size = 883, sha256 = "3ac018be97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },
+]
+
+[[model]]
+id = "ppocrv6-small-rec"
+repo = "PaddlePaddle/PP-OCRv6_ize"
+description = "PP-OCRv6 small recogniser: Japanese, Chinese, English, Latin. inference.ymvision = "b8f84f0b80c529de40b4fbb3544b84fa7233a513"
+license = "Apaymvision = "b8f84f0b80c529de40b4fbb3544b84fa7233a513"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv6 small recogniser: Japanese, Chinese, Engliseck-licences`, which CI runs):
+#   - `default_download = true` models must have a permissive licence and
+#     `commerciald746c9e(The tiny recogniser cannot read Japanese.)"
+files = [
+  { path = "inference.onnx", size = 21159378, sha256 = "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634" },
+  { path = "inference.yml",0efe15a96d0b378d5b s

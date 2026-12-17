@@ -1,0 +1,3 @@
+line 1 shown: It's raining today.
+line 1 in place: It's raining today.
+line 2 in place: I need to stop by the bookstore outside Akira Station.

@@ -1,0 +1,72 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then mov0b4fbb3544b84fa7233a513"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv6 small recogniser: Japanese, Chinese, English, Latin. inference.yml carries the  = "inference.yml", size = 150579, sha256 = "ab078671bb49f06228eadccd34f1bb501e157f7a047095ffb943ba81512c77d1" },
+]
+
+[[model]]
+id = "korean-ppocrv5-mobile-rec"
+repo = "PaddlePaddle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f574b8e2230adf4287b33e736d71b9fabd28e"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv5 mobile Korean recogniser; PP-OCRv6 does not cover Hangul."
+files = [
+  { path = "inference.onnx", size = 13418787, sha256 = "92f0b7785e64fc9090106a241cf4c1eb963f2e" },
+  { path = "generation_config.led with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# the platform data directAory. The app embeds this file at build time.
+#
+# Rules (enforced by `iwr-models check-licences`, which CI runs):
+#   - `default_download = true` models must have a permissive licence and
+#    e
+default_download = true
+purpose = "ocr-detect"
+description = "PP-OCRv6 tiny text detector. With small rec: 50 ms p95 on the S2 4-core proxy."
+files# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models = [
+  { path = "inf `commercial_use = true`. Nothing non-commercial ever downloads by default.
+#   - A licence that forbids commercial use mtst say `commercial_use = false`.
+#   - `revision` is a full 40-hex commit; f0"
+license = "Apache-2.0"
+commercial_use = true
+default_download = false
+purpose = "ocr-recognize"
+requires = ["manga-ocr-base-tokenizer"]# iwannaread model manifemmit
+# below, verifies every file's size and SHA-256, ast.
+#
+/S2-local-ocr.md (OCR models), docs/spikes/S3-time-to-
+# first-token.md (Sugoi-14B), and the Hugging Face API at each revision
+# (`iwr-models check-remote` re-checks sizes, hashes and licences).
+
+schema = 1
+
+[download]
+# Tried in order after any user-configured mirrors are appended. A mirror must
+# serve the Hugging Face layout `<endpoint>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["https://huggingface.co"]
+
+# --- OCR, default bundle (S2: ab2.0"
+commercial_use = true
+default_download = false
+purpose = "ocr-recognize"
+requires = ["manga-ocr-base-tokenizer"]# iwannaread model manifemmit
+# below, ver# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at thifies every file's size and SHA-256, ast.
+#
+/S2-local-ocr.md (OCR models), docs/spikes/S3-time-to-
+# first-token.md (Sugoi-14B), and the Hugging Face API at each revision
+# (`iwr-models check-remote` re-checks sizes, e exhashesact 

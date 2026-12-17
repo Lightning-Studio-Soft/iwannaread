@@ -1,0 +1,170 @@
+[09:35:44] geometry {"screen":[1710,1107],"scale":2,"screens":1,"target":[375,253,960,600],"panel":[495,693,720,120],"grip_centre":[855,707],"panel_text":[615,733],"panel_plain":[1185,753],"outside":[855,633],"beside":[455,753]}
+[09:35:44] CHECK target_frontmost_at_start = true 
+[09:35:44] B: reading, empty region
+[09:35:45] CHECK overlay_level_is_screensaver = true 1000
+[09:35:45] CHECK overlay_collection_behaviour = true 262481
+[09:35:45] CHECK overlay_style_borderless_nonactivating = true 128
+[09:35:45] CHECK overlay_hides_on_deactivate_off = true 
+[09:35:45] CHECK reading_ignores_mouse_events = true 
+[09:35:45] CHECK overlay_cannot_become_key_or_main = true 
+[09:35:45] CHECK overlay_app_never_active = true 
+[09:35:45] CHECK focus_unchanged_after_overlay_show = false 
+[09:35:45] CHECK target_still_key_after_overlay_show = false 
+[09:35:45] CHECK overlay_visible_on_active_space = false 
+[09:35:45] CHECK retina_backing_scale_2 = true [2.0,2.0]
+[09:35:45] CHECK overlay_covers_whole_screen = true [0.0,0.0,1710.0,1107.0]
+[09:35:45] CHECK windowserver_layer_1000 = true 
+[09:35:45] CHECK reading_app_visible_through_overlay = true {"overlay":"82 120 175","baseline":"82 120 175"}
+[09:35:45] CHECK reading_backplate_drawn = true {"panel_luma":47,"app_luma":114,"panel":"34 50 74","beside":"82 119 176"}
+[09:35:45] CHECK reading_click_on_panel_reaches_app = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":615,"y":733}}
+[09:35:45] CHECK reading_click_outside_reaches_app = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":855,"y":633}}
+[09:35:45] CHECK reading_keys_reach_app = false 
+[09:35:45] CHECK reading_overlay_gets_no_keys = true 
+[09:35:45] C: grip region strategies
+[09:35:46] strategy_state {"strategy":"toggle-poll","ignoring":true,"proxy":null}
+[09:35:46] CHECK grip/toggle-poll/grip = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":855,"y":707}}
+[09:35:46] CHECK grip/toggle-poll/panel-text = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":615,"y":733}}
+[09:35:46] CHECK grip/toggle-poll/outside = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":855,"y":633}}
+[09:35:46] strategy_state {"strategy":"toggle-monitor","ignoring":true,"proxy":null}
+[09:35:46] CHECK grip/toggle-monitor/grip = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":855,"y":707}}
+[09:35:46] CHECK grip/toggle-monitor/panel-text = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":615,"y":733}}
+[09:35:46] CHECK grip/toggle-monitor/outside = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":855,"y":633}}
+[09:35:47] strategy_state {"strategy":"hittest","ignoring":false,"proxy":null}
+[09:35:47] CHECK grip/hittest/grip = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":855,"y":707}}
+[09:35:47] CHECK grip/hittest/panel-text = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":615,"y":733}}
+[09:35:47] CHECK grip/hittest/outside = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":855,"y":633}}
+[09:35:47] strategy_state {"strategy":"alpha","ignoring":false,"proxy":null}
+[09:35:47] CHECK grip/alpha/grip = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":855,"y":707}}
+[09:35:47] CHECK grip/alpha/panel-text = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":615,"y":733}}
+[09:35:47] CHECK grip/alpha/outside = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":855,"y":633}}
+[09:35:47] strategy_state {"strategy":"proxy","ignoring":true,"proxy":{"ignoring":false,"is_key":false,"visible":true,"window_number":2053}}
+[09:35:47] CHECK grip/proxy/grip = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":855,"y":707}}
+[09:35:47] CHECK grip/proxy/panel-text = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":615,"y":733}}
+[09:35:47] CHECK grip/proxy/outside = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":855,"y":633}}
+[09:35:48] CHECK grip/proxy-a0.01/grip = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":855,"y":707}}
+[09:35:48] CHECK grip/proxy-a0.01/outside = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":855,"y":633}}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:33): number (17915529467...) and null (null) cannot be subtracted
+[09:35:48] race {"strategy":"toggle-poll","dir":"in","delay_ms":0,"trial":1,"want":"overlay","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:33): number (17915529448...) and null (null) cannot be subtracted
+[09:35:49] race {"strategy":"toggle-poll","dir":"out","delay_ms":0,"trial":1,"want":"target","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:33): number (17915529467...) and null (null) cannot be subtracted
+[09:35:49] race {"strategy":"toggle-poll","dir":"in","delay_ms":0,"trial":2,"want":"overlay","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:33): number (17915529448...) and null (null) cannot be subtracted
+[09:35:49] race {"strategy":"toggle-poll","dir":"out","delay_ms":0,"trial":2,"want":"target","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:33): number (17915529467...) and null (null) cannot be subtracted
+[09:35:50] race {"strategy":"toggle-poll","dir":"in","delay_ms":0,"trial":3,"want":"overlay","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:33): number (17915529448...) and null (null) cannot be subtracted
+[09:35:50] race {"strategy":"toggle-poll","dir":"out","delay_ms":0,"trial":3,"want":"target","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:33): number (17915529467...) and null (null) cannot be subtracted
+[09:35:50] race {"strategy":"toggle-poll","dir":"in","delay_ms":10,"trial":1,"want":"overlay","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:33): number (17915529448...) and null (null) cannot be subtracted
+[09:35:51] race {"strategy":"toggle-poll","dir":"out","delay_ms":10,"trial":1,"want":"target","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:33): number (17915529467...) and null (null) cannot be subtracted
+[09:35:51] race {"strategy":"toggle-poll","dir":"in","delay_ms":10,"trial":2,"want":"overlay","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:33): number (17915529448...) and null (null) cannot be subtracted
+[09:35:51] race {"strategy":"toggle-poll","dir":"out","delay_ms":10,"trial":2,"want":"target","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:33): number (17915529467...) and null (null) cannot be subtracted
+[09:35:52] race {"strategy":"toggle-poll","dir":"in","delay_ms":10,"trial":3,"want":"overlay","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:33): number (17915529448...) and null (null) cannot be subtracted
+[09:35:52] race {"strategy":"toggle-poll","dir":"out","delay_ms":10,"trial":3,"want":"target","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:33): number (17915529467...) and null (null) cannot be subtracted
+[09:35:52] race {"strategy":"toggle-poll","dir":"in","delay_ms":40,"trial":1,"want":"overlay","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:33): number (17915529448...) and null (null) cannot be subtracted
+[09:35:53] race {"strategy":"toggle-poll","dir":"out","delay_ms":40,"trial":1,"want":"target","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:33): number (17915529467...) and null (null) cannot be subtracted
+[09:35:53] race {"strategy":"toggle-poll","dir":"in","delay_ms":40,"trial":2,"want":"overlay","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:33): number (17915529448...) and null (null) cannot be subtracted
+[09:35:53] race {"strategy":"toggle-poll","dir":"out","delay_ms":40,"trial":2,"want":"target","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:33): number (17915529467...) and null (null) cannot be subtracted
+[09:35:54] race {"strategy":"toggle-poll","dir":"in","delay_ms":40,"trial":3,"want":"overlay","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:33): number (17915529448...) and null (null) cannot be subtracted
+[09:35:54] race {"strategy":"toggle-poll","dir":"out","delay_ms":40,"trial":3,"want":"target","got":"none","toggle_latency_ms":}
+[09:35:56] idle_cpu {"strategy":"toggle-poll","before":"  0:00.15","after":"  0:00.19"}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:38): number (17915529467...) and null (null) cannot be subtracted
+[09:35:57] race {"strategy":"toggle-monitor","dir":"in","delay_ms":0,"trial":1,"want":"overlay","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:38): number (17915529448...) and null (null) cannot be subtracted
+[09:35:57] race {"strategy":"toggle-monitor","dir":"out","delay_ms":0,"trial":1,"want":"target","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:38): number (17915529467...) and null (null) cannot be subtracted
+[09:35:57] race {"strategy":"toggle-monitor","dir":"in","delay_ms":0,"trial":2,"want":"overlay","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:38): number (17915529448...) and null (null) cannot be subtracted
+[09:35:58] race {"strategy":"toggle-monitor","dir":"out","delay_ms":0,"trial":2,"want":"target","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:38): number (17915529467...) and null (null) cannot be subtracted
+[09:35:58] race {"strategy":"toggle-monitor","dir":"in","delay_ms":0,"trial":3,"want":"overlay","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:38): number (17915529448...) and null (null) cannot be subtracted
+[09:35:58] race {"strategy":"toggle-monitor","dir":"out","delay_ms":0,"trial":3,"want":"target","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:39): number (17915529467...) and null (null) cannot be subtracted
+[09:35:59] race {"strategy":"toggle-monitor","dir":"in","delay_ms":10,"trial":1,"want":"overlay","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:41): number (17915529448...) and null (null) cannot be subtracted
+[09:35:59] race {"strategy":"toggle-monitor","dir":"out","delay_ms":10,"trial":1,"want":"target","got":"overlay","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:41): number (17915529467...) and null (null) cannot be subtracted
+[09:35:59] race {"strategy":"toggle-monitor","dir":"in","delay_ms":10,"trial":2,"want":"overlay","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:44): number (17915529448...) and null (null) cannot be subtracted
+[09:36:00] race {"strategy":"toggle-monitor","dir":"out","delay_ms":10,"trial":2,"want":"target","got":"overlay","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:45): number (17915529467...) and null (null) cannot be subtracted
+[09:36:00] race {"strategy":"toggle-monitor","dir":"in","delay_ms":10,"trial":3,"want":"overlay","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:46): number (17915529448...) and null (null) cannot be subtracted
+[09:36:00] race {"strategy":"toggle-monitor","dir":"out","delay_ms":10,"trial":3,"want":"target","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:46): number (17915529467...) and null (null) cannot be subtracted
+[09:36:01] race {"strategy":"toggle-monitor","dir":"in","delay_ms":40,"trial":1,"want":"overlay","got":"target","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:46): number (17915529448...) and null (null) cannot be subtracted
+[09:36:01] race {"strategy":"toggle-monitor","dir":"out","delay_ms":40,"trial":1,"want":"target","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:46): number (17915529467...) and null (null) cannot be subtracted
+[09:36:01] race {"strategy":"toggle-monitor","dir":"in","delay_ms":40,"trial":2,"want":"overlay","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:46): number (17915529448...) and null (null) cannot be subtracted
+[09:36:02] race {"strategy":"toggle-monitor","dir":"out","delay_ms":40,"trial":2,"want":"target","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:46): number (17915529467...) and null (null) cannot be subtracted
+[09:36:02] race {"strategy":"toggle-monitor","dir":"in","delay_ms":40,"trial":3,"want":"overlay","got":"none","toggle_latency_ms":}
+jq: error (at /Users/user/iwannaread-phase0/spikes/appkit-overlay/out/attended1/overlay-main.jsonl:46): number (17915529448...) and null (null) cannot be subtracted
+[09:36:02] race {"strategy":"toggle-monitor","dir":"out","delay_ms":40,"trial":3,"want":"target","got":"none","toggle_latency_ms":}
+[09:36:04] idle_cpu {"strategy":"toggle-monitor","before":"  0:00.35","after":"  0:00.36"}
+[09:36:04] D: arrange
+[09:36:05] CHECK arrange_takes_mouse_events = true 
+[09:36:05] CHECK arrange_click_on_panel_taken_by_overlay = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":615,"y":733}}
+[09:36:05] CHECK arrange_click_outside_taken_by_overlay = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":855,"y":633}}
+[09:36:05] CHECK arrange_focus_unchanged = true 
+[09:36:05] CHECK arrange_overlay_not_key = true 
+[09:36:05] CHECK arrange_target_kept_key = false 
+[09:36:05] CHECK arrange_keys_reach_app = true 
+[09:36:05] CHECK arrange_overlay_gets_no_keys = true 
+[09:36:06] CHECK drag_moved_panel = false {"before":[495.0,693.0,720.0,120.0],"after":[495.0,693.0,720.0,120.0]}
+[09:36:06] CHECK drag_not_seen_by_app = true 
+[09:36:06] CHECK reading_again_click_reaches_app = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":615,"y":733}}
+[09:36:06] E: sharing none
+[09:36:06] capture_exclusion {"sharing_state":0,"panel_pixel":"81 119 176","baseline":"81 119 176","overlay_absent_from_screencapture":true}
+[09:36:06] F: keyboard on demand
+[09:36:07] CHECK ondemand/click-panel = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":615,"y":733}}
+[09:36:07] ondemand_state {"overlay_key":false,"overlay_app_active":false,"frontmost_is_target":true}
+[09:36:07] ondemand_keys {"app_keys":1,"overlay_keys":0}
+[09:36:07] CHECK ondemand/click-app-to-restore = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":855,"y":633}}
+[09:36:08] after_ondemand {"overlay_key":false,"frontmost_is_target":true}
+[09:36:08] G: full screen
+[09:36:09] CHECK fullscreen_app_frontmost = true 
+[09:36:09] CHECK fullscreen_overlay_on_active_space = true {"on_active_space":true,"occlusion_visible":true,"is_visible":true}
+[09:36:10] CHECK fullscreen_backplate_drawn = true {"panel":"35 50 74","beside":"81 119 176"}
+[09:36:10] CHECK fullscreen_app_visible_through_overlay = true {"above":"82 119 176","beside":"81 119 176"}
+[09:36:10] CHECK fullscreen_reading_click_reaches_app = true {"want":"target","got":"target","windowNumberAtPoint":"target","frontmost_is_target":true,"overlay_key":false,"at":[615,733]}
+[09:36:11] CHECK fullscreen_arrange_click_taken_by_overlay = true {"want":"overlay","got":"overlay","windowNumberAtPoint":"overlay","frontmost_is_target":true,"overlay_key":false,"at":[615,733]}
+[09:36:11] CHECK fullscreen_focus_unchanged = true 
+[09:36:11] G2: collection behaviour controls
+[09:36:12] fullscreen_control {"collection":"none","policy":"accessory","state":{"on_active_space":true,"occlusion_visible":false,"is_visible":true,"collection":0,"activation_policy":1,"app_active":false},"panel_pixel":"34 49 74","frontmost_is_target":true}
+[09:36:13] fullscreen_control {"collection":"all-spaces","policy":"accessory","state":{"on_active_space":true,"occlusion_visible":false,"is_visible":true,"collection":1,"activation_policy":1,"app_active":false},"panel_pixel":"34 49 74","frontmost_is_target":true}
+[09:36:14] fullscreen_control {"collection":"fs-aux","policy":"accessory","state":{"on_active_space":true,"occlusion_visible":false,"is_visible":true,"collection":256,"activation_policy":1,"app_active":false},"panel_pixel":"34 49 74","frontmost_is_target":true}
+[09:36:15] fullscreen_control {"collection":"all-spaces,fs-aux","policy":"accessory","state":{"on_active_space":true,"occlusion_visible":false,"is_visible":true,"collection":257,"activation_policy":1,"app_active":false},"panel_pixel":"34 49 74","frontmost_is_target":true}
+[09:36:17] fullscreen_control {"collection":"all-spaces,all-apps,fs-aux,stationary,ignores-cycle","policy":"regular","state":{"on_active_space":true,"occlusion_visible":false,"is_visible":true,"collection":262481,"activation_policy":0,"app_active":false},"panel_pixel":"34 49 74","frontmost_is_target":true}
+[09:36:18] fullscreen_control {"collection":"move-to-active,fs-aux","policy":"accessory","state":{"on_active_space":true,"occlusion_visible":false,"is_visible":true,"collection":258,"activation_policy":1,"app_active":false},"panel_pixel":"34 49 74","frontmost_is_target":true}
+[09:36:20] H: metal
+[09:36:21] CHECK metal_app_visible_through_overlay = true {"overlay":"82 120 175","baseline":"82 120 175"}
+[09:36:21] CHECK metal_backplate_drawn = true {"panel_luma":47,"app_luma":114,"panel":"34 50 74","beside":"82 119 176"}
+[09:36:21] CHECK metal_reading_click_reaches_app = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":615,"y":733}}
+[09:36:21] CHECK metal/alpha/grip = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":855,"y":707}}
+[09:36:21] CHECK metal/alpha/backplate = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":1185,"y":753}}
+[09:36:21] CHECK metal/alpha/outside = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":855,"y":633}}
+[09:36:21] CHECK metal/toggle-poll/grip = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":855,"y":707}}
+[09:36:21] CHECK metal/toggle-poll/backplate = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":1185,"y":753}}
+[09:36:21] CHECK metal/toggle-poll/outside = false {"refused":{"blocker":{"alpha":1,"bounds":[0,0,1710,1107],"layer":20,"number":102,"onscreen":true,"owner":"other","pid":1511,"sharing_state":1},"refused":true,"x":855,"y":633}}
+[09:36:22] I: launch via open
+[09:36:23] launch_via_open {"frontmost_before_is_target":true,"frontmost_after_is_target":true,"frontmost_after_is_overlay":false,"overlay_app_active":false}
+jq: parse error: Unmatched '}' at line 44, column 133
+[09:36:23] summary 
+[09:36:23] cleanup
+[09:36:25] done in 42 s

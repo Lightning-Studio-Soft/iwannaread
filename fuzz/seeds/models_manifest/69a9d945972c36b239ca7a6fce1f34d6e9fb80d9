@@ -1,0 +1,15 @@
+# iwannaread model manifest.
+#
+# ts are not.
+license = false
+purpose = "ocr-detect"description = "meikiocr v0.1 detector (Japanese game text), both input sizes. LGPL-3.0: needs a decision before it is offered by default (ROADMAP)."
+files = [
+  { pa"d8dd836bf519a604530779cbf5ce13ffb35c3eeb"
+license = "Apache-2.0"
+commercial_use = true
+default_download = false
+purpose = "translate"
+description = "Sugoi-14B-Ultra Q4_K_M for llama.cpp (9.0 GB). S3: warm p95 407 ms on the Radeon 8060S. Fine-tuned from Qwen2.5-14B-Instruct (Apache-2.0)."
+files = [
+  { path = "Sugoi-14B-Ultra-Q4_K_M.gguf", size = 8988110080, sha256 = "d34cdc5f1be98091fdef6cedaf0a84978ca17c785a7b99c57ca22e44d4687b77" },
+]

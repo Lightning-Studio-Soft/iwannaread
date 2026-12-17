@@ -1,0 +1,33 @@
+game frame at 80,50 1120x728 (windowed)
+game at 80,78 1120x700
+PASS game_window_found
+on screen: {"text":"夕暮れの港町に、汽笛が長く響いた。","en":"A ship's horn echoed long over the harbor town at dusk.","speaker":null}
+setup open after 0.2 s
+PASS setup_opens_on_first_run
+PASS preset_step_second
+PASS permission_preview_on_the_pc_path
+PASS nothing_captured_during_the_sheet
+portal dialog at: 271 0 738 754
+PASS portal_dialog_is_the_window_step
+PASS nothing_captured_before_the_pick
+true
+PASS capture_started_on_a_window_stream
+true
+PASS game_placed_by_kwin
+true
+PASS never_placed_at_the_corner
+true
+PASS area_step_opens_with_a_suggested_box
+true
+PASS suggested_box_on_the_game_window
+true
+PASS suggested_box_holds_the_line
+PASS suggested_box_kept_as_the_area
+PASS display_is_the_presets
+PASS setup_steps_over
+first translation after 46.7 s, 41.8 s without the test's 5.58 s of screenshots (sheet done at 34.1 s): {"text":"A whistle sounded long in the harbor town at dusk.","translator":"opus-mt","raw":"A whistle sounded long in the harbor town at dusk."}
+PASS first_translation_under_60_s
+true
+PASS translated_with_the_built_in_engine
+PASS saved_preset
+results: /tmp/fr-vn-windowed/kde-visual-novel-windowed-results.json (fail=0)

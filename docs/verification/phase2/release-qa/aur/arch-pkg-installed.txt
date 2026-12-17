@@ -1,0 +1,50 @@
+Name            : iwannaread
+Version         : 0.1.0-1
+Description     : Translate games, visual novels and manga on your screen
+Architecture    : x86_64
+URL             : https://github.com/Lightning-Studio-Soft/iwannaread
+Licenses        : GPL-3.0-or-later  MIT
+Groups          : None
+Provides        : None
+Depends On      : bash  glibc  libgcc  libstdc++  libpipewire  libxkbcommon  wayland  vulkan-icd-loader  noto-fonts-cjk  hicolor-icon-theme
+Optional Deps   : xdg-desktop-portal: screen capture where the compositor offers no capture protocol
+                  polkit: the fix for capture cards stopped by USB power saving
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 77.20 MiB
+Packager        : Unknown Packager
+Build Date      : Fri Dec  4 23:58:06 2026
+Install Date    : Sat Dec  5 00:03:11 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : None
+
+iwannaread /usr/
+iwannaread /usr/bin/
+iwannaread /usr/bin/iwannaread
+iwannaread /usr/lib/
+iwannaread /usr/lib/iwannaread/
+iwannaread /usr/lib/iwannaread/bin/
+iwannaread /usr/lib/iwannaread/bin/iwannaread
+iwannaread /usr/lib/iwannaread/lib/
+iwannaread /usr/lib/iwannaread/lib/libonnxruntime.so.1
+iwannaread /usr/lib/iwannaread/lib/libonnxruntime.so.1.27.0
+iwannaread /usr/lib/iwannaread/libexec/
+iwannaread /usr/lib/iwannaread/libexec/iwannaread-usb-power-fix
+iwannaread /usr/share/
+iwannaread /usr/share/applications/
+iwannaread /usr/share/applications/<old-app-id>.desktop
+iwannaread /usr/share/icons/
+iwannaread /usr/share/icons/hicolor/
+iwannaread /usr/share/icons/hicolor/scalable/
+iwannaread /usr/share/icons/hicolor/scalable/apps/
+iwannaread /usr/share/icons/hicolor/scalable/apps/<old-app-id>.svg
+iwannaread /usr/share/licenses/
+iwannaread /usr/share/licenses/iwannaread/
+iwannaread /usr/share/licenses/iwannaread/THIRD-PARTY-NOTICES
+iwannaread /usr/share/licenses/iwannaread/onnxruntime-LICENSE
+iwannaread /usr/share/licenses/iwannaread/onnxruntime-ThirdPartyNotices.txt
+iwannaread /usr/share/metainfo/
+iwannaread /usr/share/metainfo/<old-app-id>.metainfo.xml

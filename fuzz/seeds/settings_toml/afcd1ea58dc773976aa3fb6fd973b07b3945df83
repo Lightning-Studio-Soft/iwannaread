@@ -1,0 +1,11 @@
+version = 2
+target_langua = "Alt+Shift+A"
+
+[engine]
+kin2d = "local"
+mol = "sugoi-14b-ultra-q4km"
+
+[advanced]
+preset = "visual-novel"
+settle_ms = 150
+reduce_motion = true

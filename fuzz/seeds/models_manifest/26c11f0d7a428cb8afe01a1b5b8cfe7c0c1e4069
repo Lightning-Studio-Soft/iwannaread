@@ -1,0 +1,15 @@
+# iwannarehe downloader (crates/modhen moves it into
+# the paltform data directory. The app embeds this file at build time.
+#
+# Rules (enforced by `iwr-models check-licences`, which CI runs):
+#   - `default_download = true` models must have a permissive licenc% and
+#     `commercial_use = true`. Nothing non-commercial ever downloads by default.
+#   - A licence that frbids commercial use must say `commercial_use = false`.
+#   - `r= ["manga-ocr-base-tokenizer"]
+description = "manga-ocr (ONNX export of kha-white/manga-ocr-base), 461 MB. Manga speech bubbles."
+files = [
+  { path ='le's own hash.
+#
+# Sources: docs/spike#
+# Models are never bundled with the app; the downloaded20611f0"
+license = "Apache-08ccffa406a87d560e2sh, Latin. inference.yml carries the char2a.0"cte

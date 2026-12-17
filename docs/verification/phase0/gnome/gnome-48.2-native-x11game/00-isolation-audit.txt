@@ -1,0 +1,16 @@
+pid 853717 (dbus-daemon): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/tmp/claude-1000/iwr-rt114/system_bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/claude-1000/iwr-rt114/bus 
+pid 853718 (dbus-daemon): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/tmp/claude-1000/iwr-rt114/system_bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/claude-1000/iwr-rt114/bus 
+pid 854031 (bwrap): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/tmp/claude-1000/iwr-rt114/system_bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/claude-1000/iwr-rt114/bus 
+pid 854033 (.gnome-shell-wr): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/tmp/claude-1000/iwr-rt114/system_bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/claude-1000/iwr-rt114/bus 
+      1   ok   -> /tmp/claude-1000/iwr-rt114/bus
+      2   ok   -> /tmp/claude-1000/iwr-rt114/system_bus
+      1   ok   -> @/tmp/.X11-unix/X115
+pid 854069 (Xwayland): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/tmp/claude-1000/iwr-rt114/system_bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/claude-1000/iwr-rt114/bus 
+pid 854116 (.mutter-x11-fra): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/tmp/claude-1000/iwr-rt114/system_bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/claude-1000/iwr-rt114/bus 
+      1   ok   -> /tmp/claude-1000/iwr-rt114/bus
+      1   ok   -> @/tmp/.X11-unix/X115
+pid 854164 (.gsd-xsettings-): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/tmp/claude-1000/iwr-rt114/system_bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/claude-1000/iwr-rt114/bus 
+      1   ok   -> /tmp/claude-1000/iwr-rt114/bus
+      1   ok   -> @/tmp/.X11-unix/X114
+pid 854204 (bash): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/tmp/claude-1000/iwr-rt114/system_bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/claude-1000/iwr-rt114/bus 
+audit: PASS

@@ -1,0 +1,21 @@
+{
+  "first_token_ms": {
+    "p50": 9.63888,
+    "p95": 12.8277231
+  },
+  "intra_threads": 4,
+  "lines": 300,
+  "load_ms": 871.8332389999999,
+  "loadavg_after": "13.25 10.06 10.63",
+  "loadavg_before": "11.79 9.52 10.47",
+  "loop_guard": true,
+  "precision": "Fp32",
+  "prepacking": true,
+  "total_ms": {
+    "max": 212.253067,
+    "mean": 75.99090300000002,
+    "min": 17.201573,
+    "p50": 74.1130635,
+    "p95": 134.21888785
+  }
+}

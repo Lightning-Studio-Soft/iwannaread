@@ -1,0 +1,20 @@
+# RAPL access as uid 1000 on this workstation, 2026-12-02 (AMD RYZEN AI MAX+ 395)
+$ ls -l /sys/class/powercap/intel-rapl:0/energy_uj
+-r-------- 1 nobody nogroup 4096 Dec  2 23:09 /sys/class/powercap/intel-rapl:0/energy_uj
+$ cat /sys/class/powercap/intel-rapl:0/energy_uj
+cat: '/sys/class/powercap/intel-rapl:0/energy_uj': Permission denied
+$ cat /proc/sys/kernel/perf_event_paranoid
+2
+$ cat /sys/bus/event_source/devices/power/events/energy-pkg
+event=0x02
+$ python3 peo.py   # perf_event_open(2) on the power PMU, CPU-wide and per-process
+perf_event_open(type=14, config=0x2, pid=-1, cpu=0) -> -1 Permission denied
+perf_event_open(type=14, config=0x2, pid=3061130, cpu=-1) -> -1 Permission denied
+$ perf stat -e power/energy-pkg/ -a sleep 1
+event syntax error: 'power/energy-pkg/'
+                     \___ Bad event or PMU
+
+
+# scripts/power/rapl.sh against a fake counter (IWR_RAPL_FILE, IWR_RAPL_SUDO=0): 1.5 J per ~0.1 s, then a wrap at max_energy_range_uj 262143328850 from 262143000000 to 2000000 (2.329 J)
+{"mode":"idle","joules":27.000,"seconds":2.012,"watts":13.419}
+{"mode":"around","joules":2.329,"seconds":1.011,"watts":2.304}

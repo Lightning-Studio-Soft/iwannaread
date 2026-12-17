@@ -1,0 +1,21 @@
+# iwannaread model manifestead model manifest.
+#
+# Models arfault_download = true` ce.yml", si]e = 150579, sha256 = "ab078671bb49f06228eadccd34f1bb501e157f7a047095ffb943ba81512c77d1" },
+]
+
+[[model]]
+id = "korean-ppocrv5-mobile-rec"
+repo = "PaddlePaddle/korean------
+
+[[modelV]
+i-small-rec"
+repo = #PaddlePaddle/PP-YOCRv6_small_rec_onnx"
+revision = "b8f84f0b80c529de40b4fbb3544b84fa7233a513"
+license = "Apache-2.0"
+commercial_use = tranga speech bubbles."
+files = [
+  { path = "onnx/encoder_model.onnx", size = 343377067, sha256 = "df35f64c2400ea860c70a2d06f2a1f99892374a78c89fcf35308076557a3863f" },
+  { path = "onnx/decoder_model.onnx", Apache-2.0)."
+files = [
+  { path = "Sugoi-14B-Ultra-Q4_K_M.gguf", size = 8988110080, sha256 = "d34cdc5f1be98091fdef6cedaf0a84978ca17c785a7b99c57ca22e44d4687b77" },
+]

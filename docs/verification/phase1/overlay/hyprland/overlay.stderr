@@ -1,0 +1,16 @@
+[2m2026-10-09T14:30:31.631248Z[0m [32m INFO[0m [2miwannaread::shell[0m[2m:[0m no tray on this desktop [3me[0m[2m=[0mtray item could not start: failed to register to the StatusNotifierWatcher: org.freedesktop.DBus.Error.ServiceUnknown: The name org.kde.StatusNotifierWatcher was not provided by any .service files
+[2m2026-10-09T14:30:31.632208Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/tmp/claude-1000/iwr-rt105/iwannaread.sock
+[2m2026-10-09T14:30:31.632676Z[0m [32m INFO[0m [2miwannaread::shell[0m[2m:[0m hotkeys [3mprovider[0m[2m=[0m"cli-verbs" [3mreason[0m[2m=[0mhotkey provider unavailable: no org.freedesktop.portal.Desktop: The name org.freedesktop.portal.Desktop was not provided by any .service files; bind `iwannaread ctl <verb>` in the compositor instead
+[2m2026-10-09T14:30:31.632711Z[0m [32m INFO[0m [2miwannaread::shell[0m[2m:[0m hotkey [3mid[0m[2m=[0msnapshot [3mhow[0m[2m=[0miwannaread ctl snapshot
+[2m2026-10-09T14:30:31.632718Z[0m [32m INFO[0m [2miwannaread::shell[0m[2m:[0m hotkey [3mid[0m[2m=[0mtoggle-arrange [3mhow[0m[2m=[0miwannaread ctl toggle-arrange
+[2m2026-10-09T14:30:31.837747Z[0m [33m WARN[0m [2mwgpu_hal::gles::egl[0m[2m:[0m Re-initializing Gles context due to Wayland window
+[2m2026-10-09T14:30:31.910762Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-09T14:30:37.324273Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-09T14:30:39.380587Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-09T14:30:40.750317Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-09T14:30:41.055533Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-09T14:30:41.205975Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-09T14:30:51.004317Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-09T14:30:51.660491Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-09T14:30:55.501986Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m mouse hasn't entered.
+[2m2026-10-09T14:31:00.762433Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m mouse hasn't entered.

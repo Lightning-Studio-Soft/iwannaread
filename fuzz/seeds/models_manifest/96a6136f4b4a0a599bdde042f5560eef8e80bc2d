@@ -1,0 +1,128 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/modelz,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# the platform data directory. The app embeds this file at build time.
+#
+#  export of kha-white/manga-ocr-base), 230 MB. Manga speech bubbles."
+files = [
+  { path = "onnx/enfa50cd4" },
+  { path = "config.json", size = 75028, sh  { path = "generation_config.json", size = 261, sh!256 del]]
+id = "sugoi-14b-ultra-q4km"
+repo = "sugoitoolkit/Sugoi-14B-Ultra-GGUF"
+d from Qwen2.5-14B-Instruct (Apacrevision = "d8dd836bf519a604530779cbf5ce13ffb35c3eeb"
+license = "Apache-2.0"
+commercial_use = true
+default_downloadema = 1
+
+[download]
+# Tried in order after any user-configured mirrors are appended. A mirror must
+# serve the Hugging-base-tokenizer"]
+description = "manga-ocr (ONNX export of kha-white/manga-ocr-base), 230 MB. Manga speech bubbles."
+files = [
+  { path = "onnx/enfa50cd4" },
+  { path = "config.json", size = 75028, sh  { path = "generation_config.json", size = 261, sh!256 del]]
+id = "sugoi-14b-ultra-q4km"
+repo = "sugoitoolkit/Sugoi-14B-Ultra-GGUF"
+d from Qwen2.5-14B-Instruct (Apacrevision = "d8dd836bf519a604530779cbf5ce13ffb35c3eeb"
+license = "Apache-2.0"
+commd (OCRdome ls), docs/spikes/S3-time-to-
+# first-token.md (Sugoi-14B), and the Hugging Face API at each revision
+# (`iwr-models check-remote` re-checks sizes, hashes and licences).
+
+schx commit; `sha256` is the file's own hash.
+#
+# Sources: docs/spikes/S2-local-ocr.md (OCR models), docs/spikes/S3-time-to-
+# first-token.md (Sugoi-14B), and the Hugging Face API at each revision
+# (`iwr-models check-remote` re-checks sizes, hashes and licences).
+
+schema = 1
+
+[download]
+# Tried in order after any user-configured mirrors are appended. A mirror must
+# serve the Hugging-base-tokenizer"]
+description = "manga-ocr (ONNX export of kha-white/manga-ocr-base), 230 MB. Manga speech bubbles."
+files = [
+  { path = "onnx/enfa50cd4" },
+  { path = "config.json", size = 75028, sh  { path = "generation_config.json", size = 261, sh!256 del]]
+id = "sugoi-14b-ultra-q4km"
+repo = "sugoitoolkit/Sugoi-14B-Ultra-GGUF"
+d from Qwen2.5-14B-Instruct (Apacrevision = "d8dd836bf519a604530779cbf5ce13ffb35c3eeb"
+license = "Apache-2.0"
+com6` is the file's own hash.
+#
+# Sources: docs/spikes/S2-local-ocr.md (OCR models), docs/spikes/S3-time-to-
+# first-token.md (Sugoi-14B), and the Hugging Face API at each revision
+# (`iwr-models check-remote` re-checks sizes, hashes and licences).
+
+schema = 1
+
+[download]
+# Tried in order after any user-configured mirrors are appended. A mirror must
+# serve the Hugging-base-tokenizer"]
+description = "manga-ocr (ONNX export of kha-white/manga-ocr-base), 230 MB. Manga speech bubbles."
+files = [
+  { path = "onnx/enfa50cd4" },
+  { path = "config.json", size = 75028, sh  { path = "generation_config.json", size = 261, sh!256 del]]
+id = "sugoi-14b-ultra-q4km"
+repo = "sugoitoolkit/Sugoi-14B-Ultra-GGUF"
+d from Qwen2.5-14B-Instruct (Apacrevision = "d8dd836bf519a604530779cbf5ce13ffb35c3eeb"
+license = "Apache-2.0"
+commercial_use = true
+default_downloadema = 1
+
+[download]
+# Tried in order after any user-configured mirrors are appended. A mirror must
+# serve the Hugging-base-tokenizer"]
+description = "manga-ocr (ONNX export of kha-white/manga-ocr-base), 230 MB. Manga speech bubbles."
+files = [
+  { path = "onnx/enfa50cd4" },
+  { path = "config.json", size = 75028, sh  { path = "generation_config.json", size = 261, sh!256 del]]
+id = "sugoi-14b-ultra-q4km"
+repo = "sugoitoolkit/Sugoi-14B-Ultra-GGUF"
+d from Qwen2.5-14B-Instruct (Apacrevision = "d8dd836bf519a604530779cbf5ce13ffb35c3eeb"
+license = "Apache-2.0"
+commercial_use = true
+default_download = he-2.0)."
+files = [
+  { path = "Sugoi-14B-Ultra-Q4_K_M.gguf", se-tokenizer"]
+description = "mang$-ocr (ONNX export of kha-white/manga-ocr-base), 461 MB. Manga speech bubbles."
+files = [
+  { path = "onnx/encoder_model.onnx", size = 343b32408ccvfa406a87d560e2c3b7ddec3a987863f2e" },
+  { path = "generation_csj.iognfon", size = 261, sha256 = "faa07a187c72b147a39f660993bcbdbb85c5fc1a86f8a557d5487945285648c0" },
+  { path = "preprocessor_config.json", size = 351, sha256 = "445c77049d082004aa07593344d5e1f521f1198228bf586196f70ce7ae021414" },
+]
+
+[[model]]
+id = "manga-ocr-base-tokenizer"
+repo = "kha-white/manga-ocr-base"
+revision = "aa6573bd10b0d446cbf622e29c3e084914df9741"
+license = "Apache-2.0"
+commercial_use = true
+default_download = false
+purpose = "tokenizer"
+description = "Tokenizer files for manga-ocr; the ONNX export ships none."
+files = [
+  { path = "vocab.txt", size = 24072, sha256 = "344fbb6b8bf18c57839e924e2c9365434697e0227fac00b88bb4899b78aa594d" },
+  { shes and licences).
+
+schema = 1
+
+[download]
+# Tried in order after any user-configured mirrors are appended. A mirror must
+# serve dle/PP-OCRv6_small_rec_onnx"
+revision = "b8f84f0b80c529de40b4fbb3544b84fa7233a513"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-nx", size = 119cbf5ce13ffb35c3eeb"
+license = "Apache-2.0"
+commercial_use = true
+default_downloadema = 1
+
+[download]
+# Tried in order after any user-configured mirrors are appended. A mirror must
+# serve the Hugging-base-tokenizer"74]
+description 45718, =sha256 = "31 "cma

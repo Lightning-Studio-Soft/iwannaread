@@ -1,0 +1,42 @@
+# portal window persistence on gnome, 2026-10-08T21:00:07-04:00, runtime dir /tmp/claude-1000/iwr-rt146
+# command: /home/user/dev/iwannaread/spikes/capture/portal-persist/scripts/run.sh gnome 146
+# variant desktop-file: the game runs on XWayland; /home/user/dev/iwannaread/.cache/portal-persist/run-gnome-desktopfile/xdg-data/applications/iwr-stimulus.desktop is visible to gnome-shell
+== run1
+  game window identity: [{"title":"Stimulus VN","wm_class":"iwr-stimulus","shell_app_id":"iwr-stimulus.desktop","stable_sequence":1}]
+  restore token in: none
+  PICKER shown (detected by window list): gnome-desktopfile-02-run1-picker.png
+  run1: GNOME picker at [607,306,707x500]; click row 2 ('Stimulus VN') at 738,553, then Share at 1269,329
+  isolation: audit: PASS (no connection to the live session bus, system bus or any other outside socket; no login session named)
+  client: {"portal_version":5,"available_source_types":"BitFlags<SourceType>(0b111, Monitor | Window | Virtual)","used_restore_token":null,"start_ms":3174,"streams":[{"node_id":45,"size":[1920,1080],"position":null,"source_type":"Window","id":"0"}],"new_restore_token":"MwnkfQTqGY_GuOkXuCYTaQ"} (exit 0)
+  frame: {"buffer":"run1-frame-buf00.png","buffer_size":"1920x1080","content_crop":"800x537+25+25","gradient_top_left_rgb":[0.845994,0.507934,0.491449],"dialogue_box_rgb":[0.090827,0.107626,0.235611],"checks":{"size_is_game_window":true,"top_left_is_warm_gradient":true,"box_is_navy":true},"pass":true}
+-- stopped PipeWire, WirePlumber, the permission store, the backend and the frontend (the client had exited)
+== run2-portals
+  game window identity: [{"title":"Stimulus VN","wm_class":"iwr-stimulus","shell_app_id":"iwr-stimulus.desktop","stable_sequence":1}]
+  restore token in: MwnkfQTqGY_GuOkXuCYTaQ
+  no picker: Start answered with no input; picker window after Start: no; pixels changed vs before Start: 0 (gnome-desktopfile-07-run2-portals-after-start.png)
+  isolation: audit: PASS (no connection to the live session bus, system bus or any other outside socket; no login session named)
+  client: {"portal_version":5,"available_source_types":"BitFlags<SourceType>(0b111, Monitor | Window | Virtual)","used_restore_token":"MwnkfQTqGY_GuOkXuCYTaQ","start_ms":12,"streams":[{"node_id":45,"size":[1920,1080],"position":null,"source_type":"Window","id":"0"}],"new_restore_token":"MwnkfQTqGY_GuOkXuCYTaQ"} (exit 0)
+  frame: {"buffer":"run2-portals-frame-buf00.png","buffer_size":"1920x1080","content_crop":"800x537+25+25","gradient_top_left_rgb":[0.845994,0.507934,0.491449],"dialogue_box_rgb":[0.090827,0.107626,0.235611],"checks":{"size_is_game_window":true,"top_left_is_warm_gradient":true,"box_is_navy":true},"pass":true}
+== run2-relaunch
+  game window identity: [{"title":"Stimulus VN","wm_class":"iwr-stimulus","shell_app_id":"iwr-stimulus.desktop","stable_sequence":3}]
+  restore token in: MwnkfQTqGY_GuOkXuCYTaQ
+  no picker: Start answered with no input; picker window after Start: no; pixels changed vs before Start: 0 (gnome-desktopfile-10-run2-relaunch-after-start.png)
+  isolation: audit: PASS (no connection to the live session bus, system bus or any other outside socket; no login session named)
+  client: {"portal_version":5,"available_source_types":"BitFlags<SourceType>(0b111, Monitor | Window | Virtual)","used_restore_token":"MwnkfQTqGY_GuOkXuCYTaQ","start_ms":12,"streams":[{"node_id":45,"size":[1920,1080],"position":null,"source_type":"Window","id":"0"}],"new_restore_token":"MwnkfQTqGY_GuOkXuCYTaQ"} (exit 0)
+  frame: {"buffer":"run2-relaunch-frame-buf00.png","buffer_size":"1920x1080","content_crop":"800x537+25+25","gradient_top_left_rgb":[0.845994,0.507934,0.491449],"dialogue_box_rgb":[0.090827,0.107626,0.235611],"checks":{"size_is_game_window":true,"top_left_is_warm_gradient":true,"box_is_navy":true},"pass":true}
+-- stopped the compositor, the game and the portal stack; kept only /home/user/dev/iwannaread/.cache/portal-persist/run-gnome-desktopfile/persist (the permission store DB)
+== run2-full
+  game window identity: [{"title":"Stimulus VN","wm_class":"iwr-stimulus","shell_app_id":"iwr-stimulus.desktop","stable_sequence":1}]
+  restore token in: MwnkfQTqGY_GuOkXuCYTaQ
+  no picker: Start answered with no input; picker window after Start: no; pixels changed vs before Start: 0 (gnome-desktopfile-13-run2-full-after-start.png)
+  isolation: audit: PASS (no connection to the live session bus, system bus or any other outside socket; no login session named)
+  client: {"portal_version":5,"available_source_types":"BitFlags<SourceType>(0b111, Monitor | Window | Virtual)","used_restore_token":"MwnkfQTqGY_GuOkXuCYTaQ","start_ms":15,"streams":[{"node_id":45,"size":[1920,1080],"position":null,"source_type":"Window","id":"0"}],"new_restore_token":"MwnkfQTqGY_GuOkXuCYTaQ"} (exit 0)
+  frame: {"buffer":"run2-full-frame-buf00.png","buffer_size":"1920x1080","content_crop":"800x537+25+25","gradient_top_left_rgb":[0.845994,0.507934,0.491449],"dialogue_box_rgb":[0.090827,0.107626,0.235611],"checks":{"size_is_game_window":true,"top_left_is_warm_gradient":true,"box_is_navy":true},"pass":true}
+# host journal lines from this run's programs:  none;
+# matrix
+  desktop,phase,token_in,token_out,start_ms,picker_shown,frame
+  gnome-desktopfile,run1,none,MwnkfQTqGY_GuOkXuCYTaQ,3174,1,yes
+  gnome-desktopfile,run2-portals,MwnkfQTqGY_GuOkXuCYTaQ,MwnkfQTqGY_GuOkXuCYTaQ,12,0,yes
+  gnome-desktopfile,run2-relaunch,MwnkfQTqGY_GuOkXuCYTaQ,MwnkfQTqGY_GuOkXuCYTaQ,12,0,yes
+  gnome-desktopfile,run2-full,MwnkfQTqGY_GuOkXuCYTaQ,MwnkfQTqGY_GuOkXuCYTaQ,15,0,yes
+# processes left with this run's runtime dir:  none

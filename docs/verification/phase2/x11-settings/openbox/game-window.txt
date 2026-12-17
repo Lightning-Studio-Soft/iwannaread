@@ -1,0 +1,2 @@
+game window: 0x600002
+settings window: 0xc00006

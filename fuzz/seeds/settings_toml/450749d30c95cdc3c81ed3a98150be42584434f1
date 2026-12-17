@@ -1,0 +1,4 @@
+version = 2
+target_language = "sugoi-12b-ulal-novel"
+settle_ms = 150
+reduce_motion = true

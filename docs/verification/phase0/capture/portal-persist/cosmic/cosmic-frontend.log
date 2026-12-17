@@ -1,0 +1,87 @@
+XDP: load portals from /home/user/dev/iwannaread/.cache/portal-persist/run-cosmic/state/portal-dir
+XDP: loading /home/user/dev/iwannaread/.cache/portal-persist/run-cosmic/state/portal-dir/cosmic.portal
+XDP: portal implementation supports org.freedesktop.impl.portal.ScreenCast
+XDP: Looking for portals configuration in '/home/user/dev/iwannaread/.cache/portal-persist/run-cosmic/state/portal-dir/cosmic-portals.conf'
+XDP: Preferred portals for interface 'org.freedesktop.impl.portal.ScreenCast': cosmic
+XDP: Using portal configuration file '/home/user/dev/iwannaread/.cache/portal-persist/run-cosmic/state/portal-dir/cosmic-portals.conf' for desktop 'cosmic'
+XDP: Found 'cosmic' in configuration for org.freedesktop.impl.portal.ScreenCast
+XDP: Using cosmic.portal for org.freedesktop.impl.portal.ScreenCast (interface specific config)
+XDP: Providing portal org.freedesktop.portal.ScreenCast
+XDP: Providing portal org.freedesktop.host.portal.Registry
+=== run1 2026-10-08T20:55:37-04:00 ===
+XDP: Adding XdpAppInfo: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.18
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.18
+XDP: screen cast session owned by ':1.18' created
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.18
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.18
+XDP: Replacing restore data received from portal impl with a token
+XDP: screen cast session owned by ':1.18' started
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.18
+XDP: screen cast session owned by ':1.18' closed
+XDP: Deleting XdpAppInfo: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.18
+XDP: load portals from /home/user/dev/iwannaread/.cache/portal-persist/run-cosmic/state/portal-dir
+XDP: loading /home/user/dev/iwannaread/.cache/portal-persist/run-cosmic/state/portal-dir/cosmic.portal
+XDP: portal implementation supports org.freedesktop.impl.portal.ScreenCast
+XDP: Looking for portals configuration in '/home/user/dev/iwannaread/.cache/portal-persist/run-cosmic/state/portal-dir/cosmic-portals.conf'
+XDP: Preferred portals for interface 'org.freedesktop.impl.portal.ScreenCast': cosmic
+XDP: Using portal configuration file '/home/user/dev/iwannaread/.cache/portal-persist/run-cosmic/state/portal-dir/cosmic-portals.conf' for desktop 'cosmic'
+XDP: Found 'cosmic' in configuration for org.freedesktop.impl.portal.ScreenCast
+XDP: Using cosmic.portal for org.freedesktop.impl.portal.ScreenCast (interface specific config)
+XDP: Providing portal org.freedesktop.portal.ScreenCast
+XDP: Providing portal org.freedesktop.host.portal.Registry
+=== run2-portals 2026-10-08T20:55:51-04:00 ===
+XDP: Adding XdpAppInfo: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.40
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.40
+XDP: screen cast session owned by ':1.40' created
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.40
+XDP: Replacing 'restore_token' with portal-specific data
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.40
+XDP: Replacing restore data received from portal impl with a token
+XDP: screen cast session owned by ':1.40' started
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.40
+XDP: screen cast session owned by ':1.40' closed
+XDP: Deleting XdpAppInfo: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.40
+XDP: load portals from /home/user/dev/iwannaread/.cache/portal-persist/run-cosmic/state/portal-dir
+XDP: loading /home/user/dev/iwannaread/.cache/portal-persist/run-cosmic/state/portal-dir/cosmic.portal
+XDP: portal implementation supports org.freedesktop.impl.portal.ScreenCast
+XDP: Looking for portals configuration in '/home/user/dev/iwannaread/.cache/portal-persist/run-cosmic/state/portal-dir/cosmic-portals.conf'
+XDP: Preferred portals for interface 'org.freedesktop.impl.portal.ScreenCast': cosmic
+XDP: Using portal configuration file '/home/user/dev/iwannaread/.cache/portal-persist/run-cosmic/state/portal-dir/cosmic-portals.conf' for desktop 'cosmic'
+XDP: Found 'cosmic' in configuration for org.freedesktop.impl.portal.ScreenCast
+XDP: Using cosmic.portal for org.freedesktop.impl.portal.ScreenCast (interface specific config)
+XDP: Providing portal org.freedesktop.portal.ScreenCast
+XDP: Providing portal org.freedesktop.host.portal.Registry
+=== run2-relaunch 2026-10-08T20:56:04-04:00 ===
+XDP: Adding XdpAppInfo: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.63
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.63
+XDP: screen cast session owned by ':1.63' created
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.63
+XDP: Replacing 'restore_token' with portal-specific data
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.63
+XDP: Replacing restore data received from portal impl with a token
+XDP: screen cast session owned by ':1.63' started
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.63
+XDP: screen cast session owned by ':1.63' closed
+XDP: Deleting XdpAppInfo: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.63
+XDP: load portals from /home/user/dev/iwannaread/.cache/portal-persist/run-cosmic/state/portal-dir
+XDP: loading /home/user/dev/iwannaread/.cache/portal-persist/run-cosmic/state/portal-dir/cosmic.portal
+XDP: portal implementation supports org.freedesktop.impl.portal.ScreenCast
+XDP: Looking for portals configuration in '/home/user/dev/iwannaread/.cache/portal-persist/run-cosmic/state/portal-dir/cosmic-portals.conf'
+XDP: Preferred portals for interface 'org.freedesktop.impl.portal.ScreenCast': cosmic
+XDP: Using portal configuration file '/home/user/dev/iwannaread/.cache/portal-persist/run-cosmic/state/portal-dir/cosmic-portals.conf' for desktop 'cosmic'
+XDP: Found 'cosmic' in configuration for org.freedesktop.impl.portal.ScreenCast
+XDP: Using cosmic.portal for org.freedesktop.impl.portal.ScreenCast (interface specific config)
+XDP: Providing portal org.freedesktop.portal.ScreenCast
+XDP: Providing portal org.freedesktop.host.portal.Registry
+=== run2-full 2026-10-08T20:56:23-04:00 ===
+XDP: Adding XdpAppInfo: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.19
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.19
+XDP: screen cast session owned by ':1.19' created
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.19
+XDP: Replacing 'restore_token' with portal-specific data
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.19
+XDP: Replacing restore data received from portal impl with a token
+XDP: screen cast session owned by ':1.19' started
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.19
+XDP: screen cast session owned by ':1.19' closed
+XDP: Deleting XdpAppInfo: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.19

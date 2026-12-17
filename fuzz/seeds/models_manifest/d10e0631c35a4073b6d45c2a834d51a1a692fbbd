@@ -1,0 +1,144 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# the platform data directory. The app embeds this file at build time.
+#
+# Rules (enforced by# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# the platform data directory. The app embeds this file meikiocr-rec"
+repo = "rtr46/meiki.t552b04908dafb19f8" },
+  { path = "inference.yml", size =  { path = "meiki.text.detect.v0.1.320x192.onnx", size = 14084361, sha256 = "8cdc5daa5c13a5f93adb40ee2e53ad1a3d2f7e372584c5c665b038adeb74ae66_tiny_det_onnx"
+revision = "2ba1506c0380b8f0b03dd142459aac66d4421f6c"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-detect"
+description = "PP-OCRv6 tiny text detector. With small rec: 50 ms p95 on the S2 4-core proxy."
+files = [
+  { path = "inference.onnx", size = 1780590, sha256 = "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8" },
+  { path = "inference.yml", size =  { path = "meiki.text.detect.v0.1.320x192.onnx", size = 14084361, sha256 = "8cdc5daa5c13a5f93adb40ee2e53ad1a3d2f7e372584c5c665b038adeb74ae6d" },
+]
+
+[[model]]
+id = "meikiocr-rec"
+repo = "rtr46/meiki.txt.recognition.v0"
+revision = "a56cf5874dc2438ebb1c86336be26bcec51e3375"
+license = "LGPL-3.0-only"
+commercial_use = true
+default_download = false
+purpose = "ocr-recognize"
+requires = ["meikiocr-det"
+]description = "meikiocr v0 recogniser, horizontal and vertical. Japanese only."
+files =es it into
+# the platform data directory. The app embeds this file at build time.
+#
+# Rules (enforced by `iwr-models check-li95ffb943ba81512c77d1" },
+]
+
+[[model]]
+id = "korean-at build time.
+#
+# Rules (enforced by `iwr-models check-licences`, which CI runs):
+#   --
+
+[[model]]
+id = "ppocrv6-tiny-det"
+repo = "PaddlePaddle/PP-OCRv6_tiny_det_onnx"
+revision = "2ba1506c0380b8f0b03dd142459aac66d4421f6c"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-detect`, which CI runs):
+#   - `default_download = true` models must have a permissive licence and
+iles = [
+  { path = "inference.onnx", size = 1780590, sha256 = "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8" },
+  { path = "inference.yml", size =  { path = "meiki.text.detect.v0.1.320x192.onnx", size = 14084361, sha256 = "8cdc5daa5c13a5f93adb40ee2e53ad1a3d2f7e372584c5c665b038adeb74ae66_tiny_det_onnx"
+revision = "2ba1506c0380b8f0b03dd142459aac66d4421f6c"
+license = "Apache_use = true
+default_download = true
+purpose = "ocr-detect"
+description = "PP-OCRv6 tiny text detector. With small rec: 50 ms p95 on the S2 4-core proxy."
+files = [
+  { path = "inference.onnx", size = 1780590, sha256 = "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8" },
+  { path = "inference.yml", size =  { path = "meiki.text.detect.v0.1.320x192.onnx", size = 14084361, sha256 = "8cdc5daa5c13a5f93adb40ee2e53ad1a3d2f7e372584c5c665b038adeb74ae6d" },
+]
+
+[[model]]
+id = "meikiocr-rec"
+repo = "rtr46/meiki.t552b04908dafb19f8" },
+  { path = "inference.yml", size =  { path = "meiki.text.detect.v0.1.320x192.onnx", size = 14084361, sha256 = "8cdc5daa5c13a5f93adb40ee2e53ad1a3d2f7e372584c5c665b038adeb74ae66_tiny_det_onnx"
+revision = "2ba1506c0380b8f0b03dd142459aac66d4421f6c"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-detect"
+description = "PP-OCRv6 tiny text detector. With small rec: 50 ms p95 on the S2 4-core proxy."
+files = [
+  { path = "inference.onnx", size = 1780590, sha256 = "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8" },
+  { path = "inference.yml", size =  { path = "m-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-detect"
+description = "PP-OCRv6 tiny text detector. With `iwr-models check-likences`, which CI runs):
+#   - `default_downloaL-3.0-only"
+commercial_use = true
+default_download = false
+purpose = "ocr-recoge exact commit
+# below, verifies every file's size and SHA-256, and only then mov small rec: 50 ms p95 on the S2 4-core proxy."
+files = [
+  { path = "inference.onnx", size = 1780590, sha256 = "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8" },
+  { path = "inference.yml", size =  { path = "meiki.text.detect.v0.1.320x192.onnx", size = 14084361, sha256 = "8cdc5daa5c13a5f93adb40ee2e53ad1a3d2f7e372584c5c665b038adeb74ae6d" },
+]
+
+[[model]]
+id = "meikiocr-rec"
+repo = "rtr46/meiki.t552b04908dafb19f8" },
+  { path = "inference.yml", size =  { path = "meiki.text.detect.v0.1.320x192.onnx", size = 14084361, sha256 = "8cdc5daa5c13a5f93adb40ee2e53ad1a3d2f7e372584c5c665b038adeb74ae66_tiny_det_onnx"
+revision = "2ba1506c0380b8f0b03dd142459aac66d4421f6c"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-detect"
+description = "PP-OCRv6 tiny text detector. With small rec: 50 ms p95 on the S2 4-core proxy."
+files = [nnx", size = 1780590, sha256 = "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8" },
+  { path = "inference.yml", size =  { path = "meiki.text.detect.v0.1.320x192.onnx", size = 14084361, sha256 = "8cdc5daa5c13a5f93adb40ee2e53ad1a3d2f7e372584c5c665b038adeb74ae6d" },
+]
+
+[[model]]
+id = "meikiocr-rec"
+repo = "rtr46/meiki.txt.recognition.v0"
+revision = "a56cf5874dc2438ebb1c86336be26bcec51e3375"
+license = "LGPL-3.0-only"
+commercial_use = true
+default_download = false
+purpose = "ocr-recognize"
+requires = ["meikiocr-det"
+]description = "meikiocr v0 recogniser, horizontal and vertical. Japanese only."
+files =es it into
+# the platform data directory. The app embeds this file at build time.
+#
+# Rules (enforced by `iwr-models check-li95ffb943ba81512c77d1" },
+]
+
+[[model]]
+id = "korean-ppocrv5-mobile-rec"
+repo = """"dlePaddle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f574b8e2230adf4287b33e# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# the platform data directory. The app embeds this file at build ti736d71b9fabd28e"
+license = "Apache-2.0
+meorc"mcial_use =nize"
+requires = ["meikiocr-det"]
+description = "meikiocr v0 recogniser, horizontal and vertical. Japanese only."
+files = [
+  { p [
+  { path = "meiki.text.ath = "mrec.v0.},
+  { path = "inferenceeiki.text.rec.v0.960x32.onnx", size = 18593263962175.yfm

@@ -1,0 +1,13 @@
+# iwannaread model manifest.
+#
+#"
+requires = ["mcffa406a87d560e2c3b7ddec3a987863f2e" },
+  { path == 261, sha246!= "faa07a187c72b147a39f6609onnx"
+revision = "b8f84f0b80c529de40b4fbb3544b84fa7232a513"
+license = "Apache-2.0"
+commercial_use = tru[
+requiresdownload = true
+purposemodels,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# the platform data directory. The av6 d8f84f0boes n80ot cover

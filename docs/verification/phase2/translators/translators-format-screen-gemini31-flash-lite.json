@@ -1,0 +1,43 @@
+{
+  "run": "translators-screen-gemini31-flash-lite",
+  "model": "google/gemini-3.1-flash-lite",
+  "lines": 10,
+  "errors": 0,
+  "error_examples": [],
+  "speaker_echo_raw": 9,
+  "speaker_echo_left": 9,
+  "wrapping_quotes_raw": 0,
+  "multi_line": 0,
+  "meta_commentary": 0,
+  "japanese_left": 0,
+  "empty": 0,
+  "too_long": 0,
+  "examples": {
+    "speaker_echo_raw": [
+      "s01-02",
+      "s01-03",
+      "s01-04",
+      "s01-05",
+      "s01-06",
+      "s01-07",
+      "s01-08",
+      "s01-09"
+    ],
+    "speaker_echo_left": [
+      "s01-02",
+      "s01-03",
+      "s01-04",
+      "s01-05",
+      "s01-06",
+      "s01-07",
+      "s01-08",
+      "s01-09"
+    ],
+    "wrapping_quotes_raw": [],
+    "multi_line": [],
+    "meta_commentary": [],
+    "japanese_left": [],
+    "empty": [],
+    "too_long": []
+  }
+}

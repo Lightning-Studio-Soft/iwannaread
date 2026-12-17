@@ -1,0 +1,717 @@
+{
+  "compositor": "hyprland",
+  "display": 182,
+  "pass": true,
+  "checks": [
+    {
+      "check": "a_frame_found_in_screenshot",
+      "pass": true
+    },
+    {
+      "check": "a_geometry_matches_screenshot",
+      "pass": true
+    },
+    {
+      "check": "a_source_is_window",
+      "pass": true
+    },
+    {
+      "check": "a_overlay_visible_on_screen",
+      "pass": true
+    },
+    {
+      "check": "a_overlay_visible_in_output_capture",
+      "pass": true
+    },
+    {
+      "check": "a_overlay_absent_from_every_window_frame",
+      "pass": true
+    },
+    {
+      "check": "a_idle_game_gives_idle_frames_only",
+      "pass": true
+    },
+    {
+      "check": "a_output_capture_upright",
+      "pass": true
+    },
+    {
+      "check": "a_isolation_audit",
+      "pass": true
+    },
+    {
+      "check": "b_damage_covers_every_change",
+      "pass": true
+    },
+    {
+      "check": "b_ticks_decoded",
+      "pass": true
+    },
+    {
+      "check": "b_frame_rate_follows_the_game",
+      "pass": true
+    },
+    {
+      "check": "b_rate_cap_holds",
+      "pass": true
+    },
+    {
+      "check": "c_fullscreen_frame_is_output_sized",
+      "pass": true
+    },
+    {
+      "check": "c_geometry_says_fullscreen_at_output",
+      "pass": true
+    },
+    {
+      "check": "c_overlay_visible_on_screen",
+      "pass": true
+    },
+    {
+      "check": "c_overlay_absent_from_fullscreen_window_frames",
+      "pass": true
+    }
+  ],
+  "a_before": {
+    "capabilities": {
+      "excludes_overlay": true,
+      "lists_windows": true,
+      "needs_user_consent_dialog": false,
+      "reports_damage": true,
+      "window_capture": true
+    },
+    "command": "window",
+    "damage_misses": 0,
+    "damaged_fps": null,
+    "damaged_interval_ms": {
+      "max": null,
+      "p50": null,
+      "p95": null
+    },
+    "distinct_ticks_seen": 0,
+    "error": null,
+    "excludes_overlays": true,
+    "frames": 2,
+    "frames_with_damage": 1,
+    "geometry_error": null,
+    "geometry_first": {
+      "age_ms": 1.073,
+      "content": [
+        2.0,
+        2.0,
+        1276.0,
+        796.0
+      ],
+      "fullscreen": false,
+      "logical": [
+        2.0,
+        2.0,
+        1276.0,
+        796.0
+      ],
+      "output": "WAYLAND-1",
+      "provider": "hyprctl",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "geometry_last": {
+      "age_ms": 1.535,
+      "content": [
+        2.0,
+        2.0,
+        1276.0,
+        796.0
+      ],
+      "fullscreen": false,
+      "logical": [
+        2.0,
+        2.0,
+        1276.0,
+        796.0
+      ],
+      "output": "WAYLAND-1",
+      "provider": "hyprctl",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "geometry_queries": 2,
+    "idle_frames": 1,
+    "loadavg": "5.27 8.28 9.95 6/5305 2202426",
+    "present_to_delivered_ms": {
+      "max": null,
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "ref_diff_max": null,
+    "size_first": [
+      1276,
+      796
+    ],
+    "source_kind": "window",
+    "start_ms": 1.509,
+    "target": {
+      "app_id": "",
+      "handle": "18000000",
+      "title": "Stimulus VN"
+    },
+    "tick_to_delivered_ms": {
+      "max": null,
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "ticks_logged_while_capturing": 0
+  },
+  "a_overlay": {
+    "capabilities": {
+      "excludes_overlay": true,
+      "lists_windows": true,
+      "needs_user_consent_dialog": false,
+      "reports_damage": true,
+      "window_capture": true
+    },
+    "command": "window",
+    "damage_misses": 0,
+    "damaged_fps": null,
+    "damaged_interval_ms": {
+      "max": null,
+      "p50": null,
+      "p95": null
+    },
+    "distinct_ticks_seen": 0,
+    "error": null,
+    "excludes_overlays": true,
+    "frames": 4,
+    "frames_with_damage": 1,
+    "geometry_error": null,
+    "geometry_first": {
+      "age_ms": 1.029,
+      "content": [
+        2.0,
+        2.0,
+        1276.0,
+        796.0
+      ],
+      "fullscreen": false,
+      "logical": [
+        2.0,
+        2.0,
+        1276.0,
+        796.0
+      ],
+      "output": "WAYLAND-1",
+      "provider": "hyprctl",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "geometry_last": {
+      "age_ms": 0.973,
+      "content": [
+        2.0,
+        2.0,
+        1276.0,
+        796.0
+      ],
+      "fullscreen": false,
+      "logical": [
+        2.0,
+        2.0,
+        1276.0,
+        796.0
+      ],
+      "output": "WAYLAND-1",
+      "provider": "hyprctl",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "geometry_queries": 4,
+    "idle_frames": 3,
+    "loadavg": "5.17 8.21 9.92 2/4888 2202679",
+    "present_to_delivered_ms": {
+      "max": null,
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "ref_diff_max": 0,
+    "size_first": [
+      1276,
+      796
+    ],
+    "source_kind": "window",
+    "start_ms": 1.345,
+    "stats": {
+      "buffers_allocated": 1,
+      "clock_arrival": 0,
+      "clock_monotonic": 1,
+      "clock_realtime": 0,
+      "dmabuf_formats_offered": 2,
+      "failed_buffer_constraints": 0,
+      "failed_other": 0,
+      "frames_captured": 1,
+      "frames_delivered": 4,
+      "frames_without_damage": 0,
+      "idle_delivered": 3,
+      "last_transform": 0,
+      "shm_formats_offered": 2
+    },
+    "target": {
+      "app_id": "",
+      "handle": "18000000",
+      "title": "Stimulus VN"
+    },
+    "tick_to_delivered_ms": {
+      "max": null,
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "ticks_logged_while_capturing": 0
+  },
+  "a_locate": {
+    "h": 796,
+    "ms": {
+      "n": 5,
+      "p50": 242.988
+    },
+    "ncc": 1.0,
+    "ncc_coarse": 0.9867071509361267,
+    "w": 1276,
+    "x": 2,
+    "y": 2
+  },
+  "b_max60": {
+    "capabilities": {
+      "excludes_overlay": true,
+      "lists_windows": true,
+      "needs_user_consent_dialog": false,
+      "reports_damage": true,
+      "window_capture": true
+    },
+    "command": "window",
+    "damage_misses": 0,
+    "damaged_fps": 29.96,
+    "damaged_interval_ms": {
+      "max": 60.411,
+      "p50": 33.503,
+      "p95": 35.793
+    },
+    "distinct_ticks_seen": 150,
+    "error": null,
+    "excludes_overlays": true,
+    "frames": 150,
+    "frames_with_damage": 150,
+    "geometry_error": null,
+    "geometry_first": {
+      "age_ms": 1.42,
+      "content": [
+        2.0,
+        2.0,
+        1276.0,
+        796.0
+      ],
+      "fullscreen": false,
+      "logical": [
+        2.0,
+        2.0,
+        1276.0,
+        796.0
+      ],
+      "output": "WAYLAND-1",
+      "provider": "hyprctl",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "geometry_last": {
+      "age_ms": 167.809,
+      "content": [
+        2.0,
+        2.0,
+        1276.0,
+        796.0
+      ],
+      "fullscreen": false,
+      "logical": [
+        2.0,
+        2.0,
+        1276.0,
+        796.0
+      ],
+      "output": "WAYLAND-1",
+      "provider": "hyprctl",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "geometry_queries": 19,
+    "idle_frames": 0,
+    "loadavg": "4.37 7.94 9.81 2/4872 2203304",
+    "present_to_delivered_ms": {
+      "max": 4.654,
+      "n": 149,
+      "p50": 2.698,
+      "p95": 3.91
+    },
+    "ref_diff_max": null,
+    "size_first": [
+      1276,
+      796
+    ],
+    "source_kind": "window",
+    "start_ms": 1.507,
+    "stats": {
+      "buffers_allocated": 1,
+      "clock_arrival": 0,
+      "clock_monotonic": 150,
+      "clock_realtime": 0,
+      "dmabuf_formats_offered": 2,
+      "failed_buffer_constraints": 0,
+      "failed_other": 0,
+      "frames_captured": 150,
+      "frames_delivered": 150,
+      "frames_without_damage": 0,
+      "idle_delivered": 0,
+      "last_transform": 0,
+      "shm_formats_offered": 2
+    },
+    "target": {
+      "app_id": "",
+      "handle": "18000001",
+      "title": "Stimulus Anim"
+    },
+    "tick_to_delivered_ms": {
+      "max": 44.812,
+      "n": 149,
+      "p50": 4.692,
+      "p95": 5.979
+    },
+    "ticks_logged_while_capturing": 150
+  },
+  "b_max15": {
+    "capabilities": {
+      "excludes_overlay": true,
+      "lists_windows": true,
+      "needs_user_consent_dialog": false,
+      "reports_damage": true,
+      "window_capture": true
+    },
+    "command": "window",
+    "damage_misses": 0,
+    "damaged_fps": 14.91,
+    "damaged_interval_ms": {
+      "max": 99.65,
+      "p50": 66.562,
+      "p95": 67.396
+    },
+    "distinct_ticks_seen": 75,
+    "error": null,
+    "excludes_overlays": true,
+    "frames": 75,
+    "frames_with_damage": 75,
+    "geometry_error": null,
+    "geometry_first": {
+      "age_ms": 0.926,
+      "content": [
+        2.0,
+        2.0,
+        1276.0,
+        796.0
+      ],
+      "fullscreen": false,
+      "logical": [
+        2.0,
+        2.0,
+        1276.0,
+        796.0
+      ],
+      "output": "WAYLAND-1",
+      "provider": "hyprctl",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "geometry_last": {
+      "age_ms": 133.232,
+      "content": [
+        2.0,
+        2.0,
+        1276.0,
+        796.0
+      ],
+      "fullscreen": false,
+      "logical": [
+        2.0,
+        2.0,
+        1276.0,
+        796.0
+      ],
+      "output": "WAYLAND-1",
+      "provider": "hyprctl",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "geometry_queries": 19,
+    "idle_frames": 0,
+    "loadavg": "4.26 7.86 9.77 3/4876 2203621",
+    "present_to_delivered_ms": {
+      "max": 4.251,
+      "n": 74,
+      "p50": 1.891,
+      "p95": 2.586
+    },
+    "ref_diff_max": null,
+    "size_first": [
+      1276,
+      796
+    ],
+    "source_kind": "window",
+    "start_ms": 1.096,
+    "stats": {
+      "buffers_allocated": 1,
+      "clock_arrival": 0,
+      "clock_monotonic": 75,
+      "clock_realtime": 0,
+      "dmabuf_formats_offered": 2,
+      "failed_buffer_constraints": 0,
+      "failed_other": 0,
+      "frames_captured": 75,
+      "frames_delivered": 75,
+      "frames_without_damage": 0,
+      "idle_delivered": 0,
+      "last_transform": 0,
+      "shm_formats_offered": 2
+    },
+    "target": {
+      "app_id": "",
+      "handle": "18000001",
+      "title": "Stimulus Anim"
+    },
+    "tick_to_delivered_ms": {
+      "max": 39.144,
+      "n": 75,
+      "p50": 3.619,
+      "p95": 4.813
+    },
+    "ticks_logged_while_capturing": 149
+  },
+  "c_before": {
+    "capabilities": {
+      "excludes_overlay": true,
+      "lists_windows": true,
+      "needs_user_consent_dialog": false,
+      "reports_damage": true,
+      "window_capture": true
+    },
+    "command": "window",
+    "damage_misses": 0,
+    "damaged_fps": null,
+    "damaged_interval_ms": {
+      "max": null,
+      "p50": null,
+      "p95": null
+    },
+    "distinct_ticks_seen": 0,
+    "error": null,
+    "excludes_overlays": true,
+    "frames": 2,
+    "frames_with_damage": 1,
+    "geometry_error": null,
+    "geometry_first": {
+      "age_ms": 1.037,
+      "content": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "fullscreen": true,
+      "logical": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "output": "WAYLAND-1",
+      "provider": "fullscreen",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "geometry_last": {
+      "age_ms": 0.94,
+      "content": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "fullscreen": true,
+      "logical": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "output": "WAYLAND-1",
+      "provider": "fullscreen",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "geometry_queries": 2,
+    "idle_frames": 1,
+    "loadavg": "4.80 7.91 9.78 10/4949 2203819",
+    "present_to_delivered_ms": {
+      "max": null,
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "ref_diff_max": null,
+    "size_first": [
+      1280,
+      800
+    ],
+    "source_kind": "window",
+    "start_ms": 1.291,
+    "target": {
+      "app_id": "",
+      "handle": "18000002",
+      "title": "Stimulus FS"
+    },
+    "tick_to_delivered_ms": {
+      "max": null,
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "ticks_logged_while_capturing": 0
+  },
+  "c_overlay": {
+    "capabilities": {
+      "excludes_overlay": true,
+      "lists_windows": true,
+      "needs_user_consent_dialog": false,
+      "reports_damage": true,
+      "window_capture": true
+    },
+    "command": "window",
+    "damage_misses": 0,
+    "damaged_fps": null,
+    "damaged_interval_ms": {
+      "max": null,
+      "p50": null,
+      "p95": null
+    },
+    "distinct_ticks_seen": 0,
+    "error": null,
+    "excludes_overlays": true,
+    "frames": 3,
+    "frames_with_damage": 1,
+    "geometry_error": null,
+    "geometry_first": {
+      "age_ms": 1.029,
+      "content": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "fullscreen": true,
+      "logical": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "output": "WAYLAND-1",
+      "provider": "fullscreen",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "geometry_last": {
+      "age_ms": 0.803,
+      "content": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "fullscreen": true,
+      "logical": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "output": "WAYLAND-1",
+      "provider": "fullscreen",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "geometry_queries": 3,
+    "idle_frames": 2,
+    "loadavg": "4.82 7.86 9.75 4/4901 2203927",
+    "present_to_delivered_ms": {
+      "max": null,
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "ref_diff_max": 0,
+    "size_first": [
+      1280,
+      800
+    ],
+    "source_kind": "window",
+    "start_ms": 2.025,
+    "stats": {
+      "buffers_allocated": 1,
+      "clock_arrival": 0,
+      "clock_monotonic": 1,
+      "clock_realtime": 0,
+      "dmabuf_formats_offered": 2,
+      "failed_buffer_constraints": 0,
+      "failed_other": 0,
+      "frames_captured": 1,
+      "frames_delivered": 3,
+      "frames_without_damage": 0,
+      "idle_delivered": 2,
+      "last_transform": 0,
+      "shm_formats_offered": 2
+    },
+    "target": {
+      "app_id": "",
+      "handle": "18000002",
+      "title": "Stimulus FS"
+    },
+    "tick_to_delivered_ms": {
+      "max": null,
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "ticks_logged_while_capturing": 0
+  }
+}

@@ -1,0 +1,2 @@
+kwin (virtual) ready: WAYLAND_DISPLAY=wayland-kwin XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt240
+portal stack (kde) ready: pipewire=1333558 wireplumber=1333562 permission-store=1333563 backend=1333578 frontend=1333593 

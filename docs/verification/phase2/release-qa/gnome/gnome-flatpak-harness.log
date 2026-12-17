@@ -1,0 +1,2 @@
+gnome-shell ready: WAYLAND_DISPLAY=wayland-iwr DISPLAY=:314 XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt314 features=[]
+portal stack (gnome) ready: pipewire=3083631 wireplumber=3083640 permission-store=3083641 backend=3083659 frontend=3083686 

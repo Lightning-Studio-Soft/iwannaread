@@ -1,0 +1,51 @@
+{
+  "run": "translators-local-qwen35-9b",
+  "model": "qwen35-9b",
+  "lines": 300,
+  "errors": 0,
+  "error_examples": [],
+  "speaker_echo_raw": 38,
+  "speaker_echo_left": 30,
+  "wrapping_quotes_raw": 7,
+  "multi_line": 0,
+  "meta_commentary": 0,
+  "japanese_left": 0,
+  "empty": 0,
+  "too_long": 0,
+  "examples": {
+    "speaker_echo_raw": [
+      "s01-02",
+      "s03-02",
+      "s04-01",
+      "s04-02",
+      "s07-01",
+      "s08-01",
+      "s09-01",
+      "s12-01"
+    ],
+    "speaker_echo_left": [
+      "s04-01",
+      "s14-01",
+      "s14-02",
+      "s14-03",
+      "s14-04",
+      "s14-05",
+      "s14-06",
+      "s14-07"
+    ],
+    "wrapping_quotes_raw": [
+      "s08-11",
+      "s10-01",
+      "s11-04",
+      "s11-10",
+      "s11-12",
+      "s18-01",
+      "s19-01"
+    ],
+    "multi_line": [],
+    "meta_commentary": [],
+    "japanese_left": [],
+    "empty": [],
+    "too_long": []
+  }
+}

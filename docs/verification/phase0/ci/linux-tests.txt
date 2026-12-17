@@ -1,0 +1,57 @@
+     Running unittests src/main.rs (target/debug/deps/iwannaread-d912d8a89c4b1be8)
+test overlay::tests::leaves_far_positions_alone ... ok
+test overlay::tests::snaps_to_edges_within_threshold ... ok
+test overlay::tests::snaps_to_horizontal_centre ... ok
+test overlay::tests::parses_panel_option ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/deps/iwr_bus-f5ad3d006aff7264)
+test hotkey::tests::cli_verbs_map_to_ctl_commands ... ok
+test control::tests::commands_have_stable_json ... ok
+test control::tests::round_trip_over_a_real_socket ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/deps/iwr_capture-dfc21d027b0137ce)
+test tests::stub_reports_not_yet_implemented ... ok
+test tests::trait_is_object_safe ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/deps/iwr_core-f8a5133eba17bad9)
+test generation::tests::stale_generation_is_rejected ... ok
+test geometry::tests::clamp_keeps_rect_inside_bounds ... ok
+test geometry::tests::clamp_pins_oversized_rect_to_origin ... ok
+test spans::tests::span_names_are_unique ... ok
+test geometry::tests::contains_is_half_open ... ok
+test tests::stub_error_names_the_phase_for_this_platform ... ok
+test geometry::tests::physical_rect_covers_logical_rect_at_fractional_scale ... ok
+test text::tests::segment_round_trips_through_json ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/main.rs (target/debug/deps/iwr_stimulus-9064044842cc6f74)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/deps/iwr_surface-4b7697f83621ebeb)
+test tests::backend_json_names_match_ids ... ok
+test tests::input_region_rects ... ok
+test wayland::tests::translator_overlay_maps_to_click_through_overlay_layer ... ok
+test tests::translator_overlay_defaults_are_unobtrusive ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/deps/iwr_translate-0fad8418a51c7218)
+test tests::echo_streams_append_only_deltas ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/deps/iwr_ui-83034de2d2bd994f)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/snapshots.rs (target/debug/deps/snapshots-60f99036b97afc26)
+test panel_snapshots ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+     Running unittests src/lib.rs (target/debug/deps/iwr_vision-009aadf5d95d0924)
+test tests::stub_engine_is_usable_as_trait_object ... ok
+test thumbnail::tests::empty_image_has_no_thumbnail ... ok
+test thumbnail::tests::identical_frames_have_zero_difference ... ok
+test thumbnail::tests::new_text_block_is_detected ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running unittests src/main.rs (target/debug/deps/iwr_wl_input-c439514cdadb3afe)
+test tests::maps_us_layout_keys ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

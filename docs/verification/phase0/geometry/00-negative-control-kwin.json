@@ -1,0 +1,45 @@
+{
+  "tag": "00-negative-control-kwin",
+  "compositor": "kwin",
+  "source": "negative",
+  "note": "control: the probe is 1 px right of the true box, so the check must fail",
+  "geometry": {
+    "source": "fullscreen, deliberately shifted 1 px right"
+  },
+  "probe_rect": [
+    41,
+    340,
+    720,
+    120
+  ],
+  "check": {
+    "image": "/home/user/dev/iwannaread/.cache/s5-all/kwin/s5-negative/00-negative-control-kwin.png",
+    "rect": [
+      41,
+      340,
+      720,
+      120
+    ],
+    "ring_pixels": 3344,
+    "ring_magenta": 3344,
+    "yellow_pixels": 236,
+    "first_yellow": [
+      40,
+      340
+    ],
+    "inside": [
+      26,
+      42,
+      108
+    ],
+    "inside_is_navy": true,
+    "outside": [
+      32,
+      88,
+      84
+    ],
+    "outside_ok": true,
+    "pass": false
+  },
+  "pass": false
+}

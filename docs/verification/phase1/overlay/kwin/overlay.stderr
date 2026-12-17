@@ -1,0 +1,23 @@
+[2m2026-10-09T14:30:32.630084Z[0m [32m INFO[0m [2miwannaread::shell[0m[2m:[0m no tray on this desktop [3me[0m[2m=[0mtray item could not start: failed to register to the StatusNotifierWatcher: org.freedesktop.DBus.Error.ServiceUnknown: The name org.kde.StatusNotifierWatcher was not provided by any .service files
+[2m2026-10-09T14:30:32.630956Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/tmp/claude-1000/iwr-rt103/iwannaread.sock
+[2m2026-10-09T14:30:32.631235Z[0m [32m INFO[0m [2miwannaread::shell[0m[2m:[0m hotkeys [3mprovider[0m[2m=[0m"cli-verbs" [3mreason[0m[2m=[0mhotkey provider unavailable: no org.freedesktop.portal.Desktop: The name org.freedesktop.portal.Desktop was not provided by any .service files; bind `iwannaread ctl <verb>` in the compositor instead
+[2m2026-10-09T14:30:32.631300Z[0m [32m INFO[0m [2miwannaread::shell[0m[2m:[0m hotkey [3mid[0m[2m=[0msnapshot [3mhow[0m[2m=[0miwannaread ctl snapshot
+[2m2026-10-09T14:30:32.631307Z[0m [32m INFO[0m [2miwannaread::shell[0m[2m:[0m hotkey [3mid[0m[2m=[0mtoggle-arrange [3mhow[0m[2m=[0miwannaread ctl toggle-arrange
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+MESA-EGL: warning: failed to get driver name for fd -1
+[2m2026-10-09T14:30:32.846217Z[0m [33m WARN[0m [2mwgpu_hal::gles::egl[0m[2m:[0m Re-initializing Gles context due to Wayland window
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+MESA-EGL: warning: failed to get driver name for fd -1
+[2m2026-10-09T14:30:32.897988Z[0m [31mERROR[0m [2mwgpu_hal::vulkan::swapchain::native[0m[2m:[0m get_physical_device_surface_capabilities: ERROR_SURFACE_LOST_KHR
+[2m2026-10-09T14:30:33.013898Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-09T14:30:40.234777Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-09T14:30:42.325633Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-09T14:30:44.910053Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-09T14:30:45.216212Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-09T14:30:45.344870Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-09T14:30:47.971111Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m mouse hasn't entered.
+[2m2026-10-09T14:30:55.780364Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-09T14:30:57.251178Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-09T14:31:11.221933Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m mouse hasn't entered.

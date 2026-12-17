@@ -1,0 +1,89 @@
+{
+  "tag": "05-follow-wl-niri",
+  "compositor": "niri",
+  "source": "follow-wl",
+  "note": "",
+  "geometry": {
+    "source": "niri msg windows: tile_pos_in_workspace_view + window_offset_in_tile (floating only)",
+    "query_ms": 322,
+    "first_seen_layout": {
+      "pos_in_scrolling_layout": null,
+      "tile_size": [
+        800.0,
+        768.0
+      ],
+      "window_size": [
+        800,
+        768
+      ],
+      "tile_pos_in_workspace_view": [
+        300.0,
+        200.0
+      ],
+      "window_offset_in_tile": [
+        0.0,
+        0.0
+      ]
+    },
+    "layout": {
+      "pos_in_scrolling_layout": null,
+      "tile_size": [
+        800.0,
+        768.0
+      ],
+      "window_size": [
+        800,
+        768
+      ],
+      "tile_pos_in_workspace_view": [
+        300.0,
+        200.0
+      ],
+      "window_offset_in_tile": [
+        0.0,
+        0.0
+      ]
+    },
+    "x": 300,
+    "y": 200,
+    "before_move": {
+      "x": 130,
+      "y": 70
+    },
+    "moved_by": "niri msg action move-floating-window -x 300 -y 200",
+    "window_moved": true
+  },
+  "probe_rect": [
+    340,
+    540,
+    720,
+    120
+  ],
+  "check": {
+    "image": "/home/user/dev/iwannaread/.cache/s5-all/niri/s5-follow-wl/05-follow-wl-niri.png",
+    "rect": [
+      340,
+      540,
+      720,
+      120
+    ],
+    "ring_pixels": 3344,
+    "ring_magenta": 3344,
+    "yellow_pixels": 0,
+    "first_yellow": null,
+    "inside": [
+      26,
+      42,
+      108
+    ],
+    "inside_is_navy": true,
+    "outside": [
+      34,
+      89,
+      84
+    ],
+    "outside_ok": true,
+    "pass": true
+  },
+  "pass": true
+}

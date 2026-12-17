@@ -1,0 +1,17 @@
+== command line
+/nix/store/pbjy29sqfm5sc2xwqxliwvgw44ixfv3f-iwannaread-0.1.0/libexec/iwannaread/llama-server -m /home/user/dev/iwannaread-wt/local-ai/.cache/models/unsloth__Qwen3-0.6B-GGUF/Qwen3-0.6B-Q4_K_M.gguf --alias Qwen3-0.6B-Q4_K_M --host 127.0.0.1 --port 32821 -ngl 999 -c 8192 -np 2 -fa auto --jinja --swa-full --ctx-checkpoints 0 
+== libraries it loaded (from the package)
+/nix/store/rd80zp80kf406k9bm1z62h8qx2p14phv-llama-cpp-b13007/bin/libggml-cpu-zen4.so
+/nix/store/rd80zp80kf406k9bm1z62h8qx2p14phv-llama-cpp-b13007/bin/libggml-vulkan.so
+/nix/store/rd80zp80kf406k9bm1z62h8qx2p14phv-llama-cpp-b13007/lib/libggml-base.so.1.2.0
+/nix/store/rd80zp80kf406k9bm1z62h8qx2p14phv-llama-cpp-b13007/lib/libggml.so.1.2.0
+/nix/store/rd80zp80kf406k9bm1z62h8qx2p14phv-llama-cpp-b13007/lib/libllama-common.so.1.1.1
+/nix/store/rd80zp80kf406k9bm1z62h8qx2p14phv-llama-cpp-b13007/lib/libllama-server-impl.so
+/nix/store/rd80zp80kf406k9bm1z62h8qx2p14phv-llama-cpp-b13007/lib/libllama.so.1.1.1
+/nix/store/rd80zp80kf406k9bm1z62h8qx2p14phv-llama-cpp-b13007/lib/libmtmd.so.1.1.1
+/nix/store/vjdqsn0bz2llabfqa746zfgk4kmswba5-vulkan-loader-1.4.357.0/lib/libvulkan.so.1.4.357
+/nix/store/z5wmfi7agarwjlqb456f2z2r4vsmjad4-mesa-26.2.4/lib/libvulkan_asahi.so
+/nix/store/z5wmfi7agarwjlqb456f2z2r4vsmjad4-mesa-26.2.4/lib/libvulkan_dzn.so
+/nix/store/z5wmfi7agarwjlqb456f2z2r4vsmjad4-mesa-26.2.4/lib/libvulkan_lvp.so
+/nix/store/z5wmfi7agarwjlqb456f2z2r4vsmjad4-mesa-26.2.4/lib/libvulkan_nouveau.so
+/nix/store/z5wmfi7agarwjlqb456f2z2r4vsmjad4-mesa-26.2.4/lib/libvulkan_radeon.so

@@ -1,0 +1,4 @@
+21408552 iwannaread_0.1.0_amd64.deb
+59177464 iwannaread-0.1.0-x86_64.AppImage
+ac7683120cffe30f08275fe9e8f15c6721fc240905157ed2e476d31989506c39  iwannaread_0.1.0_amd64.deb
+cd07aa8ce22635d41fcedead05062d79d93217a87a3363a0c8a10aa6108958d1  iwannaread-0.1.0-x86_64.AppImage

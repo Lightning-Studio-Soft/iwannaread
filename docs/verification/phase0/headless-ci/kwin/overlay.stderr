@@ -1,0 +1,5 @@
+[2m2026-10-08T23:54:14.871086Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/tmp/claude-1000/iwr-rt103/iwannaread.sock
+[2m2026-10-08T23:54:14.906711Z[0m [33m WARN[0m [2mwgpu_hal::gles::egl[0m[2m:[0m Re-initializing Gles context due to Wayland window
+[2m2026-10-08T23:54:14.963415Z[0m [33m WARN[0m [2miced_wgpu::window::compositor[0m[2m:[0m Surface does not support COPY_SRC; backdrop blur will be unavailable
+[2m2026-10-08T23:54:14.965147Z[0m [33m WARN[0m [2miced_wgpu::window::compositor[0m[2m:[0m Surface does not support COPY_SRC; backdrop blur will be unavailable
+[2m2026-10-08T23:54:27.817146Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m mouse hasn't entered.

@@ -1,0 +1,35 @@
+sway ready: WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt321 
+mirror at http://127.0.0.1:34761
+game at 82,75 1116x673
+PASS game_window_found
+PASS hy_is_offered
+PASS hy_not_yet_on_this_pc
+PASS progress_reported
+PASS download_finished
+PASS file_at_the_pinned_commit
+PASS size_is_models_toml
+PASS sha256_is_models_toml
+PASS manifest_pins_the_commit
+manifest: {"repo":"tencent/Hy-MT3-1.8B-GGUF","rev":"02969629feae5b30a9c084179517a5de188f8862","file":"Hy-MT3-1.8B-Q4_K_M.gguf","group":"Hy-MT3-1.8B-Q4_K_M.gguf","size":1348432160,"sha256":"bae6e591103654ff43ef0de7d1492f6e6df1f955505f6bb2cc52e86fc399a942","path":"hf/tencent--Hy-MT3-1.8B-GGUF/02969629feae5b30a9c084179517a5de188f8862/Hy-MT3-1.8B-Q4_K_M.gguf"}
+PASS local_ai_ready
+PASS server_is_our_child
+PASS model_is_hy_mt3
+PASS recommended_row_says_in_use
+PASS server_is_llama_cpp_b13007
+PASS translated_by_hy_mt3
+PASS translations_arrived
+speed: {
+  "cold_ms": 2351,
+  "first_text_p50_ms": 71,
+  "line_p50_ms": 328,
+  "line_p95_ms": 627,
+  "loadavg": "40.43 50.14 43.93 24/11086 1813304",
+  "slow": false
+}
+sample: ["Hy-MT3-1.8B-Q4_K_M","I pulled out a faded envelope from my pocket."]
+["Hy-MT3-1.8B-Q4_K_M","The address only says \"Lamp Keepers-sama.\""]
+["Hy-MT3-1.8B-Q4_K_M","\"It came out of grandpa's desk, right?\""]
+PASS quit_leaves_no_llama_server
+mirror saw: {"authorize":0,"bearer_bad":0,"bearer_ok":0,"device_polls":0,"last_redirect":"","last_scope":"","ranged":0,"rate_limited":0,"resolve":1,"search":0,"token_requests":0}
+PASS mirror_served_the_pinned_file
+get: fail=0

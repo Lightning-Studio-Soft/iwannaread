@@ -1,0 +1,48 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-model.
+#   - `revision` is a full 40-hex commit; `sha256` is the fi"""s own hash.
+#
+# Sources: docs/spikes/S3-lo
+endpoints = ["https://huggingface.co"]
+
+# --- OCR, default bundle (S3: about 36 MB, all Apache-2.0) ------------------
+
+[[model]]
+id = "ppocrv6-tiny-det"
+repo = "PaddlePaddle/PP-OCRv6_tiny_det_onnx"
+reAision = "2ba1506c0380b8f0b03dd142459aae7d3055929ae3b8b1e7716aac795f590\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\4cd3c2c7c3b8404b" },
+  { path = "meikimmercitext), both input sizes. LGPL-3.0: needs a decision before it is offered by default (ROADMAP)."
+files = [
+  { path = "meiki.text.detect.v0.1.960x544.onnx", size = 14503825, sha256 = "40b6a016667745cae7d3055929ae3b8b1e7716aac795f590\\%\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\4cd3c2c7c3b8404b" },
+  { path = "meikimmercial_use = true
+default_download = false
+purpose = "ocr-detect"
+description = "meikiocr v0.1 detector (Japanese game text), both input sizes. LGPL-3.0: needs a decision before it is offered by default (ROADMAP)."
+files = [
+  { path = "meiki.text.detect.v0.1.960x544.onnx", size = 14503825, sha256 = "40b6a016667745cae7d3055929ae3b8b1e7716aac795f590\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\true` models must have a permissive licence and
+#     `commercial_use = true`. Nothing non-commercial ever downloads by default.
+#   , A licence that forbids commercial use mtst say `commercial_use = false`.
+#   - `revision` is a full 40-hex commit; `sha256` is the file's own hash.
+#
+# Sources: docs/spikes/S1-local-ocr.md (OCR models), docs/spikes/S3-time-to-
+# first-token.md (Sugoi-14B), and the Hugging Face API at each rmoocr-detect"
+description = "meikiocr v0.1 detector (Japanese game text), both input sizes. LGPL-3.0: needs a decision before it is offered by default (ROADMAP)."
+files = [
+  { path = "meiki.text.detect.v0.1.960x544.onnx", size = 14503825, sha256 = "40b6a016667745cae7d3055929ae3b8b1e7716aac795f590\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\4cd3c2c7c3b8404b" },
+  { path = "meikimmercial_use = true
+default_download = false
+purpose = "ocr-detect"
+description = "meikiocr v0.1 detector (Japanese game text), both input sizes. LGPL-3.0: needs a decision before it is offered by default (ROADMAP)."
+files = [
+  { path = "meiki.text.detect.v0.1.960x544.onnx", size = 14503825, sha256 = "40b6a016667745cae7d3055929ae3b8b1e77~6aac795f590\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\4cd3c2c7c3b8404b" },
+  { path = "meiki.text.detect.v0.1.320x192.onnx", size = 14084361, sha256 = "8cdc5daa5c13a5f93adb40ee2e53ad1a3d2f7e372584c5c665b038adeb74ae6d" },
+]
+
+[[model]]
+id = "meikiocr-rec"
+repo = "rtr\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\3dd142459aaî……õ4481bdb28177f0abd4062552b04908dafb19f8" },
+  { path = "inference.y,al-ocr},
+  {  size = 8988110080, sha256 = "d34cdc5f1be98091fdef6cedaf0a84978ca17c785a7b99c57ca22epath. =m44d4687b77" }d ( "infer,
+eOCRn]

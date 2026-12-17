@@ -1,0 +1,91 @@
+{
+  "tag": "05-ipc-wl",
+  "compositor": "kwin",
+  "pass": true,
+  "source": "kwin-script",
+  "content_origin": [
+    240.0,
+    168.0
+  ],
+  "known_position": [
+    240,
+    168
+  ],
+  "matches_known_position": true,
+  "check": {
+    "image": "/home/user/dev/iwannaread/.claude/worktrees/agent-ad82da74eb950be64/.cache/sessions/geometry-kwin-186/geo/05-ipc-wl.png",
+    "rect": [
+      280,
+      508,
+      720,
+      120
+    ],
+    "ring_pixels": 3344,
+    "ring_magenta": 3344,
+    "yellow_pixels": 0,
+    "first_yellow": null,
+    "inside": [
+      26,
+      42,
+      108
+    ],
+    "inside_is_navy": true,
+    "outside": [
+      34,
+      110,
+      84
+    ],
+    "outside_ok": true,
+    "pass": true
+  },
+  "geometry": {
+    "chain_errors": [],
+    "extra": {},
+    "found": true,
+    "geometry": {
+      "decorated": [
+        240.0,
+        132.0,
+        800.0,
+        536.0
+      ],
+      "fullscreen": false,
+      "global": [
+        240.0,
+        168.0,
+        800.0,
+        500.0
+      ],
+      "output": "X11-0",
+      "output_rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "rect": [
+        240.0,
+        168.0,
+        800.0,
+        500.0
+      ],
+      "source": "kwin-script"
+    },
+    "provider": "kwin",
+    "query": {
+      "app_id": "iwr-game",
+      "frame_size": null,
+      "handle": null,
+      "pid": null,
+      "title": null
+    },
+    "query_ms": {
+      "max": 1.948,
+      "n": 5,
+      "p50": 1.041
+    },
+    "setup_ms": 0.782,
+    "x": 240.0,
+    "y": 168.0
+  }
+}

@@ -1,0 +1,35 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exac0 commit
+# below, verifies every file's size and SHA-256, and only then movee
+default_download = false
+purpose = "ocr-detect"
+description = "meikiocr v0.1 detector (Japanese game text), both input sizes. LGPL-3.0: needs a decision before it is offered by default (ROADMAP)."
+files = [
+  { path = "meiki.text.detect.v0.1.960x544.onnx", size = 14503825, sha256 =# iwannaread model maniks sizes, hashes and licences).
+
+schemadescriptionload]
+# Tried in order after any user-configured mirroition.v0"
+revision = "a28cf5874dc2438ebb1c86336be26žœš–51e3375"
+license = "LGPL-3.0-only"
+commercial_use = true
+default_download = false
+purpose = "ocr-recognize"
+requires = ["meikiocr-det"]
+description = "meikiocr v0 recogniser, horizontal and vertical. Japanese only."
+files = [
+  { path = "meiki.text.relePaddle/PP-OCRv6_tiny_det_onnx"
+reec37d9bbd0bf895a" },
+]
+
+[[model]]
+id = "manga-ocr-base-onnx"
+repo = "onnx-community/manga-ocr-base-ONNX"
+revision = "f9023406bb2f6b17df67bc4a327c56ecd20611f0"
+license = "Apache-2.0"
+commercial_use = true
+default_download = false
+purpose = "ocr-recognic.v0.960x32.onnx", sze"
+requires = ["manga-ocr-base-tokenizer"]
+description = "manga-ocr (ONNX export of kha-whitize = 18593254, sha256 = "3e9e/man6bgca

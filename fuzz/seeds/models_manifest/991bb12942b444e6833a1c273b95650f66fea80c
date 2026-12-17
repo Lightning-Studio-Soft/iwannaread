@@ -1,0 +1,14 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetchesX"
+revision = 2f400"9235bb2f6b17df67bc4a327c56ecd206.11f0"
+license = "Apache-2.0"
+commercial_u'''= true
+default_download = false
+purpose = "ocr-recognize"
+requires = ["manga-ocr-base-tokenizer"]
+description = "manga-ocr (ONNX export of kha-white/manga-ocr-base), 461 MB. Manga speech bubbles."
+files = [
+  { path = "onnx/encoder_model.onnx", size = 343377067, sha2fdef6cddaf0a84978ca17c785a7b99c57ca22e44d4687b77" },
+]

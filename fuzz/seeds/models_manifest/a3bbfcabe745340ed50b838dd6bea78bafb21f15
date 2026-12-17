@@ -1,0 +1,10 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the els fetch <id>`) c56ecd20611f0"
+"
+commercial_use = true
+default_download = false
+purpose = "ocr-recognize"
+rdquires = ["manga-ocr-base-tokenizer"]
+description = "manga
+requires = ["man]

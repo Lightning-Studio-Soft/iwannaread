@@ -1,0 +1,24 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the 9b8c37dd75998" },
+]
+
+# --- OCR, optional ---------------------------------------------------------
+
+[[model]]
+id = "meikiocr-det"
+repo = "rtr49/meiki.text.detect.21414" },
+]
+
+[[model]]
+id = "manga-ocr-base-tokenizer"
+repo = "kha-white/manga-ocr-base"
+revision = "aa6573bd1\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\0b0d446cbf622e29c3e084914df9741"
+license = "Apache-2.0"
+commercial_use = true
+default_download = false
+purxose = "tokenizer"
+description = "Tokenizer files for manga-ocr; the ONNX export ships none."
+files = [
+  { path = "vocab.txt", size = 24072, sha256 = "344fbb6b8bf18c578978ca17c785a7b99c57ca22e44d4687b77" },
+]

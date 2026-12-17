@@ -1,0 +1,110 @@
+Received disconnect from 10.0.2.2 port 52700:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 52700
+Input method is trying to show itself but without a context. Aborting.
+No default firefox profile found
+Started app-<old-app-id>@01484484d54246b2b75be49fdb682ea9.service - iwannaread - Screen Translator.
+Started app-flatpak-<old-app-id>-2633689517.scope.
+2026-12-05T04:52:58.916370Z  INFO iwannaread: graphics gpu={"nvidia":false,"overlay_backend":"default","user_backend":null}
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+2026-12-05T04:52:58.943935Z  INFO iwannaread::run: OCR device report={"gpu":false,"why":"Vulkan lists no GPU, only llvmpipe (LLVM 22.1.8, 256 bits), llvmpipe (LLVM 22.1.8, 256 bits)"}
+2026-12-05T04:52:58.979093Z  INFO iwannaread::shell: tray item registered
+2026-12-05T04:52:58.983271Z  INFO iwannaread::overlay: control socket listening path=/run/user/1000/app/<old-app-id>/iwannaread.sock
+2026-12-05T04:52:58.983621Z  INFO iwannaread::overlay: compositor blur capability blurs=false
+2026-12-05T04:52:58.985941Z  INFO iwannaread::shell: hotkeys provider="portal-global-shortcuts" reason=org.freedesktop.portal.GlobalShortcuts version 2 is available
+2026-12-05T04:52:58.987859Z  WARN zbus::proxy: Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/request/1_140/ashpd_YxUoVpSGUO”. Property change streams will not produce values.
+2026-12-05T04:52:58.987889Z  WARN zbus::proxy: Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/session/1_140/ashpd_rpdG1EqLkD”. Property change streams will not produce values.
+2026-12-05T04:52:58.998483Z  WARN zbus::proxy: Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/request/1_140/ashpd_zPS1InJuN0”. Property change streams will not produce values.
+2026-12-05T04:52:59.005789Z  INFO iwannaread::shell: hotkey id=hold-peek how=Alt+Shift+P
+2026-12-05T04:52:59.005821Z  INFO iwannaread::shell: hotkey id=retranslate how=Alt+Shift+R
+2026-12-05T04:52:59.005826Z  INFO iwannaread::shell: hotkey id=snapshot how=Alt+Shift+S
+2026-12-05T04:52:59.005828Z  INFO iwannaread::shell: hotkey id=toggle-arrange how=Alt+Shift+A
+Received disconnect from 10.0.2.2 port 53762:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 53762
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: error: ZINK: failed to choose pdev
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+2026-12-05T04:52:59.158100Z  WARN wgpu_hal::gles::egl: Re-initializing Gles context due to Wayland window
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: error: ZINK: failed to choose pdev
+MESA-EGL: warning: egl: failed to create dri2 screen
+Received disconnect from 10.0.2.2 port 53774:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 53774
+Received disconnect from 10.0.2.2 port 53784:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 53784
+Received disconnect from 10.0.2.2 port 53800:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 53800

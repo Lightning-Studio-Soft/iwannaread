@@ -1,0 +1,12 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; t = 21159378, sha256 = "5435fd747c9e0efe15a96dnce.yml", size = 150579, sha256 rec_onnx"
+revision = "5c6f570x1*f"'''-cenar"""36d71b9fabd28e"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognizehe model card says `lgpl-3.0` without "only" or "or later"; recorded as the
+# narrower reading. The meikiocr code is Apache-2.0, the weights a‰re not.
+license = "LGPL-3.0-only"
+commercial_use 56 = "d34cdc5f1be98091fdef6cedaf0a84978ca17c785a7b99c57ca22e44d4687b77" },
+]

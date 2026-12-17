@@ -1,0 +1,17 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crate1/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifiafb19f8" },
+  { path = "inference.yml", size = 883, sha256 = "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },
+]
+
+[[model]]
+id = "ppocrv6-small-rec"
+repo = eiki.text.detect.v0"
+rehts are not.
+license = "LGPL-3.0-only"
+commercial_use = true
+default_download = false
+purpose # iwannaread model manife= "ocr-detect"
+descriptiost

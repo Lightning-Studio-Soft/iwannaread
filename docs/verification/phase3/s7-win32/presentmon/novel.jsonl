@@ -1,0 +1,49 @@
+{"event":"screen","mono_ns":1983133473200,"screen":"title_card"}
+{"complete":true,"en":"Chapter One","event":"text_shown","id":"card-00","kind":"title","mono_ns":1983133473200,"rect":{"height":152.0,"width":1024.0,"x":128.0,"y":216.0},"speaker":null,"text":"第一章"}
+{"complete":true,"en":"The Lighthouse Keeper's Letter","event":"text_shown","id":"card-00-sub","kind":"title","mono_ns":1983133473200,"rect":{"height":80.0,"width":1024.0,"x":128.0,"y":416.0},"speaker":null,"text":"灯台守の手紙"}
+{"event":"resized","height":1440.0,"mono_ns":1983172140100,"width":2560.0}
+{"event":"text_hidden","id":"card-00","kind":"title","mono_ns":1983172427400,"text":"第一章"}
+{"event":"text_hidden","id":"card-00-sub","kind":"title","mono_ns":1983172427400,"text":"灯台守の手紙"}
+{"complete":true,"en":"Chapter One","event":"text_shown","id":"card-00","kind":"title","mono_ns":1983172427400,"rect":{"height":273.6000061035156,"width":2048.0,"x":256.0,"y":388.79998779296875},"speaker":null,"text":"第一章"}
+{"complete":true,"en":"The Lighthouse Keeper's Letter","event":"text_shown","id":"card-00-sub","kind":"title","mono_ns":1983172427400,"rect":{"height":144.0,"width":2048.0,"x":256.0,"y":748.7999877929688},"speaker":null,"text":"灯台守の手紙"}
+{"event":"resized","height":1400.0,"mono_ns":1983173344800,"width":2240.0}
+{"event":"text_hidden","id":"card-00","kind":"title","mono_ns":1983173420700,"text":"第一章"}
+{"event":"text_hidden","id":"card-00-sub","kind":"title","mono_ns":1983173420700,"text":"灯台守の手紙"}
+{"complete":true,"en":"Chapter One","event":"text_shown","id":"card-00","kind":"title","mono_ns":1983173420700,"rect":{"height":266.0,"width":1792.0,"x":224.0,"y":378.0},"speaker":null,"text":"第一章"}
+{"complete":true,"en":"The Lighthouse Keeper's Letter","event":"text_shown","id":"card-00-sub","kind":"title","mono_ns":1983173420700,"rect":{"height":140.0,"width":1792.0,"x":224.0,"y":728.0},"speaker":null,"text":"灯台守の手紙"}
+{"event":"resized","height":800.0,"mono_ns":1983174045100,"width":1280.0}
+{"event":"text_hidden","id":"card-00","kind":"title","mono_ns":1983174104300,"text":"第一章"}
+{"event":"text_hidden","id":"card-00-sub","kind":"title","mono_ns":1983174104300,"text":"灯台守の手紙"}
+{"complete":true,"en":"Chapter One","event":"text_shown","id":"card-00","kind":"title","mono_ns":1983174104300,"rect":{"height":152.0,"width":1024.0,"x":128.0,"y":216.0},"speaker":null,"text":"第一章"}
+{"complete":true,"en":"The Lighthouse Keeper's Letter","event":"text_shown","id":"card-00-sub","kind":"title","mono_ns":1983174104300,"rect":{"height":80.0,"width":1024.0,"x":128.0,"y":416.0},"speaker":null,"text":"灯台守の手紙"}
+{"event":"resized","height":839.0,"mono_ns":1983174772200,"width":1296.0}
+{"event":"text_hidden","id":"card-00","kind":"title","mono_ns":1983174839100,"text":"第一章"}
+{"event":"text_hidden","id":"card-00-sub","kind":"title","mono_ns":1983174839100,"text":"灯台守の手紙"}
+{"complete":true,"en":"Chapter One","event":"text_shown","id":"card-00","kind":"title","mono_ns":1983174839100,"rect":{"height":159.39999389648438,"width":1036.800048828125,"x":129.60000610351562,"y":226.5},"speaker":null,"text":"第一章"}
+{"complete":true,"en":"The Lighthouse Keeper's Letter","event":"text_shown","id":"card-00-sub","kind":"title","mono_ns":1983174839100,"rect":{"height":83.9000015258789,"width":1036.800048828125,"x":129.60000610351562,"y":436.29998779296875},"speaker":null,"text":"灯台守の手紙"}
+{"event":"resized","height":1440.0,"mono_ns":1983175501500,"width":2560.0}
+{"event":"text_hidden","id":"card-00","kind":"title","mono_ns":1983175570500,"text":"第一章"}
+{"event":"text_hidden","id":"card-00-sub","kind":"title","mono_ns":1983175570500,"text":"灯台守の手紙"}
+{"complete":true,"en":"Chapter One","event":"text_shown","id":"card-00","kind":"title","mono_ns":1983175570500,"rect":{"height":273.6000061035156,"width":2048.0,"x":256.0,"y":388.79998779296875},"speaker":null,"text":"第一章"}
+{"complete":true,"en":"The Lighthouse Keeper's Letter","event":"text_shown","id":"card-00-sub","kind":"title","mono_ns":1983175570500,"rect":{"height":144.0,"width":2048.0,"x":256.0,"y":748.7999877929688},"speaker":null,"text":"灯台守の手紙"}
+{"event":"focus","focused":true,"mono_ns":1983176198400}
+{"event":"resized","height":1440.0,"mono_ns":1983176240900,"width":2560.0}
+{"event":"screen","mono_ns":1985648203700,"screen":"dialogue"}
+{"event":"text_hidden","id":"card-00","kind":"title","mono_ns":1985648203700,"text":"第一章"}
+{"event":"text_hidden","id":"card-00-sub","kind":"title","mono_ns":1985648203700,"text":"灯台守の手紙"}
+{"complete":false,"en":"A ship's horn echoed long over the harbor town at dusk.","event":"text_shown","id":"line-01","kind":"dialogue","mono_ns":1985648203700,"rect":{"height":266.3999938964844,"width":2201.60009765625,"x":179.1999969482422,"y":1008.0},"speaker":null,"text":"夕暮れの港町に、汽笛が長く響いた。"}
+{"complete":true,"en":"Auto","event":"text_shown","id":"quick-auto","kind":"ui","mono_ns":1985648203700,"rect":{"height":64.80000305175781,"width":166.39999389648438,"x":1369.5999755859375,"y":1285.9000244140625},"speaker":null,"text":"Auto"}
+{"complete":true,"en":"Load","event":"text_shown","id":"quick-load","kind":"ui","mono_ns":1985648203700,"rect":{"height":64.80000305175781,"width":166.39999389648438,"x":2055.699951171875,"y":1285.9000244140625},"speaker":null,"text":"Load"}
+{"complete":true,"en":"Log","event":"text_shown","id":"quick-log","kind":"ui","mono_ns":1985648203700,"rect":{"height":64.80000305175781,"width":166.39999389648438,"x":1712.5999755859375,"y":1285.9000244140625},"speaker":null,"text":"Log"}
+{"complete":true,"en":"Menu","event":"text_shown","id":"quick-menu","kind":"ui","mono_ns":1985648203700,"rect":{"height":64.80000305175781,"width":166.39999389648438,"x":2227.199951171875,"y":1285.9000244140625},"speaker":null,"text":"Menu"}
+{"complete":true,"en":"Save","event":"text_shown","id":"quick-save","kind":"ui","mono_ns":1985648203700,"rect":{"height":64.80000305175781,"width":166.39999389648438,"x":1884.199951171875,"y":1285.9000244140625},"speaker":null,"text":"Save"}
+{"complete":true,"en":"Skip","event":"text_shown","id":"quick-skip","kind":"ui","mono_ns":1985648203700,"rect":{"height":64.80000305175781,"width":166.39999389648438,"x":1541.0999755859375,"y":1285.9000244140625},"speaker":null,"text":"Skip"}
+{"event":"input","kind":"right_click","mono_ns":1985831029000}
+{"event":"screen","mono_ns":1985831102100,"screen":"menu"}
+{"complete":true,"en":"Backlog","event":"text_shown","id":"menu-backlog","kind":"menu","mono_ns":1985831102100,"rect":{"height":100.80000305175781,"width":716.7999877929688,"x":921.5999755859375,"y":504.0},"speaker":null,"text":"バックログ"}
+{"complete":true,"en":"Load","event":"text_shown","id":"menu-load","kind":"menu","mono_ns":1985831102100,"rect":{"height":100.80000305175781,"width":716.7999877929688,"x":921.5999755859375,"y":763.2000122070312},"speaker":null,"text":"ロード"}
+{"complete":true,"en":"Quit Game","event":"text_shown","id":"menu-quit","kind":"menu","mono_ns":1985831102100,"rect":{"height":100.80000305175781,"width":716.7999877929688,"x":921.5999755859375,"y":1022.4000244140625},"speaker":null,"text":"ゲーム終了"}
+{"complete":true,"en":"Start Over","event":"text_shown","id":"menu-restart","kind":"menu","mono_ns":1985831102100,"rect":{"height":100.80000305175781,"width":716.7999877929688,"x":921.5999755859375,"y":892.7999877929688},"speaker":null,"text":"はじめから"}
+{"complete":true,"en":"Return to Game","event":"text_shown","id":"menu-resume","kind":"menu","mono_ns":1985831102100,"rect":{"height":100.80000305175781,"width":716.7999877929688,"x":921.5999755859375,"y":374.3999938964844},"speaker":null,"text":"ゲームに戻る"}
+{"complete":true,"en":"Save","event":"text_shown","id":"menu-save","kind":"menu","mono_ns":1985831102100,"rect":{"height":100.80000305175781,"width":716.7999877929688,"x":921.5999755859375,"y":633.5999755859375},"speaker":null,"text":"セーブ"}
+{"complete":true,"en":"System Menu","event":"text_shown","id":"menu-title","kind":"menu","mono_ns":1985831102100,"rect":{"height":115.19999694824219,"width":921.5999755859375,"x":819.2000122070312,"y":216.0},"speaker":null,"text":"システムメニュー"}

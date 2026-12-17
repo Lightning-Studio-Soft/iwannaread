@@ -1,0 +1,43 @@
+{
+  "run": "translators-local-gemma4-12b",
+  "model": "gemma4-12b",
+  "lines": 300,
+  "errors": 0,
+  "error_examples": [],
+  "speaker_echo_raw": 217,
+  "speaker_echo_left": 214,
+  "wrapping_quotes_raw": 0,
+  "multi_line": 0,
+  "meta_commentary": 0,
+  "japanese_left": 0,
+  "empty": 0,
+  "too_long": 0,
+  "examples": {
+    "speaker_echo_raw": [
+      "s01-02",
+      "s02-01",
+      "s02-02",
+      "s02-03",
+      "s02-04",
+      "s02-05",
+      "s02-06",
+      "s02-07"
+    ],
+    "speaker_echo_left": [
+      "s02-01",
+      "s02-02",
+      "s02-03",
+      "s02-04",
+      "s02-05",
+      "s02-06",
+      "s02-07",
+      "s02-08"
+    ],
+    "wrapping_quotes_raw": [],
+    "multi_line": [],
+    "meta_commentary": [],
+    "japanese_left": [],
+    "empty": [],
+    "too_long": []
+  }
+}

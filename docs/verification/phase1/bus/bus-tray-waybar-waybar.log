@@ -1,0 +1,6 @@
+(waybar:2147643): Gdk-WARNING **: 22:52:59.555: Failed to read portal settings: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.portal.Desktop was not provided by any .service files
+[2026-10-08 22:52:59.574] [info] Using configuration file /home/user/dev/iwannaread/.claude/worktrees/agent-a7ea37e763b19341f/.cache/bus-tray-waybar-192/waybar/config.jsonc
+[2026-10-08 22:52:59.574] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.portal.Desktop was not provided by any .service files
+[2026-10-08 22:52:59.574] [info] Using CSS file /home/user/dev/iwannaread/.claude/worktrees/agent-a7ea37e763b19341f/.cache/bus-tray-waybar-192/waybar/style.css
+        box#tray.horizontal.module:dir(ltr)
+[2026-10-08 22:53:00.868] [debug] SNI tray id: iwannaread

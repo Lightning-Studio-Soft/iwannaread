@@ -1,0 +1,40 @@
+   Compiling iwr-capture v0.1.0 (/home/user/dev/iwannaread-wt/followups/crates/capture)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 14.11s
+     Running unittests src/lib.rs (target/debug/deps/iwr_capture-8da99fa58171ea7b)
+
+running 9 tests
+test geometry::resolver::tests::no_provider_means_no_geometry_and_no_thread ... ok
+test geometry::resolver::tests::the_setup_path_waits_for_the_first_answer_and_frames_read_it ... ok
+test geometry::resolver::tests::a_reset_drops_the_old_answer_and_none_stops ... ok
+test geometry::resolver::tests::a_plain_resize_is_still_bridged_at_the_old_origin ... ok
+test geometry::resolver::tests::leaving_fullscreen_never_carries_the_fullscreen_place_to_the_window ... FAILED
+test geometry::resolver::tests::a_resize_is_measured_again_and_bridged_meanwhile ... ok
+test geometry::resolver::tests::entering_fullscreen_never_carries_the_windows_place_to_it ... FAILED
+test geometry::resolver::tests::the_cadence_measures_again_while_nothing_changes ... ok
+test geometry::resolver::tests::a_readable_provider_socket_never_makes_the_thread_spin ... ok
+
+failures:
+
+---- geometry::resolver::tests::leaving_fullscreen_never_carries_the_fullscreen_place_to_the_window stdout ----
+
+thread 'geometry::resolver::tests::leaving_fullscreen_never_carries_the_fullscreen_place_to_the_window' (48386) panicked at crates/capture/src/geometry/resolver.rs:710:9:
+assertion `left == right` failed: a frame claimed the old fullscreen place
+  left: Some(FrameGeometry { logical: Rect { x: 0.0, y: 0.0, width: 1120.0, height: 665.0 }, content: Rect { x: 0.0, y: 0.0, width: 1120.0, height: 665.0 }, scale_x: 1.0, scale_y: 1.0, output: Some("OUT-1"), fullscreen: false, provider: "stateful", measured_at: 392324.098923429s })
+ right: None
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- geometry::resolver::tests::entering_fullscreen_never_carries_the_windows_place_to_it stdout ----
+
+thread 'geometry::resolver::tests::entering_fullscreen_never_carries_the_windows_place_to_it' (48385) panicked at crates/capture/src/geometry/resolver.rs:719:9:
+assertion `left == right` failed: a frame claimed the old window's place
+  left: Some(FrameGeometry { logical: Rect { x: 200.0, y: 150.0, width: 1920.0, height: 1080.0 }, content: Rect { x: 200.0, y: 150.0, width: 1920.0, height: 1080.0 }, scale_x: 1.0, scale_y: 1.0, output: Some("OUT-1"), fullscreen: false, provider: "stateful", measured_at: 392324.105024779s })
+ right: None
+
+
+failures:
+    geometry::resolver::tests::entering_fullscreen_never_carries_the_windows_place_to_it
+    geometry::resolver::tests::leaving_fullscreen_never_carries_the_fullscreen_place_to_the_window
+
+test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 129 filtered out; finished in 0.91s
+
+error: test failed, to rerun pass `-p iwr-capture --lib`

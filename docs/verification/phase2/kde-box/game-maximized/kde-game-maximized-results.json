@@ -1,0 +1,88 @@
+{
+  "compositor": "kde",
+  "preset": "game",
+  "first_translation_s": 45.5,
+  "first_translation_less_screenshots_s": 41.4,
+  "checks": [
+    {
+      "check": "game_window_found",
+      "pass": true
+    },
+    {
+      "check": "setup_opens_on_first_run",
+      "pass": true
+    },
+    {
+      "check": "preset_step_second",
+      "pass": true
+    },
+    {
+      "check": "permission_preview_on_the_pc_path",
+      "pass": true
+    },
+    {
+      "check": "nothing_captured_during_the_sheet",
+      "pass": true
+    },
+    {
+      "check": "portal_dialog_is_the_window_step",
+      "pass": true
+    },
+    {
+      "check": "nothing_captured_before_the_pick",
+      "pass": true
+    },
+    {
+      "check": "capture_started_on_a_window_stream",
+      "pass": true
+    },
+    {
+      "check": "game_placed_by_kwin",
+      "pass": true
+    },
+    {
+      "check": "never_placed_at_the_corner",
+      "pass": true
+    },
+    {
+      "check": "area_step_opens_with_a_suggested_box",
+      "pass": true
+    },
+    {
+      "check": "suggested_box_on_the_game_window",
+      "pass": true
+    },
+    {
+      "check": "suggested_box_holds_the_line",
+      "pass": true
+    },
+    {
+      "check": "suggested_box_kept_as_the_area",
+      "pass": true
+    },
+    {
+      "check": "display_is_the_presets",
+      "pass": true
+    },
+    {
+      "check": "setup_steps_over",
+      "pass": true
+    },
+    {
+      "check": "blocks_over_the_line",
+      "pass": true
+    },
+    {
+      "check": "first_translation_under_60_s",
+      "pass": true
+    },
+    {
+      "check": "translated_with_the_built_in_engine",
+      "pass": true
+    },
+    {
+      "check": "saved_preset",
+      "pass": true
+    }
+  ]
+}

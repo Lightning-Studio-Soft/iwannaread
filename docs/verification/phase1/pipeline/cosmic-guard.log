@@ -1,0 +1,17 @@
+cosmic ready: WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt208 Xvfb=:208
+PASS capture_started
+PASS first_line_translated
+PASS keys_reach_game_at_start
+true
+PASS capture_is_an_output_that_sees_the_overlay
+self-OCR guard rejected 2 line(s): ["葵 It's finally stopped raining. Shall we walk along the river?","葵 It's finally stopped raining. Shall we walk along the river?"]
+PASS guard_rejects_the_overlays_own_text
+PASS overlay_text_never_translated
+true
+PASS no_english_line_ever_read_as_source
+PASS in_place_refused_on_output_capture
+true
+PASS refusal_badge_shown
+PASS keys_reach_game_at_end
+PASS overlay_never_got_a_key
+results: /home/user/dev/iwannaread/docs/verification/phase1/pipeline/cosmic-guard/results.json (fail=0)

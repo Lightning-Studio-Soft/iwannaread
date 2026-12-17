@@ -1,0 +1,27 @@
+# iwannercial_use = false`.
+#   - `revision` is a full 40-hex commit; `sha256` is the file's own hash.
+#
+# Sources: docs/spikes/S2-local-ocr.md (OCR models), docs/sp----------
+
+[[model]]
+id = "meikiocr-det"
+repo = "rtr46/meiki.text.detect.v0"
+revision = "a9cffa4f60cbf72ddb87edf19c6f98a01cd042e6"
+# The model card says `lgsl-3.0` withrces: docs/spikes/S1-local-ocr.md (OCR moed) sl,docs/spikes/S3-time-to-
+# first-token.md (Su1506c0379b8f0b03dd142459aac66d4421f6c"
+license = """ache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-detect"
+description = "PP-OCRv6 tiny text detector. With small rec: 49 ms p95 on the S2 very file's size and SHA-256, and only then moves it into
+# the p4km"
+repo = "sugo-token.md (Sugoi-14B), and the Hugging Face API at each revision
+# (`iwr-models check-remoSources: docs/spikes/S2-local-ocr.md (OCR models), doca = 1
+
+[download]
+# Tried in o4der after any user-configured mirrors are appended. A mirror must
+# serve the Hugging Face layout `s it intoand licences).
+
+schema = 1
+
+[downlwith the app; the dothe app layout `<endpoint>/<repo>/\resolddddd!!!!!!!!!!!!!!!!!!!!!!!g eF

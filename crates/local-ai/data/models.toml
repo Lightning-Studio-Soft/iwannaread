@@ -1,0 +1,95 @@
+# The models Local AI knows by name: the recommended list and the files it can
+# recognise on disk. Data, not code. The picks come from the December 2026
+# survey (docs/phase2/local-models-2026-12.md "Answer" and "Candidates"); every
+# size and SHA-256 was checked against the downloaded file
+# (docs/verification/phase2/local-models-2026-12/lm-manifest.tsv).
+#
+# Entries are listed from the smallest to the best. What the user reads is
+# `name` and `note`: plain words, no file formats or model internals.
+#
+# min_gpu_mib: the graphics memory (MiB) the model is recommended from (the
+#   report's tiers: 6 GB and CPU only, 8, 12 and 16, 20 or more). What a PC
+#   can really run is decided by `devices::needed_mib` (file size * 1.2 + 2 GiB)
+#   against its free memory; the recommendation is the best entry that fits.
+# cpu_ok = true: fine on a PC with no usable graphics card (the survey's "CPU only"
+#   table: Hy-MT3 1.8B is under a second a line on four cores). With no card, Local AI
+#   runs only these, on the processor, and refuses every other model.
+# ollama_tag: the official Ollama library tag of the same model (docs/phase2/local-models-2026-12.md
+#   "Ollama"), suggested in the Ollama way for the PC's memory tier. Hy-MT3 has none.
+# recommend = false: named so a file already on disk reads well, never offered
+#   and never picked for the user.
+# pinned = false entries are placeholders: they name a file but cannot be
+#   downloaded until they carry repo, rev, size and sha256.
+
+[[model]]
+id = "hy-mt3-1.8b"
+name = "Hy-MT3 1.8B (small and fast)"
+note = "Runs on almost any PC, even without a graphics card (then on the processor, the only model that does). Good for short lines; the smallest download."
+file = "Hy-MT3-1.8B-Q4_K_M.gguf"
+repo = "tencent/Hy-MT3-1.8B-GGUF"
+rev = "02969629feae5b30a9c084179517a5de188f8862"
+size_bytes = 1348432160
+sha256 = "bae6e591103654ff43ef0de7d1492f6e6df1f955505f6bb2cc52e86fc399a942"
+licence = "Apache-2.0"
+min_gpu_mib = 0
+cpu_ok = true
+pinned = true
+
+[[model]]
+id = "gemma-4-e4b"
+name = "Gemma 4 E4B (good)"
+note = "A good translator for a graphics card with 8 GB of memory."
+file = "gemma-4-E4B_q4_0-it.gguf"
+repo = "google/gemma-4-E4B-it-qat-q4_0-gguf"
+rev = "4b4a2c1d584be7264f87aac328a1bc739ce81b6c"
+size_bytes = 5154941280
+sha256 = "676c35070db6dbe52f93e9c864ee0fba4eddea94b9c875d9cb10daff453fbaee"
+licence = "Apache-2.0"
+min_gpu_mib = 8192
+ollama_tag = "gemma4:e4b-it-qat"
+pinned = true
+
+[[model]]
+id = "gemma-4-12b"
+name = "Gemma 4 12B (very good)"
+note = "The best choice for a graphics card with 12 or 16 GB of memory."
+file = "gemma-4-12b-it-qat-q4_0.gguf"
+repo = "google/gemma-4-12B-it-qat-q4_0-gguf"
+rev = "29d097773436b69ff9feafd636ab4cf873786537"
+size_bytes = 6975879296
+sha256 = "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b"
+licence = "Apache-2.0"
+min_gpu_mib = 12288
+ollama_tag = "gemma4:12b-it-qat"
+pinned = true
+
+[[model]]
+id = "gemma-4-26b"
+name = "Gemma 4 26B (best)"
+note = "The best translations, and still quick. Needs a graphics card with 20 GB of memory or more."
+file = "gemma-4-26B_q4_0-it.gguf"
+repo = "google/gemma-4-26B-A4B-it-qat-q4_0-gguf"
+rev = "d1c082be9cf3c8a514acf63b8761f4b41935842e"
+size_bytes = 14439363584
+sha256 = "3eca3b8f6d7baf218a7dd6bba5fb59a56ee25fe2d567b6f5f589b4f697eca51d"
+licence = "Apache-2.0"
+min_gpu_mib = 20480
+ollama_tag = "gemma4:26b-a4b-it-qat"
+pinned = true
+
+# A tiny model kept for the tests and for anyone who already has the file: it
+# is recognised by name and never recommended (Hy-MT3 1.8B is far better and
+# still small).
+[[model]]
+id = "qwen3-0.6b"
+name = "Qwen3 0.6B (tiny)"
+note = "Runs on almost any graphics card; translations are rough."
+file = "Qwen3-0.6B-Q4_K_M.gguf"
+repo = "unsloth/Qwen3-0.6B-GGUF"
+rev = "50968a4468ef4233ed78cd7c3de230dd1d61a56b"
+size_bytes = 396705472
+sha256 = "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a"
+licence = "Apache-2.0"
+min_gpu_mib = 1024
+recommend = false
+pinned = true

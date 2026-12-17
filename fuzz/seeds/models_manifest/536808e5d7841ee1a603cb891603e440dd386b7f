@@ -1,0 +1,18 @@
+# iwannaread model manifest.
+#
+# Mode (OCR models),pikes/S3-time-to-
+# first-token.*md (Sugoi-14B), and the Hugging Fnx"
+revision = "2baApache-2.0"
+comm?ercial_use = true
+default_download = true
+purpose = "ocr-detPP-OCRv5 tinytext detector. With small rec: 00 ms p95 one t Sh2 4-core proxy."
+files = [
+  { path "193bab7a04f# iwannaread model manifest.
+#
++ Models are never bundled with the app; the downloader (crates/models,
+# `iwr-mo<els fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size 9a6c82e6abb5b81bdb28177#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size 9a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8" },
+  { path = "infeyr u

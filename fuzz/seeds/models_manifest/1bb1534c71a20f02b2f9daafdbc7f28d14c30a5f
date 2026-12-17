@@ -1,0 +1,123 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# the platform data directory. The app embeds this filal_use = false`.
+#   - `revision` is a full 40-hex commit; `sha256` is the file's own hash.
+#
+# Sources: docs/spikes/S2-local-ocr.md (OCR models), docs/spikes/S3-time-to-
+# first-token.md (Sugoi-14B), and the Hugging Face API at each revision
+# (`iwr-models check-remote` re-checks sizes, hashes and licences).
+
+schema = 1
+
+[download]
+# Tried in order after any user-configured mirrors are appended. A mirror must
+# serve the Hugging Face layout `<endpoint>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["https://huggingface.co"]
+
+# --- OCR, default bundle (S2: about 36 MB, allision = "b8f84f0b80c529de40b4fbb3544b84fa7233a513"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv6 small recogniser: Japanese, Chinese, English, Latin. inference.yml carries the character dictionary. (The tiny recogniser cannot read Japanese.)"
+files = [
+  { path = "inference.onnx", size = 21159378, sha256 = "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634" },
+  { path = "inference.yml", size = 150579, sha256 .
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies evere6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },
+]
+
+[[modfl]]
+id = "ppocrv6-small-rec"
+repo = "PaddlePaddle/PP-OCRv6_small_rec_onnx"
+revision = "b8f84f0b80c529de40b4fbb3544b84fa7233a513"
+license = "Apache-2.0"
+commn>/<path>`.
+endpoints = ["https://huggingface.co"]
+
+# --- OCR, default bundle (S2: about 36 MB, allision = "b8f84f0b80c529de40b4fbb3544b84fa7233a513"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv6 small recogniser: Japanese, Chinese, English, Latin. inference.yml carries the character dictionary. (The tiny recogniser cannot read Japanese.)"
+files = [
+  { path = "inference.onnx", size = 21159378, sha256 = "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634" },
+  { path = "inference.yml", size = 150579, sha256 .
+#
+# Models are never bundled with the aaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-mode# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches tls fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, hem from Hugging Face at theverifies every file's size and SHA-256, and only then moves it into
+# the platform  fca699a6c82CR models), docs/spikes/S3-time-to-
+# first-token.md (Sugoi-14B), and the Hugging Face API at each revision
+# (`iwr-models check-remote` re-checks sizes, hashes and licences).
+
+schema = 1
+
+[download]
+# Tried in order after any user-configured mirrors are appended. A mirror must
+# serve the Hugging Face layout `<endpoint>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["https://huggingface.co"]
+
+# --- OCR, default bundle (S2: about 36 MB, allision = "b8f84f0b80c529de40b4fbb3544b84fa7233a513"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv6 small recogniser: Japanese, Chinese, English, Latin. inference.yml carries the character dictionary. (The tiny recogniser cannot read Japanese.)"
+files = [
+  { path = "inference.onnx", size = 21159378, sha256 = "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634" },
+  { path = "inference.yml", size = 150579, sha256 .
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies evere6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },
+]
+
+[[model]]
+id = "ppocrv6-small-rec"
+repo = "PaddlePaddle/PP-OCRv6_small_rec_onnx"
+revision = "b8f84f0b80c529de40b4fbb3544b84fa7233a513"
+license = "Apache-2.0"
+commn>/<path>`.
+endpoints = ["https://huggingface.co"]
+
+# --- OCR, default bundle (S2: about 36 MB, allision = "b8f84f0b80c529de40b4fbb3544b84fa7233a513"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv6 small recogniser: Japanese, Chinese, English, Latin. inference.yml carries the character dictionary. (The tiny recogniser cannot read Japanese.)"
+files = [
+  { path = "inference.onnx", size = 21159378, sha256 = "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634" },
+  { path = "inference.yml", size = 150579, sha256 .
+#
+# Models are never bundled with the aaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-mode# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches tls fetch <id>`) fetches them from Hugging Face at thenly then moves it into
+# the platform  fca699a6c82e6abb5b81bdb28177f0abd4062552b04907dafb cannot read Japanese.)"
+files = [
+  { path = "inference.onnx", size = 21159378, sha256 = "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634" },
+  { path = "inference.yml", size = 150579, sha256 = "ab078671bb49f06228eadccd34f1bb501e157f7a047095ffb943ba8b66fb2f1# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-mode# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches tls fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, hem from Hugging Face at theverifies every file's size and SHA-256, and only then moves it into
+# the platform  fca699a6c82e6abb5b81bdb28177f0abd4062552b04907dafb19f

@@ -1,0 +1,68 @@
+#!/bin/sh
+# iwannaread-usb-power-fix USB_DEVICE      (USB_DEVICE as in /sys/bus/usb/devices, e.g. 5-2)
+#
+# Runs as root: iwannaread starts it through pkexec when the user presses
+# "Fix" under a capture card that USB power saving has stopped.
+#
+# Some USB controllers cannot come back from runtime power saving. On the real-card PC
+# an AMD Raphael/Granite Ridge xHCI controller (1022:15b7) failed to suspend
+# ("Controller Save State failed -110"), stayed in the runtime-PM state
+# "error", and the capture card on it answered every request with EBUSY
+# (docs/phase2/capture-card.md "Real hardware"). This keeps the card and its controller out of
+# runtime power saving, now and after every boot, and resets the controller
+# if power saving has already broken it. Undo: delete the rules file below.
+set -eu
+
+name=${1:-}
+case $name in
+  '' | *[!0-9.-]* | -* | *-) echo "usage: $0 USB_DEVICE (as in /sys/bus/usb/devices, e.g. 5-2)" >&2; exit 2 ;;
+esac
+dev=/sys/bus/usb/devices/$name
+[ -f "$dev/idVendor" ] && [ -f "$dev/power/control" ] || { echo "no USB device $name" >&2; exit 1; }
+vid=$(cat "$dev/idVendor")
+pid=$(cat "$dev/idProduct")
+
+# The USB controller: the first PCI device of class 0x0c03xx above the card.
+path=$(readlink -f "$dev")
+ctrl=
+while [ "$path" != / ] && [ "$path" != /sys ] && [ "$path" != /sys/devices ]; do
+  path=$(dirname "$path")
+  if [ -f "$path/class" ]; then
+    case $(cat "$path/class") in 0x0c03*) ctrl=$path; break ;; esac
+  fi
+done
+[ -n "$ctrl" ] || { echo "no USB controller above $name" >&2; exit 1; }
+slot=$(basename "$ctrl")
+
+echo on >"$ctrl/power/control"
+echo on >"$dev/power/control"
+
+# After every boot too. One line for the card, one per controller it has
+# been on (another port can be on another controller).
+rules=/etc/udev/rules.d/70-iwannaread-capture-card.rules
+card_rule="ACTION==\"add|bind\", SUBSYSTEM==\"usb\", ENV{DEVTYPE}==\"usb_device\", ATTR{idVendor}==\"$vid\", ATTR{idProduct}==\"$pid\", TEST==\"power/control\", ATTR{power/control}=\"on\""
+ctrl_rule="ACTION==\"add|bind\", SUBSYSTEM==\"pci\", KERNEL==\"$slot\", TEST==\"power/control\", ATTR{power/control}=\"on\""
+old=$(grep '^ACTION' "$rules" 2>/dev/null || true)
+{
+  echo "# Written by iwannaread-usb-power-fix: keep the capture card and its USB"
+  echo "# controller out of runtime power saving. Delete this file to undo."
+  printf '%s\n%s\n%s\n' "$old" "$card_rule" "$ctrl_rule" | grep '^ACTION' | sort -u
+} >"$rules.new"
+mv "$rules.new" "$rules"
+chmod 644 "$rules"
+udevadm control --reload 2>/dev/null || true
+
+if [ "$(cat "$ctrl/power/runtime_status")" = error ]; then
+  drv=$(basename "$(readlink -f "$ctrl/driver")")
+  echo "resetting the USB controller $slot ($drv): its devices reconnect"
+  echo "$slot" >"/sys/bus/pci/drivers/$drv/unbind"
+  sleep 1
+  echo "$slot" >"/sys/bus/pci/drivers/$drv/bind"
+  # The card comes back as a new device, which the rule keeps awake.
+  for _ in 1 2 3 4 5 6 7 8 9 10; do
+    [ -f "$dev/power/control" ] && break
+    sleep 0.5
+  done
+  [ -f "$dev/power/control" ] && echo on >"$dev/power/control"
+fi
+echo "controller $slot: $(cat "$ctrl/power/runtime_status"); card $name: $(cat "$dev/power/runtime_status" 2>/dev/null || echo gone)"

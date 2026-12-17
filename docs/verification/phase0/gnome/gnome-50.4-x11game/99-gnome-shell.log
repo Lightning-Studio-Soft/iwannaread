@@ -1,0 +1,68 @@
+iwr: meta_xwayland_override_display_number(110), sd_pid_get_user_unit() -> -ENODATA
+libmutter-Message: 19:06:15.209: Running GNOME Shell (using mutter 50.4) as a Wayland display server
+libmutter-Message: 19:06:15.291: Added device '/dev/dri/renderD128' (amdgpu) using no mode setting.
+libmutter-Message: 19:06:15.297: Created gbm renderer for '/dev/dri/renderD128'
+libmutter-Message: 19:06:15.297: GPU /dev/dri/renderD128 selected as primary
+** Message: 19:06:15.303: Obtained a high priority EGL context
+libmutter-Message: 19:06:15.342: Added virtual monitor Meta-0
+libmutter-Message: 19:06:15.360: Using public X11 display :110, (using unix:/tmp/.X11-unix/X111 for managed services)
+libmutter-Message: 19:06:15.360: Using Wayland display name 'wayland-iwr'
+
+(gnome-shell:834668): libmutter-WARNING **: 19:06:15.518: There is no colord server available
+GNOME Shell-Message: 19:06:16.155: Registering session with GDM
+GNOME Shell-Message: 19:06:16.183: Error registering session with GDM: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.gnome.DisplayManager was not provided by any .service files
+GNOME Shell-Message: 19:06:16.210: Failed to launch ibus-daemon: Failed to execute child process “ibus-daemon” (No such file or directory)
+
+(gnome-shell:834668): libmutter-WARNING **: 19:06:16.303: Failed to load background 'file:///home/user/dev/iwannaread/.cache/sessions/s1-110/home': Error opening file /home/user/dev/iwannaread/.cache/sessions/s1-110/home: Is a directory
+
+(gnome-shell:834668): GNOME Shell-CRITICAL **: 19:06:16.337: Gio.DBusError: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.gnome.Shell.CalendarServer was not provided by any .service files
+
+Stack trace:
+  asyncCallback@resource:///org/gnome/gjs/modules/core/overrides/Gio.js:115:23
+  @resource:///org/gnome/shell/ui/init.js:20:20
+  
+
+(gnome-shell:834668): GNOME Shell-CRITICAL **: 19:06:16.337: Gio.DBusError: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.gnome.Shell.CalendarServer was not provided by any .service files
+
+Stack trace:
+  asyncCallback@resource:///org/gnome/gjs/modules/core/overrides/Gio.js:115:23
+  @resource:///org/gnome/shell/ui/init.js:20:20
+  
+GNOME Shell-Message: 19:06:16.440: Failed to register AuthenticationAgent
+The XKEYBOARD keymap compiler (xkbcomp) reports:
+> Warning:          Multiple symbols for level 1/group 1 on key <FK23>
+>                   Using F23, ignoring XF86TouchpadOff
+> Warning:          Symbol map for key <FK23> redefined
+>                   Using last definition for conflicting fields
+> Warning:          Symbol map for key <FK24> redefined
+>                   Using last definition for conflicting fields
+> Warning:          Could not resolve keysym XF86ElectronicPrivacyScreenOn
+> Warning:          Could not resolve keysym XF86ElectronicPrivacyScreenOff
+> Warning:          Could not resolve keysym XF86ActionOnSelection
+> Warning:          Could not resolve keysym XF86ContextualInsert
+> Warning:          Could not resolve keysym XF86ContextualQuery
+Errors from xkbcomp are not fatal to the X server
+GNOME Shell-Message: 19:06:16.618: GNOME Shell started at Thu Oct 08 2026 19:06:16 GMT-0400 (Eastern Daylight Time)
+GNOME Shell-Message: 19:06:16.622: Registering display with GDM
+GNOME Shell-Message: 19:06:16.639: Error registering display with GDM: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.gnome.DisplayManager was not provided by any .service files
+GNOME Shell-Message: 19:06:16.639: No permission to control network connections: Gio.DBusError: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.PolicyKit1 was not provided by any .service files
+
+(gnome-shell:834668): GNOME Shell-WARNING **: 19:06:16.673: Missing required core component Settings, expect trouble…
+** Message: 19:06:16.695: Failed to start camera monitor
+
+(gnome-shell:834668): Gvc-WARNING **: 19:06:16.736: Failed to connect context: Connection refused
+GNOME Shell-Message: 19:06:16.806: Failed to get PolKit permission: Gio.DBusError: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.PolicyKit1 was not provided by any .service files
+GNOME Shell-Message: 19:06:16.815: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.GeoClue2 was not provided by any .service files
+
+(gnome-shell:834668): accountsservice-WARNING **: 19:06:16.869: ActUserManager: user (null) has no username (uid: -1)
+GNOME Shell-Message: 19:06:16.926: Failed to launch ibus-daemon: Failed to execute child process “ibus-daemon” (No such file or directory)
+The XKEYBOARD keymap compiler (xkbcomp) reports:
+> Warning:          Unsupported maximum keycode 709, clipping.
+>                   X11 cannot support keycodes above 255.
+> Warning:          Virtual modifier Hyper multiply defined
+>                   Using 0, ignoring 0
+> Warning:          Virtual modifier ScrollLock multiply defined
+>                   Using 0, ignoring 0
+Errors from xkbcomp are not fatal to the X server
+
+(gnome-shell:834668): Gvc-WARNING **: 19:06:22.362: Failed to connect context: Connection refused

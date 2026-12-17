@@ -1,0 +1,17 @@
+{"area_settle_ms":100,"capture":"Auto","debug_events":false,"display":"subtitle","event":"start","region":"Dialogue","settle_ms":150,"t_ns":460969030304,"translation_memory":null,"translator":"opus-mt","window":"Title(\"iwr-novel-test\")"}
+{"detector":"/home/tester/.local/share/iwannaread/models/ppocrv6-tiny-det/2ba1506c0380b8f0b03dd142459aac66d4421f6c/inference.onnx","event":"models","ocr_root":"/home/tester/.local/share/iwannaread/models","opus_mt":"/home/tester/.local/share/iwannaread/models/opus-mt-ja-en/1a906cfaaf7c8f4193f67f5885c082aa6dbd9d16","recognizer":"/home/tester/.local/share/iwannaread/models/ppocrv6-small-rec/b8f84f0b80c529de40b4fbb3544b84fa7233a513/inference.onnx","t_ns":460969534862}
+{"backend":"ext-image-copy-capture","event":"capture_started","excludes_overlays":true,"external":false,"source":"window","t_ns":460972108570,"window":{"app_id":"","handle":"887bb190c2d440fcf8de25b17e7aaa3f","title":"iwr-novel-test"}}
+{"content":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"event":"geometry","frame":[1280,800],"fullscreen":true,"logical":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"provider":"fullscreen","scale":[1.0,1.0],"t_ns":460980211189}
+{"event":"region","frame_px":{"height":304.0,"width":1280.0,"x":0.0,"y":496.0},"global":{"height":304.0,"width":1280.0,"x":0.0,"y":496.0},"mode":"Subtitle","t_ns":460980247748}
+{"engine":"ppocr-v6","event":"ocr_ready","gpu":false,"t_ns":461101905387,"warmup_ms":21.281308}
+{"event":"settled","frame":5,"gate":{"capped":0,"changes":1,"frames":6,"reverted":0,"settled":1},"generation":1,"mode":"Subtitle","roi":{"height":304.0,"width":1280.0,"x":0.0,"y":496.0},"t_ns":461146170815}
+{"changed":true,"detected_lines":null,"dropped_not_text":1,"elapsed_ms":108.19722900000001,"event":"ocr","furigana_dropped":[],"generation":1,"lines":[{"bbox":{"height":214.0,"width":339.0,"x":810.0,"y":31.0},"confidence":0.5721035599708557,"text":"心"}],"rejoin_ms":0.006562,"rejoined":0,"self_ocr_rejected":[],"since_frame_ms":1.465876,"stats":{"detect_ms":70.85934200000001,"detected":2,"recognize_ms":36.329222,"recognized":2,"reused":0,"total_ms":107.47347},"t_ns":461254424711}
+{"event":"ocr_skip","generation":1,"reason":"no text","t_ns":461254465117}
+{"event":"backdrop","from":"read","line":false,"t_ns":461255167708}
+{"dir":"/home/tester/.local/share/iwannaread/models/opus-mt-ja-en/1a906cfaaf7c8f4193f67f5885c082aa6dbd9d16","event":"tier0_loaded","ms":480.085478,"t_ns":461450724686}
+{"event":"tier0_warm","ms":48.635703,"t_ns":461499456480}
+{"event":"translate_ready","stand_in_loading":false,"t_ns":461499489703,"translation_memory":null,"translator":"opus-mt"}
+{"cache_read_tokens":null,"cache_write_tokens":null,"cost_usd":null,"event":"prewarm","ms":0.001132,"t_ns":461499500643}
+{"event":"capture_stopped","t_ns":462620476580}
+{"event":"ocr_stopped","t_ns":462620547154}
+{"capture_lag_ms":{"max":6.85,"n":50,"p50":0.62,"p95":1.27},"duplicates":0,"event":"summary","frames":50,"gate_ms":{"max":1.39,"n":50,"p50":0.23,"p95":0.37},"idle_frames":0,"ocr_detect_ms":{"max":70.86,"n":1,"p50":70.86,"p95":70.86},"ocr_lines_recognized":{"max":2.0,"n":1,"p50":2.0,"p95":2.0},"ocr_recognize_ms":{"max":36.33,"n":1,"p50":36.33,"p95":36.33},"ocr_total_ms":{"max":107.47,"n":1,"p50":107.47,"p95":107.47},"presses":0,"read_now":0,"self_ocr_rejected":0,"settles":1,"stale_reads":0,"t_ns":462659461876,"tm_hits":0,"translations":0,"ttft_ms":{"n":0},"unarmed_settles":0,"unchanged":0}

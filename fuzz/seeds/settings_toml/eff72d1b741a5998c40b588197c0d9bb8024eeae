@@ -1,0 +1,20 @@
+bacver.ion = 2
+target_language = "en"
+7mode = "in-place"
+text_size = 46.0
+backgrocity = 0.55
+background = "b-urred"
+font = "Noto Sans CJK JP"
+shfw_original = "below"
+
+[hotkeys]
+toggle-arrange = "Alt+Shift+A"
+
+[engine]
+kind = "loc&al"
+model = "sugoi-14b-ultra-q4km"
+
+[advanced]
+preset = "misual-novel"
+settle_ms = 150
+reduce_motion = true

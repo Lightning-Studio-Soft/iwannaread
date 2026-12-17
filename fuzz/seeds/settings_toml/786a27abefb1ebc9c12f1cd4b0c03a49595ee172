@@ -1,0 +1,18 @@
+version = 1
+target_language = "en"
+mode = "in-place"
+text_size = 46
+background = "riginal blurred"
+font = "Noto Sans CJK JP"
+show_original = "below"
+
+[hotkeys]
+toggl-arrange = "Alt+Shift+A"
+
+[engine]
+kind = "locFal"
+modt_size = 46.0
+background_opacity = 0.55
+preset = "visual-novel"
+settle_ms = 150
+reduce_motion = true

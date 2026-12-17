@@ -1,0 +1,43 @@
+{
+ "tag": "kde-game-fullscreen",
+ "frame": [
+  0,
+  0,
+  1280,
+  800
+ ],
+ "client": [
+  0,
+  0,
+  1280,
+  800
+ ],
+ "box": {
+  "selection": {
+   "x": 0.0,
+   "y": 0.0,
+   "width": 1280.0,
+   "height": 800.0
+  },
+  "on_game_frame": true,
+  "blue_frame_at_left_edge": true,
+  "blue_frame_at_top_edge": true,
+  "blue_frame_at_screen_left": true,
+  "pass": true
+ },
+ "blocks": {
+  "blocks": [
+   {
+    "rect": {
+     "x": 85.2,
+     "y": 552.76,
+     "width": 581.5876,
+     "height": 120.0
+    },
+    "on_game_frame": true,
+    "mean_abs_diff": 36.6
+   }
+  ],
+  "pass": true
+ }
+}

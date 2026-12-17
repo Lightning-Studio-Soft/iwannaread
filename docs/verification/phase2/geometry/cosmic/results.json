@@ -1,0 +1,110 @@
+[
+  {
+    "n": 1,
+    "tag": "windowed",
+    "pass": true,
+    "ncc": [
+      240,
+      136,
+      0.9850860834121704
+    ],
+    "frame_size": [
+      800,
+      496
+    ],
+    "geometry": {
+      "age_ms": 50.404,
+      "content": [
+        240.0,
+        136.0,
+        800.0,
+        496.0
+      ],
+      "fullscreen": false,
+      "logical": [
+        240.0,
+        136.0,
+        800.0,
+        496.0
+      ],
+      "output": "WINIT-0",
+      "provider": "cosmic-toplevel-info",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  {
+    "n": 2,
+    "tag": "dragged",
+    "pass": true,
+    "ncc": [
+      240,
+      136,
+      0.9851281046867371
+    ],
+    "frame_size": [
+      800,
+      496
+    ],
+    "geometry": {
+      "age_ms": 91.992,
+      "content": [
+        240.0,
+        136.0,
+        800.0,
+        496.0
+      ],
+      "fullscreen": false,
+      "logical": [
+        240.0,
+        136.0,
+        800.0,
+        496.0
+      ],
+      "output": "WINIT-0",
+      "provider": "cosmic-toplevel-info",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  {
+    "n": 3,
+    "tag": "fullscreen",
+    "pass": true,
+    "ncc": [
+      0,
+      0,
+      0.9872583746910095
+    ],
+    "frame_size": [
+      1280,
+      800
+    ],
+    "geometry": {
+      "age_ms": 104.097,
+      "content": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "fullscreen": true,
+      "logical": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "output": "WINIT-0",
+      "provider": "fullscreen",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    }
+  }
+]

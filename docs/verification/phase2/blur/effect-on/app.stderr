@@ -1,0 +1,26 @@
+[2m2026-12-04T22:21:52.391039Z[0m [32m INFO[0m [2miwannaread[0m[2m:[0m graphics [3mgpu[0m[2m=[0m{"nvidia":false,"overlay_backend":"default","user_backend":null}
+[2m2026-12-04T22:21:52.397285Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m OCR device [3mreport[0m[2m=[0m{"gpu":false,"why":"this ONNX Runtime has no WebGPU provider"}
+[2m2026-12-04T22:21:52.405650Z[0m [33m WARN[0m [2mzbus::proxy[0m[2m:[0m Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/session/1_107/ashpd_sygzHhIQPJ”. Property change streams will not produce values.
+[2m2026-12-04T22:21:52.405725Z[0m [33m WARN[0m [2mzbus::proxy[0m[2m:[0m Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/request/1_107/ashpd_GMNJmGSGpR”. Property change streams will not produce values.
+[2m2026-12-04T22:21:52.410524Z[0m [33m WARN[0m [2mzbus::proxy[0m[2m:[0m Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/request/1_107/ashpd_mGnGqLxpyv”. Property change streams will not produce values.
+[2m2026-12-04T22:21:52.412235Z[0m [33m WARN[0m [2mzbus::proxy[0m[2m:[0m Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/request/1_107/ashpd_H9iiu0kSUc”. Property change streams will not produce values.
+[2m2026-12-04T22:21:52.436379Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m compositor blur capability [3mblurs[0m[2m=[0mtrue
+[2m2026-12-04T22:21:52.436594Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/run/user/1000/iwr-blur-2398.sock
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA: info: could not get caps: Function not implemented
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+[2m2026-12-04T22:21:52.861635Z[0m [33m WARN[0m [2mwgpu_hal::gles::egl[0m[2m:[0m Re-initializing Gles context due to Wayland window
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: egl: failed to create dri2 screen

@@ -1,0 +1,5 @@
+{"clock":{"monotonic_ns":119050583627204,"monotonic_raw_ns":119049346255244,"realtime_ns":1791523052230823963},"clock_name":"CLOCK_MONOTONIC","config":{"backoff":{"factor":2.0,"initial":{"nanos":250000000,"secs":0},"max":{"nanos":0,"secs":5}},"connect_timeout":{"nanos":0,"secs":5},"drop_repeats":true,"filters":{"filters":[{"filter":"chars","keep_unrepeated":true,"repeats":"auto"},{"filter":"line","repeats":"auto"}]},"language":null,"url":"ws://127.0.0.1:6677"},"event":"start"}
+{"clock":{"monotonic_ns":119050584280357,"monotonic_raw_ns":119049346908386,"realtime_ns":1791523052231477147},"event":"connected","url":"ws://127.0.0.1:6677"}
+{"clock":{"monotonic_ns":119051313798441,"monotonic_raw_ns":119050076424848,"realtime_ns":1791523052960995111},"event":"text","raw":"「ありがとう。……また明日」","received_ns":119051313702341,"seq":1,"source":"textractor","text":"「ありがとう。……また明日」"}
+{"event":"done","expected":1,"texts":1}
+{"event":"closed"}

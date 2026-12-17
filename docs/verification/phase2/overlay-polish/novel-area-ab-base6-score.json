@@ -1,0 +1,72 @@
+{
+  "part": "novel-area",
+  "display": 305,
+  "profile": "debug",
+  "game": [
+    82,
+    75,
+    1116,
+    673
+  ],
+  "loadavg": "44.19 43.61 43.70 38/12318 3490285",
+  "pass": false,
+  "checks": [
+    {
+      "check": "game_window_found",
+      "pass": true
+    },
+    {
+      "check": "capture_started",
+      "pass": true
+    },
+    {
+      "check": "area_set_in_place",
+      "pass": true
+    },
+    {
+      "check": "game_ran_through",
+      "pass": true
+    },
+    {
+      "check": "overlay_never_got_a_key",
+      "pass": true
+    },
+    {
+      "check": "score_checks",
+      "pass": false
+    }
+  ],
+  "score": {
+    "blocks_on_text": 36,
+    "blocks_seen": 36,
+    "checks": {
+      "blocks_land_on_the_text": true,
+      "cer_of_read_lines_le_0.02": true,
+      "lines_shown": true,
+      "no_partial_reads": false,
+      "read_90pct_of_lines": true
+    },
+    "kinds": [
+      "dialogue"
+    ],
+    "lines_read": 12,
+    "lines_shown": 12,
+    "mode": "area",
+    "panel_on_game": [
+      0,
+      0
+    ],
+    "partial_reads": [
+      "「湊くん、遅いよ!",
+      "「『光が三度またたいたら、迎えに行く』……"
+    ],
+    "pass": false,
+    "reads": 14,
+    "speakers": 8,
+    "speakers_read": 0,
+    "status_samples": 53,
+    "total_cer_of_read_lines": 0.0,
+    "translated_once": 0,
+    "unmatched_reads": []
+  }
+}

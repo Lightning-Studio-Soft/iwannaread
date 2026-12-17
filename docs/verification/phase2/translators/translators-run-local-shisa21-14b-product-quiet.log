@@ -1,0 +1,5 @@
+# 2026-10-18T17:04:00-04:00 load: 55.30 46.46 55.53 model: shisa21-14b gguf: .cache/models/mradermacher__shisa-v2.1-unphi4-14b-GGUF/shisa-v2.1-unphi4-14b.Q4_K_M.gguf server args: none
+# gtt_used before load: 13346312192, after load: 24121688064 (delta 10276 MiB)
+# sampling: temperature 0.1 + {"top_k":40,"top_p":0.95,"min_p":0.05,"repeat_penalty":1.1,"seed":42}; prompt: docs/verification/phase2/translators/translators-product-system-prompt.txt; clean: strict
+100 lines, 0 errors; TTFT p50 302.0 ms, p95 731.3 ms (min 159.5, max 977.1)
+# end 2026-10-18T17:06:01-04:00 load: 53.46 48.55 55.19

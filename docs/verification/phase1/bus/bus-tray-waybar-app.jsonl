@@ -1,0 +1,7 @@
+{"event":"ready","t_ns":110379217880665}
+{"action":"Activate","event":"action","t_ns":110381299936777}
+{"action":"Arrange","event":"action","t_ns":110383636429707}
+{"action":"Settings","event":"action","t_ns":110386067676078}
+{"action":"Pause { paused: true }","event":"action","t_ns":110388493672575}
+{"action":"Quit","event":"action","t_ns":110392841108011}
+{"event":"done"}

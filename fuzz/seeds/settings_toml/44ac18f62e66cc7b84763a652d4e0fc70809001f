@@ -1,0 +1,11 @@
+vers = 2
+targ= "en"
+mododesize = 23#0
+bange = "Alt+Shift+A"
+
+[engine]
+kind = "local"
+model0= "sugoi-14b-uual-novel"
+settle_ms = 150
+rs = 150
+redn = true

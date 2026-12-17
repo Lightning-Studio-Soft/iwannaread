@@ -1,0 +1,52 @@
+Received disconnect from 10.0.2.2 port 38920:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 38920
+No default firefox profile found
+Started app-<old-app-id>@6647d7e4b59c48d39ca56c20b20d7071.service - iwannaread - Screen Translator.
+Started app-flatpak-<old-app-id>-2302106262.scope.
+2026-10-10T01:57:13.447554Z  INFO iwannaread::shell: tray item registered
+2026-10-10T01:57:13.450217Z  INFO iwannaread::overlay: control socket listening path=/run/user/1000/app/<old-app-id>/iwannaread.sock
+2026-10-10T01:57:13.452629Z  INFO iwannaread::shell: hotkeys provider="portal-global-shortcuts" reason=org.freedesktop.portal.GlobalShortcuts version 2 is available
+2026-10-10T01:57:13.453685Z  WARN zbus::proxy: Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/request/1_429/ashpd_ZXhHiMr3Nt”. Property change streams will not produce values.
+2026-10-10T01:57:13.453843Z  WARN zbus::proxy: Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/session/1_429/ashpd_3Uk1iEbGSP”. Property change streams will not produce values.
+2026-10-10T01:57:13.462569Z  WARN zbus::proxy: Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/request/1_429/ashpd_42e8iATT8G”. Property change streams will not produce values.
+2026-10-10T01:57:13.466986Z  INFO iwannaread::shell: hotkey id=toggle-arrange how=Alt+Shift+A
+2026-10-10T01:57:13.467008Z  INFO iwannaread::shell: hotkey id=snapshot how=Alt+Shift+S
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+2026-10-10T01:57:13.623594Z  WARN wgpu_hal::gles::egl: Re-initializing Gles context due to Wayland window
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: egl: failed to create dri2 screen
+Received disconnect from 10.0.2.2 port 38936:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 38936
+Received disconnect from 10.0.2.2 port 38952:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 38952
+Received disconnect from 10.0.2.2 port 38958:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 38958
+Received disconnect from 10.0.2.2 port 56610:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 56610
+Received disconnect from 10.0.2.2 port 56626:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 56626

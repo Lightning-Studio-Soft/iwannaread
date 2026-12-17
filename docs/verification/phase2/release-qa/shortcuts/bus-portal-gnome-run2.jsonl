@@ -1,0 +1,4 @@
+{"event":"detected","provider":"portal-global-shortcuts","reason":"org.freedesktop.portal.GlobalShortcuts version 1 is available","rung":"Portal","t_ns":537804537084248}
+{"event":"bound","ms":15,"shortcuts":[["toggle-arrange","Press <Control><Alt>y"],["reread","Press <Shift><Control><Alt>r"],["next-line","Press <Shift><Control><Alt>k"]],"since_start_ms":19,"t_ns":537804552840323}
+{"event":"activated","id":"reread","t_ns":537804865202567}
+{"activations":1,"event":"done"}

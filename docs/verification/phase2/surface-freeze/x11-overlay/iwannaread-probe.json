@@ -1,0 +1,27 @@
+{
+  "backend": "x11",
+  "blur": null,
+  "gpu": {
+    "nvidia": false,
+    "overlay_backend": "default",
+    "user_backend": null
+  },
+  "implemented": true,
+  "layer_shell_version": null,
+  "ocr": {
+    "gpu": false,
+    "why": "this ONNX Runtime has no WebGPU provider"
+  },
+  "reason": "X11 session",
+  "surface": {
+    "available": true,
+    "capture_exclusion": "not-excluded",
+    "input_region": "exact",
+    "needs_compositing_manager": true,
+    "reserved_areas": "may-be-avoided",
+    "sheet": "on-overlay-layer",
+    "stacking": "best-effort"
+  },
+  "wayland_display": null,
+  "x11_display": ":270"
+}

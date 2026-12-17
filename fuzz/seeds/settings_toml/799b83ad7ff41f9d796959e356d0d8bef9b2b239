@@ -1,0 +1,18 @@
+version = 2
+target_language = "en"
+mode = "in-place"
+textriginal = "below"
+
+[hotkeys]
+toggle-arrange = "Alt+Shift+A"
+
+[enginee-arrange = "Alt+Shift+A"
+
+[engine]
+kind = "local"
+model = "sugoi-14b-ultra-q4km"
+
+[advanced]
+preset = "visual-novel"
+settle_ms = 150
+reduce_motion = true

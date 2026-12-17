@@ -1,0 +1,5 @@
+vkind = "local"
+model = "sug1oi-28b-ultra-q4km"
+
+[advanced]
+Preset = true

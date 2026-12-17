@@ -1,0 +1,191 @@
+== scripts/e2e/capture-window.sh cosmic 180 /home/user/dev/iwannaread/.claude/worktrees/agent-ad82da74eb950be64/docs/verification/phase1/capture (2026-10-08T22:54:55-04:00, loadavg 12.75 10.01 10.61)
+globals: {"compositor":"cosmic","ext_window_capture_available":true,"geometry_order":["fullscreen","cosmic-toplevel-info","image-search"]}
+frame geometry: {"age_ms":0.483,"content":[240.0,136.0,800.0,496.0],"fullscreen":false,"logical":[240.0,136.0,800.0,496.0],"output":"WINIT-0","provider":"cosmic-toplevel-info","scale":[1.0,1.0]}; NCC in screenshot: {"h":496,"ms":{"n":5,"p50":229.296},"ncc":0.9972630739212036,"ncc_coarse":0.9994940161705017,"w":800,"x":240,"y":136}
+PASS a_frame_found_in_screenshot
+PASS a_geometry_matches_screenshot
+PASS a_source_is_window
+overlay panel: 280,483,720,124
+PASS a_overlay_visible_on_screen
+PASS a_overlay_visible_in_output_capture
+PASS a_overlay_absent_from_every_window_frame
+PASS a_idle_game_gives_idle_frames_only
+PASS a_output_capture_upright
+PASS a_isolation_audit
+anim max-fps 60: {"frames":149,"frames_with_damage":149,"damaged_fps":30.28,"damage_misses":0,"ticks_logged_while_capturing":147,"distinct_ticks_seen":149,"tick_to_delivered_ms":{"max":95.435,"n":149,"p50":12.712,"p95":19.727},"present_to_delivered_ms":{"max":2.477,"n":148,"p50":0.989,"p95":1.851}}
+anim max-fps 15: {"frames":75,"frames_with_damage":75,"damaged_fps":15.17,"damage_misses":0,"ticks_logged_while_capturing":147,"distinct_ticks_seen":75,"tick_to_delivered_ms":{"max":122.591,"n":75,"p50":29.207,"p95":33.678},"present_to_delivered_ms":{"max":3.037,"n":74,"p50":0.936,"p95":2.465}}
+PASS b_damage_covers_every_change
+PASS b_ticks_decoded
+PASS b_frame_rate_follows_the_game
+PASS b_rate_cap_holds
+PASS c_fullscreen_frame_is_output_sized
+PASS c_geometry_says_fullscreen_at_output
+PASS c_overlay_visible_on_screen
+PASS c_overlay_absent_from_fullscreen_window_frames
+cosmic: ALL PASS
+== scripts/e2e/capture-window.sh sway 181 /home/user/dev/iwannaread/.claude/worktrees/agent-ad82da74eb950be64/docs/verification/phase1/capture (2026-10-08T22:55:32-04:00, loadavg 8.35 9.23 10.32)
+globals: {"compositor":"sway","ext_window_capture_available":true,"geometry_order":["fullscreen","sway-ipc","image-search"]}
+frame geometry: {"age_ms":1.018,"content":[2.0,25.0,1276.0,773.0],"fullscreen":false,"logical":[2.0,25.0,1276.0,773.0],"output":"HEADLESS-1","provider":"sway-ipc","scale":[1.0,1.0]}; NCC in screenshot: {"h":773,"ms":{"n":5,"p50":241.578},"ncc":0.9999999403953552,"ncc_coarse":0.9962728023529053,"w":1276,"x":2,"y":25}
+PASS a_frame_found_in_screenshot
+PASS a_geometry_matches_screenshot
+PASS a_source_is_window
+overlay panel: 65,566,1148,193
+PASS a_overlay_visible_on_screen
+PASS a_overlay_visible_in_output_capture
+PASS a_overlay_absent_from_every_window_frame
+PASS a_idle_game_gives_idle_frames_only
+PASS a_output_capture_upright
+PASS a_isolation_audit
+anim max-fps 60: {"frames":151,"frames_with_damage":151,"damaged_fps":30.1,"damage_misses":0,"ticks_logged_while_capturing":150,"distinct_ticks_seen":151,"tick_to_delivered_ms":{"max":20.655,"n":151,"p50":3.444,"p95":4.817},"present_to_delivered_ms":{"max":3.792,"n":150,"p50":1.791,"p95":3.232}}
+anim max-fps 15: {"frames":75,"frames_with_damage":75,"damaged_fps":14.98,"damage_misses":0,"ticks_logged_while_capturing":149,"distinct_ticks_seen":75,"tick_to_delivered_ms":{"max":36.497,"n":75,"p50":32.07,"p95":35.56},"present_to_delivered_ms":{"max":5.046,"n":74,"p50":2.021,"p95":2.854}}
+PASS b_damage_covers_every_change
+PASS b_ticks_decoded
+PASS b_frame_rate_follows_the_game
+PASS b_rate_cap_holds
+PASS c_fullscreen_frame_is_output_sized
+PASS c_geometry_says_fullscreen_at_output
+PASS c_overlay_visible_on_screen
+PASS c_overlay_absent_from_fullscreen_window_frames
+sway: ALL PASS
+== scripts/e2e/capture-window.sh hyprland 182 /home/user/dev/iwannaread/.claude/worktrees/agent-ad82da74eb950be64/docs/verification/phase1/capture (2026-10-08T22:56:07-04:00, loadavg 5.59 8.45 10.02)
+globals: {"compositor":"hyprland","ext_window_capture_available":true,"geometry_order":["fullscreen","hyprctl","image-search"]}
+frame geometry: {"age_ms":1.073,"content":[2.0,2.0,1276.0,796.0],"fullscreen":false,"logical":[2.0,2.0,1276.0,796.0],"output":"WAYLAND-1","provider":"hyprctl","scale":[1.0,1.0]}; NCC in screenshot: {"h":796,"ms":{"n":5,"p50":242.988},"ncc":1.0,"ncc_coarse":0.9867071509361267,"w":1276,"x":2,"y":2}
+PASS a_frame_found_in_screenshot
+PASS a_geometry_matches_screenshot
+PASS a_source_is_window
+overlay panel: 65,559,1148,199
+PASS a_overlay_visible_on_screen
+PASS a_overlay_visible_in_output_capture
+PASS a_overlay_absent_from_every_window_frame
+PASS a_idle_game_gives_idle_frames_only
+PASS a_output_capture_upright
+PASS a_isolation_audit
+anim max-fps 60: {"frames":150,"frames_with_damage":150,"damaged_fps":29.96,"damage_misses":0,"ticks_logged_while_capturing":150,"distinct_ticks_seen":150,"tick_to_delivered_ms":{"max":44.812,"n":149,"p50":4.692,"p95":5.979},"present_to_delivered_ms":{"max":4.654,"n":149,"p50":2.698,"p95":3.91}}
+anim max-fps 15: {"frames":75,"frames_with_damage":75,"damaged_fps":14.91,"damage_misses":0,"ticks_logged_while_capturing":149,"distinct_ticks_seen":75,"tick_to_delivered_ms":{"max":39.144,"n":75,"p50":3.619,"p95":4.813},"present_to_delivered_ms":{"max":4.251,"n":74,"p50":1.891,"p95":2.586}}
+PASS b_damage_covers_every_change
+PASS b_ticks_decoded
+PASS b_frame_rate_follows_the_game
+PASS b_rate_cap_holds
+PASS c_fullscreen_frame_is_output_sized
+PASS c_geometry_says_fullscreen_at_output
+PASS c_overlay_visible_on_screen
+PASS c_overlay_absent_from_fullscreen_window_frames
+hyprland: ALL PASS
+== scripts/e2e/capture-portal.sh 183 /home/user/dev/iwannaread/.claude/worktrees/agent-ad82da74eb950be64/docs/verification/phase1/capture (2026-10-08T22:56:46-04:00, loadavg 4.82 7.86 9.75)
+picker at [271,13,738x774]; clicking the game card at 640,517
+run1: {"frames":184,"frames_with_damage":184,"damaged_fps":30.65,"damage_misses":0,"source_kind":"window","excludes_overlays":true,"tick_to_delivered_ms":{"max":35.203,"n":184,"p50":2.73,"p95":6.475},"start_ms":2743.075,"error":null}
+PASS run1_picker_shown
+PASS run1_token_issued_and_saved
+PASS run1_window_source
+PASS run1_frames_delivered
+PASS run1_damage_meta_present
+PASS run1_damage_covers_every_change
+PASS run1_ticks_decoded
+run1 locate: {"h":536,"ms":{"n":5,"p50":223.587},"ncc":0.9891577959060669,"ncc_coarse":0.9537120461463928,"w":800,"x":240,"y":132}; geometry: {"age_ms":98.028,"content":[240.0,168.0,800.0,500.0],"fullscreen":false,"logical":[240.0,132.0,800.0,536.0],"output":"Virtual-0","provider":"kwin-script","scale":[1.0,1.0]}
+PASS run1_geometry_matches_screenshot
+overlay panel: 280,518,720,125
+run2: {"frames":151,"damaged_fps":30.13,"ref_diff_max":0,"start_ms":70.63,"error":null,"token_offered":true,"token_returned":true}
+PASS run2_no_picker
+PASS run2_start_answered_without_input
+PASS run2_screen_unchanged_by_start
+PASS run2_token_offered_and_renewed
+PASS run2_frames_delivered
+PASS run2_overlay_visible_on_screen
+PASS run2_overlay_absent_from_every_window_frame
+PASS run2_isolation_audit
+kde portal: ALL PASS
+== scripts/e2e/capture-geometry.sh cosmic 184 /home/user/dev/iwannaread/.claude/worktrees/agent-ad82da74eb950be64/docs/verification/phase1/capture (2026-10-08T22:57:22-04:00, loadavg 4.50 7.41 9.53)
+chain: {"compositor":"cosmic","order":["fullscreen","xwayland","cosmic-toplevel-info","image-search"]}
+PASS 00-negative-control-is-rejected
+PASS 01-fullscreen-wl-auto
+xwayland: {"found":true,"extra":{"root":[1280,800],"satellite":false,"wm_name":"Smithay X WM"}}
+PASS 02-xwayland
+PASS 03-auto-x11
+PASS 04-ipc-x11
+PASS 05-ipc-wl
+PASS 06-auto-wl
+PASS 07-follow-wl
+PASS 08-image-search
+cosmic geometry: ALL PASS
+== scripts/e2e/capture-geometry.sh sway 185 /home/user/dev/iwannaread/.claude/worktrees/agent-ad82da74eb950be64/docs/verification/phase1/capture (2026-10-08T22:57:48-04:00, loadavg 7.22 7.77 9.59)
+chain: {"compositor":"sway","order":["fullscreen","xwayland","sway-ipc","image-search"]}
+PASS 00-negative-control-is-rejected
+PASS 01-fullscreen-wl-auto
+xwayland: {"found":true,"extra":{"root":[1280,800],"satellite":false,"wm_name":"wlroots wm"}}
+PASS 02-xwayland
+PASS 03-auto-x11
+PASS 04-ipc-x11
+PASS 05-ipc-wl
+PASS 06-auto-wl
+PASS 07-follow-wl
+PASS 08-image-search
+sway geometry: ALL PASS
+== scripts/e2e/capture-geometry.sh kwin 186 /home/user/dev/iwannaread/.claude/worktrees/agent-ad82da74eb950be64/docs/verification/phase1/capture (2026-10-08T22:58:10-04:00, loadavg 9.39 8.24 9.70)
+chain: {"compositor":"kwin","order":["fullscreen","xwayland","kwin-script","image-search"]}
+PASS 00-negative-control-is-rejected
+PASS 01-fullscreen-wl-auto
+xwayland: {"found":true,"extra":{"root":[1280,800],"satellite":false,"wm_name":"KWin"}}
+PASS 02-xwayland
+PASS 03-auto-x11
+PASS 04-ipc-x11
+PASS 05-ipc-wl
+PASS 06-auto-wl
+PASS 07-follow-wl
+PASS 08-image-search
+kwin geometry: ALL PASS
+== scripts/e2e/capture-geometry.sh niri 187 /home/user/dev/iwannaread/.claude/worktrees/agent-ad82da74eb950be64/docs/verification/phase1/capture (2026-10-08T22:58:38-04:00, loadavg 8.62 8.17 9.64)
+chain: {"compositor":"niri","order":["fullscreen","xwayland","niri-ipc","image-search"]}
+PASS 00-negative-control-is-rejected
+PASS 01-fullscreen-wl-auto
+xwayland: {"found":false,"extra":{"root":[1280,800],"satellite":true,"wm_name":"xwayland-satellite"}}
+PASS 02-xwayland-refuses-satellite
+PASS 03-auto-x11-tiled-niri-unknown
+PASS 04-ipc-x11
+PASS 05-ipc-wl-tiled-is-unknown
+PASS 05-ipc-wl
+PASS 06-auto-wl
+PASS 07-follow-wl
+PASS 08-image-search
+PASS 09-auto-tiled-niri-image-search
+niri geometry: ALL PASS
+== scripts/e2e/capture-geometry.sh hyprland 188 /home/user/dev/iwannaread/.claude/worktrees/agent-ad82da74eb950be64/docs/verification/phase1/capture (2026-10-08T22:59:05-04:00, loadavg 11.21 8.79 9.79)
+chain: {"compositor":"hyprland","order":["fullscreen","xwayland","hyprctl","image-search"]}
+PASS 00-negative-control-is-rejected
+PASS 01-fullscreen-wl-auto
+xwayland: {"found":true,"extra":{"root":[1280,800],"satellite":false,"wm_name":"Hyprland :D"}}
+PASS 02-xwayland
+PASS 03-auto-x11
+PASS 04-ipc-x11
+PASS 05-ipc-wl
+PASS 06-auto-wl
+PASS 07-follow-wl
+PASS 08-image-search
+hyprland geometry: ALL PASS
+== scripts/e2e/capture-niri-portal.sh 189 /home/user/dev/iwannaread/.claude/worktrees/agent-ad82da74eb950be64/docs/verification/phase1/capture (2026-10-08T22:59:33-04:00, loadavg 13.01 9.46 9.99)
+{
+  "desktop": "niri",
+  "pass": false,
+  "frames": 0,
+  "mutter_screencast_on_bus": true,
+  "niri_record_window_requested": true,
+  "niri_error": null,
+  "client_error": "",
+  "note": "nested niri on Xvfb has no GBM device, so it cannot allocate screencast buffers; untestable in this harness"
+}
+window: cosmic true sway true hyprland true
+portal: kde true
+geometry: cosmic true sway true kwin true niri true hyprland true
+== scripts/e2e/capture-niri-portal.sh 189 /home/user/dev/iwannaread/.claude/worktrees/agent-ad82da74eb950be64/docs/verification/phase1/capture (2026-10-08T23:01:32-04:00, loadavg 7.68 8.51 9.57)
+picker label widths: row 337: 79 px, row 392: 161 px; the game is the row at y=337
+{
+  "desktop": "niri",
+  "pass": false,
+  "frames": 0,
+  "mutter_screencast_on_bus": true,
+  "niri_record_window_requested": true,
+  "niri_error": "2026-10-09T03:01:51.381132Z  WARN StartCast: niri::screencasting: error starting screencast: no GBM device available session_id=1 stream_id=1",
+  "client_error": "the capture source went away: the portal closed the session before Start answered (the backend failed)",
+  "note": "nested niri on Xvfb has no GBM device, so it cannot allocate screencast buffers; untestable in this harness"
+}
+window: cosmic true sway true hyprland true
+portal: kde true
+geometry: cosmic true sway true kwin true niri true hyprland true

@@ -1,0 +1,52 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/modelz,
+# `iwr-models fetchbdbb85c5fc1a86f8a557d5487945285648c0" },
+  { path = "preprocessor_config.json", size = 351, sha256 = "445c77049d082004aa07593344d5e1f521f1198228bf586196f70ce7ae021414" },
+]
+
+[[model]]
+id = "manga-ocr-base-tokenizer"
+repo = "kha-white/manga-ocr-base"
+revision = "aa0604bd10b0d446cbf622e29c3e084914df9741"
+license = "Apache-2.0"
+commercial_use = true
+default_download = false
+purpose = "tokenizer"
+description = "Tokenizer files for manga-ocr; the# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id.onnx", size = 12872961, sha256 = "2c2a83a23bc3b7e6c63962175f507ecc6c5e85cc174f17bdec37d9bbd0bf895a" },
+]
+
+[[model]]
+id = "manga-ocr-base-onnx"
+repo = "onnx-communidocs/spikes/S2-local-ocr.md (OCR models), docs/spikes/S3-time-to-
+# first-tok ONNX export ships none."
+files = [
+  { path = """cab.tx6 = "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747aen.md (Sugoi-14B), and the Hugging Face API at each revision
+# (`iwr-models check-remote` re-checks sizes, hashes and licences).
+
+schema = 1
+
+[d# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-255, and only then moves it into
+# the platform data directory. The app embeds t9f259593" },
+]
+
+[[model]]
+id = "ppocrv6-small-re\"
+repo = "PaddlePaddle/PP-OCRv6_small_rec_onnx"
+revision = " <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# the platform data directory. Th4" },
+]
+
+[[model]]
+id = %"l-re\"
+repo = "PaddlePaddle/PP-OCRv6_smamanga-his file at build time.
+#
+# Rules (enforced ocr-base-tokenizby 

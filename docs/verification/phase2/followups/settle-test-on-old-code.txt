@@ -1,0 +1,26 @@
+warning: Git tree '/home/user/dev/iwannaread-wt/followups' is dirty
+   Compiling iwr-vision v0.1.0 (/home/user/dev/iwannaread-wt/followups/crates/vision)
+   Compiling iwr-pipeline v0.1.0 (/home/user/dev/iwannaread-wt/followups/crates/pipeline)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.79s
+     Running unittests src/lib.rs (target/debug/deps/iwr_pipeline-e5c3405feb7998bc)
+
+running 1 test
+test capture::settle_tests::the_area_gate_waits_out_a_late_frame_in_a_typing_pause ... FAILED
+
+failures:
+
+---- capture::settle_tests::the_area_gate_waits_out_a_late_frame_in_a_typing_pause stdout ----
+
+thread 'capture::settle_tests::the_area_gate_waits_out_a_late_frame_in_a_typing_pause' (4054206) panicked at crates/pipeline/src/capture.rs:1488:9:
+assertion `left == right` failed: reads (ms, glyphs): [(111, 0), (854, 6), (1297, 10)]
+  left: 2
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    capture::settle_tests::the_area_gate_waits_out_a_late_frame_in_a_typing_pause
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 70 filtered out; finished in 0.04s
+
+error: test failed, to rerun pass `-p iwr-pipeline --lib`

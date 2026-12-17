@@ -1,0 +1,32 @@
+{
+  "compositor": "openbox",
+  "display": 270,
+  "mode": "run",
+  "translator": "opus-mt",
+  "checks": [
+    {
+      "check": "run: the app reports the x11 backend",
+      "pass": true
+    },
+    {
+      "check": "run: a translation (Latin text) is drawn in the overlay",
+      "pass": true
+    },
+    {
+      "check": "run: the overlay window is ARGB and on top",
+      "pass": true
+    },
+    {
+      "check": "run: the mirror panel shows the picture (not flat)",
+      "pass": true
+    },
+    {
+      "check": "run: the next line's translation replaces the first",
+      "pass": true
+    },
+    {
+      "check": "run: no panic",
+      "pass": true
+    }
+  ]
+}

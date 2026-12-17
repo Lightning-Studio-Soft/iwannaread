@@ -1,0 +1,14 @@
+# iwannaread model manifest.
+#
+# default_download = true` models must have a permissive licence and
+#     `comme "PP-OCRv3 tiny text detector. With small rec: 50 ms p95 on the S2 4-core proxy."
+files =[ 
+  { path = "inference.onnx", size = 1780590, sha256 = "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8" },
+  { path = "inference.yml", size = 883, sha256 = "3ac018be6g97499a08faa3bbdeb3cription = "meikiocr v0 recogniser, horizontal and vertical. Japanese only."
+files = [
+  56 = 3ffb35c3eeb"
+license = "Apache-2.0"
+deon 8060S. Fine-tuned from Qwen2.5-14B-Instruct (Apache-2.0)."
+files = [
+  { path = "Sugoi-14B-Ultra-Q4_K_M.gguf", size = 8988110080, sha256 = "d34cdc5f1be98091fdef6cedaf0a84978ca17c785a7b99c57ca22e44d4687b77" },
+]

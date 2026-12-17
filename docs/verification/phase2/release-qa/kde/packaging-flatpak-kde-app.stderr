@@ -1,0 +1,44 @@
+[2m2026-12-04T23:23:21.816234Z[0m [32m INFO[0m [2miwannaread[0m[2m:[0m graphics [3mgpu[0m[2m=[0m{"nvidia":false,"overlay_backend":"default","user_backend":null}
+[2m2026-12-04T23:23:21.819360Z[0m [32m INFO[0m [2miwannaread[0m[2m:[0m graphics [3mgpu[0m[2m=[0m{"nvidia":false,"overlay_backend":"default","user_backend":null}
+iwannaread: downloading ppocrv6-tiny-det, ppocrv6-small-rec, opus-mt-ja-en (134.2 MB) into /home/user/dev/iwannaread-wt/release-qa/.cache/sessions/e2e-packaging-kde-300/home/.var/app/<old-app-id>/data/iwannaread/models
+[2m2026-12-04T23:23:21.832121Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/run/user/1000/app/<old-app-id>/iwannaread.sock
+[2m2026-12-04T23:23:21.991472Z[0m [33m WARN[0m [2mwgpu_hal::gles::egl[0m[2m:[0m Re-initializing Gles context due to Wayland window
+[2m2026-12-04T23:23:22.157750Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+iwannaread: [ppocrv6-tiny-det 1/2] inference.onnx: 1.8 MB of 1.8 MB (100%)
+iwannaread: [ppocrv6-tiny-det 1/2] inference.onnx: verified and installed
+[2m2026-12-04T23:23:22.249579Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+iwannaread: [ppocrv6-tiny-det 2/2] inference.yml: 0.0 MB of 0.0 MB (100%)
+iwannaread: [ppocrv6-tiny-det 2/2] inference.yml: verified and installed
+iwannaread: [ppocrv6-small-rec 1/2] inference.onnx: 21.2 MB of 21.2 MB (100%)
+iwannaread: [ppocrv6-small-rec 1/2] inference.onnx: verified and installed
+iwannaread: [ppocrv6-small-rec 2/2] inference.yml: 0.2 MB of 0.2 MB (100%)
+iwannaread: [ppocrv6-small-rec 2/2] inference.yml: verified and installed
+iwannaread: [opus-mt-ja-en 1/5] config.json: 0.0 MB of 0.0 MB (100%)
+iwannaread: [opus-mt-ja-en 1/5] config.json: verified and installed
+iwannaread: [opus-mt-ja-en 2/5] vocab.json: 1.6 MB of 1.6 MB (100%)
+iwannaread: [opus-mt-ja-en 2/5] vocab.json: verified and installed
+iwannaread: [opus-mt-ja-en 3/5] source.spm: 0.8 MB of 0.8 MB (100%)
+iwannaread: [opus-mt-ja-en 3/5] source.spm: verified and installed
+iwannaread: [opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: 37.0 MB of 50.7 MB (72%)
+iwannaread: [opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: 50.7 MB of 50.7 MB (100%)
+iwannaread: [opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: verified and installed
+iwannaread: [opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: 38.9 MB of 58.0 MB (67%)
+iwannaread: [opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: 58.0 MB of 58.0 MB (100%)
+iwannaread: [opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: verified and installed
+iwannaread: 3 model(s) installed in 4.3 s
+[2m2026-12-04T23:23:26.242460Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m OCR device [3mreport[0m[2m=[0m{"adapter":"AMD Radeon 8060S Graphics (RADV STRIX_HALO) (radv)","gpu":true}
+[2m2026-12-04T23:23:26.245280Z[0m [33m WARN[0m [2mzbus::proxy[0m[2m:[0m Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/session/1_40/ashpd_mwoCCmdmgm”. Property change streams will not produce values.
+[2m2026-12-04T23:23:26.245349Z[0m [33m WARN[0m [2mzbus::proxy[0m[2m:[0m Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/request/1_40/ashpd_aGlD7UFRyt”. Property change streams will not produce values.
+[2m2026-12-04T23:23:26.258438Z[0m [32m INFO[0m [2miwannaread::shell[0m[2m:[0m no tray on this desktop [3me[0m[2m=[0mtray item could not start: failed to register to the StatusNotifierWatcher: org.freedesktop.DBus.Error.ServiceUnknown: The name org.kde.StatusNotifierWatcher was not provided by any .service files
+[2m2026-12-04T23:23:26.258858Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/run/user/1000/app/<old-app-id>/iwannaread.sock
+[2m2026-12-04T23:23:26.283220Z[0m [33m WARN[0m [2mzbus::proxy[0m[2m:[0m Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/request/1_40/ashpd_cs6ABXfHx5”. Property change streams will not produce values.
+[2m2026-12-04T23:23:26.284669Z[0m [33m WARN[0m [2mzbus::proxy[0m[2m:[0m Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/request/1_40/ashpd_nGmDz9dMub”. Property change streams will not produce values.
+Warning: maxDynamicUniformBuffersPerPipelineLayout artificially reduced from 507904 to 16 to fit dynamic offset allocation limit.
+Warning: maxDynamicStorageBuffersPerPipelineLayout artificially reduced from 507904 to 16 to fit dynamic offset allocation limit.
+Warning: maxDynamicUniformBuffersPerPipelineLayout artificially reduced from 507904 to 16 to fit dynamic offset allocation limit.
+Warning: maxDynamicStorageBuffersPerPipelineLayout artificially reduced from 507904 to 16 to fit dynamic offset allocation limit.
+[2m2026-12-04T23:23:26.355979Z[0m [33m WARN[0m [2mort::logging[0m[2m:[0m Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.
+[2m2026-12-04T23:23:26.424899Z[0m [33m WARN[0m [2mwgpu_hal::gles::egl[0m[2m:[0m Re-initializing Gles context due to Wayland window
+[2m2026-12-04T23:23:29.237454Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-12-04T23:23:29.241883Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-12-04T23:23:29.241912Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur

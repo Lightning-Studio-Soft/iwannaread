@@ -1,0 +1,9 @@
+{
+  "about": "Smoke budgets for scripts/e2e/latency.sh (p95 per span, ms, iwr-novel through `iwannaread run --translator opus-mt` pinned to CPUs 0-3). About 3x the worst p95 of the 2026-12-04 runs at load averages 19-27, so they catch a gross regression (an order of magnitude) and not this shared machine's load. Not a latency target: docs/phase2/quality.md \"Latency\".",
+  "capture.frame": {"p95_ms": 5},
+  "preprocess": {"p95_ms": 10},
+  "ocr.detect": {"p95_ms": 300},
+  "ocr.recognize": {"p95_ms": 400},
+  "translate": {"p95_ms": 1500},
+  "overlay.layout": {"p95_ms": 10}
+}

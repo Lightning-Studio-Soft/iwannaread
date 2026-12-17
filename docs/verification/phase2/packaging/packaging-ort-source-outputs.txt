@@ -1,0 +1,17 @@
+# sha256 of each model output, source build vs upstream prebuilt (compare.sh)
+2ddbceb3eb701fcd990376d550323530d9a8cc992003778d4b75aa10cd6f0bbb  ./det-medium.source.bin
+2ddbceb3eb701fcd990376d550323530d9a8cc992003778d4b75aa10cd6f0bbb  ./det-medium.upstream.bin
+4ffde37a7f5547a5f8f7866837f6f5aaf9b0d985eabf19592fb4122042d4e9c3  ./det-small.source.bin
+4ffde37a7f5547a5f8f7866837f6f5aaf9b0d985eabf19592fb4122042d4e9c3  ./det-small.upstream.bin
+469dd3be913e4663c8ece52c23116437a7cadcbb7925edea99b2e6fc7af0057b  ./opus-enc-fp32.source.bin
+469dd3be913e4663c8ece52c23116437a7cadcbb7925edea99b2e6fc7af0057b  ./opus-enc-fp32.upstream.bin
+ae691be38e124fc633736cf6f60131848c77670b0819d3b0e11f8f4bc1d0a0a4  ./opus-enc-int8.source.bin
+ae691be38e124fc633736cf6f60131848c77670b0819d3b0e11f8f4bc1d0a0a4  ./opus-enc-int8.upstream.bin
+1c6617d640fa50a899b58e81a1a9d3145653ccd788ed25fe0b0285ea1f7b1b3b  ./rec-small.source.bin
+1c6617d640fa50a899b58e81a1a9d3145653ccd788ed25fe0b0285ea1f7b1b3b  ./rec-small.upstream.bin
+
+det-medium: identical
+det-small: identical
+opus-enc-fp32: identical
+opus-enc-int8: identical
+rec-small: identical

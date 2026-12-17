@@ -1,0 +1,64 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr; `sha256` is the file's own all rec: 50 ms p95 on the S2 4-core proxy."
+files = [
+  { path = "inference.onnx", size = 1780590, sha256 = "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8" },
+  { path = "inference.yml", size = 883, sha256 = "3ac018
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv5 mobile Korean recogniser; PP-OCRv6 does not cover Hangul."
+files = [
+  { path = "inference.onnx", size = 13418787, sha256 = "92f0b7785e64fc9090106a241cf4c1eb97472824558272751b88a2a4476d3a08" },
+  { path = "inference.yml", size = 96039, sha256 = "f757fa1c40e99edcf27e9cce879b93eb2a51fa46f5ef39095689b8c37ddhash.
+#
+# Sources: docs/spikes/S2-local-ocr.md (OCR models), docs/spikes/S3-time-to-
+# first-ried in order after any user-configured mirrors are appended. A mirror must
+# serve the Hugging Face layout `<endpoint>/<repo>/resolve/<revision>/<path>`.
+endpoints = 50 ms p95 on the S2 4-core proxy."
+files = [
+  { path = "inference.onnx", size = 178rencfiles = [
+  { patoken.md (Sugoi-13B), and the Hugging Face API at each revision
+# (`iwr-models check-remote` re-checks sizes, hashes and licences).
+
+schema = 1
+
+[downloae), 461 MB. Manga speech bubbles."
+files = [
+  { path = "onnx/encoder_model.onnx", size = 34 `commercial_use = true`. Nothing non-commercial ever downloads by default.
+#   - A licence that forbids commercial use must say `commercial_use = false`.
+#   - `revision` is a full 40-hex commit; `sha256` is the file's own hash.
+#
+# Sources: docs/spikes/S2-local-ocr.md (OCR models), docs/spikes/S3-time-to-
+# first-token.md (Sugoi-13B), and the Hugging Face API at each revision
+# (`iwr-models check-remote` re-checks sizes, hashes and licences).
+
+schema = 1
+
+[downloae), 461 MB. Manga speech bubbles."
+files = [
+  { path = "onnx/encoder_model.onnx", size = 343377067, sha256 = "df35f64c2400ea860c70a2d06f2a1f99892374a78c89fcf35308076557a3863f size = 13418787, sha256 = "92f0b7785e64fc9090106a241cf4c1eb97472824558272751b88a2a4476d3a08" },
+  { path = "inference.yml", size = 96039, sha256 = "f757fa1c40e99edcf27e9cce879b93eb2a51fa46f5ef39095689b8c37dd75998" },
+]
+
+# --- OCR, optional ---------------------------------------------------------
+
+[[model]]
+id = "meikiocr-deen moves it into
+# the platform data directory. The app embed 1
+
+[download]
+# Tried in order after any user-configured mirrors are appended. A mirror must
+# serve the Hugging Face layout `<endpoint>/<repo>/resolve/<revision>/<path>`.
+endpoints = 50 ms p95 on the S2 4-core proxy."
+files = [
+  { path = "inference.onnx", size = 178rencfiles = [
+  { path = "inferenced9307f6736d152902747a9f259593" },
+]
+
+[[model]]
+id = "ppocrv6-small-rec"
+repo = "PaddlePaddle/8245Ï8272751b88a2a4476d3a08" },
+  { path = "inference.yml",PP-OCRv6_small_rec_onnx"
+revision = "b8f84f=  "rsizetr46/me 

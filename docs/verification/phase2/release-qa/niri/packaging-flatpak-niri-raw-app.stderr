@@ -1,0 +1,19 @@
+[2m2026-12-04T23:17:59.955673Z[0m [32m INFO[0m [2miwannaread[0m[2m:[0m graphics [3mgpu[0m[2m=[0m{"nvidia":false,"overlay_backend":"gl","user_backend":"gl"}
+[2m2026-12-04T23:17:59.997676Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m OCR device [3mreport[0m[2m=[0m{"adapter":"AMD Radeon 8060S Graphics (RADV STRIX_HALO) (radv)","gpu":true}
+[2m2026-12-04T23:18:00.000866Z[0m [33m WARN[0m [2mzbus::proxy[0m[2m:[0m Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.portal.Desktop was not provided by any .service files. Property change streams will not produce values.
+[2m2026-12-04T23:18:00.001375Z[0m [33m WARN[0m [2mzbus::proxy[0m[2m:[0m Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.portal.Desktop was not provided by any .service files. Property change streams will not produce values.
+[2m2026-12-04T23:18:00.001551Z[0m [33m WARN[0m [2mzbus::proxy[0m[2m:[0m Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.portal.Desktop was not provided by any .service files. Property change streams will not produce values.
+[2m2026-12-04T23:18:00.001803Z[0m [33m WARN[0m [2miwr_pipeline[0m[2m:[0m pipeline error [3mstage[0m[2m=[0m"capture" capture failed: capture backend failed: portal: Portal request failed: org.freedesktop.zbus.Error: The name org.freedesktop.portal.Desktop was not provided by any .service files
+[2m2026-12-04T23:18:00.016123Z[0m [32m INFO[0m [2miwannaread::shell[0m[2m:[0m no tray on this desktop [3me[0m[2m=[0mtray item could not start: failed to register to the StatusNotifierWatcher: org.freedesktop.DBus.Error.ServiceUnknown: The name org.kde.StatusNotifierWatcher was not provided by any .service files
+[2m2026-12-04T23:18:00.016683Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/run/user/1000/app/<old-app-id>/iwannaread.sock
+Warning: maxDynamicUniformBuffersPerPipelineLayout artificially reduced from 507904 to 16 to fit dynamic offset allocation limit.
+Warning: maxDynamicStorageBuffersPerPipelineLayout artificially reduced from 507904 to 16 to fit dynamic offset allocation limit.
+Warning: maxDynamicUniformBuffersPerPipelineLayout artificially reduced from 507904 to 16 to fit dynamic offset allocation limit.
+Warning: maxDynamicStorageBuffersPerPipelineLayout artificially reduced from 507904 to 16 to fit dynamic offset allocation limit.
+[2m2026-12-04T23:18:00.109067Z[0m [33m WARN[0m [2mort::logging[0m[2m:[0m Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.
+[2m2026-12-04T23:18:00.177929Z[0m [33m WARN[0m [2mwgpu_hal::gles::egl[0m[2m:[0m Re-initializing Gles context due to Wayland window
+[2m2026-12-04T23:18:00.379097Z[0m [33m WARN[0m [2miced_wgpu::window::compositor[0m[2m:[0m Surface does not support COPY_SRC; backdrop blur will be unavailable
+[2m2026-12-04T23:18:00.393028Z[0m [33m WARN[0m [2miced_wgpu::window::compositor[0m[2m:[0m Surface does not support COPY_SRC; backdrop blur will be unavailable
+[2m2026-12-04T23:18:00.630549Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-12-04T23:21:41.473428Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-12-04T23:21:41.651302Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur

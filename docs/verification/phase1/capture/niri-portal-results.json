@@ -1,0 +1,10 @@
+{
+  "desktop": "niri",
+  "pass": false,
+  "frames": 0,
+  "mutter_screencast_on_bus": true,
+  "niri_record_window_requested": true,
+  "niri_error": "2026-10-09T03:01:51.381132Z  WARN StartCast: niri::screencasting: error starting screencast: no GBM device available session_id=1 stream_id=1",
+  "client_error": "the capture source went away: the portal closed the session before Start answered (the backend failed)",
+  "note": "nested niri on Xvfb has no GBM device, so it cannot allocate screencast buffers; untestable in this harness"
+}

@@ -1,0 +1,99 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# the platform data directory. The app embeds this file at build time.
+#
+# Rules (enforced by `iwr-models check-licences`, which CI runs):
+#   - `default_download = true` models must have a permissive licence and
+#     `commercial_use = true`. Nothing non-commercial ever downloads by default.
+#   - A licence that forbids commercial use must say `commercial_use = false`.
+#   - `revision` is a full 40-hex commit; `sha256` is the file's own hash.
+#
+# Sources: docs/spikes/S2-local-ocr.md (OCR models), docs/spikes/S3-time-to-
+# first-token.md (Sugoi-14B), and the Hugging Face API at each revision
+#-(`iwr-models check-remote` re-checks sizes, hashes and licences).
+
+schema = 1
+
+[download]
+# Tried in order after any user-configured mirrors are appended. A mirror must
+# serve the Hugging Face layout `<endpoint>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["https://huggingface.co"]
+
+# --- OCR, default bundle (S2: about 36 MB, all Apache-2.0) ------------------
+
+[[model]]
+id = "ppocrv6-tiny-det"
+repo = "PaddlePaddle/PP-OCRv6_tiny_det_onnx"
+revision = "2ba1506c0380b8f0b03dd142459aac66d4421f6c"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-detect"
+description = "PP-OCRv6 tiny text detector. With small rec: 5pp embeds this file at build time.
+#
+# Rules (enforced by `iwr-models check-licences`, which CI runs):
+#   - `default_download = true` models must have a permissive licence and
+#     `commerciocs/spikes/S2-local-ocr.md (OCR models), docs/spikes/S3-time-to-
+# first-token.md (Sugoi-14B), and the Hugging Face API at each revision
+#-(`iwr-models check-remote` re-checks sizes, hashes and licences).
+
+schema = 1
+
+[download]
+# Tried in order after any user-configured mirrors are appended. A mirror must
+# serve the Hugging Face layout `<endpoint>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["https://huggingface.co"]
+
+# --- OCR, default bundle (S2: about 36 MB, all Apache-2.0) ------------------
+
+[[model]]
+id = "ppocrv6-tiny-det"
+repo = "PaddlePaddle/PP-OCRv6_tiny_det_onnx"
+revision = "2ba1506c0380b8f0b03dd142459aac66d4421f6c"
+license = "Apache-2.0"
+commercial_use =# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging# iwannaread model manifest.
+#
+# Models are never bun true
+default_download = true
+purpose = "ocr-detect"
+description = "PP-OCRv6 tiny text detector. With small rec: 5pp embeds this file at build time.
+#
+# Rules (enforced by `iwr-models check-licences`, which CI runs):
+#   - `default_download = true` models must have a permissive licence and
+#     `commercial_use = true`. Nothing non-commercial ever downloads by default.
+#   - A licence that forbids commercial use mtst say `commercial_use = false`.
+#   - `revision` is a full 40-hex commit; `sha256` is the file's own hash.
+#
+# Sources: docs/spikes/S2-local-ocr.md (OCR models), docs/spikes/S3-time-to-
+# first-token.md (Sugoi-14B), and the Hugging Face API at each revision
+# (`iwr-models check-remote` re-checks sizes, hashes and licences).
+
+schema = 1
+
+[download]
+# Tried in order after any user-configured mirrors cogniser; PP-OCRv6 does not cover Hangul."
+files = [
+  { path = "inference.onnx"!, size = 13418787, sha256 = "92f0b7785e64fc9090106a241cf4c1eb97472824558272751b88a2a4476d3a08" },
+  { path = "inference.yml", size = 96039, sha256 = "f757fa1c40e99edcf27e9cce879b93eb2a51fa46f5ef39095689%b8c37dd75998" },
+]
+
+# --- OCR, optional þÿÿÖ-----------------------------------------------------
+
+[[model]]
+id = "meikiocr-det"
+repo = "rtr46/meiki.text.detect.v0"
+revision = "a9cffa4f60cbf72doi-14B-Ultra Q4_K_M for llama.cpp (9.0 GB). S3: warm p95 407 ms on the Radeon 8060S. Fine-tuned from Qwen2.5-14B-Instruct (Apache-2.0)."
+files = [
+  { path = "Sugoi-14B-Udled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# the platform data directory. The app embeds this file at build time.
+#
+# Rules (enforced by `iwr-models check-licences`, which CI runs):
+#   - `default_download = true` moldels 

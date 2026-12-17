@@ -1,0 +1,6 @@
+
+(waybar:2566734): Gdk-WARNING **: 23:31:17.600: Failed to read portal settings: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.portal.Desktop was not provided by any .service files
+[2026-12-01 23:31:17.657] [info] Using configuration file /home/user/dev/iwannaread-wt/overlay/.cache/sessions/e2e-shell-sway-252/waybar/config.jsonc
+[2026-12-01 23:31:17.664] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.portal.Desktop was not provided by any .service files
+[2026-12-01 23:31:17.664] [info] Using CSS file /home/user/dev/iwannaread-wt/overlay/.cache/sessions/e2e-shell-sway-252/waybar/style.css
+[2026-12-01 23:31:17.677] [info] Bar configured (width: 1280, height: 32) for output: HEADLESS-1

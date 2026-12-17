@@ -1,0 +1,55 @@
+# S4 spike: the probe as a Flatpak, built inside org.freedesktop.Sdk so it
+# links the runtime's glibc, not Nix's. See docs/spikes/S4-flatpak-sandbox.md.
+#
+#   (cd spikes/flatpak-probe && cargo vendor --locked vendor)   # once, needs network
+#   nix shell nixpkgs#flatpak-builder -c flatpak-builder --user --install --force-clean \
+#     --state-dir=.cache/flatpak-probe/fb-state .cache/flatpak-probe/build \
+#     spikes/flatpak-probe/dev.iwannaread.FlatpakProbe.yml
+#
+# The build is offline: crates come from vendor/ (gitignored), the same
+# Cargo.lock as the native build. No --share=network. flatpak-builder itself
+# downloads the one pinned jeepney wheel (sha256-checked) before building.
+app-id: dev.iwannaread.FlatpakProbe
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: flatpak-probe
+# Only what a real overlay app would ask for: a Wayland socket. No X11, no
+# --device=dri (the probe draws with wl_shm), no host filesystem.
+finish-args:
+  - --socket=wayland
+appstream-compose: false
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  no-debuginfo: true
+  env:
+    CARGO_HOME: /run/build/flatpak-probe/cargo-home
+modules:
+  # Pure-Python D-Bus client (MIT) for portal-probe.py; the runtime python has no gi.
+  - name: python3-jeepney
+    buildsystem: simple
+    build-commands:
+      - pip3 install --no-index --no-deps --no-build-isolation --prefix=/app jeepney-0.9.0-py3-none-any.whl
+    sources:
+      - type: file
+        url: https://files.pythonhosted.org/packages/b2/a3/e137168c9c44d18eff0376253da9f1e9234d0239e0ee230d2fee6cea8e55/jeepney-0.9.0-py3-none-any.whl
+        sha256: 97e5714520c16fc0a45695e5365a2e11b81ea79bba796e26f9f1d178cb182683
+  - name: flatpak-probe
+    buildsystem: simple
+    build-commands:
+      - cargo --version
+      - >-
+        cargo --offline
+        --config 'source.crates-io.replace-with="vendored-sources"'
+        --config 'source.vendored-sources.directory="vendor"'
+        build --release --locked
+      - install -Dm755 target/release/flatpak-probe /app/bin/flatpak-probe
+      - install -Dm755 portal-probe.py /app/bin/portal-probe
+    sources:
+      - type: dir
+        path: .
+        skip:
+          - target
+          - .flatpak-builder

@@ -1,0 +1,9 @@
+version = 2
+tae = "sugoi-13b-ula-q4km"
+
+[advanced]
+preset = "visual-novel"
+setenndtle_ms = 150
+redpcetoggion = true
+version = ""
+md = ""

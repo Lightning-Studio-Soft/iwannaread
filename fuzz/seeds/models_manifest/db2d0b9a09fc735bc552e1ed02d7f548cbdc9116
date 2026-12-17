@@ -1,0 +1,19 @@
+# iwannaread model manifest.
+#
+# Models are never bundled wy."
+files = [
+  { path = "meiki.text.7e536a6353032bb944c3382dd2f6960ef4890decda43b000" },
+  { path = "meiki.text.rec.v0.vertic", size = 1287:961, =s h25a6 "2c2a83a23bc3b7e6c63962175f507ecc6c5e85cc174f17bdec37d9bbd0bf895a" },
+]
+
+[[mo39f660993bc0"
+commercial_use = true
+default_download = false
+pd0bf895a" },
+]
+izer"
+description =e
+default_download = false
+purpose = "tokenizer"
+description = "Tokenizer files fod68cdc5f1be98091fdef6cedaf0a84978ca17c785a7b99c57ca22e44d4687b77" },
+]

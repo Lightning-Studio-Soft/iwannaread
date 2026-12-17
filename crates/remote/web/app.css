@@ -1,0 +1,288 @@
+/* iwannaread phone view. Colours come from theme.css (custom properties);
+   these are only fallbacks so the page reads even if that file fails. */
+:root {
+  --bg: #0f1117; --surface: #181b25; --field: #232838; --text: #e9ecf4;
+  --muted: #9aa3b6; --border: #2c3242; --accent: #5ca8ff; --on-accent: #0a1220;
+  --speaker: #ffd98c; --danger: #b3261e; --on-danger: #ffffff;
+  --ok: #3ecf8e; --warn: #f5b84a; --bad: #ff6b6b;
+  --scale: 1;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial,
+    "Noto Sans CJK JP", "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+    "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
+  --font-ja: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "Noto Sans JP",
+    "Yu Gothic UI", "Yu Gothic", Meiryo, "Source Han Sans JP", system-ui, sans-serif;
+  --font-zh: "PingFang SC", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-ko: "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { height: 100%; margin: 0; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Japanese has no spaces: where supported, break between phrases rather
+   than inside a word. */
+:lang(ja) { font-family: var(--font-ja); word-break: auto-phrase; }
+:lang(zh) { font-family: var(--font-zh); }
+:lang(ko) { font-family: var(--font-ko); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ---- header ---------------------------------------------------------- */
+
+.bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: max(6px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 6px max(12px, env(safe-area-inset-left));
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.status { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--muted); font-size: 0.9rem; }
+#status-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--warn); }
+[data-conn=live] .dot { background: var(--ok); }
+[data-conn=offline] .dot, [data-conn=expired] .dot { background: var(--bad); }
+
+.tools { display: flex; gap: 6px; flex: none; }
+.tool {
+  min-width: 44px; min-height: 44px; padding: 0 10px;
+  border: 1px solid var(--border); border-radius: 10px;
+  background: var(--field); color: var(--text);
+  font: inherit; font-size: 0.95rem; font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.tool[aria-pressed=true] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.look-icon {
+  display: inline-block; width: 18px; height: 18px; vertical-align: middle;
+  border: 2px solid currentColor; border-radius: 50%;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+[data-look=light] .look-icon { background: transparent; }
+[data-look=dark] .look-icon { background: currentColor; }
+
+/* ---- the reading area ------------------------------------------------- */
+
+main {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  outline: none;
+}
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 12px max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+
+.empty { margin: auto 0; text-align: center; color: var(--muted); font-size: calc(1.05rem * var(--scale)); }
+.empty[hidden] { display: none; }
+
+/* The log sits at the bottom when it is short: newest is always nearest the thumb. */
+.log { margin-top: auto; }
+.lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.line { padding: 0 2px; }
+.line + .line { border-top: 1px solid var(--border); padding-top: 14px; }
+
+p { margin: 0; }
+.speaker { color: var(--speaker); font-weight: 700; font-size: calc(0.95rem * var(--scale)); letter-spacing: 0.01em; }
+.tr { font-size: calc(1.2rem * var(--scale)); line-height: 1.5; overflow-wrap: anywhere; white-space: pre-wrap; }
+.src { margin-top: 4px; color: var(--muted); font-size: calc(0.95rem * var(--scale)); line-height: 1.6; overflow-wrap: anywhere; white-space: pre-wrap; }
+[data-source=off] .src { display: none; }
+
+.current {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 14px;
+  padding: 14px 16px 16px;
+}
+.current .speaker { font-size: calc(1.05rem * var(--scale)); margin-bottom: 2px; }
+.current .tr { font-size: calc(1.6rem * var(--scale)); font-weight: 500; line-height: 1.45; }
+.current .src { font-size: calc(1.05rem * var(--scale)); margin-top: 8px; }
+.current[data-badge] .tr { opacity: 0.7; }
+/* In area mode the last subtitle line is history, not the current text. */
+.current.past { border-left-color: var(--border); }
+.current.past .tr { font-size: calc(1.2rem * var(--scale)); }
+.tr.pending { color: var(--muted); font-style: italic; }
+.tr[data-streaming]::after {
+  content: "";
+  display: inline-block;
+  width: 0.5em; height: 1em; margin-left: 3px; vertical-align: -0.12em;
+  background: var(--accent);
+  border-radius: 2px;
+  animation: blink 1.1s steps(2, start) infinite;
+}
+@keyframes blink { to { visibility: hidden; } }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-bottom: 10px; padding: 4px 12px 4px 6px;
+  border-radius: 14px;
+  background: var(--danger); color: var(--on-danger);
+  font-size: 0.9rem; font-weight: 600;
+}
+.badge[hidden] { display: none; }
+.badge::before {
+  content: "!";
+  display: inline-grid; place-items: center;
+  width: 1.3em; height: 1.3em; border-radius: 50%;
+  background: var(--on-danger); color: var(--danger);
+  font-weight: 800; font-size: 0.85em;
+}
+.badge.paused { background: var(--field); color: var(--text); border: 1px solid var(--border); }
+.badge.paused::before { content: "‖"; background: var(--text); color: var(--field); }
+
+/* ---- area mode ---------------------------------------------------------- */
+
+.area {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 14px;
+  padding: 12px 14px 14px;
+}
+.area-title { margin: 0 0 10px; font-size: 0.95rem; font-weight: 700; color: var(--muted); }
+.count { font-weight: 600; }
+.map {
+  position: relative;
+  width: 100%;
+  max-height: 32vh;
+  margin: 0 auto 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--field);
+  overflow: hidden;
+}
+.map-box {
+  position: absolute;
+  display: grid; place-items: center;
+  min-width: 18px; min-height: 18px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: var(--text);
+  font-size: 11px; font-weight: 800; line-height: 1;
+}
+.blocks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.block { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: start; }
+.block + .block { border-top: 1px solid var(--border); padding-top: 12px; }
+.num {
+  grid-row: span 2;
+  display: grid; place-items: center;
+  min-width: 26px; height: 26px; padding: 0 4px; margin-top: 2px;
+  border-radius: 8px;
+  background: var(--accent); color: var(--on-accent);
+  font-size: 0.85rem; font-weight: 800;
+}
+.block .tr { font-size: calc(1.3rem * var(--scale)); }
+.block .src { margin-top: 0; }
+
+/* ---- notices and buttons ----------------------------------------------- */
+
+/* Outside the scrolling area, so it stays in view until dismissed. */
+.notice {
+  flex: none;
+  display: flex; gap: 12px; align-items: flex-start; justify-content: space-between;
+  width: min(828px, calc(100% - 32px));
+  margin: 10px auto 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border); border-radius: 12px;
+  background: var(--surface); color: var(--muted);
+  font-size: 0.9rem;
+}
+.notice[hidden] { display: none; }
+.link {
+  flex: none; min-height: 44px; padding: 0 12px;
+  border: 1px solid var(--accent); border-radius: 10px;
+  background: transparent; color: var(--text);
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+
+.jump {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  min-height: 44px; padding: 0 16px;
+  border: 0; border-radius: 999px;
+  background: var(--accent); color: var(--on-accent);
+  font: inherit; font-weight: 700;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.35);
+  cursor: pointer;
+}
+.jump[hidden] { display: none; }
+[data-toast] .jump { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 88px); }
+
+/* Connection trouble: a bar over the bottom of the page; the text stays. */
+.toast {
+  position: fixed;
+  left: max(12px, env(safe-area-inset-left));
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  max-width: 836px;
+  margin: 0 auto;
+  padding: 12px 14px 12px 16px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--bad);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.35);
+  font-size: 0.95rem;
+}
+.toast[hidden] { display: none; }
+#toast-extra { color: var(--muted); white-space: nowrap; }
+[data-toast] .wrap { padding-bottom: 100px; }
+
+.noscript { padding: 16px; }
+
+/* ---- bigger screens ------------------------------------------------------ */
+
+@media (min-width: 700px) {
+  body { font-size: 18px; }
+  .wrap { padding-top: 20px; gap: 16px; }
+  .tr { font-size: calc(1.35rem * var(--scale)); }
+  .current { padding: 18px 22px 20px; }
+  .current .tr { font-size: calc(1.9rem * var(--scale)); }
+  .area { padding: 16px 20px 18px; }
+  .map { max-height: 38vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tr[data-streaming]::after { animation: none; }
+  main { scroll-behavior: auto; }
+}
+
+@media (forced-colors: active) {
+  .dot { forced-color-adjust: none; }
+  .tool[aria-pressed=true] { outline: 2px solid ButtonText; }
+}

@@ -1,0 +1,15 @@
+# Built by scripts/e2e/bus-hooked-interop.sh in .cache, next to
+# kuroahna/textractor_websocket's src/websocket.rs and src/mio_channel.rs
+# (downloaded at a pinned commit). The dependency specs are the extension's own.
+[workspace]
+
+[package]
+name = "textractor-ws-linux"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+mio = { version = "1.0.3", default-features = false, features = ["os-poll", "net"] }
+tungstenite = { version = "0.26.1", default-features = false, features = ["handshake"] }
+serde_json = "1"

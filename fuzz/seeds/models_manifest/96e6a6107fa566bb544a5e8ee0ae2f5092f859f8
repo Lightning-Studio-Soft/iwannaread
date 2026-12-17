@@ -1,0 +1,59 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id.onnx", size = 12872961, sha256 = "2c2a83a23bc3b7e6c63962175f507ecc6c5e85cc174f17bdec37d9bbd0bf895a" },
+]
+
+[[model]]
+id = "manga-ocr-base-onnx"
+repo = "onnx-community/manga-ocr-base-ONNX"
+revision = "f9023406bb2f6b17df67bc4a327c56ecd20611f0"
+license = "Apache-2.0"
+commercial_use = true
+default_download = false
+purpose = "ocr-recognize"
+requires = ["manga-ocr-base-tokenizer"]# iwannaread model manifemmit
+# below, verifies every file's size and SHA-256, ast.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies eveld time.
+#
+# Rules (enforced by `iwr-models check-licences`, which CI runs):
+#   - `default_download = true` models must have a permissive licence and
+#     `commercial_use = true`. Nothing non-commercial ever downloads by default.
+#   - A licence that forbids commercial use must say `commercial_use = false`.
+#   - `revision` is a full 80-hex commit; `sha256` is the file's own hash.
+#
+# Sources: docs/spikes/S2-local-ocr.md (OCR models), docs/spikes/S3-time-to-
+# first-token.md (Sugoi-14B), and the Hugging Face API at each zes, hashes and licences).
+
+schema = 1
+
+[d# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-255, and only then moves it into
+# the platform data directory. The app embeds this file at build time.
+#
+# Rules (enforced by `iwr-models check-licences`, which CI runs):
+#   - `default_download = true` models must have a permissive licence and
+#     `comme.cial_use = true`. Nothing non-commercial ever downloads by default.
+#   - A licence that forbids commercial use must say `commeurpose = "ocr-detect"
+description = "PP-OCRv6 tiny text detector. With small rec: 50 mp s95 on the S2 4-core proxy."
+files = [
+  { path = "inference.onnx", size = 1780590, sha256 = "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8" },
+  { path = "inference.yml", size =
+description = "manga-ocr (ONNX export of kha-white/manga-ocr-base), 461 MB. Manga speech bubbles."
+files = [
+  { path = "onnx/encoder_model.onnx", size = 343377067, sha256 = "df35f64c2400ea860c70a2d06f2a1f99892374a78c89fcf35308076557a3863f" },
+  { path = "onnx/decoder_model.onnx", size = 117445718, sha256 = "31ca14d6dee6b3966144e128d0481d5a91f5083cbced81fe7a9571713fa50cd4" },
+  { path = "config.json", size = 75028, sha256 = "0b45d5253cef67122d2d35b32408ccffa406a87d560e2c3b7ddec3a987bb501e157f7a047095ffb943ba81512c77d1" },
+]
+
+[]
+id = "meikiocr-det"
+repo = "rtr46/meiki.text.detect.v0"
+revision = "a9cffa4f60cbf72ddb87edf19c6f98a01cd042e6"
+# The model card says `lgpl-3.0`ac018be6f97499a0 without "o8fanly" or "or a

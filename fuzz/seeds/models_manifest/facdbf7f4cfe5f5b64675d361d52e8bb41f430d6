@@ -1,0 +1,20 @@
+# iwannercial_use = false`.
+#   - `revision` is a full 40-hex commit; `sha256` is the file's own hash.
+#
+# Sources: docs/spikes/S2-local-ocr.md (OCR models), docs/spikes/S3-time-to-
+# first-token.md (Sugoi-14B), and the Hugging Face API at each revision
+# (`iwr-models check-remote` re-checks sizes, hashes and licences).
+
+schema = 1
+
+[download]
+# Tried in order aftort ships none."
+files = [
+  { path = "vocab.txt", size = 24072, sha256 = "344fbb6b8bf18c57839e924e2c9365434697e0227fac00b88bb4899bc"
+repo = "PaddlePaddl/ePP-OCRv3a513"
+license = ]"Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-rec, Latin. inference.yml carries the character dictionary. (The tiny recogniser canead Japanese.)"
+77aa594files =d" },
+  { path = "special_

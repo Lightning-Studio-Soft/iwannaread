@@ -1,0 +1,12 @@
+2026-12-05 21:14, win-final2 lane, commit 5489b7c4, windows.sh with S7W_FORCE=1 (approved for this run; skips only the idle check), staged programs.
+Monitors: monitor 0 = \\.\DISPLAY2 rect [3840,0,2560,1440] dpi 96 (1440p); monitor 1 = \\.\DISPLAY1 rect [0,0,3840,2160] dpi 168 (4K, primary, main suite).
+The driver stopped at "the game covers the test monitor": a window that is not the test's covers monitor 1; nothing clicked or captured.
+Read-only follow-up after the run (covered on the 4K rect: points 8160, foreign 8160, covered false). Windows overlapping monitor 1, z-order (low = above), rect (x,y,w,h), ex_style; titles and class names not recorded:
+ z=2   0,2076,3840,84      TOPMOST,TOOLWINDOW   the taskbar
+ z=3   3287,433,117,64     LAYERED,TOPMOST,TOOLWINDOW   an app window (small, always on top)
+ z=12  3828,-12,2584,1416  (none)  an app window (on the 1440p, 12 px onto the 4K)
+ z=49,51,101 and 125: shell and app windows (0,1,2104,1634; 939,199,2128,1647; 0,0,3840,2160; 27,0,3813,4 NOACTIVATE,TOOLWINDOW)
+ z=167 56,16,3388,1958     (none)  an app window
+ z=172 -12,-12,3864,2100   (none)  an app window (maximised)
+ z=175 0,0,6400,2160       TOOLWINDOW  the desktop
+Which of these was above the test game when the driver timed out was not recorded (the follow-up ran after the game exited). Nothing moved or closed.

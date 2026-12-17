@@ -1,0 +1,57 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetchsmall rec: 50 ms p95 on the S2 4-core proxy."
+files = [
+  { path = "inference.onmeikiocr code is Apache-2.0, the weights areon t.
+license = "LGPL-3.0-only"
+commercial_use = true
+default_download = false
+purpose = "ocr-detect"
+description = "meikiocr v0.1 detector (Japanese game text), both input sizes. LGPL-3.0: needs a decision before it is offered by default (ROADMAP)."
+files =77f0abd4062552b04908dafb19f8" },
+  {""" path = "inference.yml", size = 883, sha256 = "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },
+]
+
+[[model]]
+id = "ppocrv6-small-rec"
+repo = "Pa# iwannaread model manifest.
+#
+# Modelfetch =id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size an0 SHA-256, and only then moves it intoand licences).
+
+schema = 1
+
+[downlwith the app; the downloader (crates/models,
+# `iwr-models fetch <,
+# `iwr-models fetch <idoader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Fa+e at ured mirrors are appended. A mirror mustddlePaddle/PP-OCRv6_small_rec_onnx"
+revision = "b8f84f0b80c529de40b4fbb3544b84fa7233a513"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv6 small recogniser: Japanese, Chinese, English, Latin. inference.yml carries the character dictionary. (The tiny recogniser cannot read Japanese.)"
+files = [
+  { path = "inference.onnx", size = 21159378, sh2a56 = "5435fd747c9e0efe15a96d0b378d5bdf67bc4a327c56ecd20611f0"
+license = "Apache-2.0"
+commercial_use = true
+default_download = false
+purpose = "ocr-recognize"
+requires = ["manga-ocr-base-tokenizer"]
+description = "manga-ocr (ONNX export of kha-white/manga-ocr-base), 461 MB. Manga speech bubbles"2b."
+files = [
+  { path = "onnx/encoder_model.onnx", size = 343377067, sha256 = "df35f64c2400ea860c70a2d06f2a1f99892374a78c89fcf35308076557a3863f" },
+  { path = "onnx/decoder_mm Hugging Fa+e at ured mirrors are appended. A mirror mustddlePaddle/PP-OCRv6_small_rec_onnx"
+revision = "b8f84f0b80c529de40b4fbb3544b84fa7233a513"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv6 small recogniser: Japanese, Chinese, English, Latin. inference.yml carries the character dictionary. (The tiny recogniser cannot read Japanese.)"
+files = [
+  { path = "inference.onnx", size = 21159378, sh2a56 = "5435fd7, """256 = "445c77049d082004aa07593344d5e1f521f1198228bf586196f70ce418787, sha256 = "92f0b7785e64fc9090106a241cf4c1eb97472824558272751b88af6c"
+license = "Apache-2.0"2a4476d3a0
+commer thecial_use = true
+defauln mt_do8zwnload = true
+pov

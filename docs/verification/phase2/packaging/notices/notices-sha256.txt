@@ -1,0 +1,14 @@
+# sha256 of THIRD-PARTY-NOTICES in each package, built 2026-12-04 from lane/release-polish (scripts/packaging/host-contents.sh; nix build .#iwannaread --builders '')
+254d08c63a5805d46b1566f03f78f59321ba51261fbad61556e2bbfd5c7fb13b  deb: /usr/share/doc/iwannaread/THIRD-PARTY-NOTICES
+254d08c63a5805d46b1566f03f78f59321ba51261fbad61556e2bbfd5c7fb13b  AppImage: usr/share/doc/iwannaread/THIRD-PARTY-NOTICES
+254d08c63a5805d46b1566f03f78f59321ba51261fbad61556e2bbfd5c7fb13b  nix: share/licenses/iwannaread/THIRD-PARTY-NOTICES
+254d08c63a5805d46b1566f03f78f59321ba51261fbad61556e2bbfd5c7fb13b  nix: iwannaread --credits
+# the repository's file at that build (before the Flatpak path fix in its header): 254d08c63a5805d46b1566f03f78f59321ba51261fbad61556e2bbfd5c7fb13b
+
+## iwannaread --version (Nix package)
+iwannaread 0.1.0
+Copyright © 2026 Lightning Studio LLC
+Licence: GPL-3.0-or-later <https://www.gnu.org/licenses/gpl-3.0.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Source: https://github.com/Lightning-Studio-Soft/iwannaread

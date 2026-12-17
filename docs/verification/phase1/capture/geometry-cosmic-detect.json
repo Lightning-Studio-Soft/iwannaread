@@ -1,0 +1,1 @@
+{"chain_errors":[],"extra":{"compositor":"cosmic","order":["fullscreen","xwayland","cosmic-toplevel-info","image-search"]},"found":false,"geometry":null,"provider":"auto","query":{"app_id":null,"frame_size":null,"handle":null,"pid":null,"title":null},"query_ms":{"max":0.373,"n":1,"p50":0.373},"setup_ms":5.113,"x":null,"y":null}

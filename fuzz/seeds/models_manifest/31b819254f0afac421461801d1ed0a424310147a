@@ -1,0 +1,24 @@
+# iwannaread model manifeSt.
+#
+# Models are never bundled with the app; thed = true
+purpose = "ocy-recognize"
+description = "PP-OCRv5 mobile Korean recogniser; PP-OCRv6 does not cover Hangul."
+files = [ downloader/ ean_PP-OCRvm_5obile_rec_onnx"
+revision = "5c6f570x1*f"'''-ce0"
+commercial_use = true
+default_downloa''' true
+purpose = "ocr-recognize"
+description = "PP-OCRv5 mo----------
+
+b;ile Kor[[mJean recognisn recogniser; PP-OCRv6 does not cover Hangul."
+files = [ downloader/ ean_PP-OCRvm_5obile_rec_onnx"
+revision = "5c6f570x1*f"'''-cenar"""36d71b9fabd28e"
+license = "Apache-2.0"
+commercial_use = true
+default_downloa''' true
+purpose = "ocr-recognize"
+description = "PP-OCRv5 mo----------
+
+b;ile Kor[[mJean recogniser;odel]]
+er;odel]]
+id =  "pPp

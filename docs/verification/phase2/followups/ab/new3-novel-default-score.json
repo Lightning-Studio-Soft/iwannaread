@@ -1,0 +1,70 @@
+{
+  "part": "novel-default",
+  "display": 305,
+  "profile": "../.cache/new-bin",
+  "game": [
+    82,
+    75,
+    1116,
+    673
+  ],
+  "loadavg": "60.27 53.73 40.50 62/12380 4185550",
+  "pass": true,
+  "checks": [
+    {
+      "check": "game_window_found",
+      "pass": true
+    },
+    {
+      "check": "capture_started",
+      "pass": true
+    },
+    {
+      "check": "game_ran_through",
+      "pass": true
+    },
+    {
+      "check": "overlay_never_got_a_key",
+      "pass": true
+    },
+    {
+      "check": "score_checks",
+      "pass": true
+    }
+  ],
+  "score": {
+    "blocks_on_text": 0,
+    "blocks_seen": 0,
+    "checks": {
+      "cer_of_read_lines_le_0.02": true,
+      "each_read_line_translated_once": true,
+      "lines_shown": true,
+      "no_partial_reads": true,
+      "panel_on_the_game": true,
+      "read_90pct_of_lines": true,
+      "speakers_read_90pct": true
+    },
+    "kinds": [
+      "dialogue"
+    ],
+    "lines_read": 28,
+    "lines_shown": 30,
+    "mode": "subtitle",
+    "panel_on_game": [
+      117,
+      117
+    ],
+    "partial_reads": [],
+    "pass": true,
+    "reads": 30,
+    "speakers": 21,
+    "speakers_read": 21,
+    "status_samples": 117,
+    "total_cer_of_read_lines": 0.00528169014084507,
+    "translated_once": 28,
+    "unmatched_reads": [
+      "「また猫のせいにする。それで、例の手紙は？」",
+      "どうする？」"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+[2m2026-12-02T04:32:16.533040Z[0m [32m INFO[0m [2miwannaread[0m[2m:[0m graphics [3mgpu[0m[2m=[0m{"nvidia":false,"overlay_backend":"default","user_backend":null}
+[2m2026-12-02T04:32:16.582257Z[0m [32m INFO[0m [2miwannaread::shell[0m[2m:[0m no tray on this desktop [3me[0m[2m=[0mtray item could not start: failed to register to the StatusNotifierWatcher: org.freedesktop.DBus.Error.ServiceUnknown: The name org.kde.StatusNotifierWatcher was not provided by any .service files
+[2m2026-12-02T04:32:16.584707Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/tmp/claude-1000/iwr-rt253/iwannaread.sock
+[2m2026-12-02T04:32:16.590505Z[0m [32m INFO[0m [2miwannaread::shell[0m[2m:[0m hotkeys [3mprovider[0m[2m=[0m"cli-verbs" [3mreason[0m[2m=[0mhotkey provider unavailable: no org.freedesktop.portal.Desktop: The name org.freedesktop.portal.Desktop was not provided by any .service files; bind `iwannaread ctl <verb>` in the compositor instead
+[2m2026-12-02T04:32:16.590585Z[0m [32m INFO[0m [2miwannaread::shell[0m[2m:[0m hotkey [3mid[0m[2m=[0msnapshot [3mhow[0m[2m=[0miwannaread ctl select
+[2m2026-12-02T04:32:16.590610Z[0m [32m INFO[0m [2miwannaread::shell[0m[2m:[0m hotkey [3mid[0m[2m=[0mtoggle-arrange [3mhow[0m[2m=[0miwannaread ctl toggle
+[2m2026-12-02T04:32:17.244656Z[0m [33m WARN[0m [2mwgpu_hal::gles::egl[0m[2m:[0m Re-initializing Gles context due to Wayland window
+[2m2026-12-02T04:32:27.851805Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m mouse hasn't entered.
+[2m2026-12-02T04:32:40.184485Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m mouse hasn't entered.
+[2m2026-12-02T04:32:40.604591Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m mouse hasn't entered.
+[2m2026-12-02T04:32:45.077873Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m mouse hasn't entered.
+[2m2026-12-02T04:33:02.403298Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m mouse hasn't entered.
+[2m2026-12-02T04:33:26.127993Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m mouse hasn't entered.
+[2m2026-12-02T04:33:31.040853Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m mouse hasn't entered.

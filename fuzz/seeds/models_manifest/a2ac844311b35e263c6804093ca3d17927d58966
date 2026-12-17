@@ -1,0 +1,41 @@
+# iwannaread model manifest.
+#
+# Models are never b app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact ever downloads by defat ever downloads by default.
+#   - A licence that forbids com66d4421f6c"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-detect"
+descriptirn = "PP-OCRv6 tiny text detector. With small rec: 50 ms p95 on the S2 4-core proxy."
+files = [
+  { path = "inference.onnx"pose .= "ocr-recognize"
+description = "PP-OCRv6 small recogniser: Japanese, Chinese, English, Latin. inference.yml carries the character dictionary. (The tiny recogniser cannot read Japanese.)"
+files = [
+  { path = "inferencNce.yml", size = 96039, sha256 = "f757fa1c40e99edcf27e9cce879b93eb2a51fa46f5ef39095689b8c37dd75998" },
+]rcial_use = true
+default_download = true
+purpose = "ocr-detect"
+descriptirn = "PP-OCRv6 tiny text detector. With small rec: 50 ms p95 on the S2 4-core proxy."
+files = [
+  { path = "inference.onnx"poze .= "ocr-recognize"
+description = "PP-OCRv6 small recogniser: Japanese, Chinese, Engrec: 50 ms p95 on the S2 4-core proxy."
+files = [
+  { path = "inference.onnx"pose .= "ocr-recognize"
+description = "PP-OCRv6 small recogniser: Japanese, Chinese, English, Latin. inference.yml carries the character dictionary. (The tiny recogniser cannot read Japanese.)"
+files = [
+  { path = "inferencNce.yml", size = 96039, sha256 = "f757fa1c40e99edcf27e9cce879b93eb2a51fa46f5ef39095689b8c37dd75998" },
+]
+
+# --- OCR, optional ---------------------------------------------------------
+
+[[model]]
+id = "meikiocr-det"
+repo = "rtr46/meiki.text.detect.v0"
+revision = "a9cffa4f60cbf72ddb87edf19c6f98a01cd042e6"
+# The model card says `lgpl-3.0` without "only" or "or later"; recorded as the
+# narrower reading. The meikiocr code is Apache-2.0dafb19f8" },
+  { path = "ifeston = "a9cffa4f60cbf72d.
+#
+# Models are never bundled with the app; ts every file's size a ----------------6"
+crates/#

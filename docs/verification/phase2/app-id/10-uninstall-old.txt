@@ -1,0 +1,3 @@
+Uninstalling app/<old-app-id>/x86_64/stable
+com.lightningstudiosoft.iwannaread
+com.lightningstudiosoft.iwannaread

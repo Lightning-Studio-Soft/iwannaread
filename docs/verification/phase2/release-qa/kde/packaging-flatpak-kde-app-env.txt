@@ -1,0 +1,9 @@
+pid 3141662 exe /app/libexec/iwannaread cmdline: /app/libexec/iwannaread run --window Stimulus VN --translator opus-mt --tm off --max-fps 60 --log /home/user/dev/iwannaread-wt/release-qa/docs/verification/phase2/release-qa/kde/packaging-flatpak-kde-pipeline.jsonl --overlay-log /home/user/dev/iwannaread-wt/release-qa/docs/verification/phase2/release-qa/kde/packaging-flatpak-kde-overlay.jsonl 
+FLATPAK_ID=<old-app-id>
+IWR_CONTROL_SOCKET=/run/user/1000/app/<old-app-id>/iwannaread.sock
+IWR_FONT_BOLD=/app/share/fonts/noto-cjk/NotoSansCJK-Bold.ttc
+IWR_FONT_REGULAR=/app/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc
+LD_LIBRARY_PATH=
+WAYLAND_DISPLAY=wayland-kwin
+XDG_CONFIG_HOME=/home/user/dev/iwannaread-wt/release-qa/.cache/sessions/e2e-packaging-kde-300/home/.var/app/<old-app-id>/config
+XDG_DATA_HOME=/home/user/dev/iwannaread-wt/release-qa/.cache/sessions/e2e-packaging-kde-300/home/.var/app/<old-app-id>/data

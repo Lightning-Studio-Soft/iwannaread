@@ -1,0 +1,98 @@
+INFO Windows: Microsoft Windows 11 Home 10.0.26200 build 26200; GPUs: Meta Virtual Monitor; AMD Radeon(TM) Graphics; NVIDIA GeForce RTX 4080 SUPER
+PASS the probe runs Per-Monitor V2 DPI aware
+INFO monitor 0: \\.\DISPLAY2 rect [3840,0,2560,1440] work [3840,0,2560,1392] dpi 96 primary False
+INFO monitor 1: \\.\DISPLAY1 rect [0,0,3840,2160] work [0,0,3840,2076] dpi 168 primary True
+INFO main suite on monitor 1 (\\.\DISPLAY1, 168 DPI); second monitor 0
+INFO right after start the foreground window is: GAME (a program started from a scheduled task may not take the foreground)
+INFO the game's SetForegroundWindow: True; raised to the top without activation: True
+PASS the game is the foreground window (after a click on it if it could not take it)
+PASS the game is a borderless monitor-sized WS_POPUP
+PASS overlay extended styles: LAYERED TRANSPARENT TOPMOST NOACTIVATE TOOLWINDOW
+PASS overlay style is WS_POPUP|WS_VISIBLE|WS_CLIPSIBLINGS (0x94000000)
+PASS the overlay covers its monitor (one surface per output)
+PASS the overlay runs Per-Monitor V2 DPI aware (thread awareness 2)
+PASS the overlay uses the monitor's DPI (168) and scales the panel (height round(170 x scale))
+INFO DWM-composed (GDI capture, affinity none): transparent area [40,120,200], panel background [20,43,73] (expected 20,43,73), grip [233,137,20] (expected 234,138,20)
+PASS per-pixel alpha under DWM: the game shows unchanged through the transparent area (40,120,200)
+PASS per-pixel alpha under DWM: the panel background is the alpha-180 blend over the game (20,43,73 +-3)
+PASS per-pixel alpha under DWM: the grip is the alpha-230 blend (234,138,20 +-3)
+PASS Win32 z-order: the overlay is above the game
+PASS starting the overlay did not move the foreground, activation or focus
+INFO SetWindowDisplayAffinity(WDA_EXCLUDEFROMCAPTURE): set_ok True, last_error 0, GetWindowDisplayAffinity 17
+PASS windows: SetWindowDisplayAffinity(WDA_EXCLUDEFROMCAPTURE) succeeds and reads back 0x11
+PASS windows: the grip's input window takes the same affinity (0x11)
+INFO GDI capture with WDA_EXCLUDEFROMCAPTURE: panel background 40,120,200 / CAPTUREBLT 40,120,200; grip 40,120,200 / CAPTUREBLT 40,120,200 (an input window without the affinity shows as 40,120,199: alpha 1/255)
+PASS windows: a GDI capture (BitBlt, with and without CAPTUREBLT) does not contain the excluded overlay: the game shows exactly at the panel and the grip
+INFO WDA_MONITOR: set_ok True, reads back 1; GDI capture: panel background 40,120,200, transparent area 40,120,200
+PASS windows: WDA_MONITOR succeeds and reads back 1
+PASS windows: with WDA_MONITOR the layered overlay is missing from a GDI capture too (the game shows at the panel; no black box)
+PASS with affinity back to none, a GDI capture shows the blend again
+PASS split: reading-panel-body reaches the game
+PASS split: reading-transparent reaches the game
+PASS split: reading-grip reaches the overlay
+PASS split: reading-grip-race reaches the overlay
+PASS split: reading-body-race reaches the game
+PASS split: arrange-panel reaches the overlay
+PASS split: arrange-outside reaches the game
+PASS split: WindowFromPoint is the input window at the grip and the game at the panel body
+PASS poll: every click after the pointer rested reaches the right window (5 cases)
+INFO poll: clicks right after jumping onto the grip went to: mixed(game=2,overlay=1) (under Wine: the game, a race)
+PASS llhook: every click after the pointer rested reaches the right window (5 cases)
+INFO llhook: clicks right after jumping onto the grip went to: overlay (under Wine: the game, a race)
+INFO alpha: Reading panel body -> overlay; transparent -> game; Arrange outside -> game
+INFO nchittest: Reading panel body -> none (under Wine: none; Windows documents HTTRANSPARENT as same-thread only)
+PASS alpha: an Arrange-mode drag moved the panel 200 logical px up
+PASS nchittest: an Arrange-mode drag moved the panel 200 logical px up
+PASS poll: an Arrange-mode drag moved the panel 200 logical px up
+PASS llhook: an Arrange-mode drag moved the panel 200 logical px up
+PASS split: an Arrange-mode drag moved the panel 200 logical px up
+INFO API requirement met, per strategy (7 cases): alpha 5/7; nchittest 5/7; poll 6/7; llhook 7/7; split 7/7; 
+INFO owned input windows created below their owner, per creation: False,False
+PASS after an explicit SetWindowPos(HWND_TOPMOST), every input window is above the visual surface
+PASS keys typed right after clicking the overlay reach the game
+PASS windows: keys typed with the pointer over the overlay go to the foreground game (under Wine with no window manager they were dropped)
+PASS the game never lost foreground, activation or focus during all clicks, drags and keys
+PASS the overlay was never activated, focused or sent a key (activate, setfocus, keydown = 0)
+PASS WM_MOUSEACTIVATE was answered MA_NOACTIVATE on the overlay's clicks
+PASS every game click and key logged GetForegroundWindow() == the game
+INFO overlay counters: Counts { lbutton: 33, lbutton_input_window: 7, mouseactivate: 33, nchittest: 107, nchittest_transparent: 13, activate: 0, ncactivate: 0, setfocus: 0, keydown: 0, reraise: 0, toggles: 26, drag_moves: 35, winevent_foreground: 3 }
+PASS after all those game clicks the overlay is still above the game (Win32 z-order)
+PASS and on screen: the panel background pixel is still the blend
+PASS a later WS_EX_TOPMOST game that activates goes above the overlay (same band)
+INFO with the topmost game above, the screen shows [200,60,40] at the panel (the game's red is 200,60,40)
+PASS windows: and the screen agrees (DWM composes the Win32 z-order): red at the panel
+PASS when that game exits, the foreground does not go to the overlay
+PASS SetWinEventHook(EVENT_SYSTEM_FOREGROUND) fires when the topmost game activates
+INFO event-only re-assertion, 1.5 s later: overlay below GAME2b
+PASS event + 250 ms z-order check: the overlay is back above the topmost game (Win32 z-order)
+PASS and the grip's input window is above the topmost game too
+PASS WindowFromPoint at the grip agrees: the overlay's input window
+INFO raises after GAME2c started: foreground event | covered by {"hwnd":"0x1c171a","title":"GAME2c","class":"IwrW32Game","pid":46368} | covered by {"hwnd":"0x1c171a","title":"GAME2c","class":"IwrW32Game","pid":46368}
+INFO after the re-assertion the screen shows [67,26,26] at the panel (the blend over the red game is 67,26,26)
+PASS windows: the screen follows the re-raise (DWM; under Wine the X stacking did not): the panel blends over the red game (67,26,26 +-3)
+INFO foreground after the topmost games exited: GAME
+PASS a click on the game makes it the foreground window again
+PASS up to here, no foreground change or activation in the game's log went to an overlay window
+INFO with DefWindowProc answering WM_MOUSEACTIVATE, after a click on the panel the foreground is: GAME; the overlay got: overlay_ncactivate(input-window), overlay_activate(input-window), overlay_setfocus(input-window)
+PASS windows: with DefWindowProc answering WM_MOUSEACTIVATE, WS_EX_NOACTIVATE alone keeps the game the foreground window (under Wine the overlay took it)
+PASS windows: but the clicked input window is still activated within its own thread (WM_ACTIVATE and WM_SETFOCUS), so MA_NOACTIVATE is still needed
+INFO after ctl monitor 0: window [3840,0,2560,1440], dpi 96, GetDpiForWindow 96, panel [580,1154,1400,170], WM_DPICHANGED: 96 suggested [3840,0,1463,823]
+PASS ctl monitor 0 moves the same HWND to \\.\DISPLAY2 (window rect = that monitor)
+PASS windows: moving to a 96 DPI monitor sends WM_DPICHANGED with that DPI (mixed DPI; Wine has one DPI)
+PASS the overlay now uses 96 DPI and the panel is re-laid out for it (height round(170 x scale))
+PASS the panel is drawn on the second monitor, blended over its game (20,43,73 +-3)
+PASS second monitor, split: reading-panel-body reaches the game
+PASS second monitor, split: reading-grip reaches the overlay
+PASS second monitor, split: arrange-panel reaches the overlay
+PASS second monitor, split: arrange-outside reaches the game
+PASS ctl monitor \\.\DISPLAY1 (by device name) moves it back, at 168 DPI again
+PASS no foreground change or activation in either game's log went to an overlay window
+PASS with MA_NOACTIVATE back on, the overlay was not activated, focused or sent a key on the second monitor or the way back
+PASS after a click on the game and the overlay quitting, the game is the foreground window
+PASS the overlay process exited after quit
+PASS screen capture 01-reading is not blank (more than one colour)
+PASS the capture taken with WDA_EXCLUDEFROMCAPTURE holds only the game (one colour, 40,120,200)
+PASS screen capture 03-arrange-dragged is not blank (more than one colour)
+PASS screen capture 04-reasserted-over-topmost-game is not blank (more than one colour)
+PASS screen capture 05-second-monitor is not blank (more than one colour)
+PASS the translation text is drawn (white pixels in the panel, 01-reading)

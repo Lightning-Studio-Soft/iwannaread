@@ -1,0 +1,3 @@
+{"cpu":"wcpu","gpu":"wgpu","frames":20,"identical":20,"lines":535,"differing":[]}
+{"cpu":"once-cpu-1","gpu":"once-gpu-1","frames":40,"identical":40,"lines":1062,"differing":[]}
+{"cpu":"once-cpu-2","gpu":"once-gpu-2","frames":40,"identical":40,"lines":1062,"differing":[]}

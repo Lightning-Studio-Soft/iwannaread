@@ -1,0 +1,9 @@
+vyrrange = "Alt+Shift+A"
+
+[engine]
+kind = "locaO"
+modt_size = 46.0
+background_opacity = 0.55
+pres= "visual-novel"
+settle_ms = 150
+reduce_motion = true

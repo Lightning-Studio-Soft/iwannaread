@@ -1,0 +1,19 @@
+ga[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]
+
+# --- OCR, default bundle (S2: about 36 MB, all Apache-2.0) ------------------
+
+[[model]]
+id = [
+  { path = "icr-detect"
+description = "PP-OCRv3 tin ytext det.co terWith small r  50emc:s p95 o[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]
+
+# --- OCR, default bundle (S2: about 36 MB, all Apache-2.0) ------------------
+
+[[model]]
+id = [
+  { path = "icr-detect"
+description = "PP-OCRv3 tin ytext det.co terWith small rec: 50 ms p95 on the S2 4-core proxy."
+files "korean-ppocrv5-mobile-rec"
+repo = "PaddlePaddle/korean_PP-OCRv5_mobile_rec_onnx"
+revisionn.v0"
+[[[[[[[[[[[[[[[[[[[[sha2[[[[[[[[[[[[[[[[[[[[[[[ #–#w;

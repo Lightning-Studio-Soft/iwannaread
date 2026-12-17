@@ -1,0 +1,86 @@
+{
+  "tag": "09-auto-tiled-niri-image-search",
+  "compositor": "niri",
+  "pass": true,
+  "source": "image-search",
+  "content_origin": [
+    16.0,
+    16.0
+  ],
+  "known_position": null,
+  "matches_known_position": null,
+  "check": {
+    "image": "/home/user/dev/iwannaread/.claude/worktrees/agent-ad82da74eb950be64/.cache/sessions/geometry-niri-187/geo/09-auto-tiled-niri-image-search.png",
+    "rect": [
+      56,
+      356,
+      720,
+      120
+    ],
+    "ring_pixels": 3344,
+    "ring_magenta": 3344,
+    "yellow_pixels": 0,
+    "first_yellow": null,
+    "inside": [
+      26,
+      42,
+      108
+    ],
+    "inside_is_navy": true,
+    "outside": [
+      34,
+      89,
+      84
+    ],
+    "outside_ok": true,
+    "pass": true
+  },
+  "geometry": {
+    "chain_errors": [],
+    "extra": {
+      "compositor": "niri",
+      "order": [
+        "fullscreen",
+        "xwayland",
+        "niri-ipc",
+        "image-search"
+      ]
+    },
+    "found": true,
+    "geometry": {
+      "decorated": null,
+      "fullscreen": false,
+      "global": [
+        16.0,
+        16.0,
+        800.0,
+        768.0
+      ],
+      "output": null,
+      "output_rect": null,
+      "rect": [
+        16.0,
+        16.0,
+        800.0,
+        768.0
+      ],
+      "source": "image-search"
+    },
+    "provider": "auto",
+    "query": {
+      "app_id": "iwr-game",
+      "frame_size": null,
+      "handle": null,
+      "pid": null,
+      "title": null
+    },
+    "query_ms": {
+      "max": 257.765,
+      "n": 1,
+      "p50": 257.765
+    },
+    "setup_ms": 3.668,
+    "x": 16.0,
+    "y": 16.0
+  }
+}

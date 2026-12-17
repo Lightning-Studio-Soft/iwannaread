@@ -1,0 +1,67 @@
+{
+  "compositor": "sway",
+  "preset": "game",
+  "first_translation_s": 39.5,
+  "checks": [
+    {
+      "check": "game_window_found",
+      "pass": true
+    },
+    {
+      "check": "setup_opens_on_first_run",
+      "pass": true
+    },
+    {
+      "check": "preset_step_second",
+      "pass": true
+    },
+    {
+      "check": "permission_preview_on_the_pc_path",
+      "pass": true
+    },
+    {
+      "check": "nothing_captured_during_the_sheet",
+      "pass": true
+    },
+    {
+      "check": "window_click_step_after_start",
+      "pass": true
+    },
+    {
+      "check": "nothing_captured_before_the_click",
+      "pass": true
+    },
+    {
+      "check": "capture_started_on_the_clicked_window",
+      "pass": true
+    },
+    {
+      "check": "area_step_opens_with_a_suggested_box",
+      "pass": true
+    },
+    {
+      "check": "suggested_box_kept_as_the_area",
+      "pass": true
+    },
+    {
+      "check": "display_is_the_presets",
+      "pass": true
+    },
+    {
+      "check": "setup_steps_over",
+      "pass": true
+    },
+    {
+      "check": "first_translation_under_60_s",
+      "pass": true
+    },
+    {
+      "check": "translated_with_the_built_in_engine",
+      "pass": true
+    },
+    {
+      "check": "saved_preset",
+      "pass": true
+    }
+  ]
+}

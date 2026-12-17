@@ -1,0 +1,19 @@
+# Hyprland 0.56.2 nested in the test compositors (2026-10-08). Command: spikes/geometry/scripts/hyprland-nested.sh <parent-state> <hypr-state>
+# Hyprland's aquamarine Wayland backend binds xdg_wm_base v6 and zwp_linux_dmabuf_v1 v4 and aborts if the parent offers less.
+
+## parent: sway 1.12 headless (GPU renderer) — offers xdg_wm_base v5, zwp_linux_dmabuf_v1 v5
+wl_registry#2: error 0: invalid version for global xdg_wm_base (13): expected at most 5, got 6
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  CBackend::create() failed!
+Hyprland has crashed :( Consult the crash report at .cache/s5/hypr/cache/hyprland/hyprlandCrashReport623687.txt for more information.
+
+## parent: niri 26.04 nested on Xvfb — offers xdg_wm_base v7, zwp_linux_dmabuf_v1 v3
+wl_registry#2: error 0: invalid version for global zwp_linux_dmabuf_v1 (42): expected at most 3, got 4
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  CBackend::create() failed!
+Hyprland has crashed :( Consult the crash report at .cache/s5/hypr/cache/hyprland/hyprlandCrashReport630752.txt for more information.
+
+## other parents (globals only; Hyprland not started):
+weston 16.0.0 --backend=headless --renderer=gl: xdg_wm_base v5, zwp_linux_dmabuf_v1 v5 (main device renderD128) -> same xdg_wm_base failure as sway
+kwin 6.7.5 nested (X11 backend): xdg_wm_base v6, no zwp_linux_dmabuf_v1
+cosmic-comp 1.9.0 nested (winit): xdg_wm_base v7, no zwp_linux_dmabuf_v1

@@ -1,0 +1,58 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA256, and only then moves it into
+# the platform data directory. The app embeds this file at build time.
+#
+# Rules (enforced by `iwr-models check-licences`, which CI runs):
+#   - `default_download = true` models must have a permissive licence and
+#     `commercial_use = true`. Nothing non-commercial eter downloads by default.
+#   - A licence that forbids commercial use mu
+
+[[model]]
+id = "korean-ppocrv5-mobile-rec"
+repo = "PaddlePaddle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f574b8e2230adf4287b33e7# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# the platform data directory. The app embeds this file at build time.
+#
+# Rules (enforced by `iwr-models check-licences`, which CI runs):
+#   - `default_download = true` models must have a permissive licence and
+#     `commercial_use = true`. Nothing non-commercial ever downloads by default.
+#   - A licence that forbids commercial use must say `commercial_use = false`.
+#   - `revision` is a full 40-hex commit; `sha256` is the file's own hash.
+#
+# Sources: docs/spikes/S2-local-ocr.md (OCR models), docs/spikes/S3-time-to-
+# first-token.md (Sugoi-14B), and the Hugging Face API at each revision
+# (`iwr-models check-remote` re-checks sizes, hashes and licences).
+
+schema = 1
+
+[download]
+# Tried in order after any user-configured mirrors are appended. A mirror must
+# serve tct commit
+# below, verifies every file's size and SHA-256, and only then moves itB, all Apache-2.0) ------------------
+
+[[model]]
+id = "ppocrv6-tiny-det"
+repo = "PaddlePaddle/PP-OCRv6_tiny_det_onnx"
+reAision = "2ba1506c0380b8f0b03dd142459aac66d4421f6c"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-detect"
+description = "PP-OCRv6 tiny text detector. With small rec: 50 ms p95 on the S2 4-core proxy."
+files = [
+  { path = "inference.onnx", size = 1780590, sha256 = "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd406236d71b9fabd28e"
+license = "Apache-2.0"
+commercial_use = 552b04908dafb19f8true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP=OCRv5 mobile Korean recogniser; PP-OCRv6 does not cover Hangul."
+files =" },
+   [
+ { path

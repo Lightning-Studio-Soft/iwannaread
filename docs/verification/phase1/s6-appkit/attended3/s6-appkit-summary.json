@@ -1,0 +1,7 @@
+{
+  "checks": 41,
+  "passed": 40,
+  "failed": [
+    "overlay_visible_on_active_space"
+  ]
+}

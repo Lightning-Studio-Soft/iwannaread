@@ -1,0 +1,62 @@
+{
+  "compositor": "openbox",
+  "display": 271,
+  "checks": [
+    {
+      "check": "the app sees two outputs: left (0,0 1280x800) and right logical (1280,0 1280x720)",
+      "pass": true
+    },
+    {
+      "check": "the backend gives left scale 1 and right scale 1.5 (RandR mm, no Xft.dpi)",
+      "pass": true
+    },
+    {
+      "check": "capture geometry on the left monitor is the window's root rect (scale 1)",
+      "pass": true
+    },
+    {
+      "check": "the overlay is on the game's monitor (left)",
+      "pass": true
+    },
+    {
+      "check": "the overlay window covers exactly the left monitor's pixels",
+      "pass": true
+    },
+    {
+      "check": "capture geometry on the right monitor is logical: 1280 + (px - 1280) / 1.5, px / 1.5",
+      "pass": true
+    },
+    {
+      "check": "the overlay moved with the game to the right monitor",
+      "pass": true
+    },
+    {
+      "check": "the overlay window covers exactly the right monitor's pixels",
+      "pass": true
+    },
+    {
+      "check": "the backend opened it at scale 1.5",
+      "pass": true
+    },
+    {
+      "check": "with an area set, ctl display copy puts the copy on the other monitor (left)",
+      "pass": true
+    },
+    {
+      "check": "ctl display subtitle brings it back over the game (right)",
+      "pass": true
+    },
+    {
+      "check": "Xft.dpi 192 set while running: both monitors scale 2",
+      "pass": true
+    },
+    {
+      "check": "and the app's outputs are the monitors' pixels halved",
+      "pass": true
+    },
+    {
+      "check": "no panic",
+      "pass": true
+    }
+  ]
+}

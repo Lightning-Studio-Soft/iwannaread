@@ -1,0 +1,3 @@
+lines: 300
+tokenizer: pieces identical 300/300, input ids identical 300/300
+greedy decode: output ids identical 300/300, text identical 300/300

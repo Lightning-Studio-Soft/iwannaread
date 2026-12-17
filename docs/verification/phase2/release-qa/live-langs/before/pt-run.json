@@ -1,0 +1,16 @@
+{
+  "lang": "pt",
+  "model": "default",
+  "loadavg": "8.81 23.58 22.45 11/8601 2524336",
+  "pass": true,
+  "checks": [
+    {
+      "check": "language_saved",
+      "pass": true
+    },
+    {
+      "check": "lines_translated",
+      "pass": true
+    }
+  ]
+}

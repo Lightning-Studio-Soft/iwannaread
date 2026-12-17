@@ -1,0 +1,110 @@
+# Pipeline e2e on nested COSMIC after the Fedora fixes (2026-10-09), release build of the working tree
+# Commands: scripts/e2e/pipeline.sh cosmic <display> <out> vn|area|guard (IWR_PIXEL_FONT=1 for the pixel-font control)
+# The pixel-font control's two failures are known: docs/phase2/real-game.md, Limits (HEAD before today fails them too)
+
+## cosmic-vn
+load at start: 2.30 1.48 2.44 3/7924 1898702
+PASS capture_started
+PASS first_line_translated
+PASS keys_reach_game_at_start
+PASS paused_line_not_translated
+PASS status_says_paused
+PASS resume_translates_the_waiting_line
+PASS keys_reach_game_at_end
+PASS overlay_never_got_a_key
+PASS overlay_never_got_a_click
+PASS every_line_read_once_and_translated_once
+PASS one_translated_generation_per_line_shown
+PASS speaker_names_read
+PASS ocr_cer_below_2_percent
+PASS enough_measured_lines
+PASS a_pipeline_overhead_p95_within_settle_plus_150ms
+PASS b_first_words_presented_p95_within_budget
+PASS overlay_shows_each_lines_translation
+PASS clicks_through_the_overlay_reach_the_game
+PASS overlay_drawn_over_the_ocr_region_in_cover_steps
+PASS no_ocr_result_contains_a_drawn_translation
+PASS ocr_never_reads_english_words
+PASS self_ocr_guard_never_needed
+PASS capture_is_a_window_source_excluding_the_overlay
+PASS no_pipeline_errors
+PASS typed_keys_reach_the_game
+PASS overlay_never_receives_a_key
+
+## cosmic-area
+load at start: 4.14 2.08 2.59 3/7929 1901004
+PASS capture_started
+PASS first_line_translated
+PASS keys_reach_game_at_start
+PASS candidates_sent
+PASS drag_selects_the_lyrics
+PASS translate_here_shows_in_place
+PASS lyric_pixels_replaced
+PASS pixels_outside_the_area_unchanged
+PASS lyric_clicks_reach_the_game
+PASS lyric_clicks_never_reach_the_overlay
+PASS keys_reach_game_at_end
+PASS overlay_never_got_a_key
+PASS each_lyric_read_once_into_blocks
+PASS enough_measured_lyrics
+PASS a_pipeline_overhead_p95_within_settle_plus_150ms
+PASS b_first_words_presented_p95_within_budget
+PASS known_lyrics_shown_at_once_from_memory
+PASS in_place_blocks_drawn_inside_the_area
+PASS ocr_of_screenshots_never_reads_the_original
+PASS original_glyphs_all_covered_by_blocks
+PASS detected_boxes_offered_to_the_picker
+PASS area_frames_read
+PASS no_ocr_result_contains_a_drawn_translation
+PASS ocr_never_reads_english_words
+PASS self_ocr_guard_never_needed
+PASS capture_is_a_window_source_excluding_the_overlay
+PASS no_pipeline_errors
+PASS typed_keys_reach_the_game
+PASS overlay_never_receives_a_key
+
+## cosmic-guard
+load at start: 3.85 2.25 2.63 5/7947 1902830
+PASS capture_started
+PASS first_line_translated
+PASS keys_reach_game_at_start
+PASS capture_is_an_output_that_sees_the_overlay
+PASS guard_rejects_the_overlays_own_text
+PASS overlay_text_never_translated
+PASS no_english_line_ever_read_as_source
+PASS in_place_refused_on_output_capture
+PASS refusal_badge_shown
+PASS keys_reach_game_at_end
+PASS overlay_never_got_a_key
+
+## cosmic-area-pixel-font
+load at start: 3.66 2.31 2.64 1/7931 1903988
+PASS capture_started
+PASS first_line_translated
+PASS keys_reach_game_at_start
+PASS candidates_sent
+PASS drag_selects_the_lyrics
+PASS translate_here_shows_in_place
+PASS lyric_pixels_replaced
+PASS pixels_outside_the_area_unchanged
+PASS lyric_clicks_reach_the_game
+PASS lyric_clicks_never_reach_the_overlay
+PASS keys_reach_game_at_end
+PASS overlay_never_got_a_key
+PASS each_lyric_read_once_into_blocks
+PASS enough_measured_lyrics
+PASS a_pipeline_overhead_p95_within_settle_plus_150ms
+PASS b_first_words_presented_p95_within_budget
+FAIL known_lyrics_shown_at_once_from_memory
+PASS in_place_blocks_drawn_inside_the_area
+PASS ocr_of_screenshots_never_reads_the_original
+FAIL original_glyphs_all_covered_by_blocks
+PASS detected_boxes_offered_to_the_picker
+PASS area_frames_read
+PASS no_ocr_result_contains_a_drawn_translation
+PASS ocr_never_reads_english_words
+PASS self_ocr_guard_never_needed
+PASS capture_is_a_window_source_excluding_the_overlay
+PASS no_pipeline_errors
+PASS typed_keys_reach_the_game
+PASS overlay_never_receives_a_key

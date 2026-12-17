@@ -1,0 +1,11 @@
+focus-in
+button-press button=0 col=160 row=70
+button-release button=0 col=160 row=70
+keys: abc
+button-press button=0 col=161 row=40
+button-release button=0 col=161 row=40
+keys: c
+button-press button=0 col=161 row=40
+button-release button=0 col=161 row=40
+focus-out
+focus-in

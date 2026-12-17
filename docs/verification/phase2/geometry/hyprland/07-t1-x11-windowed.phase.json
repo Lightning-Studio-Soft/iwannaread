@@ -1,0 +1,104 @@
+{
+  "n": 7,
+  "tag": "t1-x11-windowed",
+  "long": false,
+  "reference": "hyprctl clients -j: at, size",
+  "output": "WAYLAND-1",
+  "output_rect": {
+    "x": 0,
+    "y": 0,
+    "width": 800,
+    "height": 1280
+  },
+  "output_scale": 1,
+  "output_transform": 1,
+  "sway_content": [
+    150,
+    120,
+    500,
+    300
+  ],
+  "sway_fullscreen": false,
+  "frame_size": [
+    500,
+    300
+  ],
+  "ncc": {
+    "h": 300,
+    "ms": {
+      "n": 5,
+      "p50": 756.353
+    },
+    "ncc": 0.9999999403953552,
+    "ncc_coarse": 0.9973296523094177,
+    "w": 500,
+    "x": 150,
+    "y": 120
+  },
+  "ncc_logical": [
+    150,
+    120
+  ],
+  "geometry": {
+    "age_ms": 14.925,
+    "content": [
+      150.0,
+      120.0,
+      500.0,
+      300.0
+    ],
+    "fullscreen": false,
+    "logical": [
+      150.0,
+      120.0,
+      500.0,
+      300.0
+    ],
+    "measured_wall_ms": 1796231718112.421,
+    "output": "WAYLAND-1",
+    "provider": "hyprctl",
+    "scale": [
+      1.0,
+      1.0
+    ]
+  },
+  "map_box": [
+    31,
+    150,
+    437,
+    148
+  ],
+  "map_box_logical": [
+    181.0,
+    270.0,
+    437.0,
+    148.0
+  ],
+  "xwayland_alone": null,
+  "provider_output_rect": [
+    0.0,
+    0.0,
+    800.0,
+    1280.0
+  ],
+  "loadavg": "119.61 114.40 87.58 129/12827 107252",
+  "ncc_logical_match": {
+    "score": 0.9999999403953552,
+    "crop": "500x300+0+0",
+    "origin": [
+      150,
+      120
+    ]
+  },
+  "map_match": {
+    "score": 1.0,
+    "found": [
+      181,
+      270
+    ],
+    "expected": [
+      181.0,
+      270.0
+    ]
+  }
+}

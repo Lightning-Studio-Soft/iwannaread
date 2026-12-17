@@ -1,0 +1,2 @@
+2026-12-05T21:37:39.355442Z  INFO iwannaread: graphics gpu={"nvidia":false,"overlay_backend":"default","user_backend":null}
+iwannaread run: no API key for openrouter (environment or keyring)

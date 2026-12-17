@@ -1,0 +1,73 @@
+loadavg: 36.83 30.47 28.02 49/11241 2002556
+warning: Git tree '/home/user/dev/iwannaread-wt/quality' is dirty
+7 model files verified in /home/user/dev/iwannaread/.cache/models
+EXIT fetch-test-models 0
+warning: Git tree '/home/user/dev/iwannaread-wt/quality' is dirty
+verified 360 samples, 0 mismatches
+ocr set: .cache/eval/ocr-synth-v1 (360 crops, labels sha256 3cc348922a2c23c4)
+EXIT ocr-set 0
+real-game  real-game     21/  537 edits  CER  3.91%  gate   24 edits ( 4.47%)
+synthetic  en-clean          3/ 2523 edits  CER  0.12%  gate    5 edits ( 0.20%)
+synthetic  en-outline       10/ 2609 edits  CER  0.38%  gate   12 edits ( 0.46%)
+synthetic  ja-clean          4/ 1497 edits  CER  0.27%  gate    6 edits ( 0.40%)
+synthetic  ja-outline       24/ 1359 edits  CER  1.77%  gate   27 edits ( 1.99%)
+synthetic  ja-pixel         19/ 1233 edits  CER  1.54%  gate   21 edits ( 1.70%)
+synthetic  ja-ruby          10/ 1387 edits  CER  0.72%  gate   12 edits ( 0.87%)
+synthetic  ja-typewriter    15/  701 edits  CER  2.14%  gate   17 edits ( 2.43%)
+synthetic  ja-vertical      79/  948 edits  CER  8.33%  gate   87 edits ( 9.18%)
+synthetic  ko-clean         61/ 1425 edits  CER  4.28%  gate   68 edits ( 4.77%)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 41.56s
+EXIT cer_gates 0
+rhythm: 42 reads, worst CER 0.000
+novel: 31 reads, worst CER 0.059
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.51s
+EXIT minigames-ocr 0
+llama-sugoi14b: 300 lines, 20 pre-warms, 23 with format issues
+openrouter-haiku55: 300 lines, 20 pre-warms, 118 with format issues
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.91s
+gate chrf                    56.79 >=  56.48  ok
+gate chrf_pp                 55.67 >=  55.36  ok
+gate honorific:honorific     57.90 >=  56.40  ok
+gate honorific:no-honorific  56.54 >=  55.04  ok
+gate register:archaic        53.67 >=  52.16  ok
+gate register:casual         57.44 >=  55.94  ok
+gate register:keigo          56.90 >=  55.40  ok
+gate register:narration      56.44 >=  54.93  ok
+gate register:polite         62.51 >=  61.01  ok
+gate register:rough          49.41 >=  47.90  ok
+gate llama-sugoi14b: 10 floors met
+gate chrf                    64.18 >=  63.87  ok
+gate chrf_pp                 63.03 >=  62.72  ok
+gate honorific:honorific     67.36 >=  65.85  ok
+gate honorific:no-honorific  63.50 >=  61.99  ok
+gate register:archaic        58.12 >=  56.62  ok
+gate register:casual         63.16 >=  61.65  ok
+gate register:keigo          69.32 >=  67.82  ok
+gate register:narration      67.11 >=  65.60  ok
+gate register:polite         65.75 >=  64.25  ok
+gate register:rough          63.27 >=  61.77  ok
+gate openrouter-haiku55: 10 floors met
+EXIT mt-replay 0
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+EXIT mt-eval-tests 0
+capture/crop_dialogue_1080p
+capture/to_rgb8_1080p   time:   [2.2098 ms 2.3160 ms 2.4306 ms]
+capture/yuyv_to_bgra_1080p
+capture/nv12_to_bgra_1080p
+layout/split_speaker_dialogue
+layout/split_labels_dialogue
+layout/group_lines_40_boxes
+layout/same_line_groups_40_boxes
+vision/preprocess_to_rgb_dialogue
+vision/thumbnail_dialogue
+vision/thumbnail_changed_pixels
+vision/dedup_similarity_ja
+vision/dedup_similarity_en
+vision/dedup_check_full_memory_ja
+EXIT bench 0
+OPENROUTER_API_KEY not set
+EXIT rerecord-no-key 3 (expect 3)
+loadavg: 50.17 46.41 36.59 48/11263 2023417

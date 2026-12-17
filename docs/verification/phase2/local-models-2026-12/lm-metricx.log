@@ -1,0 +1,130 @@
+== gemma4-12b-product 2026-12-05T11:04:59-05:00 load: 95.86 78.29 68.90
+this derivation will be built:
+  /nix/store/fg2sda22d2jmssw1h1aqqanhdza9jfv9-python3-3.14.7-env.drv
+these 7 paths will be fetched (32.3 MiB download, 201.9 MiB unpacked):
+  /nix/store/1cfwcaq52pmh84q3na0sf7y3dx4hwcsw-python3.14-hf-xet-1.6.0
+  /nix/store/bzyzl5pvyzs2fz3lld2a9mc9r24x7l4x-python3.14-huggingface-hub-1.30.0
+  /nix/store/gbxnmdzzb9jzbim310a927iz5xxn2zbv-python3.14-safetensors-0.8.0
+  /nix/store/0cg75i12k55ia1fnsn6rgyai13md94d9-python3.14-sentencepiece-0.2.1
+  /nix/store/a3iy26bhli95vb4r159h836axd2yqhs7-python3.14-tokenizers-0.23.2
+  /nix/store/1i9zjp6dg19yfny93cy16mm5nd7mscwd-python3.14-transformers-5.17.0
+  /nix/store/5ckdl98kqs0q75vvndm6nvgl0pmfb829-sentencepiece-0.2.1
+copying path '/nix/store/gbxnmdzzb9jzbim310a927iz5xxn2zbv-python3.14-safetensors-0.8.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/1cfwcaq52pmh84q3na0sf7y3dx4hwcsw-python3.14-hf-xet-1.6.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/5ckdl98kqs0q75vvndm6nvgl0pmfb829-sentencepiece-0.2.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/bzyzl5pvyzs2fz3lld2a9mc9r24x7l4x-python3.14-huggingface-hub-1.30.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/0cg75i12k55ia1fnsn6rgyai13md94d9-python3.14-sentencepiece-0.2.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/a3iy26bhli95vb4r159h836axd2yqhs7-python3.14-tokenizers-0.23.2' from 'https://cache.nixos.org'...
+copying path '/nix/store/1i9zjp6dg19yfny93cy16mm5nd7mscwd-python3.14-transformers-5.17.0' from 'https://cache.nixos.org'...
+building '/nix/store/fg2sda22d2jmssw1h1aqqanhdza9jfv9-python3-3.14.7-env.drv'...
+[transformers] The tokenizer you are loading from '.cache/models/google__mt5-large' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading weights:   0%|          | 0/560 [00:00<?, ?it/s]Loading weights: 100%|██████████| 560/560 [00:00<00:00, 25893.33it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+loaded in 2.1 s; unexpected keys: set()
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/300 inputs
+MetricX-24 mean 1.828 over 300 lines in 68.2 s (0.227 s/line, 4 threads)
+== gemma4-12b-product-tuned 2026-12-05T11:06:27-05:00 load: 42.14 65.32 65.18
+[transformers] The tokenizer you are loading from '.cache/models/google__mt5-large' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading weights:   0%|          | 0/560 [00:00<?, ?it/s]Loading weights: 100%|██████████| 560/560 [00:00<00:00, 45429.78it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+loaded in 1.1 s; unexpected keys: set()
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/300 inputs
+MetricX-24 mean 1.818 over 300 lines in 40.9 s (0.136 s/line, 4 threads)
+== gemma4-12b-qat-product-tuned 2026-12-05T11:07:15-05:00 load: 25.61 57.70 62.61
+[transformers] The tokenizer you are loading from '.cache/models/google__mt5-large' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading weights:   0%|          | 0/560 [00:00<?, ?it/s]Loading weights: 100%|██████████| 560/560 [00:00<00:00, 41708.43it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+loaded in 1.6 s; unexpected keys: set()
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/300 inputs
+MetricX-24 mean 1.824 over 300 lines in 102.2 s (0.341 s/line, 4 threads)
+== gemma4-26b-a4b-qat-product-tuned 2026-12-05T11:09:05-05:00 load: 34.55 52.61 60.29
+[transformers] The tokenizer you are loading from '.cache/models/google__mt5-large' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading weights:   0%|          | 0/560 [00:00<?, ?it/s]Loading weights: 100%|██████████| 560/560 [00:00<00:00, 51157.85it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+loaded in 1.1 s; unexpected keys: set()
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/300 inputs
+MetricX-24 mean 1.791 over 300 lines in 45.3 s (0.151 s/line, 4 threads)
+== gemma4-e4b-qat-product-tuned 2026-12-05T11:09:57-05:00 load: 24.14 46.74 57.84
+[transformers] The tokenizer you are loading from '.cache/models/google__mt5-large' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading weights:   0%|          | 0/560 [00:00<?, ?it/s]Loading weights: 100%|██████████| 560/560 [00:00<00:00, 49677.68it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+loaded in 1.0 s; unexpected keys: set()
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/300 inputs
+MetricX-24 mean 2.010 over 300 lines in 51.5 s (0.172 s/line, 4 threads)
+== hy-mt2-7b-product 2026-12-05T11:10:55-05:00 load: 20.50 42.04 55.60
+[transformers] The tokenizer you are loading from '.cache/models/google__mt5-large' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading weights:   0%|          | 0/560 [00:00<?, ?it/s]Loading weights: 100%|██████████| 560/560 [00:00<00:00, 50618.73it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+loaded in 1.1 s; unexpected keys: set()
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/300 inputs
+MetricX-24 mean 2.144 over 300 lines in 70.7 s (0.236 s/line, 4 threads)
+== hy-mt3-1.8b-product 2026-12-05T11:12:12-05:00 load: 35.10 41.00 54.07
+[transformers] The tokenizer you are loading from '.cache/models/google__mt5-large' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading weights:   0%|          | 0/560 [00:00<?, ?it/s]Loading weights:  53%|█████▎    | 295/560 [00:00<00:00, 2785.61it/s]Loading weights: 100%|██████████| 560/560 [00:00<00:00, 3497.52it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+loaded in 3.9 s; unexpected keys: set()
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/300 inputs
+MetricX-24 mean 2.492 over 300 lines in 50.3 s (0.168 s/line, 4 threads)
+== hy-mt3-30b-a3b-product 2026-12-05T11:13:20-05:00 load: 32.53 40.22 52.99
+[transformers] The tokenizer you are loading from '.cache/models/google__mt5-large' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading weights:   0%|          | 0/560 [00:00<?, ?it/s]Loading weights: 100%|██████████| 560/560 [00:00<00:00, 48324.46it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+loaded in 1.0 s; unexpected keys: set()
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/300 inputs
+MetricX-24 mean 2.143 over 300 lines in 50.9 s (0.170 s/line, 4 threads)
+== hy-mt3-7b-product 2026-12-05T11:14:18-05:00 load: 29.31 37.43 51.20
+[transformers] The tokenizer you are loading from '.cache/models/google__mt5-large' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading weights:   0%|          | 0/560 [00:00<?, ?it/s]Loading weights: 100%|██████████| 560/560 [00:00<00:00, 27952.71it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+loaded in 3.0 s; unexpected keys: set()
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/300 inputs
+MetricX-24 mean 2.245 over 300 lines in 184.7 s (0.616 s/line, 4 threads)
+== index-translate-omni-2b-product 2026-12-05T11:17:48-05:00 load: 175.44 100.12 72.76
+[transformers] The tokenizer you are loading from '.cache/models/google__mt5-large' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading weights:   0%|          | 0/560 [00:00<?, ?it/s]Loading weights: 100%|██████████| 560/560 [00:00<00:00, 46529.52it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+loaded in 1.7 s; unexpected keys: set()
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/300 inputs
+MetricX-24 mean 6.660 over 300 lines in 42.1 s (0.140 s/line, 4 threads)
+== index-translate-omni-9b-product 2026-12-05T11:19:32-05:00 load: 76.12 93.07 73.63
+[transformers] The tokenizer you are loading from '.cache/models/google__mt5-large' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading weights:   0%|          | 0/560 [00:00<?, ?it/s]Loading weights: 100%|██████████| 560/560 [00:00<00:00, 14510.65it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+loaded in 2.6 s; unexpected keys: set()
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/300 inputs
+MetricX-24 mean 1.973 over 300 lines in 50.0 s (0.167 s/line, 4 threads)
+== qwen38-27b-base-product 2026-12-05T11:20:38-05:00 load: 44.39 80.70 70.68
+[transformers] The tokenizer you are loading from '.cache/models/google__mt5-large' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading weights:   0%|          | 0/560 [00:00<?, ?it/s]Loading weights: 100%|██████████| 560/560 [00:00<00:00, 26790.27it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+loaded in 1.2 s; unexpected keys: set()
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/300 inputs
+MetricX-24 mean 2.029 over 300 lines in 48.4 s (0.161 s/line, 4 threads)
+== qwen38-27b-heretic-jaen-product 2026-12-05T11:21:34-05:00 load: 29.67 70.37 67.72
+[transformers] The tokenizer you are loading from '.cache/models/google__mt5-large' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading weights:   0%|          | 0/560 [00:00<?, ?it/s]Loading weights: 100%|██████████| 560/560 [00:00<00:00, 47828.51it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+loaded in 1.2 s; unexpected keys: set()
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 0/300 inputs
+MetricX-24 mean 1.827 over 300 lines in 64.1 s (0.214 s/line, 4 threads)
+== rikai-jp-eng-1.4b-product 2026-12-05T11:22:46-05:00 load: 29.81 62.09 65.04
+[transformers] The tokenizer you are loading from '.cache/models/google__mt5-large' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading weights:   0%|          | 0/560 [00:00<?, ?it/s]Loading weights: 100%|██████████| 560/560 [00:00<00:00, 51451.45it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+loaded in 1.0 s; unexpected keys: set()
+self-check (identical, empty, unrelated): [0.9283226728439331, 10.277852058410645, 12.046006202697754]
+HF fast tokenizer disagrees with SentencePiece on 300/300 inputs
+MetricX-24 mean 9.993 over 300 lines in 43.0 s (0.143 s/line, 4 threads)

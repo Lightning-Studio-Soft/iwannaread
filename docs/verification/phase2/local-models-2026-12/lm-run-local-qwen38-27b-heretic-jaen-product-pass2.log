@@ -1,0 +1,5 @@
+# 2026-12-05T11:41:50-05:00 load: 100.18 96.39 74.83 model: qwen38-27b-heretic-jaen gguf: /home/user/dev/iwannaread-wt/model-survey/.cache/models/mradermacher__Qwen3.8-27B-Ultra-Uncensored-Heretic-Japanese-to-English-Translator-GGUF/Qwen3.8-27B-Ultra-Uncensored-Heretic-Japanese-to-English-Translator.IQ4_XS.gguf server args: none
+# gtt_used before load: 27866292224, after load: 44206534656 (delta 15583 MiB)
+# sampling: temperature 0.1 + {"top_k":40,"top_p":0.95,"min_p":0.05,"repeat_penalty":1.1,"seed":42,"chat_template_kwargs":{"enable_thinking":false}}; prompt: docs/verification/phase2/translators/translators-product-system-prompt.txt; clean: strict
+100 lines, 0 errors; TTFT p50 866.8 ms, p95 2048.3 ms (min 455.1, max 5134.8)
+# end 2026-12-05T11:45:57-05:00 load: 32.72 61.42 65.43

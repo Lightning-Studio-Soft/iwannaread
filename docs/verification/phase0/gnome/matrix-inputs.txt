@@ -1,0 +1,4 @@
+GNOME 51: /nix/store/2765k7hk3cwb4hywbrkcq1560qmz73vw-gnome-shell-51.0/bin/gnome-shell (spikes/x11-overlay/nix/gnome-51.nix) | gsd-xsettings and mesa from the flake's nixpkgs
+GNOME 50: gnome-shell from the flake's nixpkgs (/nix/store/ka1nh3bpy7r3vy2qhfgka1glbb64i1y0-gnome-shell-50.4/bin/gnome-shell)
+GNOME 49: /nix/store/q075sh78jdd8iyc1lm5wvfw24h40fc3a-gnome-shell-49.4/bin/gnome-shell | /nix/store/yjcffnriqddwdmd4488fzxxw77b0i93m-gnome-settings-daemon-49.1/libexec/gsd-xsettings | mesa /nix/store/x2mh4drhlh7wk3plcjj0b8ynsy3lphnj-mesa-25.2.6
+GNOME 48: /nix/store/gf8m3ccd9agh1f4vqxwd8mgb2b2bgrfk-gnome-shell-48.2/bin/gnome-shell | /nix/store/jkhkq48ass1vfxqa2nj0d3d3zcrqxzfc-gnome-settings-daemon-48.1/libexec/gsd-xsettings | mesa /nix/store/r7p5mpg5wzqwnikgp72nsjg705m6ky14-mesa-25.0.7

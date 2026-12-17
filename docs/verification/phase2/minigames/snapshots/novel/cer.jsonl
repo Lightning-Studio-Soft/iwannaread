@@ -1,0 +1,32 @@
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"card-00","kind":"title","read":"第一章","truth":"第一章"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"card-00-sub","kind":"title","read":"灯台守の手紙","truth":"灯台守の手紙"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"speaker-07","kind":"speaker","read":"灯","truth":"灯"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[OcrLine { text: \"つくえ\", confidence: 0.99468684, bbox: Rect { x: 271.0, y: 5.0, width: 47.0, height: 18.0 }, vertical: false }]","id":"line-07","kind":"dialogue","read":"「おじいちゃんの机から出てきたんでしょ？」","truth":"「おじいちゃんの机から出てきたんでしょ？」"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"quick-auto","kind":"ui","read":"Auto","truth":"Auto"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"quick-save","kind":"ui","read":"Save","truth":"Save"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"quick-load","kind":"ui","read":"Load","truth":"Load"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[OcrLine { text: \"ふうとう\", confidence: 0.999861, bbox: Rect { x: 435.0, y: 3.0, width: 68.0, height: 24.0 }, vertical: false }]","id":"line-05","kind":"dialogue","read":"僕はポケットから、色あせた封筒を取り出した。","truth":"僕はポケットから、色あせた封筒を取り出した。"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"line-02","kind":"dialogue","read":"「湊くん、遅いよ","truth":"「湊くん、遅いよ"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"choice-10-0","kind":"choice","read":"手紙を開ける","truth":"手紙を開ける"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"choice-10-1","kind":"choice","read":"灯台へ届ける","truth":"灯台へ届ける"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"choice-10-2","kind":"choice","read":"明日まで待つ","truth":"明日まで待つ"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"choice-hint","kind":"ui","read":"選んでください","truth":"選んでください"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"backlog-08","kind":"backlog","read":"「うん。消印は三十年前。でも、まだ封が開いてない」","truth":"「うん。消印は三十年前。でも、まだ封が開いてない」"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"backlog-09","kind":"backlog","read":"「……どうする?」","truth":"「……どうする？」"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"backlog-18","kind":"backlog","read":"「届けよう。宛名の人が、まだいるかもしれない」","truth":"「届けよう。宛名の人が、まだいるかもしれない」"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"backlog-19","kind":"backlog","read":"「三十年だよ？……でも、そういうところ、嫌いじゃない」","truth":"「三十年だよ？ ……でも、そういうところ、嫌いじゃない」"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"backlog-26","kind":"backlog","read":"岬の灯台まで、海沿いの細い道を歩いた。","truth":"岬の灯台まで、海沿いの細い道を歩いた。"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"backlog-27","kind":"backlog","read":"灯台はもう何年も、光を灯していないはずだった。","truth":"灯台はもう何年も、光を灯していないはずだった。"}
+{"bound":0.05,"cer":0.058823529411764705,"furigana_dropped":"[]","id":"backlog-28","kind":"backlog","read":"「ねえ、見て。てっペんが光ってる」","truth":"「ねえ、見て。てっぺんが光ってる」"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"backlog-29","kind":"backlog","read":"「誰か、いるのか?」","truth":"「誰か、いるのか？」"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"backlog-30","kind":"backlog","read":"「……こんな夜更けに、客とは珍しい」","truth":"「……こんな夜更けに、客とは珍しい」"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"backlog-title","kind":"ui","read":"バックログ","truth":"バックログ"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"menu-title","kind":"menu","read":"システムメニュー","truth":"システムメニュー"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"menu-resume","kind":"menu","read":"ゲームに戻る","truth":"ゲームに戻る"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"menu-backlog","kind":"menu","read":"バックログ","truth":"バックログ"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"menu-save","kind":"menu","read":"セーブ","truth":"セーブ"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"menu-load","kind":"menu","read":"ロード","truth":"ロード"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"menu-restart","kind":"menu","read":"はじめから","truth":"はじめから"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"menu-quit","kind":"menu","read":"ゲーム終了","truth":"ゲーム終了"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"card-43","kind":"title","read":"第一章完","truth":"第一章　完"}
+{"bound":0.01,"chars":325,"edits":1,"reads":31,"summary":true,"total_cer":0.003076923076923077,"worst_cer":0.058823529411764705}

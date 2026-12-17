@@ -1,0 +1,15 @@
+# kwin_wayland --version: kwin 6.7.5
+## after unloadEffect: isEffectLoaded   boolean false
+[22:23:41.671783] ext_background_effect_manager_v1#3.capabilities(0)
+[22:23:41.671988]  -> ext_background_effect_manager_v1#3.destroy()
+  "blur": null,
+  "blur_unused": "ext_background_effect_manager_v1 advertised, capabilities 0x0 without blur",
+## after loadEffect: isEffectLoaded   boolean true
+[22:23:42.746856] ext_background_effect_manager_v1#3.capabilities(1)
+[22:23:42.747098]  -> ext_background_effect_manager_v1#3.destroy()
+  "blur": "ext_background_effect_manager_v1",
+## after unloadEffect: isEffectLoaded   boolean false
+[22:23:43.808020] ext_background_effect_manager_v1#3.capabilities(0)
+[22:23:43.808424]  -> ext_background_effect_manager_v1#3.destroy()
+  "blur": null,
+  "blur_unused": "ext_background_effect_manager_v1 advertised, capabilities 0x0 without blur",

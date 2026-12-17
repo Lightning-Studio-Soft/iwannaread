@@ -1,0 +1,83 @@
+{
+  "scene": "rhythm",
+  "device": "/dev/video20",
+  "lines": 4,
+  "loadavg": [
+    "0.00 0.02 0.07 1/492 8437",
+    "0.34 0.11 0.10 1/579 9687"
+  ],
+  "checks": [
+    {
+      "check": "setup_opens_on_first_run",
+      "pass": true
+    },
+    {
+      "check": "nothing_captured_during_setup",
+      "pass": true
+    },
+    {
+      "check": "setup_reaches_its_last_step",
+      "pass": true
+    },
+    {
+      "check": "setup_closes",
+      "pass": true
+    },
+    {
+      "check": "setup_saved_the_choices",
+      "pass": true
+    },
+    {
+      "check": "settings_card_is_read",
+      "pass": true
+    },
+    {
+      "check": "capture_is_external",
+      "pass": true
+    },
+    {
+      "check": "overlay_mirrors_the_1920x1080_frame",
+      "pass": true
+    },
+    {
+      "check": "the_mirror_is_shown",
+      "pass": true
+    },
+    {
+      "check": "mirror_inside_its_monitor",
+      "pass": true
+    },
+    {
+      "check": "phone_view_on_from_settings",
+      "pass": true
+    },
+    {
+      "check": "every_line_read_from_the_card",
+      "pass": true
+    },
+    {
+      "check": "every_line_translated_in_the_mirror",
+      "pass": true
+    },
+    {
+      "check": "every_line_presented",
+      "pass": true
+    },
+    {
+      "check": "glossary_loaded",
+      "pass": true
+    },
+    {
+      "check": "lyrics_say_mic_not_mike",
+      "pass": true
+    },
+    {
+      "check": "phone_shows_the_latest_translation",
+      "pass": true
+    },
+    {
+      "check": "app_still_running",
+      "pass": true
+    }
+  ]
+}

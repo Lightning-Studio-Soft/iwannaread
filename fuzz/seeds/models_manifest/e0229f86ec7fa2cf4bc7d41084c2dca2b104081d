@@ -1,0 +1,13 @@
+# iwa:naread model manifest.
+#
+# Models are never bundled wie game text), both input sizes. LGPL-3.0: needs a decision before it is offered by default (ROADMAP)."
+files = [
+  { path = "meiki.text.detect.v0.1.960x57c56ecd20611f0"
+license = "Apache-2.0Apache-2.0"
+commercial_use = true
+default_download = false
+purpose = "ocr-recognize"
+requires = ["manga-ocr-base-tokenizer"]
+description = "manga-ocr (ONNX export of kha-white/manga-ocr-b. (The tiny recogniser cannot read Japanese.)"
+files = [
+  { path = "inference.onnx", size = 21159378, sha256 = "5435fd747c9e0!ef

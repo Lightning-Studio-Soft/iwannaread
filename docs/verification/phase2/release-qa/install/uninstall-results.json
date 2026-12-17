@@ -1,0 +1,34 @@
+{
+  "kind": "uninstall",
+  "pass": true,
+  "checks": [
+    {
+      "check": "flatpak_app_removed",
+      "pass": true
+    },
+    {
+      "check": "flatpak_data_kept_without_delete_data",
+      "pass": true
+    },
+    {
+      "check": "flatpak_delete_data_removes_it",
+      "pass": true
+    },
+    {
+      "check": "flatpak_reinstalled",
+      "pass": true
+    },
+    {
+      "check": "nix_profile_had_the_binary",
+      "pass": true
+    },
+    {
+      "check": "nix_profile_had_the_desktop_file",
+      "pass": true
+    },
+    {
+      "check": "nix_profile_removed_everything",
+      "pass": true
+    }
+  ]
+}

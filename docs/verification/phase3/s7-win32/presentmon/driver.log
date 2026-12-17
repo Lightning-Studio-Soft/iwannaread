@@ -1,0 +1,45 @@
+22:08:32.644 session 1, idle 89375 ms, foreground before: (a window that is not the test's)
+22:08:32.943 INFO Windows: Microsoft Windows 11 Home 10.0.26300 build 26300; GPUs: AMD Radeon(TM) Graphics (3840x2160 at 60 Hz); NVIDIA GeForce RTX 4080 SUPER (2560x1440 at 143 Hz)
+22:08:32.969 INFO monitor 0: \\.\DISPLAY1 rect [3840,0,2560,1440] dpi 96
+22:08:33.078 ok: game window
+22:08:33.169 ok: the game covers the test monitor
+22:08:35.047 PASS the solid game is the foreground window (after a click on it if it could not take it)
+22:08:35.079 INFO the novel opens at logical 2560,206 (primary monitor DPI 168), to fill monitor 0
+22:08:40.262 ok: the novel window
+22:08:40.347 ok: the novel covers the test monitor
+22:08:40.387 ok: the novel fills the monitor, on top
+22:08:40.399 PASS the novel fills the test monitor and is the window under its centre
+22:08:41.431 PASS the novel is the foreground window (after a click on it if it could not take it)
+22:08:44.554 PresentMon alone: --process_name iwr-novel.exe --process_name iwr-s7-overlay.exe --output_file "C:\Users\user\iwannaread-test\.cache\s7-pm\pm-alone.csv" --timed 10 --terminate_after_timed --no_console_stats --no_track_input --v1_metrics --session_name iwr-presentmon --stop_existing_session
+22:08:54.879 INFO PresentMon alone: exit 0, 618 rows, novel 618: Hardware Composed: Independent Flip x618; foreground before/after: GAME-novel / GAME-novel; covered before/after: True / True
+22:08:54.897 PASS PresentMon recorded the novel alone
+22:08:57.766 ok: overlay status
+22:08:59.838 INFO overlay: window [3840,0,2560,1440], panel [4420,1154,1400,170], affinity 17, mode Reading
+22:08:59.866 PASS the novel kept the foreground when the overlay started
+22:08:59.959 PresentMon reading: --process_name iwr-novel.exe --process_name iwr-s7-overlay.exe --output_file "C:\Users\user\iwannaread-test\.cache\s7-pm\pm-reading.csv" --timed 10 --terminate_after_timed --no_console_stats --no_track_input --v1_metrics --session_name iwr-presentmon --stop_existing_session
+22:09:10.320 INFO PresentMon reading: exit 0, 600 rows, novel 600: Hardware Composed: Independent Flip x600; foreground before/after: GAME-novel / GAME-novel; covered before/after: True / True
+22:09:10.330 PASS PresentMon recorded the novel under the Reading-mode overlay
+22:09:12.525 PresentMon arrange: --process_name iwr-novel.exe --process_name iwr-s7-overlay.exe --output_file "C:\Users\user\iwannaread-test\.cache\s7-pm\pm-arrange.csv" --timed 10 --terminate_after_timed --no_console_stats --no_track_input --v1_metrics --session_name iwr-presentmon --stop_existing_session
+22:09:22.812 INFO PresentMon arrange: exit 0, 600 rows, novel 600: Hardware Composed: Independent Flip x600; foreground before/after: GAME-novel / GAME-novel; covered before/after: True / True
+22:09:22.818 PASS PresentMon recorded the novel under the Arrange-mode overlay
+22:09:25.004 PresentMon hidden: --process_name iwr-novel.exe --process_name iwr-s7-overlay.exe --output_file "C:\Users\user\iwannaread-test\.cache\s7-pm\pm-hidden.csv" --timed 10 --terminate_after_timed --no_console_stats --no_track_input --v1_metrics --session_name iwr-presentmon --stop_existing_session
+22:09:35.311 INFO PresentMon hidden: exit 0, 600 rows, novel 600: Hardware Composed: Independent Flip x600; foreground before/after: GAME-novel / GAME-novel; covered before/after: True / True
+22:09:37.643 PresentMon reading-affinity-none: --process_name iwr-novel.exe --process_name iwr-s7-overlay.exe --output_file "C:\Users\user\iwannaread-test\.cache\s7-pm\pm-reading-affinity-none.csv" --timed 10 --terminate_after_timed --no_console_stats --no_track_input --v1_metrics --session_name iwr-presentmon --stop_existing_session
+22:09:47.931 INFO PresentMon reading-affinity-none: exit 0, 599 rows, novel 599: Hardware Composed: Independent Flip x599; foreground before/after: GAME-novel / GAME-novel; covered before/after: True / True
+22:09:47.946 PASS the novel kept the foreground through the PresentMon cases
+22:09:48.041 INFO overlay counters after the PresentMon cases: Counts { lbutton: 0, mouseactivate: 0, activate: 0, ncactivate: 0, setfocus: 0, keydown: 0, drag_moves: 0, renders: 3, render_errors: 0, dpichanged: 0, hides: 1, shows: 1, mode_changes: 2 }
+22:09:51.334 INFO affinity none (reads 0): GDI transparent [40,120,200] panel [24,54,92] grip [234,138,20] block [244,246,243]; expected panel [24,54,92]
+22:09:51.902 INFO affinity none: wgc transparent [40,120,200] panel [24,54,92] grip [234,138,20] block [244,246,243] (11.2 ms to the first frame)
+22:09:52.198 INFO affinity none: dxgi transparent [40,120,200] panel [24,54,92] grip [234,138,20] block [244,246,243] (14.9 ms to the first frame)
+22:09:52.226 PASS affinity none: gdi sees the overlay (game exact through alpha 0, grip 234,138,20 +-1, panel blend +-3)
+22:09:52.234 PASS affinity none: wgc sees the overlay (game exact through alpha 0, grip 234,138,20 +-1, panel blend +-3)
+22:09:52.243 PASS affinity none: dxgi sees the overlay (game exact through alpha 0, grip 234,138,20 +-1, panel blend +-3)
+22:09:53.432 INFO affinity exclude (reads 17): GDI transparent [40,120,200] panel [40,120,200] grip [40,120,200] block [40,120,200]; expected panel [24,54,92]
+22:09:53.811 INFO affinity exclude: wgc transparent [40,120,200] panel [40,120,200] grip [40,120,200] block [40,120,200] (10.7 ms to the first frame)
+22:09:54.114 INFO affinity exclude: dxgi transparent [40,120,200] panel [40,120,200] grip [40,120,200] block [40,120,200] (12.2 ms to the first frame)
+22:09:54.127 PASS WDA_EXCLUDEFROMCAPTURE: gdi shows only the game at the panel, the grip and the block (40,120,200 exactly)
+22:09:54.134 PASS WDA_EXCLUDEFROMCAPTURE: wgc shows only the game at the panel, the grip and the block (40,120,200 exactly)
+22:09:54.141 PASS WDA_EXCLUDEFROMCAPTURE: dxgi shows only the game at the panel, the grip and the block (40,120,200 exactly)
+22:09:54.167 PASS the game kept the foreground through the captures
+22:09:56.272 PASS the overlay process exited after quit
+22:09:56.275 finish: done

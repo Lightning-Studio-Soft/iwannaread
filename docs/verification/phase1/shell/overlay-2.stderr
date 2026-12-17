@@ -1,0 +1,3 @@
+[2m2026-10-09T12:26:38.730148Z[0m [32m INFO[0m [2miwannaread::shell[0m[2m:[0m tray item registered
+[2m2026-10-09T12:26:38.731036Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/tmp/claude-1000/iwr-rt130/iwannaread.sock
+[2m2026-10-09T12:26:38.897391Z[0m [33m WARN[0m [2mwgpu_hal::gles::egl[0m[2m:[0m Re-initializing Gles context due to Wayland window

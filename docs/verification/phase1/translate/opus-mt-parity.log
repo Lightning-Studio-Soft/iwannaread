@@ -1,0 +1,9 @@
+# MODELS=/home/user/dev/iwannaread/.cache/models crates/translate/scripts/opus-mt-parity.sh
+# 2026-10-08T22:48:31-04:00 load: 4.73 6.21 10.20
+/nix/store/1z42rcs6r7daq8rpp2lnjqb48fxgd549-python3-3.14.7-env/lib/python3.14/site-packages/transformers/models/marian/tokenization_marian.py:176: UserWarning: Recommended: pip install sacremoses.
+  warnings.warn("Recommended: pip install sacremoses.")
+Loading weights:   0%|          | 0/258 [00:00<?, ?it/s]Loading weights: 100%|██████████| 258/258 [00:00<00:00, 59746.60it/s]
+lines: 300
+tokenizer: pieces identical 300/300, input ids identical 300/300
+greedy decode: output ids identical 300/300, text identical 300/300
+# end 2026-10-08T22:50:04-04:00 load: 5.73 6.21 9.81

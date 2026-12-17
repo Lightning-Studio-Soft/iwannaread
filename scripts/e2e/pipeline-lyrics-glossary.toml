@@ -1,0 +1,8 @@
+# A glossary for scripts/e2e/pipeline-lyrics.txt (the rhythm-game area test):
+# マイク is the microphone, never the name Mike. Written for this test (CC0).
+name = "Test lyrics"
+
+[[term]]
+jp = "マイク"
+en = "microphone"
+note = "the microphone, never the name Mike"

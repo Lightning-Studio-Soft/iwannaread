@@ -1,0 +1,50 @@
+$ cargo fmt --all -- --check
+# 2026-10-08T22:52:20-04:00 commit cd1fbc7
+fmt: ok
+$ cargo clippy --workspace --all-targets -- -D warnings
+# 2026-10-08T22:52:20-04:00 commit cd1fbc7
+    Checking iwr-bus v0.1.0 (/home/user/dev/iwannaread/.claude/worktrees/agent-a7ea37e763b19341f/crates/bus)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.21s
+$ cargo test --workspace
+# 2026-10-08T22:52:20-04:00 commit cd1fbc7
+     Running unittests src/main.rs (target/debug/deps/iwannaread-f5d19459481ee682)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/deps/iwr_bus-64ada7fe49aacdce)
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+     Running tests/debug_events_ipc.rs (target/debug/deps/debug_events_ipc-4bced792c0f855de)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.03s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running tests/hooked_ws.rs (target/debug/deps/hooked_ws-dec2705450ba1b17)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.76s
+     Running tests/portal_private_bus.rs (target/debug/deps/portal_private_bus-e35a59ecdb20ae66)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+     Running tests/tray_private_bus.rs (target/debug/deps/tray_private_bus-567c3b954fa61655)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running unittests src/lib.rs (target/debug/deps/iwr_capture-dfc21d027b0137ce)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/deps/iwr_core-f8a5133eba17bad9)
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/main.rs (target/debug/deps/iwr_stimulus-2babf910e2112032)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/deps/iwr_surface-6565264e0ed29ff0)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/deps/iwr_translate-7d3351810a4908b9)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/deps/iwr_ui-fa7fe7cb9ab994d8)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/snapshots.rs (target/debug/deps/snapshots-23146e80dcc79f0e)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running unittests src/lib.rs (target/debug/deps/iwr_vision-009aadf5d95d0924)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running unittests src/main.rs (target/debug/deps/iwr_wl_input-c439514cdadb3afe)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+$ cargo deny check
+# 2026-10-08T22:52:23-04:00 commit cd1fbc7
+advisories ok, bans ok, licenses ok, sources ok

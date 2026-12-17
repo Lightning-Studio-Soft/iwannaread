@@ -1,0 +1,16 @@
+test geometry::chain_tests::chain_compositor_state_outranks_xwaylands_guess_for_a_game_windowed_at_desktop_resolution ... FAILED
+test geometry::chain_tests::chain_fullscreen_on_a_portrait_output_matches_the_rotated_mode ... FAILED
+test geometry::chain_tests::chain_kwin_outranks_xwayland_pixel_coordinates_for_a_fullscreen_x11_game_at_200 ... FAILED
+test geometry::chain_tests::tracker_frame_path_never_waits_for_a_slow_provider ... FAILED
+thread 'geometry::chain_tests::chain_compositor_state_outranks_xwaylands_guess_for_a_game_windowed_at_desktop_resolution' (2874401) panicked at crates/capture/src/geometry/chain_tests.rs:141:5:
+assertion `left == right` failed
+  left: Some("fullscreen")
+ right: Some("sway-ipc")
+thread 'geometry::chain_tests::chain_fullscreen_on_a_portrait_output_matches_the_rotated_mode' (2874402) panicked at crates/capture/src/geometry/chain_tests.rs:179:60:
+thread 'geometry::chain_tests::chain_kwin_outranks_xwayland_pixel_coordinates_for_a_fullscreen_x11_game_at_200' (2874403) panicked at crates/capture/src/geometry/chain_tests.rs:165:5:
+assertion `left == right` failed
+  left: Rect { x: 3414.0, y: 0.0, width: 3840.0, height: 2160.0 }
+ right: Rect { x: 1707.0, y: 0.0, width: 1920.0, height: 1080.0 }
+thread 'geometry::chain_tests::tracker_frame_path_never_waits_for_a_slow_provider' (2874404) panicked at crates/capture/src/geometry/chain_tests.rs:231:9:
+test result: FAILED. 0 passed; 4 failed; 0 ignored; 0 measured; 89 filtered out; finished in 0.80s
+error: test failed, to rerun pass `-p iwr-capture --lib`

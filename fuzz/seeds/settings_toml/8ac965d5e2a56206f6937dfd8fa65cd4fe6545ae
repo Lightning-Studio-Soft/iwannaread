@@ -1,0 +1,7 @@
+versize = 46.0
+background_nge = "Alt+Shift+A"
+
+[ennced]
+preset = "misual-novel"
+settle_ms = 300
+reduce_motion = true

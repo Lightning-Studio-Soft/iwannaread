@@ -1,0 +1,4 @@
+2026-10-09T03:01:51.380809Z DEBUG niri::dbus::mutter_screen_cast: record_window properties=RecordWindowProperties { window_id: 2, cursor_mode: Some(Hidden), _is_recording: None }
+2026-10-09T03:01:51.381086Z DEBUG niri::dbus::mutter_screen_cast: start
+2026-10-09T03:01:51.381132Z  WARN StartCast: niri::screencasting: error starting screencast: no GBM device available session_id=1 stream_id=1
+2026-10-09T03:01:51.381176Z DEBUG StartCast:stop_cast: niri::dbus::mutter_screen_cast: stop session_id=1 stream_id=1 session_id=1

@@ -1,0 +1,9 @@
+{"event":"connected","url":"ws://127.0.0.1:46677"}
+{"event":"text","raw":"恵恵恵麻麻麻さささんんんははは再再再びびび液液液タタタブブブへへへ視視視線線線ををを落落落とととすすす。。。","received_ns":110404069879960,"source":"textractor","text":"恵麻さんは再び液タブへ視線を落とす。"}
+{"event":"text","raw":"「「「おおおはははよよよううう」」」","received_ns":110404085073343,"source":"textractor","text":"「おはよう」"}
+{"event":"text","raw":"今日はいい天気ですね。今日はいい天気ですね。","received_ns":110404100120923,"source":"textractor","text":"今日はいい天気ですね。"}
+{"event":"text","raw":"ああ、そうか……","received_ns":110404130176900,"source":"textractor","text":"ああ、そうか……"}
+{"event":"text","raw":"一行目\r\n二行目","received_ns":110404145307956,"source":"textractor","text":"一行目\n二行目"}
+{"event":"text","raw":"Hello, world. I'll see you tomorrow.","received_ns":110404175482174,"source":"textractor","text":"Hello, world. I'll see you tomorrow."}
+{"event":"text","raw":"……","received_ns":110404190620113,"source":"textractor","text":"……"}
+{"event":"done"}

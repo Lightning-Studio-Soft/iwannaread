@@ -1,0 +1,51 @@
+Package: iwannaread
+Status: install ok installed
+Priority: optional
+Section: utils
+Installed-Size: 78984
+Maintainer: Lightning Studio LLC <support@lightningstudiosoft.com>
+Architecture: amd64
+Version: 0.1.0-1
+Depends: libc6 (>= 2.35), libgcc-s1 (>= 4.3), libpipewire-0.3-0 (>= 0.3.1), libstdc++6 (>= 10.2), fonts-noto-cjk, libwayland-client0, libxkbcommon0, libvulkan1 | libegl1
+Recommends: mesa-vulkan-drivers, xdg-desktop-portal, pipewire, policykit-1 | pkexec
+Description: translate games, visual novels and manga on your screen
+ iwannaread reads the text of the game you are playing and shows the
+ translation in a small bar over the game, or right over the original text.
+ Text recognition and an offline Japanese to English translator run on your
+ computer; online or local language models are optional.
+ .
+ The first start downloads the text-recognition and translation models
+ (about 134 MB) from Hugging Face. ONNX Runtime 1.27.0 (MIT, with its WebGPU
+ provider for text recognition on the GPU) is included in
+ /usr/lib/iwannaread.
+Homepage: https://github.com/Lightning-Studio-Soft/iwannaread
+/.
+/usr
+/usr/bin
+/usr/bin/iwannaread
+/usr/lib
+/usr/lib/iwannaread
+/usr/lib/iwannaread/bin
+/usr/lib/iwannaread/bin/iwannaread
+/usr/lib/iwannaread/lib
+/usr/lib/iwannaread/lib/libonnxruntime.so.1.27.0
+/usr/lib/iwannaread/libexec
+/usr/lib/iwannaread/libexec/iwannaread-usb-power-fix
+/usr/share
+/usr/share/applications
+/usr/share/applications/<old-app-id>.desktop
+/usr/share/doc
+/usr/share/doc/iwannaread
+/usr/share/doc/iwannaread/changelog.Debian.gz
+/usr/share/doc/iwannaread/copyright
+/usr/share/doc/iwannaread/onnxruntime
+/usr/share/doc/iwannaread/onnxruntime/LICENSE
+/usr/share/doc/iwannaread/onnxruntime/ThirdPartyNotices.txt
+/usr/share/icons
+/usr/share/icons/hicolor
+/usr/share/icons/hicolor/scalable
+/usr/share/icons/hicolor/scalable/apps
+/usr/share/icons/hicolor/scalable/apps/<old-app-id>.svg
+/usr/share/metainfo
+/usr/share/metainfo/<old-app-id>.metainfo.xml
+/usr/lib/iwannaread/lib/libonnxruntime.so.1

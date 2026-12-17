@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-src-lang="ja" data-protocol="1" data-heartbeat="15000" data-conn="live" data-source="on" style="--scale: 1;" data-wake="on"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7fbff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1117">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>iwannaread</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg?t=f9UxsV52I0qImfIG6pXwXw">
+<link rel="stylesheet" href="app.css?t=f9UxsV52I0qImfIG6pXwXw">
+<link rel="stylesheet" id="theme-css" href="theme.css?t=f9UxsV52I0qImfIG6pXwXw&amp;v=1">
+<script src="app.js?t=f9UxsV52I0qImfIG6pXwXw" defer=""></script>
+</head>
+<body>
+<header class="bar">
+  <h1 class="sr-only">iwannaread: live translations</h1>
+  <div class="status" id="status">
+    <span class="dot" aria-hidden="true"></span>
+    <span id="status-text" role="status">Live</span>
+  </div>
+  <div class="tools" role="toolbar" aria-label="Display">
+    <button type="button" id="btn-source" class="tool" aria-pressed="true" title="Show the original text"><span lang="ja">原文</span><span class="sr-only"> Show the original text</span></button>
+    <button type="button" id="btn-smaller" class="tool" title="Smaller text"><span aria-hidden="true">A−</span><span class="sr-only">Smaller text</span></button>
+    <button type="button" id="btn-larger" class="tool" title="Larger text"><span aria-hidden="true">A+</span><span class="sr-only">Larger text</span></button>
+    <button type="button" id="btn-look" class="tool" title="Colours: automatic"><span class="look-icon" aria-hidden="true"></span><span class="sr-only" id="look-label">Colours: automatic</span></button>
+  </div>
+</header>
+<div id="notice" class="notice" hidden="">
+  <p id="notice-text"></p>
+  <button type="button" id="btn-notice" class="link">Got it</button>
+</div>
+<main id="main" tabindex="-1">
+  <div class="wrap">
+    <p id="empty" class="empty" hidden="">Waiting for text from the game…</p>
+    <section class="log" aria-label="Earlier lines">
+      <ol id="lines" class="lines"></ol>
+    </section>
+    <section id="current" class="current past" aria-label="Current line" hidden="">
+      <p id="badge" class="badge" hidden=""></p>
+      <p id="cur-speaker" class="speaker" hidden=""></p>
+      <p id="cur-text" class="tr"></p>
+      <p id="cur-source" class="src" lang="ja" hidden=""></p>
+    </section>
+    <section id="area" class="area" aria-label="Text on screen">
+      <h2 class="area-title">On screen <span id="area-count" class="count">· 2 blocks</span></h2>
+      <p id="area-badge" class="badge" hidden=""></p>
+      <div id="map" class="map" aria-hidden="true" style="aspect-ratio: 1280 / 800;"><div class="map-box" style="left: 12%; top: 74%; width: 76%; height: 9%;">1</div><div class="map-box" style="left: 20%; top: 85%; width: 60%; height: 6%;">2</div></div>
+      <ol id="blocks" class="blocks"><li class="block"><span class="num">1</span><p class="tr">Shoot through the night with bullets of words</p></li><li class="block"><span class="num">2</span><p class="tr">Grab the mic and we are free</p></li></ol>
+    </section>
+  </div>
+</main>
+<button type="button" id="btn-jump" class="jump" hidden="">Newest <span aria-hidden="true">↓</span></button>
+<div id="toast" class="toast" hidden="">
+  <p><span id="toast-text" role="alert"></span> <span id="toast-extra" aria-hidden="true"></span></p>
+</div>
+<div id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<noscript><p class="noscript">This page needs JavaScript to show live translations.</p></noscript>
+
+
+</body></html>

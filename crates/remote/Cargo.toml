@@ -1,0 +1,45 @@
+[package]
+name = "iwr-remote"
+description = "Phone view: live translations served to phones and tablets on the home LAN (one HTML page and a WebSocket)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+iwr-core.workspace = true
+futures.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+# The server runs on its own thread with a current-thread runtime.
+tokio = { version = "1.53", features = ["rt", "net", "time", "sync", "macros", "io-util"] }
+# Server side: we answer the HTTP upgrade ourselves (`derive_accept_key`) and
+# hand the socket over. Licences: MIT (tokio-tungstenite), MIT OR Apache-2.0 (tungstenite).
+tokio-tungstenite = { version = "0.30", default-features = false, features = ["handshake"] }
+# Request-head parsing (MIT OR Apache-2.0), already used by tungstenite.
+httparse = "1.10"
+# Constant-time token comparison (BSD-3-Clause).
+subtle = "2.6"
+# The token's 128 random bits from the OS (MIT OR Apache-2.0).
+getrandom = "0.3"
+# base64url for the token (MIT).
+data-encoding = "2.11"
+# QR codes for the settings UI (MIT OR Apache-2.0); no image/svg features.
+qrcode = { version = "0.14", default-features = false }
+# PNG encoding of the QR code (MIT OR Apache-2.0).
+png = "0.18"
+# The PC's LAN addresses from the OS's interface list (MIT OR BSD-3-Clause).
+if-addrs = "0.15"
+
+[dev-dependencies]
+tokio = { version = "1.53", features = ["rt-multi-thread", "macros", "net", "time", "sync", "io-util", "process"] }
+tokio-tungstenite = { version = "0.30", default-features = false, features = ["connect", "handshake"] }
+# Test-only QR decoder: (MIT OR Apache-2.0) AND ISC.
+rqrr = { version = "0.11", default-features = false }
+tracing-subscriber.workspace = true
+
+[lints]
+workspace = true

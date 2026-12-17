@@ -1,0 +1,14 @@
+version = 2
+target_langua = "Alt+Shift+A"
+
+[engine]
+kin2d = "local"
+model = "sugoi-14b-ultra-q4km"
+
+[advanced]
+preset = "visual-novel"
+settle_ms = 150
+rersion = 2
+targnund_opacity = 0.55
+bty = 0.54
+backersioround_opacity = 5.5ÿÿÿÿÿÿÿacitund_ÿÿÿopaceduce_motion = true

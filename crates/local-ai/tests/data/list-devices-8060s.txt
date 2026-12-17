@@ -1,0 +1,2 @@
+Available devices:
+  Vulkan0: AMD Radeon 8060S Graphics (RADV STRIX_HALO) (64556 MiB, 32569 MiB free)

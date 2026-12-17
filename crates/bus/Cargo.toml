@@ -1,0 +1,47 @@
+[package]
+name = "iwr-bus"
+description = "Control verbs, hooked-text ingest, debug-IPC events, global hotkeys and the tray item"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+iwr-core.workspace = true
+futures.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+# Hooked-text ingest (Textractor, LunaTranslator) runs on every OS: Textractor is
+# a Windows tool, reached natively there and through Wine/Proton on Linux.
+tokio = { version = "1.53", features = ["rt", "net", "time", "sync", "macros", "io-util"] }
+tokio-tungstenite = { version = "0.30", default-features = false, features = ["connect", "handshake"] }
+
+[target.'cfg(unix)'.dependencies]
+# clock_gettime(CLOCK_MONOTONIC) for debug-event timestamps.
+rustix = { version = "1.1", features = ["time"] }
+
+[target.'cfg(windows)'.dependencies]
+# QueryPerformanceCounter for debug-event timestamps.
+windows-sys = { version = "0.61", features = ["Win32_System_Performance"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# xdg-desktop-portal GlobalShortcuts (hotkey rung 2).
+ashpd = { version = "0.13", default-features = false, features = ["tokio", "global_shortcuts"] }
+# StatusNotifierItem tray icon with a com.canonical.dbusmenu menu.
+ksni = "0.3.6"
+zbus = { version = "5.19", default-features = false, features = ["tokio"] }
+# XGrabKey hotkeys and XInput 2 raw presses (read on press) on an X11 session, over libxcb loaded at run time (as in iwr-capture).
+x11rb = { version = "0.14", features = ["allow-unsafe-code", "dl-libxcb", "xkb", "xinput"] }
+
+[dev-dependencies]
+tokio = { version = "1.53", features = ["rt-multi-thread", "macros", "net", "time", "sync", "io-util"] }
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+# Fake key presses into the test's nested Xvfb.
+x11rb = { version = "0.14", features = ["allow-unsafe-code", "dl-libxcb", "xkb", "xtest"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,180 @@
+{
+  "checks": [
+    {
+      "check": "the_vm_answers",
+      "pass": true
+    },
+    {
+      "check": "kde_has_not_seen_the_shortcuts",
+      "pass": true
+    },
+    {
+      "check": "no_iwannaread_key_before",
+      "pass": true
+    },
+    {
+      "check": "app_installed",
+      "pass": true
+    },
+    {
+      "check": "the_fake_card_exists",
+      "pass": true
+    },
+    {
+      "check": "console_on_the_card",
+      "pass": true
+    },
+    {
+      "check": "first_run_downloads_the_models",
+      "pass": true
+    },
+    {
+      "check": "download_bar_is_drawn",
+      "pass": true
+    },
+    {
+      "check": "setup_opens_after_the_download",
+      "pass": true
+    },
+    {
+      "check": "no_shortcut_dialog_during_setup",
+      "pass": true
+    },
+    {
+      "check": "preset_step_second",
+      "pass": true
+    },
+    {
+      "check": "source_step_third",
+      "pass": true
+    },
+    {
+      "check": "engine_step_after_the_card",
+      "pass": true
+    },
+    {
+      "check": "no_error_choosing_online_ai_without_a_key",
+      "pass": true
+    },
+    {
+      "check": "key_saved_in_the_kde_keyring",
+      "pass": true
+    },
+    {
+      "check": "online_ai_through_openrouter_saved",
+      "pass": true
+    },
+    {
+      "check": "names_step",
+      "pass": true
+    },
+    {
+      "check": "phone_step",
+      "pass": true
+    },
+    {
+      "check": "done_step",
+      "pass": true
+    },
+    {
+      "check": "setup_closes",
+      "pass": true
+    },
+    {
+      "check": "shortcut_dialog_after_setup",
+      "pass": true
+    },
+    {
+      "check": "no_mirror_over_the_dialog",
+      "pass": true
+    },
+    {
+      "check": "shortcuts_bound",
+      "pass": true
+    },
+    {
+      "check": "all_four_shortcuts_bound",
+      "pass": true
+    },
+    {
+      "check": "setup_started_the_card_with_claude",
+      "pass": true
+    },
+    {
+      "check": "name_box_from_the_glossary",
+      "pass": true
+    },
+    {
+      "check": "mirror_of_the_card",
+      "pass": true
+    },
+    {
+      "check": "dialogue_translated",
+      "pass": true
+    },
+    {
+      "check": "no_error_badge",
+      "pass": true
+    },
+    {
+      "check": "no_commentary_in_translations",
+      "pass": true
+    },
+    {
+      "check": "shortcut_opens_arrange",
+      "pass": true
+    },
+    {
+      "check": "shortcut_closes_arrange",
+      "pass": true
+    },
+    {
+      "check": "tray_item_on_the_panel",
+      "pass": true
+    },
+    {
+      "check": "phone_page_through_the_firewall",
+      "pass": true
+    },
+    {
+      "check": "phone_page_is_ours",
+      "pass": true
+    },
+    {
+      "check": "second_start_skips_the_setup",
+      "pass": true
+    },
+    {
+      "check": "second_start_translates_with_the_saved_key",
+      "pass": true
+    },
+    {
+      "check": "second_start_no_fallback_badge",
+      "pass": true
+    },
+    {
+      "check": "local_ai_unavailable_without_a_card",
+      "pass": true
+    },
+    {
+      "check": "local_ai_says_no_graphics_card",
+      "pass": true
+    },
+    {
+      "check": "local_ai_names_the_model_that_works",
+      "pass": true
+    },
+    {
+      "check": "local_ai_is_not_on_the_processor",
+      "pass": true
+    },
+    {
+      "check": "local_ai_does_not_offer_a_retry",
+      "pass": true
+    },
+    {
+      "check": "no_llama_server_left_running",
+      "pass": true
+    }
+  ]
+}

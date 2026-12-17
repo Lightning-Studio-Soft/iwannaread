@@ -1,0 +1,7 @@
+version = 1
+tar= "Noto Sans CJK JP"
+show_original = "below"
+
+[hotkeys]
+tackground_opreset = "visual-novel"›ss = 149
+reduce_motion = true

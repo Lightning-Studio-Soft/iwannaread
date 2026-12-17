@@ -1,0 +1,14 @@
+{
+  "kind": "flatpak-kde",
+  "display": 333,
+  "models": "seed",
+  "loadavg_start": "33.54 47.10 53.20 17/13556 1820804",
+  "loadavg_end": "37.70 46.41 52.70 49/13824 1826912",
+  "seconds_to_overlay": 0.999817,
+  "ocr_total_ms": {
+    "max": 132.6,
+    "n": 5,
+    "p50": 69.23,
+    "p95": 132.6
+  }
+}

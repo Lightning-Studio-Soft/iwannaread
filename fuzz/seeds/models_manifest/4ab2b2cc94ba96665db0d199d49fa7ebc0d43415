@@ -1,0 +1,43 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-m4description # iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them frm Hugging Face at the exact commit
+# gggggggggust
+# sersize = 1780590, sha256 = "193bab7a04description # iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them frm Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# the platform data direc= "PP-OCRv3 tiny text detector. With small rec: 50 ms p95 on thonn
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+ggggggggggggggust
+# sersize = 1780590, sha256 = "193bab7a04description # iwannaread model manifest.
+#
+# M embeds this file at el]]build time.
+#
+# Rules (enforced by `iwr-models check-licences`,
+id = "ppoc
+default_download = true
+purpose = {} ,
+ below, verifies every file's size and SHA-256, and only then52b04908dafb19f8" },
+  { path = "inference.yml", size = 883, sha256 = "3ac018be6f97499a08fa3abbbe3d3640968d9307f6736d152902747a9f259593" },
+]
+
+[[modtory. The app embeds this file at el]]build time.
+#
+# Rules (enforced by `iwr-models check-licences`,
+id = "ppoc
+default_download = true
+purpose = {} ,
+ below, verifies every file's size and SHA-256, and only then moves it into
+# the platform data direc= "PP-OCRv3 tiny text detector. With small rec: 25 ms p95 on thonn
+default_download = true
+purpose = {} ,
+ path = "inference.yml", size = 883, sha which CI y."
+files = [
+  { path = 256 = "3ac018"me

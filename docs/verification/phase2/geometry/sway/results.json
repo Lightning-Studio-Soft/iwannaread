@@ -1,0 +1,216 @@
+{
+  "phases": [
+    {
+      "n": 1,
+      "tag": "s1-windowed",
+      "pass": true,
+      "checks": {
+        "content_matches_sway": true,
+        "origin_matches_screenshot": true,
+        "screenshot_match": "plain",
+        "scale_is_frame_over_logical": true,
+        "output_matches": true,
+        "fullscreen_matches": true
+      },
+      "provider": "sway-ipc"
+    },
+    {
+      "n": 2,
+      "tag": "s1-fullscreen",
+      "pass": true,
+      "checks": {
+        "content_matches_sway": true,
+        "origin_matches_screenshot": true,
+        "screenshot_match": "plain",
+        "scale_is_frame_over_logical": true,
+        "output_matches": true,
+        "fullscreen_matches": true
+      },
+      "provider": "fullscreen"
+    },
+    {
+      "n": 3,
+      "tag": "s1-desktop-size-windowed",
+      "pass": true,
+      "checks": {
+        "content_matches_sway": true,
+        "origin_matches_screenshot": true,
+        "screenshot_match": "logical",
+        "scale_is_frame_over_logical": true,
+        "output_matches": true,
+        "fullscreen_matches": true
+      },
+      "provider": "sway-ipc"
+    },
+    {
+      "n": 4,
+      "tag": "s2-windowed",
+      "pass": true,
+      "checks": {
+        "content_matches_sway": true,
+        "origin_matches_screenshot": null,
+        "screenshot_match": "none",
+        "scale_is_frame_over_logical": true,
+        "output_matches": true,
+        "fullscreen_matches": true
+      },
+      "provider": "sway-ipc"
+    },
+    {
+      "n": 5,
+      "tag": "s2-fullscreen",
+      "pass": true,
+      "checks": {
+        "content_matches_sway": true,
+        "origin_matches_screenshot": true,
+        "screenshot_match": "logical",
+        "scale_is_frame_over_logical": true,
+        "output_matches": true,
+        "fullscreen_matches": true
+      },
+      "provider": "fullscreen"
+    },
+    {
+      "n": 6,
+      "tag": "s2-desktop-size-windowed",
+      "pass": true,
+      "checks": {
+        "content_matches_sway": true,
+        "origin_matches_screenshot": true,
+        "screenshot_match": "logical",
+        "scale_is_frame_over_logical": true,
+        "output_matches": true,
+        "fullscreen_matches": true
+      },
+      "provider": "sway-ipc"
+    },
+    {
+      "n": 7,
+      "tag": "s2-hidpi-windowed",
+      "pass": true,
+      "checks": {
+        "content_matches_sway": true,
+        "origin_matches_screenshot": true,
+        "screenshot_match": "logical",
+        "scale_is_frame_over_logical": true,
+        "output_matches": true,
+        "fullscreen_matches": true
+      },
+      "provider": "sway-ipc"
+    },
+    {
+      "n": 8,
+      "tag": "s2-hidpi-fullscreen",
+      "pass": true,
+      "checks": {
+        "content_matches_sway": true,
+        "origin_matches_screenshot": true,
+        "screenshot_match": "logical",
+        "scale_is_frame_over_logical": true,
+        "output_matches": true,
+        "fullscreen_matches": true
+      },
+      "provider": "fullscreen"
+    },
+    {
+      "n": 9,
+      "tag": "s2-hidpi-desktop-size-windowed",
+      "pass": true,
+      "checks": {
+        "content_matches_sway": true,
+        "origin_matches_screenshot": true,
+        "screenshot_match": "logical",
+        "scale_is_frame_over_logical": true,
+        "output_matches": true,
+        "fullscreen_matches": true
+      },
+      "provider": "sway-ipc"
+    },
+    {
+      "n": 10,
+      "tag": "two-windowed-on-scale1",
+      "pass": true,
+      "checks": {
+        "content_matches_sway": true,
+        "origin_matches_screenshot": true,
+        "screenshot_match": "plain",
+        "scale_is_frame_over_logical": true,
+        "output_matches": true,
+        "fullscreen_matches": true
+      },
+      "provider": "sway-ipc"
+    },
+    {
+      "n": 11,
+      "tag": "two-fullscreen-on-scale1",
+      "pass": true,
+      "checks": {
+        "content_matches_sway": true,
+        "origin_matches_screenshot": true,
+        "screenshot_match": "plain",
+        "scale_is_frame_over_logical": true,
+        "output_matches": true,
+        "fullscreen_matches": true
+      },
+      "provider": "fullscreen"
+    },
+    {
+      "n": 12,
+      "tag": "two-across-outputs",
+      "pass": true,
+      "checks": {
+        "content_matches_sway": true,
+        "origin_matches_screenshot": true,
+        "screenshot_match": "logical",
+        "scale_is_frame_over_logical": true,
+        "output_matches": true,
+        "fullscreen_matches": true
+      },
+      "provider": "sway-ipc"
+    },
+    {
+      "n": 13,
+      "tag": "two-windowed-on-scale2",
+      "pass": true,
+      "checks": {
+        "content_matches_sway": true,
+        "origin_matches_screenshot": true,
+        "screenshot_match": "logical",
+        "scale_is_frame_over_logical": true,
+        "output_matches": true,
+        "fullscreen_matches": true
+      },
+      "provider": "sway-ipc"
+    },
+    {
+      "n": 14,
+      "tag": "unplugged-windowed-on-scale2",
+      "pass": true,
+      "checks": {
+        "content_matches_sway": true,
+        "origin_matches_screenshot": true,
+        "screenshot_match": "logical",
+        "scale_is_frame_over_logical": true,
+        "output_matches": true,
+        "fullscreen_matches": true
+      },
+      "provider": "sway-ipc"
+    }
+  ],
+  "phases_passed": 14,
+  "phases_total": 14,
+  "long_session": {
+    "rows": 1296,
+    "rows_without_geometry": 0,
+    "max_age_ms": 276.178,
+    "providers": {
+      "fullscreen": 140,
+      "sway-ipc": 1156
+    },
+    "phases_found": 9,
+    "missing": [],
+    "geometry_queries": 725,
+    "geometry_error": null,
+    "frames": 1296
+  }
+}

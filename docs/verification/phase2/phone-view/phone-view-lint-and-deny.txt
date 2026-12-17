@@ -1,0 +1,13 @@
+$ cargo fmt -p iwr-remote -- --check
+ok
+$ cargo clippy -p iwr-remote --all-targets -- -D warnings
+    Checking iwr-remote v0.1.0 (/home/user/dev/iwannaread/.claude/worktrees/agent-ac14452255d756548/crates/remote)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.55s
+$ cargo deny check
+warning[license-not-encountered]: license was not encountered
+   ┌─ /home/user/dev/iwannaread/.claude/worktrees/agent-ac14452255d756548/deny.toml:20:4
+   │
+20 │   "OFL-1.1",
+   │    ━━━━━━━ unmatched license allowance
+
+advisories ok, bans ok, licenses ok, sources ok

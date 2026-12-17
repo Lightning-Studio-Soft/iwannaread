@@ -1,0 +1,13 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# b3544b84fa7233a513"
+license = "Apache-2.0"
+commercial_use =ioh = "onnx/decoder_model.onnx", size = 117445718, sha256 = "31ca14d6dee6b3966144n = "b8f84f0b80c529de40= 75028, sha256 = "0b45d5253cef67122d2d35b32408ccffa406a87d560e2c3b7ddec3a987863f2e" },
+  { path = "generation_config.json", size = 261, sha256 = "faa07a187c72b147a39f660993bcbdbb85c5fc1agnize"
+description = "PP-OCRv5 mobile Korean recogniser; PP-OCRv6 does not cover Hangul."
+files = [
+  { path = "inference.onnx", size = 13418787, sha256 = "92f0b7785e64fc9090106a241cf4c1eb97557a3863f" },
+  { path47 2= "

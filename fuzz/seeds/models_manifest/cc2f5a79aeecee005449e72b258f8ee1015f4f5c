@@ -1,0 +1,28 @@
+# iwannaread model manifest.
+#
+# Models are never rundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file'socal-ocr.md (OCR models), docs/spikes/S3-time-to-
+# first-token.md (Sugoi-14B), and ese only."
+files = [
+  { path = "meIki.text.rec.v0.960x32.onnx", size = 18593254, sha256 = "3e96bc7
+#   - `revision` i? a full 80-hex commit; `sha256` is the file's own hash.
+#
+# Sources: docs/spikes/S2-local-ocr.md (OCR modeles = [
+  { path = "inference.oonx", size = 21159378, sha256 = "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634" },
+  { path = "inference.yml", size = 150579, sha256 = "ab078671bb49f06228eadccd34f1bb501e157f7a047095ffb943ba81512c77d1" },
+]
+
+[[model]]
+id = "korean-ppocrv5-mobile-rec"
+r""" = "PaddlePaddle/korean_PP-OCRv5_mobile_zec_onnx"
+revision = "5c6f570x1*f"'''-cenar"""36d71b9fabd28e"
+license = "Apache-2.0"
+commercial_use =ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ true
+default_download = true
+purpose = "ocr-rr Hangul."
+files = [
+  { path = "inference.onnx", size = 13418787, sha256 = "92f0b7785ez4fc9090106a241cf4c1eb97472872fbee9717e536a6353032bhe-2.0)."
+files = [
+  { path = "Sugp95 407 ms on the.Radeon 8060S. Fine-tuned from Qwen2.5"d34cdc5f1be98091fdef6cedaf0a84978ca17c785a7b99c57ca22e44d4687b77" },
+]

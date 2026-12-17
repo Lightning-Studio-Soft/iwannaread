@@ -1,0 +1,12 @@
+{"event":"heartbeat","filled":false,"input_region":[],"live_frames":0,"mode":"reading","mono_ns":355468083304276,"outputs":[],"panel":{"height":150.0,"width":800.0,"x":240.0,"y":560.0},"presses":0,"surface":null}
+{"event":"layout","mono_ns":355468105680447,"outputs":[{"name":"screen","rect":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0}}]}
+{"event":"surface_requested","mono_ns":355468117117461,"output":"screen"}
+{"event":"surface","mono_ns":355469812580487,"output":"screen","size":{"height":800.0,"width":1280.0}}
+{"event":"mode","mode":"arrange","mono_ns":355479775584879}
+{"event":"pointer_enter","mono_ns":355479810215460,"overlay":true,"x":0.0,"y":0.0}
+{"event":"pointer_press","mode":"arrange","mono_ns":355481310928169,"x":640.0,"y":675.0}
+{"area":null,"event":"drag_end","mono_ns":355481500199954,"panel":{"height":110.39999389648438,"width":772.3780517578125,"x":253.81097412109375,"y":599.5999755859375}}
+{"event":"arrange_idle_exit","mono_ns":355488476102210}
+{"event":"mode","mode":"reading","mono_ns":355488476997443}
+{"event":"pointer_leave","mono_ns":355490837809993,"overlay":true,"x":5.0,"y":5.0}
+{"event":"mode","mode":"reading","mono_ns":355495941106475}

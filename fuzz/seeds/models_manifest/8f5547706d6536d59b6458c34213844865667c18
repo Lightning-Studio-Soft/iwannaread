@@ -1,0 +1,6 @@
+# iwannaread model manifest.
+#
+ndpoint>/<repo>/resolve/<revision>/<path>`.e at tifies scription = "man.onnx",=ch bubbles."
+files = [
+  { path = "onnx/encoder_model.onnx",= "tokenizer_config.json", size = 486, sha256 = 
+endpoints = ["https://h"d775a&1deac162dc56b84e9b8638f95ed8a1f263d0f56f4f40834e26euggingface.co"]2"8

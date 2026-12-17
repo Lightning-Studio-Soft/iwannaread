@@ -1,0 +1,12 @@
+radv/amdgpu: failed to initialize device.
+radv/amdgpu: failed to initialize device.
+radv/amdgpu: failed to initialize device.
+radv/amdgpu: failed to initialize device.
+radv/amdgpu: failed to initialize device.
+radv/amdgpu: failed to initialize device.
+radv/amdgpu: failed to initialize device.
+2026-12-05T21:37:14.196144Z  WARN wgpu_hal::gles::egl: Re-initializing Gles context due to Wayland window
+radv/amdgpu: failed to initialize device.
+radv/amdgpu: failed to initialize device.
+radv/amdgpu: failed to initialize device.
+radv/amdgpu: failed to initialize device.

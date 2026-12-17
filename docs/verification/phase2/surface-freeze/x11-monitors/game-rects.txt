@@ -1,0 +1,3 @@
+game on the left: logical 161,150 960x540
+game on the right: logical 1481,113 640x360; root px 1581,170 960x540, so logical should be 1481 113 640 360
+panel on the right: logical {"x":1689.108,"y":602.10004,"width":461.784,"height":60.3}, root px x 1894 width 693

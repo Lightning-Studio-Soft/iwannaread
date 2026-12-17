@@ -1,0 +1,20 @@
+(xdg-desktop-portal-gnome:2250385): dconf-DEBUG: 23:01:43.897: watch_established: "/org/gnome/desktop/calendar/" (establishing: 1)
+(xdg-desktop-portal-gnome:2250385): dconf-DEBUG: 23:01:43.898: watch_established: "/org/gnome/desktop/input-sources/" (establishing: 1)
+(xdg-desktop-portal-gnome:2250385): dconf-DEBUG: 23:01:43.898: watch_established: "/org/gnome/desktop/peripherals/mouse/" (establishing: 1)
+(xdg-desktop-portal-gnome:2250385): dconf-DEBUG: 23:01:43.898: watch_established: "/org/gnome/desktop/privacy/" (establishing: 1)
+(xdg-desktop-portal-gnome:2250385): dconf-DEBUG: 23:01:43.898: watch_established: "/org/gnome/desktop/sound/" (establishing: 1)
+(xdg-desktop-portal-gnome:2250385): dconf-DEBUG: 23:01:43.898: watch_established: "/org/gnome/desktop/wm/preferences/" (establishing: 1)
+** (xdg-desktop-portal-gnome:2250385): WARNING **: 23:01:43.899: error: Could not connect: No such file or directory
+
+r9xafh5qbb37fy20s3kyb7m-unifont-18.0.01/share/fonts/opentype
+(xdg-desktop-portal-gnome:2250385): dconf-DEBUG: 23:01:43.899: watch_fast: "/org/gnome/desktop/lockdown/" (establishing: 0, active: 0)
+(xdg-desktop-portal-gnome:2250385): dconf-DEBUG: 23:01:43.899: watch_fast: "/org/gnome/system/location/" (establishing: 0, active: 0)
+(xdg-desktop-portal-gnome:2250385): dconf-DEBUG: 23:01:43.899: watch_fast: "/org/gnome/desktop/privacy/" (establishing: 0, active: 1)
+(xdg-desktop-portal-gnome:2250385): dconf-DEBUG: 23:01:43.899: watch_established: "/org/gnome/desktop/lockdown/" (establishing: 1)
+(xdg-desktop-portal-gnome:2250385): dconf-DEBUG: 23:01:43.899: watch_established: "/org/gnome/system/location/" (establishing: 1)
+
+** (xdg-desktop-portal-gnome:2250385): WARNING **: 23:01:44.077: Failed to associate portal window with parent window 
+XDP: org.freedesktop.impl.portal.desktop.gnome acquired
+(xdg-desktop-portal-gnome:2250385): Gtk-DEBUG: 23:01:49.600: snapshot symbolic icon as recolored node
+
+** (xdg-desktop-portal-gnome:2250385): WARNING **: 23:01:51.381: Failed to close GNOME screen cast session: GDBus.Error:org.freedesktop.DBus.Error.UnknownObject: Unknown object '/org/gnome/Mutter/ScreenCast/Session/u1'

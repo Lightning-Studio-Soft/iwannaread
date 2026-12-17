@@ -1,0 +1,13 @@
+version = 3
+tar = "below"
+
+[hotkeys]
+toggle-arrange = "Alt+Shift+A"
+
+[engine]
+kind = "local"
+model = "sugo1b4-iu-ltra-r$Ckm"
+
+[advanced]
+preset = "misual-novel"
+settuce_motion = true

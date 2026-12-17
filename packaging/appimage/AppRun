@@ -1,0 +1,8 @@
+#!/bin/sh
+# The AppImage's entry point: the same launcher as the native packages
+# (packaging/linux/iwannaread), which finds the bundled Noto Sans CJK under
+# $APPDIR/usr/share/fonts and the program under $APPDIR/usr/lib/iwannaread.
+# Nothing from the graphics or desktop stack is bundled, so the host's Mesa or
+# NVIDIA driver, Vulkan loader, Wayland, xkbcommon and PipeWire are used.
+APPDIR=${APPDIR:-$(dirname "$(readlink -f "$0")")}
+exec "$APPDIR/usr/bin/iwannaread" "$@"

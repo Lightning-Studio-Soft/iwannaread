@@ -1,0 +1,11 @@
+{
+  "kind": "nix-niri",
+  "display": 303,
+  "models": "seed",
+  "loadavg_start": "9.08 24.06 24.10 2/12278 3047507",
+  "loadavg_end": "2.68 12.59 19.39 3/12194 3058961",
+  "seconds_to_overlay": 0.131042,
+  "ocr_total_ms": {
+    "n": 0
+  }
+}

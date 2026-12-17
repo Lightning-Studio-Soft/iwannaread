@@ -1,0 +1,18 @@
+2026-12-02T23:18:57.929947Z  INFO iced_layershell::x11: x11 backend compositing=true visual="0x40" xft_dpi=96.0 wm="Openbox" outputs=[Output { name: "screen", px: Rect { x: 0.0, y: 0.0, width: 1280.0, height: 800.0 }, mm: 339, primary: false, scale: 1.0, logical: Rect { x: 0.0, y: 0.0, width: 1280.0, height: 800.0 } }] override_redirect=true
+2026-12-02T23:18:58.519294Z  INFO iced_layershell::x11: x11 window opened xid="0xc00001" namespace="iwannaread-overlay" x=0 y=0 width=1280 height=800 output="screen" scale=1.0 override_redirect=true takes_keys=false
+2026-12-02T23:18:58.846912Z  INFO iced_layershell::x11: x11 window opened xid="0xc00006" namespace="iwannaread-settings" x=760 y=0 width=520 height=800 output="screen" scale=1.0 override_redirect=true takes_keys=true
+2026-12-02T23:19:01.482890Z DEBUG iced_layershell::x11: x11 cursor interaction=Pointer cursor=12582926
+2026-12-02T23:19:03.447258Z DEBUG iced_layershell::x11: x11 cursor interaction=Grab cursor=12582930
+2026-12-02T23:19:04.421241Z DEBUG iced_layershell::x11: x11 cursor interaction=None cursor=12582934
+2026-12-02T23:19:04.776161Z DEBUG iced_layershell::x11: x11 cursor interaction=Pointer cursor=12582926
+2026-12-02T23:19:05.407636Z DEBUG iced_layershell::x11: x11 cursor interaction=None cursor=12582934
+2026-12-02T23:19:06.253495Z DEBUG iced_layershell::x11: x11 cursor interaction=Text cursor=12582938
+2026-12-02T23:19:06.588451Z  INFO iced_layershell::x11: x11 keyboard focus taken on click xid="0xc00006" from=Some(("0x600002", "0x600002"))
+2026-12-02T23:19:09.255699Z  INFO iced_layershell::x11: x11 keyboard focus taken on click xid="0xc00006" from=None
+2026-12-02T23:19:11.438338Z DEBUG iced_layershell::x11: x11 cursor interaction=None cursor=12582934
+2026-12-02T23:19:12.762972Z DEBUG iced_layershell::x11: x11 cursor interaction=Text cursor=12582938
+2026-12-02T23:19:13.643564Z  INFO iced_layershell::x11: x11 focus handed back (activate) window="0x600002"
+2026-12-02T23:19:13.645611Z  INFO iced_layershell::x11: x11 window closed xid="0xc00006"
+2026-12-02T23:19:15.894951Z DEBUG iced_layershell::x11: x11 cursor interaction=Pointer cursor=12582926
+2026-12-02T23:19:16.619653Z DEBUG iced_layershell::x11: x11 cursor interaction=Grab cursor=12582930
+2026-12-02T23:19:16.721880Z DEBUG iced_layershell::x11: x11 cursor interaction=ResizingDiagonallyDown cursor=12582942

@@ -1,0 +1,13 @@
+org.kde.StatusNotifierItem-2-1                                17797 xdg-dbus-proxy  tester :1.457        user@1000.service -       -
+2026-12-05T21:38:05.153426Z  WARN zbus::proxy: Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/request/1_456/ashpd_ADBeQSkYBR”. Property change streams will not produce values.
+2026-12-05T21:38:05.153944Z  WARN zbus::proxy: Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/session/1_456/ashpd_VX5agIwIwz”. Property change streams will not produce values.
+2026-12-05T21:38:05.158752Z  WARN zbus::proxy: Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/request/1_456/ashpd_J2CvDOFKM6”. Property change streams will not produce values.
+2026-12-05T21:38:05.161855Z  WARN zbus::proxy: Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/request/1_456/ashpd_6yPDeOim7b”. Property change streams will not produce values.
+2026-12-05T21:38:05.197879Z  INFO iwannaread::shell: tray item registered
+2026-12-05T21:38:05.203503Z  INFO iwannaread::shell: hotkeys provider="portal-global-shortcuts" reason=org.freedesktop.portal.GlobalShortcuts version 2 is available
+2026-12-05T21:38:05.205087Z  WARN zbus::proxy: Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/request/1_458/ashpd_XydGYi8A4R”. Property change streams will not produce values.
+2026-12-05T21:38:05.205270Z  WARN zbus::proxy: Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/session/1_458/ashpd_Dd6Skjttr4”. Property change streams will not produce values.
+2026-12-05T21:38:05.294271Z  WARN zbus::proxy: Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/request/1_458/ashpd_haDF6Ssf5E”. Property change streams will not produce values.
+2026-12-05T21:38:05.386009Z  INFO iwannaread::shell: hotkey id=retranslate how=
+2026-12-05T21:38:05.386041Z  INFO iwannaread::shell: hotkey id=toggle-arrange how=
+2026-12-05T21:38:05.386045Z  INFO iwannaread::shell: hotkey id=hold-peek how=

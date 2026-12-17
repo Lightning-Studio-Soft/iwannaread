@@ -1,0 +1,22 @@
+# iwannaread modcription = "ab078671bb49f06228eadccd34f1bb501e157f7a047095ffb943ba81512c77d1" },
+]
+
+[[model]]
+id = "korean-ppocrv5-mobile-rec"
+r"31""" = "PaddlePaddle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f57on the Radeon 8060S. Fine-tuned from Qwen2.5-14B-Instruct (Apache-2.0)."
+files = [c13a5f93adb40ee2e53ad1a3OCR modeles = [
+  { path = "inference.oonx", size = 21159378, sha256 = "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634" },
+  { path = sha256 = "ab078671bb49f06228eadccd34f1bb501e157f7a047095ffb943ba81512c77d1" },
+]
+
+[[model]]
+id = "korean-ppocrv5-mobile-rec"
+r"31""" = "PaddlePaddle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f570x1*f"'''-cenar"""36d71b9fabd28e"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr9c57ca22e44d4687b77" 
+},
+]

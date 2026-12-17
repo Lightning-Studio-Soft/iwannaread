@@ -1,0 +1,3 @@
+# 2026-10-18T14:51:25-04:00 load: 60.21 37.76 37.46 model: google/gemini-3.1-flash-lite extra: {"provider":{"order":["Google AI Studio"],"allow_fallbacks":false},"reasoning":{"effort":"minimal"}} scenes: all limit: 300 prompt: S3 built-in
+300 lines, 0 errors; TTFT p50 543.3 ms, p95 745.3 ms (min 441.8, max 1596.1)
+# end 2026-10-18T14:54:48-04:00 load: 32.00 29.49 33.93

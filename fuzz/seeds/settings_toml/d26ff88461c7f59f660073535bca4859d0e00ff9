@@ -1,0 +1,8 @@
+version = 2
+ze = 46.0
+bange = "Alt+Shift+A"
+
+[engine]
+iknd = "local"
+model0= "sugl-novel"
+settluce_motion = true

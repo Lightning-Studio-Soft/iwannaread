@@ -1,0 +1,13 @@
+{"event":"resized","height":800.0,"width":1280.0}
+{"event":"line_shown","mono_ns":617906197815525,"n":0,"row":0,"speaker":"葵","text":"雨がやっと止んだね。川沿いを歩いて帰ろうか？"}
+{"event":"resized","height":800.0,"width":1280.0}
+{"event":"focus","focused":true}
+{"event":"focus","focused":false}
+{"event":"focus","focused":true}
+{"event":"pointer_press","x":229.0,"y":428.0}
+{"event":"line_shown","mono_ns":617915725552224,"n":1,"row":1,"speaker":"陽斗","text":"いいね。でも、その前に駅前の本屋に寄りたい。"}
+{"event":"pointer_press","x":234.0,"y":428.0}
+{"event":"line_shown","mono_ns":617918479593499,"n":2,"row":2,"speaker":"葵","text":"また漫画を買うの？もう棚に入らないでしょう。"}
+{"event":"pointer_press","x":246.0,"y":428.0}
+{"event":"line_shown","mono_ns":617921192751357,"n":3,"row":3,"speaker":"陽斗","text":"今日は参考書だよ。来週から試験なんだ。"}
+{"event":"focus","focused":false}

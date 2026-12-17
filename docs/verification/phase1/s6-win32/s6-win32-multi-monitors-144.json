@@ -1,0 +1,1 @@
+{"per_monitor_v2":true,"system_dpi":144,"monitors":[{"device":"\\\\.\\DISPLAY1","rect":[0,0,1280,800],"work":[0,0,1280,800],"enum_rect":[0,0,1280,800],"primary":true,"dpi":[144,144],"dpi_hr":"0x0"},{"device":"\\\\.\\DISPLAY2","rect":[1280,0,1024,768],"work":[1280,0,1024,768],"enum_rect":[1280,0,1024,768],"primary":false,"dpi":[144,144],"dpi_hr":"0x0"}]}

@@ -1,0 +1,27 @@
+{
+  "kind": "flatpak-sway",
+  "models": "seed",
+  "pass": true,
+  "checks": [
+    {
+      "check": "models_seeded_and_verified",
+      "pass": true
+    },
+    {
+      "check": "probe_reports_no_backend",
+      "pass": true
+    },
+    {
+      "check": "probe_sees_no_layer_shell",
+      "pass": true
+    },
+    {
+      "check": "run_exits_3_not_a_crash",
+      "pass": true
+    },
+    {
+      "check": "run_says_why",
+      "pass": true
+    }
+  ]
+}

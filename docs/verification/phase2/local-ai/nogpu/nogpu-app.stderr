@@ -1,0 +1,7 @@
+[2m2026-12-05T15:35:35.738357Z[0m [32m INFO[0m [2miwannaread[0m[2m:[0m graphics [3mgpu[0m[2m=[0m{"nvidia":false,"overlay_backend":"default","user_backend":null}
+[2m2026-12-05T15:35:35.752704Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m OCR device [3mreport[0m[2m=[0m{"gpu":false,"why":"this ONNX Runtime has no WebGPU provider"}
+[2m2026-12-05T15:35:35.846179Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/tmp/claude-1000/iwr-rt318/iwannaread.sock
+[2m2026-12-05T15:35:36.523526Z[0m [33m WARN[0m [2mwgpu_hal::gles::egl[0m[2m:[0m Re-initializing Gles context due to Wayland window
+[2m2026-12-05T15:35:38.840115Z[0m [33m WARN[0m [2miwannaread::run[0m[2m:[0m saved engine unavailable; using the built-in one [3merror[0m[2m=[0mLocal AI is starting… Translating with the built-in engine until then.
+[2m2026-12-05T15:35:38.846295Z[0m [33m WARN[0m [2miwr_local_ai::manager[0m[2m:[0m local AI cannot run [3mwhy[0m[2m=[0mno graphics card found
+[2m2026-12-05T15:35:38.869209Z[0m [33m WARN[0m [2miwannaread::run[0m[2m:[0m saved engine unavailable; using the built-in one [3merror[0m[2m=[0mLocal AI is not available: no graphics card found. Translating with the built-in engine.

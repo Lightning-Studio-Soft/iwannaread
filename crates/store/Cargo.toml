@@ -1,0 +1,39 @@
+[package]
+name = "iwr-store"
+description = "Persistence: translation memory, settings, per-game profiles and API keys in the OS keyring"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+iwr-core.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+dirs = "7"
+keyring-core = "1"
+# Bundled SQLite 3.53: the same engine (WAL, UPSERT, RETURNING) on every OS.
+rusqlite = { version = "0.41", default-features = false, features = ["bundled", "cache"] }
+tempfile = "3.27"
+toml = "1.1"
+unicode-normalization = "0.1.25"
+
+# The OS keyring. Linux and the BSDs use the Secret Service over D-Bus
+# (gnome-keyring, KWallet, KeePassXC, oo7-daemon). The async-io runtime keeps
+# the blocking API self-contained: it needs no tokio runtime of the caller's.
+[target.'cfg(all(unix, not(any(target_os = "macos", target_os = "ios", target_os = "android"))))'.dependencies]
+zbus-secret-service-keyring-store = { version = "1", features = ["rt-async-io-crypto-rust"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows-native-keyring-store = "1"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+apple-native-keyring-store = { version = "1", features = ["keychain"] }
+
+[dev-dependencies]
+proptest = "1.11"
+
+[lints]
+workspace = true

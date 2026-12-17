@@ -1,0 +1,21 @@
+{
+  "pass": true,
+  "parts": [
+    {
+      "part": "novel-area",
+      "pass": true
+    },
+    {
+      "part": "novel-default",
+      "pass": true
+    },
+    {
+      "part": "novel-subtitle",
+      "pass": true
+    },
+    {
+      "part": "rhythm-area",
+      "pass": true
+    }
+  ]
+}

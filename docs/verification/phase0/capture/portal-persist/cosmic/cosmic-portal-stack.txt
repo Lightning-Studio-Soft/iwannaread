@@ -1,0 +1,12 @@
+xdg-desktop-portal: /nix/store/q8dr0mbn9r3kfqi41a4zfmii0cwl8ivw-xdg-desktop-portal-1.22.1
+backend: /nix/store/xnijl1zd9izqad8ragd38bw2rh27rr9m-xdg-desktop-portal-cosmic-1.9.0
+pipewire: /nix/store/dsa4ky2h1m6khl1hf0g1vvl4bvx4hxg8-pipewire-1.6.9
+wireplumber: /nix/store/nsnzd5br3dw05hgd7861ca44krl72ahz-wireplumber-0.5.18
+XDG_CURRENT_DESKTOP=COSMIC
+DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-2f7YxR70yF,guid=ff4622bf3b743328f3e972dd6ac83b7b
+DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus
+XDG_DATA_HOME (portal processes)=/home/user/dev/iwannaread/.cache/portal-persist/run-cosmic/persist/data
+portals.conf:
+  [preferred]
+  default=cosmic
+  org.freedesktop.impl.portal.ScreenCast=cosmic

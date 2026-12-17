@@ -1,0 +1,137 @@
+diff --git a/third_party/iced_layershell/src/error.rs b/third_party/iced_layershell/src/error.rs
+index 807a8f8..fcbbb8f 100644
+--- a/third_party/iced_layershell/src/error.rs
++++ b/third_party/iced_layershell/src/error.rs
+@@ -14,6 +14,15 @@ pub enum Error {
+     /// The application graphics context could not be created.
+     #[error("the application graphics context could not be created")]
+     GraphicsCreationFailed(iced_graphics::Error),
++
++    /// The Wayland connection broke while running: the compositor exited or
++    /// crashed. The app may reconnect once a compositor answers again.
++    #[error("the Wayland connection was lost")]
++    ConnectionLost(Box<dyn std::error::Error + Send + Sync>),
++
++    /// The event loop stopped with an error.
++    #[error("the event loop failed")]
++    EventLoopFailed(Box<dyn std::error::Error + Send + Sync>),
+ }
+ 
+ impl From<iced_graphics::Error> for Error {
+diff --git a/third_party/iced_layershell/src/multi_window.rs b/third_party/iced_layershell/src/multi_window.rs
+index 639373e..f02d2f1 100644
+--- a/third_party/iced_layershell/src/multi_window.rs
++++ b/third_party/iced_layershell/src/multi_window.rs
+@@ -209,7 +209,10 @@ where
+     let mut waiting_layer_shell_events = VecDeque::new();
+     let mut task_context = task::Context::from_waker(task::noop_waker_ref());
+ 
+-    let _ = ev.running_with_proxy(message_receiver, move |event, ev, layer_shell_id| {
++    // iwannaread patch: the event loop's error used to be dropped (and
++    // layershellev panicked on it); return it, so the app can tell a lost
++    // compositor from a normal exit.
++    let ran = ev.running_with_proxy(message_receiver, move |event, ev, layer_shell_id| {
+         let mut def_returndata = ReturnData::None;
+         match event {
+             LayerShellEvent::InitRequest => {
+@@ -310,7 +313,13 @@ where
+         }
+         def_returndata
+     });
+-    Ok(())
++    match ran {
++        Ok(()) => Ok(()),
++        Err(e @ layershellev::LayerEventError::ConnectionLost(_)) => {
++            Err(Error::ConnectionLost(Box::new(e)))
++        }
++        Err(e) => Err(Error::EventLoopFailed(Box::new(e))),
++    }
+ }
+ 
+ enum ContextState<Context> {
+diff --git a/third_party/layershellev/src/lib.rs b/third_party/layershellev/src/lib.rs
+index 4b1d81f..cd0d8ad 100644
+--- a/third_party/layershellev/src/lib.rs
++++ b/third_party/layershellev/src/lib.rs
+@@ -281,6 +281,53 @@ pub enum LayerEventError {
+     EventLoopInitError(#[from] CallLoopError),
+     #[error("the compositor does not support wlr-layer-shell (zwlr_layer_shell_v1): {0}")]
+     LayerShellNotSupported(BindError),
++    /// The Wayland connection broke while running: the compositor exited or
++    /// crashed (KWin restarts itself; the client must reconnect).
++    #[error("the Wayland connection was lost: {0}")]
++    ConnectionLost(CallLoopError),
++    #[error("the event loop failed: {0}")]
++    EventLoopRunError(CallLoopError),
++}
++
++/// Whether an event-loop error means the Wayland connection itself broke
++/// (the compositor went away), not a fault of this client.
++fn connection_lost(err: &CallLoopError, connection: &Connection) -> bool {
++    let io_lost = |e: &std::io::Error| {
++        matches!(
++            e.kind(),
++            std::io::ErrorKind::ConnectionReset
++                | std::io::ErrorKind::BrokenPipe
++                | std::io::ErrorKind::ConnectionAborted
++                | std::io::ErrorKind::NotConnected
++                | std::io::ErrorKind::UnexpectedEof
++        )
++    };
++    let by_kind = match err {
++        CallLoopError::IoError(e) => io_lost(e),
++        CallLoopError::OtherError(e) => {
++            let mut source: Option<&(dyn std::error::Error + 'static)> = Some(e.as_ref());
++            let mut found = false;
++            while let Some(s) = source {
++                if let Some(io) = s.downcast_ref::<std::io::Error>() {
++                    found |= io_lost(io);
++                }
++                if let Some(wayland_backend::client::WaylandError::Io(io)) =
++                    s.downcast_ref::<wayland_backend::client::WaylandError>()
++                {
++                    found |= io_lost(io);
++                }
++                source = s.source();
++            }
++            found
++        }
++        _ => false,
++    };
++    // A dead socket also fails to flush.
++    by_kind
++        || matches!(
++            connection.flush(),
++            Err(wayland_backend::client::WaylandError::Io(ref e)) if io_lost(e)
++        )
+ }
+ 
+ pub mod reexport {
+@@ -7386,6 +7433,9 @@ impl<T: 'static> WindowState<T> {
+         // `self.xdg_output_manager` None and silently disable that path.
+         let xdg_output_manager = self.xdg_output_manager.clone().unwrap();
+         let connection = self.connection.take().unwrap();
++        // iwannaread patch: kept to tell a lost compositor from other errors
++        // once the event loop has ended (`connection_lost`).
++        let probe = connection.clone();
+         let mut init_event = None;
+         let wmbase = self.wmbase.take().unwrap();
+         let viewporter = self.viewporter.take();
+@@ -8614,7 +8664,16 @@ impl<T: 'static> WindowState<T> {
+                     }
+                 },
+             )
+-            .expect("Error during event loop!");
++            .map_err(|e| {
++                // iwannaread patch: return the error instead of panicking, so
++                // an app can reconnect when the compositor restarts (KWin's
++                // wrapper restarts a crashed KWin on the same socket).
++                if connection_lost(&e, &probe) {
++                    LayerEventError::ConnectionLost(e)
++                } else {
++                    LayerEventError::EventLoopRunError(e)
++                }
++            })?;
+         Ok(())
+     }
+ 

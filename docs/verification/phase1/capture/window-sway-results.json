@@ -1,0 +1,717 @@
+{
+  "compositor": "sway",
+  "display": 181,
+  "pass": true,
+  "checks": [
+    {
+      "check": "a_frame_found_in_screenshot",
+      "pass": true
+    },
+    {
+      "check": "a_geometry_matches_screenshot",
+      "pass": true
+    },
+    {
+      "check": "a_source_is_window",
+      "pass": true
+    },
+    {
+      "check": "a_overlay_visible_on_screen",
+      "pass": true
+    },
+    {
+      "check": "a_overlay_visible_in_output_capture",
+      "pass": true
+    },
+    {
+      "check": "a_overlay_absent_from_every_window_frame",
+      "pass": true
+    },
+    {
+      "check": "a_idle_game_gives_idle_frames_only",
+      "pass": true
+    },
+    {
+      "check": "a_output_capture_upright",
+      "pass": true
+    },
+    {
+      "check": "a_isolation_audit",
+      "pass": true
+    },
+    {
+      "check": "b_damage_covers_every_change",
+      "pass": true
+    },
+    {
+      "check": "b_ticks_decoded",
+      "pass": true
+    },
+    {
+      "check": "b_frame_rate_follows_the_game",
+      "pass": true
+    },
+    {
+      "check": "b_rate_cap_holds",
+      "pass": true
+    },
+    {
+      "check": "c_fullscreen_frame_is_output_sized",
+      "pass": true
+    },
+    {
+      "check": "c_geometry_says_fullscreen_at_output",
+      "pass": true
+    },
+    {
+      "check": "c_overlay_visible_on_screen",
+      "pass": true
+    },
+    {
+      "check": "c_overlay_absent_from_fullscreen_window_frames",
+      "pass": true
+    }
+  ],
+  "a_before": {
+    "capabilities": {
+      "excludes_overlay": true,
+      "lists_windows": true,
+      "needs_user_consent_dialog": false,
+      "reports_damage": true,
+      "window_capture": true
+    },
+    "command": "window",
+    "damage_misses": 0,
+    "damaged_fps": null,
+    "damaged_interval_ms": {
+      "max": null,
+      "p50": null,
+      "p95": null
+    },
+    "distinct_ticks_seen": 0,
+    "error": null,
+    "excludes_overlays": true,
+    "frames": 2,
+    "frames_with_damage": 1,
+    "geometry_error": null,
+    "geometry_first": {
+      "age_ms": 1.018,
+      "content": [
+        2.0,
+        25.0,
+        1276.0,
+        773.0
+      ],
+      "fullscreen": false,
+      "logical": [
+        2.0,
+        25.0,
+        1276.0,
+        773.0
+      ],
+      "output": "HEADLESS-1",
+      "provider": "sway-ipc",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "geometry_last": {
+      "age_ms": 1.067,
+      "content": [
+        2.0,
+        25.0,
+        1276.0,
+        773.0
+      ],
+      "fullscreen": false,
+      "logical": [
+        2.0,
+        25.0,
+        1276.0,
+        773.0
+      ],
+      "output": "HEADLESS-1",
+      "provider": "sway-ipc",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "geometry_queries": 2,
+    "idle_frames": 1,
+    "loadavg": "7.84 9.11 10.28 2/4840 2196528",
+    "present_to_delivered_ms": {
+      "max": null,
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "ref_diff_max": null,
+    "size_first": [
+      1276,
+      773
+    ],
+    "source_kind": "window",
+    "start_ms": 3.231,
+    "target": {
+      "app_id": "",
+      "handle": "deb0d281a6e0d3852d7bd657b43295a8",
+      "title": "Stimulus VN"
+    },
+    "tick_to_delivered_ms": {
+      "max": null,
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "ticks_logged_while_capturing": 0
+  },
+  "a_overlay": {
+    "capabilities": {
+      "excludes_overlay": true,
+      "lists_windows": true,
+      "needs_user_consent_dialog": false,
+      "reports_damage": true,
+      "window_capture": true
+    },
+    "command": "window",
+    "damage_misses": 0,
+    "damaged_fps": null,
+    "damaged_interval_ms": {
+      "max": null,
+      "p50": null,
+      "p95": null
+    },
+    "distinct_ticks_seen": 0,
+    "error": null,
+    "excludes_overlays": true,
+    "frames": 4,
+    "frames_with_damage": 1,
+    "geometry_error": null,
+    "geometry_first": {
+      "age_ms": 0.778,
+      "content": [
+        2.0,
+        25.0,
+        1276.0,
+        773.0
+      ],
+      "fullscreen": false,
+      "logical": [
+        2.0,
+        25.0,
+        1276.0,
+        773.0
+      ],
+      "output": "HEADLESS-1",
+      "provider": "sway-ipc",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "geometry_last": {
+      "age_ms": 0.985,
+      "content": [
+        2.0,
+        25.0,
+        1276.0,
+        773.0
+      ],
+      "fullscreen": false,
+      "logical": [
+        2.0,
+        25.0,
+        1276.0,
+        773.0
+      ],
+      "output": "HEADLESS-1",
+      "provider": "sway-ipc",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "geometry_queries": 4,
+    "idle_frames": 3,
+    "loadavg": "7.37 8.99 10.23 3/4899 2197721",
+    "present_to_delivered_ms": {
+      "max": null,
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "ref_diff_max": 0,
+    "size_first": [
+      1276,
+      773
+    ],
+    "source_kind": "window",
+    "start_ms": 3.694,
+    "stats": {
+      "buffers_allocated": 1,
+      "clock_arrival": 0,
+      "clock_monotonic": 1,
+      "clock_realtime": 0,
+      "dmabuf_formats_offered": 2,
+      "failed_buffer_constraints": 0,
+      "failed_other": 0,
+      "frames_captured": 1,
+      "frames_delivered": 4,
+      "frames_without_damage": 0,
+      "idle_delivered": 3,
+      "last_transform": 0,
+      "shm_formats_offered": 1
+    },
+    "target": {
+      "app_id": "",
+      "handle": "deb0d281a6e0d3852d7bd657b43295a8",
+      "title": "Stimulus VN"
+    },
+    "tick_to_delivered_ms": {
+      "max": null,
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "ticks_logged_while_capturing": 0
+  },
+  "a_locate": {
+    "h": 773,
+    "ms": {
+      "n": 5,
+      "p50": 241.578
+    },
+    "ncc": 0.9999999403953552,
+    "ncc_coarse": 0.9962728023529053,
+    "w": 1276,
+    "x": 2,
+    "y": 25
+  },
+  "b_max60": {
+    "capabilities": {
+      "excludes_overlay": true,
+      "lists_windows": true,
+      "needs_user_consent_dialog": false,
+      "reports_damage": true,
+      "window_capture": true
+    },
+    "command": "window",
+    "damage_misses": 0,
+    "damaged_fps": 30.1,
+    "damaged_interval_ms": {
+      "max": 36.267,
+      "p50": 33.337,
+      "p95": 34.709
+    },
+    "distinct_ticks_seen": 151,
+    "error": null,
+    "excludes_overlays": true,
+    "frames": 151,
+    "frames_with_damage": 151,
+    "geometry_error": null,
+    "geometry_first": {
+      "age_ms": 0.893,
+      "content": [
+        2.0,
+        25.0,
+        1276.0,
+        773.0
+      ],
+      "fullscreen": false,
+      "logical": [
+        2.0,
+        25.0,
+        1276.0,
+        773.0
+      ],
+      "output": "HEADLESS-1",
+      "provider": "sway-ipc",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "geometry_last": {
+      "age_ms": 200.593,
+      "content": [
+        2.0,
+        25.0,
+        1276.0,
+        773.0
+      ],
+      "fullscreen": false,
+      "logical": [
+        2.0,
+        25.0,
+        1276.0,
+        773.0
+      ],
+      "output": "HEADLESS-1",
+      "provider": "sway-ipc",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "geometry_queries": 19,
+    "idle_frames": 0,
+    "loadavg": "6.62 8.78 10.15 2/4824 2199939",
+    "present_to_delivered_ms": {
+      "max": 3.792,
+      "n": 150,
+      "p50": 1.791,
+      "p95": 3.232
+    },
+    "ref_diff_max": null,
+    "size_first": [
+      1276,
+      773
+    ],
+    "source_kind": "window",
+    "start_ms": 1.358,
+    "stats": {
+      "buffers_allocated": 1,
+      "clock_arrival": 0,
+      "clock_monotonic": 151,
+      "clock_realtime": 0,
+      "dmabuf_formats_offered": 2,
+      "failed_buffer_constraints": 0,
+      "failed_other": 0,
+      "frames_captured": 151,
+      "frames_delivered": 151,
+      "frames_without_damage": 0,
+      "idle_delivered": 0,
+      "last_transform": 0,
+      "shm_formats_offered": 1
+    },
+    "target": {
+      "app_id": "",
+      "handle": "465d221efd417e1d483ab63fa0b7370d",
+      "title": "Stimulus Anim"
+    },
+    "tick_to_delivered_ms": {
+      "max": 20.655,
+      "n": 151,
+      "p50": 3.444,
+      "p95": 4.817
+    },
+    "ticks_logged_while_capturing": 150
+  },
+  "b_max15": {
+    "capabilities": {
+      "excludes_overlay": true,
+      "lists_windows": true,
+      "needs_user_consent_dialog": false,
+      "reports_damage": true,
+      "window_capture": true
+    },
+    "command": "window",
+    "damage_misses": 0,
+    "damaged_fps": 14.98,
+    "damaged_interval_ms": {
+      "max": 68.796,
+      "p50": 66.823,
+      "p95": 67.811
+    },
+    "distinct_ticks_seen": 75,
+    "error": null,
+    "excludes_overlays": true,
+    "frames": 75,
+    "frames_with_damage": 75,
+    "geometry_error": null,
+    "geometry_first": {
+      "age_ms": 0.898,
+      "content": [
+        2.0,
+        25.0,
+        1276.0,
+        773.0
+      ],
+      "fullscreen": false,
+      "logical": [
+        2.0,
+        25.0,
+        1276.0,
+        773.0
+      ],
+      "output": "HEADLESS-1",
+      "provider": "sway-ipc",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "geometry_last": {
+      "age_ms": 133.046,
+      "content": [
+        2.0,
+        25.0,
+        1276.0,
+        773.0
+      ],
+      "fullscreen": false,
+      "logical": [
+        2.0,
+        25.0,
+        1276.0,
+        773.0
+      ],
+      "output": "HEADLESS-1",
+      "provider": "sway-ipc",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "geometry_queries": 19,
+    "idle_frames": 0,
+    "loadavg": "6.33 8.68 10.11 3/4829 2199976",
+    "present_to_delivered_ms": {
+      "max": 5.046,
+      "n": 74,
+      "p50": 2.021,
+      "p95": 2.854
+    },
+    "ref_diff_max": null,
+    "size_first": [
+      1276,
+      773
+    ],
+    "source_kind": "window",
+    "start_ms": 1.646,
+    "stats": {
+      "buffers_allocated": 1,
+      "clock_arrival": 0,
+      "clock_monotonic": 75,
+      "clock_realtime": 0,
+      "dmabuf_formats_offered": 2,
+      "failed_buffer_constraints": 0,
+      "failed_other": 0,
+      "frames_captured": 75,
+      "frames_delivered": 75,
+      "frames_without_damage": 0,
+      "idle_delivered": 0,
+      "last_transform": 0,
+      "shm_formats_offered": 1
+    },
+    "target": {
+      "app_id": "",
+      "handle": "465d221efd417e1d483ab63fa0b7370d",
+      "title": "Stimulus Anim"
+    },
+    "tick_to_delivered_ms": {
+      "max": 36.497,
+      "n": 75,
+      "p50": 32.07,
+      "p95": 35.56
+    },
+    "ticks_logged_while_capturing": 149
+  },
+  "c_before": {
+    "capabilities": {
+      "excludes_overlay": true,
+      "lists_windows": true,
+      "needs_user_consent_dialog": false,
+      "reports_damage": true,
+      "window_capture": true
+    },
+    "command": "window",
+    "damage_misses": 0,
+    "damaged_fps": null,
+    "damaged_interval_ms": {
+      "max": null,
+      "p50": null,
+      "p95": null
+    },
+    "distinct_ticks_seen": 0,
+    "error": null,
+    "excludes_overlays": true,
+    "frames": 2,
+    "frames_with_damage": 1,
+    "geometry_error": null,
+    "geometry_first": {
+      "age_ms": 1.06,
+      "content": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "fullscreen": true,
+      "logical": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "output": "HEADLESS-1",
+      "provider": "fullscreen",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "geometry_last": {
+      "age_ms": 1.333,
+      "content": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "fullscreen": true,
+      "logical": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "output": "HEADLESS-1",
+      "provider": "fullscreen",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "geometry_queries": 2,
+    "idle_frames": 1,
+    "loadavg": "5.91 8.56 10.06 2/4828 2200032",
+    "present_to_delivered_ms": {
+      "max": null,
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "ref_diff_max": null,
+    "size_first": [
+      1280,
+      800
+    ],
+    "source_kind": "window",
+    "start_ms": 2.236,
+    "target": {
+      "app_id": "",
+      "handle": "006197bef2368b06f6f1b88b9da056ff",
+      "title": "Stimulus FS"
+    },
+    "tick_to_delivered_ms": {
+      "max": null,
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "ticks_logged_while_capturing": 0
+  },
+  "c_overlay": {
+    "capabilities": {
+      "excludes_overlay": true,
+      "lists_windows": true,
+      "needs_user_consent_dialog": false,
+      "reports_damage": true,
+      "window_capture": true
+    },
+    "command": "window",
+    "damage_misses": 0,
+    "damaged_fps": null,
+    "damaged_interval_ms": {
+      "max": null,
+      "p50": null,
+      "p95": null
+    },
+    "distinct_ticks_seen": 0,
+    "error": null,
+    "excludes_overlays": true,
+    "frames": 3,
+    "frames_with_damage": 1,
+    "geometry_error": null,
+    "geometry_first": {
+      "age_ms": 1.051,
+      "content": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "fullscreen": true,
+      "logical": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "output": "HEADLESS-1",
+      "provider": "fullscreen",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "geometry_last": {
+      "age_ms": 1.097,
+      "content": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "fullscreen": true,
+      "logical": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "output": "HEADLESS-1",
+      "provider": "fullscreen",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "geometry_queries": 3,
+    "idle_frames": 2,
+    "loadavg": "5.59 8.45 10.02 5/4860 2200128",
+    "present_to_delivered_ms": {
+      "max": null,
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "ref_diff_max": 0,
+    "size_first": [
+      1280,
+      800
+    ],
+    "source_kind": "window",
+    "start_ms": 2.015,
+    "stats": {
+      "buffers_allocated": 1,
+      "clock_arrival": 0,
+      "clock_monotonic": 1,
+      "clock_realtime": 0,
+      "dmabuf_formats_offered": 2,
+      "failed_buffer_constraints": 0,
+      "failed_other": 0,
+      "frames_captured": 1,
+      "frames_delivered": 3,
+      "frames_without_damage": 0,
+      "idle_delivered": 2,
+      "last_transform": 0,
+      "shm_formats_offered": 1
+    },
+    "target": {
+      "app_id": "",
+      "handle": "006197bef2368b06f6f1b88b9da056ff",
+      "title": "Stimulus FS"
+    },
+    "tick_to_delivered_ms": {
+      "max": null,
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "ticks_logged_while_capturing": 0
+  }
+}

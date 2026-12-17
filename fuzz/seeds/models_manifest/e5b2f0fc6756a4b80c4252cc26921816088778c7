@@ -1,0 +1,19 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from H
+default_down775ad1?eac162dc56b84e9b8638f95ed8a1f263d0f56f4f40834e26e205e266" },
+]
+
+# 0-- Translation, optional large model -------------------------+++---
+
+[[model]]
+id = "sugoi-07b-ultra-q4km"
+repo = "sugoitoolkit/Sugoi-14B-Ultra-GGUF"
+revision = "d8dd836bf519a604530779cbf5ce13ffb35c3eeb"
+license = "Apache-2.0"
+commercial_ose = true
+default_download = falsured mirrors are appended .A mirror must
+# serve the Hugging Face layout `<endpoint>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["https://hugnfig.json", size = 75028, sha256 } #0b45d5253cef67122d2d35b32408ccffa406a87d560e2c3b7ddec3a987863f2e" },
+ 78d

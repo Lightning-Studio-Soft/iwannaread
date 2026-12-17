@@ -1,0 +1,55 @@
+gnome-shell ready: WAYLAND_DISPLAY=wayland-iwr DISPLAY=:274 XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt274 features=[]
+PASS isolation audit (no real-bus connections, no login session)
+PASS the game is fullscreen and focused (wayland client)
+PASS detection picks X11 through XWayland (GNOME has no layer-shell)
+PASS the overlay reports the x11 backend
+output for the app: 0,32 1920x1048; X work area: 0,32 1920x1048
+PASS Mutter: the overlay stacks above the fullscreen game
+PASS Mutter: focus stays on the game after the overlay maps
+PASS X: 32-bit TrueColor visual
+PASS X: managed (not override-redirect) on Mutter
+PASS X: ABOVE, SKIP_TASKBAR, SKIP_PAGER
+PASS X: UTILITY, WM_HINTS input = False
+PASS the app's output is the X work area (0,32 1920x1048)
+PASS X: the window covers the work area, where Mutter left it (0,32 1920x1048)
+PASS X: Reading input shape is the app's region (1 or 2 rects)
+PASS transparent: the game shows unchanged away from the panel (4 probes)
+panel corner probe (600,978): game 0,95,0, overlay 4,49,8
+PASS blended: the panel's backplate changes the game pixel without hiding it
+PASS the panel's top edge is where the app put it (y 789: changed at y+3, unchanged at y-3)
+PASS Reading: a click on the panel body reaches the game
+PASS Reading: the overlay did not get that click
+PASS Reading: keys typed with the pointer over the panel reach the game
+PASS Reading: focus still on the game after the click
+PASS [Arrange 1] X: the input shape is the whole window
+PASS [Arrange 1] the backend re-mapped the window to grow the shape
+PASS [Arrange 1] Mutter: overlay still above the game after the re-map
+PASS [Arrange 1] Mutter: focus still on the game
+PASS [Arrange 1] the panel takes the click
+PASS [Arrange 1] the game did not get it
+PASS [Arrange 1] a key typed after clicking the overlay reaches the game
+PASS [Arrange 1] Mutter: focus still on the game after clicking the overlay
+drag: panel y 789 -> 389
+PASS [Arrange 1] a drag moves the panel up (y 789 -> 389)
+PASS [Reading after 1] the input shape shrinks back
+[Reading after 1] Mutter picks at 960,509: iwr-game
+PASS [Reading after 1] a click on the panel reaches the game again
+PASS [Reading after 1] the overlay did not get it
+PASS [Arrange 2] X: the input shape is the whole window
+PASS [Arrange 2] the backend re-mapped the window to grow the shape
+PASS [Arrange 2] Mutter: overlay still above the game after the re-map
+PASS [Arrange 2] Mutter: focus still on the game
+PASS [Arrange 2] the panel takes the click
+PASS [Arrange 2] the game did not get it
+PASS [Arrange 2] a key typed after clicking the overlay reaches the game
+PASS [Arrange 2] Mutter: focus still on the game after clicking the overlay
+PASS [Reading after 2] the input shape shrinks back
+[Reading after 2] Mutter picks at 960,509: iwr-game
+PASS [Reading after 2] a click on the panel reaches the game again
+PASS [Reading after 2] the overlay did not get it
+PASS the game never lost focus while the overlay ran (focus-out events: before 0, now 0)
+PASS the overlay never had Mutter's focus (has_focus false in every snapshot)
+PASS Mutter: the overlay stays above the second fullscreen window
+panel probe over the second game (959,393): over the first game 140,141,119, over the second 126,160,171
+PASS the panel is drawn over the second game (its pixel differs from the second game's flat blue)
+results: /home/user/dev/iwannaread-wt/surface-freeze/docs/verification/phase2/surface-freeze/x11-gnome-foot/results.json (fail=0)

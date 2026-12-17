@@ -1,0 +1,524 @@
+signal time=1791514355.846874 sender=org.freedesktop.DBus -> destination=:1.16 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+   string ":1.16"
+signal time=1791514355.846921 sender=org.freedesktop.DBus -> destination=:1.16 serial=4 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+   string ":1.16"
+method call time=1791514357.527839 sender=:1.30 -> destination=org.freedesktop.portal.Desktop serial=7 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.host.portal.Registry; member=Register
+   string "io.github.iwannaread.HotkeyTest"
+   array [
+   ]
+method call time=1791514357.742610 sender=:1.31 -> destination=org.freedesktop.portal.Desktop serial=7 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.host.portal.Registry; member=Register
+   string "io.github.iwannaread.HotkeyTest"
+   array [
+   ]
+method call time=1791514357.744117 sender=:1.31 -> destination=org.freedesktop.portal.Desktop serial=24 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.GlobalShortcuts; member=CreateSession
+   array [
+      dict entry(
+         string "handle_token"
+         variant             string "ashpd_1TSbeIYarz"
+      )
+      dict entry(
+         string "session_handle_token"
+         variant             string "ashpd_gcB14JDfpi"
+      )
+   ]
+method call time=1791514357.745518 sender=:1.13 -> destination=:1.10 serial=158 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.impl.portal.GlobalShortcuts; member=CreateSession
+   object path "/org/freedesktop/portal/desktop/request/1_31/ashpd_1TSbeIYarz"
+   object path "/org/freedesktop/portal/desktop/session/1_31/ashpd_gcB14JDfpi"
+   string "io.github.iwannaread.HotkeyTest"
+   array [
+      dict entry(
+         string "handle_token"
+         variant             string "ashpd_1TSbeIYarz"
+      )
+      dict entry(
+         string "session_handle_token"
+         variant             string "ashpd_gcB14JDfpi"
+      )
+   ]
+signal time=1791514357.747307 sender=:1.13 -> destination=:1.31 serial=160 path=/org/freedesktop/portal/desktop/request/1_31/ashpd_1TSbeIYarz; interface=org.freedesktop.portal.Request; member=Response
+   uint32 0
+   array [
+      dict entry(
+         string "session_handle"
+         variant             string "/org/freedesktop/portal/desktop/session/1_31/ashpd_gcB14JDfpi"
+      )
+   ]
+method call time=1791514357.748085 sender=:1.31 -> destination=org.freedesktop.portal.Desktop serial=32 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.GlobalShortcuts; member=BindShortcuts
+   object path "/org/freedesktop/portal/desktop/session/1_31/ashpd_gcB14JDfpi"
+   array [
+      struct {
+         string "toggle-arrange"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Enter or leave Arrange"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+y"
+            )
+         ]
+      }
+      struct {
+         string "reread"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Read the text again"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+SHIFT+r"
+            )
+         ]
+      }
+   ]
+   string ""
+   array [
+      dict entry(
+         string "handle_token"
+         variant             string "ashpd_PPHI3ljbQX"
+      )
+   ]
+method call time=1791514357.748672 sender=:1.13 -> destination=:1.10 serial=166 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.impl.portal.GlobalShortcuts; member=BindShortcuts
+   object path "/org/freedesktop/portal/desktop/request/1_31/ashpd_PPHI3ljbQX"
+   object path "/org/freedesktop/portal/desktop/session/1_31/ashpd_gcB14JDfpi"
+   array [
+      struct {
+         string "toggle-arrange"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Enter or leave Arrange"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+y"
+            )
+         ]
+      }
+      struct {
+         string "reread"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Read the text again"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+SHIFT+r"
+            )
+         ]
+      }
+   ]
+   string ""
+   array [
+      dict entry(
+         string "handle_token"
+         variant             string "ashpd_PPHI3ljbQX"
+      )
+   ]
+signal time=1791514359.775976 sender=:1.13 -> destination=:1.31 serial=171 path=/org/freedesktop/portal/desktop/request/1_31/ashpd_PPHI3ljbQX; interface=org.freedesktop.portal.Request; member=Response
+   uint32 0
+   array [
+      dict entry(
+         string "shortcuts"
+         variant             array [
+               struct {
+                  string "toggle-arrange"
+                  array [
+                     dict entry(
+                        string "description"
+                        variant                            string "Enter or leave Arrange"
+                     )
+                     dict entry(
+                        string "trigger_description"
+                        variant                            string "Ctrl+Alt+Y"
+                     )
+                  ]
+               }
+               struct {
+                  string "reread"
+                  array [
+                     dict entry(
+                        string "description"
+                        variant                            string "Read the text again"
+                     )
+                     dict entry(
+                        string "trigger_description"
+                        variant                            string "Ctrl+Alt+Shift+R"
+                     )
+                  ]
+               }
+            ]
+      )
+   ]
+signal time=1791514360.934896 sender=:1.0 -> destination=(null destination) serial=123 path=/component/io_github_iwannaread_HotkeyTest; interface=org.kde.kglobalaccel.Component; member=globalShortcutPressed
+   string "io.github.iwannaread.HotkeyTest"
+   string "toggle-arrange"
+   int64 0
+signal time=1791514360.935111 sender=:1.10 -> destination=(null destination) serial=100 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.impl.portal.GlobalShortcuts; member=Activated
+   object path "/org/freedesktop/portal/desktop/session/1_31/ashpd_gcB14JDfpi"
+   string "toggle-arrange"
+   uint64 0
+   array [
+   ]
+signal time=1791514360.935420 sender=:1.13 -> destination=:1.31 serial=173 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.GlobalShortcuts; member=Activated
+   object path "/org/freedesktop/portal/desktop/session/1_31/ashpd_gcB14JDfpi"
+   string "toggle-arrange"
+   uint64 0
+   array [
+   ]
+signal time=1791514360.959787 sender=:1.0 -> destination=(null destination) serial=124 path=/component/io_github_iwannaread_HotkeyTest; interface=org.kde.kglobalaccel.Component; member=globalShortcutReleased
+   string "io.github.iwannaread.HotkeyTest"
+   string "toggle-arrange"
+   int64 0
+signal time=1791514360.959945 sender=:1.10 -> destination=(null destination) serial=101 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.impl.portal.GlobalShortcuts; member=Deactivated
+   object path "/org/freedesktop/portal/desktop/session/1_31/ashpd_gcB14JDfpi"
+   string "toggle-arrange"
+   uint64 0
+   array [
+   ]
+signal time=1791514360.960125 sender=:1.13 -> destination=:1.31 serial=174 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.GlobalShortcuts; member=Deactivated
+   object path "/org/freedesktop/portal/desktop/session/1_31/ashpd_gcB14JDfpi"
+   string "toggle-arrange"
+   uint64 0
+   array [
+   ]
+signal time=1791514362.581107 sender=:1.0 -> destination=(null destination) serial=125 path=/component/io_github_iwannaread_HotkeyTest; interface=org.kde.kglobalaccel.Component; member=globalShortcutPressed
+   string "io.github.iwannaread.HotkeyTest"
+   string "reread"
+   int64 0
+signal time=1791514362.581440 sender=:1.10 -> destination=(null destination) serial=103 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.impl.portal.GlobalShortcuts; member=Activated
+   object path "/org/freedesktop/portal/desktop/session/1_31/ashpd_gcB14JDfpi"
+   string "reread"
+   uint64 0
+   array [
+   ]
+signal time=1791514362.581722 sender=:1.13 -> destination=:1.31 serial=177 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.GlobalShortcuts; member=Activated
+   object path "/org/freedesktop/portal/desktop/session/1_31/ashpd_gcB14JDfpi"
+   string "reread"
+   uint64 0
+   array [
+   ]
+method call time=1791514362.587543 sender=:1.31 -> destination=org.freedesktop.portal.Desktop serial=34 path=/org/freedesktop/portal/desktop/session/1_31/ashpd_gcB14JDfpi; interface=org.freedesktop.portal.Session; member=Close
+signal time=1791514362.588209 sender=:1.0 -> destination=(null destination) serial=127 path=/component/io_github_iwannaread_HotkeyTest; interface=org.kde.kglobalaccel.Component; member=globalShortcutReleased
+   string "io.github.iwannaread.HotkeyTest"
+   string "reread"
+   int64 0
+method call time=1791514363.134402 sender=:1.46 -> destination=org.freedesktop.portal.Desktop serial=7 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.host.portal.Registry; member=Register
+   string "io.github.iwannaread.HotkeyTest"
+   array [
+   ]
+method call time=1791514363.135966 sender=:1.46 -> destination=org.freedesktop.portal.Desktop serial=24 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.GlobalShortcuts; member=CreateSession
+   array [
+      dict entry(
+         string "handle_token"
+         variant             string "ashpd_9TOcanX354"
+      )
+      dict entry(
+         string "session_handle_token"
+         variant             string "ashpd_GYhBSdXEu1"
+      )
+   ]
+method call time=1791514363.136865 sender=:1.13 -> destination=:1.10 serial=198 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.impl.portal.GlobalShortcuts; member=CreateSession
+   object path "/org/freedesktop/portal/desktop/request/1_46/ashpd_9TOcanX354"
+   object path "/org/freedesktop/portal/desktop/session/1_46/ashpd_GYhBSdXEu1"
+   string "io.github.iwannaread.HotkeyTest"
+   array [
+      dict entry(
+         string "handle_token"
+         variant             string "ashpd_9TOcanX354"
+      )
+      dict entry(
+         string "session_handle_token"
+         variant             string "ashpd_GYhBSdXEu1"
+      )
+   ]
+method call time=1791514363.137386 sender=:1.10 -> destination=org.kde.kglobalaccel serial=112 path=/component/io_github_iwannaread_HotkeyTest; interface=org.kde.kglobalaccel.Component; member=allShortcutInfos
+signal time=1791514363.138070 sender=:1.13 -> destination=:1.46 serial=200 path=/org/freedesktop/portal/desktop/request/1_46/ashpd_9TOcanX354; interface=org.freedesktop.portal.Request; member=Response
+   uint32 0
+   array [
+      dict entry(
+         string "session_handle"
+         variant             string "/org/freedesktop/portal/desktop/session/1_46/ashpd_GYhBSdXEu1"
+      )
+   ]
+method call time=1791514363.138424 sender=:1.46 -> destination=org.freedesktop.portal.Desktop serial=32 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.GlobalShortcuts; member=BindShortcuts
+   object path "/org/freedesktop/portal/desktop/session/1_46/ashpd_GYhBSdXEu1"
+   array [
+      struct {
+         string "toggle-arrange"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Enter or leave Arrange"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+y"
+            )
+         ]
+      }
+      struct {
+         string "reread"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Read the text again"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+SHIFT+r"
+            )
+         ]
+      }
+   ]
+   string ""
+   array [
+      dict entry(
+         string "handle_token"
+         variant             string "ashpd_1DqGlvrSAx"
+      )
+   ]
+method call time=1791514363.138643 sender=:1.13 -> destination=:1.10 serial=206 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.impl.portal.GlobalShortcuts; member=BindShortcuts
+   object path "/org/freedesktop/portal/desktop/request/1_46/ashpd_1DqGlvrSAx"
+   object path "/org/freedesktop/portal/desktop/session/1_46/ashpd_GYhBSdXEu1"
+   array [
+      struct {
+         string "toggle-arrange"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Enter or leave Arrange"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+y"
+            )
+         ]
+      }
+      struct {
+         string "reread"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Read the text again"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+SHIFT+r"
+            )
+         ]
+      }
+   ]
+   string ""
+   array [
+      dict entry(
+         string "handle_token"
+         variant             string "ashpd_1DqGlvrSAx"
+      )
+   ]
+method call time=1791514363.138830 sender=:1.10 -> destination=org.kde.kglobalaccel serial=114 path=/component/io_github_iwannaread_HotkeyTest; interface=org.kde.kglobalaccel.Component; member=allShortcutInfos
+signal time=1791514363.139302 sender=:1.13 -> destination=:1.46 serial=208 path=/org/freedesktop/portal/desktop/request/1_46/ashpd_1DqGlvrSAx; interface=org.freedesktop.portal.Request; member=Response
+   uint32 0
+   array [
+      dict entry(
+         string "shortcuts"
+         variant             array [
+               struct {
+                  string "toggle-arrange"
+                  array [
+                     dict entry(
+                        string "description"
+                        variant                            string "Enter or leave Arrange"
+                     )
+                     dict entry(
+                        string "trigger_description"
+                        variant                            string "Ctrl+Alt+Y"
+                     )
+                  ]
+               }
+               struct {
+                  string "reread"
+                  array [
+                     dict entry(
+                        string "description"
+                        variant                            string "Read the text again"
+                     )
+                     dict entry(
+                        string "trigger_description"
+                        variant                            string "Ctrl+Alt+Shift+R"
+                     )
+                  ]
+               }
+            ]
+      )
+   ]
+method call time=1791514363.139501 sender=:1.46 -> destination=org.freedesktop.portal.Desktop serial=34 path=/org/freedesktop/portal/desktop/session/1_46/ashpd_GYhBSdXEu1; interface=org.freedesktop.portal.Session; member=Close
+method call time=1791514363.140410 sender=:1.46 -> destination=org.freedesktop.portal.Desktop serial=45 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.GlobalShortcuts; member=CreateSession
+   array [
+      dict entry(
+         string "handle_token"
+         variant             string "ashpd_2G5aV0ZpRQ"
+      )
+      dict entry(
+         string "session_handle_token"
+         variant             string "ashpd_lyA0bDzBKm"
+      )
+   ]
+method call time=1791514363.140838 sender=:1.13 -> destination=:1.10 serial=224 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.impl.portal.GlobalShortcuts; member=CreateSession
+   object path "/org/freedesktop/portal/desktop/request/1_46/ashpd_2G5aV0ZpRQ"
+   object path "/org/freedesktop/portal/desktop/session/1_46/ashpd_lyA0bDzBKm"
+   string "io.github.iwannaread.HotkeyTest"
+   array [
+      dict entry(
+         string "handle_token"
+         variant             string "ashpd_2G5aV0ZpRQ"
+      )
+      dict entry(
+         string "session_handle_token"
+         variant             string "ashpd_lyA0bDzBKm"
+      )
+   ]
+method call time=1791514363.141059 sender=:1.10 -> destination=org.kde.kglobalaccel serial=126 path=/component/io_github_iwannaread_HotkeyTest; interface=org.kde.kglobalaccel.Component; member=allShortcutInfos
+signal time=1791514363.141426 sender=:1.13 -> destination=:1.46 serial=226 path=/org/freedesktop/portal/desktop/request/1_46/ashpd_2G5aV0ZpRQ; interface=org.freedesktop.portal.Request; member=Response
+   uint32 0
+   array [
+      dict entry(
+         string "session_handle"
+         variant             string "/org/freedesktop/portal/desktop/session/1_46/ashpd_lyA0bDzBKm"
+      )
+   ]
+method call time=1791514363.141769 sender=:1.46 -> destination=org.freedesktop.portal.Desktop serial=53 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.GlobalShortcuts; member=BindShortcuts
+   object path "/org/freedesktop/portal/desktop/session/1_46/ashpd_lyA0bDzBKm"
+   array [
+      struct {
+         string "toggle-arrange"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Enter or leave Arrange"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+y"
+            )
+         ]
+      }
+      struct {
+         string "reread"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Read the text again"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+SHIFT+r"
+            )
+         ]
+      }
+   ]
+   string ""
+   array [
+      dict entry(
+         string "handle_token"
+         variant             string "ashpd_hHUNHpPb9v"
+      )
+   ]
+method call time=1791514363.141986 sender=:1.13 -> destination=:1.10 serial=232 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.impl.portal.GlobalShortcuts; member=BindShortcuts
+   object path "/org/freedesktop/portal/desktop/request/1_46/ashpd_hHUNHpPb9v"
+   object path "/org/freedesktop/portal/desktop/session/1_46/ashpd_lyA0bDzBKm"
+   array [
+      struct {
+         string "toggle-arrange"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Enter or leave Arrange"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+y"
+            )
+         ]
+      }
+      struct {
+         string "reread"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Read the text again"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+SHIFT+r"
+            )
+         ]
+      }
+   ]
+   string ""
+   array [
+      dict entry(
+         string "handle_token"
+         variant             string "ashpd_hHUNHpPb9v"
+      )
+   ]
+method call time=1791514363.142096 sender=:1.10 -> destination=org.kde.kglobalaccel serial=128 path=/component/io_github_iwannaread_HotkeyTest; interface=org.kde.kglobalaccel.Component; member=allShortcutInfos
+signal time=1791514363.142610 sender=:1.13 -> destination=:1.46 serial=234 path=/org/freedesktop/portal/desktop/request/1_46/ashpd_hHUNHpPb9v; interface=org.freedesktop.portal.Request; member=Response
+   uint32 0
+   array [
+      dict entry(
+         string "shortcuts"
+         variant             array [
+               struct {
+                  string "toggle-arrange"
+                  array [
+                     dict entry(
+                        string "description"
+                        variant                            string "Enter or leave Arrange"
+                     )
+                     dict entry(
+                        string "trigger_description"
+                        variant                            string "Ctrl+Alt+Y"
+                     )
+                  ]
+               }
+               struct {
+                  string "reread"
+                  array [
+                     dict entry(
+                        string "description"
+                        variant                            string "Read the text again"
+                     )
+                     dict entry(
+                        string "trigger_description"
+                        variant                            string "Ctrl+Alt+Shift+R"
+                     )
+                  ]
+               }
+            ]
+      )
+   ]
+signal time=1791514365.749929 sender=:1.0 -> destination=(null destination) serial=177 path=/component/io_github_iwannaread_HotkeyTest; interface=org.kde.kglobalaccel.Component; member=globalShortcutPressed
+   string "io.github.iwannaread.HotkeyTest"
+   string "toggle-arrange"
+   int64 0
+signal time=1791514365.750195 sender=:1.10 -> destination=(null destination) serial=134 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.impl.portal.GlobalShortcuts; member=Activated
+   object path "/org/freedesktop/portal/desktop/session/1_46/ashpd_lyA0bDzBKm"
+   string "toggle-arrange"
+   uint64 0
+   array [
+   ]
+signal time=1791514365.750583 sender=:1.13 -> destination=:1.46 serial=236 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.GlobalShortcuts; member=Activated
+   object path "/org/freedesktop/portal/desktop/session/1_46/ashpd_lyA0bDzBKm"
+   string "toggle-arrange"
+   uint64 0
+   array [
+   ]
+method call time=1791514365.759767 sender=:1.46 -> destination=org.freedesktop.portal.Desktop serial=55 path=/org/freedesktop/portal/desktop/session/1_46/ashpd_lyA0bDzBKm; interface=org.freedesktop.portal.Session; member=Close
+signal time=1791514365.760694 sender=:1.0 -> destination=(null destination) serial=178 path=/component/io_github_iwannaread_HotkeyTest; interface=org.kde.kglobalaccel.Component; member=globalShortcutReleased
+   string "io.github.iwannaread.HotkeyTest"
+   string "toggle-arrange"
+   int64 0

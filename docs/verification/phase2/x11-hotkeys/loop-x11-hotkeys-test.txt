@@ -1,0 +1,30 @@
+# run 1, IWR_X11_TEST_DISPLAY=:286, load 40.04 47.00 50.46
+test the_live_display_guard_reads_the_number ... ok
+test x11_hotkeys_on_a_nested_xvfb ... ok
+test waiting_does_not_poll ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.16s
+# run 2, IWR_X11_TEST_DISPLAY=:286, load 38.66 46.47 50.25
+test the_live_display_guard_reads_the_number ... ok
+test waiting_does_not_poll ... ok
+test x11_hotkeys_on_a_nested_xvfb ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.18s
+# run 3, IWR_X11_TEST_DISPLAY=:286, load 37.61 45.99 50.06
+test the_live_display_guard_reads_the_number ... ok
+test waiting_does_not_poll ... ok
+test x11_hotkeys_on_a_nested_xvfb ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.18s
+# run 1, IWR_X11_TEST_DISPLAY=:287, load 36.92 45.71 49.95
+test the_live_display_guard_reads_the_number ... ok
+test waiting_does_not_poll ... ok
+test x11_hotkeys_on_a_nested_xvfb ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.17s
+# run 2, IWR_X11_TEST_DISPLAY=:287, load 35.88 45.35 49.81
+test the_live_display_guard_reads_the_number ... ok
+test waiting_does_not_poll ... ok
+test x11_hotkeys_on_a_nested_xvfb ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.18s
+# run 3, IWR_X11_TEST_DISPLAY=:287, load 34.93 45.00 49.67
+test the_live_display_guard_reads_the_number ... ok
+test waiting_does_not_poll ... ok
+test x11_hotkeys_on_a_nested_xvfb ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.20s

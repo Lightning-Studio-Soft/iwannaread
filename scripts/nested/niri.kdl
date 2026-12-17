@@ -1,0 +1,12 @@
+// Minimal niri config for nested tests: no startup programs, no animations.
+layout {
+    gaps 16
+    default-column-width { proportion 0.5; }
+}
+animations {
+    off
+}
+prefer-no-csd
+hotkey-overlay {
+    skip-at-startup
+}

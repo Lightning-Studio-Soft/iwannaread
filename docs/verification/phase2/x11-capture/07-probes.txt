@@ -1,0 +1,3 @@
+own window centre on screen: srgb(255,0,255), in the capture: srgb(0,0,0)
+stand-in centre (1281,700): capture srgb(0,0,0), control capture srgb(126,94,161)
+07 output vs screen in 0,600 1000x400 (no masks there): 0

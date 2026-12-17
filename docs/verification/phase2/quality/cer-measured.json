@@ -1,0 +1,56 @@
+{
+  "real-game": {
+    "real-game": {
+      "cer": 0.03910614525139665,
+      "edits": 21,
+      "ref_chars": 537
+    }
+  },
+  "synthetic": {
+    "en-clean": {
+      "cer": 0.0011890606420927466,
+      "edits": 3,
+      "ref_chars": 2523
+    },
+    "en-outline": {
+      "cer": 0.0038328861632809506,
+      "edits": 10,
+      "ref_chars": 2609
+    },
+    "ja-clean": {
+      "cer": 0.0026720106880427524,
+      "edits": 4,
+      "ref_chars": 1497
+    },
+    "ja-outline": {
+      "cer": 0.017660044150110375,
+      "edits": 24,
+      "ref_chars": 1359
+    },
+    "ja-pixel": {
+      "cer": 0.015409570154095702,
+      "edits": 19,
+      "ref_chars": 1233
+    },
+    "ja-ruby": {
+      "cer": 0.007209805335255948,
+      "edits": 10,
+      "ref_chars": 1387
+    },
+    "ja-typewriter": {
+      "cer": 0.021398002853067047,
+      "edits": 15,
+      "ref_chars": 701
+    },
+    "ja-vertical": {
+      "cer": 0.08333333333333333,
+      "edits": 79,
+      "ref_chars": 948
+    },
+    "ko-clean": {
+      "cer": 0.04280701754385965,
+      "edits": 61,
+      "ref_chars": 1425
+    }
+  }
+}

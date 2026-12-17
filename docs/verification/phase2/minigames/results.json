@@ -1,0 +1,288 @@
+{
+  "pass": true,
+  "parts": [
+    {
+      "part": "novel-area",
+      "display": 257,
+      "profile": "debug",
+      "game": [
+        82,
+        75,
+        1116,
+        673
+      ],
+      "loadavg": "19.30 23.77 23.05 21/13204 3962919",
+      "pass": true,
+      "checks": [
+        {
+          "check": "game_window_found",
+          "pass": true
+        },
+        {
+          "check": "capture_started",
+          "pass": true
+        },
+        {
+          "check": "area_set_in_place",
+          "pass": true
+        },
+        {
+          "check": "game_ran_through",
+          "pass": true
+        },
+        {
+          "check": "overlay_never_got_a_key",
+          "pass": true
+        },
+        {
+          "check": "score_checks",
+          "pass": true
+        }
+      ],
+      "score": {
+        "blocks_on_text": 36,
+        "blocks_seen": 36,
+        "checks": {
+          "blocks_land_on_the_text": true,
+          "cer_of_read_lines_le_0.02": true,
+          "lines_shown": true,
+          "no_partial_reads": true,
+          "read_90pct_of_lines": true
+        },
+        "kinds": [
+          "dialogue"
+        ],
+        "lines_read": 12,
+        "lines_shown": 12,
+        "mode": "area",
+        "panel_on_game": [
+          0,
+          0
+        ],
+        "partial_reads": [],
+        "pass": true,
+        "reads": 12,
+        "speakers": 8,
+        "speakers_read": 0,
+        "status_samples": 54,
+        "total_cer_of_read_lines": 0.0,
+        "translated_once": 0,
+        "unmatched_reads": []
+      }
+    },
+    {
+      "part": "novel-default",
+      "display": 259,
+      "profile": "debug",
+      "game": [
+        82,
+        75,
+        1116,
+        673
+      ],
+      "loadavg": "19.99 24.82 22.95 13/13301 3931543",
+      "pass": true,
+      "checks": [
+        {
+          "check": "game_window_found",
+          "pass": true
+        },
+        {
+          "check": "capture_started",
+          "pass": true
+        },
+        {
+          "check": "game_ran_through",
+          "pass": true
+        },
+        {
+          "check": "overlay_never_got_a_key",
+          "pass": true
+        },
+        {
+          "check": "score_checks",
+          "pass": true
+        }
+      ],
+      "score": {
+        "blocks_on_text": 0,
+        "blocks_seen": 0,
+        "checks": {
+          "cer_of_read_lines_le_0.02": true,
+          "each_read_line_translated_once": true,
+          "lines_shown": true,
+          "no_partial_reads": true,
+          "panel_on_the_game": true,
+          "read_90pct_of_lines": true,
+          "speakers_read_90pct": true
+        },
+        "kinds": [
+          "dialogue"
+        ],
+        "lines_read": 28,
+        "lines_shown": 30,
+        "mode": "subtitle",
+        "panel_on_game": [
+          123,
+          123
+        ],
+        "partial_reads": [],
+        "pass": true,
+        "reads": 30,
+        "speakers": 21,
+        "speakers_read": 21,
+        "status_samples": 123,
+        "total_cer_of_read_lines": 0.00528169014084507,
+        "translated_once": 28,
+        "unmatched_reads": [
+          "「また猫のせいにする。それで、例の手紙は？」",
+          "どうする？」"
+        ]
+      }
+    },
+    {
+      "part": "novel-subtitle",
+      "display": 256,
+      "profile": "debug",
+      "game": [
+        82,
+        75,
+        1116,
+        673
+      ],
+      "loadavg": "23.71 25.54 23.55 8/13005 3960047",
+      "pass": true,
+      "checks": [
+        {
+          "check": "game_window_found",
+          "pass": true
+        },
+        {
+          "check": "capture_started",
+          "pass": true
+        },
+        {
+          "check": "game_ran_through",
+          "pass": true
+        },
+        {
+          "check": "overlay_never_got_a_key",
+          "pass": true
+        },
+        {
+          "check": "score_checks",
+          "pass": true
+        }
+      ],
+      "score": {
+        "blocks_on_text": 0,
+        "blocks_seen": 0,
+        "checks": {
+          "cer_of_read_lines_le_0.02": true,
+          "each_read_line_translated_once": true,
+          "lines_shown": true,
+          "no_partial_reads": true,
+          "panel_on_the_game": true,
+          "read_90pct_of_lines": true,
+          "speakers_read_90pct": true
+        },
+        "kinds": [
+          "dialogue"
+        ],
+        "lines_read": 30,
+        "lines_shown": 30,
+        "mode": "subtitle",
+        "panel_on_game": [
+          121,
+          121
+        ],
+        "partial_reads": [],
+        "pass": true,
+        "reads": 30,
+        "speakers": 21,
+        "speakers_read": 21,
+        "status_samples": 121,
+        "total_cer_of_read_lines": 0.0033277870216306157,
+        "translated_once": 30,
+        "unmatched_reads": []
+      }
+    },
+    {
+      "part": "rhythm-area",
+      "display": 258,
+      "profile": "debug",
+      "game": [
+        82,
+        75,
+        1116,
+        673
+      ],
+      "loadavg": "17.49 22.29 22.61 8/13123 3964055",
+      "pass": true,
+      "checks": [
+        {
+          "check": "game_window_found",
+          "pass": true
+        },
+        {
+          "check": "capture_started",
+          "pass": true
+        },
+        {
+          "check": "area_set_in_place",
+          "pass": true
+        },
+        {
+          "check": "game_ran_through",
+          "pass": true
+        },
+        {
+          "check": "overlay_never_got_a_key",
+          "pass": true
+        },
+        {
+          "check": "score_checks",
+          "pass": true
+        }
+      ],
+      "score": {
+        "blocks_on_text": 133,
+        "blocks_seen": 133,
+        "checks": {
+          "blocks_land_on_the_text": true,
+          "cer_of_read_lines_le_0.02": true,
+          "lines_shown": true,
+          "no_partial_reads": true,
+          "read_90pct_of_lines": true
+        },
+        "kinds": [
+          "lyric",
+          "lyric_next"
+        ],
+        "lines_read": 40,
+        "lines_shown": 40,
+        "mode": "area",
+        "panel_on_game": [
+          0,
+          0
+        ],
+        "partial_reads": [],
+        "pass": true,
+        "reads": 46,
+        "speakers": 0,
+        "speakers_read": 0,
+        "status_samples": 76,
+        "total_cer_of_read_lines": 0.0,
+        "translated_once": 0,
+        "unmatched_reads": [
+          "うた：ハルカゼ",
+          "BPM 96",
+          "：曲を選ぶ ←→：難易度Enter：スタ-",
+          "146,586",
+          "スコア",
+          "erで曲選択"
+        ]
+      }
+    }
+  ]
+}

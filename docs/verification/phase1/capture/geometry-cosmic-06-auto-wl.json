@@ -1,0 +1,96 @@
+{
+  "tag": "06-auto-wl",
+  "compositor": "cosmic",
+  "pass": true,
+  "source": "cosmic-toplevel-info",
+  "content_origin": [
+    240.0,
+    136.0
+  ],
+  "known_position": null,
+  "matches_known_position": null,
+  "check": {
+    "image": "/home/user/dev/iwannaread/.claude/worktrees/agent-ad82da74eb950be64/.cache/sessions/geometry-cosmic-184/geo/06-auto-wl.png",
+    "rect": [
+      280,
+      476,
+      720,
+      120
+    ],
+    "ring_pixels": 3344,
+    "ring_magenta": 3344,
+    "yellow_pixels": 0,
+    "first_yellow": null,
+    "inside": [
+      26,
+      42,
+      108
+    ],
+    "inside_is_navy": true,
+    "outside": [
+      34,
+      110,
+      84
+    ],
+    "outside_ok": true,
+    "pass": true
+  },
+  "geometry": {
+    "chain_errors": [],
+    "extra": {
+      "compositor": "cosmic",
+      "order": [
+        "fullscreen",
+        "xwayland",
+        "cosmic-toplevel-info",
+        "image-search"
+      ]
+    },
+    "found": true,
+    "geometry": {
+      "decorated": [
+        240.0,
+        100.0,
+        800.0,
+        536.0
+      ],
+      "fullscreen": false,
+      "global": [
+        240.0,
+        136.0,
+        800.0,
+        500.0
+      ],
+      "output": "WINIT-0",
+      "output_rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "rect": [
+        240.0,
+        136.0,
+        800.0,
+        500.0
+      ],
+      "source": "cosmic-toplevel-info"
+    },
+    "provider": "auto",
+    "query": {
+      "app_id": "iwr-game",
+      "frame_size": null,
+      "handle": null,
+      "pid": null,
+      "title": null
+    },
+    "query_ms": {
+      "max": 76.029,
+      "n": 1,
+      "p50": 76.029
+    },
+    "setup_ms": 6.838,
+    "x": 240.0,
+    "y": 136.0
+  }
+}

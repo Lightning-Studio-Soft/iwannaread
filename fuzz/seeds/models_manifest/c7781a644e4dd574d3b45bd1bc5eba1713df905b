@@ -1,0 +1,7 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the do= "manga-ocr (ONNX export of kha-white/manga-ocr-base), 461 MB. Manga speech bubbles."
+files = [
+  { path = "onnx/encoder_model.onnx",= "62dc56b84e9b8638f9ubbles."
+files = [
+  { path = "on}nx/encoder_model.onnx",= "t

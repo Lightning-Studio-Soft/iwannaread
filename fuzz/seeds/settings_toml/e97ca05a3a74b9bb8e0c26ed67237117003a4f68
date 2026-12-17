@@ -1,0 +1,10 @@
+vion = 2
+target_langua = "Alt+Shift+A"
+
+[engine]
+kl = "sugoi-14b-ultra-q4km."
+
+[advanced]
+preset = "visual-novel"
+settlem_ms = 149
+reduce_motion = true

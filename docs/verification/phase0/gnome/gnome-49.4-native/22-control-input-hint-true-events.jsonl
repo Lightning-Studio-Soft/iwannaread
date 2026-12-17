@@ -1,0 +1,16 @@
+{"above":true,"event":"ready","font":"Noto Sans CJK JP","font_weight":700.0,"mode":"interactive","panel_rect":[0,0,760,196],"pid":839126,"root":[1920,1080],"scale":1.0,"scale_source":"Xft.dpi","surface":"panel","t_ms":30,"take_focus":false,"type":"normal","unix_ms":1791500855850,"visual":"0x70","window":"0x800001","window_rect":[580,824,760,196],"wm_hints_input":true}
+{"event":"net-wm-state","state":["_NET_WM_STATE_ABOVE","_NET_WM_STATE_STICKY","_NET_WM_STATE_SKIP_TASKBAR","_NET_WM_STATE_SKIP_PAGER"],"t_ms":34,"unix_ms":1791500855853}
+{"above_sibling":"0x0","event":"configure","height":196,"t_ms":34,"unix_ms":1791500855853,"width":760,"x":580,"y":824}
+{"event":"net-wm-state","state":["_NET_WM_STATE_SKIP_PAGER","_NET_WM_STATE_SKIP_TASKBAR","_NET_WM_STATE_ABOVE","_NET_WM_STATE_STICKY"],"t_ms":35,"unix_ms":1791500855855}
+{"event":"map-notify","t_ms":38,"unix_ms":1791500855857}
+{"event":"expose","t_ms":41,"unix_ms":1791500855861,"uploaded":[760,196]}
+{"event":"net-wm-state","state":["_NET_WM_STATE_SKIP_PAGER","_NET_WM_STATE_SKIP_TASKBAR","_NET_WM_STATE_ABOVE","_NET_WM_STATE_DEMANDS_ATTENTION","_NET_WM_STATE_STICKY"],"t_ms":41,"unix_ms":1791500855861}
+{"event":"net-wm-state","state":["_NET_WM_STATE_SKIP_PAGER","_NET_WM_STATE_SKIP_TASKBAR","_NET_WM_STATE_ABOVE","_NET_WM_STATE_DEMANDS_ATTENTION","_NET_WM_STATE_STICKY"],"t_ms":61,"unix_ms":1791500855881}
+{"event":"enter","t_ms":74,"unix_ms":1791500855894,"x":380,"y":98}
+{"event":"motion","t_ms":74,"unix_ms":1791500855894,"x":380,"y":98}
+{"event":"motion","t_ms":963,"unix_ms":1791500856782,"x":380,"y":98}
+{"detail":"NONLINEAR","event":"focus-in","mode":"NORMAL","t_ms":993,"unix_ms":1791500856813}
+{"button":1,"event":"button-press","mode":"interactive","root_x":960,"root_y":922,"t_ms":994,"unix_ms":1791500856813,"x":380,"y":98}
+{"event":"net-wm-state","state":["_NET_WM_STATE_SKIP_PAGER","_NET_WM_STATE_SKIP_TASKBAR","_NET_WM_STATE_ABOVE","_NET_WM_STATE_STICKY","_NET_WM_STATE_FOCUSED"],"t_ms":995,"unix_ms":1791500856815}
+{"event":"net-wm-state","state":["_NET_WM_STATE_SKIP_PAGER","_NET_WM_STATE_SKIP_TASKBAR","_NET_WM_STATE_ABOVE","_NET_WM_STATE_STICKY","_NET_WM_STATE_FOCUSED"],"t_ms":995,"unix_ms":1791500856815}
+{"button":1,"event":"button-release","root_x":960,"root_y":922,"t_ms":1043,"unix_ms":1791500856863,"x":380,"y":98}

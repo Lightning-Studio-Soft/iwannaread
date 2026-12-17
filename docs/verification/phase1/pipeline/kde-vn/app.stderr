@@ -1,0 +1,10 @@
+[2m2026-10-09T04:40:16.867497Z[0m [33m WARN[0m [2mzbus::proxy[0m[2m:[0m Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/session/1_19/ashpd_nL23EzuQZB”. Property change streams will not produce values.
+[2m2026-10-09T04:40:16.867552Z[0m [33m WARN[0m [2mzbus::proxy[0m[2m:[0m Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/request/1_19/ashpd_O0YjQpifrt”. Property change streams will not produce values.
+[2m2026-10-09T04:40:16.877516Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/tmp/claude-1000/iwr-rt202/iwannaread.sock
+[2m2026-10-09T04:40:16.889917Z[0m [33m WARN[0m [2mzbus::proxy[0m[2m:[0m Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/request/1_19/ashpd_eKbdoMV9oi”. Property change streams will not produce values.
+[2m2026-10-09T04:40:16.890961Z[0m [33m WARN[0m [2mzbus::proxy[0m[2m:[0m Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/request/1_19/ashpd_YFvljjtOd7”. Property change streams will not produce values.
+[2m2026-10-09T04:40:17.040967Z[0m [33m WARN[0m [2mwgpu_hal::gles::egl[0m[2m:[0m Re-initializing Gles context due to Wayland window
+[2m2026-10-09T04:40:17.097593Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-09T04:40:19.686821Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-09T04:40:19.890918Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-09T04:40:19.890934Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur

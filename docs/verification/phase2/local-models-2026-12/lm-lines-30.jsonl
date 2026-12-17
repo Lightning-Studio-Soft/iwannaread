@@ -1,0 +1,30 @@
+{"id":"s01-05","scene":"s01","line":5,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"……いいのか？　お前の母さんの卵焼き、甘くて好きなんだよな。","en":"...Are you sure? I love your mom's rolled omelet. It's so sweet."}
+{"id":"s01-15","scene":"s01","line":15,"speaker":"美緒","speaker_en":"Mio","register":"casual","honorific":false,"ja":"……ハルが着るなら賛成してあげる。","en":"...I'll vote for it if you're the one wearing the outfit, Haru."}
+{"id":"s02-10","scene":"s02","line":10,"speaker":"小春","speaker_en":"Koharu","register":"polite","honorific":true,"ja":"ダメです！　それと「ちゃん」付けはやめてください！","en":"No way! And please stop adding -chan to my name!"}
+{"id":"s03-05","scene":"s03","line":5,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"お前な……","en":"Seriously, you..."}
+{"id":"s03-15","scene":"s03","line":15,"speaker":"母","speaker_en":"Mom","register":"casual","honorific":false,"ja":"ほら二人とも、本当に遅刻するわよ！","en":"Come on, you two, you're really going to be late!"}
+{"id":"s04-10","scene":"s04","line":10,"speaker":"結衣","speaker_en":"Yui","register":"keigo","honorific":false,"ja":"えっ！？　し、失礼いたしました！","en":"What!? I-I'm terribly sorry!"}
+{"id":"s05-05","scene":"s05","line":5,"speaker":"竜二","speaker_en":"Ryuji","register":"rough","honorific":false,"ja":"……その制服、緑ヶ丘のヤツか。","en":"...That uniform. You're from Midorigaoka, huh?"}
+{"id":"s05-15","scene":"s05","line":15,"speaker":"竜二","speaker_en":"Ryuji","register":"rough","honorific":false,"ja":"勘違いすんなよ。次に会ったら容赦しねえからな。","en":"Don't get the wrong idea. Next time we meet, I won't go easy on you."}
+{"id":"s06-10","scene":"s06","line":10,"speaker":"国王","speaker_en":"King","register":"archaic","honorific":false,"ja":"リーゼよ、援軍が要るか。","en":"Liese, do you require reinforcements?"}
+{"id":"s07-05","scene":"s07","line":5,"speaker":"ミルダ","speaker_en":"Milda","register":"archaic","honorific":false,"ja":"見た目の話をするでない！　わしはこれでも三百年生きておるのじゃ。","en":"Don't bring up my looks! I'll have you know I've lived for three hundred years."}
+{"id":"s07-15","scene":"s07","line":15,"speaker":"ノア","speaker_en":"Noah","register":"polite","honorific":false,"ja":"ご、ごめんなさい……。","en":"I-I'm sorry..."}
+{"id":"s08-10","scene":"s08","line":10,"speaker":"ナレーション","speaker_en":"Narration","register":"narration","honorific":false,"ja":"そのとき、表で荒々しい声が上がった。","en":"Just then, a rough voice rang out from outside."}
+{"id":"s09-05","scene":"s09","line":5,"speaker":"西村","speaker_en":"Nishimura","register":"keigo","honorific":false,"ja":"申し訳ございません、先方のご要望をそのまま反映してしまいました。","en":"I'm very sorry. I simply put in what the client requested."}
+{"id":"s09-15","scene":"s09","line":15,"speaker":"大山","speaker_en":"Oyama","register":"casual","honorific":false,"ja":"（……よし、よく言った）","en":"(...Good. Well said.)"}
+{"id":"s10-10","scene":"s10","line":10,"speaker":"霧生","speaker_en":"Kiryu","register":"rough","honorific":false,"ja":"……いいだろう。コーヒーでも持ってきてやれ。","en":"...Fine. Go get him a coffee or something."}
+{"id":"s11-05","scene":"s11","line":5,"speaker":"ナレーション","speaker_en":"Narration","register":"narration","honorific":false,"ja":"口に出してみると、胸の奥がわずかにざわついた。","en":"Saying it out loud made something stir faintly deep in my chest."}
+{"id":"s12-01","scene":"s12","line":1,"speaker":"健太","speaker_en":"Kenta","register":"rough","honorific":true,"ja":"兄貴！　大変っす！","en":"Big bro! We got trouble!"}
+{"id":"s12-11","scene":"s12","line":11,"speaker":"剛","speaker_en":"Tsuyoshi","register":"rough","honorific":false,"ja":"……話し合い、っすか。","en":"...You mean talk it out?"}
+{"id":"s13-06","scene":"s13","line":6,"speaker":"ナレーション","speaker_en":"Narration","register":"narration","honorific":false,"ja":"境内の奥へ進むと、提灯の明かりがふっと途切れた。","en":"As we went deeper into the shrine grounds, the line of paper lanterns came to an abrupt end."}
+{"id":"s14-01","scene":"s14","line":1,"speaker":"茜","speaker_en":"Akane","register":"casual","honorific":false,"ja":"ちょっと青山、そこの飾り、曲がってるんだけど。","en":"Hey, Aoyama, that decoration over there is crooked."}
+{"id":"s14-11","scene":"s14","line":11,"speaker":"茜","speaker_en":"Akane","register":"casual","honorific":false,"ja":"……あんたのおごりなら、考えてあげてもいいけど。","en":"...If you're paying, I might consider it."}
+{"id":"s15-06","scene":"s15","line":6,"speaker":"ロイ","speaker_en":"Roy","register":"casual","honorific":false,"ja":"おいおい、マジかよ……。エンジンは無事なのか？","en":"Whoa, seriously...? Is the engine okay?"}
+{"id":"s16-01","scene":"s16","line":1,"speaker":"じいちゃん","speaker_en":"Grandpa","register":"dialect","honorific":false,"ja":"おお、翔太！　よう来たなあ。えらい大きなったやんか。","en":"Oh, Shota! Good to see you. Look how big you've gotten!"}
+{"id":"s16-11","scene":"s16","line":11,"speaker":"翔太","speaker_en":"Shota","register":"casual","honorific":false,"ja":"な、なんでわかるの！？","en":"H-how did you know!?"}
+{"id":"s17-06","scene":"s17","line":6,"speaker":"伊織","speaker_en":"Iori","register":"casual","honorific":false,"ja":"いいよ、自分でできるから。……ねえ、今日のバイオリンの稽古、休んじゃだめ？","en":"It's fine, I can do it myself. ...Hey, can't I skip my violin lesson today?"}
+{"id":"s18-01","scene":"s18","line":1,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"もしもし？　美緒か？","en":"Hello? Mio?"}
+{"id":"s18-11","scene":"s18","line":11,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"マジかよ、こんな時に……！","en":"You've gotta be kidding me, right now of all times...!"}
+{"id":"s19-05","scene":"s19","line":5,"speaker":"セシリア","speaker_en":"Cecilia","register":"polite","honorific":false,"ja":"理を正すため、どれほどの村を焼いたのですか！","en":"And how many villages did you burn to set them right!?"}
+{"id":"s19-15","scene":"s19","line":15,"speaker":"レオン","speaker_en":"Leon","register":"casual","honorific":false,"ja":"うおおおおっ！","en":"Raaaaah!"}
+{"id":"s20-10","scene":"s20","line":10,"speaker":"森先生","speaker_en":"Mori-sensei","register":"casual","honorific":false,"ja":"おーい、白鳥。写真撮るぞ、こっち来い。","en":"Hey, Shiratori. We're taking pictures, come over here."}

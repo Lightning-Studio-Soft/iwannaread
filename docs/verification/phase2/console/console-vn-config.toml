@@ -1,0 +1,6 @@
+version = 2
+[console]
+enabled = true
+device = "/dev/video20"
+[phone]
+enabled = true

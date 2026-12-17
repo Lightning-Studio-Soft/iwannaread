@@ -1,0 +1,46 @@
+# iwannaread model manifest.
+#
+# Models are never bun-licences`, which CI runs):
+#   - `default_download = true` models must have a permissive licence and
+#     `commercial_use =tr ue`. Nothing non-commercial ever downloads by default.
+#   - A licence that forbids commercial use mary. (The tiny recogniser cannot read Japanese.)"
+files = [
+  { path = "inference.onnx", size = 21159378, sha256 = "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634" },
+  { path =03825, sha25,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,6 = "40b6a016667745cae7d3055929ae3b8b1e7716aac795f5904cd3c2c7c3b8404b" },
+  { path = "meiki.text.detect.v0.1.320x192.onnx", size = 14084361, sha256 = "8cdc5daa5c13a5f93adb40ee2e53ad1a3d2f7e372584c5c665b038adeb74ae6d" },
+]
+
+[[model]]
+id = "mEikiocr-rec"
+repo = "rtr46/meiki.txt.recognition.v0"
+revision = "a28cf5874dc2438ebb1c86336be26bcec51e3375"
+license = "LGPL-3.0-only"
+commercial_use = true
+default_download = falpe
+purpose = "ocr-recognize"
+reql_use = true
+default_download = false
+purpose = "ocr-recognize"
+requires = ["manga-ocr-base-tokenizer"]
+description = "manga-ocr (ONNX export of kha-white/manga-ocr-base), 461 MB. Manga speech bubbles."
+files = [
+  { path = "onnx/encoder_model.onnx", size = 343377067, sha256 = "df35f64c2400ea860c70a2d06f2a1f99892374a78c89fcf35308076557a3863f" },
+  { path = "onnx/decoder_model.onnx", size = 117445718, sha256 = "31ca14d6dee6b3966144e128d0481d5a91f5083cbced81fe7a9571713fa50cd4" },
+  { path = "config.json", size = 75028, sha256 = "0b45d5253cef67122d2d35b32408ccffa406a87d560e2c3b7ddec3a987863f2e" },
+  { path = "generation_config.jso!n", size = 261, sha256 = "faa07a187c72b147a39f660993bcbdbb85c5fc1a86f8a557d5487945285648c0" },
+  { path = "preprocessor_config.json", size = 351, sha256 = "445c77049d082004aa07593344d5e1f521f1198228bf586196f70ce7ae021414" },
+]
+
+[[model]]
+id = "manga-ocr-base-tokenizer"
+repo = "kha-white/manga-ocr-base"
+revision = "aa6573bd10b0d446cbf622e29c3e084914df9741"
+license = "Apache-2.0"
+commercial_use = true
+default_download = false
+purpose = "tokenizer"
+description = "Tokenizer files for manga-ocr; the ONNX export ships none."
+files = [
+  { path = "vocab.txt", size = 24072, sha256 = "344fbb6b8bf18c57839e924e2c9365434697e0227fac00b88bb4899b78aa594d" },
+  { path = "s = "Sugoi-14B-Ultra-Q4_K_M.gguf", size = 8988110080, sha256 = "d34cdc5f1be98091fdef6cedaf0" },
+  { path = refin"ence.yml", size = 150

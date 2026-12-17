@@ -1,0 +1,5 @@
+packaging-appimage-cosmic-00-game-only.png: luma(1200,100)=95 luma(60,300)=146
+packaging-appimage-cosmic-02-first-line.png: luma(1200,100)=0 luma(60,300)=0
+packaging-appimage-cosmic-03-line-01.png: luma(1200,100)=0 luma(60,300)=0
+packaging-appimage-cosmic-04-line-02.png: luma(1200,100)=0 luma(60,300)=0
+packaging-appimage-cosmic-05-line-03.png: luma(1200,100)=0 luma(60,300)=0

@@ -1,0 +1,115 @@
+{
+  "compositor": "openbox",
+  "display": 270,
+  "dpi": 96,
+  "checks": [
+    {
+      "check": "the overlay runs on the X11 backend",
+      "pass": true
+    },
+    {
+      "check": "the sheet is a mapped X window (WM_HINTS input = True)",
+      "pass": true
+    },
+    {
+      "check": "the sheet is override-redirect, as the overlay on Openbox",
+      "pass": true
+    },
+    {
+      "check": "the sheet is the top window",
+      "pass": true
+    },
+    {
+      "check": "opening it left the focus on the game",
+      "pass": true
+    },
+    {
+      "check": "opening it left the game the active window",
+      "pass": true
+    },
+    {
+      "check": "the game logged no focus loss since",
+      "pass": true
+    },
+    {
+      "check": "scrolled, ctl status reports both text fields on screen",
+      "pass": true
+    },
+    {
+      "check": "scrolling left the focus on the game",
+      "pass": true
+    },
+    {
+      "check": "a click in the API-key field gives the sheet the X focus",
+      "pass": true
+    },
+    {
+      "check": "the typed key reached the API-key field (16 characters)",
+      "pass": true
+    },
+    {
+      "check": "the game got none of the typed keys",
+      "pass": true
+    },
+    {
+      "check": "Ctrl+V pasted the CLIPBOARD into the API-key field (16 + 15 characters)",
+      "pass": true
+    },
+    {
+      "check": "the typed text reached the model field",
+      "pass": true
+    },
+    {
+      "check": "Ctrl+V pasted into the model field",
+      "pass": true
+    },
+    {
+      "check": "the game still got none of the keys",
+      "pass": true
+    },
+    {
+      "check": "Ctrl+A Ctrl+C copied the model field to the CLIPBOARD",
+      "pass": true
+    },
+    {
+      "check": "Escape typed into the sheet closed it",
+      "pass": true
+    },
+    {
+      "check": "the focus went back to the game",
+      "pass": true
+    },
+    {
+      "check": "the game is the active window again",
+      "pass": true
+    },
+    {
+      "check": "the game logged getting the focus back",
+      "pass": true
+    },
+    {
+      "check": "no sheet window is left",
+      "pass": true
+    },
+    {
+      "check": "keys typed after closing reach the game",
+      "pass": true
+    },
+    {
+      "check": "the pointer over the text field is not the game's",
+      "pass": true
+    },
+    {
+      "check": "the pointer over the grip is not the game's",
+      "pass": true
+    },
+    {
+      "check": "the pointer over a resize handle is not the game's nor the grip's",
+      "pass": true
+    },
+    {
+      "check": "no panic",
+      "pass": true
+    }
+  ]
+}

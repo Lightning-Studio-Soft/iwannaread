@@ -1,0 +1,37 @@
+{
+  "run": "translators-or-haiku55-product",
+  "model": "anthropic/claude-haiku-5.5",
+  "lines": 300,
+  "errors": 0,
+  "error_examples": [],
+  "speaker_echo_raw": 19,
+  "speaker_echo_left": 0,
+  "wrapping_quotes_raw": 2,
+  "multi_line": 0,
+  "meta_commentary": 0,
+  "japanese_left": 0,
+  "empty": 0,
+  "too_long": 0,
+  "examples": {
+    "speaker_echo_raw": [
+      "s01-02",
+      "s01-03",
+      "s01-04",
+      "s03-06",
+      "s03-09",
+      "s04-09",
+      "s10-02",
+      "s10-03"
+    ],
+    "speaker_echo_left": [],
+    "wrapping_quotes_raw": [
+      "s07-10",
+      "s10-04"
+    ],
+    "multi_line": [],
+    "meta_commentary": [],
+    "japanese_left": [],
+    "empty": [],
+    "too_long": []
+  }
+}

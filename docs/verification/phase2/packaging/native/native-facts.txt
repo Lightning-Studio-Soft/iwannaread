@@ -1,0 +1,45 @@
+== build machine
+Ubuntu 22.04.5 LTS
+ldd (Ubuntu GLIBC 2.35-0ubuntu3.15) 2.35
+rustc 1.99.0 (b940084d7 2026-09-28)
+== iwannaread
+ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=8890c8f5c4973d9ae550f498ebd6c7896191221c, stripped
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN/../lib]
+ 0x0000000000000001 (NEEDED)             Shared library: [libonnxruntime.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libpipewire-0.3.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]
+-- newest versions required per library (objdump -T)
+GCC_4.2.0
+GLIBC_2.35
+== libonnxruntime.so.1.27.0
+ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, BuildID[sha1]=568f0d1f08da7c978d81cd5450d64b59e5c7dd07, stripped
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so.2]
+ 0x0000000000000001 (NEEDED)             Shared library: [librt.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libpthread.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]
+ 0x000000000000000e (SONAME)             Library soname: [libonnxruntime.so.1]
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
+-- newest versions required per library (objdump -T)
+CXXABI_1.3.11
+GCC_4.3.0
+GLIBCXX_3.4.22
+GLIBC_2.27
+== ldd
+	linux-vdso.so.1 (0x00007ffec91f3000)
+	libonnxruntime.so.1 => /home/tester/work/deb/usr/lib/iwannaread/bin/../lib/libonnxruntime.so.1 (0x00007f9777840000)
+	libpipewire-0.3.so.0 => /lib/x86_64-linux-gnu/libpipewire-0.3.so.0 (0x00007f9777762000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f9777742000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f977765b000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f9777432000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f977c508000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007f977742b000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007f9777426000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007f9777421000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f97771f5000)

@@ -1,0 +1,6 @@
+{"event":"settings_open","mono_ns":604674231599247,"right":false}
+{"event":"settings_open","mono_ns":604683183044883,"right":true}
+{"event":"surface_requested","mono_ns":604685611320957,"output":"HEADLESS-2"}
+{"event":"surface","mono_ns":604685663135382,"output":"HEADLESS-2","size":{"height":1080.0,"width":1920.0}}
+{"event":"surface_requested","mono_ns":604685921209394,"output":"HEADLESS-1"}
+{"event":"surface","mono_ns":604685979843775,"output":"HEADLESS-1","size":{"height":1080.0,"width":1920.0}}

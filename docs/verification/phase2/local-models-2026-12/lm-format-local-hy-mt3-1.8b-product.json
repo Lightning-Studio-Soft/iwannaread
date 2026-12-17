@@ -1,0 +1,34 @@
+{
+  "run": "lm-local-hy-mt3-1.8b-product",
+  "model": "hy-mt3-1.8b",
+  "lines": 300,
+  "errors": 0,
+  "error_examples": [],
+  "speaker_echo_raw": 26,
+  "speaker_echo_left": 0,
+  "wrapping_quotes_raw": 0,
+  "multi_line": 0,
+  "meta_commentary": 0,
+  "japanese_left": 0,
+  "empty": 0,
+  "too_long": 0,
+  "examples": {
+    "speaker_echo_raw": [
+      "s01-02",
+      "s02-01",
+      "s03-02",
+      "s04-01",
+      "s05-01",
+      "s05-03",
+      "s06-01",
+      "s06-02"
+    ],
+    "speaker_echo_left": [],
+    "wrapping_quotes_raw": [],
+    "multi_line": [],
+    "meta_commentary": [],
+    "japanese_left": [],
+    "empty": [],
+    "too_long": []
+  }
+}

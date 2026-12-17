@@ -1,0 +1,29 @@
+# ONNX Runtime 1.27.0 with the WebGPU execution provider (Dawn over Vulkan:
+# NVIDIA, AMD and Intel alike), Microsoft's build (MIT), taken from the
+# onnxruntime-webgpu wheel on PyPI and pinned by SHA-256 (PyPI's digest).
+# OCR runs on the GPU with it, about twice as fast as on the CPU; where
+# Vulkan shows no GPU the app keeps it on the CPU (crates/app/src/gpu.rs,
+# docs/phase2/ocr-gpu.md).
+#
+# Only the C library is installed, none of the Python. Its soname is
+# libonnxruntime.so.1 and it needs nothing but glibc and libstdc++: Dawn is
+# linked in and opens the runtime's libvulkan.so.1 when the provider starts.
+# On 20 frames of real menu footage the GPU read the same text as the CPU.
+# A source build with WebGPU would also need Dawn's sources, which ONNX
+# Runtime's CMake fetches at build time; Flathub would want that.
+name: onnxruntime
+buildsystem: simple
+only-arches:
+  - x86_64
+sources:
+  - type: archive
+    archive-type: zip
+    strip-components: 0
+    url: https://files.pythonhosted.org/packages/24/11/6cd5f840be97819cbd172bacc1868726ab5fa54ceaaa79508c5a64e61233/onnxruntime_webgpu-1.27.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+    sha256: fe5e49e00ad71bc667316d57670bfbf525438783d4a3468e0d337314ec985cbe
+build-commands:
+  - install -Dm755 onnxruntime/capi/libonnxruntime.so.1.27.0 /app/lib/libonnxruntime.so.1.27.0
+  - ln -sf libonnxruntime.so.1.27.0 /app/lib/libonnxruntime.so.1
+  - ln -sf libonnxruntime.so.1 /app/lib/libonnxruntime.so
+  - install -Dm644 onnxruntime/LICENSE /app/share/licenses/onnxruntime/LICENSE
+  - install -Dm644 onnxruntime/ThirdPartyNotices.txt /app/share/licenses/onnxruntime/ThirdPartyNotices.txt

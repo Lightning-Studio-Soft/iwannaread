@@ -1,0 +1,934 @@
+[
+  {
+    "n": 1,
+    "tag": "s1-windowed",
+    "kind": "wayland",
+    "scale": 1,
+    "frame_size": "600x400",
+    "kwin": {
+      "caption": "iwr kwin game",
+      "client": [
+        100,
+        328,
+        600,
+        400
+      ],
+      "frame": [
+        100,
+        300,
+        600,
+        428
+      ],
+      "fullScreen": false,
+      "output": "Virtual-1",
+      "outputGeometry": [
+        0,
+        0,
+        1280,
+        800
+      ]
+    },
+    "chain": {
+      "decorated": [
+        100.0,
+        300.0,
+        600.0,
+        428.0
+      ],
+      "fullscreen": false,
+      "global": [
+        100.0,
+        328.0,
+        600.0,
+        400.0
+      ],
+      "output": "Virtual-1",
+      "output_rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "rect": [
+        100.0,
+        328.0,
+        600.0,
+        400.0
+      ],
+      "source": "kwin-script"
+    },
+    "chain_provider": "kwin-script",
+    "kwin_alone": {
+      "decorated": [
+        100.0,
+        300.0,
+        600.0,
+        428.0
+      ],
+      "fullscreen": false,
+      "global": [
+        100.0,
+        328.0,
+        600.0,
+        400.0
+      ],
+      "output": "Virtual-1",
+      "output_rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "rect": [
+        100.0,
+        328.0,
+        600.0,
+        400.0
+      ],
+      "source": "kwin-script"
+    },
+    "xwayland_alone": null,
+    "marker_inside_rgb": [
+      255,
+      0,
+      0
+    ],
+    "marker_outside_rgb": [
+      25,
+      87,
+      69
+    ],
+    "ncc": null,
+    "loadavg": "1.42 2.15 1.91 1/554 24626"
+  },
+  {
+    "n": 2,
+    "tag": "s1-fullscreen",
+    "kind": "wayland",
+    "scale": 1,
+    "frame_size": "1280x800",
+    "kwin": {
+      "caption": "iwr kwin game",
+      "client": [
+        0,
+        0,
+        1280,
+        800
+      ],
+      "frame": [
+        0,
+        0,
+        1280,
+        800
+      ],
+      "fullScreen": true,
+      "output": "Virtual-1",
+      "outputGeometry": [
+        0,
+        0,
+        1280,
+        800
+      ]
+    },
+    "chain": {
+      "decorated": null,
+      "fullscreen": true,
+      "global": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "output": "Virtual-1",
+      "output_rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "source": "fullscreen"
+    },
+    "chain_provider": "fullscreen",
+    "kwin_alone": {
+      "decorated": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "fullscreen": true,
+      "global": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "output": "Virtual-1",
+      "output_rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "source": "kwin-script"
+    },
+    "xwayland_alone": null,
+    "marker_inside_rgb": [
+      255,
+      0,
+      0
+    ],
+    "marker_outside_rgb": [
+      255,
+      0,
+      0
+    ],
+    "ncc": null,
+    "loadavg": "1.47 2.15 1.91 2/553 24684"
+  },
+  {
+    "n": 3,
+    "tag": "s1-x11-windowed",
+    "kind": "x11",
+    "scale": 1,
+    "frame_size": "500x300",
+    "kwin": {
+      "caption": "iwr-game-x11",
+      "client": [
+        300,
+        128,
+        500,
+        300
+      ],
+      "frame": [
+        300,
+        100,
+        500,
+        328
+      ],
+      "fullScreen": false,
+      "output": "Virtual-1",
+      "outputGeometry": [
+        0,
+        0,
+        1280,
+        800
+      ]
+    },
+    "chain": {
+      "decorated": [
+        300.0,
+        100.0,
+        500.0,
+        328.0
+      ],
+      "fullscreen": false,
+      "global": [
+        300.0,
+        128.0,
+        500.0,
+        300.0
+      ],
+      "output": "Virtual-1",
+      "output_rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "rect": [
+        300.0,
+        128.0,
+        500.0,
+        300.0
+      ],
+      "source": "kwin-script"
+    },
+    "chain_provider": "kwin-script",
+    "kwin_alone": {
+      "decorated": [
+        300.0,
+        100.0,
+        500.0,
+        328.0
+      ],
+      "fullscreen": false,
+      "global": [
+        300.0,
+        128.0,
+        500.0,
+        300.0
+      ],
+      "output": "Virtual-1",
+      "output_rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "rect": [
+        300.0,
+        128.0,
+        500.0,
+        300.0
+      ],
+      "source": "kwin-script"
+    },
+    "xwayland_alone": {
+      "decorated": null,
+      "fullscreen": false,
+      "global": [
+        300.0,
+        128.0,
+        500.0,
+        300.0
+      ],
+      "output": "Virtual-1",
+      "output_rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "rect": [
+        300.0,
+        128.0,
+        500.0,
+        300.0
+      ],
+      "source": "xwayland"
+    },
+    "marker_inside_rgb": [
+      30,
+      51,
+      130
+    ],
+    "marker_outside_rgb": [
+      93,
+      130,
+      153
+    ],
+    "ncc": {
+      "h": 300,
+      "ms": {
+        "n": 5,
+        "p50": 812.346
+      },
+      "ncc": 0.9998900890350342,
+      "ncc_coarse": 0.9892244935035706,
+      "w": 500,
+      "x": 300,
+      "y": 128
+    },
+    "loadavg": "1.74 2.17 1.92 1/554 24764"
+  },
+  {
+    "n": 4,
+    "tag": "s1-x11-fullscreen",
+    "kind": "x11",
+    "scale": 1,
+    "frame_size": "1280x800",
+    "kwin": {
+      "caption": "iwr-game-x11",
+      "client": [
+        0,
+        0,
+        1280,
+        800
+      ],
+      "frame": [
+        0,
+        0,
+        1280,
+        800
+      ],
+      "fullScreen": true,
+      "output": "Virtual-1",
+      "outputGeometry": [
+        0,
+        0,
+        1280,
+        800
+      ]
+    },
+    "chain": {
+      "decorated": null,
+      "fullscreen": true,
+      "global": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "output": "Virtual-1",
+      "output_rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "source": "fullscreen"
+    },
+    "chain_provider": "fullscreen",
+    "kwin_alone": {
+      "decorated": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "fullscreen": true,
+      "global": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "output": "Virtual-1",
+      "output_rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "source": "kwin-script"
+    },
+    "xwayland_alone": {
+      "decorated": null,
+      "fullscreen": true,
+      "global": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "output": "Virtual-1",
+      "output_rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "source": "xwayland"
+    },
+    "marker_inside_rgb": [
+      30,
+      50,
+      130
+    ],
+    "marker_outside_rgb": [
+      30,
+      50,
+      130
+    ],
+    "ncc": {
+      "h": 800,
+      "ms": {
+        "n": 5,
+        "p50": 248.989
+      },
+      "ncc": 1.0,
+      "ncc_coarse": 0.9999999403953552,
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "loadavg": "1.94 2.20 1.93 1/553 24835"
+  },
+  {
+    "n": 5,
+    "tag": "s2-windowed",
+    "kind": "wayland",
+    "scale": 2,
+    "frame_size": "1200x652",
+    "kwin": {
+      "caption": "iwr kwin game",
+      "client": [
+        20,
+        58,
+        600,
+        326
+      ],
+      "frame": [
+        20,
+        30,
+        600,
+        354
+      ],
+      "fullScreen": false,
+      "output": "Virtual-1",
+      "outputGeometry": [
+        0,
+        0,
+        640,
+        400
+      ]
+    },
+    "chain": {
+      "decorated": [
+        20.0,
+        30.0,
+        600.0,
+        354.0
+      ],
+      "fullscreen": false,
+      "global": [
+        20.0,
+        58.0,
+        600.0,
+        326.0
+      ],
+      "output": "Virtual-1",
+      "output_rect": [
+        0.0,
+        0.0,
+        640.0,
+        400.0
+      ],
+      "rect": [
+        20.0,
+        58.0,
+        600.0,
+        326.0
+      ],
+      "source": "kwin-script"
+    },
+    "chain_provider": "kwin-script",
+    "kwin_alone": {
+      "decorated": [
+        20.0,
+        30.0,
+        600.0,
+        354.0
+      ],
+      "fullscreen": false,
+      "global": [
+        20.0,
+        58.0,
+        600.0,
+        326.0
+      ],
+      "output": "Virtual-1",
+      "output_rect": [
+        0.0,
+        0.0,
+        640.0,
+        400.0
+      ],
+      "rect": [
+        20.0,
+        58.0,
+        600.0,
+        326.0
+      ],
+      "source": "kwin-script"
+    },
+    "xwayland_alone": null,
+    "marker_inside_rgb": [
+      255,
+      0,
+      0
+    ],
+    "marker_outside_rgb": [
+      84,
+      122,
+      152
+    ],
+    "ncc": null,
+    "loadavg": "3.09 2.45 2.02 1/558 24925"
+  },
+  {
+    "n": 6,
+    "tag": "s2-fullscreen",
+    "kind": "wayland",
+    "scale": 2,
+    "frame_size": "1280x800",
+    "kwin": {
+      "caption": "iwr kwin game",
+      "client": [
+        0,
+        0,
+        640,
+        400
+      ],
+      "frame": [
+        0,
+        0,
+        640,
+        400
+      ],
+      "fullScreen": true,
+      "output": "Virtual-1",
+      "outputGeometry": [
+        0,
+        0,
+        640,
+        400
+      ]
+    },
+    "chain": {
+      "decorated": null,
+      "fullscreen": true,
+      "global": [
+        0.0,
+        0.0,
+        640.0,
+        400.0
+      ],
+      "output": "Virtual-1",
+      "output_rect": [
+        0.0,
+        0.0,
+        640.0,
+        400.0
+      ],
+      "rect": [
+        0.0,
+        0.0,
+        640.0,
+        400.0
+      ],
+      "source": "fullscreen"
+    },
+    "chain_provider": "fullscreen",
+    "kwin_alone": {
+      "decorated": [
+        0.0,
+        0.0,
+        640.0,
+        400.0
+      ],
+      "fullscreen": true,
+      "global": [
+        0.0,
+        0.0,
+        640.0,
+        400.0
+      ],
+      "output": "Virtual-1",
+      "output_rect": [
+        0.0,
+        0.0,
+        640.0,
+        400.0
+      ],
+      "rect": [
+        0.0,
+        0.0,
+        640.0,
+        400.0
+      ],
+      "source": "kwin-script"
+    },
+    "xwayland_alone": null,
+    "marker_inside_rgb": [
+      255,
+      0,
+      0
+    ],
+    "marker_outside_rgb": [
+      255,
+      0,
+      0
+    ],
+    "ncc": null,
+    "loadavg": "4.94 2.88 2.17 1/556 24983"
+  },
+  {
+    "n": 7,
+    "tag": "s2-x11-windowed",
+    "kind": "x11",
+    "scale": 2,
+    "frame_size": "1000x600",
+    "kwin": {
+      "caption": "iwr-game-x11",
+      "client": [
+        40,
+        68,
+        500,
+        300
+      ],
+      "frame": [
+        40,
+        40,
+        500,
+        328
+      ],
+      "fullScreen": false,
+      "output": "Virtual-1",
+      "outputGeometry": [
+        0,
+        0,
+        640,
+        400
+      ]
+    },
+    "chain": {
+      "decorated": [
+        40.0,
+        40.0,
+        500.0,
+        328.0
+      ],
+      "fullscreen": false,
+      "global": [
+        40.0,
+        68.0,
+        500.0,
+        300.0
+      ],
+      "output": "Virtual-1",
+      "output_rect": [
+        0.0,
+        0.0,
+        640.0,
+        400.0
+      ],
+      "rect": [
+        40.0,
+        68.0,
+        500.0,
+        300.0
+      ],
+      "source": "kwin-script"
+    },
+    "chain_provider": "kwin-script",
+    "kwin_alone": {
+      "decorated": [
+        40.0,
+        40.0,
+        500.0,
+        328.0
+      ],
+      "fullscreen": false,
+      "global": [
+        40.0,
+        68.0,
+        500.0,
+        300.0
+      ],
+      "output": "Virtual-1",
+      "output_rect": [
+        0.0,
+        0.0,
+        640.0,
+        400.0
+      ],
+      "rect": [
+        40.0,
+        68.0,
+        500.0,
+        300.0
+      ],
+      "source": "kwin-script"
+    },
+    "xwayland_alone": {
+      "decorated": null,
+      "fullscreen": false,
+      "global": [
+        40.0,
+        68.0,
+        500.0,
+        300.0
+      ],
+      "output": "Virtual-1",
+      "output_rect": [
+        0.0,
+        0.0,
+        640.0,
+        400.0
+      ],
+      "rect": [
+        40.0,
+        68.0,
+        500.0,
+        300.0
+      ],
+      "source": "xwayland"
+    },
+    "marker_inside_rgb": [
+      30,
+      51,
+      80
+    ],
+    "marker_outside_rgb": [
+      165,
+      96,
+      83
+    ],
+    "ncc": {
+      "h": 600,
+      "ms": {
+        "n": 5,
+        "p50": 1246.203
+      },
+      "ncc": 0.5054144263267517,
+      "ncc_coarse": 0.5055782198905945,
+      "w": 1000,
+      "x": 80,
+      "y": 136
+    },
+    "loadavg": "4.90 2.97 2.21 1/554 25063"
+  },
+  {
+    "n": 8,
+    "tag": "s2-x11-fullscreen",
+    "kind": "x11",
+    "scale": 2,
+    "frame_size": "1280x800",
+    "kwin": {
+      "caption": "iwr-game-x11",
+      "client": [
+        0,
+        0,
+        640,
+        400
+      ],
+      "frame": [
+        0,
+        0,
+        640,
+        400
+      ],
+      "fullScreen": true,
+      "output": "Virtual-1",
+      "outputGeometry": [
+        0,
+        0,
+        640,
+        400
+      ]
+    },
+    "chain": {
+      "decorated": null,
+      "fullscreen": true,
+      "global": [
+        0.0,
+        0.0,
+        640.0,
+        400.0
+      ],
+      "output": "Virtual-1",
+      "output_rect": [
+        0.0,
+        0.0,
+        640.0,
+        400.0
+      ],
+      "rect": [
+        0.0,
+        0.0,
+        640.0,
+        400.0
+      ],
+      "source": "fullscreen"
+    },
+    "chain_provider": "fullscreen",
+    "kwin_alone": {
+      "decorated": [
+        0.0,
+        0.0,
+        640.0,
+        400.0
+      ],
+      "fullscreen": true,
+      "global": [
+        0.0,
+        0.0,
+        640.0,
+        400.0
+      ],
+      "output": "Virtual-1",
+      "output_rect": [
+        0.0,
+        0.0,
+        640.0,
+        400.0
+      ],
+      "rect": [
+        0.0,
+        0.0,
+        640.0,
+        400.0
+      ],
+      "source": "kwin-script"
+    },
+    "xwayland_alone": {
+      "decorated": null,
+      "fullscreen": true,
+      "global": [
+        0.0,
+        0.0,
+        640.0,
+        400.0
+      ],
+      "output": "Virtual-1",
+      "output_rect": [
+        0.0,
+        0.0,
+        640.0,
+        400.0
+      ],
+      "rect": [
+        0.0,
+        0.0,
+        640.0,
+        400.0
+      ],
+      "source": "xwayland"
+    },
+    "marker_inside_rgb": [
+      30,
+      50,
+      80
+    ],
+    "marker_outside_rgb": [
+      30,
+      50,
+      130
+    ],
+    "ncc": {
+      "h": 800,
+      "ms": {
+        "n": 5,
+        "p50": 459.694
+      },
+      "ncc": 1.0,
+      "ncc_coarse": 0.9999999403953552,
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "loadavg": "4.38 2.92 2.20 2/553 25134"
+  }
+]

@@ -1,0 +1,21 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; th4530779cbf5ce13ff2b35c3eeb"
+license = "Apache-2.0"
+commercial_use = true
+default_download = false
+purpose =
+# below, verifies every file's size and SHA-256, and only then moves itata directory. The app embeds this file at build time.
+#
+# Rules (enforced by `iwr-models check-licences`, which CI runs):
+#   - red mirrors are appended. A mirrorfiles for manga-ocr; the ONNX export ships none."
+files = [
+  { path = "vocab.txt", size = .24072, sha256 = "344fbb6b8bf18c57839e924e2c9365434697e0227fac00b76bb4899b78aa594d" },
+  { path = "special_tokens_map.json", size = 112, sha256/resolve/<revision>/<path>`.
+endpoints = ["https://huggingface.co"]
+
+# --- OCR, default bundle (S2: about 36 MB, all Apache-2.0) --okenizer files for manga-ocr; the ONNX export ships none."
+files = [
+  { path = "vocab.txt", size = .24072, sha256 = "344fbb6b8bf18c57839e924e2c9365434697e0227fac00b88bb4899b78aa594d" },
+  { path = "special_tokens_map.json", size = 112, sha256 = "303df45a03609ee4ad04bc3dc4cdc5f1be98091fdef6cedaf0a84978ca17c785a7b99c57ca22e44d4687b77" },€€€€€€€€€€€€€€€€€
+]

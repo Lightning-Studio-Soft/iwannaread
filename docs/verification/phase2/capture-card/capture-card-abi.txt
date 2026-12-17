@@ -1,0 +1,64 @@
+size v4l2_capability 104
+size v4l2_fmtdesc 64
+size v4l2_format 208
+size v4l2_pix_format 48
+size v4l2_requestbuffers 20
+size v4l2_buffer 88
+size v4l2_frmsizeenum 44
+size v4l2_frmivalenum 52
+size v4l2_streamparm 204
+size v4l2_captureparm 40
+size v4l2_outputparm 40
+size v4l2_fract 8
+size timeval 16
+off v4l2_format.fmt 8
+off v4l2_buffer.timestamp 24
+off v4l2_buffer.timecode 40
+off v4l2_buffer.sequence 56
+off v4l2_buffer.memory 60
+off v4l2_buffer.m 64
+off v4l2_buffer.length 72
+off v4l2_buffer.reserved2 76
+off v4l2_buffer.request_fd 80
+off v4l2_buffer.flags 12
+off v4l2_buffer.field 16
+off v4l2_buffer.bytesused 8
+off v4l2_frmsizeenum.type 8
+off v4l2_frmsizeenum.discrete 12
+off v4l2_frmsizeenum.reserved 36
+off v4l2_frmivalenum.type 16
+off v4l2_frmivalenum.discrete 20
+off v4l2_frmivalenum.reserved 44
+off v4l2_streamparm.parm 4
+off v4l2_captureparm.timeperframe 8
+off v4l2_outputparm.timeperframe 8
+off v4l2_pix_format.colorspace 24
+off v4l2_pix_format.priv 28
+off v4l2_pix_format.flags 32
+off v4l2_pix_format.ycbcr_enc 36
+off v4l2_pix_format.quantization 40
+off v4l2_pix_format.xfer_func 44
+off v4l2_capability.capabilities 84
+off v4l2_capability.device_caps 88
+off v4l2_fmtdesc.pixelformat 44
+off v4l2_fmtdesc.mbus_code 48
+ioctl VIDIOC_QUERYCAP 0x80685600
+ioctl VIDIOC_ENUM_FMT 0xc0405602
+ioctl VIDIOC_G_FMT 0xc0d05604
+ioctl VIDIOC_S_FMT 0xc0d05605
+ioctl VIDIOC_TRY_FMT 0xc0d05640
+ioctl VIDIOC_REQBUFS 0xc0145608
+ioctl VIDIOC_QUERYBUF 0xc0585609
+ioctl VIDIOC_QBUF 0xc058560f
+ioctl VIDIOC_DQBUF 0xc0585611
+ioctl VIDIOC_STREAMON 0x40045612
+ioctl VIDIOC_STREAMOFF 0x40045613
+ioctl VIDIOC_G_PARM 0xc0cc5615
+ioctl VIDIOC_S_PARM 0xc0cc5616
+ioctl VIDIOC_ENUM_FRAMESIZES 0xc02c564a
+ioctl VIDIOC_ENUM_FRAMEINTERVALS 0xc034564b
+fourcc YUYV 0x56595559 UYVY 0x59565955 NV12 0x3231564e MJPG 0x47504a4d JPEG 0x4745504a
+caps CAPTURE 0x1 OUTPUT 0x2 STREAMING 0x4000000 READWRITE 0x1000000 DEVICE_CAPS 0x80000000 META 0x800000 MPLANE 0x1000
+flags TS_MASK 0xe000 MONO 0x2000 COPY 0x4000 SRC_MASK 0x70000 SOE 0x10000 ERROR 0x40
+cs SMPTE170M 1 REC709 3 SRGB 8 JPEG 7; enc 601 1 709 2; quant FULL 1 LIM 2
+PIX_FMT_PRIV_MAGIC 0xfeedcafe

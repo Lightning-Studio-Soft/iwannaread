@@ -1,0 +1,61 @@
+{
+  "id": 8,
+  "type": "floating_con",
+  "orientation": "none",
+  "percent": 1.890625,
+  "urgent": false,
+  "marks": [],
+  "focused": true,
+  "layout": "none",
+  "border": "normal",
+  "current_border_width": 2,
+  "rect": {
+    "x": 0,
+    "y": 25,
+    "width": 880,
+    "height": 525
+  },
+  "deco_rect": {
+    "x": 0,
+    "y": 0,
+    "width": 880,
+    "height": 25
+  },
+  "window_rect": {
+    "x": 2,
+    "y": 0,
+    "width": 876,
+    "height": 523
+  },
+  "geometry": {
+    "x": 0,
+    "y": 0,
+    "width": 700,
+    "height": 500
+  },
+  "name": "iwr hidpi game",
+  "window": null,
+  "nodes": [],
+  "floating_nodes": [],
+  "focus": [],
+  "fullscreen_mode": 0,
+  "sticky": false,
+  "floating": "user_on",
+  "scratchpad_state": "none",
+  "pid": 3170345,
+  "app_id": "foot",
+  "foreign_toplevel_identifier": "c55fbf47699e67267412a693811cd40a",
+  "visible": true,
+  "max_render_time": 0,
+  "allow_tearing": false,
+  "shell": "xdg_shell",
+  "inhibit_idle": false,
+  "sandbox_engine": null,
+  "sandbox_app_id": null,
+  "sandbox_instance_id": null,
+  "tag": null,
+  "idle_inhibitors": {
+    "user": "none",
+    "application": "none"
+  }
+}

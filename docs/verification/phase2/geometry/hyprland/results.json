@@ -1,0 +1,142 @@
+{
+  "phases": [
+    {
+      "n": 1,
+      "tag": "t0-windowed",
+      "pass": true,
+      "checks": {
+        "content_matches_sway": true,
+        "origin_matches_screenshot": true,
+        "screenshot_match": "plain",
+        "scale_is_frame_over_logical": true,
+        "output_matches": true,
+        "fullscreen_matches": true,
+        "to_logical_lands_on_the_box": true,
+        "provider_output_rect_matches": true,
+        "xwayland_alone_matches_sway": null
+      },
+      "provider": "hyprctl"
+    },
+    {
+      "n": 2,
+      "tag": "t0-fullscreen",
+      "pass": true,
+      "checks": {
+        "content_matches_sway": true,
+        "origin_matches_screenshot": true,
+        "screenshot_match": "plain",
+        "scale_is_frame_over_logical": true,
+        "output_matches": true,
+        "fullscreen_matches": true,
+        "to_logical_lands_on_the_box": true,
+        "provider_output_rect_matches": true,
+        "xwayland_alone_matches_sway": null
+      },
+      "provider": "fullscreen"
+    },
+    {
+      "n": 3,
+      "tag": "t0-x11-windowed",
+      "pass": true,
+      "checks": {
+        "content_matches_sway": true,
+        "origin_matches_screenshot": true,
+        "screenshot_match": "plain",
+        "scale_is_frame_over_logical": true,
+        "output_matches": true,
+        "fullscreen_matches": true,
+        "to_logical_lands_on_the_box": true,
+        "provider_output_rect_matches": true,
+        "xwayland_alone_matches_sway": null
+      },
+      "provider": "hyprctl"
+    },
+    {
+      "n": 4,
+      "tag": "t0-x11-fullscreen",
+      "pass": true,
+      "checks": {
+        "content_matches_sway": true,
+        "origin_matches_screenshot": true,
+        "screenshot_match": "plain",
+        "scale_is_frame_over_logical": true,
+        "output_matches": true,
+        "fullscreen_matches": true,
+        "to_logical_lands_on_the_box": true,
+        "provider_output_rect_matches": true,
+        "xwayland_alone_matches_sway": null
+      },
+      "provider": "fullscreen"
+    },
+    {
+      "n": 5,
+      "tag": "t1-windowed",
+      "pass": true,
+      "checks": {
+        "content_matches_sway": true,
+        "origin_matches_screenshot": true,
+        "screenshot_match": "plain",
+        "scale_is_frame_over_logical": true,
+        "output_matches": true,
+        "fullscreen_matches": true,
+        "to_logical_lands_on_the_box": true,
+        "provider_output_rect_matches": true,
+        "xwayland_alone_matches_sway": null
+      },
+      "provider": "hyprctl"
+    },
+    {
+      "n": 6,
+      "tag": "t1-fullscreen",
+      "pass": true,
+      "checks": {
+        "content_matches_sway": true,
+        "origin_matches_screenshot": true,
+        "screenshot_match": "plain",
+        "scale_is_frame_over_logical": true,
+        "output_matches": true,
+        "fullscreen_matches": true,
+        "to_logical_lands_on_the_box": true,
+        "provider_output_rect_matches": true,
+        "xwayland_alone_matches_sway": null
+      },
+      "provider": "fullscreen"
+    },
+    {
+      "n": 7,
+      "tag": "t1-x11-windowed",
+      "pass": true,
+      "checks": {
+        "content_matches_sway": true,
+        "origin_matches_screenshot": true,
+        "screenshot_match": "plain",
+        "scale_is_frame_over_logical": true,
+        "output_matches": true,
+        "fullscreen_matches": true,
+        "to_logical_lands_on_the_box": true,
+        "provider_output_rect_matches": true,
+        "xwayland_alone_matches_sway": null
+      },
+      "provider": "hyprctl"
+    },
+    {
+      "n": 8,
+      "tag": "t1-x11-fullscreen",
+      "pass": true,
+      "checks": {
+        "content_matches_sway": true,
+        "origin_matches_screenshot": true,
+        "screenshot_match": "plain",
+        "scale_is_frame_over_logical": true,
+        "output_matches": true,
+        "fullscreen_matches": true,
+        "to_logical_lands_on_the_box": true,
+        "provider_output_rect_matches": true,
+        "xwayland_alone_matches_sway": null
+      },
+      "provider": "fullscreen"
+    }
+  ],
+  "phases_passed": 8,
+  "phases_total": 8
+}

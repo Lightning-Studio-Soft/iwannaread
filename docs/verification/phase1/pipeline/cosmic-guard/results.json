@@ -1,0 +1,53 @@
+{
+  "compositor": "cosmic",
+  "test": "guard",
+  "translator": "opus-mt",
+  "pass": true,
+  "checks": [
+    {
+      "check": "capture_started",
+      "pass": true
+    },
+    {
+      "check": "first_line_translated",
+      "pass": true
+    },
+    {
+      "check": "keys_reach_game_at_start",
+      "pass": true
+    },
+    {
+      "check": "capture_is_an_output_that_sees_the_overlay",
+      "pass": true
+    },
+    {
+      "check": "guard_rejects_the_overlays_own_text",
+      "pass": true
+    },
+    {
+      "check": "overlay_text_never_translated",
+      "pass": true
+    },
+    {
+      "check": "no_english_line_ever_read_as_source",
+      "pass": true
+    },
+    {
+      "check": "in_place_refused_on_output_capture",
+      "pass": true
+    },
+    {
+      "check": "refusal_badge_shown",
+      "pass": true
+    },
+    {
+      "check": "keys_reach_game_at_end",
+      "pass": true
+    },
+    {
+      "check": "overlay_never_got_a_key",
+      "pass": true
+    }
+  ],
+  "report": null
+}

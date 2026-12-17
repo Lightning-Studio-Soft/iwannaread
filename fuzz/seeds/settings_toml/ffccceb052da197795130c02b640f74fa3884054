@@ -1,0 +1,13 @@
+version = 2
+target_languode = "in-place"
+tert_size = 46.0
+background_opacity = 0.55
+backgd = "blurred"
+font = "Noto Sans CJK JP"
+show_original = "below"
+
+[hotkeys]
+toggleCarrange = "Alt+Shift+A"
+
+[ennced]
+prece_motion = true

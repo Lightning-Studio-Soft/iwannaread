@@ -1,0 +1,26 @@
+[package]
+name = "iwr-capture-probe"
+description = "Test driver for iwr-capture in isolated harness sessions: captures, damage, latency, geometry"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "iwr-capture-probe"
+path = "src/main.rs"
+
+[dependencies]
+iwr-core.workspace = true
+iwr-capture.workspace = true
+serde_json.workspace = true
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[lints]
+workspace = true
+
+# `--own-window`: a window of the probe's own process on an X display, which
+# an X11 output capture must mask (libxcb, as iwr-capture uses).
+[target.'cfg(target_os = "linux")'.dependencies]
+x11rb = { version = "0.14", features = ["allow-unsafe-code", "dl-libxcb"] }

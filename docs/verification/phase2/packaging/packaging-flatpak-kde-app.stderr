@@ -1,0 +1,41 @@
+iwannaread: downloading ppocrv6-tiny-det, ppocrv6-small-rec, opus-mt-ja-en (134.2 MB) into /home/user/dev/iwannaread/.claude/worktrees/agent-a5cbd589f998bf7e9/.cache/sessions/e2e-packaging-kde-240/home/.var/app/<old-app-id>/data/iwannaread/models
+[2m2026-10-09T22:33:15.420555Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/run/user/1000/app/<old-app-id>/iwannaread.sock
+[2m2026-10-09T22:33:15.573967Z[0m [33m WARN[0m [2mwgpu_hal::gles::egl[0m[2m:[0m Re-initializing Gles context due to Wayland window
+[2m2026-10-09T22:33:15.754971Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+iwannaread: [ppocrv6-tiny-det 1/2] inference.onnx: 0.1 MB of 1.8 MB (3%)
+[2m2026-10-09T22:33:16.432590Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+iwannaread: [ppocrv6-tiny-det 1/2] inference.onnx: 1.8 MB of 1.8 MB (100%)
+iwannaread: [ppocrv6-tiny-det 1/2] inference.onnx: verified and installed
+iwannaread: [ppocrv6-tiny-det 2/2] inference.yml: 0.0 MB of 0.0 MB (100%)
+iwannaread: [ppocrv6-tiny-det 2/2] inference.yml: verified and installed
+iwannaread: [ppocrv6-small-rec 1/2] inference.onnx: 16.7 MB of 21.2 MB (79%)
+iwannaread: [ppocrv6-small-rec 1/2] inference.onnx: 21.2 MB of 21.2 MB (100%)
+iwannaread: [ppocrv6-small-rec 1/2] inference.onnx: verified and installed
+iwannaread: [ppocrv6-small-rec 2/2] inference.yml: 0.2 MB of 0.2 MB (100%)
+iwannaread: [ppocrv6-small-rec 2/2] inference.yml: verified and installed
+iwannaread: [opus-mt-ja-en 1/5] config.json: 0.0 MB of 0.0 MB (100%)
+iwannaread: [opus-mt-ja-en 1/5] config.json: verified and installed
+iwannaread: [opus-mt-ja-en 2/5] vocab.json: 1.6 MB of 1.6 MB (100%)
+iwannaread: [opus-mt-ja-en 2/5] vocab.json: verified and installed
+iwannaread: [opus-mt-ja-en 3/5] source.spm: 0.8 MB of 0.8 MB (100%)
+iwannaread: [opus-mt-ja-en 3/5] source.spm: verified and installed
+iwannaread: [opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: 9.9 MB of 50.7 MB (19%)
+iwannaread: [opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: 46.1 MB of 50.7 MB (90%)
+iwannaread: [opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: 50.7 MB of 50.7 MB (100%)
+iwannaread: [opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: verified and installed
+iwannaread: [opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: 5.0 MB of 58.0 MB (8%)
+iwannaread: [opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: 42.8 MB of 58.0 MB (73%)
+iwannaread: [opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: 58.0 MB of 58.0 MB (100%)
+iwannaread: [opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: verified and installed
+iwannaread: 3 model(s) installed in 8.5 s
+[2m2026-10-09T22:33:23.988367Z[0m [33m WARN[0m [2mzbus::proxy[0m[2m:[0m Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/session/1_37/ashpd_yxAzEa42cS”. Property change streams will not produce values.
+[2m2026-10-09T22:33:23.988431Z[0m [33m WARN[0m [2mzbus::proxy[0m[2m:[0m Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/request/1_37/ashpd_307oDwaKmF”. Property change streams will not produce values.
+[2m2026-10-09T22:33:24.000821Z[0m [32m INFO[0m [2miwannaread::shell[0m[2m:[0m no tray on this desktop [3me[0m[2m=[0mtray item could not start: failed to register to the StatusNotifierWatcher: org.freedesktop.DBus.Error.ServiceUnknown: The name org.kde.StatusNotifierWatcher was not provided by any .service files
+[2m2026-10-09T22:33:24.001256Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/run/user/1000/app/<old-app-id>/iwannaread.sock
+[2m2026-10-09T22:33:24.006429Z[0m [33m WARN[0m [2mzbus::proxy[0m[2m:[0m Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/request/1_37/ashpd_RCPeeEUDDC”. Property change streams will not produce values.
+[2m2026-10-09T22:33:24.007645Z[0m [33m WARN[0m [2mzbus::proxy[0m[2m:[0m Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/request/1_37/ashpd_ZCerPrMG2k”. Property change streams will not produce values.
+[2m2026-10-09T22:33:24.159449Z[0m [33m WARN[0m [2mwgpu_hal::gles::egl[0m[2m:[0m Re-initializing Gles context due to Wayland window
+[2m2026-10-09T22:33:24.216701Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-09T22:33:26.913115Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-09T22:33:27.137588Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-09T22:33:27.137621Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur

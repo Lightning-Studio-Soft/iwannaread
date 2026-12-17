@@ -1,0 +1,40 @@
+{
+  "refs": "eval/mt/vn-lines-v1.jsonl",
+  "hyps": "docs/verification/phase2/translators/translators-screen-gptoss120b-cerebras.jsonl",
+  "scored": 10,
+  "reference_lines": 300,
+  "missing": 290,
+  "missing_policy": "skipped",
+  "chrf_name": "chrF2",
+  "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|impl:mt-eval-0.1.0 (sacreBLEU-2.6.0-compatible)",
+  "chrf": 40.22734584149429,
+  "chrf_pp_name": "chrF2++",
+  "chrf_pp_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|impl:mt-eval-0.1.0 (sacreBLEU-2.6.0-compatible)",
+  "chrf_pp": 39.0005234249426,
+  "by_register": {
+    "casual": {
+      "n": 9,
+      "chrf": 40.421792261245436,
+      "chrf_pp": 39.364577835531335
+    },
+    "narration": {
+      "n": 1,
+      "chrf": 38.43616762040956,
+      "chrf_pp": 35.725589890802716
+    }
+  },
+  "by_honorific": {
+    "no-honorific": {
+      "n": 10,
+      "chrf": 40.22734584149429,
+      "chrf_pp": 39.0005234249426
+    }
+  },
+  "by_scene": {
+    "s01": {
+      "n": 10,
+      "chrf": 40.22734584149429,
+      "chrf_pp": 39.0005234249426
+    }
+  }
+}

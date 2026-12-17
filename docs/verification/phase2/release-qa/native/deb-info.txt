@@ -1,0 +1,24 @@
+ new Debian package, version 2.0.
+ size 21530452 bytes: control archive=1336 bytes.
+    1036 bytes,    20 lines      control              
+     985 bytes,    12 lines      md5sums              
+ Package: iwannaread
+ Version: 0.1.0-1
+ Architecture: amd64
+ Maintainer: Lightning Studio LLC <support@lightningstudiosoft.com>
+ Installed-Size: 80392
+ Depends: libc6 (>= 2.35), libgcc-s1 (>= 4.3), libpipewire-0.3-0 (>= 0.3.1), libstdc++6 (>= 10.2), fonts-noto-cjk, libwayland-client0, libxkbcommon0, libvulkan1 | libegl1
+ Recommends: mesa-vulkan-drivers, xdg-desktop-portal, pipewire, pkexec | policykit-1
+ Section: utils
+ Priority: optional
+ Homepage: https://github.com/Lightning-Studio-Soft/iwannaread
+ Description: translate games, visual novels and manga on your screen
+  iwannaread reads the text of the game you are playing and shows the
+  translation in a small bar over the game, or right over the original text.
+  Text recognition and an offline Japanese to English translator run on your
+  computer; online or local language models are optional.
+  .
+  The first start downloads the text-recognition and translation models
+  (about 134 MB) from Hugging Face. ONNX Runtime 1.27.0 (MIT, with its WebGPU
+  provider for text recognition on the GPU) is included in
+  /usr/lib/iwannaread.

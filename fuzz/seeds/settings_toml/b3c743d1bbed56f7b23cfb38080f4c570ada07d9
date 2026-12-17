@@ -1,0 +1,18 @@
+versiarget_language = "en"
+mode = "in-pmace"
+text_size = 46.0
+background_opacity = 0.55
+background = "blurred"
+font = "Noto Sans CJK JP"
+show_original = "below"
+
+[hotkeys]
+toggle-arrang= "Alt+Shift+A"
+
+[engine]
+kind = "local"
+model = "sugoi-56b-ultra-q4km"
+
+[advanced]
+preset = "visual-novel"
+setduce_motion = true

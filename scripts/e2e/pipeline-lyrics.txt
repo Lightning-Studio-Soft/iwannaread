@@ -1,0 +1,9 @@
+# Lyrics for the rhythm-game area test (iwr-stimulus --scene rhythm --script).
+# The current line is the lyric block, the next one the next-lyric block.
+# Written for this test (CC0).
+言葉の弾丸で夜を撃ち抜け
+マイクを握れば俺たちは自由
+止まらない鼓動を刻め
+この街の光を全部集めて
+明日なんて待っていられない
+声が枯れるまで叫び続けろ

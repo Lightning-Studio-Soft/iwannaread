@@ -1,0 +1,25 @@
+gnome-shell ready: WAYLAND_DISPLAY=wayland-iwr DISPLAY=:274 XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt274 features=[]
+PASS isolation audit (no real-bus connections, no login session)
+PASS the game is fullscreen and focused
+PASS the overlay runs on the X11 backend
+PASS the sheet is a mapped, managed X window (not override-redirect)
+true
+PASS Mutter stacks the sheet above the game
+PASS opening it left Mutter's focus on the game
+PASS the app's idea of the sheet matches where X says Mutter put it
+true
+PASS scrolled, ctl status reports both text fields on screen
+PASS scrolling left Mutter's focus on the game
+api_key field centre 1711,935; model field centre 1741,1056 (stage px)
+PASS a click in the API-key field gives the sheet Mutter's focus
+PASS the typed key reached the API-key field (16 characters)
+PASS Ctrl+V pasted the CLIPBOARD into the API-key field (16 + 15 characters)
+PASS the typed text reached the model field
+PASS the game got none of the typed keys
+CLIPBOARD after Ctrl+A Ctrl+C in the model field: my-org/model-1
+PASS Ctrl+A Ctrl+C copied the model field to the CLIPBOARD
+PASS Escape typed into the sheet closed it
+PASS Mutter's focus went back to the game
+PASS keys typed after closing reach the game
+PASS no panic
+results: /home/user/dev/iwannaread-wt/surface-freeze/docs/verification/phase2/surface-freeze/x11-settings-gnome-foot/results.json (fail=0)

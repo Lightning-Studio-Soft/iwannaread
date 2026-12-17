@@ -1,0 +1,11 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the odels), docs/spikes/S4-li.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-detect"
+description =+ "PP-OCRv6 tiny text d
+# --- Translation, optional large model ------------------------------- = true
+default_download = false
+purpose =91fdef6cedaf0a:4978ca17c785a7b99c57ca22e44d4687b77" },
+]

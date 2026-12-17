@@ -1,0 +1,134 @@
+[20:46:46] geometry {"screen":[1710,1107],"scale":2,"screens":1,"target":[375,253,960,600],"panel":[495,693,720,120],"grip_centre":[855,707],"panel_text":[615,733],"panel_plain":[1185,753],"outside":[855,633],"beside":[455,753]}
+[20:46:46] CHECK target_frontmost_at_start = true 
+[20:46:46] B: reading, empty region
+[20:46:47] CHECK overlay_level_is_screensaver = true 1000
+[20:46:47] CHECK overlay_collection_behaviour = true 262481
+[20:46:47] CHECK overlay_style_borderless_nonactivating = true 128
+[20:46:47] CHECK overlay_hides_on_deactivate_off = true 
+[20:46:47] CHECK reading_ignores_mouse_events = true 
+[20:46:47] CHECK overlay_cannot_become_key_or_main = true 
+[20:46:47] CHECK overlay_app_never_active = true 
+[20:46:47] CHECK focus_unchanged_after_overlay_show = true 
+[20:46:47] CHECK target_still_key_after_overlay_show = true 
+[20:46:47] occlusion_lag {"ms_until_visible_after_first_check":124}
+[20:46:47] CHECK overlay_visible_on_active_space = true {"on_active_space":true,"occlusion_visible":true,"is_visible":true}
+[20:46:47] CHECK retina_backing_scale_2 = true [2.0,2.0]
+[20:46:47] CHECK overlay_covers_whole_screen = true [0.0,0.0,1710.0,1107.0]
+[20:46:47] CHECK windowserver_layer_1000 = true 
+[20:46:47] CHECK reading_app_visible_through_overlay = true {"overlay":"82 120 175","baseline":"82 120 175"}
+[20:46:47] CHECK reading_backplate_drawn = true {"panel_luma":47,"app_luma":114,"panel":"34 50 74","beside":"82 119 176"}
+[20:46:48] CHECK reading_click_on_panel_reaches_app = true {"want":"target","got":"target","windowNumberAtPoint":"target","frontmost_is_target":true,"overlay_key":false,"at":[615,733]}
+[20:46:48] CHECK reading_click_outside_reaches_app = true {"want":"target","got":"target","windowNumberAtPoint":"target","frontmost_is_target":true,"overlay_key":false,"at":[855,633]}
+[20:46:49] CHECK reading_keys_reach_app = true 
+[20:46:49] CHECK reading_overlay_gets_no_keys = true 
+[20:46:49] C: grip region strategies
+[20:46:49] strategy_state {"strategy":"toggle-poll","ignoring":true,"proxy":null}
+[20:46:50] matrix {"name":"grip/toggle-poll/grip","pass":true,"detail":{"want":"overlay","got":"overlay","windowNumberAtPoint":"overlay","frontmost_is_target":true,"overlay_key":false,"at":[855,707]}}
+[20:46:50] matrix {"name":"grip/toggle-poll/panel-text","pass":true,"detail":{"want":"target","got":"target","windowNumberAtPoint":"target","frontmost_is_target":true,"overlay_key":false,"at":[615,733]}}
+[20:46:51] matrix {"name":"grip/toggle-poll/outside","pass":true,"detail":{"want":"target","got":"target","windowNumberAtPoint":"target","frontmost_is_target":true,"overlay_key":false,"at":[855,633]}}
+[20:46:51] strategy_state {"strategy":"toggle-monitor","ignoring":true,"proxy":null}
+[20:46:52] matrix {"name":"grip/toggle-monitor/grip","pass":true,"detail":{"want":"overlay","got":"overlay","windowNumberAtPoint":"overlay","frontmost_is_target":true,"overlay_key":false,"at":[855,707]}}
+[20:46:52] matrix {"name":"grip/toggle-monitor/panel-text","pass":true,"detail":{"want":"target","got":"target","windowNumberAtPoint":"target","frontmost_is_target":true,"overlay_key":false,"at":[615,733]}}
+[20:46:53] matrix {"name":"grip/toggle-monitor/outside","pass":true,"detail":{"want":"target","got":"target","windowNumberAtPoint":"target","frontmost_is_target":true,"overlay_key":false,"at":[855,633]}}
+[20:46:53] strategy_state {"strategy":"hittest","ignoring":false,"proxy":null}
+[20:46:54] matrix {"name":"grip/hittest/grip","pass":true,"detail":{"want":"overlay","got":"overlay","windowNumberAtPoint":"overlay","frontmost_is_target":true,"overlay_key":false,"at":[855,707]}}
+[20:46:54] matrix {"name":"grip/hittest/panel-text","pass":false,"detail":{"want":"target","got":"overlay-window-only","windowNumberAtPoint":"overlay","frontmost_is_target":true,"overlay_key":false,"at":[615,733]}}
+[20:46:55] matrix {"name":"grip/hittest/outside","pass":false,"detail":{"want":"target","got":"overlay-window-only","windowNumberAtPoint":"overlay","frontmost_is_target":true,"overlay_key":false,"at":[855,633]}}
+[20:46:55] strategy_state {"strategy":"alpha","ignoring":false,"proxy":null}
+[20:46:56] matrix {"name":"grip/alpha/grip","pass":true,"detail":{"want":"overlay","got":"overlay","windowNumberAtPoint":"overlay","frontmost_is_target":true,"overlay_key":false,"at":[855,707]}}
+[20:46:56] matrix {"name":"grip/alpha/panel-text","pass":false,"detail":{"want":"target","got":"overlay","windowNumberAtPoint":"overlay","frontmost_is_target":true,"overlay_key":false,"at":[615,733]}}
+[20:46:57] matrix {"name":"grip/alpha/outside","pass":false,"detail":{"want":"target","got":"overlay","windowNumberAtPoint":"overlay","frontmost_is_target":true,"overlay_key":false,"at":[855,633]}}
+[20:46:57] strategy_state {"strategy":"proxy","ignoring":true,"proxy":{"ignoring":false,"is_key":false,"visible":true,"window_number":31276}}
+[20:46:57] matrix {"name":"grip/proxy/grip","pass":true,"detail":{"want":"overlay","got":"overlay","windowNumberAtPoint":"overlay","frontmost_is_target":true,"overlay_key":false,"at":[855,707]}}
+[20:46:58] matrix {"name":"grip/proxy/panel-text","pass":true,"detail":{"want":"target","got":"target","windowNumberAtPoint":"target","frontmost_is_target":true,"overlay_key":false,"at":[615,733]}}
+[20:46:59] matrix {"name":"grip/proxy/outside","pass":true,"detail":{"want":"target","got":"target","windowNumberAtPoint":"target","frontmost_is_target":true,"overlay_key":false,"at":[855,633]}}
+[20:46:59] matrix {"name":"grip/proxy-a0.01/grip","pass":true,"detail":{"want":"overlay","got":"overlay","windowNumberAtPoint":"overlay","frontmost_is_target":true,"overlay_key":false,"at":[855,707]}}
+[20:47:00] matrix {"name":"grip/proxy-a0.01/outside","pass":true,"detail":{"want":"target","got":"target","windowNumberAtPoint":"target","frontmost_is_target":true,"overlay_key":false,"at":[855,633]}}
+[20:47:01] race {"strategy":"toggle-poll","dir":"in","delay_ms":0,"trial":1,"want":"overlay","got":"target","toggle_latency_ms":0.925048828125}
+[20:47:01] race {"strategy":"toggle-poll","dir":"out","delay_ms":0,"trial":1,"want":"target","got":"overlay","toggle_latency_ms":0.950927734375}
+[20:47:02] race {"strategy":"toggle-poll","dir":"in","delay_ms":0,"trial":2,"want":"overlay","got":"target","toggle_latency_ms":0.892822265625}
+[20:47:02] race {"strategy":"toggle-poll","dir":"out","delay_ms":0,"trial":2,"want":"target","got":"overlay","toggle_latency_ms":5.446044921875}
+[20:47:03] race {"strategy":"toggle-poll","dir":"in","delay_ms":0,"trial":3,"want":"overlay","got":"target","toggle_latency_ms":7.31982421875}
+[20:47:03] race {"strategy":"toggle-poll","dir":"out","delay_ms":0,"trial":3,"want":"target","got":"overlay","toggle_latency_ms":2.81201171875}
+[20:47:04] race {"strategy":"toggle-poll","dir":"in","delay_ms":10,"trial":1,"want":"overlay","got":"overlay","toggle_latency_ms":0.801025390625}
+[20:47:04] race {"strategy":"toggle-poll","dir":"out","delay_ms":10,"trial":1,"want":"target","got":"target","toggle_latency_ms":0.8330078125}
+[20:47:05] race {"strategy":"toggle-poll","dir":"in","delay_ms":10,"trial":2,"want":"overlay","got":"target","toggle_latency_ms":2.76904296875}
+[20:47:06] race {"strategy":"toggle-poll","dir":"out","delay_ms":10,"trial":2,"want":"target","got":"overlay","toggle_latency_ms":7.43603515625}
+[20:47:06] race {"strategy":"toggle-poll","dir":"in","delay_ms":10,"trial":3,"want":"overlay","got":"overlay","toggle_latency_ms":0.842041015625}
+[20:47:07] race {"strategy":"toggle-poll","dir":"out","delay_ms":10,"trial":3,"want":"target","got":"overlay","toggle_latency_ms":7.66015625}
+[20:47:07] race {"strategy":"toggle-poll","dir":"in","delay_ms":40,"trial":1,"want":"overlay","got":"overlay","toggle_latency_ms":6.01708984375}
+[20:47:08] race {"strategy":"toggle-poll","dir":"out","delay_ms":40,"trial":1,"want":"target","got":"target","toggle_latency_ms":0.77197265625}
+[20:47:08] race {"strategy":"toggle-poll","dir":"in","delay_ms":40,"trial":2,"want":"overlay","got":"overlay","toggle_latency_ms":9.31298828125}
+[20:47:09] race {"strategy":"toggle-poll","dir":"out","delay_ms":40,"trial":2,"want":"target","got":"target","toggle_latency_ms":0.828857421875}
+[20:47:09] race {"strategy":"toggle-poll","dir":"in","delay_ms":40,"trial":3,"want":"overlay","got":"overlay","toggle_latency_ms":0.8779296875}
+[20:47:10] race {"strategy":"toggle-poll","dir":"out","delay_ms":40,"trial":3,"want":"target","got":"target","toggle_latency_ms":6.152099609375}
+[20:47:12] idle_cpu {"strategy":"toggle-poll","before":"  0:00.36","after":"  0:00.37"}
+[20:47:13] race {"strategy":"toggle-monitor","dir":"in","delay_ms":0,"trial":1,"want":"overlay","got":"target","toggle_latency_ms":0.880126953125}
+[20:47:13] race {"strategy":"toggle-monitor","dir":"out","delay_ms":0,"trial":1,"want":"target","got":"overlay","toggle_latency_ms":0.784912109375}
+[20:47:14] race {"strategy":"toggle-monitor","dir":"in","delay_ms":0,"trial":2,"want":"overlay","got":"target","toggle_latency_ms":0.83203125}
+[20:47:14] race {"strategy":"toggle-monitor","dir":"out","delay_ms":0,"trial":2,"want":"target","got":"overlay","toggle_latency_ms":1.947021484375}
+[20:47:15] race {"strategy":"toggle-monitor","dir":"in","delay_ms":0,"trial":3,"want":"overlay","got":"target","toggle_latency_ms":0.938720703125}
+[20:47:16] race {"strategy":"toggle-monitor","dir":"out","delay_ms":0,"trial":3,"want":"target","got":"overlay","toggle_latency_ms":0.887939453125}
+[20:47:16] race {"strategy":"toggle-monitor","dir":"in","delay_ms":10,"trial":1,"want":"overlay","got":"overlay","toggle_latency_ms":0.869873046875}
+[20:47:17] race {"strategy":"toggle-monitor","dir":"out","delay_ms":10,"trial":1,"want":"target","got":"target","toggle_latency_ms":0.81787109375}
+[20:47:17] race {"strategy":"toggle-monitor","dir":"in","delay_ms":10,"trial":2,"want":"overlay","got":"overlay","toggle_latency_ms":0.76806640625}
+[20:47:18] race {"strategy":"toggle-monitor","dir":"out","delay_ms":10,"trial":2,"want":"target","got":"target","toggle_latency_ms":2.266845703125}
+[20:47:18] race {"strategy":"toggle-monitor","dir":"in","delay_ms":10,"trial":3,"want":"overlay","got":"overlay","toggle_latency_ms":0.822021484375}
+[20:47:19] race {"strategy":"toggle-monitor","dir":"out","delay_ms":10,"trial":3,"want":"target","got":"target","toggle_latency_ms":1.020263671875}
+[20:47:19] race {"strategy":"toggle-monitor","dir":"in","delay_ms":40,"trial":1,"want":"overlay","got":"overlay","toggle_latency_ms":0.8251953125}
+[20:47:20] race {"strategy":"toggle-monitor","dir":"out","delay_ms":40,"trial":1,"want":"target","got":"target","toggle_latency_ms":1.514892578125}
+[20:47:20] race {"strategy":"toggle-monitor","dir":"in","delay_ms":40,"trial":2,"want":"overlay","got":"overlay","toggle_latency_ms":1.47998046875}
+[20:47:21] race {"strategy":"toggle-monitor","dir":"out","delay_ms":40,"trial":2,"want":"target","got":"target","toggle_latency_ms":0.739013671875}
+[20:47:22] race {"strategy":"toggle-monitor","dir":"in","delay_ms":40,"trial":3,"want":"overlay","got":"overlay","toggle_latency_ms":1.5009765625}
+[20:47:22] race {"strategy":"toggle-monitor","dir":"out","delay_ms":40,"trial":3,"want":"target","got":"target","toggle_latency_ms":0.807861328125}
+[20:47:24] idle_cpu {"strategy":"toggle-monitor","before":"  0:00.48","after":"  0:00.49"}
+[20:47:24] D: arrange
+[20:47:24] CHECK arrange_takes_mouse_events = true 
+[20:47:25] CHECK arrange_click_on_panel_taken_by_overlay = true {"want":"overlay","got":"overlay","windowNumberAtPoint":"overlay","frontmost_is_target":true,"overlay_key":false,"at":[615,733]}
+[20:47:25] CHECK arrange_click_outside_taken_by_overlay = true {"want":"overlay","got":"overlay","windowNumberAtPoint":"overlay","frontmost_is_target":true,"overlay_key":false,"at":[855,633]}
+[20:47:26] CHECK arrange_focus_unchanged = true 
+[20:47:26] CHECK arrange_overlay_not_key = true 
+[20:47:26] CHECK arrange_target_kept_key = true 
+[20:47:26] CHECK arrange_keys_reach_app = true 
+[20:47:26] CHECK arrange_overlay_gets_no_keys = true 
+[20:47:27] CHECK drag_moved_panel = true {"before":[495.0,693.0,720.0,120.0],"after":[645.0,633.0,720.0,120.0]}
+[20:47:27] CHECK drag_not_seen_by_app = true 
+[20:47:27] CHECK reading_again_click_reaches_app = true {"want":"target","got":"target","windowNumberAtPoint":"target","frontmost_is_target":true,"overlay_key":false,"at":[615,733]}
+[20:47:27] E: sharing none
+[20:47:28] capture_exclusion {"sharing_state":0,"panel_pixel":"81 119 176","baseline":"81 119 176","overlay_absent_from_screencapture":true}
+[20:47:28] F: keyboard on demand
+[20:47:29] matrix {"name":"ondemand/click-panel","pass":true,"detail":{"want":"overlay","got":"overlay","windowNumberAtPoint":"overlay","frontmost_is_target":true,"overlay_key":true,"at":[615,733]}}
+[20:47:29] ondemand_state {"overlay_key":true,"overlay_app_active":true,"frontmost_is_target":true}
+[20:47:29] ondemand_keys {"app_keys":0,"overlay_keys":1}
+[20:47:30] matrix {"name":"ondemand/click-app-to-restore","pass":true,"detail":{"want":"target","got":"target","windowNumberAtPoint":"target","frontmost_is_target":true,"overlay_key":true,"at":[855,633]}}
+[20:47:30] after_ondemand {"overlay_key":true,"frontmost_is_target":true}
+[20:47:30] G: full screen
+[20:47:32] CHECK fullscreen_app_frontmost = true 
+[20:47:32] CHECK fullscreen_overlay_on_active_space = true {"on_active_space":true,"occlusion_visible":true,"is_visible":true}
+[20:47:32] CHECK fullscreen_backplate_drawn = true {"panel":"35 50 74","beside":"81 119 176"}
+[20:47:32] CHECK fullscreen_app_visible_through_overlay = true {"above":"82 119 176","beside":"81 119 176"}
+[20:47:33] CHECK fullscreen_reading_click_reaches_app = true {"want":"target","got":"target","windowNumberAtPoint":"target","frontmost_is_target":true,"overlay_key":false,"at":[615,733]}
+[20:47:33] CHECK fullscreen_arrange_click_taken_by_overlay = true {"want":"overlay","got":"overlay","windowNumberAtPoint":"overlay","frontmost_is_target":true,"overlay_key":true,"at":[615,733]}
+[20:47:34] CHECK fullscreen_focus_unchanged = true 
+[20:47:34] G2: collection behaviour controls
+[20:47:34] fullscreen_control {"collection":"none","policy":"accessory","state":{"on_active_space":true,"occlusion_visible":false,"is_visible":true,"collection":0,"activation_policy":1,"app_active":false},"panel_pixel":"34 49 74","frontmost_is_target":true}
+[20:47:36] fullscreen_control {"collection":"all-spaces","policy":"accessory","state":{"on_active_space":true,"occlusion_visible":false,"is_visible":true,"collection":1,"activation_policy":1,"app_active":false},"panel_pixel":"34 49 74","frontmost_is_target":true}
+[20:47:37] fullscreen_control {"collection":"fs-aux","policy":"accessory","state":{"on_active_space":true,"occlusion_visible":false,"is_visible":true,"collection":256,"activation_policy":1,"app_active":false},"panel_pixel":"34 49 74","frontmost_is_target":true}
+[20:47:38] fullscreen_control {"collection":"all-spaces,fs-aux","policy":"accessory","state":{"on_active_space":true,"occlusion_visible":false,"is_visible":true,"collection":257,"activation_policy":1,"app_active":false},"panel_pixel":"34 49 74","frontmost_is_target":true}
+[20:47:39] fullscreen_control {"collection":"all-spaces,all-apps,fs-aux,stationary,ignores-cycle","policy":"regular","state":{"on_active_space":true,"occlusion_visible":false,"is_visible":true,"collection":262481,"activation_policy":0,"app_active":false},"panel_pixel":"34 49 74","frontmost_is_target":true}
+[20:47:40] fullscreen_control {"collection":"move-to-active,fs-aux","policy":"accessory","state":{"on_active_space":true,"occlusion_visible":false,"is_visible":true,"collection":258,"activation_policy":1,"app_active":false},"panel_pixel":"34 49 74","frontmost_is_target":true}
+[20:47:42] H: metal
+[20:47:43] CHECK metal_app_visible_through_overlay = true {"overlay":"82 120 175","baseline":"82 120 175"}
+[20:47:43] CHECK metal_backplate_drawn = true {"panel_luma":47,"app_luma":114,"panel":"34 50 74","beside":"82 119 176"}
+[20:47:43] CHECK metal_reading_click_reaches_app = true {"want":"target","got":"target","windowNumberAtPoint":"target","frontmost_is_target":true,"overlay_key":false,"at":[615,733]}
+[20:47:44] matrix {"name":"metal/alpha/grip","pass":true,"detail":{"want":"overlay","got":"overlay","windowNumberAtPoint":"overlay","frontmost_is_target":true,"overlay_key":false,"at":[855,707]}}
+[20:47:45] matrix {"name":"metal/alpha/backplate","pass":false,"detail":{"want":"target","got":"overlay","windowNumberAtPoint":"overlay","frontmost_is_target":true,"overlay_key":false,"at":[1185,753]}}
+[20:47:45] matrix {"name":"metal/alpha/outside","pass":false,"detail":{"want":"target","got":"overlay","windowNumberAtPoint":"overlay","frontmost_is_target":true,"overlay_key":false,"at":[855,633]}}
+[20:47:46] matrix {"name":"metal/toggle-poll/grip","pass":true,"detail":{"want":"overlay","got":"overlay","windowNumberAtPoint":"overlay","frontmost_is_target":true,"overlay_key":false,"at":[855,707]}}
+[20:47:47] matrix {"name":"metal/toggle-poll/backplate","pass":true,"detail":{"want":"target","got":"target","windowNumberAtPoint":"target","frontmost_is_target":true,"overlay_key":false,"at":[1185,753]}}
+[20:47:47] matrix {"name":"metal/toggle-poll/outside","pass":true,"detail":{"want":"target","got":"target","windowNumberAtPoint":"target","frontmost_is_target":true,"overlay_key":false,"at":[855,633]}}
+[20:47:47] I: launch via open
+[20:47:48] launch_via_open {"frontmost_before_is_target":true,"frontmost_after_is_target":true,"frontmost_after_is_overlay":false,"overlay_app_active":false}
+[20:47:49] summary {"checks":41,"passed":41,"failed":[]}
+[20:47:49] cleanup
+[20:47:50] done in 65 s

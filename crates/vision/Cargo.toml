@@ -1,0 +1,52 @@
+[package]
+name = "iwr-vision"
+description = "Change gate, local OCR engines (PP-OCRv6, meikiocr) on ONNX Runtime, OCR fusion, dedup and self-OCR protection"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[features]
+default = []
+# meikiocr (Japanese game text). The engine code here is ours, but the model
+# weights it loads are LGPL-3.0 (rtr46/meiki.text.detect.v0 and
+# rtr46/meiki.txt.recognition.v0), so it is opt-in. See docs/phase1/vision.md.
+meiki = ["dep:ndarray"]
+
+[dependencies]
+iwr-core.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+image = { version = "0.25", default-features = false }
+ndarray = { version = "0.17", optional = true }
+# oar-ocr runs PP-OCR (DB detection, CTC recognition). Its default features
+# download ONNX Runtime binaries; we link the dev shell's (nixpkgs 1.27.1).
+# `webgpu` lets `EngineOptions::gpu` ask for ONNX Runtime's WebGPU provider,
+# which only an ONNX Runtime built with it has (the Flatpak's; nixpkgs' has none).
+oar-ocr = { version = "0.10", default-features = false, features = ["webgpu"] }
+# ort 2.0.0-rc.13 targets ONNX Runtime 1.28; `api-27` makes it request the C
+# API version that nixpkgs' onnxruntime 1.27.1 provides (see S2). oar-ocr pins
+# the same version, so feature unification gives it `api-27` too.
+ort = { version = "=2.0.0-rc.13", default-features = false, features = ["std", "ndarray", "api-27"] }
+rayon = "1.8"
+serde_yaml_ng = "0.10"
+unicode-normalization = "0.1"
+
+[dev-dependencies]
+# benches/: microbenchmarks, run locally and in CI without upload (docs/phase2/quality.md "Benchmarks").
+criterion = { version = "0.8", default-features = false, features = ["cargo_bench_support"] }
+ab_glyph = "0.2"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+imageproc = "0.27"
+libc = "0.2"
+proptest = "1"
+serde_json.workspace = true
+
+[lints]
+workspace = true
+
+[[bench]]
+name = "hot"
+harness = false

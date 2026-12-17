@@ -1,0 +1,7 @@
+string "org.freedesktop.DBus"
+string "org.freedesktop.ScreenSaver"
+string "org.gnome.Mutter.DisplayConfig"
+string "org.gnome.Shell.Introspect"
+string "org.gnome.Shell.Screenshot"
+string "org.gnome.Mutter.ScreenCast"
+string "org.freedesktop.a11y.Manager"

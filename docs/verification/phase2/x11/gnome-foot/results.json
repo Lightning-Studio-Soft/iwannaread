@@ -1,0 +1,212 @@
+{
+  "compositor": "gnome-foot",
+  "display": 272,
+  "game": "foot",
+  "gnome": "50.4",
+  "checks": [
+    {
+      "check": "isolation audit (no real-bus connections, no login session)",
+      "pass": true
+    },
+    {
+      "check": "the game is fullscreen and focused (wayland client)",
+      "pass": true
+    },
+    {
+      "check": "detection picks X11 through XWayland (GNOME has no layer-shell)",
+      "pass": true
+    },
+    {
+      "check": "the overlay reports the x11 backend",
+      "pass": true
+    },
+    {
+      "check": "Mutter: the overlay is one x11 window, not fullscreen, ABOVE, skip-taskbar",
+      "pass": true
+    },
+    {
+      "check": "Mutter: the overlay stacks above the fullscreen game",
+      "pass": true
+    },
+    {
+      "check": "Mutter: focus stays on the game after the overlay maps",
+      "pass": true
+    },
+    {
+      "check": "Mutter: the game is still fullscreen",
+      "pass": true
+    },
+    {
+      "check": "X: 32-bit TrueColor visual",
+      "pass": true
+    },
+    {
+      "check": "X: managed (not override-redirect) on Mutter",
+      "pass": true
+    },
+    {
+      "check": "X: ABOVE, SKIP_TASKBAR, SKIP_PAGER",
+      "pass": true
+    },
+    {
+      "check": "X: UTILITY, WM_HINTS input = False",
+      "pass": true
+    },
+    {
+      "check": "the app's output is the X work area (0,32 1920x1048)",
+      "pass": true
+    },
+    {
+      "check": "X: the window covers the work area, where Mutter left it (0,32 1920x1048)",
+      "pass": true
+    },
+    {
+      "check": "Mutter: the overlay's frame is where it asked to be",
+      "pass": true
+    },
+    {
+      "check": "X: Reading input shape is the app's region (1 or 2 rects)",
+      "pass": true
+    },
+    {
+      "check": "transparent: the game shows unchanged away from the panel (4 probes)",
+      "pass": true
+    },
+    {
+      "check": "blended: the panel's backplate changes the game pixel without hiding it",
+      "pass": true
+    },
+    {
+      "check": "the panel's top edge is where the app put it (y 789: changed at y+3, unchanged at y-3)",
+      "pass": true
+    },
+    {
+      "check": "Reading: a click on the panel body reaches the game",
+      "pass": true
+    },
+    {
+      "check": "Reading: the overlay did not get that click",
+      "pass": true
+    },
+    {
+      "check": "Reading: keys typed with the pointer over the panel reach the game",
+      "pass": true
+    },
+    {
+      "check": "Reading: focus still on the game after the click",
+      "pass": true
+    },
+    {
+      "check": "[Arrange 1] X: the input shape is the whole window",
+      "pass": true
+    },
+    {
+      "check": "[Arrange 1] the backend re-mapped the window to grow the shape",
+      "pass": true
+    },
+    {
+      "check": "[Arrange 1] Mutter: overlay still above the game after the re-map",
+      "pass": true
+    },
+    {
+      "check": "[Arrange 1] Mutter: focus still on the game",
+      "pass": true
+    },
+    {
+      "check": "[Arrange 1] the panel takes the click",
+      "pass": true
+    },
+    {
+      "check": "[Arrange 1] the game did not get it",
+      "pass": true
+    },
+    {
+      "check": "[Arrange 1] a key typed after clicking the overlay reaches the game",
+      "pass": true
+    },
+    {
+      "check": "[Arrange 1] Mutter: focus still on the game after clicking the overlay",
+      "pass": true
+    },
+    {
+      "check": "[Arrange 1] a drag moves the panel up (y 789 -> 389)",
+      "pass": true
+    },
+    {
+      "check": "[Reading after 1] the input shape shrinks back",
+      "pass": true
+    },
+    {
+      "check": "[Reading after 1] a click on the panel reaches the game again",
+      "pass": true
+    },
+    {
+      "check": "[Reading after 1] the overlay did not get it",
+      "pass": true
+    },
+    {
+      "check": "[Arrange 2] X: the input shape is the whole window",
+      "pass": true
+    },
+    {
+      "check": "[Arrange 2] the backend re-mapped the window to grow the shape",
+      "pass": true
+    },
+    {
+      "check": "[Arrange 2] Mutter: overlay still above the game after the re-map",
+      "pass": true
+    },
+    {
+      "check": "[Arrange 2] Mutter: focus still on the game",
+      "pass": true
+    },
+    {
+      "check": "[Arrange 2] the panel takes the click",
+      "pass": true
+    },
+    {
+      "check": "[Arrange 2] the game did not get it",
+      "pass": true
+    },
+    {
+      "check": "[Arrange 2] a key typed after clicking the overlay reaches the game",
+      "pass": true
+    },
+    {
+      "check": "[Arrange 2] Mutter: focus still on the game after clicking the overlay",
+      "pass": true
+    },
+    {
+      "check": "[Reading after 2] the input shape shrinks back",
+      "pass": true
+    },
+    {
+      "check": "[Reading after 2] a click on the panel reaches the game again",
+      "pass": true
+    },
+    {
+      "check": "[Reading after 2] the overlay did not get it",
+      "pass": true
+    },
+    {
+      "check": "the game never lost focus while the overlay ran (focus-out events: before 0, now 0)",
+      "pass": true
+    },
+    {
+      "check": "the overlay never had Mutter's focus (has_focus false in every snapshot)",
+      "pass": true
+    },
+    {
+      "check": "control: the second fullscreen window has the focus and is above the first game",
+      "pass": true
+    },
+    {
+      "check": "Mutter: the overlay stays above the second fullscreen window",
+      "pass": true
+    },
+    {
+      "check": "the panel is drawn over the second game (its pixel differs from the second game's flat blue)",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+== isolated Secret Service test, 2026-10-08T22:56:45-04:00
+host: Linux 7.2.9 x86_64; loadavg: 4.82 7.86 9.75 2/4843 2204039
+gnome-keyring-daemon: /nix/store/sl6wwk7csib3iz2ghrpp16fas63b5x98-gnome-keyring-50.0/bin/gnome-keyring-daemon (gnome-keyring-daemon: 50.0)
+secret-tool: /nix/store/rnklhs8wf0r4q9b97d25d3bnhygmjz7y-libsecret-0.21.7/bin/secret-tool
+dbus-daemon: D-Bus Message Bus Daemon 1.16.2
+test binary: target/debug/deps/keyring_isolated-5034ae10493ca56a
+private session bus: unix:path=/tmp/dbus-kjDrlKPHy2,guid=dbeac33aa8cdbceb5e3fd9d26ac857ed (dbus-daemon pid 2204047)
+XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt171 XDG_DATA_HOME=/tmp/claude-1000/iwr-keyring171/data
+gnome-keyring-daemon running under bwrap (pid 2204056), owns org.freedesktop.secrets on the private bus
+default collection alias: /org/freedesktop/secrets/collection/login
+
+== 1. round trip through iwr_store::SecretStore
+running 1 test
+test isolated_round_trip ... backend: Secret Service store, https://crates.io/crates/zbus-secret-service-keyring-store
+anthropic: get/set/replace/delete ok
+deepl: get/set/replace/delete ok
+openai-compatible: get/set/replace/delete ok
+anthropic: left set for the secret-tool cross-check
+ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.02s
+
+== 2. an independent client (secret-tool) sees the item iwr-store wrote
+secret-tool lookup anthropic: matches the probe value
+[/4]
+label = iwannaread API key (anthropic)
+attribute.service = iwannaread
+attribute.username = anthropic
+
+== 3. iwr-store reads an item secret-tool wrote
+running 1 test
+test isolated_reads_secret_tool_item ... deepl: value written by secret-tool read back ok
+ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+== 4. the scratch keyring file holds both items, encrypted
+total 8
+-rw------- 1 user users 671 Oct  8 22:56 login.keyring
+-rw------- 1 user users 207 Oct  8 22:56 user.keystore
+the probe value is stored twice (anthropic, deepl) and appears nowhere in plaintext under /tmp/claude-1000/iwr-keyring171/data/keyrings
+
+== 5. cleanup through iwr-store
+running 1 test
+test isolated_cleanup ... cleanup: no iwannaread items left
+ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+secret-tool search after cleanup: 0 items
+
+== 6. no Secret Service: a clean error
+running 1 test
+test isolated_no_secret_service ... no daemon: the OS keyring is not available: Platform failure: zbus error: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.secrets was not provided by any .service files (after 1.235093ms)
+ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+== 7. host untouched
+real keyring directory unchanged (names, sizes, mtimes):
+~/.local/share/keyrings 4096 2026-10-07 16:11:51.5461567930
+~/.local/share/keyrings/user.keystore 207 2026-09-15 07:59:57.0281121790
+~/.local/share/keyrings/v1 4096 2026-10-08 17:08:44.0514804810
+journal --user from 5 min before the start: readable, 5653 entries from all processes, 0 mention gnome-keyring or this run
+journal --system: not readable by this user (not checked)
+gnome-keyring's own output (stderr; syslog was hidden by bwrap):
+  | GNOME_KEYRING_CONTROL=/tmp/claude-1000/iwr-rt171/keyring
+
+== PASS: all isolated keyring checks

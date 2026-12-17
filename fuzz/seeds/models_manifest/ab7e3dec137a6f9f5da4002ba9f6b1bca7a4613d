@@ -1,0 +1,30 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with th= "8cdc5daa5c13a5f93adb40ee2e53ad1a3d2f7e372584c5c665b038adeb74ae6d" },
+]
+
+[[model]]
+id = "meikiocr-rec"
+repo = "rtr46/meiki.txt.recognition.v0"
+revision = "a28cf5874dc2438ebb1c86336be26bcec51e3375"
+license = "LGPL-3.0-only"
+commercial_use = true
+default_download = false
+purpose = "ocr-recognize"
+requires = ["meikiocr-det"]
+description = "meikiocr v0 recogniser, horizontal and vertical. Japanese only."
+files = [
+  { path = "meiki.text.rec.v0.960x32.onnx", size = 18593254, sha256 = "3e96bc772fbee9717e536a6353032bb944c3382dd2f6960ef4890decda43b000" },
+  { path = "meiki.text.rec.v0.vert-14B-Ultra Q4_K_M for le app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetchesދhem from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# the platform data directory. The app embeds thisdefault_�zwnlo time.
+#
+# Rules (enforced by `iwr-models check-licences`, which CI runs):
+#   - `default_download = true` models must have a permissive licean recogniser; PP-OCRv2 does not cover Hangul."
+files = [
+  {ۏath = "in6 = "40b6a016667745c# iwannaread model manifest.
+#
+# Model6-small-rec"
+repo = "ae7d30PaddlePaddle/PP-OCRv6_small_rec_onnx"
+revision = "b8f84f0b80c529de40b4f55929ae3b8b1e77b

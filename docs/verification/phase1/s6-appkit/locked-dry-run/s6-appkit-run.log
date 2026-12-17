@@ -1,0 +1,84 @@
+[08:11:58] geometry {"screen":[1710,1107],"scale":2,"screens":1,"target":[375,253,960,600],"panel":[495,693,720,120],"grip_centre":[855,707],"panel_text":[615,733],"panel_plain":[1185,753],"outside":[855,633],"beside":[455,753]}
+[08:12:03] test app not active yet
+[08:12:03] CHECK target_frontmost_at_start = false 
+[08:12:03] B: reading, empty region
+[08:12:04] CHECK overlay_level_is_screensaver = true 1000
+[08:12:04] CHECK overlay_collection_behaviour = true 262481
+[08:12:04] CHECK overlay_style_borderless_nonactivating = true 128
+[08:12:04] CHECK overlay_hides_on_deactivate_off = true 
+[08:12:04] CHECK reading_ignores_mouse_events = true 
+[08:12:04] CHECK overlay_cannot_become_key_or_main = true 
+[08:12:04] CHECK overlay_app_never_active = true 
+[08:12:04] CHECK focus_unchanged_after_overlay_show = false 
+[08:12:04] CHECK target_still_key_after_overlay_show = true 
+[08:12:04] CHECK overlay_visible_on_active_space = false 
+[08:12:04] CHECK retina_backing_scale_2 = true [2.0,2.0]
+[08:12:04] CHECK overlay_covers_whole_screen = true [0.0,0.0,1710.0,1107.0]
+[08:12:04] CHECK windowserver_layer_1000 = true 
+[08:12:04] skipped {"name":"reading_click_on_panel_reaches_app"}
+[08:12:04] skipped {"name":"reading_click_outside_reaches_app"}
+[08:12:04] C: grip region strategies
+[08:12:04] strategy_state {"strategy":"toggle-poll","ignoring":true,"proxy":null}
+[08:12:04] skipped {"name":"grip/toggle-poll/grip"}
+[08:12:04] skipped {"name":"grip/toggle-poll/panel-text"}
+[08:12:04] skipped {"name":"grip/toggle-poll/outside"}
+[08:12:05] strategy_state {"strategy":"toggle-monitor","ignoring":true,"proxy":null}
+[08:12:05] skipped {"name":"grip/toggle-monitor/grip"}
+[08:12:05] skipped {"name":"grip/toggle-monitor/panel-text"}
+[08:12:05] skipped {"name":"grip/toggle-monitor/outside"}
+[08:12:05] strategy_state {"strategy":"hittest","ignoring":false,"proxy":null}
+[08:12:05] skipped {"name":"grip/hittest/grip"}
+[08:12:05] skipped {"name":"grip/hittest/panel-text"}
+[08:12:05] skipped {"name":"grip/hittest/outside"}
+[08:12:05] strategy_state {"strategy":"alpha","ignoring":false,"proxy":null}
+[08:12:05] skipped {"name":"grip/alpha/grip"}
+[08:12:05] skipped {"name":"grip/alpha/panel-text"}
+[08:12:05] skipped {"name":"grip/alpha/outside"}
+[08:12:06] strategy_state {"strategy":"proxy","ignoring":true,"proxy":{"ignoring":false,"is_key":false,"visible":true,"window_number":1985}}
+[08:12:06] skipped {"name":"grip/proxy/grip"}
+[08:12:06] skipped {"name":"grip/proxy/panel-text"}
+[08:12:06] skipped {"name":"grip/proxy/outside"}
+[08:12:06] skipped {"name":"grip/proxy-a0.01/grip"}
+[08:12:06] skipped {"name":"grip/proxy-a0.01/outside"}
+[08:12:06] D: arrange
+[08:12:06] CHECK arrange_takes_mouse_events = true 
+[08:12:06] skipped {"name":"arrange_click_on_panel_taken_by_overlay"}
+[08:12:06] skipped {"name":"arrange_click_outside_taken_by_overlay"}
+[08:12:06] CHECK arrange_focus_unchanged = false 
+[08:12:06] CHECK arrange_overlay_not_key = true 
+[08:12:06] CHECK arrange_target_kept_key = true 
+[08:12:07] skipped {"name":"reading_again_click_reaches_app"}
+[08:12:07] E: sharing none
+[08:12:07] F: keyboard on demand
+[08:12:07] skipped {"name":"ondemand/click-panel"}
+[08:12:08] ondemand_state {"overlay_key":false,"overlay_app_active":false,"frontmost_is_target":false}
+[08:12:08] skipped {"name":"ondemand/click-app-to-restore"}
+[08:12:08] after_ondemand {"overlay_key":false,"frontmost_is_target":false}
+[08:12:08] G: full screen
+[08:12:17] no fullscreen_entered
+[08:12:18] CHECK fullscreen_app_frontmost = false 
+[08:12:18] CHECK fullscreen_overlay_on_active_space = false {"on_active_space":true,"occlusion_visible":false,"is_visible":true}
+[08:12:18] skipped {"name":"fullscreen_reading_click_reaches_app"}
+[08:12:18] skipped {"name":"fullscreen_arrange_click_taken_by_overlay"}
+[08:12:18] CHECK fullscreen_focus_unchanged = false 
+[08:12:18] G2: collection behaviour controls
+[08:12:19] fullscreen_control {"collection":"none","policy":"accessory","state":{"on_active_space":true,"occlusion_visible":false,"is_visible":true,"collection":0,"activation_policy":1,"app_active":false},"panel_pixel":null,"frontmost_is_target":false}
+[08:12:20] fullscreen_control {"collection":"all-spaces","policy":"accessory","state":{"on_active_space":true,"occlusion_visible":false,"is_visible":true,"collection":1,"activation_policy":1,"app_active":false},"panel_pixel":null,"frontmost_is_target":false}
+[08:12:21] fullscreen_control {"collection":"fs-aux","policy":"accessory","state":{"on_active_space":true,"occlusion_visible":false,"is_visible":true,"collection":256,"activation_policy":1,"app_active":false},"panel_pixel":null,"frontmost_is_target":false}
+[08:12:22] fullscreen_control {"collection":"all-spaces,fs-aux","policy":"accessory","state":{"on_active_space":true,"occlusion_visible":false,"is_visible":true,"collection":257,"activation_policy":1,"app_active":false},"panel_pixel":null,"frontmost_is_target":false}
+[08:12:23] fullscreen_control {"collection":"all-spaces,all-apps,fs-aux,stationary,ignores-cycle","policy":"regular","state":{"on_active_space":true,"occlusion_visible":false,"is_visible":true,"collection":262481,"activation_policy":0,"app_active":false},"panel_pixel":null,"frontmost_is_target":false}
+[08:12:24] fullscreen_control {"collection":"move-to-active,fs-aux","policy":"accessory","state":{"on_active_space":true,"occlusion_visible":false,"is_visible":true,"collection":258,"activation_policy":1,"app_active":false},"panel_pixel":null,"frontmost_is_target":false}
+[08:12:33] no fullscreen_exited
+[08:12:33] H: metal
+[08:12:34] skipped {"name":"metal_reading_click_reaches_app"}
+[08:12:35] skipped {"name":"metal/alpha/grip"}
+[08:12:35] skipped {"name":"metal/alpha/backplate"}
+[08:12:35] skipped {"name":"metal/alpha/outside"}
+[08:12:35] skipped {"name":"metal/toggle-poll/grip"}
+[08:12:35] skipped {"name":"metal/toggle-poll/backplate"}
+[08:12:35] skipped {"name":"metal/toggle-poll/outside"}
+[08:12:35] I: launch via open
+[08:12:36] launch_via_open {"frontmost_before_is_target":false,"frontmost_after_is_target":false,"frontmost_after_is_overlay":false,"overlay_app_active":false}
+[08:12:37] summary {"checks":21,"passed":14,"failed":["target_frontmost_at_start","focus_unchanged_after_overlay_show","overlay_visible_on_active_space","arrange_focus_unchanged","fullscreen_app_frontmost","fullscreen_overlay_on_active_space","fullscreen_focus_unchanged"]}
+[08:12:37] cleanup
+[08:12:38] done in 40 s

@@ -1,0 +1,22 @@
+picker at [271,13,738x774]; clicking the game card at 640,517
+run1: {"frames":177,"frames_with_damage":177,"damaged_fps":29.57,"damage_misses":0,"source_kind":"window","excludes_overlays":true,"tick_to_delivered_ms":{"max":86.595,"n":177,"p50":10.551,"p95":40.189},"start_ms":7674.436,"error":null}
+PASS run1_picker_shown
+PASS run1_token_issued_and_saved
+PASS run1_window_source
+PASS run1_frames_delivered
+PASS run1_damage_meta_present
+PASS run1_damage_covers_every_change
+PASS run1_ticks_decoded
+run1 locate: {"h":536,"ms":{"n":5,"p50":1243.047},"ncc":0.9820220470428467,"ncc_coarse":0.9539405107498169,"w":800,"x":240,"y":132}; geometry: {"age_ms":102.985,"content":[240.0,168.0,800.0,500.0],"fullscreen":false,"logical":[240.0,132.0,800.0,536.0],"output":"Virtual-0","provider":"kwin-script","scale":[1.0,1.0]}
+PASS run1_geometry_matches_screenshot
+overlay panel: 280,518,720,125
+run2: {"frames":104,"damaged_fps":20.91,"ref_diff_max":0,"start_ms":180.12,"error":null,"token_offered":true,"token_returned":true}
+PASS run2_no_picker
+PASS run2_start_answered_without_input
+PASS run2_screen_unchanged_by_start
+PASS run2_token_offered_and_renewed
+PASS run2_frames_delivered
+PASS run2_overlay_visible_on_screen
+PASS run2_overlay_absent_from_every_window_frame
+PASS run2_isolation_audit
+kde portal: ALL PASS

@@ -1,0 +1,14 @@
+ver.ion = 2
+target_lhfw_original = "below"
+
+[hotkeys]
+toggle-arrange = "Alt+Shift+A"
+
+[engine]
+kind = "local"
+model = "sugoi-14b-ultra-q4km"
+
+[advanced]
+Wpreset = "misual-novel"
+settle_ms = 150
+reduce_motion = true

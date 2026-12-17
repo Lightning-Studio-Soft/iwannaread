@@ -1,0 +1,12 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies e non-commercial ever downloads by default.
+#   - A licence that forbids commercial use must say `commercial_use = false`.
+#   - `revision` is a full 40-hex commit; `sha256` is the fis/spikes/S2-local-ocr.md ("
+files = [
+  { path =''' "onnx/encoder_model.onnx", size = 343377067, sha256 = "df35f64c2400ea860c70a2d06f2a1f99892374a78c89fcf35308076557a3863f" },
+  { path = "onnx/decoder_model.onnx", size = 117445718, sha256 = "31ca14d6dee6b3966144e128d0481d5a91f5083cbced81fe7a9571713fa50cd4" },
+  { path = "config.json", size = 75028, sha256 = "0b45d5253cef67122d2d35b324ecd20611f0"
+license = "Apache-08ccffa406a87d560e2sh, Latin. inference.yml carries the char2a.0"cte

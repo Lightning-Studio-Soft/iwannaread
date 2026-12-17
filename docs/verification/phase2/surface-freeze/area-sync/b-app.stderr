@@ -1,0 +1,5 @@
+[2m2026-12-03T00:05:59.042142Z[0m [32m INFO[0m [2miwannaread[0m[2m:[0m graphics [3mgpu[0m[2m=[0m{"nvidia":false,"overlay_backend":"default","user_backend":null}
+[2m2026-12-03T00:05:59.069333Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m OCR device [3mreport[0m[2m=[0m{"gpu":false,"why":"this ONNX Runtime has no WebGPU provider"}
+[2m2026-12-03T00:05:59.125298Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/tmp/claude-1000/iwr-rt273/iwannaread.sock
+[2m2026-12-03T00:05:59.510050Z[0m [33m WARN[0m [2mwgpu_hal::gles::egl[0m[2m:[0m Re-initializing Gles context due to Wayland window
+[2m2026-12-03T00:06:16.805234Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m mouse hasn't entered.

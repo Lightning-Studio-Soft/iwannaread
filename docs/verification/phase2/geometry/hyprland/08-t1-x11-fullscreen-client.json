@@ -1,0 +1,43 @@
+{
+  "address": "0x5555576702b0",
+  "mapped": true,
+  "hidden": false,
+  "visible": true,
+  "acceptsInput": true,
+  "at": [
+    0,
+    0
+  ],
+  "size": [
+    800,
+    1280
+  ],
+  "workspace": {
+    "id": 1,
+    "name": "1"
+  },
+  "floating": true,
+  "monitor": 0,
+  "class": "iwr-game",
+  "title": "iwr-game-x11",
+  "initialClass": "iwr-game",
+  "initialTitle": "iwr-game-x11",
+  "pid": 105964,
+  "xwayland": true,
+  "pinned": false,
+  "pinFullscreened": false,
+  "fullscreen": 2,
+  "fullscreenClient": 2,
+  "fullscreenHandler": "default",
+  "allowedOverFullscreen": true,
+  "grouped": [],
+  "tags": [],
+  "swallowing": "0x0",
+  "focusHistoryID": 0,
+  "inhibitingIdle": false,
+  "xdgTag": "",
+  "xdgDescription": "",
+  "contentType": "none",
+  "tearingHint": false,
+  "stableId": "18000003"
+}

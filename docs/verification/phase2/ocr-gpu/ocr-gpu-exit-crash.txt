@@ -1,0 +1,31 @@
+# frame_bench --gpu against the WebGPU wheel's ONNX Runtime, Vulkan hidden
+# (VK_DRIVER_FILES=/nonexistent/icd.json): OCR fell back to the CPU, then the
+# process died at exit (status 139). Backtrace from gdb -batch:
+Thread 1 "frame_bench" received signal SIGSEGV, Segmentation fault.
+0x0000000000000000 in ?? ()
+#0  0x0000000000000000 in ?? ()
+#1  0x00007ffff64ec2e6 in ?? () from /home/user/dev/iwannaread/.cache/webgpu-ort/lib/libonnxruntime.so.1
+#2  0x00007ffff5ca50a4 in __pthread_once_slow.isra.0 () from /nix/store/h4wfwic161kxrr74jlzla5lsm28hgary-glibc-2.44-25/lib/libc.so.6
+#3  0x00007ffff5ca5121 in pthread_once@GLIBC_2.2.5 () from /nix/store/h4wfwic161kxrr74jlzla5lsm28hgary-glibc-2.44-25/lib/libc.so.6
+#4  0x00007ffff7074e86 in ?? () from /home/user/dev/iwannaread/.cache/webgpu-ort/lib/libonnxruntime.so.1
+#5  0x00007ffff7075707 in ?? () from /home/user/dev/iwannaread/.cache/webgpu-ort/lib/libonnxruntime.so.1
+#6  0x00007ffff64f0343 in ?? () from /home/user/dev/iwannaread/.cache/webgpu-ort/lib/libonnxruntime.so.1
+#7  0x00007ffff63fefbf in ?? () from /home/user/dev/iwannaread/.cache/webgpu-ort/lib/libonnxruntime.so.1
+#8  0x000055555580394c in <ort::environment::Environment as core::ops::drop::Drop>::drop ()
+#9  0x00005555557fce05 in <alloc::sync::Arc<ort::environment::Environment>>::drop_slow ()
+#10 0x0000555555803852 in ort::environment::release_env_on_exit ()
+#11 0x00007ffff7fc2022 in _dl_call_fini () from /nix/store/h4wfwic161kxrr74jlzla5lsm28hgary-glibc-2.44-25/lib/ld-linux-x86-64.so.2
+#12 0x00007ffff7fc62ee in _dl_fini () from /nix/store/h4wfwic161kxrr74jlzla5lsm28hgary-glibc-2.44-25/lib/ld-linux-x86-64.so.2
+#13 0x00007ffff5c454af in __run_exit_handlers () from /nix/store/h4wfwic161kxrr74jlzla5lsm28hgary-glibc-2.44-25/lib/libc.so.6
+#14 0x00007ffff5c4558e in exit () from /nix/store/h4wfwic161kxrr74jlzla5lsm28hgary-glibc-2.44-25/lib/libc.so.6
+#15 0x00007ffff5c2b398 in __libc_start_call_main () from /nix/store/h4wfwic161kxrr74jlzla5lsm28hgary-glibc-2.44-25/lib/libc.so.6
+#16 0x00007ffff5c2b4a8 in __libc_start_main_impl () from /nix/store/h4wfwic161kxrr74jlzla5lsm28hgary-glibc-2.44-25/lib/libc.so.6
+#17 0x0000555555694e85 in _start ()
+  Id   Target Id                                         Frame 
+* 1    Thread 0x7ffff7f74100 (LWP 3662146) "frame_bench" 0x0000000000000000 in ?? ()
+
+# no libvulkan at all (novk) and no Vulkan driver (noicd): the summaries; both exited 139
+novk: {"detect_ms_median":182.325872,"frames":5,"gpu":true,"load_ms":123.119809,"loadavg":"15.04 31.05 38.77 26/7831 3661121","passes":1,"recognize_ms_median":216.745516,"threads":4,"total_ms_median":401.354682,"warmup_ms":414.82318200000003}
+noicd: {"detect_ms_median":168.283655,"frames":3,"gpu":true,"load_ms":83.062502,"loadavg":"14.24 29.33 37.95 16/7876 3661908","passes":1,"recognize_ms_median":212.669683,"threads":4,"total_ms_median":390.299044,"warmup_ms":515.8277810000001}
+# the same with a Vulkan GPU (vk5): exited 0
+vk5: {"detect_ms_median":135.344152,"frames":5,"gpu":true,"load_ms":197.68814400000002,"loadavg":"14.84 30.22 38.37 6/7853 3661482","passes":1,"recognize_ms_median":117.04766,"threads":4,"total_ms_median":259.187933,"warmup_ms":350.484914}

@@ -1,0 +1,13 @@
+models dir: /home/user/dev/iwannaread-wt/local-ai/.cache/sessions/e2e-packaging-kde-317/home/.var/app/<old-app-id>/data/iwannaread/models
+  ppocrv6-tiny-det/inference.onnx: ok (1780590 bytes, sha256 193bab7a04fca699)
+  ppocrv6-tiny-det/inference.yml: ok (883 bytes, sha256 3ac018be6f97499a)
+ppocrv6-tiny-det: installed
+  ppocrv6-small-rec/inference.onnx: ok (21159378 bytes, sha256 5435fd747c9e0efe)
+  ppocrv6-small-rec/inference.yml: ok (150579 bytes, sha256 ab078671bb49f062)
+ppocrv6-small-rec: installed
+  opus-mt-ja-en/config.json: ok (1376 bytes, sha256 d35476f1d3858883)
+  opus-mt-ja-en/vocab.json: ok (1622775 bytes, sha256 a1667b43d021e09c)
+  opus-mt-ja-en/source.spm: ok (781853 bytes, sha256 d0b5c3b10b5959f0)
+  opus-mt-ja-en/onnx/encoder_model_quantized.onnx: ok (50705822 bytes, sha256 345262b16bcdda14)
+  opus-mt-ja-en/onnx/decoder_model_merged_quantized.onnx: ok (58001744 bytes, sha256 b304d0014e4e1575)
+opus-mt-ja-en: installed

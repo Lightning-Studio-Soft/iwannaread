@@ -1,0 +1,22 @@
+[workspace]
+
+[package]
+name = "synth-ocr"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "Synthetic labelled OCR crops resembling visual-novel and game dialogue boxes"
+publish = false
+
+[dependencies]
+anyhow = "1.0"
+clap = { version = "4.6", features = ["derive"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+rustybuzz = "0.20"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.11"
+tiny-skia = "0.12"
+
+[profile.release]
+debug = 1

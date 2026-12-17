@@ -1,0 +1,67 @@
+{
+  "tag": "03-ipc-wl-cosmic",
+  "compositor": "cosmic",
+  "source": "ipc-wl",
+  "note": "",
+  "geometry": {
+    "source": "zcosmic_toplevel_handle_v1.geometry (includes SSD title bar) + content size from ext-image-copy-capture",
+    "event": {
+      "source": "cosmic-toplevel-info",
+      "why": "snapshot",
+      "t_ms": 165,
+      "app_id": "iwr-game",
+      "title": "iwr-game",
+      "output": "WINIT-0",
+      "local": [
+        240,
+        100,
+        800,
+        536
+      ],
+      "x": 240,
+      "y": 100,
+      "w": 800,
+      "h": 536
+    },
+    "capture_size": [
+      800,
+      500
+    ],
+    "ssd_top": 36,
+    "x": 240,
+    "y": 136
+  },
+  "probe_rect": [
+    280,
+    476,
+    720,
+    120
+  ],
+  "check": {
+    "image": "/home/user/dev/iwannaread/.cache/s5-all/cosmic/s5-ipc-wl/03-ipc-wl-cosmic.png",
+    "rect": [
+      280,
+      476,
+      720,
+      120
+    ],
+    "ring_pixels": 3344,
+    "ring_magenta": 3344,
+    "yellow_pixels": 0,
+    "first_yellow": null,
+    "inside": [
+      26,
+      42,
+      108
+    ],
+    "inside_is_navy": true,
+    "outside": [
+      34,
+      110,
+      84
+    ],
+    "outside_ok": true,
+    "pass": true
+  },
+  "pass": true
+}

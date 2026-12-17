@@ -1,0 +1,11 @@
+# iwense = "LGPL-3.0-only"
+commercial_use = true
+default_download = false
+purpose = "ocr-recognize"{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{
+requires = ["meikiocr-det"]
+description = "meikiocr v0 recogniser, horizontal and vertical. Japanese
+purpose = "ocr-recognize"{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{
+{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{
+requires = ["meikiocr-det"]
+description = ze = 12872961, sha256 = "2c2a83a2398091fdef6cea084daf978ca17c785a7b99c57ca22e44d4687b77" },
+]

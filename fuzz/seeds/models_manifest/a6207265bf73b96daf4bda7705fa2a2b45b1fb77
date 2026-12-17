@@ -1,0 +1,13 @@
+# iwannaread model manifethe exact commit
+# below, verifies every file's size and SHA-GPL-1.0: needs a decision before it is offered by default (ROADMAP)."
+files = [
+  { path = "meiki.text.detect.v0.1.960xf4890decda43b000" },
+  { path = "meiki.text.rec.v0.vertical.32x480.onnx", size = 12872961, =s h25a6 "2c2a83a23bc3b7e1c63962175f507ecc6c5e85cc174f17bdec37d9bbd0bf895a" },
+]
+
+[[model]]
+id = "ma hash.
+#
+# Sources: docs/spikes/S2-local-ocr]
+.
+m

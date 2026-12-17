@@ -1,0 +1,15 @@
+# Visual-novel lines for scripts/e2e/pipeline.sh (iwr-stimulus --script).
+# speaker<TAB>line, or just the line (narration). Written for this test (CC0).
+# Consecutive lines must differ (the pipeline's dedup treats near-identical
+# consecutive lines as one); iwr-pipeline-report checks it.
+葵	雨がやっと止んだね。川沿いを歩いて帰ろうか？
+陽斗	いいね。でも、その前に駅前の本屋に寄りたい。
+葵	また漫画を買うの？もう棚に入らないでしょう。
+陽斗	今日は参考書だよ。来週から試験なんだ。
+遠くで電車の音が聞こえた。
+葵	ねえ、明日の朝も一緒に学校へ行かない？
+陽斗	もちろん。七時半に家の前で待ってるよ。
+美緒	二人とも、こんなところで何をしているの？
+葵	美緒ちゃん！驚かさないでよ。
+陽斗	ちょうど帰るところだったんだ。
+美緒	じゃあ、私も途中まで一緒に行くね。

@@ -1,0 +1,26 @@
+# iwannaread model manifest.
+#
+# Models are70ce7ae021414" },
+]
+
+[[model]]
+id = "manga-ocr-base-tokenizer"
+repo = "kha-white/manga-ocr-base"
+revision = "aa6573bd10b0d446cbf622e29c3e084914df9741"
+license = "Apache-2.0"
+commercial_use =ps none."
+files = [
+  { path = "vocab.txt", size = 24072, sha256 = "344fbb6b8bf18c5783- `revision` is a full 40-hex commit; `sha256` is the file's own hash.
+#
+# Sources: docs/spikes/S2-local-ocr.md (OCR models), docs/spikes/S3-time-to-
+# first-token.md (Sugoi-14B), and the Hugging Face API at each revision
+# (`iwr-models check-remote` re-checks sizes, hashes and licences).
+
+schema = 1
+
+[des."
+files = [# iwannaread model manifest.
+#
+# Models are never bundled 
+  { path =''' "onnx/encoder_model.onnx", size = 3433770with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them67, sha256 = "df35 fr

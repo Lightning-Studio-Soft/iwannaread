@@ -1,0 +1,28 @@
+[2m2026-10-18T20:30:17.805846Z[0m [32m INFO[0m [2miwannaread[0m[2m:[0m graphics [3mgpu[0m[2m=[0m{"nvidia":false,"overlay_backend":"default","user_backend":null}
+[2m2026-10-18T20:30:17.829958Z[0m [32m INFO[0m [2miwannaread::shell[0m[2m:[0m no tray on this desktop [3me[0m[2m=[0mtray item could not start: failed to register to the StatusNotifierWatcher: org.freedesktop.DBus.Error.ServiceUnknown: The name org.kde.StatusNotifierWatcher was not provided by any .service files
+[2m2026-10-18T20:30:17.831193Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/tmp/claude-1000/iwr-rt121/iwannaread.sock
+[2m2026-10-18T20:30:17.837033Z[0m [32m INFO[0m [2miwannaread::shell[0m[2m:[0m hotkeys [3mprovider[0m[2m=[0m"cli-verbs" [3mreason[0m[2m=[0mhotkey provider unavailable: no org.freedesktop.portal.Desktop: The name org.freedesktop.portal.Desktop was not provided by any .service files; bind `iwannaread ctl <verb>` in the compositor instead
+[2m2026-10-18T20:30:17.837068Z[0m [32m INFO[0m [2miwannaread::shell[0m[2m:[0m hotkey [3mid[0m[2m=[0msnapshot [3mhow[0m[2m=[0miwannaread ctl snapshot
+[2m2026-10-18T20:30:17.837082Z[0m [32m INFO[0m [2miwannaread::shell[0m[2m:[0m hotkey [3mid[0m[2m=[0mtoggle-arrange [3mhow[0m[2m=[0miwannaread ctl toggle-arrange
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+MESA-EGL: warning: failed to get driver name for fd -1
+[2m2026-10-18T20:30:18.435302Z[0m [33m WARN[0m [2mwgpu_hal::gles::egl[0m[2m:[0m Re-initializing Gles context due to Wayland window
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+MESA-EGL: warning: failed to get driver name for fd -1
+[2m2026-10-18T20:30:18.665403Z[0m [31mERROR[0m [2mwgpu_hal::vulkan::swapchain::native[0m[2m:[0m get_physical_device_surface_capabilities: ERROR_SURFACE_LOST_KHR
+[2m2026-10-18T20:30:19.217007Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-18T20:30:19.517090Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-18T20:30:32.124194Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-18T20:30:32.124336Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-18T20:30:33.725804Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-18T20:30:37.521568Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-18T20:30:48.597101Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m mouse hasn't entered.
+[2m2026-10-18T20:31:05.932763Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-18T20:31:05.972629Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-18T20:31:09.414686Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m mouse hasn't entered.
+[2m2026-10-18T20:31:09.986937Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-18T20:31:10.004088Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-18T20:31:38.950155Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-18T20:31:38.970163Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur

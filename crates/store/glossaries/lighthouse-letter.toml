@@ -1,0 +1,31 @@
+# Names and terms for 「灯台守の手紙」 ("The Lighthouse Keeper's Letter"), the
+# short visual novel written for this project's tests and demos
+# (tools/minigames, `iwr-novel`). Written for this project; this file is CC0.
+#
+# `also_a_word = true` marks a name that is also an ordinary word (湊
+# "harbour", 灯 "light"): it is replaced only where it stands alone (a name
+# box), never inside a sentence.
+
+name = "The Lighthouse Keeper's Letter"
+
+[[term]]
+jp = "湊"
+en = "Minato"
+note = "a character in the story (Akari calls him Minato-kun); male"
+also_a_word = true
+
+[[term]]
+jp = "灯"
+en = "Akari"
+note = "a character in the story"
+also_a_word = true
+
+[[term]]
+jp = "源三"
+en = "Genzo"
+note = "a character in the story"
+
+[[term]]
+jp = "灯台守"
+en = "lighthouse keeper"
+note = "the keeper of the lighthouse, as the letter is addressed"

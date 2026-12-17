@@ -1,0 +1,50 @@
+[
+  {
+    "generation": 1,
+    "source": "雨がやっと止んだね。川沿いを歩いて帰ろうか？",
+    "translation": "It's finally stopped raining. Shall we walk along the river?",
+    "translator": "opus-mt"
+  },
+  {
+    "generation": 2,
+    "source": "いいね。でも、その前に駅前の本屋に寄りたい。",
+    "translation": "Nice, but I want to stop at the bookstore in front of the station before that.",
+    "translator": "opus-mt"
+  },
+  {
+    "generation": 3,
+    "source": "また漫画を買うの？もう棚に入らないでしょう。",
+    "translation": "Are you buying comic books again? You won't be on the shelf again.",
+    "translator": "opus-mt"
+  },
+  {
+    "generation": 4,
+    "source": "今日は参考書だよ。来週から試験なんだ。",
+    "translation": "It's a reference book today. It's next week's exams.",
+    "translator": "opus-mt"
+  },
+  {
+    "generation": 5,
+    "source": "今日は参考書だよ。来週から試験なんだ。",
+    "translation": "It's a reference book today. It's next week's exams.",
+    "translator": "opus-mt"
+  },
+  {
+    "generation": 4294967297,
+    "source": "今日は参考書だよ。来週から試験なんだ。",
+    "translation": "Sunayuki \"It's a reference book today. I'll be preparing for exams next week.\"",
+    "translator": "model"
+  },
+  {
+    "generation": 4294967298,
+    "source": "遠くで電車の音が聞こえた。",
+    "translation": "Far away, the train's sound was heard.",
+    "translator": "model"
+  },
+  {
+    "generation": 4294967299,
+    "source": "ねえ、明日の朝も一緒に学校へ行かない？",
+    "translation": "Kiyoko \"Hey, I won't go to school tomorrow.\"",
+    "translator": "model"
+  }
+]

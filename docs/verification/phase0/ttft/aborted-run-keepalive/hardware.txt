@@ -1,0 +1,105 @@
+# captured 2026-10-08T18:15:37-04:00
+## kernel
+Linux 7.2.9 #1-NixOS SMP PREEMPT_DYNAMIC Sat Oct  3 10:43:16 UTC 2026 x86_64
+## cpu
+CPU(s):                                  32
+Model name:                              AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+Thread(s) per core:                      2
+Core(s) per socket:                      16
+CPU(s) scaling MHz:                      67%
+## memory
+               total        used        free      shared  buff/cache   available
+Mem:           125Gi        78Gi        24Gi       3.0Gi        31Gi        46Gi
+Swap:          153Gi       956Mi       152Gi
+## nixpkgs
+github:NixOS/nixpkgs/e7439b6b14ad3cc35d05608ebca9bce01a25f5f8
+## llama.cpp
+version: 0.6.0 (build 11429, commit d812350)
+built with GNU 16.2.0 for Linux x86_64
+## llama.cpp devices
+Available devices:
+  Vulkan0: AMD Radeon 8060S Graphics (RADV STRIX_HALO) (64556 MiB, 17212 MiB free)
+## vulkaninfo --summary
+WARNING: [Loader Message] Code 0 : terminator_CreateInstance: Received return code -9 from call to vkCreateInstance in ICD /nix/store/z5wmfi7agarwjlqb456f2z2r4vsmjad4-mesa-26.2.4/lib/libvulkan_dzn.so. Skipping this driver.
+WARNING: [Loader Message] Code 0 : ICD for selected physical device does not export vkGetPhysicalDeviceDisplayPropertiesKHR!
+WARNING: [Loader Message] Code 0 : ICD for selected physical device does not export vkGetPhysicalDeviceDisplayPlanePropertiesKHR!
+WARNING: [Loader Message] Code 0 : ICD for selected physical device does not export vkGetPhysicalDeviceDisplayPropertiesKHR!
+==========
+VULKANINFO
+==========
+
+Vulkan Instance Version: 1.4.350
+
+
+Instance Extensions: count = 26
+-------------------------------
+VK_EXT_acquire_drm_display             : extension revision 1
+VK_EXT_acquire_xlib_display            : extension revision 1
+VK_EXT_debug_report                    : extension revision 10
+VK_EXT_debug_utils                     : extension revision 2
+VK_EXT_direct_mode_display             : extension revision 1
+VK_EXT_display_surface_counter         : extension revision 1
+VK_EXT_headless_surface                : extension revision 1
+VK_EXT_layer_settings                  : extension revision 2
+VK_EXT_surface_maintenance1            : extension revision 1
+VK_EXT_swapchain_colorspace            : extension revision 5
+VK_KHR_device_group_creation           : extension revision 1
+VK_KHR_display                         : extension revision 23
+VK_KHR_external_fence_capabilities     : extension revision 1
+VK_KHR_external_memory_capabilities    : extension revision 1
+VK_KHR_external_semaphore_capabilities : extension revision 1
+VK_KHR_get_display_properties2         : extension revision 1
+VK_KHR_get_physical_device_properties2 : extension revision 2
+VK_KHR_get_surface_capabilities2       : extension revision 1
+VK_KHR_portability_enumeration         : extension revision 1
+VK_KHR_surface                         : extension revision 25
+VK_KHR_surface_maintenance1            : extension revision 1
+VK_KHR_surface_protected_capabilities  : extension revision 1
+VK_KHR_wayland_surface                 : extension revision 6
+VK_KHR_xcb_surface                     : extension revision 6
+VK_KHR_xlib_surface                    : extension revision 6
+VK_LUNARG_direct_driver_loading        : extension revision 1
+
+Instance Layers: count = 6
+--------------------------
+VK_LAYER_INTEL_nullhw           INTEL NULL HW                                                1.1.73   version 1
+VK_LAYER_MESA_anti_lag          Open-source implementation of the VK_AMD_anti_lag extension. 1.4.303  version 1
+VK_LAYER_MESA_device_select     Linux device selection layer                                 1.4.303  version 1
+VK_LAYER_MESA_overlay           Mesa Overlay layer                                           1.4.303  version 1
+VK_LAYER_MESA_screenshot        Mesa Screenshot layer                                        1.4.303  version 1
+VK_LAYER_MESA_vram_report_limit Limit reported VRAM                                          1.4.303  version 1
+
+Devices:
+========
+GPU0:
+	apiVersion         = 1.4.354
+	driverVersion      = 26.2.4
+	vendorID           = 0x1002
+	deviceID           = 0x1586
+	deviceType         = PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU
+	deviceName         = AMD Radeon 8060S Graphics (RADV STRIX_HALO)
+	driverID           = DRIVER_ID_MESA_RADV
+	driverName         = radv
+	driverInfo         = Mesa 26.2.4
+	conformanceVersion = 1.4.5.3
+	deviceUUID         = 00000000-c200-0000-0000-000000000000
+	driverUUID         = 414d442d-4d45-5341-2d44-525600000000
+GPU1:
+	apiVersion         = 1.4.354
+	driverVersion      = 26.2.4
+	vendorID           = 0x10005
+	deviceID           = 0x0000
+	deviceType         = PHYSICAL_DEVICE_TYPE_CPU
+	deviceName         = llvmpipe (LLVM 21.1.8, 256 bits)
+	driverID           = DRIVER_ID_MESA_LLVMPIPE
+	driverName         = llvmpipe
+	driverInfo         = Mesa 26.2.4 (LLVM 21.1.8)
+	conformanceVersion = 1.3.1.1
+	deviceUUID         = 6d657361-3236-2e32-2e34-000000000000
+	driverUUID         = 6c6c766d-7069-7065-5555-494400000000
+## amdgpu sysfs before server start (/sys/class/drm/card1/device)
+gpu_busy_percent=0
+mem_info_vram_total=536870912
+mem_info_gtt_total=67155501056
+mem_info_gtt_used=49144016896
+mem_info_gtt_used_after_load=59877568512

@@ -1,0 +1,8 @@
+#  = true
+purpose = "ocr-detect"
+description = "PP-OCRv3 tiny text detector. With small rec: 00 ms p95 on the S2 4)core proxy."
+files = [
+  { path = "inference.onnx", size = 1780590,"""a256 = "193bab7a04fca699a6c82e6abb5# iwannaread model manifest.
+#
+ocr},
+  { path. =md ( "infereOCRn

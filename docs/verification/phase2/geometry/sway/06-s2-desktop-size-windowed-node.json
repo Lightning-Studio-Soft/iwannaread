@@ -1,0 +1,61 @@
+{
+  "id": 7,
+  "type": "floating_con",
+  "orientation": "none",
+  "percent": 1.074171875,
+  "urgent": false,
+  "marks": [],
+  "focused": true,
+  "layout": "none",
+  "border": "normal",
+  "current_border_width": 2,
+  "rect": {
+    "x": 0,
+    "y": 25,
+    "width": 644,
+    "height": 402
+  },
+  "deco_rect": {
+    "x": 0,
+    "y": 0,
+    "width": 644,
+    "height": 25
+  },
+  "window_rect": {
+    "x": 2,
+    "y": 0,
+    "width": 640,
+    "height": 400
+  },
+  "geometry": {
+    "x": 0,
+    "y": 0,
+    "width": 640,
+    "height": 400
+  },
+  "name": "iwr desktop-size game",
+  "window": null,
+  "nodes": [],
+  "floating_nodes": [],
+  "focus": [],
+  "fullscreen_mode": 0,
+  "sticky": false,
+  "floating": "user_on",
+  "scratchpad_state": "none",
+  "pid": 3169879,
+  "app_id": "",
+  "foreign_toplevel_identifier": "370f347c00542ecc3938536f3bbb4802",
+  "visible": true,
+  "max_render_time": 0,
+  "allow_tearing": false,
+  "shell": "xdg_shell",
+  "inhibit_idle": false,
+  "sandbox_engine": null,
+  "sandbox_app_id": null,
+  "sandbox_instance_id": null,
+  "tag": null,
+  "idle_inhibitors": {
+    "user": "none",
+    "application": "none"
+  }
+}

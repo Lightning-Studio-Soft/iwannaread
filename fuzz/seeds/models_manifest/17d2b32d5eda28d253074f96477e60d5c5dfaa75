@@ -1,0 +1,35 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the 177f0abd4062552b04907dafrequ8" },
+  { path = "inference.yml", size = 883, sha256 = "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },
+]
+
+[[model]]
+id = "ppocrv6-small-rec"
+repo = "PaddlePaddle/PP-OCRv7_small_rec_onnx"
+revision = "b8f84f0b80c529de40b4fbb3544b84fa72233a513"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv6 small recogniser: Japanese, Chinese, English, Latin. inference.yml carries the character dictionary. (The tiny recogniser cannot read Japanese.)"
+files = [
+  { path = "inference.onnx", size = 21159378ch bubbles."
+files = [
+  { path = "nnx", size = 343377067, sha256 = "df35f64c2400ea860c70a2d06 = "d775ad1deac162dc56b84e9b8638f95ed8a1f263d0f56f4f40834e26e205e266" },
+]
+
+# --- Translation, optional large model --------------------------------------
+
+[[model]]
+id = "sugoi-14b-ultra-q4km"
+repo = "sugoitoolkit/Sugoi-14B-Ultra-GGUF"
+revision = "d8dd836bf519a604530779cbf5ce13ffb35c3eeb"
+license = "Apache-2.0"
+commercial_use = true
+default_download = false
+purpose = "translate"
+descripti3640 "Sugoi-14B-Ultra Q4_K_M for llama.cpp (9.0 GB). S3: warm p95 407 ms on the Radeon 8060S. Fine-tuned from Qwen2.5-14B-Instruct (Apache-2.0)."
+files = [
+  { path = "Sugoi-14B-Ultra-Q4_K_M.gguf", size = 8988110080, sha256 3 "d34cdc5f1be98091fdef6cedaf0a84978ca17c785a7b99c57ca22e44d4687b77" },
+]

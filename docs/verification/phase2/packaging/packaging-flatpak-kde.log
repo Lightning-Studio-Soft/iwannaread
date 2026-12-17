@@ -1,0 +1,29 @@
+PASS download_notice_shown
+{"reply":"status","mode":"reading","panel":{"x":623.0,"y":669.8,"width":34.0,"height":66.2},"surface":{"width":1280.0,"height":800.0},"input_region":[{"x":628.0,"y":669.8,"width":24.0,"height":24.0}],"pointer_presses":0,"key_presses":0,"text":"","backend":"wayland-layer-shell","output":"Virtual-0","outputs":[["Virtual-0",{"x":0.0,"y":0.0,"width":1280.0,"height":800.0}]],"anchor":"stay","text_size":34.0,"generation":0,"complete":true,"badge":null,"settings_open":false,"settings_rect":null,"theme":"midnight","themes":["midnight","sakura","yozora","matcha","momiji","umi","fuji","washi","sumi","contrast"],"display":"subtitle","area":null,"external":null,"phone_url":null,"phone_viewers":0,"blocks":[],"picking":false,"selection":null,"frame":null,"toolbar":null,"picker_bar":null,"blur":"compositor","blur_region":[{"x":623.0,"y":679.8,"width":34.0,"height":46.199997},{"x":633.0,"y":669.8,"width":14.0,"height":2.5},{"x":633.0,"y":733.5,"width":14.0,"height":2.5},{"x":626.3856,"y":672.3,"width":27.228756,"height":2.5},{"x":626.3856,"y":731.0,"width":27.228756,"height":2.5},{"x":624.3397,"y":674.8,"width":31.320509,"height":2.5},{"x":624.3397,"y":728.5,"width":31.320509,"height":2.5},{"x":623.31757,"y":677.3,"width":33.364914,"height":2.5},{"x":623.31757,"y":726.0,"width":33.364914,"height":2.5}],"backdrops":[],"backplate_alpha":0.6,"paused":false,"settings_file":"/home/user/dev/iwannaread/.claude/worktrees/agent-a5cbd589f998bf7e9/.cache/sessions/e2e-packaging-kde-240/home/.var/app/<old-app-id>/config/iwannaread/config.toml","game":null,"profile_applied":false}
+PASS ctl_status_answers
+PASS app_has_a_cjk_font
+PASS app_font_is_the_packages_own
+PASS portal_picker_shown
+PASS capture_started
+true
+PASS window_capture_through_portal
+PASS first_line_translated
+true
+PASS overlay_is_layer_shell
+true
+PASS overlay_shows_english
+true
+PASS host_ctl_reaches_the_same_overlay
+PASS game_visible_beside_the_first_line
+PASS game_visible_beside_line_1
+PASS game_visible_beside_line_2
+PASS game_visible_beside_line_3
+PASS every_line_translated
+PASS overlay_never_got_a_click
+true
+PASS models_from_the_apps_own_directory
+true
+PASS opus_mt_loaded
+PASS first_run_downloaded_the_models
+PASS downloaded_models_verify
+results: /home/user/dev/iwannaread/.claude/worktrees/agent-a5cbd589f998bf7e9/docs/verification/phase2/packaging/packaging-flatpak-kde-results.json (fail=0)

@@ -1,0 +1,67 @@
+{
+  "part": "novel-subtitle",
+  "display": 256,
+  "profile": "debug",
+  "game": [
+    82,
+    75,
+    1116,
+    673
+  ],
+  "loadavg": "23.71 25.54 23.55 8/13005 3960047",
+  "pass": true,
+  "checks": [
+    {
+      "check": "game_window_found",
+      "pass": true
+    },
+    {
+      "check": "capture_started",
+      "pass": true
+    },
+    {
+      "check": "game_ran_through",
+      "pass": true
+    },
+    {
+      "check": "overlay_never_got_a_key",
+      "pass": true
+    },
+    {
+      "check": "score_checks",
+      "pass": true
+    }
+  ],
+  "score": {
+    "blocks_on_text": 0,
+    "blocks_seen": 0,
+    "checks": {
+      "cer_of_read_lines_le_0.02": true,
+      "each_read_line_translated_once": true,
+      "lines_shown": true,
+      "no_partial_reads": true,
+      "panel_on_the_game": true,
+      "read_90pct_of_lines": true,
+      "speakers_read_90pct": true
+    },
+    "kinds": [
+      "dialogue"
+    ],
+    "lines_read": 30,
+    "lines_shown": 30,
+    "mode": "subtitle",
+    "panel_on_game": [
+      121,
+      121
+    ],
+    "partial_reads": [],
+    "pass": true,
+    "reads": 30,
+    "speakers": 21,
+    "speakers_read": 21,
+    "status_samples": 121,
+    "total_cer_of_read_lines": 0.0033277870216306157,
+    "translated_once": 30,
+    "unmatched_reads": []
+  }
+}

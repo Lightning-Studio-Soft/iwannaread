@@ -1,0 +1,80 @@
+== nix develop -c cargo build --workspace
+      1 warning: `ort-sys` (build script) generated 1 warning
+      1 warning: variant `Pyke` is never constructed
+rc=0
+== nix develop -c cargo fmt --all -- --check
+rc=0
+== nix develop -c cargo clippy --workspace --all-targets -- -D warnings
+      1 warning: `ort-sys` (build script) generated 1 warning
+      1 warning: variant `Pyke` is never constructed
+rc=0
+== env IWR_REQUIRE_MODELS=1 IWR_MODELS_DIR=/home/user/dev/iwannaread/.cache/models ICED_TEST_BACKEND=tiny-skia nix develop -c cargo test --workspace
+      1 test normalize::tests::table_has_no_duplicate_sources ... ok
+     22 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+      2 test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+      1 test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+      1 test result: ok. 0 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 0.00s
+      1 test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+      1 test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.82s
+      1 test result: ok. 138 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.90s
+      1 test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.93s
+      1 test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.34s
+      1 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+      1 test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+      2 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+      1 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+      1 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+      1 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s
+      1 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.80s
+      1 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.03s
+      1 test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.30s
+      1 test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+      1 test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+      2 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+      1 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+      1 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+      1 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.18s
+      1 test result: ok. 33 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 11.50s
+      1 test result: ok. 36 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.07s
+      1 test result: ok. 37 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+      3 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+      1 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+rc=0
+== nix develop -c cargo deny check
+      1 advisories ok, bans ok, licenses ok, sources ok
+      1 warning[license-not-encountered]: license was not encountered
+      1 warning[yanked]: detected yanked crate (try `cargo update -p pin-project-lite`)
+rc=0
+== nix develop .#windows -c cargo check --workspace --all-targets --target x86_64-pc-windows-gnu
+      1 warning: `iced_winit` (lib) generated 52 warnings (run `cargo fix --lib -p iced_winit` to apply 52 suggestions)
+      1 warning: `ort-sys` (build script) generated 1 warning
+      1 warning: unused imports: `UserInterface` and `self`
+      1 warning: unused variable: `a`
+      1 warning: unused variable: `anchor`
+      1 warning: unused variable: `app_id`
+      1 warning: unused variable: `b`
+      2 warning: unused variable: `bottom_left`
+      2 warning: unused variable: `bottom_right`
+      2 warning: unused variable: `duration_ms`
+      5 warning: unused variable: `embed_id`
+      1 warning: unused variable: `g`
+      3 warning: unused variable: `height`
+     10 warning: unused variable: `id`
+      2 warning: unused variable: `interactive`
+      1 warning: unused variable: `is_default`
+      1 warning: unused variable: `margin_bottom`
+      1 warning: unused variable: `margin_left`
+      1 warning: unused variable: `margin_right`
+      1 warning: unused variable: `margin_top`
+      1 warning: unused variable: `pid`
+      1 warning: unused variable: `r`
+      2 warning: unused variable: `top_left`
+      2 warning: unused variable: `top_right`
+      3 warning: unused variable: `width`
+      3 warning: unused variable: `x`
+      3 warning: unused variable: `y`
+      1 warning: variant `Pyke` is never constructed
+rc=0
+== nix develop -c scripts/notices.sh --check
+rc=0
+GATES-DONE

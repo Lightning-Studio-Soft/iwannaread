@@ -1,0 +1,59 @@
+{
+  "kind": "gnome-native",
+  "loadavg_start": "3.32 8.36 15.06 2/12207 3077803",
+  "pass": true,
+  "checks": [
+    {
+      "check": "probe_picks_x11",
+      "pass": true
+    },
+    {
+      "check": "portal_dialog_shown",
+      "pass": true
+    },
+    {
+      "check": "portal_dialog_raised",
+      "pass": true
+    },
+    {
+      "check": "first_line_translated",
+      "pass": true
+    },
+    {
+      "check": "overlay_is_x11",
+      "pass": true
+    },
+    {
+      "check": "overlay_shows_english",
+      "pass": true
+    },
+    {
+      "check": "capture_is_portal_window_without_overlay",
+      "pass": true
+    },
+    {
+      "check": "ocr_never_read_the_overlay",
+      "pass": true
+    },
+    {
+      "check": "game_keeps_focus",
+      "pass": true
+    },
+    {
+      "check": "overlay_above_the_game",
+      "pass": true
+    },
+    {
+      "check": "ctl_pause",
+      "pass": true
+    },
+    {
+      "check": "ctl_resume",
+      "pass": true
+    },
+    {
+      "check": "rss_under_1500_mb",
+      "pass": true
+    }
+  ]
+}

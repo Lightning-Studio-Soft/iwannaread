@@ -1,0 +1,7 @@
+# AddressSanitizer unit tests, 2026-10-09T00:17:11-04:00, rustc 1.101.0-nightly (1d81eb4ad 2026-10-07)
+core: ok (9 passed, 0 failed)
+surface: ok (27 passed, 0 failed)
+bus-control: ok (30 passed, 0 failed)
+store: ok (24 passed, 0 failed)
+ui: ok (8 passed, 0 failed)
+capture-copy-buffer: ok (4 passed, 0 failed)

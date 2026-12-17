@@ -1,0 +1,17 @@
+{"event":"heartbeat","filled":false,"input_region":[],"live_frames":0,"mode":"reading","mono_ns":1735185990802,"outputs":[],"panel":{"height":120.0,"width":896.0,"x":0.0,"y":0.0},"presses":0,"surface":null}
+{"event":"layout","mono_ns":1735187781907,"outputs":[{"id":"Virtual-1","name":"Virtual-1","rect":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"safe_area":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"scale":null,"work_area":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0}}]}
+{"event":"surface_requested","mono_ns":1735187872838,"output":"Virtual-1"}
+{"event":"frame","height":749,"mono_ns":1735728320218,"rect":{"height":749.0,"width":1280.0,"x":0.0,"y":51.0},"width":1280}
+{"event":"surface","mono_ns":1735728383127,"output":"Virtual-1","size":{"height":800.0,"width":1280.0}}
+{"event":"pointer_enter","mono_ns":1735877293358,"overlay":true,"x":0.0,"y":0.0}
+{"event":"settings_saved","mono_ns":1736926534358,"path":"/home/tester/.config/iwannaread/config.toml"}
+{"event":"settings_saved","mono_ns":1737101087432,"path":"/home/tester/.config/iwannaread/config.toml"}
+{"event":"settings_saved","mono_ns":1737268058516,"path":"/home/tester/.config/iwannaread/config.toml"}
+{"engine":"LocalAi","event":"local_ai_choice","model":"/home/tester/.local/share/iwannaread/local/Qwen3-0.6B-Q4_K_M.gguf","mono_ns":1737268120082,"url":"","way":"managed"}
+{"event":"pointer_leave","mono_ns":1737299665448,"overlay":true,"x":640.0,"y":400.0}
+{"event":"pointer_enter","mono_ns":1737545190718,"overlay":true,"x":640.0,"y":400.0}
+{"event":"settings_open","mono_ns":1740741542740,"right":true}
+{"event":"settings_saved","mono_ns":1740908839977,"path":"/home/tester/.config/iwannaread/config.toml"}
+{"event":"settings_saved","mono_ns":1740942635396,"path":"/home/tester/.config/iwannaread/config.toml"}
+{"event":"settings_sheet","mono_ns":1740942735164,"size":{"height":800.0,"width":520.0}}
+{"event":"settings_saved","mono_ns":1740982885062,"path":"/home/tester/.config/iwannaread/config.toml"}

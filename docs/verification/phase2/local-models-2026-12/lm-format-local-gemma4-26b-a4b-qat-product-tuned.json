@@ -1,0 +1,33 @@
+{
+  "run": "lm-local-gemma4-26b-a4b-qat-product-tuned",
+  "model": "gemma4-26b-a4b-qat",
+  "lines": 300,
+  "errors": 0,
+  "error_examples": [],
+  "speaker_echo_raw": 1,
+  "speaker_echo_left": 0,
+  "wrapping_quotes_raw": 5,
+  "multi_line": 0,
+  "meta_commentary": 0,
+  "japanese_left": 0,
+  "empty": 0,
+  "too_long": 0,
+  "examples": {
+    "speaker_echo_raw": [
+      "s01-02"
+    ],
+    "speaker_echo_left": [],
+    "wrapping_quotes_raw": [
+      "s08-11",
+      "s09-01",
+      "s10-01",
+      "s18-01",
+      "s19-01"
+    ],
+    "multi_line": [],
+    "meta_commentary": [],
+    "japanese_left": [],
+    "empty": [],
+    "too_long": []
+  }
+}

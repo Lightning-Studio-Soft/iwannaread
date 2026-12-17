@@ -1,0 +1,33 @@
+xdp-kde-GlobalShortcuts: CreateSession called with parameters:
+xdp-kde-GlobalShortcuts:     handle:  "/org/freedesktop/portal/desktop/request/1_31/ashpd_1TSbeIYarz"
+xdp-kde-GlobalShortcuts:     session_handle:  "/org/freedesktop/portal/desktop/session/1_31/ashpd_gcB14JDfpi"
+xdp-kde-GlobalShortcuts:     app_id:  "io.github.iwannaread.HotkeyTest"
+xdp-kde-GlobalShortcuts:     options:  QMap(("handle_token", QVariant(QString, "ashpd_1TSbeIYarz"))("session_handle_token", QVariant(QString, "ashpd_gcB14JDfpi")))
+xdp-kde-GlobalShortcuts: BindShortcuts called with parameters:
+xdp-kde-GlobalShortcuts:     handle:  "/org/freedesktop/portal/desktop/request/1_31/ashpd_PPHI3ljbQX"
+xdp-kde-GlobalShortcuts:     session_handle:  "/org/freedesktop/portal/desktop/session/1_31/ashpd_gcB14JDfpi"
+xdp-kde-GlobalShortcuts:     shortcuts:  QList(std::pair("toggle-arrange", QMap(("description", QVariant(QString, "Enter or leave Arrange"))("preferred_trigger", QVariant(QString, "CTRL+ALT+y")))), std::pair("reread", QMap(("description", QVariant(QString, "Read the text again"))("preferred_trigger", QVariant(QString, "CTRL+ALT+SHIFT+r")))))
+xdp-kde-GlobalShortcuts:     parent_window:  ""
+xdp-kde-GlobalShortcuts:     options:  QMap(("handle_token", QVariant(QString, "ashpd_PPHI3ljbQX")))
+xdp-kde-GlobalShortcuts: CreateSession called with parameters:
+xdp-kde-GlobalShortcuts:     handle:  "/org/freedesktop/portal/desktop/request/1_46/ashpd_9TOcanX354"
+xdp-kde-GlobalShortcuts:     session_handle:  "/org/freedesktop/portal/desktop/session/1_46/ashpd_GYhBSdXEu1"
+xdp-kde-GlobalShortcuts:     app_id:  "io.github.iwannaread.HotkeyTest"
+xdp-kde-GlobalShortcuts:     options:  QMap(("handle_token", QVariant(QString, "ashpd_9TOcanX354"))("session_handle_token", QVariant(QString, "ashpd_GYhBSdXEu1")))
+xdp-kde-GlobalShortcuts: BindShortcuts called with parameters:
+xdp-kde-GlobalShortcuts:     handle:  "/org/freedesktop/portal/desktop/request/1_46/ashpd_1DqGlvrSAx"
+xdp-kde-GlobalShortcuts:     session_handle:  "/org/freedesktop/portal/desktop/session/1_46/ashpd_GYhBSdXEu1"
+xdp-kde-GlobalShortcuts:     shortcuts:  QList(std::pair("toggle-arrange", QMap(("description", QVariant(QString, "Enter or leave Arrange"))("preferred_trigger", QVariant(QString, "CTRL+ALT+y")))), std::pair("reread", QMap(("description", QVariant(QString, "Read the text again"))("preferred_trigger", QVariant(QString, "CTRL+ALT+SHIFT+r")))))
+xdp-kde-GlobalShortcuts:     parent_window:  ""
+xdp-kde-GlobalShortcuts:     options:  QMap(("handle_token", QVariant(QString, "ashpd_1DqGlvrSAx")))
+xdp-kde-GlobalShortcuts: CreateSession called with parameters:
+xdp-kde-GlobalShortcuts:     handle:  "/org/freedesktop/portal/desktop/request/1_46/ashpd_2G5aV0ZpRQ"
+xdp-kde-GlobalShortcuts:     session_handle:  "/org/freedesktop/portal/desktop/session/1_46/ashpd_lyA0bDzBKm"
+xdp-kde-GlobalShortcuts:     app_id:  "io.github.iwannaread.HotkeyTest"
+xdp-kde-GlobalShortcuts:     options:  QMap(("handle_token", QVariant(QString, "ashpd_2G5aV0ZpRQ"))("session_handle_token", QVariant(QString, "ashpd_lyA0bDzBKm")))
+xdp-kde-GlobalShortcuts: BindShortcuts called with parameters:
+xdp-kde-GlobalShortcuts:     handle:  "/org/freedesktop/portal/desktop/request/1_46/ashpd_hHUNHpPb9v"
+xdp-kde-GlobalShortcuts:     session_handle:  "/org/freedesktop/portal/desktop/session/1_46/ashpd_lyA0bDzBKm"
+xdp-kde-GlobalShortcuts:     shortcuts:  QList(std::pair("toggle-arrange", QMap(("description", QVariant(QString, "Enter or leave Arrange"))("preferred_trigger", QVariant(QString, "CTRL+ALT+y")))), std::pair("reread", QMap(("description", QVariant(QString, "Read the text again"))("preferred_trigger", QVariant(QString, "CTRL+ALT+SHIFT+r")))))
+xdp-kde-GlobalShortcuts:     parent_window:  ""
+xdp-kde-GlobalShortcuts:     options:  QMap(("handle_token", QVariant(QString, "ashpd_hHUNHpPb9v")))

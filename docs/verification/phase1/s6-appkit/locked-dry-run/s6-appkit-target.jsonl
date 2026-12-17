@@ -1,0 +1,6 @@
+{"backing_scale":2,"ev":"ready","frame":[375,221,960,632],"pid":25075,"t":1791547918325.7852,"window_number":1983}
+{"ev":"cmd","line":"activate","t":1791547923068.2581}
+{"ev":"cmd","line":"fullscreen","t":1791547928348.179}
+{"ev":"cmd","line":"fullscreen","t":1791547944818.342}
+{"ev":"cmd","line":"quit","t":1791547957808.4861}
+{"ev":"quit","t":1791547957808.6108,"why":"cmd"}

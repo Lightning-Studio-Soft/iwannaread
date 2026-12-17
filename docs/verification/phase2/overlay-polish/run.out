@@ -1,0 +1,60 @@
+36.44 59.31 63.20 40/11934 2214223
+warning: Git tree '/home/user/dev/iwannaread-wt/overlay-polish' is dirty
+sway ready: WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt305 
+game at 82,75 1116x673
+PASS game_window_found
+PASS capture_started
+bar {"x":323.018,"y":669.8,"width":633.964,"height":66.2} alpha 0.45 contrast 14.272035
+PASS dark_status_contrast_at_least_4_5
+PASS dark_bar_measured_at_least_4_5
+bar {"x":263.593,"y":115.0,"width":736.814,"height":66.2} alpha 0.7299998 contrast 6.1723943
+PASS light_status_contrast_at_least_4_5
+PASS light_bar_measured_at_least_4_5
+PASS light_sky_raised_the_tint
+PASS peek_status
+PASS peek_hides_the_bar_text
+PASS peek_released
+PASS peek_brings_the_bar_back
+after one notch up: back 1 of 3
+PASS wheel_up_goes_back_one
+PASS history_shows_an_earlier_translation
+PASS history_bar_takes_the_pointer
+PASS wheel_up_again_goes_back_two
+PASS wheel_down_returns_to_live
+PASS live_bar_is_click_through_again
+PASS back_again_before_idle
+PASS idle_returns_to_live
+PASS history_logged
+PASS overlay_never_got_a_key
+results: /home/user/dev/iwannaread-wt/overlay-polish/.cache/e2e/op3/novel-results.json (fail=0)
+sway ready: WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt306 
+game at 82,75 1116x673
+PASS game_window_found
+PASS capture_started
+blocks measured 0, at 4.5:1 or more 0
+FAIL blocks_measured
+PASS every_block_at_least_4_5
+PASS peek_status
+PASS peek_hides_blocks
+PASS peek_released
+PASS overlay_never_got_a_key
+results: /home/user/dev/iwannaread-wt/overlay-polish/.cache/e2e/op3/novel-area-results.json (fail=1)
+sway ready: WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt307 
+game at 82,75 1116x673
+PASS game_window_found
+PASS capture_started
+block {"text":"[うた：ハルカゼ]","color":"#ffffff","contrast":18.13316}
+block {"text":"[：曲を選ぶ ←→：難易度Enter：スタ-]","color":"#c6bfdf","contrast":4.6211624}
+block {"text":"[チャイムが鳴ったら魔法の時間]","color":"#ffffff","contrast":18.77135}
+block {"text":"[カバンを投げて屋上ヘダッシュ]","color":"#b7b1db","contrast":8.873244}
+block {"text":"[ノートの端の落書きたちが]","color":"#ffffff","contrast":18.77135}
+block {"text":"[今夜はステージで踊りだす]","color":"#bbb4df","contrast":9.240906}
+changed during the shot: "[放課後ネオン光って]"
+block {"text":"[ボリュームを上げてもっと]","color":"#9186b0","contrast":5.3863454}
+blocks measured 7, at 4.5:1 or more 5
+PASS blocks_measured
+FAIL every_block_at_least_4_5
+PASS overlay_never_got_a_key
+results: /home/user/dev/iwannaread-wt/overlay-polish/.cache/e2e/op3/rhythm-area-results.json (fail=1)
+results: .cache/e2e/op3/results.json (rc=1)
+EXIT 0

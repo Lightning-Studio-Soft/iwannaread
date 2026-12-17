@@ -1,0 +1,7 @@
+{"at":"http://127.0.0.1:40293/","event":"phone","on":true}
+{"event":"external","height":800.0,"width":1280.0}
+{"event":"game_rect_ignored_external","height":400.0,"width":640.0,"x":300.0,"y":200.0}
+{"event":"picker_on_mirror"}
+{"area":{"height":71.99996948242188,"width":972.7999877929688,"x":153.60000610351562,"y":592.0},"display":"in_place","event":"pick_done"}
+{"event":"external","off":true}
+{"event":"phone","on":false}

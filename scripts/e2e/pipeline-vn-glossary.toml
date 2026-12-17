@@ -1,0 +1,13 @@
+# The speakers of scripts/e2e/pipeline-vn.txt, for tests of game glossaries
+# (crates/store/src/glossary.rs). Written for this test (CC0).
+name = "Test VN"
+
+[[term]]
+jp = "葵"
+en = "Aoi"
+note = "a speaker in the test script"
+
+[[term]]
+jp = "陽斗"
+en = "Haruto"
+note = "a speaker in the test script"

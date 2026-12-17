@@ -1,0 +1,12 @@
+First full local run, 2026-10-08 ~18:00. Aborted and kept as evidence of a harness bug.
+
+local-warm.jsonl: 300 lines, 22 failed within 0.14-0.57 ms (typically ~0.17 ms) with
+  "sending request: error sending request for url (http://127.0.0.1:18473/v1/chat/completions)".
+  Cause: reqwest reused a pooled keep-alive connection that llama-server (cpp-httplib,
+  "Keep-Alive: timeout=5, max=100") had already closed. Nothing reached the model.
+  Fix: spikes/ttft/src/run.rs retries (max 2) only errors raised before any response byte,
+  timing from the first attempt; records `retries` and `retry_errors`. Regression test:
+  fixture_tests::e2e_retry_after_connection_dropped_before_response.
+local-cold.jsonl: 300 error records written after the server was stopped mid-run (not measurements).
+The 278 successful warm lines here are valid TTFT samples but are superseded by the rerun one level up.
+They were also used to diagnose the bimodal warm TTFT (slow periods coincide with load average ~35 vs ~22).

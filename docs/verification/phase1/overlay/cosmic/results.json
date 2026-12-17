@@ -1,0 +1,221 @@
+{
+  "compositor": "cosmic",
+  "game_size": [
+    1280.0,
+    800.0
+  ],
+  "checks": [
+    {
+      "check": "backend_is_layer_shell",
+      "pass": true
+    },
+    {
+      "check": "starts_in_reading_mode",
+      "pass": true
+    },
+    {
+      "check": "panel_hugs_within_wrap_width",
+      "pass": true
+    },
+    {
+      "check": "reading_input_region_is_only_the_grip",
+      "pass": true
+    },
+    {
+      "check": "game_visible_through_overlay",
+      "pass": true
+    },
+    {
+      "check": "panel_backplate_drawn",
+      "pass": true
+    },
+    {
+      "check": "reading_click_reaches_game",
+      "pass": true
+    },
+    {
+      "check": "reading_click_not_seen_by_overlay",
+      "pass": true
+    },
+    {
+      "check": "keys_reach_game_while_reading",
+      "pass": true
+    },
+    {
+      "check": "overlay_gets_no_keys_while_reading",
+      "pass": true
+    },
+    {
+      "check": "grip_click_enters_arrange",
+      "pass": true
+    },
+    {
+      "check": "grip_click_not_seen_by_game",
+      "pass": true
+    },
+    {
+      "check": "arrange_input_region_is_the_whole_surface",
+      "pass": true
+    },
+    {
+      "check": "arrange_click_taken_by_overlay",
+      "pass": true
+    },
+    {
+      "check": "arrange_click_not_seen_by_game",
+      "pass": true
+    },
+    {
+      "check": "drag_moved_panel_x",
+      "pass": true
+    },
+    {
+      "check": "drag_moved_panel_y",
+      "pass": true
+    },
+    {
+      "check": "drag_not_seen_by_game",
+      "pass": true
+    },
+    {
+      "check": "corner_handle_narrows_panel",
+      "pass": true
+    },
+    {
+      "check": "keys_reach_game_while_arranging",
+      "pass": true
+    },
+    {
+      "check": "overlay_gets_no_keys_while_arranging",
+      "pass": true
+    },
+    {
+      "check": "outside_click_leaves_arrange",
+      "pass": true
+    },
+    {
+      "check": "six_idle_seconds_leave_arrange",
+      "pass": true
+    },
+    {
+      "check": "streamed_deltas_append",
+      "pass": true
+    },
+    {
+      "check": "line_not_complete_before_done",
+      "pass": true
+    },
+    {
+      "check": "done_marks_complete",
+      "pass": true
+    },
+    {
+      "check": "no_deltas_after_done",
+      "pass": true
+    },
+    {
+      "check": "short_line_panel_hugs_text",
+      "pass": true
+    },
+    {
+      "check": "compositor_blur_region_is_the_bar",
+      "pass": true
+    },
+    {
+      "check": "frame_blur_under_the_bar",
+      "pass": true
+    },
+    {
+      "check": "tint_over_blur_light_or_hiding",
+      "pass": true
+    },
+    {
+      "check": "no_compositor_blur_under_frame_blur",
+      "pass": true
+    },
+    {
+      "check": "grid_top_right_cell",
+      "pass": true
+    },
+    {
+      "check": "bar_sits_just_above_dialogue_box",
+      "pass": true
+    },
+    {
+      "check": "over_source_covers_dialogue_box",
+      "pass": true
+    },
+    {
+      "check": "over_source_sets_cover_anchor",
+      "pass": true
+    },
+    {
+      "check": "nudge_moves_panel",
+      "pass": true
+    },
+    {
+      "check": "follow_anchor_tracks_the_game_window",
+      "pass": true
+    },
+    {
+      "check": "cover_has_frame_blur",
+      "pass": true
+    },
+    {
+      "check": "cover_tint",
+      "pass": true
+    },
+    {
+      "check": "japanese_line_has_text_to_hide",
+      "pass": true
+    },
+    {
+      "check": "cover_hides_original_text",
+      "pass": true
+    },
+    {
+      "check": "reading_again_click_reaches_game",
+      "pass": true
+    },
+    {
+      "check": "settings_window_opens",
+      "pass": true
+    },
+    {
+      "check": "settings_sheet_is_full_height",
+      "pass": true
+    },
+    {
+      "check": "settings_sheet_drawn_over_game",
+      "pass": true
+    },
+    {
+      "check": "game_stays_fullscreen_under_settings",
+      "pass": true
+    },
+    {
+      "check": "theme_switches",
+      "pass": true
+    },
+    {
+      "check": "ten_builtin_themes_offered",
+      "pass": true
+    },
+    {
+      "check": "sakura_sheet_is_light",
+      "pass": true
+    },
+    {
+      "check": "unknown_theme_refused",
+      "pass": true
+    },
+    {
+      "check": "theme_saved",
+      "pass": true
+    },
+    {
+      "check": "escape_closes_settings",
+      "pass": true
+    }
+  ]
+}

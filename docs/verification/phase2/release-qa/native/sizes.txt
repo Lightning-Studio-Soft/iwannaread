@@ -1,0 +1,5 @@
+32c89c243ae8570fdc909cf156d8f68dbed1f924ed3a36df2e9f3e659a409f98  iwannaread_0.1.0_amd64.deb
+8dc057ed514233fb2d7b6516a82e005f8c957054257c0aa94c69af26943d6f1b  iwannaread-0.1.0-x86_64.AppImage
+-rw-r--r-- 1 user users 21530452 Dec  4 18:50 iwannaread_0.1.0_amd64.deb
+-rwxr-xr-x 1 user users 59415032 Dec  4 18:51 iwannaread-0.1.0-x86_64.AppImage
+built from 86dc1540 in the jammy VM, 2026-12-04

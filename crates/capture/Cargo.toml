@@ -1,0 +1,56 @@
+[package]
+name = "iwr-capture"
+description = "CaptureSource trait, per-platform capture backends and window geometry providers"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+iwr-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+# MJPEG from capture cards (pure Rust; MIT OR Apache-2.0 OR Zlib).
+zune-jpeg = "0.5.15"
+
+# Linux backends: ext-image-copy-capture over wayland-client, the
+# xdg-desktop-portal ScreenCast over ashpd + PipeWire, and the geometry
+# providers (COSMIC toplevel info, sway/Hyprland/niri IPC, KWin scripting over
+# D-Bus, XWayland). Other platforms keep the stub and need none of this.
+[target.'cfg(target_os = "linux")'.dependencies]
+wayland-client.workspace = true
+wayland-backend = "0.3.11"
+wayland-scanner = "0.31.7"
+wayland-protocols = { version = "0.32.9", features = ["client", "staging", "unstable"] }
+rustix = { version = "1.0", features = ["fs", "event", "time", "mm"] }
+ashpd = { version = "0.13.13", default-features = false, features = ["tokio", "screencast"] }
+pipewire = "0.9"
+tokio = { version = "1.47", features = ["rt-multi-thread", "time", "sync", "macros"] }
+futures.workspace = true
+zbus = { version = "5.11", default-features = false, features = ["tokio"] }
+# X11 capture (`linux::x11`): Composite window pixmaps, MIT-SHM GetImage,
+# Damage with XFixes regions, and X-Resource to find this process's windows.
+x11rb = { version = "0.14", features = ["allow-unsafe-code", "dl-libxcb", "randr", "composite", "damage", "shm", "xfixes", "res"] }
+# V4L2 ioctls, mmap and poll for capture cards (MIT OR Apache-2.0).
+libc = "0.2"
+
+# Windows: QueryPerformanceCounter, the clock Windows.Graphics.Capture stamps
+# frames with (MIT OR Apache-2.0).
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_System_Performance"] }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+# benches/: microbenchmarks, run locally and in CI without upload (docs/phase2/quality.md "Benchmarks").
+criterion = { version = "0.8", default-features = false, features = ["cargo_bench_support"] }
+# yuv.rs tests: an independent JPEG encoder for the MJPEG decode check.
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+
+[[bench]]
+name = "frame"
+harness = false

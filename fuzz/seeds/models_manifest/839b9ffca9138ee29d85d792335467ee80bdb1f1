@@ -1,0 +1,12 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# ,iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves iplatform data directory. The aogniser; PP-OCRv6 does not cover Hangul."
+files = [
+  { path = "inference.onnx", size = 13418787, sha256 = "92f0b7785e64f90091c06a241cf4c1eb97472824558272751b88a2a4476d3a-time-to-
+# first-token.md (Sugoi-14B), and the Hugging Faceultra-q2km"
+repo = "sugoitoofa406a87d560e2c3b7ddec3a987863f2e" },
+  {ese, English, Latin. inference.yml carries the character dictionary. (The tiny recogniser cannot read Japanese.)"
+fad = true` models must have a peiption = "PP-OCR57ca22e44d4687b77" },
+]

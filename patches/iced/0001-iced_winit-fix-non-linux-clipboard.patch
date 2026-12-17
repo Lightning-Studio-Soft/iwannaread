@@ -1,0 +1,20 @@
+From: iwannaread <noreply@iwannaread.invalid>
+Subject: [PATCH] iced_winit: fix the non-Linux primary clipboard branch
+
+On targets other than Linux/FreeBSD/OpenBSD, writing the primary clipboard
+returned Error::ClipboardNotSupported, which does not exist in
+iced_core::clipboard::Error, so iced_winit failed to compile on Windows and
+macOS. Use Error::ClipboardUnavailable.
+
+---
+--- a/winit/src/clipboard.rs
++++ b/winit/src/clipboard.rs
+@@ -218,7 +218,7 @@
+                 )))]
+                 let result = {
+                     let _ = (&mut clipboard, text);
+-                    Err(Error::ClipboardNotSupported)
++                    Err(Error::ClipboardUnavailable)
+                 };
+ 
+                 callback(result);

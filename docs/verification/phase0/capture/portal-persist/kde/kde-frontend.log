@@ -1,0 +1,88 @@
+XDP: load portals from /home/user/dev/iwannaread/.cache/portal-persist/run-kde/state/portal-dir
+XDP: loading /home/user/dev/iwannaread/.cache/portal-persist/run-kde/state/portal-dir/kde.portal
+XDP: portal implementation supports org.freedesktop.impl.portal.ScreenCast
+XDP: Looking for portals configuration in '/home/user/dev/iwannaread/.cache/portal-persist/run-kde/state/portal-dir/kde-portals.conf'
+XDP: Preferred portals for interface 'org.freedesktop.impl.portal.ScreenCast': kde
+XDP: Using portal configuration file '/home/user/dev/iwannaread/.cache/portal-persist/run-kde/state/portal-dir/kde-portals.conf' for desktop 'kde'
+XDP: Found 'kde' in configuration for org.freedesktop.impl.portal.ScreenCast
+XDP: Using kde.portal for org.freedesktop.impl.portal.ScreenCast (interface specific config)
+XDP: Providing portal org.freedesktop.portal.ScreenCast
+XDP: Providing portal org.freedesktop.host.portal.Registry
+=== run1 2026-10-08T20:56:57-04:00 ===
+XDP: Adding XdpAppInfo: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.31
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.31
+XDP: screen cast session owned by ':1.31' created
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.31
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.31
+XDP: Adding XdpAppInfo: XdpAppInfoHost app '' for :1.18
+XDP: Replacing restore data received from portal impl with a token
+XDP: screen cast session owned by ':1.31' started
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.31
+XDP: screen cast session owned by ':1.31' closed
+XDP: Deleting XdpAppInfo: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.31
+XDP: load portals from /home/user/dev/iwannaread/.cache/portal-persist/run-kde/state/portal-dir
+XDP: loading /home/user/dev/iwannaread/.cache/portal-persist/run-kde/state/portal-dir/kde.portal
+XDP: portal implementation supports org.freedesktop.impl.portal.ScreenCast
+XDP: Looking for portals configuration in '/home/user/dev/iwannaread/.cache/portal-persist/run-kde/state/portal-dir/kde-portals.conf'
+XDP: Preferred portals for interface 'org.freedesktop.impl.portal.ScreenCast': kde
+XDP: Using portal configuration file '/home/user/dev/iwannaread/.cache/portal-persist/run-kde/state/portal-dir/kde-portals.conf' for desktop 'kde'
+XDP: Found 'kde' in configuration for org.freedesktop.impl.portal.ScreenCast
+XDP: Using kde.portal for org.freedesktop.impl.portal.ScreenCast (interface specific config)
+XDP: Providing portal org.freedesktop.portal.ScreenCast
+XDP: Providing portal org.freedesktop.host.portal.Registry
+=== run2-portals 2026-10-08T20:57:17-04:00 ===
+XDP: Adding XdpAppInfo: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.71
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.71
+XDP: screen cast session owned by ':1.71' created
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.71
+XDP: Replacing 'restore_token' with portal-specific data
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.71
+XDP: Replacing restore data received from portal impl with a token
+XDP: screen cast session owned by ':1.71' started
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.71
+XDP: screen cast session owned by ':1.71' closed
+XDP: Deleting XdpAppInfo: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.71
+XDP: load portals from /home/user/dev/iwannaread/.cache/portal-persist/run-kde/state/portal-dir
+XDP: loading /home/user/dev/iwannaread/.cache/portal-persist/run-kde/state/portal-dir/kde.portal
+XDP: portal implementation supports org.freedesktop.impl.portal.ScreenCast
+XDP: Looking for portals configuration in '/home/user/dev/iwannaread/.cache/portal-persist/run-kde/state/portal-dir/kde-portals.conf'
+XDP: Preferred portals for interface 'org.freedesktop.impl.portal.ScreenCast': kde
+XDP: Using portal configuration file '/home/user/dev/iwannaread/.cache/portal-persist/run-kde/state/portal-dir/kde-portals.conf' for desktop 'kde'
+XDP: Found 'kde' in configuration for org.freedesktop.impl.portal.ScreenCast
+XDP: Using kde.portal for org.freedesktop.impl.portal.ScreenCast (interface specific config)
+XDP: Providing portal org.freedesktop.portal.ScreenCast
+XDP: Providing portal org.freedesktop.host.portal.Registry
+=== run2-relaunch 2026-10-08T20:57:37-04:00 ===
+XDP: Adding XdpAppInfo: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.111
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.111
+XDP: screen cast session owned by ':1.111' created
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.111
+XDP: Replacing 'restore_token' with portal-specific data
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.111
+XDP: Replacing restore data received from portal impl with a token
+XDP: screen cast session owned by ':1.111' started
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.111
+XDP: screen cast session owned by ':1.111' closed
+XDP: Deleting XdpAppInfo: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.111
+XDP: load portals from /home/user/dev/iwannaread/.cache/portal-persist/run-kde/state/portal-dir
+XDP: loading /home/user/dev/iwannaread/.cache/portal-persist/run-kde/state/portal-dir/kde.portal
+XDP: portal implementation supports org.freedesktop.impl.portal.ScreenCast
+XDP: Looking for portals configuration in '/home/user/dev/iwannaread/.cache/portal-persist/run-kde/state/portal-dir/kde-portals.conf'
+XDP: Preferred portals for interface 'org.freedesktop.impl.portal.ScreenCast': kde
+XDP: Using portal configuration file '/home/user/dev/iwannaread/.cache/portal-persist/run-kde/state/portal-dir/kde-portals.conf' for desktop 'kde'
+XDP: Found 'kde' in configuration for org.freedesktop.impl.portal.ScreenCast
+XDP: Using kde.portal for org.freedesktop.impl.portal.ScreenCast (interface specific config)
+XDP: Providing portal org.freedesktop.portal.ScreenCast
+XDP: Providing portal org.freedesktop.host.portal.Registry
+=== run2-full 2026-10-08T20:57:59-04:00 ===
+XDP: Adding XdpAppInfo: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.31
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.31
+XDP: screen cast session owned by ':1.31' created
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.31
+XDP: Replacing 'restore_token' with portal-specific data
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.31
+XDP: Replacing restore data received from portal impl with a token
+XDP: screen cast session owned by ':1.31' started
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.31
+XDP: screen cast session owned by ':1.31' closed
+XDP: Deleting XdpAppInfo: XdpAppInfoHost app 'io.github.iwannaread.PortalWindow' for :1.31

@@ -1,0 +1,1 @@
+the older build has no glossaries: glossary carry-over not applicable

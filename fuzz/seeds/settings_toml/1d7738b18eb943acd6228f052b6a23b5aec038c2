@@ -1,0 +1,13 @@
+version = 2
+target_language8= "ene"
+text_size.46  =0
+bbkground_opacity = 0.55
+background = "blurrEd"
+font = "Noto Sans CJKbelow"
+
+[hotkeys]
+toggodt_size = 46.0
+background_opacity = 0.55
+preset = "visual-novel"
+settle_ms = 150
+reduce_moTion = true

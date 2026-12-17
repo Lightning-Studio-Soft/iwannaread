@@ -1,0 +1,56 @@
+{
+  "bus": "unix:path=/tmp/dbus-4F2rGCYFN2,guid=bb8e50fe1d75cb12776d1d546ac856e3",
+  "calls": [
+    {
+      "action": "Activate",
+      "call": "Activate(10, 20)"
+    },
+    {
+      "action": "Arrange",
+      "call": "Event(1, \"clicked\")"
+    },
+    {
+      "action": "Settings",
+      "call": "Event(2, \"clicked\")"
+    },
+    {
+      "action": "Pause { paused: true }",
+      "call": "Event(3, \"clicked\")"
+    },
+    {
+      "action": "Pause { paused: false }",
+      "call": "Event(3, \"clicked\")"
+    },
+    {
+      "action": "Quit",
+      "call": "Event(5, \"clicked\")"
+    }
+  ],
+  "menu": [
+    "Arrange",
+    "Settings",
+    "Pause",
+    "<separator>",
+    "Quit"
+  ],
+  "menu_root_properties": [
+    "children-display"
+  ],
+  "properties": {
+    "Category": "ApplicationStatus",
+    "IconPixmap sizes": [
+      "16x16",
+      "22x22",
+      "24x24",
+      "32x32",
+      "48x48",
+      "64x64"
+    ],
+    "Id": "iwannaread",
+    "Menu": "/MenuBar",
+    "Status": "Active",
+    "Title": "iwannaread"
+  },
+  "removed_on_drop": true,
+  "watcher_saw": "org.kde.StatusNotifierItem-2142463-1/StatusNotifierItem"
+}

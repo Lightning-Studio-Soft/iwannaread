@@ -1,0 +1,7 @@
+# cargo miri test -p iwr-capture copy_buffer (MIRIFLAGS=-Zmiri-strict-provenance), 2026-10-08T23:48:22-04:00, rustc 1.101.0-nightly (1d81eb4ad 2026-10-07)
+     Running unittests src/lib.rs (target/miri/miri/x86_64-unknown-linux-gnu/debug/build/iwr-capture/29c8a5a39071c68d/out/iwr_capture-29c8a5a39071c68d)
+test linux::pw::copy_buffer_tests::copies_padded_rows_and_reads_every_meta ... ok
+test linux::pw::copy_buffer_tests::corrupted_or_empty_buffers_are_skipped ... ok
+test linux::pw::copy_buffer_tests::damage_without_a_valid_region_means_unknown ... ok
+test linux::pw::copy_buffer_tests::refuses_reads_past_the_mapping ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.51s

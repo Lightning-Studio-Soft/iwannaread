@@ -1,0 +1,31 @@
+[2m2026-12-03T05:21:39.949489Z[0m [32m INFO[0m [2miwannaread[0m[2m:[0m graphics [3mgpu[0m[2m=[0m{"nvidia":false,"overlay_backend":"default","user_backend":null}
+[2m2026-12-03T05:21:39.993102Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/run/user/1000/iwr-first-run-4374.sock
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA: info: could not get caps: Function not implemented
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+[2m2026-12-03T05:21:40.412353Z[0m [33m WARN[0m [2mwgpu_hal::gles::egl[0m[2m:[0m Re-initializing Gles context due to Wayland window
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: egl: failed to create dri2 screen
+[2m2026-12-03T05:22:14.039900Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m setup done [3mcapture[0m[2m=[0mAuto [3mtranslator[0m[2m=[0m"opus-mt"
+[2m2026-12-03T05:22:14.040224Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m translating [3mtarget_language[0m[2m=[0men
+[2m2026-12-03T05:22:14.040466Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m OCR device [3mreport[0m[2m=[0m{"gpu":false,"why":"this ONNX Runtime has no WebGPU provider"}
+[2m2026-12-03T05:22:14.068468Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m mouse hasn't entered.
+[2m2026-12-03T05:22:14.105619Z[0m [33m WARN[0m [2mzbus::proxy[0m[2m:[0m Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/session/1_145/ashpd_jGAIJZkwt2”. Property change streams will not produce values.
+[2m2026-12-03T05:22:14.105812Z[0m [33m WARN[0m [2mzbus::proxy[0m[2m:[0m Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/request/1_145/ashpd_71P4CgvBav”. Property change streams will not produce values.
+[2m2026-12-03T05:22:14.126921Z[0m [33m WARN[0m [2mzbus::proxy[0m[2m:[0m Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/request/1_145/ashpd_xuQLl2h7Fo”. Property change streams will not produce values.
+[2m2026-12-03T05:22:14.138492Z[0m [33m WARN[0m [2mzbus::proxy[0m[2m:[0m Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/request/1_145/ashpd_COzEwRYeKT”. Property change streams will not produce values.
+[2m2026-12-03T05:22:26.316186Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-12-03T05:22:26.337006Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m mouse hasn't entered.
+[2m2026-12-03T05:22:26.337339Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur

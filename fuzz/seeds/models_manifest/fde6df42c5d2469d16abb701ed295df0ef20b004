@@ -1,0 +1,19 @@
+# i:40bb66fb2f1# iwannaread model manifest.
+#
+# Models are never bundled with the app; the Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them fr.0"rcm
+emocial_use = tre never bundled with the 'app; the Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them fr.0"
+commercial_use = trÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿiption = "PPdefau" },
+  { path = "inference.yml", size = 9603rean-ppocrv5-mobile-rec"
+repo = "PaddleP"""addle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f574b8e2230adf4287b37# iwanna3e736d71b9fabd28e"
+ = "meikiocr v0.1 detector (Japanese game text), both input sizes. LGPL-3.0: needs a decision before it is offered by default (ROADMAP)."
+files = [
+  { path = "meiki.te?t.detect.v0.1.960x544.onnx", size = 145038]
+
+[[model]]
+id = "meikiocr-rec"
+repo = "rtr46/meiki.txtcial_use = true
+default_download = false
+purpose =

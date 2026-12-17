@@ -1,0 +1,303 @@
+# CI tier 1. What runs when is docs/phase2/ci.md; in short:
+#   - a pull request runs what its change can affect (scripts/ci/changes.sh: the changed
+#     crates and the crates that depend on them, and the checks a changed packaging or notices
+#     file feeds), the Windows and macOS builds only for platform code, the quality job only for
+#     OCR, models and MT data;
+#   - the merge queue, a push to main or phase-2 (unless the queue already checked that tree), and
+#     a run by hand run everything, native builds and quality gates included.
+# `ci` is the one required check: green when every job passed or was skipped on purpose.
+name: ci
+
+on:
+  push:
+    branches: [main, phase-2]
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Caches are saved by runs on a branch (a push, a run by hand) and only restored by pull
+# requests and the merge queue: a pull request reads the caches of its base branch, and one it
+# saved would be readable by itself alone.
+env:
+  SAVE_CACHES: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' }}
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  # Line tables keep panics' file:line and cut the target directory and the link time.
+  CARGO_PROFILE_DEV_DEBUG: line-tables-only
+  CARGO_NET_RETRY: "5"
+
+# A new push to a pull request cancels the run of its old one. A run of any other event has a
+# group of its own: every merge-queue entry and every commit on main is checked.
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # Which checks this change needs (scripts/ci/changes.sh; its rules are in docs/phase2/ci.md),
+  # and the checks that need no Nix shell. No Nix, no build: about a minute.
+  changes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      full: ${{ steps.pick.outputs.full }}
+      linux: ${{ steps.pick.outputs.linux }}
+      rust: ${{ steps.pick.outputs.rust }}
+      pkg_args: ${{ steps.pick.outputs.pkg_args }}
+      deny: ${{ steps.pick.outputs.deny }}
+      licences: ${{ steps.pick.outputs.licences }}
+      notices: ${{ steps.pick.outputs.notices }}
+      wine: ${{ steps.pick.outputs.wine }}
+      wine_test_args: ${{ steps.pick.outputs.wine_test_args }}
+      wine_exe: ${{ steps.pick.outputs.wine_exe }}
+      cross: ${{ steps.pick.outputs.cross }}
+      cross_args: ${{ steps.pick.outputs.cross_args }}
+      native: ${{ steps.pick.outputs.native }}
+      quality: ${{ steps.pick.outputs.quality }}
+      q_cer: ${{ steps.pick.outputs.q_cer }}
+      q_mini: ${{ steps.pick.outputs.q_mini }}
+      q_mt: ${{ steps.pick.outputs.q_mt }}
+      packaging: ${{ steps.pick.outputs.packaging }}
+    steps:
+      # The pull request's merge commit and its base, for the diff.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+
+      - name: Test the classifier, the gate and the schedule check
+        run: |
+          bash scripts/ci/changes_test.sh --live
+          bash scripts/ci/gate_test.sh
+          bash scripts/ci/since_last_run_test.sh
+          bash scripts/ci/tree_verified_test.sh
+
+      - name: Pick the checks
+        id: pick
+        env:
+          EVENT: ${{ github.event_name }}
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then
+            git diff --no-renames --name-only HEAD^1 HEAD | bash scripts/ci/changes.sh > picked.txt
+          else
+            echo "a $EVENT run checks everything"
+            bash scripts/ci/changes.sh --all < /dev/null > picked.txt
+          fi
+          # A push whose tree the merge queue already checked in full has nothing left to check.
+          if [ "$EVENT" = push ]; then bash scripts/ci/tree-verified.sh > verified.txt; fi
+          if [ "$EVENT" = push ] && grep -qx verified=true verified.txt; then
+            sed -i -E 's/^(linux|rust|native|quality|packaging)=true/\1=false/' picked.txt
+            echo "::notice::this tree already passed everything in the merge queue ($(sed -n 's/^verified_run=//p' verified.txt))"
+          fi
+          tee -a "$GITHUB_OUTPUT" < picked.txt
+
+      # llama-pin needs sed and grep; the Flatpak sources check, jq. Neither needs the Nix shell.
+      - name: Packaging checks (one llama.cpp release; the Flatpak's cargo sources cover Cargo.lock)
+        if: steps.pick.outputs.packaging == 'true'
+        run: |
+          scripts/packaging/llama-pin.sh check
+          scripts/packaging/flatpak-sources-check.sh
+
+  # Everything that needs the Nix shell, each step only for the change that feeds it.
+  linux:
+    needs: changes
+    if: needs.changes.outputs.linux == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      PKG_ARGS: ${{ needs.changes.outputs.pkg_args }}
+      WINE_TEST_ARGS: ${{ needs.changes.outputs.wine_test_args }}
+      CROSS_ARGS: ${{ needs.changes.outputs.cross_args }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Free disk space (in the background)
+        run: scripts/ci/free-disk.sh
+      # No binary cache action: the dev shell comes whole from cache.nixos.org (docs/phase2/ci.md).
+      - uses: DeterminateSystems/nix-installer-action@e50d5f73bfe71c2dd0aa4218de8f4afa59f8f81d # v16
+      - name: Cache the cargo registry and the built dependencies
+        uses: Swatinem/rust-cache@2201cc584a476d1b508be977bbe4b7d1c7a52e9c # v2.9.3
+        with:
+          shared-key: linux
+          # The toolchain comes from the Nix shell, which rust-cache cannot see: a new flake.lock starts a new cache.
+          key: ${{ hashFiles('flake.lock') }}
+          save-if: ${{ env.SAVE_CACHES == 'true' }}
+          cache-on-failure: true
+
+      - name: Third-party notices are current
+        if: needs.changes.outputs.notices == 'true'
+        run: nix develop -c scripts/notices.sh --check
+      - name: cargo-deny
+        if: needs.changes.outputs.deny == 'true'
+        run: nix develop -c cargo deny check
+      - name: Format
+        if: needs.changes.outputs.rust == 'true'
+        run: nix develop -c cargo fmt --all -- --check
+      - name: Clippy
+        if: needs.changes.outputs.rust == 'true'
+        run: |
+          read -ra pkgs <<< "$PKG_ARGS"
+          nix develop -c cargo clippy "${pkgs[@]}" --all-targets -- -D warnings
+      - name: Tests (the UI snapshot test compares tiny-skia renders with crates/ui/tests/golden)
+        if: needs.changes.outputs.rust == 'true'
+        run: |
+          read -ra pkgs <<< "$PKG_ARGS"
+          ICED_TEST_BACKEND=tiny-skia nix develop -c cargo test "${pkgs[@]}"
+      - name: Model licence gate (no NC or non-commercial default downloads)
+        if: needs.changes.outputs.licences == 'true'
+        run: nix develop -c cargo run -p iwr-models -- check-licences
+      - name: Windows unit tests under Wine (MinGW cross-build)
+        if: needs.changes.outputs.wine == 'true'
+        env:
+          WINE_EXE: ${{ needs.changes.outputs.wine_exe }}
+        run: |
+          # The Nix shell links the Linux ONNX Runtime; the MinGW build links the Windows DLL, which Wine finds through WINEPATH.
+          ort_lib=$(scripts/ci/ort.sh win-x64 | sed -n 's/^ORT_LIB_LOCATION=//p')
+          export ORT_LIB_LOCATION="$ort_lib" ORT_PREFER_DYNAMIC_LINK=1 WINEPATH="$ort_lib"
+          if [ -n "$WINE_TEST_ARGS" ]; then
+            read -ra pkgs <<< "$WINE_TEST_ARGS"
+            # Wine's named pipes let a second server claim the name, which Windows refuses: that one test runs natively (agent-notes/wine.md).
+            nix develop .#windows -c cargo test --target x86_64-pc-windows-gnu "${pkgs[@]}" -- --skip round_trip_over_a_real_socket
+          fi
+          if [ "$WINE_EXE" = true ]; then
+            fr=$(nix develop -c printenv IWR_FONT_REGULAR); fb=$(nix develop -c printenv IWR_FONT_BOLD)
+            ICED_TEST_BACKEND=tiny-skia IWR_FONT_REGULAR="$fr" IWR_FONT_BOLD="$fb" \
+              nix develop .#windows -c cargo test --target x86_64-pc-windows-gnu -p iwr-ui --test snapshots
+            nix develop .#windows -c cargo build --target x86_64-pc-windows-gnu -p iwannaread -p iwr-ui
+            nix develop .#windows -c wine target/x86_64-pc-windows-gnu/debug/iwannaread.exe probe
+          fi
+      # iwr-store (bundled SQLite) and iwr-models (ring) compile C, which needs
+      # the target's SDK; they are covered by the Wine step and the native jobs.
+      - name: Cross-check Windows and macOS (type-check only)
+        if: needs.changes.outputs.cross == 'true'
+        run: |
+          read -ra pkgs <<< "$CROSS_ARGS"
+          for t in x86_64-pc-windows-msvc aarch64-apple-darwin; do
+            nix develop -c cargo check --target "$t" "${pkgs[@]}"
+          done
+
+  # The platform builds, on the runners that cost more per minute (Windows 2x, macOS 10x):
+  # for platform code on a pull request, always in the merge queue, on main and by hand, and
+  # only once the Linux job is green, so a change that already fails clippy costs nothing here.
+  native:
+    needs: [changes, linux]
+    if: ${{ !cancelled() && needs.changes.outputs.native == 'true' && needs.linux.result == 'success' }}
+    strategy:
+      fail-fast: true
+      matrix:
+        os: [windows-2025, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: ${{ matrix.os == 'macos-26' && 45 || 60 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: stable
+      - name: Cache the cargo registry and the built dependencies
+        uses: Swatinem/rust-cache@2201cc584a476d1b508be977bbe4b7d1c7a52e9c # v2.9.3
+        with:
+          shared-key: native-${{ matrix.os }}
+          save-if: ${{ env.SAVE_CACHES == 'true' }}
+          cache-on-failure: true
+      # The Nix shell gives Linux its ONNX Runtime; ort-sys downloads none, so these two runners
+      # need it by hand (the first run failed to link without it: docs/phase2/ci.md).
+      - name: ONNX Runtime (Microsoft's NuGet package, sha256 checked)
+        shell: bash
+        run: |
+          platform=${{ matrix.os == 'macos-26' && 'osx-arm64' || 'win-x64' }}
+          scripts/ci/ort.sh "$platform" | tee ort.env
+          grep -v '^ORT_DIR=' ort.env >> "$GITHUB_ENV"
+          sed -n 's/^ORT_DIR=//p' ort.env >> "$GITHUB_PATH"
+      - name: Build portable crates (iced + wgpu forks included)
+        run: >
+          cargo build -p iwr-core -p iwr-capture -p iwr-vision -p iwr-translate
+          -p iwr-bus -p iwr-surface -p iwr-ui -p iwannaread -p iwr-store -p iwr-models
+      - name: Core unit tests
+        run: >
+          cargo test -p iwr-core -p iwr-capture -p iwr-vision -p iwr-translate
+          -p iwr-bus -p iwr-surface -p iwr-store -p iwr-models
+
+  # Quality gates (docs/phase2/quality.md), each for the change that feeds it: OCR CER per
+  # bucket with the shipped models, the mini games' OCR, the MT eval from replayed cassettes.
+  # The only downloads are public and pinned: 36 MB of OCR models from Hugging Face
+  # (sha256-checked) and the OFL/Apache fonts the synthetic OCR set is rendered with. No keys.
+  quality:
+    needs: [changes, linux]
+    if: ${{ !cancelled() && needs.changes.outputs.quality == 'true' && needs.linux.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Free disk space (in the background)
+        run: scripts/ci/free-disk.sh
+      - uses: DeterminateSystems/nix-installer-action@e50d5f73bfe71c2dd0aa4218de8f4afa59f8f81d # v16
+      - name: Cache the cargo registry and the built dependencies (release profile)
+        uses: Swatinem/rust-cache@2201cc584a476d1b508be977bbe4b7d1c7a52e9c # v2.9.3
+        with:
+          shared-key: quality
+          key: ${{ hashFiles('flake.lock') }}
+          save-if: ${{ env.SAVE_CACHES == 'true' }}
+          cache-on-failure: true
+      - name: Cache the OCR test models
+        if: needs.changes.outputs.q_cer == 'true' || needs.changes.outputs.q_mini == 'true'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/models
+          key: test-models-${{ hashFiles('scripts/canary/dev-models.tsv') }}
+      - name: Cache the synthetic-set fonts
+        if: needs.changes.outputs.q_cer == 'true'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/fonts/google
+          key: synth-fonts-${{ hashFiles('tools/synth-ocr/scripts/fetch-fonts.sh') }}
+      - name: OCR test models (pinned, size and sha256 checked)
+        if: needs.changes.outputs.q_cer == 'true' || needs.changes.outputs.q_mini == 'true'
+        run: nix develop -c scripts/eval/fetch-test-models.sh
+      - name: Synthetic OCR set (ocr-synth-v1, generated and verified)
+        if: needs.changes.outputs.q_cer == 'true'
+        run: nix develop -c scripts/eval/ocr-set.sh
+      - name: CER gates per bucket
+        if: needs.changes.outputs.q_cer == 'true'
+        run: |
+          IWR_REQUIRE_MODELS=1 IWR_REQUIRE_OCR_SET=1 \
+            nix develop -c cargo test --release -p iwr-vision --test cer_gates -- --nocapture
+      - name: Mini games OCR (rendered screens against their truth)
+        if: needs.changes.outputs.q_mini == 'true'
+        run: |
+          IWR_REQUIRE_MODELS=1 ICED_TEST_BACKEND=tiny-skia \
+            nix develop -c cargo test --release -p iwr-minigames --test ocr -- --nocapture
+      - name: MT eval from replayed cassettes (chrF floors in eval/mt/gates.json)
+        if: needs.changes.outputs.q_mt == 'true'
+        run: nix develop -c scripts/eval/mt-replay.sh "$PWD/mt-replay"
+      - name: mt-eval's own tests (sacreBLEU parity)
+        if: needs.changes.outputs.q_mt == 'true'
+        run: nix develop -c cargo test --release --manifest-path tools/mt-eval/Cargo.toml
+      - name: Upload scores
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: quality
+          path: mt-replay
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # The required check: red when `changes` did not finish or any job failed or was cancelled,
+  # green when each passed or had nothing to do. It reports on merge_group too.
+  ci:
+    needs: [changes, linux, native, quality]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: scripts/ci
+      - name: Every job passed or had nothing to do
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: scripts/ci/gate.sh

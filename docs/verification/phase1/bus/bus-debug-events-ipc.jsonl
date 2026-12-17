@@ -1,0 +1,18 @@
+{"generation":1,"t_ns":110336563594552,"stage":"frame_captured","frame":10}
+{"generation":1,"t_ns":110336563600293,"stage":"gate_settled","frame":12}
+{"generation":1,"t_ns":110336568674826,"stage":"ocr_done","text":"行1"}
+{"generation":1,"t_ns":110336573760149,"stage":"translation_first_token"}
+{"generation":1,"t_ns":110336573763595,"stage":"translation_done","text":"line 1"}
+{"generation":1,"t_ns":110336573764888,"stage":"overlay_presented"}
+{"generation":2,"t_ns":110336573765228,"stage":"frame_captured","frame":20}
+{"generation":2,"t_ns":110336573765529,"stage":"gate_settled","frame":22}
+{"generation":2,"t_ns":110336578837136,"stage":"ocr_done","text":"行2"}
+{"generation":2,"t_ns":110336583912010,"stage":"translation_first_token"}
+{"generation":2,"t_ns":110336583916017,"stage":"translation_done","text":"line 2"}
+{"generation":2,"t_ns":110336583917029,"stage":"overlay_presented"}
+{"generation":3,"t_ns":110336583917250,"stage":"frame_captured","frame":30}
+{"generation":3,"t_ns":110336583917540,"stage":"gate_settled","frame":32}
+{"generation":3,"t_ns":110336588988456,"stage":"ocr_done","text":"行3"}
+{"generation":3,"t_ns":110336594112823,"stage":"translation_first_token"}
+{"generation":3,"t_ns":110336594146315,"stage":"translation_done","text":"line 3"}
+{"generation":3,"t_ns":110336594154861,"stage":"overlay_presented"}

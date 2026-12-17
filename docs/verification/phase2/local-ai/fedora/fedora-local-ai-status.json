@@ -1,0 +1,10 @@
+{
+  "model": "stand-in",
+  "phase": "failed",
+  "pid": null,
+  "reason": "Local AI is not available: no graphics card found. Translating with the built-in engine.",
+  "retry_helps": false,
+  "speed": null,
+  "url": null,
+  "way": "managed"
+}

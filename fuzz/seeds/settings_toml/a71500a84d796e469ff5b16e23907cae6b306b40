@@ -1,0 +1,13 @@
+version = 2
+targat_language = "en"
+mode = "in-place"
+ize = 21.0
+background_opacity =  "Noto Sans CJK JP"
+show_original = "below"
+
+ine]
+kind = "local"
+model = "sugoi-13a-q4km"
+
+[advanced]
+p =true

@@ -1,0 +1,5 @@
+# 2026-10-18T15:03:18-04:00 load: 9.43 29.57 36.00 model: qwen35-9b gguf: .cache/models/unsloth__Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf
+# gtt_used before load: 13112422400, after load: 19265196032 (delta 5867 MiB)
+# sampling: temperature 0.1 + {"top_k":40,"top_p":0.95,"min_p":0.05,"repeat_penalty":1.1,"seed":42,"chat_template_kwargs":{"enable_thinking":false}}; prompt: S3 built-in
+300 lines, 0 errors; TTFT p50 249.2 ms, p95 520.5 ms (min 145.1, max 869.1)
+# end 2026-10-18T15:07:12-04:00 load: 16.79 23.20 31.87

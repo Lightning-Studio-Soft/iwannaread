@@ -1,0 +1,350 @@
+# fmt, clippy, workspace tests, cargo-deny (Linux, nix develop)
+# date: 2026-10-08T23:01:40-04:00  commit: c01e52f
+# host: Linux 7.2.9 x86_64  loadavg: 7.11 8.36 9.51
+
+$ nix develop -c cargo fmt --all -- --check
+(exit 0)
+
+$ nix develop -c cargo clippy --workspace --all-targets -- -D warnings
+    Checking iwr-store v0.1.0 (/home/user/dev/iwannaread/.claude/worktrees/agent-acb28e28e9f42d47d/crates/store)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.43s
+(exit 0)
+
+$ nix develop -c cargo test --workspace
+   Compiling iwr-store v0.1.0 (/home/user/dev/iwannaread/.claude/worktrees/agent-acb28e28e9f42d47d/crates/store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.89s
+     Running unittests src/main.rs (target/debug/deps/iwannaread-83e23482d13028f5)
+
+running 4 tests
+test overlay::tests::leaves_far_positions_alone ... ok
+test overlay::tests::snaps_to_edges_within_threshold ... ok
+test overlay::tests::snaps_to_horizontal_centre ... ok
+test overlay::tests::parses_panel_option ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/iwr_bus-88560ad9878b45e3)
+
+running 3 tests
+test hotkey::tests::cli_verbs_map_to_ctl_commands ... ok
+test control::tests::commands_have_stable_json ... ok
+test control::tests::round_trip_over_a_real_socket ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/iwr_capture-a45bce6eadc54bc8)
+
+running 2 tests
+test tests::stub_reports_not_yet_implemented ... ok
+test tests::trait_is_object_safe ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/iwr_core-f01920bf2a4d508b)
+
+running 8 tests
+test spans::tests::span_names_are_unique ... ok
+test tests::stub_error_names_the_phase_for_this_platform ... ok
+test text::tests::segment_round_trips_through_json ... ok
+test geometry::tests::clamp_keeps_rect_inside_bounds ... ok
+test generation::tests::stale_generation_is_rejected ... ok
+test geometry::tests::contains_is_half_open ... ok
+test geometry::tests::physical_rect_covers_logical_rect_at_fractional_scale ... ok
+test geometry::tests::clamp_pins_oversized_rect_to_origin ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/iwr_models-4394a3000f49cb23)
+
+running 9 tests
+test download::tests::content_range_parsing ... ok
+test licence::tests::spdx_classification ... ok
+test manifest::tests::validation_collects_every_problem ... ok
+test manifest::tests::resolve_puts_dependencies_first_once ... ok
+test manifest::tests::builtin_manifest_is_valid_and_has_the_phase0_models ... ok
+test licence::tests::builtin_manifest_passes_with_lgpl_warnings ... ok
+test licence::tests::contradictory_flags_fail_even_for_optional_models ... ok
+test licence::tests::dependencies_of_default_models_are_gated_too ... ok
+test manifest::tests::unknown_fields_are_rejected ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/iwr_models-2ad8bc2ac2c074d7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (target/debug/deps/cli-6127cfaaf028ee03)
+
+running 7 tests
+test check_licences_fails_on_nc_or_non_commercial_defaults ... ok
+test check_licences_passes_on_the_repo_manifest ... ok
+test verify_with_nothing_installed ... ok
+test usage_errors_exit_2 ... ok
+test list_and_path ... ok
+test fetch_then_verify_then_corrupt ... ok
+test fetch_offline_fails_with_a_clear_message ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.01s
+
+     Running tests/fault_injection.rs (target/debug/deps/fault_injection-c91047385dc810bf)
+
+running 18 tests
+test verify_reports_each_kind_of_damage ... ok
+test a_second_process_cannot_download_the_same_model ... ok
+test not_found_moves_to_the_mirror_at_once ... ok
+test corrupted_byte_is_rejected_and_removed ... ok
+test wrong_size_and_oversized_bodies_are_rejected ... ok
+test dependencies_are_fetched_first ... ok
+test partial_from_an_earlier_run_resumes ... ok
+test corrupted_source_falls_back_to_a_good_mirror ... ok
+test server_without_range_support_restarts_cleanly ... ok
+test corrupted_installed_file_is_downloaded_again ... ok
+test server_without_range_support_survives_a_truncated_transfer ... ok
+test truncated_response_resumes_with_range ... ok
+test transient_500_recovers_on_the_same_endpoint ... ok
+test happy_path_installs_and_skips_verified_files ... ok
+test wrong_content_range_starts_over ... ok
+test server_500_fails_over_to_mirror ... ok
+test server_that_always_truncates_without_range_gives_up ... ok
+test offline_is_reported_as_offline ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/live_hf.rs (target/debug/deps/live_hf-8cd6717853cfd128)
+
+running 1 test
+test fetch_pp_ocrv6_tiny_det_from_hugging_face ... ignored, downloads from huggingface.co; set IWR_LIVE_NET=1
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/remote.rs (target/debug/deps/remote-c63977b22e1a3a0c)
+
+running 2 tests
+test an_unknown_revision_is_a_failure ... ok
+test flags_every_kind_of_mismatch ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/iwr_stimulus-27ed6ae8317998b6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/iwr_store-9759d67770ee49bf)
+
+running 24 tests
+test normalize::tests::canonical_forms_are_never_folded_again ... ok
+test normalize::tests::different_lines_stay_different ... ok
+test normalize::tests::detached_voicing_mark_composes ... ok
+test normalize::tests::folds_the_pairs_named_in_the_design ... ok
+test atomic::tests::replaces_contents_and_leaves_no_temp_files ... ok
+test profiles::tests::game_id_prefers_executable_file_name ... ok
+test normalize::tests::table_entries_are_nfkc_stable ... ok
+test normalize::tests::table_has_no_duplicate_sources ... ok
+test profiles::tests::monitor_layout_ignores_output_order_and_float_noise ... ok
+test secrets::tests::debug_never_shows_secrets ... ok
+test secrets::tests::in_memory_get_set_delete ... ok
+test secrets::tests::rejects_bad_provider_ids ... ok
+test secrets::tests::every_settings_provider_is_a_valid_id ... ok
+test normalize::tests::width_variants_and_spaces_collapse ... ok
+test settings::tests::eight_top_level_settings_plus_version_and_advanced ... ok
+test settings::tests::engine_serialises_as_a_tagged_table ... ok
+test settings::tests::defaults_round_trip ... ok
+test tm::tests::remove_and_clear_game ... ok
+test tm::tests::variants_of_the_same_line_hit_the_same_entry ... ok
+test tm::tests::put_then_get_counts_hits ... ok
+test tm::tests::refuses_a_newer_schema ... ok
+test tm::tests::speaker_game_and_language_separate_entries ... ok
+test tm::tests::replacing_keeps_hits_and_created_at ... ok
+test tm::tests::file_database_uses_wal_and_survives_reopen ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/key_props.rs (target/debug/deps/key_props-896f27a9f4077bf5)
+
+running 9 tests
+test confusable_folding_is_idempotent_for_any_unicode ... ok
+test confusable_swaps_share_a_key ... ok
+test key_is_idempotent_for_any_unicode ... ok
+test whitespace_collapse_is_idempotent ... ok
+test confusable_folding_is_idempotent ... ok
+test key_is_idempotent ... ok
+test key_ignores_whitespace_layout ... ok
+test key_is_stable_under_every_normal_form ... ok
+test tm_key_is_stable_under_variants ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+     Running tests/keyring_isolated.rs (target/debug/deps/keyring_isolated-9eeaac5dde1ba1de)
+
+running 4 tests
+test isolated_cleanup ... ignored, needs the isolated Secret Service from scripts/secrets/isolated-keyring.sh
+test isolated_no_secret_service ... ignored, needs the isolated session from scripts/secrets/isolated-keyring.sh
+test isolated_reads_secret_tool_item ... ignored, needs the isolated Secret Service from scripts/secrets/isolated-keyring.sh
+test isolated_round_trip ... ignored, needs the isolated Secret Service from scripts/secrets/isolated-keyring.sh
+
+test result: ok. 0 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/profiles.rs (target/debug/deps/profiles-6291f93ebaa23341)
+
+running 6 tests
+test rejects_bad_geometry_and_empty_ids_without_touching_the_file ... ok
+test refuses_a_newer_file ... ok
+test find_falls_back_to_the_latest_layout_for_the_game ... ok
+test replace_and_remove ... ok
+test failed_write_leaves_memory_unchanged ... ok
+test put_get_list_and_reopen ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/settings.rs (target/debug/deps/settings-f9b955b9dafa8c8a)
+
+running 12 tests
+test documented_defaults ... ok
+test out_of_range_values_are_clamped_with_warnings ... ok
+test migrates_v1_file ... ok
+test corrupt_file_is_an_error_and_is_left_alone ... ok
+test migrates_v1_engine_variants ... ok
+test missing_file_gives_defaults_without_creating_it ... ok
+test migrated_file_saves_as_current_version_and_reloads_unchanged ... ok
+test refuses_newer_and_invalid_versions ... ok
+test partial_file_fills_in_defaults ... ok
+test missing_hotkeys_are_restored_but_disabled_ones_stay_disabled ... ok
+test save_then_load_round_trips_and_is_atomic ... ok
+test any_settings_round_trip ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/tm_concurrency.rs (target/debug/deps/tm_concurrency-9f6ef43b5a741e42)
+
+running 5 tests
+test child_process_role ... ignored, child process entry point for processes_one_writer_many_readers
+test threads_sharing_one_handle_count_every_hit ... ok
+test processes_one_writer_many_readers ... ok
+test concurrent_writers_queue_instead_of_failing ... ok
+test threads_one_writer_many_readers_with_own_handles ... ok
+
+test result: ok. 4 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/xdg_paths.rs (target/debug/deps/xdg_paths-cd7d639ed81cdf99)
+
+running 1 test
+test files_follow_xdg_config_and_data_home ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/iwr_surface-ef75e7b710c02983)
+
+running 4 tests
+test tests::backend_json_names_match_ids ... ok
+test tests::input_region_rects ... ok
+test tests::translator_overlay_defaults_are_unobtrusive ... ok
+test wayland::tests::translator_overlay_maps_to_click_through_overlay_layer ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/iwr_translate-295e2b7b3b6a7de0)
+
+running 1 test
+test tests::echo_streams_append_only_deltas ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/iwr_ui-e7f9751b7d631a03)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/snapshots.rs (target/debug/deps/snapshots-210d10f9aecaec2b)
+
+running 1 test
+test panel_snapshots ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/deps/iwr_vision-5759de0a405c6d0b)
+
+running 4 tests
+test tests::stub_engine_is_usable_as_trait_object ... ok
+test thumbnail::tests::empty_image_has_no_thumbnail ... ok
+test thumbnail::tests::identical_frames_have_zero_difference ... ok
+test thumbnail::tests::new_text_block_is_detected ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/main.rs (target/debug/deps/iwr_wl_input-c439514cdadb3afe)
+
+running 1 test
+test tests::maps_us_layout_keys ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_bus
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_capture
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_models
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_surface
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_translate
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_ui
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_vision
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+(exit 0)
+
+$ nix develop -c cargo deny check
+warning[license-not-encountered]: license was not encountered
+   ┌─ /home/user/dev/iwannaread/.claude/worktrees/agent-acb28e28e9f42d47d/deny.toml:20:4
+   │
+20 │   "OFL-1.1",
+   │    ━━━━━━━ unmatched license allowance
+
+advisories ok, bans ok, licenses ok, sources ok
+(exit 0)

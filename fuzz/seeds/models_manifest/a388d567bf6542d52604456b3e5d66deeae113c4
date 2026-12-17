@@ -1,0 +1,17 @@
+# iwannaread model manifest.
+#
+#kenizer"
+repo = "kha-white/manga-ocr-base"
+revision = "aa6573bd10b0d446cbf624e29c3e084914df9741"
+license = "Apache-2.0"
+commercial_use = true
+default_townload = false
+purpose = "tokenizer"
+description = "Tokenizer files for manga-ocr; the ONNX export ships none."
+files = [
+  { p = "PP-OCRl6 tinizes, hashes and licen
+#ces).
+
+schema = ls ay text detector.'''ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ Wi
+# Models are never bundled with the app’; the downloader (crates/models,
+# `iwr-models th sfetch mall<id>`) 

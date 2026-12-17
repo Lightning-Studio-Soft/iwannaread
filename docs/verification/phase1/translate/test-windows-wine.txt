@@ -1,0 +1,107 @@
+# 2026-10-08 nix develop .#windows -c cargo test --target x86_64-pc-windows-gnu -p iwr-translate (test executables run under Wine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.16s
+     Running unittests src/lib.rs (target/x86_64-pc-windows-gnu/debug/deps/iwr_translate-199a7a2af61d8109.exe)
+
+running 27 tests
+test clean::tests::label_wait_is_short ... ok
+test clean::tests::leading_whitespace_and_newlines ... ok
+test clean::tests::learned_labels_are_held_for ... ok
+test clean::tests::only_the_first_line_is_shown ... ok
+test clean::tests::validate_flags_unclean_text ... ok
+test context::tests::a_cancelled_line_does_not_introduce_its_terms ... ok
+test clean::tests::wrapping_quotes_and_inner_quotes ... ok
+test context::tests::begin_scene_resets_turns_and_sets_summary ... ok
+test context::tests::empty_answers_are_not_recorded_and_history_is_clean ... ok
+test context::tests::echoed_labels_are_learned_per_speaker ... ok
+test context::tests::block_d_drops_in_batches ... ok
+test context::tests::scene_block_rendering ... ok
+test clean::tests::real_text_is_left_alone ... ok
+test context::tests::glossary_terms_are_injected_only_when_they_appear ... ok
+test context::tests::requests_are_pure_appends_between_rebases ... ok
+test context::tests::summary_refresh_is_deferred_to_the_next_rebase ... ok
+test context::tests::system_prompt_has_no_eval_names ... ok
+test deepl::tests::language_codes ... ok
+test http::tests::api_key_never_prints ... ok
+test clean::tests::s3_speaker_echo_forms_are_stripped ... ok
+test http::tests::redacted_hides_secret_headers ... ok
+test sse::tests::byte_by_byte_and_crlf_split_across_chunks ... ok
+test sse::tests::event_without_data_is_not_dispatched ... ok
+test sse::tests::named_events_and_comments ... ok
+test sse::tests::utf8_split_inside_a_character ... ok
+test tests::default_context_uses_default_system_prompt ... ok
+test tests::echo_streams_append_only_deltas ... ok
+
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/backends.rs (target/x86_64-pc-windows-gnu/debug/deps/backends-f83ce6ad57cb9d4f.exe)
+
+running 19 tests
+test anthropic_thinking_and_effort_are_configurable ... ok
+test anthropic_prewarm_shape ... ok
+test anthropic_request_shape ... ok
+test deepl_request_shape ... ok
+test llama_cpp_request_shape ... ok
+test openrouter_request_shape ... ok
+test wire_requests_are_append_only ... ok
+test anthropic_prewarm_and_summary_round_trip ... ok
+test anthropic_error_event ... ok
+test openai_error_chunk_and_summary ... ok
+test anthropic_http_error_and_refusal ... ok
+test retries_a_connection_dropped_before_the_response ... ok
+test anthropic_thinking_is_never_shown ... ok
+test openrouter_recorded_stream ... ok
+test deepl_round_trip_and_quota_error ... ok
+test anthropic_speaker_echo_is_cleaned_while_streaming ... ok
+test anthropic_docs_basic_stream ... ok
+test llama_server_recorded_stream ... ok
+test anthropic_cache_usage_and_ttft ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+     Running tests/cancel_fallback.rs (target/x86_64-pc-windows-gnu/debug/deps/cancel_fallback-acbd9240f5eb5bc0.exe)
+
+running 13 tests
+test a_stale_request_never_reaches_the_backend ... ok
+test an_empty_primary_answer_falls_back ... ok
+test a_fast_primary_never_starts_tier0 ... ok
+test a_slow_primary_falls_back_without_mixing ... ok
+test a_primary_failure_before_the_first_token_falls_back_at_once ... ok
+test a_newer_generation_cancels_the_older_stream ... ok
+test an_error_after_the_first_token_is_not_papered_over ... ok
+test both_failing_is_an_error ... ok
+test superseding_a_fallback_line_cancels_both_sides ... ok
+test waiting_for_a_first_token_is_interrupted ... ok
+test stale_deltas_never_reach_a_consumer_polling_all_streams ... ok
+test the_primary_still_wins_a_race_after_the_deadline ... ok
+test superseding_closes_the_http_connection ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.93s
+
+     Running tests/live_openrouter.rs (target/x86_64-pc-windows-gnu/debug/deps/live_openrouter-93497038345e1dab.exe)
+
+running 1 test
+test openrouter_haiku_with_the_full_context_engine ... ignored, live: needs OPENROUTER_API_KEY and the network; costs about $0.01
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/opus_mt.rs (target/x86_64-pc-windows-gnu/debug/deps/opus_mt-71cc98699646cf5f.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/session.rs (target/x86_64-pc-windows-gnu/debug/deps/session-b33ea5a22663934e.exe)
+
+running 3 tests
+test a_superseded_line_is_not_recorded ... ok
+test lines_are_recorded_cleaned_and_the_scene_is_prewarmed ... ok
+test the_summary_refreshes_in_the_background_and_lands_at_a_rebase ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+   Doc-tests iwr_translate
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

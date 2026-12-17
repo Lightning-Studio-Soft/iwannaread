@@ -1,0 +1,11 @@
+pid 2195676 (dbus-daemon): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus 
+pid 2195682 (sway): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-Gt3yggsi91,guid=0cfcd4436469a3b78e9f8ca96ac857a5 
+pid 2195707 (.swaybg-wrapped): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-Gt3yggsi91,guid=0cfcd4436469a3b78e9f8ca96ac857a5 
+pid 2195723 (iwr-stimulus): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-Gt3yggsi91,guid=0cfcd4436469a3b78e9f8ca96ac857a5 
+      1   ok   -> /tmp/claude-1000/iwr-rt181/wayland-1
+      1   ok   -> /tmp/dbus-Gt3yggsi91
+pid 2196543 (iwannaread): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-Gt3yggsi91,guid=0cfcd4436469a3b78e9f8ca96ac857a5 
+      1   ok   -> /tmp/claude-1000/iwr-rt181/wayland-1
+      1   ok   -> /tmp/dbus-Gt3yggsi91
+pid 2197724 (bash): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-Gt3yggsi91,guid=0cfcd4436469a3b78e9f8ca96ac857a5 
+audit: PASS (no connection to the live session bus, system bus or any other outside socket; no login session named)

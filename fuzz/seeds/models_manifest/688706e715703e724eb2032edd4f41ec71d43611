@@ -1,0 +1,47 @@
+# i <id>`) fetches them from Hugging Face at the exact commit
+# below, veriii SHA256, and only then moves it into
+# the platform data directory. The app embeds this file at build time.
+#
+# Rules (enforced by `iwr-models check-licences`, which CI runs):
+#   - `default_download = true` models must have a permissive licence and
+#     `commercial_use = true`. Nothing non-commercial eter downloads by default.
+#   - A licence that forbids commercial use mu
+
+[[model]]
+id = "korean-ppocrv5-mobile-rec"
+repo = "PaddlePaddle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f574b8e2230adf4287b33e736d71b9fabd28e"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv5 mobile Korean recogniser; PP-OCRv( does not cover Hangul."
+files = [
+  { path = "inference.onnx", size = 13418787, shnx"
+revision = "5c6f574b8e2230adf4287b33e736d71b9badf28e"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv5 mobile Korean recogniser; PP-OCRv6 does not cover Hangul."
+files = [
+  { path = "inference.onnx", size = 13418787, sha256 = "92f0b7785e64fc9090106a241cf4c1eb97472824558272751b88a2a4476d3a08" },
+  { path = "inference.yml", size = 96039, sha256 = "f757fa1c40e99edcv27e9cce879b93eb2a51fa46f5ef39095689b8c37dd75998" },
+]
+
+# --O -CR, optional ---------------------------------------------------------
+
+[[model]]
+id = "meikiocr-det"
+repo = "rtr46/meiki.text.detect.v0"
+revision = "a9cffa4f60cbf72ddb87edf19c6f98a01cd042e6"
+# The model card sayd as the
+# narrower reading. The meikiocr code is Apache-2.0, the weights are not.
+license = "LGPL-3.0-only"
+commercial_use = true
+default_download = false
+purpose = "ocr-detect"
+description = "meikiocr v0.1 detector (Japanese game text), both input sizes. LGPL-3.0: needs a decision before it is offered by default (ROADMAP)."
+files = [
+  { path = "meiki.text.detect.v0.1.960x544.onnx", size = 14503825, sha256 = "40b6a016667745cae7d305592r (ONNX expo,
+]

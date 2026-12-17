@@ -1,0 +1,45 @@
+ctl affinity exclude -> 0
+ctl affinity monitor -> 0
+ctl affinity none -> 0
+ctl hit alpha -> 0
+ctl read -> 0
+ctl arrange -> 0
+ctl panel 695 1689 2450 298 -> 0
+ctl read -> 0
+ctl hit nchittest -> 0
+ctl read -> 0
+ctl arrange -> 0
+ctl panel 695 1689 2450 298 -> 0
+ctl read -> 0
+ctl hit poll -> 0
+ctl read -> 0
+ctl arrange -> 0
+ctl panel 695 1689 2450 298 -> 0
+ctl read -> 0
+ctl hit llhook -> 0
+ctl read -> 0
+ctl arrange -> 0
+ctl panel 695 1689 2450 298 -> 0
+ctl read -> 0
+ctl hit split -> 0
+ctl read -> 0
+ctl arrange -> 0
+ctl panel 695 1689 2450 298 -> 0
+ctl read -> 0
+ctl arrange -> 0
+ctl read -> 0
+ctl status -> 0
+ctl reassert none -> 0
+ctl reassert event -> 0
+ctl reassert both -> 0
+ctl mouseactivate default -> 0
+ctl arrange -> 0
+ctl mouseactivate noactivate -> 0
+ctl read -> 0
+ctl status -> 0
+ctl monitor 0 -> 0
+ctl arrange -> 0
+ctl read -> 0
+ctl monitor \\.\DISPLAY1 -> 0
+ctl status -> 0
+ctl quit -> 0

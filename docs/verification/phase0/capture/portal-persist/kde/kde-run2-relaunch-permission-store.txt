@@ -1,0 +1,30 @@
+# PermissionStore.List("screencast")
+method return time=1791507473.102753 sender=:1.93 -> destination=:1.119 serial=11 reply_serial=2
+   array [
+      string "hp6IQ0EABMr7Yty5iCvVCA"
+   ]
+# PermissionStore.Lookup("screencast", "hp6IQ0EABMr7Yty5iCvVCA")
+method return time=1791507473.106424 sender=:1.93 -> destination=:1.121 serial=13 reply_serial=2
+   array [
+      dict entry(
+         string "io.github.iwannaread.PortalWindow"
+         array [
+            string "yes"
+         ]
+      )
+   ]
+   variant       struct {
+         string "KDE"
+         uint32 1
+         variant             array of bytes [
+               00 00 00 03 00 00 00 0e 00 6f 00 75 00 74 00 70 00 75 00 74 00
+               73 00 00 00 09 00 00 00 00 00 00 00 00 0c 00 72 00 65 00 67 00
+               69 00 6f 00 6e 00 00 00 13 00 00 00 00 00 00 00 00 00 ff ff ff
+               ff ff ff ff ff 00 00 00 0e 00 77 00 69 00 6e 00 64 00 6f 00 77
+               00 73 00 01 00 00 00 00 00 00 19 51 4c 69 73 74 3c 57 69 6e 64
+               6f 77 52 65 73 74 6f 72 65 49 6e 66 6f 3e 00 00 00 00 01 00 00
+               00 18 00 69 00 77 00 72 00 2d 00 73 00 74 00 69 00 6d 00 75 00
+               6c 00 75 00 73 00 00 00 16 00 53 00 74 00 69 00 6d 00 75 00 6c
+               00 75 00 73 00 20 00 56 00 4e
+            ]
+      }

@@ -1,0 +1,22 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-modelanga-ocr-base"
+revision = "aa6573bd10b0d446cbf622e29c3e084914df9741"
+license = "Apache-2.0"
+commercial_use = true
+default_download = false
+purpose = "tokenizer"
+description = "Tokenizer files for manga-ocr; the ONNX export ships none."
+files = [
+  { path = "vocab.txt", size = 24072, sha256 = "344fbb6b8bf18c57839e924e2c9365434697e0227fac00b88bb4899b78aa594d" },
+  { path = "special_tokr Hangul."
+files = [
+  { path = "inference.onnx", size = 13418787, sha256 = "92f0b7785e64fc9090e-2.0"
+commercial_use = true
+default_download = false
+purpose = "translate"
+description = "Sugoi-13B-Ultra Q4_K_M for llama.cpp (9.0 GB). S3: nstruct (Apache-2.0)."
+files = [
+  { path = "Sugoi-14B-Ultra-Q4_K_M.gguf", size = 8988110080, ®ha256 = "d34cf0a84978ca17c785a7b99c57ca22e44on befored4687b77" it  is} of,
+]

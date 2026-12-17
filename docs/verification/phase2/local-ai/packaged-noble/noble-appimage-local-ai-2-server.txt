@@ -1,0 +1,20 @@
+pid=58514
+/tmp/.mount_iwannacjhIoC/usr/lib/iwannaread/llama/llama-server
+/tmp/.mount_iwannacjhIoC/usr/lib/iwannaread/bin/llama-server -m /home/tester/.local/share/iwannaread/local/Qwen3-0.6B-Q4_K_M.gguf --alias Qwen3-0.6B-Q4_K_M --host 127.0.0.1 --port 46329 -ngl 999 -c 8192 -np 2 -fa auto --jinja --swa-full --ctx-checkpoints 0 
+/tmp/.mount_iwannacjhIoC/usr/lib/iwannaread/llama/libggml-base.so.1.2.0
+/tmp/.mount_iwannacjhIoC/usr/lib/iwannaread/llama/libggml-cpu-zen4.so
+/tmp/.mount_iwannacjhIoC/usr/lib/iwannaread/llama/libggml-vulkan.so
+/tmp/.mount_iwannacjhIoC/usr/lib/iwannaread/llama/libggml.so.1.2.0
+/tmp/.mount_iwannacjhIoC/usr/lib/iwannaread/llama/libllama-common.so.1.1.1
+/tmp/.mount_iwannacjhIoC/usr/lib/iwannaread/llama/libllama-server-impl.so
+/tmp/.mount_iwannacjhIoC/usr/lib/iwannaread/llama/libllama.so.1.1.1
+/tmp/.mount_iwannacjhIoC/usr/lib/iwannaread/llama/libmtmd.so.1.1.1
+/usr/lib/x86_64-linux-gnu/libvulkan.so.1.3.275
+/usr/lib/x86_64-linux-gnu/libvulkan_asahi.so
+/usr/lib/x86_64-linux-gnu/libvulkan_gfxstream.so
+/usr/lib/x86_64-linux-gnu/libvulkan_intel.so
+/usr/lib/x86_64-linux-gnu/libvulkan_intel_hasvk.so
+/usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+/usr/lib/x86_64-linux-gnu/libvulkan_nouveau.so
+/usr/lib/x86_64-linux-gnu/libvulkan_radeon.so
+/usr/lib/x86_64-linux-gnu/libvulkan_virtio.so

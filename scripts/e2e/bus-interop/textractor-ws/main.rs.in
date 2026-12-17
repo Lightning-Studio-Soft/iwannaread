@@ -1,0 +1,38 @@
+//! kuroahna/textractor_websocket's own WebSocket server (src/websocket.rs and
+//! src/mio_channel.rs, unmodified) driven on Linux the way the extension's
+//! `OnNewSentence` drives it: `Server::new(addr).start()`, then
+//! `send_message(sentence)` per sentence. The extension binds 0.0.0.0:6677;
+//! this binds the address given on the command line.
+//!
+//!   textractor-ws-linux <addr> <fixture.jsonl>
+//!
+//! Waits for one line on stdin (a client is connected), then sends each
+//! fixture frame's `text` after its `after_ms`.
+#![allow(dead_code)]
+
+mod mio_channel;
+mod websocket;
+
+use std::io::BufRead;
+use std::time::Duration;
+
+fn main() {
+    let mut args = std::env::args().skip(1);
+    let addr: std::net::SocketAddr = args.next().expect("addr").parse().expect("socket address");
+    let fixture = args.next().expect("fixture path");
+    let server = websocket::Server::new(addr).start();
+    println!("listening on {addr}");
+    let mut go = String::new();
+    std::io::stdin().lock().read_line(&mut go).expect("stdin");
+    for line in std::fs::read_to_string(fixture).expect("fixture").lines() {
+        if line.trim().is_empty() {
+            continue;
+        }
+        let frame: serde_json::Value = serde_json::from_str(line).expect("json");
+        std::thread::sleep(Duration::from_millis(frame["after_ms"].as_u64().unwrap_or(0)));
+        let text = frame["text"].as_str().expect("text");
+        server.send_message(text.into());
+        println!("sent {text:?}");
+    }
+    std::thread::sleep(Duration::from_secs(1));
+}

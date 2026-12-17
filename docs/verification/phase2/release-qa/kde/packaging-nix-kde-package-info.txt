@@ -1,0 +1,18 @@
+== package
+/nix/store/6by3s1hnigg3f9g8nrif488c022cj4wg-iwannaread-0.1.0
+== RUNPATH and NEEDED
+ 0x000000000000001d (RUNPATH)            Library runpath: [/nix/store/dsa4ky2h1m6khl1hf0g1vvl4bvx4hxg8-pipewire-1.6.9/lib:/nix/store/3rkximc0lgq702845dwk0j5s3dix0gyn-onnxruntime-1.27.1/lib:/nix/store/h4wfwic161kxrr74jlzla5lsm28hgary-glibc-2.44-25/lib:/nix/store/j7qx4s4mr17j1wqgvqdzj33lmrnzb387-gcc-16.2.0-lib/lib]
+ 0x0000000000000001 (NEEDED)             Shared library: [libonnxruntime.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libpipewire-0.3.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]
+== ldd (onnxruntime, pipewire)
+	libonnxruntime.so.1 => /nix/store/3rkximc0lgq702845dwk0j5s3dix0gyn-onnxruntime-1.27.1/lib/libonnxruntime.so.1 (0x00007ffff3a00000)
+	libpipewire-0.3.so.0 => /nix/store/dsa4ky2h1m6khl1hf0g1vvl4bvx4hxg8-pipewire-1.6.9/lib/libpipewire-0.3.so.0 (0x00007ffff7eae000)
+== wrapper environment
+LD_LIBRARY_PATH=${LD_LIBRARY_PATH/':''/nix/store/vjdqsn0bz2llabfqa746zfgk4kmswba5-vulkan-loader-1.4.357.0/lib'':'/':'}
+LD_LIBRARY_PATH='/nix/store/vjdqsn0bz2llabfqa746zfgk4kmswba5-vulkan-loader-1.4.357.0/lib'$LD_LIBRARY_PATH
+export IWR_FONT_REGULAR=${IWR_FONT_REGULAR-'/nix/store/0kkqz4afz9b0pj5m38yc2i4ckf4gijh8-noto-fonts-cjk-sans-2.004/share/fonts/opentype/noto-cjk/NotoSansCJK-Regular.ttc'}
+export IWR_FONT_BOLD=${IWR_FONT_BOLD-'/nix/store/0kkqz4afz9b0pj5m38yc2i4ckf4gijh8-noto-fonts-cjk-sans-2.004/share/fonts/opentype/noto-cjk/NotoSansCJK-Bold.ttc'}

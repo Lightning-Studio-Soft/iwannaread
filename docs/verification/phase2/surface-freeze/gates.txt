@@ -1,0 +1,45 @@
+== fmt: nix develop -c cargo fmt --all -- --check (load 73.81 72.59 67.94 75/12723 1650273)
+== fmt rc=0
+== clippy: nix develop -c cargo clippy --workspace --all-targets -- -D warnings (load 74.30 72.71 68.00 75/12727 1650333)
+    Checking iwr-surface v0.1.0 (/home/user/dev/iwannaread-wt/surface-freeze/crates/surface)
+    Checking iwannaread v0.1.0 (/home/user/dev/iwannaread-wt/surface-freeze/crates/app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 11.31s
+== clippy rc=0
+== test: env IWR_REQUIRE_MODELS=1 IWR_MODELS_DIR=/home/user/dev/iwannaread/.cache/models nix develop -c cargo test --workspace (load 74.73 72.90 68.14 69/12697 1650451)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+== test rc=0
+     21 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+      2 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+      2 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+      2 test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+      1 test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.45s
+      1 test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.00s
+      1 test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+      1 test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.19s
+== deny: nix develop -c cargo deny check (load 73.30 74.58 70.89 53/12374 1701131)
+          │   └── (dev) iwr-remote v0.1.0 (*)
+          ├── winit v0.30.12 (*)
+          └── zbus v5.19.0 (*)
+
+advisories ok, bans ok, licenses ok, sources ok
+== deny rc=0
+== windows: nix develop .#windows -c cargo check --workspace --all-targets --target x86_64-pc-windows-gnu (load 71.72 74.15 70.83 57/12343 1701659)
+    Checking iwr-store v0.1.0 (/home/user/dev/iwannaread-wt/surface-freeze/crates/store)
+    Checking iwr-pipeline v0.1.0 (/home/user/dev/iwannaread-wt/surface-freeze/crates/pipeline)
+    Checking iwannaread v0.1.0 (/home/user/dev/iwannaread-wt/surface-freeze/crates/app)
+    Checking iwr-pipeline-report v0.1.0 (/home/user/dev/iwannaread-wt/surface-freeze/tools/pipeline-report)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4m 52s
+== windows rc=0
+== test summary: 70 test binaries, 758 passed, 0 failed
+== macos: nix develop -c cargo check --target aarch64-apple-darwin -p iwr-surface -p iwannaread
+
+warning: build failed, waiting for other jobs to finish...
+== macos rc=101
+   (the app's check stops in libsqlite3-sys's C build for the darwin target on this machine, a dependency of iwr-store; not code from this change)
+== macos iwr-surface: nix develop -c cargo check --target aarch64-apple-darwin -p iwr-surface
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 25.42s
+== macos iwr-surface rc=0

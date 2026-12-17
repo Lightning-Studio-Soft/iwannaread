@@ -1,0 +1,147 @@
+=== gnome-50.4
+INFO geometry scale=1 logical=1920x1080 x_root_scale=1 overlay_scale=1 panel_x=760x196@580,824 panel_logical=760x196@580,824
+INFO message tray sources before=[\\"System\\"] after=[\\"System\\"]
+INFO pixel probe 38x16+884+953: game-only=(0,70,25) with-overlay=(11,27,24) expected~(11,27,24)
+INFO game press: button-press button=0 col=161 row=71 (expected col~161 row~71)
+INFO control without ABOVE: overlay stacked BELOW the fullscreen game (ABOVE is required)
+INFO control WM_HINTS input=True + NORMAL type: clicking it MOVED focus away from the game (input=False is required)
+INFO control IWR_TOGGLE_STRATEGY=shape (XShape change on the mapped window): interactive switch 1=ignored 2=ignored 3=ignored
+INFO geometry scale=1 logical=1920x1080 x_root_scale=1 overlay_scale=1 panel_x=760x196@580,824 panel_logical=760x196@580,824
+INFO [1.00] sharpness: PSNR(actual vs ideal)=72.3683 dB, edge energy actual=181.119 ideal=181.032 ratio=1.00048
+INFO geometry scale=1.25 logical=1536x864 x_root_scale=2 overlay_scale=2 panel_x=1520x392@776,1216 panel_logical=760x196@388,608
+INFO [1.25] sharpness: PSNR(actual vs ideal)=36.544 dB, edge energy actual=134.855 ideal=134.611 ratio=1.00181
+INFO geometry scale=1.5 logical=1280x720 x_root_scale=2 overlay_scale=2 panel_x=1520x392@520,928 panel_logical=760x196@260,464
+INFO [1.50] sharpness: PSNR(actual vs ideal)=36.2472 dB, edge energy actual=106.303 ideal=115.417 ratio=0.921034
+passed 62 failed 0
+=== gnome-50.4-x11game
+INFO geometry scale=1 logical=1920x1080 x_root_scale=1 overlay_scale=1 panel_x=760x196@580,824 panel_logical=760x196@580,824
+INFO message tray sources before=[\\"System\\"] after=[\\"System\\"]
+INFO pixel probe 38x16+884+953: game-only=(143,98,36) with-overlay=(40,32,26) expected~(40,32,26)
+INFO game press: {"button":1,"event":"button-press","t_ms":4404,"x":960,"y":922} (expected x~960 y~922)
+INFO control without ABOVE: overlay stacked BELOW the fullscreen game (ABOVE is required)
+INFO control WM_HINTS input=True + NORMAL type: clicking it MOVED focus away from the game (input=False is required)
+INFO control IWR_TOGGLE_STRATEGY=shape (XShape change on the mapped window): interactive switch 1=honoured 2=honoured 3=honoured
+INFO geometry scale=1 logical=1920x1080 x_root_scale=1 overlay_scale=1 panel_x=760x196@580,824 panel_logical=760x196@580,824
+INFO [1.00] sharpness: PSNR(actual vs ideal)=56.2782 dB, edge energy actual=171.692 ideal=171.58 ratio=1.00065
+INFO geometry scale=1.25 logical=1536x864 x_root_scale=2 overlay_scale=2 panel_x=1520x392@776,1216 panel_logical=760x196@388,608
+INFO [1.25] sharpness: PSNR(actual vs ideal)=36.5083 dB, edge energy actual=135.243 ideal=135.002 ratio=1.00179
+INFO geometry scale=1.5 logical=1280x720 x_root_scale=2 overlay_scale=2 panel_x=1520x392@520,928 panel_logical=760x196@260,464
+INFO [1.50] sharpness: PSNR(actual vs ideal)=36.2245 dB, edge energy actual=103.016 ideal=111.913 ratio=0.920501
+passed 62 failed 0
+=== gnome-49.4-native
+INFO geometry scale=1 logical=1920x1080 x_root_scale=1 overlay_scale=1 panel_x=760x196@580,824 panel_logical=760x196@580,824
+INFO message tray sources before=[\\"System\\"] after=[\\"System\\"]
+INFO pixel probe 38x16+884+953: game-only=(0,70,25) with-overlay=(11,27,24) expected~(11,27,24)
+INFO game press: button-press button=0 col=161 row=71 (expected col~161 row~71)
+INFO control without ABOVE: overlay stacked BELOW the fullscreen game (ABOVE is required)
+INFO control WM_HINTS input=True + NORMAL type: clicking it MOVED focus away from the game (input=False is required)
+INFO control IWR_TOGGLE_STRATEGY=shape (XShape change on the mapped window): interactive switch 1=ignored 2=ignored 3=ignored
+INFO geometry scale=1 logical=1920x1080 x_root_scale=1 overlay_scale=1 panel_x=760x196@580,824 panel_logical=760x196@580,824
+INFO [1.00] sharpness: PSNR(actual vs ideal)=72.3683 dB, edge energy actual=181.119 ideal=181.032 ratio=1.00048
+INFO geometry scale=1.25 logical=1536x864 x_root_scale=2 overlay_scale=2 panel_x=1520x392@776,1216 panel_logical=760x196@388,608
+INFO [1.25] sharpness: PSNR(actual vs ideal)=36.544 dB, edge energy actual=134.855 ideal=134.611 ratio=1.00181
+INFO geometry scale=1.5 logical=1280x720 x_root_scale=2 overlay_scale=2 panel_x=1520x392@520,928 panel_logical=760x196@260,464
+INFO [1.50] sharpness: PSNR(actual vs ideal)=36.2472 dB, edge energy actual=106.303 ideal=115.417 ratio=0.921034
+passed 62 failed 0
+=== gnome-49.4-nonnative
+INFO geometry scale=1 logical=1920x1080 x_root_scale=1 overlay_scale=1 panel_x=760x196@580,824 panel_logical=760x196@580,824
+INFO message tray sources before=[\\"System\\"] after=[\\"System\\"]
+INFO pixel probe 38x16+884+953: game-only=(0,70,25) with-overlay=(11,27,24) expected~(11,27,24)
+INFO game press: button-press button=0 col=161 row=71 (expected col~161 row~71)
+INFO control without ABOVE: overlay stacked BELOW the fullscreen game (ABOVE is required)
+INFO control WM_HINTS input=True + NORMAL type: clicking it MOVED focus away from the game (input=False is required)
+INFO control IWR_TOGGLE_STRATEGY=shape (XShape change on the mapped window): interactive switch 1=ignored 2=ignored 3=ignored
+INFO geometry scale=1 logical=1920x1080 x_root_scale=1 overlay_scale=1 panel_x=760x196@580,824 panel_logical=760x196@580,824
+INFO [1.00] sharpness: PSNR(actual vs ideal)=72.3683 dB, edge energy actual=181.119 ideal=181.032 ratio=1.00048
+INFO geometry scale=1.25 logical=1536x864 x_root_scale=1 overlay_scale=1 panel_x=760x196@388,608 panel_logical=760x196@388,608
+INFO [1.25] sharpness: PSNR(actual vs ideal)=29.3257 dB, edge energy actual=98.2857 ideal=134.611 ratio=0.730146
+INFO geometry scale=1.5 logical=1280x720 x_root_scale=1 overlay_scale=1 panel_x=760x196@260,464 panel_logical=760x196@260,464
+INFO [1.50] sharpness: PSNR(actual vs ideal)=28.031 dB, edge energy actual=73.6679 ideal=115.417 ratio=0.638276
+passed 62 failed 0
+=== gnome-48.2-native
+INFO geometry scale=1 logical=1920x1080 x_root_scale=1 overlay_scale=1 panel_x=760x196@580,824 panel_logical=760x196@580,824
+INFO message tray sources before=[\\"System\\"] after=[\\"System\\"]
+INFO pixel probe 38x16+884+953: game-only=(0,70,25) with-overlay=(11,27,24) expected~(11,27,24)
+INFO game press: button-press button=0 col=161 row=71 (expected col~161 row~71)
+INFO control without ABOVE: overlay stacked BELOW the fullscreen game (ABOVE is required)
+INFO control WM_HINTS input=True + NORMAL type: clicking it MOVED focus away from the game (input=False is required)
+INFO control IWR_TOGGLE_STRATEGY=shape (XShape change on the mapped window): interactive switch 1=ignored 2=ignored 3=ignored
+INFO geometry scale=1 logical=1920x1080 x_root_scale=1 overlay_scale=1 panel_x=760x196@580,824 panel_logical=760x196@580,824
+INFO [1.00] sharpness: PSNR(actual vs ideal)=72.3683 dB, edge energy actual=181.119 ideal=181.032 ratio=1.00048
+INFO geometry scale=1.25 logical=1536x864 x_root_scale=2 overlay_scale=2 panel_x=1520x392@776,1216 panel_logical=760x196@388,608
+INFO [1.25] sharpness: PSNR(actual vs ideal)=36.544 dB, edge energy actual=134.855 ideal=134.611 ratio=1.00181
+INFO geometry scale=1.5 logical=1280x720 x_root_scale=2 overlay_scale=2 panel_x=1520x392@520,928 panel_logical=760x196@260,464
+INFO [1.50] sharpness: PSNR(actual vs ideal)=36.2472 dB, edge energy actual=106.303 ideal=115.417 ratio=0.921034
+passed 62 failed 0
+=== gnome-48.2-nonnative
+INFO geometry scale=1 logical=1920x1080 x_root_scale=1 overlay_scale=1 panel_x=760x196@580,824 panel_logical=760x196@580,824
+INFO message tray sources before=[\\"System\\"] after=[\\"System\\"]
+INFO pixel probe 38x16+884+953: game-only=(0,70,25) with-overlay=(11,27,24) expected~(11,27,24)
+INFO game press: button-press button=0 col=161 row=71 (expected col~161 row~71)
+INFO control without ABOVE: overlay stacked BELOW the fullscreen game (ABOVE is required)
+INFO control WM_HINTS input=True + NORMAL type: clicking it MOVED focus away from the game (input=False is required)
+INFO control IWR_TOGGLE_STRATEGY=shape (XShape change on the mapped window): interactive switch 1=ignored 2=honoured 3=honoured
+INFO geometry scale=1 logical=1920x1080 x_root_scale=1 overlay_scale=1 panel_x=760x196@580,824 panel_logical=760x196@580,824
+INFO [1.00] sharpness: PSNR(actual vs ideal)=72.3683 dB, edge energy actual=181.119 ideal=181.032 ratio=1.00048
+INFO geometry scale=1.25 logical=1536x864 x_root_scale=1 overlay_scale=1 panel_x=760x196@388,608 panel_logical=760x196@388,608
+INFO [1.25] sharpness: PSNR(actual vs ideal)=29.3257 dB, edge energy actual=98.2857 ideal=134.611 ratio=0.730146
+INFO geometry scale=1.5 logical=1280x720 x_root_scale=1 overlay_scale=1 panel_x=760x196@260,464 panel_logical=760x196@260,464
+INFO [1.50] sharpness: PSNR(actual vs ideal)=28.031 dB, edge energy actual=73.6679 ideal=115.417 ratio=0.638276
+passed 62 failed 0
+=== gnome-48.2-native-x11game
+INFO geometry scale=1 logical=1920x1080 x_root_scale=1 overlay_scale=1 panel_x=760x196@580,824 panel_logical=760x196@580,824
+INFO message tray sources before=[\\"System\\"] after=[\\"System\\"]
+INFO pixel probe 38x16+884+953: game-only=(143,98,36) with-overlay=(40,32,26) expected~(40,32,26)
+INFO game press: {"button":1,"event":"button-press","t_ms":3158,"x":960,"y":922} (expected x~960 y~922)
+INFO control without ABOVE: overlay stacked BELOW the fullscreen game (ABOVE is required)
+INFO control WM_HINTS input=True + NORMAL type: clicking it MOVED focus away from the game (input=False is required)
+INFO control IWR_TOGGLE_STRATEGY=shape (XShape change on the mapped window): interactive switch 1=honoured 2=honoured 3=honoured
+INFO geometry scale=1 logical=1920x1080 x_root_scale=1 overlay_scale=1 panel_x=760x196@580,824 panel_logical=760x196@580,824
+INFO [1.00] sharpness: PSNR(actual vs ideal)=56.2782 dB, edge energy actual=171.692 ideal=171.58 ratio=1.00065
+INFO geometry scale=1.25 logical=1536x864 x_root_scale=2 overlay_scale=2 panel_x=1520x392@776,1216 panel_logical=760x196@388,608
+INFO [1.25] sharpness: PSNR(actual vs ideal)=36.5083 dB, edge energy actual=135.243 ideal=135.002 ratio=1.00179
+INFO geometry scale=1.5 logical=1280x720 x_root_scale=2 overlay_scale=2 panel_x=1520x392@520,928 panel_logical=760x196@260,464
+INFO [1.50] sharpness: PSNR(actual vs ideal)=36.2245 dB, edge energy actual=103.016 ideal=111.913 ratio=0.920501
+passed 62 failed 0
+=== toggle reliability
+GNOME 50.4 shape: 2/10 cycles fully correct
+GNOME 50.4 remap: 10/10 cycles fully correct
+GNOME 49 shape: 1/10 cycles fully correct
+GNOME 49 remap: 10/10 cycles fully correct
+GNOME 48 shape: 1/10 cycles fully correct
+GNOME 48 remap: 10/10 cycles fully correct
+MATRIX-DONE
+=== gnome-51.0
+INFO geometry scale=1 logical=1920x1080 x_root_scale=1 overlay_scale=1 panel_x=760x196@580,824 panel_logical=760x196@580,824
+INFO message tray sources before=[\\"System\\"] after=[\\"System\\"]
+INFO pixel probe 38x16+884+953: game-only=(0,70,25) with-overlay=(11,27,24) expected~(11,27,24)
+INFO game press: button-press button=0 col=161 row=71 (expected col~161 row~71)
+INFO control without ABOVE: overlay stacked BELOW the fullscreen game (ABOVE is required)
+INFO control WM_HINTS input=True + NORMAL type: clicking it MOVED focus away from the game (input=False is required)
+INFO control IWR_TOGGLE_STRATEGY=shape (XShape change on the mapped window): interactive switch 1=honoured 2=honoured 3=honoured
+INFO geometry scale=1 logical=1920x1080 x_root_scale=1 overlay_scale=1 panel_x=760x196@580,824 panel_logical=760x196@580,824
+INFO [1.00] sharpness: PSNR(actual vs ideal)=72.3683 dB, edge energy actual=181.119 ideal=181.032 ratio=1.00048
+INFO geometry scale=1.25 logical=1536x864 x_root_scale=2 overlay_scale=2 panel_x=1520x392@776,1216 panel_logical=760x196@388,608
+INFO [1.25] sharpness: PSNR(actual vs ideal)=36.544 dB, edge energy actual=134.855 ideal=134.611 ratio=1.00181
+INFO geometry scale=1.5 logical=1280x720 x_root_scale=2 overlay_scale=2 panel_x=1520x392@520,928 panel_logical=760x196@260,464
+INFO [1.50] sharpness: PSNR(actual vs ideal)=36.2472 dB, edge energy actual=106.303 ideal=115.417 ratio=0.921034
+passed 62 failed 0
+=== gnome-51.0-x11game
+INFO geometry scale=1 logical=1920x1080 x_root_scale=1 overlay_scale=1 panel_x=760x196@580,824 panel_logical=760x196@580,824
+INFO message tray sources before=[\\"System\\"] after=[\\"System\\"]
+INFO pixel probe 38x16+884+953: game-only=(143,98,36) with-overlay=(40,32,26) expected~(40,32,26)
+INFO game press: {"button":1,"event":"button-press","t_ms":3206,"x":960,"y":922} (expected x~960 y~922)
+INFO control without ABOVE: overlay stacked BELOW the fullscreen game (ABOVE is required)
+INFO control WM_HINTS input=True + NORMAL type: clicking it MOVED focus away from the game (input=False is required)
+INFO control IWR_TOGGLE_STRATEGY=shape (XShape change on the mapped window): interactive switch 1=honoured 2=honoured 3=honoured
+INFO geometry scale=1 logical=1920x1080 x_root_scale=1 overlay_scale=1 panel_x=760x196@580,824 panel_logical=760x196@580,824
+INFO [1.00] sharpness: PSNR(actual vs ideal)=56.2782 dB, edge energy actual=171.692 ideal=171.58 ratio=1.00065
+INFO geometry scale=1.25 logical=1536x864 x_root_scale=2 overlay_scale=2 panel_x=1520x392@776,1216 panel_logical=760x196@388,608
+INFO [1.25] sharpness: PSNR(actual vs ideal)=36.5083 dB, edge energy actual=135.243 ideal=135.002 ratio=1.00179
+INFO geometry scale=1.5 logical=1280x720 x_root_scale=2 overlay_scale=2 panel_x=1520x392@520,928 panel_logical=760x196@260,464
+INFO [1.50] sharpness: PSNR(actual vs ideal)=36.2245 dB, edge energy actual=103.016 ideal=111.913 ratio=0.920501
+passed 62 failed 0
+=== toggle reliability
+GNOME 51.0 shape: 1/10 cycles fully correct
+GNOME 51.0 remap: 10/10 cycles fully correct
+MATRIX-DONE gnome-51.0 gnome-51.0-x11game toggle-51.0

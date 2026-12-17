@@ -1,0 +1,42 @@
+{"clock":{"monotonic_ns":119147494770357,"monotonic_raw_ns":119146257150923,"realtime_ns":1791523149141967077},"clock_name":"CLOCK_MONOTONIC","config":{"backoff":{"factor":2.0,"initial":{"nanos":250000000,"secs":0},"max":{"nanos":0,"secs":5}},"connect_timeout":{"nanos":0,"secs":5},"drop_repeats":true,"filters":{"filters":[{"filter":"chars","keep_unrepeated":true,"repeats":"auto"},{"filter":"line","repeats":"auto"}]},"language":null,"url":"ws://127.0.0.1:6677"},"event":"start"}
+{"clock":{"monotonic_ns":119147495216824,"monotonic_raw_ns":119146257597389,"realtime_ns":1791523149142413613},"event":"disconnected","reason":"IO error: Connection refused (os error 111)","retry_in_ms":250}
+{"clock":{"monotonic_ns":119147746825396,"monotonic_raw_ns":119146509205312,"realtime_ns":1791523149394022065},"event":"disconnected","reason":"IO error: Connection refused (os error 111)","retry_in_ms":500}
+{"clock":{"monotonic_ns":119148249331257,"monotonic_raw_ns":119147011709766,"realtime_ns":1791523149896527957},"event":"disconnected","reason":"IO error: Connection refused (os error 111)","retry_in_ms":1000}
+{"clock":{"monotonic_ns":119149250413710,"monotonic_raw_ns":119148012789262,"realtime_ns":1791523150897610380},"event":"disconnected","reason":"IO error: Connection refused (os error 111)","retry_in_ms":2000}
+{"clock":{"monotonic_ns":119149525671915,"monotonic_raw_ns":119148288046791,"realtime_ns":1791523151172868595},"event":"raw_connected","url":"ws://127.0.0.1:6677"}
+{"clock":{"monotonic_ns":119151252630075,"monotonic_raw_ns":119150014999972,"realtime_ns":1791523152899826835},"event":"connected","url":"ws://127.0.0.1:6677"}
+{"clock":{"monotonic_ns":119167463158499,"monotonic_raw_ns":119166225482516,"realtime_ns":1791523169110355289},"event":"raw_frame","t_ns":119167463141938,"text":"䏠"}
+{"clock":{"monotonic_ns":119167463281019,"monotonic_raw_ns":119166225605035,"realtime_ns":1791523169110477839},"event":"text","raw":"䏠","received_ns":119167463248097,"seq":1,"source":"textractor","text":"䏠"}
+{"clock":{"monotonic_ns":119168463324095,"monotonic_raw_ns":119167225645257,"realtime_ns":1791523170110520885},"event":"raw_frame","t_ns":119168463307924,"text":"䏠"}
+{"clock":{"monotonic_ns":119169463499042,"monotonic_raw_ns":119168225817595,"realtime_ns":1791523171110695742},"event":"raw_frame","t_ns":119169463475929,"text":"䏠"}
+{"clock":{"monotonic_ns":119170463264696,"monotonic_raw_ns":119169225580117,"realtime_ns":1791523172110461476},"event":"raw_frame","t_ns":119170463248947,"text":"䏠"}
+{"clock":{"monotonic_ns":119171462753225,"monotonic_raw_ns":119170225065771,"realtime_ns":1791523173109950015},"event":"raw_frame","t_ns":119171462737836,"text":"䏠"}
+{"clock":{"monotonic_ns":119172463049001,"monotonic_raw_ns":119171225358765,"realtime_ns":1791523174110245781},"event":"raw_frame","t_ns":119172463029765,"text":"䏠"}
+{"clock":{"monotonic_ns":119173462887224,"monotonic_raw_ns":119172225194093,"realtime_ns":1791523175110084013},"event":"raw_frame","t_ns":119173462870242,"text":"䏠"}
+{"clock":{"monotonic_ns":119174462956714,"monotonic_raw_ns":119173225260594,"realtime_ns":1791523176110153503},"event":"raw_frame","t_ns":119174462940794,"text":"䏠"}
+{"clock":{"monotonic_ns":119175463104745,"monotonic_raw_ns":119174225405872,"realtime_ns":1791523177110301525},"event":"raw_frame","t_ns":119175463087633,"text":"䏠"}
+{"clock":{"monotonic_ns":119176463422398,"monotonic_raw_ns":119175225720777,"realtime_ns":1791523178110619048},"event":"raw_frame","t_ns":119176463397491,"text":"䏠"}
+{"clock":{"monotonic_ns":119177462933103,"monotonic_raw_ns":119176225228422,"realtime_ns":1791523179110129863},"event":"raw_frame","t_ns":119177462915500,"text":"䏠"}
+{"clock":{"monotonic_ns":119178463111433,"monotonic_raw_ns":119177225403927,"realtime_ns":1791523180110308223},"event":"raw_frame","t_ns":119178463091205,"text":"䏠"}
+{"clock":{"monotonic_ns":119179462646251,"monotonic_raw_ns":119178224935717,"realtime_ns":1791523181109842891},"event":"raw_frame","t_ns":119179462620523,"text":"䏠"}
+{"clock":{"monotonic_ns":119180913133612,"monotonic_raw_ns":119179675418890,"realtime_ns":1791523182560330372},"event":"raw_frame","t_ns":119180913114767,"text":"䏠睠"}
+{"clock":{"monotonic_ns":119180913286018,"monotonic_raw_ns":119179675571165,"realtime_ns":1791523182560482818},"event":"text","raw":"䏠睠","received_ns":119180913243157,"seq":2,"source":"textractor","text":"䏠睠"}
+{"clock":{"monotonic_ns":119182412501714,"monotonic_raw_ns":119181174782564,"realtime_ns":1791523184059698364},"event":"raw_frame","t_ns":119182412478330,"text":"睠"}
+{"clock":{"monotonic_ns":119182412689516,"monotonic_raw_ns":119181174970325,"realtime_ns":1791523184059886266},"event":"text","raw":"睠","received_ns":119182412636587,"seq":3,"source":"textractor","text":"睠"}
+{"clock":{"monotonic_ns":119183913233431,"monotonic_raw_ns":119182675509829,"realtime_ns":1791523185560430221},"event":"raw_frame","t_ns":119183913217221,"text":"燐"}
+{"clock":{"monotonic_ns":119183913352224,"monotonic_raw_ns":119182675628591,"realtime_ns":1791523185560549044},"event":"text","raw":"燐","received_ns":119183913320314,"seq":4,"source":"textractor","text":"燐"}
+{"clock":{"monotonic_ns":119185413099885,"monotonic_raw_ns":119184175372136,"realtime_ns":1791523187060296554},"event":"raw_frame","t_ns":119185413075739,"text":"睠"}
+{"clock":{"monotonic_ns":119185413281335,"monotonic_raw_ns":119184175553345,"realtime_ns":1791523187060478095},"event":"text","raw":"睠","received_ns":119185413230860,"seq":5,"source":"textractor","text":"睠"}
+{"clock":{"monotonic_ns":119186913260349,"monotonic_raw_ns":119185675527952,"realtime_ns":1791523188560457139},"event":"raw_frame","t_ns":119186913243197,"text":"睠"}
+{"clock":{"monotonic_ns":119188413056860,"monotonic_raw_ns":119187175320047,"realtime_ns":1791523190060253650},"event":"raw_frame","t_ns":119188413040269,"text":"睠"}
+{"clock":{"monotonic_ns":119189912923762,"monotonic_raw_ns":119188675182504,"realtime_ns":1791523191560120532},"event":"raw_frame","t_ns":119189912905859,"text":"熠熠"}
+{"clock":{"monotonic_ns":119189913060078,"monotonic_raw_ns":119188675318849,"realtime_ns":1791523191560256898},"event":"text","raw":"熠熠","received_ns":119189913024711,"seq":6,"source":"textractor","text":"熠熠"}
+{"clock":{"monotonic_ns":119191412624321,"monotonic_raw_ns":119190174878719,"realtime_ns":1791523193059821101},"event":"raw_frame","t_ns":119191412607659,"text":"睠"}
+{"clock":{"monotonic_ns":119191412737803,"monotonic_raw_ns":119190174992092,"realtime_ns":1791523193059934623},"event":"text","raw":"睠","received_ns":119191412706044,"seq":7,"source":"textractor","text":"睠"}
+{"clock":{"monotonic_ns":119192912796072,"monotonic_raw_ns":119191675046097,"realtime_ns":1791523194559992741},"event":"raw_frame","t_ns":119192912772397,"text":"鍰"}
+{"clock":{"monotonic_ns":119192912986779,"monotonic_raw_ns":119191675236664,"realtime_ns":1791523194560183529},"event":"text","raw":"鍰","received_ns":119192912935353,"seq":8,"source":"textractor","text":"鍰"}
+{"clock":{"monotonic_ns":119194412429292,"monotonic_raw_ns":119193174674867,"realtime_ns":1791523196059625962},"event":"raw_frame","t_ns":119194412407080,"text":"燐"}
+{"clock":{"monotonic_ns":119194412622634,"monotonic_raw_ns":119193174868068,"realtime_ns":1791523196059819384},"event":"text","raw":"燐","received_ns":119194412572881,"seq":9,"source":"textractor","text":"燐"}
+{"event":"terminated","expected":11,"texts":9}
+{"event":"raw_closed","handshake":true}
+{"event":"closed"}

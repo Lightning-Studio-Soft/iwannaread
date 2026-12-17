@@ -1,0 +1,5 @@
+{"clock":{"monotonic_ns":119201471811848,"monotonic_raw_ns":119200234036323,"realtime_ns":1791523203119008568},"clock_name":"CLOCK_MONOTONIC","config":{"backoff":{"factor":2.0,"initial":{"nanos":250000000,"secs":0},"max":{"nanos":0,"secs":5}},"connect_timeout":{"nanos":0,"secs":5},"drop_repeats":true,"filters":{"filters":[{"filter":"chars","keep_unrepeated":true,"repeats":"auto"},{"filter":"line","repeats":"auto"}]},"language":null,"url":"ws://127.0.0.1:6677"},"event":"start"}
+{"clock":{"monotonic_ns":119201472471785,"monotonic_raw_ns":119200234696147,"realtime_ns":1791523203119668565},"event":"connected","url":"ws://127.0.0.1:6677"}
+{"clock":{"monotonic_ns":119202203296953,"monotonic_raw_ns":119200965519114,"realtime_ns":1791523203850493713},"event":"text","raw":"燐","received_ns":119202203237622,"seq":1,"source":"textractor","text":"燐"}
+{"event":"done","expected":1,"texts":1}
+{"event":"closed"}

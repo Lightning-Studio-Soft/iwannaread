@@ -1,0 +1,498 @@
+[
+  {
+    "n": 1,
+    "tag": "t0-windowed",
+    "long": false,
+    "output": "WAYLAND-1",
+    "output_scale": 1,
+    "frame_size": [
+      600,
+      400
+    ],
+    "sway_content": [
+      100,
+      300,
+      600,
+      400
+    ],
+    "sway_fullscreen": false,
+    "ncc": {
+      "x": 100,
+      "y": 300,
+      "score": 0.9148373007774353,
+      "logical": [
+        100,
+        300
+      ]
+    },
+    "geometry": {
+      "content": [
+        100.0,
+        300.0,
+        600.0,
+        400.0
+      ],
+      "logical": [
+        100.0,
+        300.0,
+        600.0,
+        400.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "provider": "hyprctl",
+      "output": "WAYLAND-1",
+      "fullscreen": false,
+      "age_ms": 269.945
+    },
+    "checks": {
+      "content_matches_sway": true,
+      "origin_matches_screenshot": true,
+      "screenshot_match": "plain",
+      "scale_is_frame_over_logical": true,
+      "output_matches": true,
+      "fullscreen_matches": true,
+      "to_logical_lands_on_the_box": true,
+      "provider_output_rect_matches": true,
+      "xwayland_alone_matches_sway": null
+    },
+    "loadavg": "116.24 113.09 85.99 121/12813 106227",
+    "pass": true
+  },
+  {
+    "n": 2,
+    "tag": "t0-fullscreen",
+    "long": false,
+    "output": "WAYLAND-1",
+    "output_scale": 1,
+    "frame_size": [
+      1280,
+      800
+    ],
+    "sway_content": [
+      0,
+      0,
+      1280,
+      800
+    ],
+    "sway_fullscreen": true,
+    "ncc": {
+      "x": 0,
+      "y": 0,
+      "score": 0.9923006296157837,
+      "logical": [
+        0,
+        0
+      ]
+    },
+    "geometry": {
+      "content": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "logical": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "provider": "fullscreen",
+      "output": "WAYLAND-1",
+      "fullscreen": true,
+      "age_ms": 45.863
+    },
+    "checks": {
+      "content_matches_sway": true,
+      "origin_matches_screenshot": true,
+      "screenshot_match": "plain",
+      "scale_is_frame_over_logical": true,
+      "output_matches": true,
+      "fullscreen_matches": true,
+      "to_logical_lands_on_the_box": true,
+      "provider_output_rect_matches": true,
+      "xwayland_alone_matches_sway": null
+    },
+    "loadavg": "117.87 113.53 86.42 123/12873 106309",
+    "pass": true
+  },
+  {
+    "n": 3,
+    "tag": "t0-x11-windowed",
+    "long": false,
+    "output": "WAYLAND-1",
+    "output_scale": 1,
+    "frame_size": [
+      500,
+      300
+    ],
+    "sway_content": [
+      150,
+      120,
+      500,
+      300
+    ],
+    "sway_fullscreen": false,
+    "ncc": {
+      "x": 150,
+      "y": 120,
+      "score": 0.9999999403953552,
+      "logical": [
+        150,
+        120
+      ]
+    },
+    "geometry": {
+      "content": [
+        150.0,
+        120.0,
+        500.0,
+        300.0
+      ],
+      "logical": [
+        150.0,
+        120.0,
+        500.0,
+        300.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "provider": "hyprctl",
+      "output": "WAYLAND-1",
+      "fullscreen": false,
+      "age_ms": 245.285
+    },
+    "checks": {
+      "content_matches_sway": true,
+      "origin_matches_screenshot": true,
+      "screenshot_match": "plain",
+      "scale_is_frame_over_logical": true,
+      "output_matches": true,
+      "fullscreen_matches": true,
+      "to_logical_lands_on_the_box": true,
+      "provider_output_rect_matches": true,
+      "xwayland_alone_matches_sway": null
+    },
+    "loadavg": "118.84 113.81 86.66 117/12856 106365",
+    "pass": true
+  },
+  {
+    "n": 4,
+    "tag": "t0-x11-fullscreen",
+    "long": false,
+    "output": "WAYLAND-1",
+    "output_scale": 1,
+    "frame_size": [
+      1280,
+      800
+    ],
+    "sway_content": [
+      0,
+      0,
+      1280,
+      800
+    ],
+    "sway_fullscreen": true,
+    "ncc": {
+      "x": 0,
+      "y": 0,
+      "score": 1.0,
+      "logical": [
+        0,
+        0
+      ]
+    },
+    "geometry": {
+      "content": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "logical": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "provider": "fullscreen",
+      "output": "WAYLAND-1",
+      "fullscreen": true,
+      "age_ms": 74.67
+    },
+    "checks": {
+      "content_matches_sway": true,
+      "origin_matches_screenshot": true,
+      "screenshot_match": "plain",
+      "scale_is_frame_over_logical": true,
+      "output_matches": true,
+      "fullscreen_matches": true,
+      "to_logical_lands_on_the_box": true,
+      "provider_output_rect_matches": true,
+      "xwayland_alone_matches_sway": null
+    },
+    "loadavg": "119.09 113.94 86.85 112/12823 106404",
+    "pass": true
+  },
+  {
+    "n": 5,
+    "tag": "t1-windowed",
+    "long": false,
+    "output": "WAYLAND-1",
+    "output_scale": 1,
+    "frame_size": [
+      600,
+      400
+    ],
+    "sway_content": [
+      100,
+      300,
+      600,
+      400
+    ],
+    "sway_fullscreen": false,
+    "ncc": {
+      "x": 100,
+      "y": 300,
+      "score": 0.9006726145744324,
+      "logical": [
+        100,
+        300
+      ]
+    },
+    "geometry": {
+      "content": [
+        100.0,
+        300.0,
+        600.0,
+        400.0
+      ],
+      "logical": [
+        100.0,
+        300.0,
+        600.0,
+        400.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "provider": "hyprctl",
+      "output": "WAYLAND-1",
+      "fullscreen": false,
+      "age_ms": 14.616
+    },
+    "checks": {
+      "content_matches_sway": true,
+      "origin_matches_screenshot": true,
+      "screenshot_match": "plain",
+      "scale_is_frame_over_logical": true,
+      "output_matches": true,
+      "fullscreen_matches": true,
+      "to_logical_lands_on_the_box": true,
+      "provider_output_rect_matches": true,
+      "xwayland_alone_matches_sway": null
+    },
+    "loadavg": "119.01 114.01 87.02 120/12840 106836",
+    "pass": true
+  },
+  {
+    "n": 6,
+    "tag": "t1-fullscreen",
+    "long": false,
+    "output": "WAYLAND-1",
+    "output_scale": 1,
+    "frame_size": [
+      800,
+      1280
+    ],
+    "sway_content": [
+      0,
+      0,
+      800,
+      1280
+    ],
+    "sway_fullscreen": true,
+    "ncc": {
+      "x": 0,
+      "y": 0,
+      "score": 0.9950014352798462,
+      "logical": [
+        0,
+        0
+      ]
+    },
+    "geometry": {
+      "content": [
+        0.0,
+        0.0,
+        800.0,
+        1280.0
+      ],
+      "logical": [
+        0.0,
+        0.0,
+        800.0,
+        1280.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "provider": "fullscreen",
+      "output": "WAYLAND-1",
+      "fullscreen": true,
+      "age_ms": 237.647
+    },
+    "checks": {
+      "content_matches_sway": true,
+      "origin_matches_screenshot": true,
+      "screenshot_match": "plain",
+      "scale_is_frame_over_logical": true,
+      "output_matches": true,
+      "fullscreen_matches": true,
+      "to_logical_lands_on_the_box": true,
+      "provider_output_rect_matches": true,
+      "xwayland_alone_matches_sway": null
+    },
+    "loadavg": "119.73 114.24 87.24 121/12778 107111",
+    "pass": true
+  },
+  {
+    "n": 7,
+    "tag": "t1-x11-windowed",
+    "long": false,
+    "output": "WAYLAND-1",
+    "output_scale": 1,
+    "frame_size": [
+      500,
+      300
+    ],
+    "sway_content": [
+      150,
+      120,
+      500,
+      300
+    ],
+    "sway_fullscreen": false,
+    "ncc": {
+      "x": 150,
+      "y": 120,
+      "score": 0.9999999403953552,
+      "logical": [
+        150,
+        120
+      ]
+    },
+    "geometry": {
+      "content": [
+        150.0,
+        120.0,
+        500.0,
+        300.0
+      ],
+      "logical": [
+        150.0,
+        120.0,
+        500.0,
+        300.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "provider": "hyprctl",
+      "output": "WAYLAND-1",
+      "fullscreen": false,
+      "age_ms": 14.925
+    },
+    "checks": {
+      "content_matches_sway": true,
+      "origin_matches_screenshot": true,
+      "screenshot_match": "plain",
+      "scale_is_frame_over_logical": true,
+      "output_matches": true,
+      "fullscreen_matches": true,
+      "to_logical_lands_on_the_box": true,
+      "provider_output_rect_matches": true,
+      "xwayland_alone_matches_sway": null
+    },
+    "loadavg": "119.61 114.40 87.58 129/12827 107252",
+    "pass": true
+  },
+  {
+    "n": 8,
+    "tag": "t1-x11-fullscreen",
+    "long": false,
+    "output": "WAYLAND-1",
+    "output_scale": 1,
+    "frame_size": [
+      800,
+      1280
+    ],
+    "sway_content": [
+      0,
+      0,
+      800,
+      1280
+    ],
+    "sway_fullscreen": true,
+    "ncc": {
+      "x": 0,
+      "y": 0,
+      "score": 1.0,
+      "logical": [
+        0,
+        0
+      ]
+    },
+    "geometry": {
+      "content": [
+        0.0,
+        0.0,
+        800.0,
+        1280.0
+      ],
+      "logical": [
+        0.0,
+        0.0,
+        800.0,
+        1280.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "provider": "fullscreen",
+      "output": "WAYLAND-1",
+      "fullscreen": true,
+      "age_ms": 65.458
+    },
+    "checks": {
+      "content_matches_sway": true,
+      "origin_matches_screenshot": true,
+      "screenshot_match": "plain",
+      "scale_is_frame_over_logical": true,
+      "output_matches": true,
+      "fullscreen_matches": true,
+      "to_logical_lands_on_the_box": true,
+      "provider_output_rect_matches": true,
+      "xwayland_alone_matches_sway": null
+    },
+    "loadavg": "119.72 114.51 87.76 116/12777 107310",
+    "pass": true
+  }
+]

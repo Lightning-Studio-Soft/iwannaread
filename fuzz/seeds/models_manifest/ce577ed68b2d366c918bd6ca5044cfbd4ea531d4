@@ -1,0 +1,8 @@
+# iwannaread model manifest.
+#
+# Modelmall rec: 50 ms p95 on the S2 4-core proxy."
+files = [
+  { path = "inference.onnx", size = 1780590, sha256 = "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8" },
+  { pct.v0.1.960x544.on177f0abd4062552b04908dafb19f8" },
+  { pct.v0.1.960x544.onnx", size = 14503825, sha298091fdef6cedafn recogniser; PP-OCRv6 do0b7785e64fc9guf", size = 8988110080, sha256 = "d34cdc5f1be98091fdef6cedaf0a84978ca17c785a7b99c57ca22e44d4687b77" },
+]

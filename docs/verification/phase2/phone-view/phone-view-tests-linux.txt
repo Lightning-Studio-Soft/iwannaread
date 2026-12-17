@@ -1,0 +1,64 @@
+   Compiling iwr-remote v0.1.0 (/home/user/dev/iwannaread/.claude/worktrees/agent-ac14452255d756548/crates/remote)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.07s
+     Running unittests src/lib.rs (/home/user/dev/iwannaread/target-agents/debug/deps/iwr_remote-42ab482a04110c38)
+
+running 36 tests
+test http::tests::accept_key_matches_rfc_6455_example ... ok
+test http::tests::every_request_without_the_token_is_403 ... ok
+test http::tests::malformed_heads_are_refused ... ok
+test http::tests::parses_method_path_query_and_headers ... ok
+test http::tests::responses_carry_the_security_headers ... ok
+test http::tests::with_the_token_only_get_and_known_paths ... ok
+test lan::tests::the_home_lan_comes_first ... ok
+test http::tests::websocket_upgrades_are_checked ... ok
+test lan::tests::unusable_addresses_are_dropped ... ok
+test qr::tests::too_much_data_is_an_error_not_a_panic ... ok
+test server::tests::hostile_language_tags_fall_back ... ok
+test lan::tests::listing_the_real_interfaces_never_panics ... ok
+test http::tests::read_head_stops_at_the_blank_line_and_caps_the_size ... ok
+test theme::tests::contrast_matches_wcag_reference_values ... ok
+test theme::tests::ensure_contrast_keeps_good_colours_and_fixes_bad_ones ... ok
+test theme::tests::midnight_dark_uses_the_theme_colours_unchanged ... ok
+test server::tests::the_page_has_the_token_and_no_placeholders_or_inline_code ... ok
+test server::tests::updates_fan_out_to_every_subscriber_in_order ... ok
+test theme::tests::mixed_backgrounds_are_pulled_to_the_palette_side ... ok
+test theme::tests::named_themes_meet_wcag_aa_in_both_polarities ... ok
+test token::tests::debug_never_prints_the_token ... ok
+test token::tests::matches_only_the_exact_token ... ok
+test token::tests::generated_tokens_are_22_url_safe_chars_and_differ ... ok
+test token::tests::weak_or_unsafe_tokens_are_refused ... ok
+test theme::tests::theme_css_has_both_palettes_and_the_manual_override ... ok
+test update::tests::a_new_line_clears_the_badge_and_errors_dedupe ... ok
+test update::tests::blocks_replace_ignore_stale_and_take_deltas ... ok
+test update::tests::bad_numbers_never_reach_clients ... ok
+test server::tests::a_theme_change_reaches_viewers_and_the_css ... ok
+test update::tests::deltas_append_until_done_and_old_lines_move_to_history ... ok
+test update::tests::history_is_capped_oldest_first ... ok
+test update::tests::text_is_cut_at_a_char_boundary_and_further_deltas_dropped ... ok
+test update::tests::wire_and_snapshot_shapes ... ok
+test qr::tests::the_png_is_the_matrix_with_a_quiet_zone ... ok
+test qr::tests::the_code_decodes_back_to_the_url ... ok
+test theme::tests::random_themes_meet_wcag_aa_in_both_polarities ... ok
+
+test result: ok. 36 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.04s
+
+     Running tests/server.rs (/home/user/dev/iwannaread/target-agents/debug/deps/server-2e12887cc2f94b0f)
+
+running 8 tests
+test area_blocks_reach_viewers ... ok
+test urls_and_their_qr_codes ... ok
+test stopping_closes_viewers_with_going_away ... ok
+test websockets_without_the_right_token_or_origin_are_refused ... ok
+test http_requests_need_the_token_and_get_the_security_headers ... ok
+test streaming_a_line_and_a_late_joiner ... ok
+test the_viewer_cap_holds_and_oversized_messages_are_refused ... ok
+test a_silent_viewer_is_dropped_and_an_answering_one_kept ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.82s
+
+   Doc-tests iwr_remote
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

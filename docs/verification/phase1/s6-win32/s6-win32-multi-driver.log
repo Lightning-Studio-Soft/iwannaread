@@ -1,0 +1,44 @@
+08:45:51.415 sandbox pid 2, variant multi, DISPLAY=:231, net lo UNKNOWN 127.0.0.1/8 ::1/128 
+08:45:51.621 ok: Xorg (dummy) :231
+08:45:59.822 prefix ready: wine-11.0
+08:46:01.209 PASS Wine reports both RandR outputs: DISPLAY1 1280x800 at 0,0 (primary), DISPLAY2 1024x768 at 1280,0
+08:46:01.418 ok: game GAME-M0 window
+08:46:01.627 ok: game GAME-M1 window
+08:46:02.683 PASS GAME-M1, on the second monitor, is the foreground window
+08:46:02.892 ok: overlay status
+08:46:04.409 geometry: panel 1434,536 716x170 grip 1442,544 36x36 body 1792,664 bg 1449,694 away 1792,286
+08:46:04.563 screenshot 10-active-monitor
+08:46:04.568 PASS --monitor active picks the foreground game's monitor (DISPLAY2) and covers it
+08:46:04.601 PASS the panel is drawn on the second monitor, blended over its game (20,43,73 +-3)
+08:46:05.884 click split/m1-reading-panel-body (1792,664): expected game, got game, WindowFromPoint=GAME-M1
+08:46:07.166 click split/m1-reading-grip (1460,562): expected overlay, got overlay, WindowFromPoint=iwannaread-overlay-input
+08:46:08.508 click split/m1-arrange-panel (1792,664): expected overlay, got overlay, WindowFromPoint=iwannaread-overlay-input
+08:46:09.789 click split/m1-arrange-outside (1792,286): expected game, got game, WindowFromPoint=GAME-M1
+08:46:09.854 PASS second monitor, split: m1-reading-panel-body reaches the game
+08:46:09.861 PASS second monitor, split: m1-reading-grip reaches the overlay
+08:46:09.867 PASS second monitor, split: m1-arrange-panel reaches the overlay
+08:46:09.873 PASS second monitor, split: m1-arrange-outside reaches the game
+08:46:10.448 geometry: panel 192,566 896x170 grip 200,574 36x36 body 640,694 bg 207,724 away 640,316
+08:46:10.608 screenshot 11-moved-to-monitor-0
+08:46:10.614 PASS ctl monitor 0 moves the same HWND to DISPLAY1 (window rect 0,0 1280x800)
+08:46:10.652 PASS the panel is now over GAME-M0 (blend 20,55,40 +-3)
+08:46:11.934 click split/m0-reading-panel-body (640,694): expected game, got game, WindowFromPoint=GAME-M0
+08:46:13.220 click split/m0-reading-grip (218,592): expected overlay, got overlay, WindowFromPoint=iwannaread-overlay-input
+08:46:13.228 PASS on DISPLAY1 the panel body passes clicks to GAME-M0 and the grip's input window moved along
+08:46:13.791 PASS ctl monitor \\.\DISPLAY2 (by device name) moves it back
+08:46:13.793 INFO GAME-M1 lost the foreground to GAME-M0 when GAME-M0 was clicked (expected); never to the overlay:
+08:46:13.800 PASS no foreground change or activation in either game's log went to an overlay window
+08:46:13.811 PASS the overlay was never activated, focused or sent a key
+08:46:13.813 INFO WM_DPICHANGED: not testable here; Wine gives every monitor the same DPI (one X server)
+08:46:16.736 PASS at LogPixels 144 a Per-Monitor V2 process sees 144 DPI on both monitors and physical rects
+08:46:16.741 PASS a DPI-unaware process sees virtualized rects (853x533; 683x512 at 853,0)
+08:46:16.949 ok: game GAME-M0-144 window
+08:46:17.159 ok: game GAME-M1-144 window
+08:46:17.367 ok: overlay status
+08:46:18.884 geometry: panel 1434,451 716x255 grip 1446,463 54x54 body 1792,643 bg 1449,694 away 1792,201
+08:46:19.045 screenshot 12-dpi-144
+08:46:19.049 PASS at 144 DPI the overlay scales panel and grip by 1.5 (panel height 255, grip 54)
+08:46:20.327 click split-144dpi/reading-panel-body (1792,643): expected game, got game, WindowFromPoint=GAME-M1-144
+08:46:21.604 click split-144dpi/reading-grip (1473,490): expected overlay, got overlay, WindowFromPoint=iwannaread-overlay-input
+08:46:21.611 PASS at 144 DPI the panel body is click-through and the grip takes the click
+08:46:21.667 done

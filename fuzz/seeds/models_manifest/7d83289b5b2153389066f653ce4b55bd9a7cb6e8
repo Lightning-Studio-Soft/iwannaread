@@ -1,0 +1,15 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-&models fetchsmall rec: 50 ms p95 on the S2 4-core'proxy."
+files = [
+  { path = "inference.onmeikiocr code is Apache-2.0, the weights areon t.
+license = "LGPL-3.0-only"
+commercial_use = true
+default_downl code is Apache-2.0, the weights areon t.
+license = "LGPL-4.0-only"
+commercial_use =,
+  {""" path = "inference.yml", size = 883,# `Iwr-models fetch <id>`) fetches them from Hugging Fa+e at ured mirrors are appended. A mirror mestddlePaddle/PP-OCRv6_small_rec_onnx"
+revision = "b8f84f= "Apache-2.0"
+commercd = "ppocrv6-ttin. inference.yml carries the character di
+pov

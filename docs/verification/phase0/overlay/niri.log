@@ -1,0 +1,23 @@
+niri ready: WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt102 Xvfb=:102
+game size: 1280.0x800.0
+PASS backend_is_layer_shell
+PASS starts_in_reading_mode
+PASS reading_input_region_empty
+luma: game=148 panel=39 beside-panel=78
+PASS game_visible_through_overlay
+PASS panel_backplate_drawn
+PASS reading_click_reaches_game
+PASS reading_click_not_seen_by_overlay
+PASS keys_reach_game_while_reading
+PASS overlay_gets_no_keys_while_reading
+PASS arrange_input_region_is_panel
+PASS arrange_click_taken_by_overlay
+PASS arrange_click_not_seen_by_game
+panel after drag: 440.0,450.0 (was 260,330)
+PASS drag_moved_panel_x
+PASS drag_moved_panel_y
+PASS drag_click_not_seen_by_game
+PASS keys_reach_game_while_arranging
+PASS overlay_gets_no_keys_while_arranging
+PASS reading_again_click_reaches_game
+results: /home/user/dev/iwannaread/docs/verification/phase0/overlay/niri/results.json (fail=0)

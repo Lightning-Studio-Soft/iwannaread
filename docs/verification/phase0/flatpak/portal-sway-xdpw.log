@@ -1,0 +1,40 @@
+      1 [INFO] - pipewire: stream state changed to "connecting"
+      1 [INFO] - pipewire: stream state changed to "paused"
+      1 [DEBUG] - pipewire: Format negotiated:
+      1 [INFO] - pipewire: stream state changed to "streaming"
+      1 [INFO] - pipewire: stream state changed to "paused"
+      1 [INFO] - dbus: session closed
+      1 [DEBUG] - dbus: destroying session 0x5555555b9550
+      1 [DEBUG] - xdpw: destroying cast instance
+      1 [DEBUG] - pipewire: destroying stream
+      1 [INFO] - pipewire: stream state changed to "unconnected"
+      1 [INFO] - pipewire: stream state changed to "connecting"
+      1 [INFO] - pipewire: stream state changed to "paused"
+      1 [DEBUG] - pipewire: Format negotiated:
+      1 [INFO] - pipewire: stream state changed to "streaming"
+      1 [INFO] - pipewire: stream state changed to "paused"
+      1 [INFO] - dbus: session closed
+      1 [DEBUG] - dbus: destroying session 0x555555656dc0
+      1 [DEBUG] - xdpw: destroying cast instance
+      1 [DEBUG] - pipewire: destroying stream
+      1 [INFO] - pipewire: stream state changed to "unconnected"
+      1 [INFO] - pipewire: stream state changed to "connecting"
+      1 [INFO] - pipewire: stream state changed to "paused"
+      1 [DEBUG] - pipewire: Format negotiated:
+      1 [INFO] - pipewire: stream state changed to "streaming"
+      1 [INFO] - pipewire: stream state changed to "paused"
+      1 [INFO] - dbus: session closed
+      1 [DEBUG] - dbus: destroying session 0x555555650890
+      1 [DEBUG] - xdpw: destroying cast instance
+      1 [DEBUG] - pipewire: destroying stream
+      1 [INFO] - pipewire: stream state changed to "unconnected"
+      1 [INFO] - pipewire: stream state changed to "connecting"
+      1 [INFO] - pipewire: stream state changed to "paused"
+      1 [DEBUG] - pipewire: Format negotiated:
+      1 [INFO] - pipewire: stream state changed to "streaming"
+      1 [INFO] - pipewire: stream state changed to "paused"
+      1 [INFO] - dbus: session closed
+      1 [DEBUG] - dbus: destroying session 0x5555556a6ce0
+      1 [DEBUG] - xdpw: destroying cast instance
+      1 [DEBUG] - pipewire: destroying stream
+      1 [INFO] - pipewire: stream state changed to "unconnected"

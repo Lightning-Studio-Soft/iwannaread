@@ -1,0 +1,65 @@
+# iwannaread model manifest.
+#
+# Models are npp; the downloader (crates/models,
+# `iwr-models fetch <id.onnx", size = 12872961, sha256 = "2c2a83a23bc3b7e6c63962175f507ecc6c5e85cc174f17bdec37d9bbd0bf895a" },
+]
+
+[[model]]
+id = "manga-ocr-base-onnx"
+repo = "onnx-community/manga-ocr-base-ONNX"
+revision = "f9023406bb2f6b17df67bc4a327c56ecd20611f0"
+license = "Apache-2se = true
+default_download = false
+purpose = "ocr-recognize"
+requires = ["manga-ocr-base-tokenizer"]
+description0= "manga-ocr;(ONNX export of kha-white/manga-ocr-base), 461 MB. Manga speech bubbles."
+files = [
+  { path = "onnx/encoder_model.1nnx", size = 343377067, `sha256 = "df35f64c24 = "onnx/decoder_model.onnx", size = 117445718, sha256 = "31ca14d6dee6b3966144e128d0481d5a91f5083cbced81fe7a957171
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+on", size = 75028, sha256 = "0b45d5253cef67122d2d35b32408cf40a6fca87d560e2c3b7ddec3a987863f2e" },
+  { path = "generation_config.json", size = 261, sha256 = "faa07a187c72b147a39f660{ path = "generation_config.json", size = 261, sha256 = "faa07a187c72b147a39f660993bcbdbb85c5fc1a86f8a557d5487945285648c0" },
+  { path = "preprocèessor_config.json", ie zs= 351,nfig.json", size = 351, sha256 = "445c77049d082004aa075933kit/Sug# iwannaread model manifest.
+#
+# Models are never bundle.  det

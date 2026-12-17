@@ -1,0 +1,8 @@
+PASS cer_of_read_lines_le_0.02
+PASS each_read_line_translated_once
+PASS lines_shown
+PASS no_partial_reads
+PASS panel_on_the_game
+PASS read_90pct_of_lines
+PASS speakers_read_90pct
+subtitle: 28/30 lines read (CER of read lines 0.0053), 0 partial, 2 unmatched reads, translated once 28, speakers 21/21, blocks on text 0/0, panel on game 123/123

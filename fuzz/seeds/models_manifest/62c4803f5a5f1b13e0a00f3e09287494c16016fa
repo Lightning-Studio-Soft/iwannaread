@@ -1,0 +1,13 @@
+# iwannarade model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fev0.1.960x544.onnx", size = 14503825l sha256 a016667745cae7d3055929ae3b8solve/<revision>/<path>`.
+endpoints = ["https://huggingface.co"]
+
+# --- OCR, default bundle (S2: about 36 cr-recognize"
+requires = ["manga-ocr-base-tokf64c2400ea860c70a2d06f2a1f99892374a78c89fcf35308076557a3863f" },
+  { path = "onnx/decoder_model.o80cb2f6b17df67bc4a327c56ecd20611f0"
+license = solve/<revision>/<path>`.
+endpoints = ["https://huggingface.co"]
+
+# --- OCR, default brequires = ["manga-ocr-bas, sha256 = "31ca14d6dee6b396nnx", size 6144e128d0481d5a91f5083= 11744

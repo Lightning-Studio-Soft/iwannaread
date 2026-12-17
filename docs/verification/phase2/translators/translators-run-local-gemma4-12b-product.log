@@ -1,0 +1,5 @@
+# 2026-10-18T15:45:24-04:00 load: 83.42 61.23 37.75 model: gemma4-12b gguf: .cache/models/unsloth__gemma-4-12b-it-GGUF/gemma-4-12b-it-Q4_K_M.gguf
+# gtt_used before load: 13203226624, after load: 21693214720 (delta 8096 MiB)
+# sampling: temperature 0.1 + {"top_k":40,"top_p":0.95,"min_p":0.05,"repeat_penalty":1.1,"seed":42,"chat_template_kwargs":{"enable_thinking":false}}; prompt: docs/verification/phase2/translators/translators-product-system-prompt.txt; clean: strict
+300 lines, 0 errors; TTFT p50 1458.0 ms, p95 2875.8 ms (min 336.7, max 8158.8)
+# end 2026-10-18T15:58:20-04:00 load: 133.45 103.38 69.60

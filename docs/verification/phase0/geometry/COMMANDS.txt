@@ -1,0 +1,25 @@
+S5 Wayland window geometry: evidence in this directory (2026-10-08)
+Report: docs/spikes/S5-wayland-window-geometry.md
+
+Versions (nixpkgs): cosmic-comp 1.9.0, KWin 6.7.5, sway 1.12, niri 26.04,
+xwayland 24.1.13, xwayland-satellite 0.8.3, hyprland 0.56.2 (could not run nested).
+All sessions 1280x800, scale 1, one output at 0,0; cosmic/kwin/niri nested on Xvfb,
+sway headless on the GPU. Started by spikes/geometry/scripts/session-xw.sh
+(scripts/nested/session.sh + XWayland), isolated per the harness.
+
+Commands (repo root):
+  nix develop -c bash -c 'cargo build --release --manifest-path spikes/geometry/Cargo.toml &&
+    cargo build --release --manifest-path spikes/capture/Cargo.toml &&
+    spikes/geometry/scripts/run-all.sh'          # 00-05 *.json/*.png, results.json
+  nix develop -c spikes/geometry/scripts/wm-names.sh    # x11-wm-names.jsonl
+  # 05-follow-cosmic-geometry-events.jsonl: cosmic-geom --app-id iwr-game --watch 5
+  #   while dragging the wl-game title bar by (-90,-60) with xdotool on the Xvfb display
+  # hyprland-nested.txt: spikes/geometry/scripts/hyprland-nested.sh <sway|niri state> .cache/s5/hypr
+
+Files per test <tag> = NN-<source>-<compositor>:
+  <tag>.json        geometry source output, probe rectangle, pixel-check result (pass)
+  <tag>-zoom.png    top-left corner of the dialogue box at 8x (magenta = probe, yellow = game border)
+  <tag>-crop.png    the dialogue box at 1:1 with a 24 px margin
+  <tag>-thumb.png   whole session screenshot at 640 px wide
+Sources: 00 negative control (probe 1 px off, must fail), 01 fullscreen, 02 XWayland
+root coordinates, 03 compositor IPC, 04 image search, 05 follow (move, re-read, re-check).

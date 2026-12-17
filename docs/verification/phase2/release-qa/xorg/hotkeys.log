@@ -1,0 +1,6 @@
+2026-12-04T22:53:51.183165Z  INFO iwannaread::shell: hotkeys provider="x11-xgrabkey" reason=X11 session, no GlobalShortcuts portal (hotkey provider unavailable: no org.freedesktop.portal.Desktop: The name org.freedesktop.portal.Desktop was not provided by any .service files; bind `iwannaread ctl <verb>` in the compositor instead)
+2026-12-04T22:53:51.183491Z  INFO iwannaread::shell: hotkey id=hold-peek how=Alt+Shift+P
+2026-12-04T22:53:51.183507Z  INFO iwannaread::shell: hotkey id=retranslate how=Alt+Shift+R
+2026-12-04T22:53:51.183515Z  INFO iwannaread::shell: hotkey id=snapshot how=Alt+Shift+S
+2026-12-04T22:53:51.183519Z  INFO iwannaread::shell: hotkey id=toggle-arrange how=Alt+Shift+A
+toggle-arrange: Alt+Shift+A (xdotool key alt+shift+a)

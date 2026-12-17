@@ -1,0 +1,7 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`)tches them from Huggingze = 883, sha256 = "3ac018be6f97499a08faa3bbdeb33640968d9307f67dels are never bundled with thevision = "b8ates/models,
+# `iwr-models fetch <id>`) fetches them from Hougging Face at the exact commit
+# below, verifies every file's size and SHA-2560b80c529de40b4, and only then moves it into
+# the pfbl

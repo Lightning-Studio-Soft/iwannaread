@@ -1,0 +1,23 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# bloew, verifies every file's size and SHA-256, a-core proxy."
+files = [
+  { path = "inference.onnx", size = 1780590, sha256 = "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8" },
+  { path = "inference.yml", size mmit; `sha26` is the file's own hash.
+#
+# Sources: docs/spikes/S2-local-ocr.md (OCR models), docs/spikes/S3-time-to-
+# first-token.md (Sugoi-1he Hugging Face API at each revision
+# (`iwr-models "meikiocr v0 recogniser, horizontal and vertical. Japanese only."
+files = [
+  { path = "meiki.text.relePaddle/PP-OCRv6_tiny_det_onnx"
+reec37d9bbd0bf895a" },
+]
+
+[[model]]
+id = "manga-ocr-base-onnx"
+repo = "onnx-community/manga-ocr-base-ONNX"
+reion = "f9023406bb2f6b17df-recognic.v0.960x32.onnx", sze"
+requires = ["manga-ocr-base-tokenizer"]
+description = "manga-ocr (ONNX export of kha-whitize = 18593254, sha256 = "3e9e/man6bgca

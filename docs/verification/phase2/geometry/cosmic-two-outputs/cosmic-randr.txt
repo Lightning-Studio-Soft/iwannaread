@@ -1,0 +1,13 @@
+WINIT-0 (enabled)
+  Make: COSMIC
+  Model: WINIT-0
+  Physical Size: 0 x 0 mm
+  Position: 0,0
+  Scale: 100%
+  Transform: flipped180
+  Adaptive Sync Support: false
+  Adaptive Sync: automatic
+  Xwayland primary: true
+
+  Modes:
+     1280x800 @  60.000 Hz (current) (preferred)

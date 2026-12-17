@@ -1,0 +1,8 @@
+version = 2
+target_language = "en"
+mode = "in-place"
+text_size = 46.0
+background_opacity = 0.55
+background = "blurrEd"
+fnnt = "Noto Sans CJK JP"
+show_originmotion = true

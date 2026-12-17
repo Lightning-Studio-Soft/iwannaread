@@ -1,0 +1,5 @@
+{"colorimetry":"explicit","device":"/dev/video20","event":"start","format":"YUYV","fps":60,"interval_ms":3000,"kr_kb":[0.2125999927520752,0.0722000002861023],"mono_ns":854677366420,"noise":0,"output":{"bytesperline":3840,"caps":["video-output","readwrite","streaming"],"card":"iwr HDMI sim","colorspace":3,"driver":"v4l2 loopback","format":"YUYV","height":1080,"interval":[1,60],"quantization":0,"sizeimage":4147200,"width":1920,"ycbcr_enc":0},"quality":85,"quality_jitter":0,"range":"limited","rows":6,"scene":"Rhythm","script":"/repo/scripts/e2e/pipeline-lyrics.txt","static":false,"stdin":true,"strip_dht":false,"ticks":false,"workers":2}
+{"event":"line_shown","frame":0,"mono_ns":854978225448,"n":0,"row":0,"speaker":null,"text":"言葉の弾丸で夜を撃ち抜け"}
+{"event":"line_shown","frame":147,"mono_ns":857428039345,"n":1,"row":1,"speaker":null,"text":"マイクを握れば俺たちは自由"}
+{"event":"line_shown","frame":557,"mono_ns":864261413434,"n":2,"row":2,"speaker":null,"text":"止まらない鼓動を刻め"}
+{"event":"line_shown","frame":967,"mono_ns":871094686885,"n":3,"row":3,"speaker":null,"text":"この街の光を全部集めて"}

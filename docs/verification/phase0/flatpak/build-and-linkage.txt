@@ -1,0 +1,35 @@
+# native build (nix develop, Rust rustc 1.99.0 (b940084d7 2026-09-28))
+$ ldd spikes/flatpak-probe/target/release/flatpak-probe
+	linux-vdso.so.1
+	libgcc_s.so.1 => /nix/store/j7qx4s4mr17j1wqgvqdzj33lmrnzb387-gcc-16.2.0-lib/lib/libgcc_s.so.1
+	libc.so.6 => /nix/store/h4wfwic161kxrr74jlzla5lsm28hgary-glibc-2.44-25/lib/libc.so.6
+	/nix/store/h4wfwic161kxrr74jlzla5lsm28hgary-glibc-2.44-25/lib/ld-linux-x86-64.so.2 => /nix/store/h4wfwic161kxrr74jlzla5lsm28hgary-glibc-2.44-25/lib64/ld-linux-x86-64.so.2
+
+# flatpak build (org.freedesktop.Sdk//26.08 + rust-stable, cargo 1.98.0 (797e8a9bc 2026-08-05))
+$ flatpak run --command=sh dev.iwannaread.FlatpakProbe -c 'ldd /app/bin/flatpak-probe'
+	linux-vdso.so.1
+	libgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+	libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6
+	/lib64/ld-linux-x86-64.so.2
+
+$ flatpak --user info dev.iwannaread.FlatpakProbe
+           Ref: app/dev.iwannaread.FlatpakProbe/x86_64/master
+       Runtime: org.freedesktop.Platform/x86_64/26.08
+           Sdk: org.freedesktop.Sdk/x86_64/26.08
+        Commit: dd7797f2a5b7cc05a8501f42374816200f23c1d220deffb6016520ce133d6854
+          Date: 2026-10-08 22:23:52 +0000
+$ flatpak --user info --show-permissions dev.iwannaread.FlatpakProbe
+[Context]
+sockets=wayland;
+$ flatpak --user info org.freedesktop.Platform//26.08
+       Version: freedesktop-sdk-26.08.2
+        Commit: 92659297ffdb4f9f14dd1562bd919b48160b0dc42c99653dcfc0688096af41df
+          Date: 2026-09-28 13:53:24 +0000
+$ flatpak --user info org.freedesktop.Sdk//26.08
+       Version: freedesktop-sdk-26.08.2
+        Commit: b2da32d6f352e92514b58f9c57076dbd1a28b94d0d87c13d030f74fbba7aa9e1
+          Date: 2026-09-28 14:10:25 +0000
+$ flatpak --user info org.freedesktop.Sdk.Extension.rust-stable//26.08
+       Version: 1.98.0
+        Commit: 14774cebefeaa23a41f088a9f8ad61e98c1a32f605a3aee655744d59fe414ebc
+          Date: 2026-09-03 19:20:53 +0000

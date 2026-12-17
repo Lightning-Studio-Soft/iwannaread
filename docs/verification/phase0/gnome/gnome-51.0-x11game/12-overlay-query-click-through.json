@@ -1,0 +1,66 @@
+{
+  "net_active_window": "0x800000",
+  "net_active_window_name": "iwr-game",
+  "net_client_list_stacking": [
+    "0x800000",
+    "0xa00001"
+  ],
+  "overlays": [
+    {
+      "depth": 32,
+      "geometry": {
+        "height": 196,
+        "width": 760,
+        "x": 580,
+        "y": 824
+      },
+      "has_input_focus": false,
+      "is_active_window": false,
+      "iwr_mode": "click-through",
+      "map_state": "VIEWABLE",
+      "motif_wm_hints": [
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "net_frame_extents": null,
+      "net_wm_state": [
+        "_NET_WM_STATE_SKIP_PAGER",
+        "_NET_WM_STATE_SKIP_TASKBAR",
+        "_NET_WM_STATE_ABOVE",
+        "_NET_WM_STATE_DEMANDS_ATTENTION",
+        "_NET_WM_STATE_STICKY"
+      ],
+      "net_wm_user_time": [
+        0
+      ],
+      "net_wm_window_type": [
+        "_NET_WM_WINDOW_TYPE_UTILITY"
+      ],
+      "override_redirect": false,
+      "parent": "0x408",
+      "parent_is_root": true,
+      "shape_bounding_shaped": false,
+      "shape_input_rectangles": [],
+      "stacking_index": 1,
+      "visual": "0x70",
+      "window": "0xa00001",
+      "wm_hints": {
+        "flags": 3,
+        "input": false
+      },
+      "wm_protocols": [
+        "WM_DELETE_WINDOW"
+      ]
+    }
+  ],
+  "root": {
+    "height": 1080,
+    "width": 1920
+  },
+  "shape_version": "1.1",
+  "x_input_focus": "0x800000",
+  "xft_scale": 1.0
+}

@@ -1,0 +1,22 @@
+## nix develop .#windows -c cargo test --no-run --target x86_64-pc-windows-gnu -p iwr-bus  (2026-12-02T20:05:18Z, load 40.84 48.37 51.06)
+warning: Git tree '/home/user/dev/iwannaread-wt/x11-hotkeys' is dirty
+   Compiling iwr-bus v0.1.0 (/home/user/dev/iwannaread-wt/x11-hotkeys/crates/bus)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.94s
+  Executable unittests src/lib.rs (target/x86_64-pc-windows-gnu/debug/deps/iwr_bus-23e4c3b5d7fb628a.exe)
+  Executable tests/debug_events_ipc.rs (target/x86_64-pc-windows-gnu/debug/deps/debug_events_ipc-7cc6f92ec39a13c2.exe)
+  Executable tests/hooked_ws.rs (target/x86_64-pc-windows-gnu/debug/deps/hooked_ws-c199539ff050600d.exe)
+  Executable tests/portal_private_bus.rs (target/x86_64-pc-windows-gnu/debug/deps/portal_private_bus-fac8819d275ad9d2.exe)
+  Executable tests/tray_private_bus.rs (target/x86_64-pc-windows-gnu/debug/deps/tray_private_bus-281263f59523a9f1.exe)
+  Executable tests/x11_hotkeys.rs (target/x86_64-pc-windows-gnu/debug/deps/x11_hotkeys-e74afd9cf9dd885d.exe)
+exit 0
+## nix develop -c cargo check --target x86_64-pc-windows-msvc -p iwr-bus --all-targets  (2026-12-02T20:05:22Z, load 40.84 48.37 51.06)
+warning: Git tree '/home/user/dev/iwannaread-wt/x11-hotkeys' is dirty
+    Checking iwr-bus v0.1.0 (/home/user/dev/iwannaread-wt/x11-hotkeys/crates/bus)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.30s
+exit 0
+## nix develop -c cargo check --target aarch64-apple-darwin -p iwr-bus --all-targets  (2026-12-02T20:05:22Z, load 40.84 48.37 51.06)
+warning: Git tree '/home/user/dev/iwannaread-wt/x11-hotkeys' is dirty
+    Checking iwr-bus v0.1.0 (/home/user/dev/iwannaread-wt/x11-hotkeys/crates/bus)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.19s
+exit 0
+finished

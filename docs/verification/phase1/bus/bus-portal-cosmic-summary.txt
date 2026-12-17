@@ -1,0 +1,25 @@
+# bus-portal-cosmic 2026-10-08T22:52:48-04:00
+commit cd1fbc7
+session: XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt191 DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-XIGkjfVblc,guid=cf95864956bc2bcb8bc243ab6ac85700 DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus
+  xdg-desktop-portal: /nix/store/q8dr0mbn9r3kfqi41a4zfmii0cwl8ivw-xdg-desktop-portal-1.22.1
+  backend: /nix/store/xnijl1zd9izqad8ragd38bw2rh27rr9m-xdg-desktop-portal-cosmic-1.9.0
+  pipewire: /nix/store/dsa4ky2h1m6khl1hf0g1vvl4bvx4hxg8-pipewire-1.6.9
+  wireplumber: /nix/store/nsnzd5br3dw05hgd7861ca44krl72ahz-wireplumber-0.5.18
+  XDG_CURRENT_DESKTOP=COSMIC
+  DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-XIGkjfVblc,guid=cf95864956bc2bcb8bc243ab6ac85700
+  DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus
+  XDG_DATA_HOME (portal processes)=/home/user/dev/iwannaread/.claude/worktrees/agent-a7ea37e763b19341f/.cache/bus-portal-cosmic-191/persist/data
+  portals.conf:
+    [preferred]
+    default=cosmic
+    org.freedesktop.impl.portal.ScreenCast=cosmic
+PASS the frontend is up and exports ScreenCast
+PASS the frontend exports no GlobalShortcuts
+PASS cosmic.portal lists no GlobalShortcuts
+PASS detect_provider falls back to CLI verbs
+PASS and says the portal lacks GlobalShortcuts
+  hotkey provider unavailable: org.freedesktop.portal.Desktop has no org.freedesktop.portal.GlobalShortcuts: No such interface “org.freedesktop.portal.GlobalShortcuts”; bind `iwannaread ctl <verb>` in the compositor instead
+PASS register returns the ctl command to bind
+PASS the driver exits 0
+PASS no process left in the session
+result: PASS

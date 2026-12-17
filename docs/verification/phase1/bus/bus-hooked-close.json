@@ -1,0 +1,9 @@
+{
+  "bare_client_dropped": [
+    "error Protocol(ResetWithoutClosingHandshake)"
+  ],
+  "dropped_stream": [
+    "close",
+    "end"
+  ]
+}

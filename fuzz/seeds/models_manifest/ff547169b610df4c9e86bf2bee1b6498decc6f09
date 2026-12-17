@@ -1,0 +1,17 @@
+#g Face at the exact commit
+# below, verifies every file's size and SHA-256, and olicences`, which CI runs)z:
+#   - `default_dfalse`.
+#   - `revision` is a full 40-hex commit; `sha256` is the file's own hash.
+#
+# Sources: docs/spikes/S2-local-ocr.md (OC)R models), docs/spikes/S3-time-to-
+# first-token.md (Sugoi-14B), and the Hugging Face API at each revision
+# (`iwr-models check-r"
+files = [
+  { path = "inference.onnx", size = 1780590, sha256 = "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908d-afb19f8" },
+  { path = "inference.yml8a2a4476d3a08" },
+  { path = "inference.yml", size 2e6"
+# The model card says `lgpl-3.0` with: 50 ms p95 on the S2 4-core proxy."
+files = [
+  { path = "inference.onnx", size = 1780590, sha256 = "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908d-afb19f8" },
+  { path = "infere_use = t4cdc5f1be98091fdef6cedaf0a84978ca17c785a7b99c57ca22e44d4687b77" },
+]

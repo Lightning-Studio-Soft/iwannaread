@@ -1,0 +1,77 @@
+{
+  "part": "rhythm-area",
+  "display": 305,
+  "profile": "debug",
+  "game": [
+    82,
+    75,
+    1116,
+    673
+  ],
+  "loadavg": "39.99 75.46 82.00 17/10931 4178930",
+  "pass": true,
+  "checks": [
+    {
+      "check": "game_window_found",
+      "pass": true
+    },
+    {
+      "check": "capture_started",
+      "pass": true
+    },
+    {
+      "check": "area_set_in_place",
+      "pass": true
+    },
+    {
+      "check": "game_ran_through",
+      "pass": true
+    },
+    {
+      "check": "overlay_never_got_a_key",
+      "pass": true
+    },
+    {
+      "check": "score_checks",
+      "pass": true
+    }
+  ],
+  "score": {
+    "blocks_on_text": 117,
+    "blocks_seen": 117,
+    "checks": {
+      "blocks_land_on_the_text": true,
+      "cer_of_read_lines_le_0.02": true,
+      "lines_shown": true,
+      "no_partial_reads": true,
+      "read_90pct_of_lines": true
+    },
+    "kinds": [
+      "lyric",
+      "lyric_next"
+    ],
+    "lines_read": 40,
+    "lines_shown": 40,
+    "mode": "area",
+    "panel_on_game": [
+      0,
+      0
+    ],
+    "partial_reads": [],
+    "pass": true,
+    "reads": 46,
+    "speakers": 0,
+    "speakers_read": 0,
+    "status_samples": 73,
+    "total_cer_of_read_lines": 0.0,
+    "translated_once": 0,
+    "unmatched_reads": [
+      "うた：ハルカゼ",
+      "BPM 96",
+      "：曲を選ぶ ←→：難易度Enter：スタ-",
+      "146,586",
+      "スコア",
+      "erで曲選択"
+    ]
+  }
+}

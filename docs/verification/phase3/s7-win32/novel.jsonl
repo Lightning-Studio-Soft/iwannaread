@@ -1,0 +1,33 @@
+{"event":"resized","height":1234.2857666015625,"mono_ns":54944113196900,"width":2194.28564453125}
+{"event":"screen","mono_ns":54944113462600,"screen":"title_card"}
+{"complete":true,"en":"Chapter One","event":"text_shown","id":"card-00","kind":"title","mono_ns":54944113462600,"rect":{"height":234.5,"width":1755.4000244140625,"x":219.39999389648438,"y":333.29998779296875},"speaker":null,"text":"第一章"}
+{"complete":true,"en":"The Lighthouse Keeper's Letter","event":"text_shown","id":"card-00-sub","kind":"title","mono_ns":54944113462600,"rect":{"height":123.4000015258789,"width":1755.4000244140625,"x":219.39999389648438,"y":641.7999877929688},"speaker":null,"text":"灯台守の手紙"}
+{"event":"resized","height":800.0,"mono_ns":54944114721000,"width":1280.0}
+{"event":"text_hidden","id":"card-00","kind":"title","mono_ns":54944114787700,"text":"第一章"}
+{"event":"text_hidden","id":"card-00-sub","kind":"title","mono_ns":54944114787700,"text":"灯台守の手紙"}
+{"complete":true,"en":"Chapter One","event":"text_shown","id":"card-00","kind":"title","mono_ns":54944114787700,"rect":{"height":152.0,"width":1024.0,"x":128.0,"y":216.0},"speaker":null,"text":"第一章"}
+{"complete":true,"en":"The Lighthouse Keeper's Letter","event":"text_shown","id":"card-00-sub","kind":"title","mono_ns":54944114787700,"rect":{"height":80.0,"width":1024.0,"x":128.0,"y":416.0},"speaker":null,"text":"灯台守の手紙"}
+{"event":"resized","height":836.5714111328125,"mono_ns":54944115434000,"width":1293.7142333984375}
+{"event":"text_hidden","id":"card-00","kind":"title","mono_ns":54944115494800,"text":"第一章"}
+{"event":"text_hidden","id":"card-00-sub","kind":"title","mono_ns":54944115494800,"text":"灯台守の手紙"}
+{"complete":true,"en":"Chapter One","event":"text_shown","id":"card-00","kind":"title","mono_ns":54944115494800,"rect":{"height":158.89999389648438,"width":1035.0,"x":129.39999389648438,"y":225.89999389648438},"speaker":null,"text":"第一章"}
+{"complete":true,"en":"The Lighthouse Keeper's Letter","event":"text_shown","id":"card-00-sub","kind":"title","mono_ns":54944115494800,"rect":{"height":83.69999694824219,"width":1035.0,"x":129.39999389648438,"y":435.0},"speaker":null,"text":"灯台守の手紙"}
+{"event":"resized","height":1234.2857666015625,"mono_ns":54944116058700,"width":2194.28564453125}
+{"event":"text_hidden","id":"card-00","kind":"title","mono_ns":54944116121500,"text":"第一章"}
+{"event":"text_hidden","id":"card-00-sub","kind":"title","mono_ns":54944116121500,"text":"灯台守の手紙"}
+{"complete":true,"en":"Chapter One","event":"text_shown","id":"card-00","kind":"title","mono_ns":54944116121500,"rect":{"height":234.5,"width":1755.4000244140625,"x":219.39999389648438,"y":333.29998779296875},"speaker":null,"text":"第一章"}
+{"complete":true,"en":"The Lighthouse Keeper's Letter","event":"text_shown","id":"card-00-sub","kind":"title","mono_ns":54944116121500,"rect":{"height":123.4000015258789,"width":1755.4000244140625,"x":219.39999389648438,"y":641.7999877929688},"speaker":null,"text":"灯台守の手紙"}
+{"event":"focus","focused":true,"mono_ns":54944116665300}
+{"event":"resized","height":1234.2857666015625,"mono_ns":54944116713400,"width":2194.28564453125}
+{"event":"input","kind":"click","mono_ns":54948071871700,"x":1097.7142333984375,"y":1093.142822265625}
+{"event":"screen","mono_ns":54948071984000,"screen":"dialogue"}
+{"event":"text_hidden","id":"card-00","kind":"title","mono_ns":54948071984000,"text":"第一章"}
+{"event":"text_hidden","id":"card-00-sub","kind":"title","mono_ns":54948071984000,"text":"灯台守の手紙"}
+{"complete":false,"en":"A ship's horn echoed long over the harbor town at dusk.","event":"text_shown","id":"line-01","kind":"dialogue","mono_ns":54948071984000,"rect":{"height":228.3000030517578,"width":1887.0999755859375,"x":153.60000610351562,"y":864.0},"speaker":null,"text":"夕暮れの港町に、汽笛が長く響いた。"}
+{"complete":true,"en":"Auto","event":"text_shown","id":"quick-auto","kind":"ui","mono_ns":54948071984000,"rect":{"height":55.5,"width":142.60000610351562,"x":1173.9000244140625,"y":1102.199951171875},"speaker":null,"text":"Auto"}
+{"complete":true,"en":"Load","event":"text_shown","id":"quick-load","kind":"ui","mono_ns":54948071984000,"rect":{"height":55.5,"width":142.60000610351562,"x":1762.0,"y":1102.199951171875},"speaker":null,"text":"Load"}
+{"complete":true,"en":"Log","event":"text_shown","id":"quick-log","kind":"ui","mono_ns":54948071984000,"rect":{"height":55.5,"width":142.60000610351562,"x":1468.0,"y":1102.199951171875},"speaker":null,"text":"Log"}
+{"complete":true,"en":"Menu","event":"text_shown","id":"quick-menu","kind":"ui","mono_ns":54948071984000,"rect":{"height":55.5,"width":142.60000610351562,"x":1909.0,"y":1102.199951171875},"speaker":null,"text":"Menu"}
+{"complete":true,"en":"Save","event":"text_shown","id":"quick-save","kind":"ui","mono_ns":54948071984000,"rect":{"height":55.5,"width":142.60000610351562,"x":1615.0,"y":1102.199951171875},"speaker":null,"text":"Save"}
+{"complete":true,"en":"Skip","event":"text_shown","id":"quick-skip","kind":"ui","mono_ns":54948071984000,"rect":{"height":55.5,"width":142.60000610351562,"x":1321.0,"y":1102.199951171875},"speaker":null,"text":"Skip"}
+{"complete":true,"en":"A ship's horn echoed long over the harbor town at dusk.","event":"text_complete","id":"line-01","kind":"dialogue","mono_ns":54948376500600,"rect":{"height":228.3000030517578,"width":1887.0999755859375,"x":153.60000610351562,"y":864.0},"speaker":null,"text":"夕暮れの港町に、汽笛が長く響いた。"}

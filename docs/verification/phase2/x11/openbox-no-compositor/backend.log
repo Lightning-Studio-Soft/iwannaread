@@ -1,0 +1,8 @@
+2026-12-02T20:06:21.857054Z  WARN iced_layershell::x11: x11: no compositing manager (_NET_WM_CM_S0 has no owner); the overlay cannot be transparent
+2026-12-02T20:06:21.857102Z  INFO iced_layershell::x11: x11 backend compositing=false visual="0x40" scale=1.0 wm="Openbox" outputs=[Output { name: "screen", px: Rect { x: 0.0, y: 0.0, width: 1280.0, height: 800.0 }, primary: false }] override_redirect=true
+2026-12-02T20:06:22.081876Z  INFO iced_layershell::x11: x11 window opened xid="0xa00001" namespace="iwannaread-overlay" x=0 y=0 width=1280 height=800 override_redirect=true takes_keys=false
+2026-12-02T20:06:22.118035Z  INFO iced_layershell::x11: x11 input region xid="0xa00001" rects=1 remap=false
+2026-12-02T20:06:26.029287Z  INFO iced_layershell::x11: x11 input region xid="0xa00001" rects=1 remap=false
+2026-12-02T20:06:31.640332Z  INFO iced_layershell::x11: x11 input region xid="0xa00001" rects=1 remap=false
+2026-12-02T20:06:34.272866Z  INFO iced_layershell::x11: x11 re-raised windows=1
+2026-12-02T20:06:37.897515Z  INFO iced_layershell::x11: x11 window closed xid="0xa00001"

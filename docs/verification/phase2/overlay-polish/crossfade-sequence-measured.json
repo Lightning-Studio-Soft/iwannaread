@@ -1,0 +1,87 @@
+[
+  {
+    "shot": "crossfade-03-t1421ms.png",
+    "t_ms": 1421,
+    "alpha": [
+      0.16139181
+    ],
+    "fading_out": 0,
+    "rects": [
+      {
+        "x": 167.92,
+        "y": 554.92004,
+        "width": 590.4339,
+        "height": 52.160004
+      }
+    ],
+    "differs": 2756
+  },
+  {
+    "shot": "crossfade-04-t1739ms.png",
+    "t_ms": 1739,
+    "alpha": [
+      0.43495992
+    ],
+    "fading_out": 0,
+    "rects": [
+      {
+        "x": 167.92,
+        "y": 554.92004,
+        "width": 590.4339,
+        "height": 52.160004
+      }
+    ],
+    "differs": 1777
+  },
+  {
+    "shot": "crossfade-05-t2057ms.png",
+    "t_ms": 2057,
+    "alpha": [
+      0.6910924
+    ],
+    "fading_out": 0,
+    "rects": [
+      {
+        "x": 167.92,
+        "y": 554.92004,
+        "width": 590.4339,
+        "height": 52.160004
+      }
+    ],
+    "differs": 782
+  },
+  {
+    "shot": "crossfade-06-t2577ms.png",
+    "t_ms": 2577,
+    "alpha": [
+      1.0
+    ],
+    "fading_out": 0,
+    "rects": [
+      {
+        "x": 167.92,
+        "y": 554.92004,
+        "width": 590.4339,
+        "height": 52.160004
+      }
+    ],
+    "differs": 0
+  },
+  {
+    "shot": "crossfade-07-t2987ms.png",
+    "t_ms": 2987,
+    "alpha": [
+      1.0
+    ],
+    "fading_out": 0,
+    "rects": [
+      {
+        "x": 167.92,
+        "y": 554.92004,
+        "width": 590.4339,
+        "height": 52.160004
+      }
+    ],
+    "differs": 0
+  }
+]

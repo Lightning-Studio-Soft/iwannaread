@@ -1,0 +1,83 @@
+[package]
+name = "iwr-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+description = "cargo-fuzz targets for the parsers and stream logic (L0). Run in `nix develop .#nightly`."
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+arbitrary = { version = "1", features = ["derive"] }
+iwr-core = { path = "../crates/core" }
+iwr-bus = { path = "../crates/bus" }
+iwr-store = { path = "../crates/store" }
+iwr-models = { path = "../crates/models" }
+iwr-surface = { path = "../crates/surface" }
+iwr-translate = { path = "../crates/translate", default-features = false }
+serde_json = "1"
+# iwr-surface pulls in iced_layershell; iced needs a renderer feature to build,
+# which the main workspace gets by unification.
+iced = { git = "https://github.com/playtron-os/iced.git" }
+
+# Its own workspace: the fuzz build uses nightly and sanitizer flags.
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "control_command"
+path = "fuzz_targets/control_command.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "settings_toml"
+path = "fuzz_targets/settings_toml.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "models_manifest"
+path = "fuzz_targets/models_manifest.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "sse_chunking"
+path = "fuzz_targets/sse_chunking.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "stream_cleaner"
+path = "fuzz_targets/stream_cleaner.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "placement"
+path = "fuzz_targets/placement.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "hooked_filters"
+path = "fuzz_targets/hooked_filters.rs"
+test = false
+doc = false
+bench = false
+
+[patch."https://github.com/playtron-os/exwlshelleventloop.git"]
+layershellev = { path = "../third_party/layershellev" }
+iced_layershell = { path = "../third_party/iced_layershell" }
+
+[patch."https://github.com/playtron-os/iced.git"]
+iced_winit = { path = "../third_party/iced_winit" }

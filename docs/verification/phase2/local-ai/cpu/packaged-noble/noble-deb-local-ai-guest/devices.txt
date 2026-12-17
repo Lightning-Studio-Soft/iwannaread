@@ -1,0 +1,2 @@
+Available devices:
+  Vulkan0: Test Card (RADV FAKE) (16000 MiB, 15000 MiB free)

@@ -1,0 +1,20 @@
+# ONNX Runtime 1.27.1, Microsoft's release build (MIT), pinned by SHA-256 (the
+# digest GitHub publishes for the asset). A drop-in for ort-source/onnxruntime.yml
+# when a 15-minute source build is too slow (local iteration): replace that
+# module line in com.lightningstudiosoft.iwannaread.yml with this file. Flathub wants
+# the source build. Its outputs on iwannaread's models were bit-identical to the
+# source build (ort-source/README.md).
+name: onnxruntime
+buildsystem: simple
+only-arches:
+  - x86_64
+sources:
+  - type: archive
+    url: https://github.com/microsoft/onnxruntime/releases/download/v1.27.1/onnxruntime-linux-x64-1.27.1.tgz
+    sha256: 25b1ef1fea1acd210d63f8f24dc870ad6e077795ce1f54876252c6d3803c15af
+build-commands:
+  - install -Dm755 lib/libonnxruntime.so.1.27.1 /app/lib/libonnxruntime.so.1.27.1
+  - ln -sf libonnxruntime.so.1.27.1 /app/lib/libonnxruntime.so.1
+  - ln -sf libonnxruntime.so.1 /app/lib/libonnxruntime.so
+  - install -Dm644 LICENSE /app/share/licenses/onnxruntime/LICENSE
+  - install -Dm644 ThirdPartyNotices.txt /app/share/licenses/onnxruntime/ThirdPartyNotices.txt

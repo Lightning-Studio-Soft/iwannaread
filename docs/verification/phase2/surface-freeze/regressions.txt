@@ -1,0 +1,11 @@
+# 2026-12-02T19:01:52-05:00 a7ba0820 + working tree
+shell rc=0 54s load_start="59.29 62.06 63.00 61/12376 1626875" load_end="62.16 62.43 63.08 69/12511 1628325" results: /home/user/dev/iwannaread-wt/surface-freeze/docs/verification/phase2/surface-freeze/shell/results.json (fail=0)
+area-sway rc=0 80s load_start="62.16 62.43 63.08 63/12509 1628328" load_end="70.89 64.92 63.89 87/12624 1630631" results: /home/user/dev/iwannaread-wt/surface-freeze/docs/verification/phase2/surface-freeze/area-sway/results.json (fail=0)
+area-sway2 rc=0 98s load_start="70.89 64.92 63.89 85/12622 1630634" load_end="69.78 66.24 64.47 67/12468 1633003" results: /home/user/dev/iwannaread-wt/surface-freeze/docs/verification/phase2/surface-freeze/area-sway2/results.json (fail=0)
+area-sync rc=0 74s load_start="69.78 66.24 64.47 69/12468 1633006" load_end="72.68 67.95 65.21 68/12375 1635752" results: /home/user/dev/iwannaread-wt/surface-freeze/docs/verification/phase2/surface-freeze/area-sync/results.json (fail=0)
+x11-overlay rc=0 37s load_start="72.68 67.95 65.21 71/12370 1635755" load_end="73.08 68.56 65.51 73/12423 1637889" results: /home/user/dev/iwannaread-wt/surface-freeze/docs/verification/phase2/surface-freeze/x11-overlay/results.json (fail=0)
+x11-run rc=0 62s load_start="73.08 68.56 65.51 75/12424 1637892" load_end="78.79 70.73 66.45 73/12607 1640393" results: /home/user/dev/iwannaread-wt/surface-freeze/docs/verification/phase2/surface-freeze/x11-run/results.json (fail=0)
+x11-settings rc=0 30s load_start="78.79 70.73 66.45 74/12607 1640396" load_end="79.17 71.54 66.85 75/12575 1641603" results: /home/user/dev/iwannaread-wt/surface-freeze/docs/verification/phase2/surface-freeze/x11-settings/results.json (fail=0)
+x11-monitors rc=0 17s load_start="79.17 71.54 66.85 78/12573 1641606" load_end="79.17 71.92 67.05 73/12562 1642555" results: /home/user/dev/iwannaread-wt/surface-freeze/docs/verification/phase2/surface-freeze/x11-monitors/results.json (fail=0)
+x11-gnome-foot rc=0 63s load_start="79.17 71.92 67.05 68/12559 1642558" load_end="77.80 72.87 67.71 83/12665 1646652"
+x11-settings-gnome-foot rc=0 33s load_start="77.80 72.87 67.71 77/12663 1646655" load_end="74.85 72.65 67.80 72/12694 1649862"

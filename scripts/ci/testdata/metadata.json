@@ -1,0 +1,294 @@
+{
+  "packages": [
+    {
+      "dependencies": [
+        {
+          "name": "iwr-bus",
+          "path": "/ws/crates/bus"
+        },
+        {
+          "name": "iwr-core",
+          "path": "/ws/crates/core"
+        },
+        {
+          "name": "iwr-store",
+          "path": "/ws/crates/store"
+        },
+        {
+          "name": "iwr-surface",
+          "path": "/ws/crates/surface"
+        },
+        {
+          "name": "iwr-ui",
+          "path": "/ws/crates/ui"
+        },
+        {
+          "name": "iwr-capture",
+          "path": "/ws/crates/capture"
+        },
+        {
+          "name": "iwr-local-ai",
+          "path": "/ws/crates/local-ai"
+        },
+        {
+          "name": "iwr-models",
+          "path": "/ws/crates/models"
+        },
+        {
+          "name": "iwr-pipeline",
+          "path": "/ws/crates/pipeline"
+        },
+        {
+          "name": "iwr-remote",
+          "path": "/ws/crates/remote"
+        },
+        {
+          "name": "iwr-translate",
+          "path": "/ws/crates/translate"
+        },
+        {
+          "name": "iwr-vision",
+          "path": "/ws/crates/vision"
+        }
+      ],
+      "manifest_path": "/ws/crates/app/Cargo.toml",
+      "name": "iwannaread"
+    },
+    {
+      "dependencies": [
+        {
+          "name": "iwr-core",
+          "path": "/ws/crates/core"
+        }
+      ],
+      "manifest_path": "/ws/crates/bus/Cargo.toml",
+      "name": "iwr-bus"
+    },
+    {
+      "dependencies": [
+        {
+          "name": "iwr-core",
+          "path": "/ws/crates/core"
+        }
+      ],
+      "manifest_path": "/ws/crates/capture/Cargo.toml",
+      "name": "iwr-capture"
+    },
+    {
+      "dependencies": [
+        {
+          "name": "iwr-capture",
+          "path": "/ws/crates/capture"
+        },
+        {
+          "name": "iwr-core",
+          "path": "/ws/crates/core"
+        }
+      ],
+      "manifest_path": "/ws/tools/capture-probe/Cargo.toml",
+      "name": "iwr-capture-probe"
+    },
+    {
+      "dependencies": [],
+      "manifest_path": "/ws/crates/core/Cargo.toml",
+      "name": "iwr-core"
+    },
+    {
+      "dependencies": [],
+      "manifest_path": "/ws/tools/cosmic-activate/Cargo.toml",
+      "name": "iwr-cosmic-activate"
+    },
+    {
+      "dependencies": [
+        {
+          "name": "iwr-capture",
+          "path": "/ws/crates/capture"
+        }
+      ],
+      "manifest_path": "/ws/tools/hdmi-sim/Cargo.toml",
+      "name": "iwr-hdmi-sim"
+    },
+    {
+      "dependencies": [
+        {
+          "name": "iwr-core",
+          "path": "/ws/crates/core"
+        },
+        {
+          "name": "iwr-models",
+          "path": "/ws/crates/models"
+        },
+        {
+          "name": "iwr-translate",
+          "path": "/ws/crates/translate"
+        }
+      ],
+      "manifest_path": "/ws/crates/local-ai/Cargo.toml",
+      "name": "iwr-local-ai"
+    },
+    {
+      "dependencies": [
+        {
+          "name": "iwr-bus",
+          "path": "/ws/crates/bus"
+        },
+        {
+          "name": "iwr-core",
+          "path": "/ws/crates/core"
+        },
+        {
+          "name": "iwr-vision",
+          "path": "/ws/crates/vision"
+        }
+      ],
+      "manifest_path": "/ws/tools/minigames/Cargo.toml",
+      "name": "iwr-minigames"
+    },
+    {
+      "dependencies": [],
+      "manifest_path": "/ws/crates/models/Cargo.toml",
+      "name": "iwr-models"
+    },
+    {
+      "dependencies": [
+        {
+          "name": "iwr-bus",
+          "path": "/ws/crates/bus"
+        },
+        {
+          "name": "iwr-capture",
+          "path": "/ws/crates/capture"
+        },
+        {
+          "name": "iwr-core",
+          "path": "/ws/crates/core"
+        },
+        {
+          "name": "iwr-models",
+          "path": "/ws/crates/models"
+        },
+        {
+          "name": "iwr-store",
+          "path": "/ws/crates/store"
+        },
+        {
+          "name": "iwr-translate",
+          "path": "/ws/crates/translate"
+        },
+        {
+          "name": "iwr-vision",
+          "path": "/ws/crates/vision"
+        }
+      ],
+      "manifest_path": "/ws/crates/pipeline/Cargo.toml",
+      "name": "iwr-pipeline"
+    },
+    {
+      "dependencies": [
+        {
+          "name": "iwr-core",
+          "path": "/ws/crates/core"
+        },
+        {
+          "name": "iwr-pipeline",
+          "path": "/ws/crates/pipeline"
+        },
+        {
+          "name": "iwr-vision",
+          "path": "/ws/crates/vision"
+        }
+      ],
+      "manifest_path": "/ws/tools/pipeline-report/Cargo.toml",
+      "name": "iwr-pipeline-report"
+    },
+    {
+      "dependencies": [
+        {
+          "name": "iwr-core",
+          "path": "/ws/crates/core"
+        }
+      ],
+      "manifest_path": "/ws/crates/remote/Cargo.toml",
+      "name": "iwr-remote"
+    },
+    {
+      "dependencies": [
+        {
+          "name": "iwr-bus",
+          "path": "/ws/crates/bus"
+        },
+        {
+          "name": "iwr-core",
+          "path": "/ws/crates/core"
+        },
+        {
+          "name": "iwr-vision",
+          "path": "/ws/crates/vision"
+        }
+      ],
+      "manifest_path": "/ws/tools/stimulus/Cargo.toml",
+      "name": "iwr-stimulus"
+    },
+    {
+      "dependencies": [
+        {
+          "name": "iwr-core",
+          "path": "/ws/crates/core"
+        }
+      ],
+      "manifest_path": "/ws/crates/store/Cargo.toml",
+      "name": "iwr-store"
+    },
+    {
+      "dependencies": [
+        {
+          "name": "iwr-core",
+          "path": "/ws/crates/core"
+        }
+      ],
+      "manifest_path": "/ws/crates/surface/Cargo.toml",
+      "name": "iwr-surface"
+    },
+    {
+      "dependencies": [
+        {
+          "name": "iwr-core",
+          "path": "/ws/crates/core"
+        }
+      ],
+      "manifest_path": "/ws/crates/translate/Cargo.toml",
+      "name": "iwr-translate"
+    },
+    {
+      "dependencies": [
+        {
+          "name": "iwr-core",
+          "path": "/ws/crates/core"
+        }
+      ],
+      "manifest_path": "/ws/crates/ui/Cargo.toml",
+      "name": "iwr-ui"
+    },
+    {
+      "dependencies": [
+        {
+          "name": "iwr-core",
+          "path": "/ws/crates/core"
+        }
+      ],
+      "manifest_path": "/ws/crates/vision/Cargo.toml",
+      "name": "iwr-vision"
+    },
+    {
+      "dependencies": [],
+      "manifest_path": "/ws/tools/wl-input/Cargo.toml",
+      "name": "iwr-wl-input"
+    },
+    {
+      "dependencies": [],
+      "manifest_path": "/ws/tools/x11-probe/Cargo.toml",
+      "name": "iwr-x11-probe"
+    }
+  ],
+  "workspace_root": "/ws"
+}

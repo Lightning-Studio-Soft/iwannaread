@@ -1,0 +1,21 @@
+Installing app/<old-app-id>/x86_64/stable
+
+iwannaread - Translate games, visual novels and manga on your screen
+
+            ID: <old-app-id>
+           Ref: app/<old-app-id>/x86_64/stable
+          Arch: x86_64
+        Branch: stable
+       Version: 0.1.0
+       License: GPL-3.0-or-later
+        Origin: iwannaread-origin
+    Collection: 
+  Installation: user
+Installed Size: 209.4 MB
+       Runtime: org.freedesktop.Platform/x86_64/26.08
+           Sdk: org.freedesktop.Sdk/x86_64/26.08
+
+        Commit: cf9d4b731c531363c1a5dd2e8cd69f8e1f2c1ca1e4f9f86530d95807e7910c47
+        Parent: f4a0a414f88df4a6efa8bc78c13b44a0fd949ac3fcca11bc1225aa0ab2643d9d
+       Subject: Export <old-app-id>
+          Date: 1980-01-01 00:00:00 +0000

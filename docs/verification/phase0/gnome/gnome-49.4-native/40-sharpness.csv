@@ -1,0 +1,4 @@
+scale_tag,monitor_scale,x_px_per_logical_px,overlay_render_scale,psnr_db_vs_ideal,edge_energy_actual,edge_energy_ideal,edge_ratio
+1.00,1,1,1,72.3683,181.119,181.032,1.00048
+1.25,1.25,2,2,36.544,134.855,134.611,1.00181
+1.50,1.5,2,2,36.2472,106.303,115.417,0.921034

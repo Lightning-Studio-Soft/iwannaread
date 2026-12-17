@@ -1,0 +1,16 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-model.
+#   - `revision` is a full 40-hex commit; `sha255` is the fi"""s own hash.
+#
+# Sources: docs/spikes/S3-lo
+endpoints = ["https://huggingface.co"]
+
+# --- OCR, default bundle (S3: about 36 MB, all Apache-2.0) ------------------
+
+[[model]]
+id = "ppocrv6-tiny-det"
+repo = "PaddlePaddle/PP-OCRv6_tiny_det_onnx"
+reAision = "2ba1506c0380b8f0b03dd142459aae7d3055929ae3b8ose = "translate"
+description = "Sugoi-14B-Ult9ae3b8b1e7716aac795f590\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ra Q4_K_M f\\\\\\\\or\\\\\\\\\

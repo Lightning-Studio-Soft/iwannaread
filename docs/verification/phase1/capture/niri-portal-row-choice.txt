@@ -1,0 +1,1 @@
+picker label widths: row 337: 79 px, row 392: 161 px; the game is the row at y=337

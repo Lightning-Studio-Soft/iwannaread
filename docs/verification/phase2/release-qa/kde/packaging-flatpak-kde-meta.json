@@ -1,0 +1,14 @@
+{
+  "kind": "flatpak-kde",
+  "display": 300,
+  "models": "download",
+  "loadavg_start": "3.21 3.31 6.81 4/12171 3141513",
+  "loadavg_end": "4.16 3.51 6.71 6/12188 3143759",
+  "seconds_to_overlay": 4.81476,
+  "ocr_total_ms": {
+    "max": 81.12,
+    "n": 5,
+    "p50": 26.84,
+    "p95": 81.12
+  }
+}

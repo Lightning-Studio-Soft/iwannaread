@@ -1,0 +1,145 @@
+{
+  "compositor": "sway",
+  "checks": [
+    {
+      "check": "a_no_area_shows_the_bar",
+      "pass": true
+    },
+    {
+      "check": "a_saved_copy_is_the_display_of_the_first_area",
+      "pass": true
+    },
+    {
+      "check": "b_capture_started",
+      "pass": true
+    },
+    {
+      "check": "b_pipeline_reads_the_picked_area",
+      "pass": true
+    },
+    {
+      "check": "b_blocks_drawn",
+      "pass": true
+    },
+    {
+      "check": "b1_drag_moved_the_area",
+      "pass": true
+    },
+    {
+      "check": "b1_pipeline_reads_the_dragged_area",
+      "pass": true
+    },
+    {
+      "check": "b1_pipeline_heard_it_once",
+      "pass": true
+    },
+    {
+      "check": "b1_overlay_sent_it_once",
+      "pass": true
+    },
+    {
+      "check": "b1_dragged_area_read",
+      "pass": true
+    },
+    {
+      "check": "b2_nudge_moved_the_area",
+      "pass": true
+    },
+    {
+      "check": "b2_pipeline_reads_the_nudged_area",
+      "pass": true
+    },
+    {
+      "check": "b2_pipeline_reads_the_area_set_by_ctl_panel",
+      "pass": true
+    },
+    {
+      "check": "b3_window_moved",
+      "pass": true
+    },
+    {
+      "check": "b3_area_follows_the_window",
+      "pass": true
+    },
+    {
+      "check": "b3_pipeline_reads_the_moved_area",
+      "pass": true
+    },
+    {
+      "check": "b3_ends_on_the_same_text",
+      "pass": true
+    },
+    {
+      "check": "b3_pipeline_followed_the_window_itself",
+      "pass": true
+    },
+    {
+      "check": "b3_a_translation_sits_on_the_moved_lyric",
+      "pass": true
+    },
+    {
+      "check": "b4_new_text_after_the_move_is_read",
+      "pass": true
+    },
+    {
+      "check": "c_mirror_of_the_whole_frame",
+      "pass": true
+    },
+    {
+      "check": "c_pipeline_reads_my_area",
+      "pass": true
+    },
+    {
+      "check": "c1_escape_picking_shows_the_whole_frame",
+      "pass": true
+    },
+    {
+      "check": "c1_escape_cancel_restores_my_area",
+      "pass": true
+    },
+    {
+      "check": "c1_escape_cancel_keeps_the_copy",
+      "pass": true
+    },
+    {
+      "check": "c1_escape_cancel_restores_the_mirror_panel",
+      "pass": true
+    },
+    {
+      "check": "c1_escape_pipeline_reads_my_area_again",
+      "pass": true
+    },
+    {
+      "check": "c1_rightclick_picking_shows_the_whole_frame",
+      "pass": true
+    },
+    {
+      "check": "c1_rightclick_cancel_restores_my_area",
+      "pass": true
+    },
+    {
+      "check": "c1_rightclick_cancel_keeps_the_copy",
+      "pass": true
+    },
+    {
+      "check": "c1_rightclick_cancel_restores_the_mirror_panel",
+      "pass": true
+    },
+    {
+      "check": "c1_rightclick_pipeline_reads_my_area_again",
+      "pass": true
+    },
+    {
+      "check": "c2_translating_restarts",
+      "pass": true
+    },
+    {
+      "check": "c2_saved_target_is_german",
+      "pass": true
+    },
+    {
+      "check": "c2_restart_translates_into_german",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+warning: Git tree '/home/user/dev/iwannaread-wt/sheet-overlap' is dirty
+kwin ready: WAYLAND_DISPLAY=wayland-kwin XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt330 Xvfb=:330
+overlay up; 1280x800 on kwin (load 74.00)
+== case auto
+PASS auto: the sheet opened
+sheet 760.0	520.0, bar 116.90802	526.18396
+PASS auto: the bar and its input rects are clear of the sheet
+PASS auto: the bar still shows the line and the notice
+PASS auto: the sheet closed
+bar before the sheet: 193	892; after it closed: 193	892
+PASS auto: closing the sheet puts the bar back (x and width within 3 px)
+PASS auto: the sheet opened again
+sheet pixels differing: 0 of 416000
+PASS auto: the sheet's pixels do not depend on the bar
+PASS auto: the sheet stayed open
+== case manual
+PASS manual: the sheet opened
+sheet 760.0	520.0, bar 36.09201	718.216
+PASS manual: the bar and its input rects are clear of the sheet
+PASS manual: the bar still shows the line and the notice
+PASS manual: the sheet closed
+bar before the sheet: 154	892; after it closed: 154	892
+PASS manual: closing the sheet puts the bar back (x and width within 3 px)
+PASS manual: the sheet opened again
+sheet pixels differing: 0 of 416000
+PASS manual: the sheet's pixels do not depend on the bar
+PASS manual: the sheet stayed open
+== case manual-right
+PASS manual-right: the sheet opened
+sheet 0.0	520.0, bar 525.692	718.216
+PASS manual-right: the bar and its input rects are clear of the sheet
+PASS manual-right: the bar still shows the line and the notice
+PASS manual-right: the sheet closed
+bar before the sheet: 405	853; after it closed: 405	853
+PASS manual-right: closing the sheet puts the bar back (x and width within 3 px)
+PASS manual-right: the sheet opened again
+sheet pixels differing: 0 of 416000
+PASS manual-right: the sheet's pixels do not depend on the bar
+PASS manual-right: the sheet stayed open
+PASS no sheet left open
+results: /home/user/dev/iwannaread-wt/sheet-overlap/docs/verification/phase2/sheet-overlap/after-kwin-1280x800/results.json (fail=0)

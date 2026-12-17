@@ -1,0 +1,5 @@
+# 2026-12-05T11:31:17-05:00 load: 33.40 40.79 52.71 model: hy-mt2-7b gguf: /home/user/dev/iwannaread-wt/model-survey/.cache/models/tencent__Hy-MT2-7B-GGUF/Hy-MT2-7B-Q4_K_M.gguf server args: none
+# gtt_used before load: 27913203712, after load: 34208595968 (delta 6003 MiB)
+# sampling: temperature 0.1 + {"top_k":40,"top_p":0.95,"min_p":0.05,"repeat_penalty":1.1,"seed":42}; prompt: docs/verification/phase2/translators/translators-product-system-prompt.txt; clean: strict
+100 lines, 0 errors; TTFT p50 99.5 ms, p95 284.0 ms (min 76.0, max 414.7)
+# end 2026-12-05T11:32:10-05:00 load: 32.23 39.16 51.46

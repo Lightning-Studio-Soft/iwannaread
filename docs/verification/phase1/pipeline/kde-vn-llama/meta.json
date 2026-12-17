@@ -1,0 +1,13 @@
+{
+  "compositor": "kde",
+  "display": 206,
+  "test": "vn",
+  "translator": "llama",
+  "profile": "release",
+  "cpus": "taskset -c 0-3",
+  "loadavg_start": "4.24 3.52 4.43 4/5485 3024975",
+  "loadavg_end": "2.93 3.30 4.32 1/5503 3026488",
+  "clicks": 13,
+  "keys_typed": 6,
+  "dump": null
+}

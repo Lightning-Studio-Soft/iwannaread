@@ -1,0 +1,3 @@
+# gnome (headless mutter), 2026-10-08T18:41:38-04:00
+mutter: mutter 50.4
+flatpak: Flatpak 1.18.4

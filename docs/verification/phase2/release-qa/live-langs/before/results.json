@@ -1,0 +1,139 @@
+{
+ "runs": [
+  {
+   "harness_checks": {
+    "language_saved": true,
+    "lines_translated": true
+   },
+   "loadavg": "37.83 26.42 23.44 31/8632 2561107",
+   "tag": "de",
+   "lang": "de",
+   "model": "anthropic/claude-haiku-5.5",
+   "lines": 6,
+   "passed_by_check": {
+    "not_empty": 6,
+    "no_japanese": 6,
+    "no_speaker_or_commentary": 6,
+    "in_requested_language": 0
+   },
+   "pass": false,
+   "cost_usd": 0.000189
+  },
+  {
+   "harness_checks": {
+    "language_saved": true,
+    "lines_translated": true
+   },
+   "loadavg": "8.96 27.23 23.46 8/8584 2521795",
+   "tag": "en",
+   "lang": "en",
+   "model": "anthropic/claude-haiku-5.5",
+   "lines": 6,
+   "passed_by_check": {
+    "not_empty": 6,
+    "no_japanese": 6,
+    "no_speaker_or_commentary": 6,
+    "in_requested_language": 6
+   },
+   "pass": true,
+   "cost_usd": 0.000173
+  },
+  {
+   "harness_checks": {
+    "language_saved": true,
+    "lines_translated": true
+   },
+   "loadavg": "31.48 27.66 24.25 11/8701 2595024",
+   "tag": "es-google_gemini-3.1-flash-lite",
+   "lang": "es",
+   "model": "google_gemini-3.1-flash-lite",
+   "lines": 6,
+   "passed_by_check": {
+    "not_empty": 6,
+    "no_japanese": 6,
+    "no_speaker_or_commentary": 6,
+    "in_requested_language": 0
+   },
+   "pass": false,
+   "cost_usd": 0.001611
+  },
+  {
+   "harness_checks": {
+    "language_saved": true,
+    "lines_translated": true
+   },
+   "loadavg": "20.47 35.54 25.41 5/8544 2496432",
+   "tag": "es",
+   "lang": "es",
+   "model": "anthropic/claude-haiku-5.5",
+   "lines": 6,
+   "passed_by_check": {
+    "not_empty": 6,
+    "no_japanese": 6,
+    "no_speaker_or_commentary": 6,
+    "in_requested_language": 0
+   },
+   "pass": false,
+   "cost_usd": 0.000191
+  },
+  {
+   "harness_checks": {
+    "language_saved": true,
+    "lines_translated": true
+   },
+   "loadavg": "14.33 22.27 22.06 6/8569 2539272",
+   "tag": "fr",
+   "lang": "fr",
+   "model": "anthropic/claude-haiku-5.5",
+   "lines": 6,
+   "passed_by_check": {
+    "not_empty": 6,
+    "no_japanese": 6,
+    "no_speaker_or_commentary": 6,
+    "in_requested_language": 0
+   },
+   "pass": false,
+   "cost_usd": 0.00017
+  },
+  {
+   "harness_checks": {
+    "language_saved": true,
+    "lines_translated": true
+   },
+   "loadavg": "8.81 23.58 22.45 11/8601 2524336",
+   "tag": "pt",
+   "lang": "pt",
+   "model": "anthropic/claude-haiku-5.5",
+   "lines": 6,
+   "passed_by_check": {
+    "not_empty": 6,
+    "no_japanese": 6,
+    "no_speaker_or_commentary": 6,
+    "in_requested_language": 0
+   },
+   "pass": false,
+   "cost_usd": 0.000184
+  },
+  {
+   "harness_checks": {
+    "language_saved": true,
+    "lines_translated": true
+   },
+   "loadavg": "24.26 25.03 23.18 15/8682 2573507",
+   "tag": "ru",
+   "lang": "ru",
+   "model": "anthropic/claude-haiku-5.5",
+   "lines": 6,
+   "passed_by_check": {
+    "not_empty": 6,
+    "no_japanese": 6,
+    "no_speaker_or_commentary": 6,
+    "in_requested_language": 0
+   },
+   "pass": false,
+   "cost_usd": 0.000177
+  }
+ ],
+ "total_cost_usd": 0.002695,
+ "pass": false
+}

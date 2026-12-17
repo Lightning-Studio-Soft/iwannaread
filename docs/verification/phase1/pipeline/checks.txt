@@ -1,0 +1,75 @@
+# Repository checks for the pipeline work (2026-10-09).
+# Every command run from the repo root; all exited 0. They ran on commit
+# a98ba1a, and again, all exiting 0 with the same results, on the merge
+# with phase-1 at ac9c5de (fmt, clippy -D warnings, cargo test --workspace:
+# 53 test binaries ok, cargo deny: advisories ok, bans ok, licenses ok,
+# sources ok).
+#
+# Pipeline e2e again on the merged build (release), not committed:
+#   scripts/e2e/pipeline.sh kde 202 <scratch> vn       fail=0, (a) p95 203.4 ms, (b) p95 226.2 ms
+#   scripts/e2e/pipeline.sh cosmic 203 <scratch> area  fail=0, (a) p95 143.9 ms, (b) p95 147.7 ms
+#   load average 6.10 → 3.94 (1 min)
+
+$ nix develop -c cargo fmt --all -- --check
+(no output, exit 0)
+
+$ nix develop -c cargo clippy --workspace --all-targets -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 11.12s
+(exit 0)
+
+$ nix develop -c cargo deny check
+advisories ok, bans ok, licenses ok, sources ok
+(exit 0)
+
+$ IWR_OPUS_MT_DIR=<main checkout>/.cache/models/Xenova__opus-mt-ja-en nix develop -c cargo test --workspace
+(exit 0; models and fonts present, so the model tests ran rather than skipped)
+     Running unittests src/main.rs (iwannaread)                 test result: ok. 7 passed
+     Running unittests src/lib.rs (iwr_bus)                     test result: ok. 29 passed
+     Running tests/debug_events_ipc.rs                          test result: ok. 1 passed; 1 filtered out (+2 in its child binary)
+     Running tests/hooked_ws.rs                                 test result: ok. 5 passed
+     Running tests/portal_private_bus.rs                        test result: ok. 5 passed
+     Running tests/tray_private_bus.rs                          test result: ok. 1 passed
+     Running unittests src/lib.rs (iwr_capture)                 test result: ok. 26 passed
+     Running unittests src/lib.rs (iwr_core)                    test result: ok. 8 passed
+     Running unittests src/lib.rs (iwr_models)                  test result: ok. 9 passed
+     Running tests/cli.rs                                       test result: ok. 7 passed
+     Running tests/fault_injection.rs                           test result: ok. 18 passed
+     Running tests/live_hf.rs                                   test result: ok. 0 passed; 1 ignored (network)
+     Running tests/remote.rs                                    test result: ok. 2 passed
+     Running unittests src/lib.rs (iwr_pipeline)                test result: ok. 6 passed
+     Running tests/fake_capture.rs (iwr_pipeline)               test result: ok. 3 passed; finished in 5.87s
+     Running unittests src/lib.rs (iwr_stimulus)                test result: ok. 3 passed
+     Running tests/ocr_dialogue.rs (iwr_stimulus)               test result: ok. 2 passed
+     Running unittests src/lib.rs (iwr_store)                   test result: ok. 24 passed
+     Running tests/key_props.rs                                 test result: ok. 9 passed
+     Running tests/keyring_isolated.rs                          test result: ok. 0 passed; 4 ignored (isolated keyring only)
+     Running tests/profiles.rs                                  test result: ok. 6 passed
+     Running tests/settings.rs                                  test result: ok. 12 passed
+     Running tests/tm_concurrency.rs                            test result: ok. 4 passed; 1 ignored
+     Running tests/xdg_paths.rs                                 test result: ok. 1 passed
+     Running unittests src/lib.rs (iwr_surface)                 test result: ok. 27 passed
+     Running unittests src/lib.rs (iwr_translate)               test result: ok. 32 passed
+     Running tests/backends.rs                                  test result: ok. 19 passed
+     Running tests/cancel_fallback.rs                           test result: ok. 13 passed
+     Running tests/live_openrouter.rs                           test result: ok. 0 passed; 1 ignored (network)
+     Running tests/opus_mt.rs                                   test result: ok. 2 passed
+     Running tests/session.rs                                   test result: ok. 3 passed
+     Running unittests src/lib.rs (iwr_ui)                      test result: ok. 8 passed
+     Running tests/snapshots.rs                                 test result: ok. 1 passed
+     Running unittests src/lib.rs (iwr_vision)                  test result: ok. 69 passed
+     Running tests/invariants.rs                                test result: ok. 13 passed
+     Running tests/ocr_models.rs                                test result: ok. 6 passed
+     Running unittests src/main.rs (iwr_wl_input)               test result: ok. 2 passed
+     (doc tests: 0 each)
+
+Mutation check of tests/fake_capture.rs: with the reader's history depth set
+back to 2 (owocr line recovery), visual_novel_lines_become_streamed_translations
+fails (a line that comes back after one other line is never shown again);
+restored to 1, it passes.
+
+Existing end-to-end suites with the overlay change (`overlay_presented`),
+run on displays 208-218 into a scratch directory (not committed):
+$ IWR_E2E_BASE=207 nix develop -c scripts/e2e/all.sh overlay <scratch>
+| cosmic | 43 | 0 |  niri | 43 | 0 |  kwin | 43 | 0 |  sway | 43 | 0 |  hyprland | 43 | 0 |
+$ IWR_E2E_BASE=212 nix develop -c scripts/e2e/all.sh area <scratch>
+| cosmic | 33 | 0 |  niri | 33 | 0 |  kwin | 33 | 0 |  sway | 33 | 0 |  hyprland | 33 | 0 |  sway2 | 41 | 0 |

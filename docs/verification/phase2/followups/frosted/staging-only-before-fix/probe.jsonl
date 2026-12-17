@@ -1,0 +1,13 @@
+{"block": 0, "backdrop": "compositor", "text": "Music Selection", "fill": "#390b54", "fill_alpha": 0.85, "contrast": 4.8866987, "pairs": 10118, "hf_behind": 1.96, "hf_game": 1.97, "ratio": 0.996, "game_has_detail": false, "blurred": null}
+{"block": 1, "backdrop": "compositor", "text": "\u96e3\u6613\u5ea6", "fill": "#5e247a", "fill_alpha": 0.85, "contrast": 4.877837, "pairs": 471, "hf_behind": 0.61, "hf_game": 0.77, "ratio": 0.796, "game_has_detail": false, "blurred": null}
+{"block": 2, "backdrop": "compositor", "text": "A star, a ruining runaway.", "fill": "#993db1", "fill_alpha": 0.9499999, "contrast": 4.641927, "pairs": 8081, "hf_behind": 3.38, "hf_game": 3.41, "ratio": 0.992, "game_has_detail": false, "blurred": null}
+{"block": 3, "backdrop": "compositor", "text": "Lv 3.", "fill": "#3a4c65", "fill_alpha": 0.89, "contrast": 4.721832, "pairs": 5517, "hf_behind": 7.72, "hf_game": 7.78, "ratio": 0.992, "game_has_detail": true, "blurred": false}
+{"block": 4, "backdrop": "solid", "skipped": true}
+{"block": 5, "backdrop": "solid", "skipped": true}
+{"block": 6, "backdrop": "solid", "skipped": true}
+{"block": 7, "backdrop": "solid", "skipped": true}
+{"block": 8, "backdrop": "solid", "skipped": true}
+{"block": 9, "backdrop": "solid", "skipped": true}
+{"block": 10, "backdrop": "solid", "skipped": true}
+{"block": 11, "backdrop": "solid", "skipped": true}
+{"summary": true, "measured": 1, "failed": 1}

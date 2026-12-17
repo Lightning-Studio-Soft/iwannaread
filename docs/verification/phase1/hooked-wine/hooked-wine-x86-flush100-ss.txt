@@ -1,0 +1,2 @@
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      1024         0.0.0.0:6677      0.0.0.0:*    users:(("Textractor.exe",pid=301,fd=15),("wineserver",pid=200,fd=358))

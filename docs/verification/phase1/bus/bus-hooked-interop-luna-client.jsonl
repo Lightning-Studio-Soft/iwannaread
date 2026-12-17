@@ -1,0 +1,6 @@
+{"event":"connected","url":"ws://127.0.0.1:42333/api/ws/text/origin"}
+{"event":"text","raw":"恵麻さんは再び液タブへ視線を落とす。","received_ns":110404542046416,"source":"luna","text":"恵麻さんは再び液タブへ視線を落とす。"}
+{"event":"text","raw":"なんてニヤニヤしていると、恵麻さんが振り返った。","received_ns":110404557293860,"source":"luna","text":"なんてニヤニヤしていると、恵麻さんが振り返った。"}
+{"event":"text","raw":"ううう……","received_ns":110404587738364,"source":"luna","text":"ううう……"}
+{"event":"text","raw":"「私は恵麻さんの目元を優しくハンカチで拭う。」","received_ns":110404602905989,"source":"luna","text":"「私は恵麻さんの目元を優しくハンカチで拭う。」"}
+{"event":"done"}

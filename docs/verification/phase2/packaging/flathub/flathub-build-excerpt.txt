@@ -1,0 +1,23 @@
+27:Running: install -Dm755 onnxruntime/capi/libonnxruntime.so.1.27.0 /app/lib/libonnxruntime.so.1.27.0
+28:Running: ln -sf libonnxruntime.so.1.27.0 /app/lib/libonnxruntime.so.1
+29:Running: ln -sf libonnxruntime.so.1 /app/lib/libonnxruntime.so
+30:Running: install -Dm644 onnxruntime/LICENSE /app/share/licenses/onnxruntime/LICENSE
+31:Running: install -Dm644 onnxruntime/ThirdPartyNotices.txt /app/share/licenses/onnxruntime/ThirdPartyNotices.txt
+36:Running: install -Dm644 -t /app/share/fonts/noto-cjk NotoSansCJK-Regular.ttc NotoSansCJK-Bold.ttc
+168:Running: cargo --offline build --release --locked -p iwannaread
+750:Running: install -Dm755 target/release/iwannaread /app/libexec/iwannaread
+751:Running: install -Dm755 packaging/flatpak/iwannaread.sh /app/bin/iwannaread
+752:Running: install -Dm755 packaging/iwannaread-usb-power-fix /app/libexec/iwannaread-usb-power-fix
+753:Running: install -Dm644 packaging/<old-app-id>.desktop /app/share/applications/<old-app-id>.desktop
+754:Running: install -Dm644 packaging/<old-app-id>.metainfo.xml /app/share/metainfo/<old-app-id>.metainfo.xml
+755:Running: install -Dm644 packaging/icons/<old-app-id>.svg /app/share/icons/hicolor/scalable/apps/<old-app-id>.svg
+756:Running: sed -i "s|https://raw.githubusercontent.com/Lightning-Studio-Soft/iwannaread/v0.1.0/packaging/screenshots/|http://127.0.0.1:47681/|" /app/share/metainfo/<old-app-id>.metainfo.xml
+771:Exporting share/applications/<old-app-id>.desktop
+772:Exporting share/icons/hicolor/scalable/apps/<old-app-id>.svg
+773:Exporting share/metainfo/<old-app-id>.metainfo.xml
+776:Exporting <old-app-id> to repo
+777:Commit: 0303cefb84d9312e1ae5440f2b2c2c2b18aa9ac78db4d2149f4d74bf36c8ff35
+783:Committed screenshot ref: screenshots/x86_64 (5165e8e7435ad91de3057486c125b0bab91fa44b126df3c939ea94c46e6332e0)
+784:Exporting <old-app-id>.Debug to repo
+785:Commit: b217e4501a74c5b0f0e93f47b0ec12c6d24587131c2df3d2826bd613f9353fb8
+66M	.cache/packaging/repo-flathub

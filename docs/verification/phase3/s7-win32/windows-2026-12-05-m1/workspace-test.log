@@ -1,0 +1,1697 @@
+warning: output filename collision at C:\Users\user\iwannaread-test\target\debug\examples\capture_cost.exe
+  |
+  = note: the example target `capture_cost` in package `iwr-pipeline v0.1.0 (C:\Users\user\iwannaread-test\crates\pipeline)` has the same output filename as the example target `capture_cost` in package `iwr-capture v0.1.0 (C:\Users\user\iwannaread-test\crates\capture)`
+  = note: this may become a hard error in the future; see <https://github.com/rust-lang/cargo/issues/6313>
+  = help: consider changing their names to be unique or compiling them separately
+warning: output filename collision at C:\Users\user\iwannaread-test\target\debug\examples\capture_cost.pdb
+  |
+  = note: the example target `capture_cost` in package `iwr-pipeline v0.1.0 (C:\Users\user\iwannaread-test\crates\pipeline)` has the same output filename as the example target `capture_cost` in package `iwr-capture v0.1.0 (C:\Users\user\iwannaread-test\crates\capture)`
+  = note: this may become a hard error in the future; see <https://github.com/rust-lang/cargo/issues/6313>
+  = help: consider changing their names to be unique or compiling them separately
+   Compiling iwr-core v0.1.0 (C:\Users\user\iwannaread-test\crates\core)
+   Compiling iwr-bus v0.1.0 (C:\Users\user\iwannaread-test\crates\bus)
+   Compiling ort-sys v2.0.0-rc.13 (C:\Users\user\iwannaread-test\third_party\ort-sys)
+warning: variant `Pyke` is never constructed
+  --> third_party\ort-sys\build\static_link\mod.rs:14:2
+   |
+13 | pub enum BinariesSource {
+   |          -------------- variant in this enum
+14 |     Pyke { feature_set: HashSet<&'static str> },
+   |     ^^^^
+   |
+   = note: `BinariesSource` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling iwr-translate v0.1.0 (C:\Users\user\iwannaread-test\crates\translate)
+   Compiling iwr-models v0.1.0 (C:\Users\user\iwannaread-test\crates\models)
+   Compiling iced_winit v0.15.0-dev (C:\Users\user\iwannaread-test\third_party\iced_winit)
+   Compiling iwr-store v0.1.0 (C:\Users\user\iwannaread-test\crates\store)
+   Compiling iwr-capture v0.1.0 (C:\Users\user\iwannaread-test\crates\capture)
+   Compiling iwr-surface v0.1.0 (C:\Users\user\iwannaread-test\crates\surface)
+warning: `ort-sys` (build script) generated 1 warning
+   Compiling ort v2.0.0-rc.13
+   Compiling iwr-remote v0.1.0 (C:\Users\user\iwannaread-test\crates\remote)
+warning: unused imports: `UserInterface` and `self`
+    --> third_party\iced_winit\src\lib.rs:2566:42
+     |
+2566 |     use crate::runtime::user_interface::{self, UserInterface};
+     |                                          ^^^^  ^^^^^^^^^^^^^
+     |
+     = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `duration_ms`
+    --> third_party\iced_winit\src\lib.rs:2657:63
+     |
+2657 |             window::Action::AnimatedResize(id, width, height, duration_ms) => {
+     |                                                               ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_duration_ms`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `x`
+    --> third_party\iced_winit\src\lib.rs:2699:60
+     |
+2699 |             window::Action::AnimatedResizeWithPosition(id, x, y, width, height, duration_ms) => {
+     |                                                            ^ help: if this is intentional, prefix it with an underscore: `_x`
+
+warning: unused variable: `y`
+    --> third_party\iced_winit\src\lib.rs:2699:63
+     |
+2699 |             window::Action::AnimatedResizeWithPosition(id, x, y, width, height, duration_ms) => {
+     |                                                               ^ help: if this is intentional, prefix it with an underscore: `_y`
+
+warning: unused variable: `duration_ms`
+    --> third_party\iced_winit\src\lib.rs:2699:81
+     |
+2699 |             window::Action::AnimatedResizeWithPosition(id, x, y, width, height, duration_ms) => {
+     |                                                                                 ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_duration_ms`
+
+warning: unused variable: `id`
+    --> third_party\iced_winit\src\lib.rs:3076:17
+     |
+3076 |                 id,
+     |                 ^^ help: if this is intentional, prefix it with an underscore: `_id`
+
+warning: unused variable: `pid`
+    --> third_party\iced_winit\src\lib.rs:3077:17
+     |
+3077 |                 pid,
+     |                 ^^^ help: if this is intentional, prefix it with an underscore: `_pid`
+
+warning: unused variable: `app_id`
+    --> third_party\iced_winit\src\lib.rs:3078:17
+     |
+3078 |                 app_id,
+     |                 ^^^^^^ help: if this is intentional, prefix it with an underscore: `_app_id`
+
+warning: unused variable: `x`
+    --> third_party\iced_winit\src\lib.rs:3079:17
+     |
+3079 |                 x,
+     |                 ^ help: if this is intentional, prefix it with an underscore: `_x`
+
+warning: unused variable: `y`
+    --> third_party\iced_winit\src\lib.rs:3080:17
+     |
+3080 |                 y,
+     |                 ^ help: if this is intentional, prefix it with an underscore: `_y`
+
+warning: unused variable: `width`
+    --> third_party\iced_winit\src\lib.rs:3081:17
+     |
+3081 |                 width,
+     |                 ^^^^^ help: if this is intentional, prefix it with an underscore: `_width`
+
+warning: unused variable: `height`
+    --> third_party\iced_winit\src\lib.rs:3082:17
+     |
+3082 |                 height,
+     |                 ^^^^^^ help: if this is intentional, prefix it with an underscore: `_height`
+
+warning: unused variable: `interactive`
+    --> third_party\iced_winit\src\lib.rs:3083:17
+     |
+3083 |                 interactive,
+     |                 ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_interactive`
+
+warning: unused variable: `id`
+    --> third_party\iced_winit\src\lib.rs:3128:46
+     |
+3128 |             window::Action::SetEmbedGeometry(id, embed_id, x, y, width, height) => {
+     |                                              ^^ help: if this is intentional, prefix it with an underscore: `_id`
+
+warning: unused variable: `embed_id`
+    --> third_party\iced_winit\src\lib.rs:3128:50
+     |
+3128 |             window::Action::SetEmbedGeometry(id, embed_id, x, y, width, height) => {
+     |                                                  ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_embed_id`
+
+warning: unused variable: `x`
+    --> third_party\iced_winit\src\lib.rs:3128:60
+     |
+3128 |             window::Action::SetEmbedGeometry(id, embed_id, x, y, width, height) => {
+     |                                                            ^ help: if this is intentional, prefix it with an underscore: `_x`
+
+warning: unused variable: `y`
+    --> third_party\iced_winit\src\lib.rs:3128:63
+     |
+3128 |             window::Action::SetEmbedGeometry(id, embed_id, x, y, width, height) => {
+     |                                                               ^ help: if this is intentional, prefix it with an underscore: `_y`
+
+warning: unused variable: `width`
+    --> third_party\iced_winit\src\lib.rs:3128:66
+     |
+3128 |             window::Action::SetEmbedGeometry(id, embed_id, x, y, width, height) => {
+     |                                                                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_width`
+
+warning: unused variable: `height`
+    --> third_party\iced_winit\src\lib.rs:3128:73
+     |
+3128 |             window::Action::SetEmbedGeometry(id, embed_id, x, y, width, height) => {
+     |                                                                         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_height`
+
+warning: unused variable: `id`
+    --> third_party\iced_winit\src\lib.rs:3147:17
+     |
+3147 |                 id,
+     |                 ^^ help: if this is intentional, prefix it with an underscore: `_id`
+
+warning: unused variable: `embed_id`
+    --> third_party\iced_winit\src\lib.rs:3148:17
+     |
+3148 |                 embed_id,
+     |                 ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_embed_id`
+
+warning: unused variable: `anchor`
+    --> third_party\iced_winit\src\lib.rs:3149:17
+     |
+3149 |                 anchor,
+     |                 ^^^^^^ help: if this is intentional, prefix it with an underscore: `_anchor`
+
+warning: unused variable: `margin_top`
+    --> third_party\iced_winit\src\lib.rs:3150:17
+     |
+3150 |                 margin_top,
+     |                 ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_margin_top`
+
+warning: unused variable: `margin_right`
+    --> third_party\iced_winit\src\lib.rs:3151:17
+     |
+3151 |                 margin_right,
+     |                 ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_margin_right`
+
+warning: unused variable: `margin_bottom`
+    --> third_party\iced_winit\src\lib.rs:3152:17
+     |
+3152 |                 margin_bottom,
+     |                 ^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_margin_bottom`
+
+warning: unused variable: `margin_left`
+    --> third_party\iced_winit\src\lib.rs:3153:17
+     |
+3153 |                 margin_left,
+     |                 ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_margin_left`
+
+warning: unused variable: `width`
+    --> third_party\iced_winit\src\lib.rs:3154:17
+     |
+3154 |                 width,
+     |                 ^^^^^ help: if this is intentional, prefix it with an underscore: `_width`
+
+warning: unused variable: `height`
+    --> third_party\iced_winit\src\lib.rs:3155:17
+     |
+3155 |                 height,
+     |                 ^^^^^^ help: if this is intentional, prefix it with an underscore: `_height`
+
+warning: unused variable: `id`
+    --> third_party\iced_winit\src\lib.rs:3184:17
+     |
+3184 |                 id,
+     |                 ^^ help: if this is intentional, prefix it with an underscore: `_id`
+
+warning: unused variable: `embed_id`
+    --> third_party\iced_winit\src\lib.rs:3185:17
+     |
+3185 |                 embed_id,
+     |                 ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_embed_id`
+
+warning: unused variable: `top_left`
+    --> third_party\iced_winit\src\lib.rs:3186:17
+     |
+3186 |                 top_left,
+     |                 ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_top_left`
+
+warning: unused variable: `top_right`
+    --> third_party\iced_winit\src\lib.rs:3187:17
+     |
+3187 |                 top_right,
+     |                 ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_top_right`
+
+warning: unused variable: `bottom_right`
+    --> third_party\iced_winit\src\lib.rs:3188:17
+     |
+3188 |                 bottom_right,
+     |                 ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_bottom_right`
+
+warning: unused variable: `bottom_left`
+    --> third_party\iced_winit\src\lib.rs:3189:17
+     |
+3189 |                 bottom_left,
+     |                 ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_bottom_left`
+
+warning: unused variable: `id`
+    --> third_party\iced_winit\src\lib.rs:3214:49
+     |
+3214 |             window::Action::SetEmbedInteractive(id, embed_id, interactive) => {
+     |                                                 ^^ help: if this is intentional, prefix it with an underscore: `_id`
+
+warning: unused variable: `embed_id`
+    --> third_party\iced_winit\src\lib.rs:3214:53
+     |
+3214 |             window::Action::SetEmbedInteractive(id, embed_id, interactive) => {
+     |                                                     ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_embed_id`
+
+warning: unused variable: `interactive`
+    --> third_party\iced_winit\src\lib.rs:3214:63
+     |
+3214 |             window::Action::SetEmbedInteractive(id, embed_id, interactive) => {
+     |                                                               ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_interactive`
+
+warning: unused variable: `id`
+    --> third_party\iced_winit\src\lib.rs:3232:41
+     |
+3232 |             window::Action::RemoveEmbed(id, embed_id) => {
+     |                                         ^^ help: if this is intentional, prefix it with an underscore: `_id`
+
+warning: unused variable: `embed_id`
+    --> third_party\iced_winit\src\lib.rs:3232:45
+     |
+3232 |             window::Action::RemoveEmbed(id, embed_id) => {
+     |                                             ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_embed_id`
+
+warning: unused variable: `id`
+    --> third_party\iced_winit\src\lib.rs:3250:45
+     |
+3250 |             window::Action::SetCornerRadius(id, top_left, top_right, bottom_right, bottom_left) => {
+     |                                             ^^ help: if this is intentional, prefix it with an underscore: `_id`
+
+warning: unused variable: `top_left`
+    --> third_party\iced_winit\src\lib.rs:3250:49
+     |
+3250 |             window::Action::SetCornerRadius(id, top_left, top_right, bottom_right, bottom_left) => {
+     |                                                 ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_top_left`
+
+warning: unused variable: `top_right`
+    --> third_party\iced_winit\src\lib.rs:3250:59
+     |
+3250 |             window::Action::SetCornerRadius(id, top_left, top_right, bottom_right, bottom_left) => {
+     |                                                           ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_top_right`
+
+warning: unused variable: `bottom_right`
+    --> third_party\iced_winit\src\lib.rs:3250:70
+     |
+3250 |             window::Action::SetCornerRadius(id, top_left, top_right, bottom_right, bottom_left) => {
+     |                                                                      ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_bottom_right`
+
+warning: unused variable: `bottom_left`
+    --> third_party\iced_winit\src\lib.rs:3250:84
+     |
+3250 |             window::Action::SetCornerRadius(id, top_left, top_right, bottom_right, bottom_left) => {
+     |                                                                                    ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_bottom_left`
+
+warning: unused variable: `id`
+    --> third_party\iced_winit\src\lib.rs:3273:46
+     |
+3273 |             window::Action::SetBackdropColor(id, r, g, b, a) => {
+     |                                              ^^ help: if this is intentional, prefix it with an underscore: `_id`
+
+warning: unused variable: `r`
+    --> third_party\iced_winit\src\lib.rs:3273:50
+     |
+3273 |             window::Action::SetBackdropColor(id, r, g, b, a) => {
+     |                                                  ^ help: if this is intentional, prefix it with an underscore: `_r`
+
+warning: unused variable: `g`
+    --> third_party\iced_winit\src\lib.rs:3273:53
+     |
+3273 |             window::Action::SetBackdropColor(id, r, g, b, a) => {
+     |                                                     ^ help: if this is intentional, prefix it with an underscore: `_g`
+
+warning: unused variable: `b`
+    --> third_party\iced_winit\src\lib.rs:3273:56
+     |
+3273 |             window::Action::SetBackdropColor(id, r, g, b, a) => {
+     |                                                        ^ help: if this is intentional, prefix it with an underscore: `_b`
+
+warning: unused variable: `a`
+    --> third_party\iced_winit\src\lib.rs:3273:59
+     |
+3273 |             window::Action::SetBackdropColor(id, r, g, b, a) => {
+     |                                                           ^ help: if this is intentional, prefix it with an underscore: `_a`
+
+warning: unused variable: `id`
+    --> third_party\iced_winit\src\lib.rs:3296:51
+     |
+3296 |             window::Action::RegisterSpecialAction(id, is_default) => {
+     |                                                   ^^ help: if this is intentional, prefix it with an underscore: `_id`
+
+warning: unused variable: `is_default`
+    --> third_party\iced_winit\src\lib.rs:3296:55
+     |
+3296 |             window::Action::RegisterSpecialAction(id, is_default) => {
+     |                                                       ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_is_default`
+
+warning: unused variable: `id`
+    --> third_party\iced_winit\src\lib.rs:3314:53
+     |
+3314 |             window::Action::UnregisterSpecialAction(id) => {
+     |                                                     ^^ help: if this is intentional, prefix it with an underscore: `_id`
+
+   Compiling iced v0.15.0-dev (https://github.com/playtron-os/iced.git#00fd4d44)
+warning: `iced_winit` (lib) generated 52 warnings (run `cargo fix --lib -p iced_winit` to apply 52 suggestions)
+   Compiling iwr-hdmi-sim v0.1.0 (C:\Users\user\iwannaread-test\tools\hdmi-sim)
+   Compiling iwr-local-ai v0.1.0 (C:\Users\user\iwannaread-test\crates\local-ai)
+   Compiling oar-ocr-core v0.10.0
+   Compiling iwr-minigames v0.1.0 (C:\Users\user\iwannaread-test\tools\minigames)
+   Compiling iwr-ui v0.1.0 (C:\Users\user\iwannaread-test\crates\ui)
+   Compiling iwr-stimulus v0.1.0 (C:\Users\user\iwannaread-test\tools\stimulus)
+   Compiling iwannaread v0.1.0 (C:\Users\user\iwannaread-test\crates\app)
+   Compiling oar-ocr v0.10.0
+   Compiling iwr-vision v0.1.0 (C:\Users\user\iwannaread-test\crates\vision)
+   Compiling iwr-pipeline v0.1.0 (C:\Users\user\iwannaread-test\crates\pipeline)
+   Compiling iwr-capture-probe v0.1.0 (C:\Users\user\iwannaread-test\tools\capture-probe)
+   Compiling iwr-cosmic-activate v0.1.0 (C:\Users\user\iwannaread-test\tools\cosmic-activate)
+   Compiling iwr-x11-probe v0.1.0 (C:\Users\user\iwannaread-test\tools\x11-probe)
+   Compiling iwr-wl-input v0.1.0 (C:\Users\user\iwannaread-test\tools\wl-input)
+   Compiling iwr-pipeline-report v0.1.0 (C:\Users\user\iwannaread-test\tools\pipeline-report)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 58s
+     Running unittests src\main.rs (target\debug\deps\iwannaread-0522b68a1c5083d1.exe)
+
+running 4 tests
+test about::tests::version_names_the_program_its_version_and_its_licence ... ok
+test about::tests::licence_gives_the_notice_the_source_and_the_full_text ... ok
+test about::tests::credits_list_the_runtime_models_fonts_and_crates ... ok
+test about::tests::every_flag_has_its_text_and_others_have_none ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\second_start.rs (target\debug\deps\second_start-9ece6c3fa59e0660.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\iwr_bus-1df6d33df3e463fe.exe)
+
+running 36 tests
+test clock::tests::never_goes_backwards ... ok
+test control::tests::a_silent_client_does_not_block_the_socket ... ok
+test control::tests::commands_have_stable_json ... ok
+test control::tests::non_finite_numbers_are_refused ... ok
+test control::tests::round_trip_over_a_real_socket ... ok
+test debug_events::tests::disabled_global_emit_is_a_no_op ... ok
+test debug_events::tests::file_sink_round_trip_and_tail ... ok
+test debug_events::tests::parses_sink_lists ... ok
+test debug_events::tests::stage_kind_names_match_the_wire ... ok
+test debug_events::tests::timeline_computes_latencies_per_generation ... ok
+test debug_events::tests::wire_format_is_flat_json ... ok
+test hooked::filters::tests::chain_config_round_trips_through_json ... ok
+test hooked::filters::tests::clean_text_passes_every_filter_unchanged ... ok
+test hooked::filters::tests::doubled_glyph_inside_tripled_text ... ok
+test hooked::filters::tests::huge_lines_are_left_alone ... ok
+test hooked::filters::tests::luna_default_chain ... ok
+test hooked::filters::tests::luna_example_growing_prefixes ... ok
+test hooked::filters::tests::luna_example_repeated_characters ... ok
+test hooked::filters::tests::luna_example_repeated_line ... ok
+test hooked::filters::tests::luna_example_repeated_sentences ... ok
+test hooked::filters::tests::luna_example_shrinking_suffixes ... ok
+test hooked::filters::tests::prefixes_work_per_line ... ok
+test hooked::tests::backoff_grows_and_caps ... ok
+test hooked::tests::default_urls ... ok
+test hooked::tests::frames_are_filtered_and_repeats_dropped ... ok
+test hotkey::tests::bad_triggers_are_rejected ... ok
+test hotkey::tests::cli_verbs_map_to_ctl_commands ... ok
+test clock::tests::advances_with_real_time ... ok
+test hotkey::tests::triggers_convert_to_the_xdg_syntax ... ok
+test hotkey::tests::triggers_describe_themselves_and_parse_back ... ok
+test press::tests::a_capture_card_says_why ... ok
+test press::tests::every_reason_is_said_plainly ... ok
+test press::tests::x11_handles_parse ... ok
+test hotkey::tests::the_default_wait_sits_on_poll ... ok
+test control::tests::a_command_taken_in_time_is_answered_even_if_it_finishes_late ... ok
+test control::tests::a_command_that_missed_its_deadline_is_marked_expired ... ok
+
+test result: ok. 36 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.70s
+
+     Running tests\debug_events_ipc.rs (target\debug\deps\debug_events_ipc-1fe1f5cfd1e6eb2e.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\hooked_ws.rs (target\debug\deps\hooked_ws-d5bb979e0b9ea9e8.exe)
+
+running 6 tests
+test answers_server_pings ... ok
+test dropping_the_stream_closes_with_a_handshake ... ok
+test luna_origin_endpoint_path_and_no_double_filtering ... ok
+test wrong_path_is_a_failed_handshake_then_retry ... ok
+test textractor_frames_are_filtered_like_luna ... ok
+test reconnects_with_backoff_after_the_server_goes_away ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.98s
+
+     Running tests\portal_private_bus.rs (target\debug\deps\portal_private_bus-24e2ff6dbf270c6d.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\tray_private_bus.rs (target\debug\deps\tray_private_bus-4d35d41921cadfa6.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\x11_hotkeys.rs (target\debug\deps\x11_hotkeys-fdbf95a18da05961.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\iwr_capture-4f27e5b2df9d9fee.exe)
+
+running 60 tests
+test change::tests::zero_threshold_counts_any_change ... ok
+test change::tests::sizes_and_short_buffers ... ok
+test change::tests::noise_is_not_a_change_but_a_glyph_is ... ok
+test clock::tests::cosmic_realtime_is_converted ... ok
+test clock::tests::garbage_and_missing_become_arrival ... ok
+test clock::tests::live_clocks_are_far_apart ... ok
+test clock::tests::monotonic_passes_through ... ok
+test clock::tests::never_in_the_future ... ok
+test clock::tests::qpc_ticks_convert_to_nanoseconds ... ok
+test frame::tests::a_cloned_frame_shares_its_pixels_and_a_crop_of_the_whole_does_too ... ok
+test frame::tests::a_crop_outside_the_image_is_refused - should panic ... ok
+test frame::tests::a_pool_reuses_a_free_buffer ... ok
+test frame::tests::a_shared_buffer_comes_back_only_when_the_other_holder_drops_it ... ok
+test frame::tests::a_region_past_the_frame_is_an_empty_crop ... ok
+test frame::tests::crop_clips_damage ... ok
+test frame::tests::cropped_with_the_crops_pixels_is_crop ... ok
+test frame::tests::flipped_180_is_a_vertical_flip ... ok
+test frame::tests::damage_coverage_finds_misses ... ok
+test frame::tests::geometry_maps_frame_pixels_to_global_logical ... ok
+test frame::tests::rects_follow_their_pixels ... ok
+test frame::tests::inverse_undoes_every_transform ... ok
+test frame::tests::recycling_the_same_shared_buffer_twice_parks_it_once ... ok
+test frame::tests::rgb_reads_each_format ... ok
+test frame::tests::rot90_moves_top_right_to_top_left ... ok
+test frame::tests::the_pool_keeps_the_big_buffers ... ok
+test frame::tests::upright_without_a_transform_reuses_the_buffer ... ok
+test geometry::fullscreen::tests::a_buffer_the_size_of_another_outputs_logical_size_is_not_fullscreen ... ok
+test geometry::fullscreen::tests::a_fullscreen_window_on_another_output_than_the_match_keeps_its_own ... ok
+test geometry::fullscreen::tests::a_game_windowed_at_desktop_resolution_stays_under_its_title_bar ... ok
+test geometry::fullscreen::tests::a_logical_match_needs_the_compositors_fullscreen_state ... ok
+test geometry::fullscreen::tests::a_mode_match_on_another_output_than_the_compositors_does_not_count ... ok
+test geometry::fullscreen::tests::a_unique_mode_match_is_fullscreen_when_nothing_else_knows ... ok
+test geometry::tests::chain_drains_the_events_of_the_providers_it_did_not_ask ... ok
+test geometry::fullscreen::tests::equal_outputs_need_the_compositor_to_say_which ... ok
+test geometry::tests::chain_fullscreen_game_on_one_scaled_output_is_in_logical_units ... ok
+test geometry::tests::chain_fullscreen_game_on_the_scaled_one_of_two_outputs ... ok
+test geometry::tests::chain_game_windowed_at_desktop_resolution_keeps_its_title_bar_offset ... ok
+test geometry::tests::chain_takes_the_first_answer ... ok
+test geometry::tests::chain_window_whose_buffer_is_another_outputs_logical_size_stays_put ... ok
+test geometry::tests::chain_windowed_game_on_two_outputs_keeps_the_ipc_answer ... ok
+test geometry::tests::query_matching ... ok
+test pacing::tests::immediate_compositor_delivers_only_changes_and_idle_frames ... ok
+test pacing::tests::no_idle_frames_when_disabled ... ok
+test pacing::tests::rate_cap_spaces_requests ... ok
+test pacing::tests::waiting_compositor_gets_idle_frames ... ok
+test tests::default_backend_is_the_stub_off_linux ... ok
+test tests::stub_reports_not_yet_implemented ... ok
+test tests::trait_is_object_safe ... ok
+test frame::tests::a_fused_region_read_equals_transform_then_crop ... ok
+test token::tests::memory_store_roundtrip ... ok
+test yuv::tests::colour_bars_decode_within_2_every_matrix_and_range ... ok
+test yuv::tests::limited_range_clamps_footroom_and_headroom ... ok
+test geometry::tests::image_search_finds_a_crop ... ok
+test frame::tests::a_fused_read_of_a_big_rotated_frame_matches ... ok
+test yuv::tests::nv12_bars ... ok
+test yuv::tests::mjpeg_bars_decode_with_and_without_huffman_tables ... ok
+test yuv::tests::reference_encoder_matches_published_bt709_bars ... ok
+test yuv::tests::short_buffers_and_odd_widths_are_errors_not_panics ... ok
+test yuv::tests::yuyv_and_uyvy_bars ... ok
+test token::tests::file_store_roundtrip_and_rejects_bad_keys ... ok
+
+test result: ok. 60 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests\copies.rs (target\debug\deps\copies-d640eef6d7342561.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\debug\deps\iwr_capture_probe-93d3cc65e2c702f1.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\iwr_core-c4f3dfd65648165b.exe)
+
+running 10 tests
+test generation::tests::a_counter_can_start_above_an_earlier_one ... ok
+test generation::tests::stale_generation_is_rejected ... ok
+test geometry::tests::clamp_keeps_rect_inside_bounds ... ok
+test geometry::clamp_tests::clamp_never_panics ... ok
+test geometry::tests::clamp_pins_oversized_rect_to_origin ... ok
+test geometry::tests::contains_is_half_open ... ok
+test geometry::tests::physical_rect_covers_logical_rect_at_fractional_scale ... ok
+test spans::tests::span_names_are_unique ... ok
+test tests::stub_error_names_the_phase_for_this_platform ... ok
+test text::tests::segment_round_trips_through_json ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src\main.rs (target\debug\deps\iwr_cosmic_activate-e2ecee6ac8a57617.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\debug\deps\iwr_hdmi_sim-548fd790179274d1.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\iwr_local_ai-3bb4274a285aefe2.exe)
+
+running 36 tests
+test detect::tests::openai_model_lists ... ok
+test detect::tests::ollama_tags ... ok
+test detect::tests::ollama_addresses ... ok
+test devices::tests::no_card_and_software_only_have_their_own_reasons ... ok
+test devices::tests::this_workstations_igpu_is_parsed ... ok
+test devices::tests::other_cards_and_noise ... ok
+test devices::tests::the_processor_keeps_a_core_free ... ok
+test hf::tests::fit_follows_the_devices_check ... ok
+test hf::tests::a_token_never_prints ... ok
+test hf::tests::labels_come_from_the_quantisation ... ok
+test devices::tests::no_card_runs_the_small_model_on_the_processor_and_refuses_the_rest ... ok
+test hf::tests::nothing_from_the_network_can_leave_its_folder ... ok
+test hf::tests::projectors_are_left_out_and_split_models_are_one_choice ... ok
+test hf::tests::sizes_are_plain ... ok
+test hf::tests::the_recorded_repo_lists_its_files_by_size ... ok
+test hf_auth::tests::the_authorize_url_asks_for_what_the_owner_registered ... ok
+test hf_auth::tests::base64url_and_percent_coding ... ok
+test hf_auth::tests::the_callback_is_checked ... ok
+test hf_auth::tests::the_client_id_is_built_in_unless_the_settings_change_it ... ok
+test hf_auth::tests::tokens_never_print ... ok
+test hf_auth::tests::the_pkce_challenge_is_the_rfcs ... ok
+test hf_get::tests::the_disk_check_keeps_two_gigabytes_free ... ok
+test files::tests::the_places_and_the_scan ... ok
+test http::tests::urls_are_taken_apart ... ok
+test hf_get::tests::a_manifest_line_cannot_point_outside_the_models_folder ... ok
+test known::tests::only_hy_mt3_is_marked_fine_without_a_card_and_gemma_has_the_ollama_tags ... ok
+test known::tests::the_list_parses_and_pinned_entries_are_complete ... ok
+test server::tests::on_the_processor_it_gets_no_device_no_layers_and_some_threads ... ok
+test known::tests::the_picks_are_the_surveys_files_and_read_plainly ... ok
+test server::tests::the_arguments_are_the_measured_ones ... ok
+test known::tests::the_placeholder_is_never_picked_over_hy_mt3 ... ok
+test speed::tests::a_very_fast_first_text_is_not_zero_seconds ... ok
+test speed::tests::percentiles_and_the_slow_verdict ... ok
+test server::tests::the_server_is_found_next_to_the_binary_then_in_libexec_then_on_path ... ok
+test speed::tests::every_line_is_from_the_cc0_evaluation_set ... ok
+test hf_get::tests::remove_deletes_the_files_and_the_manifest_line_and_nothing_else ... ok
+
+test result: ok. 36 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\hf.rs (target\debug\deps\hf-e3d52a49641c4727.exe)
+
+running 10 tests
+test a_file_that_does_not_match_its_listed_hash_is_deleted ... FAILED
+test a_gated_repo_needs_the_token_and_the_token_is_sent ... FAILED
+test a_download_is_pinned_verified_listed_and_removed ... FAILED
+test a_split_model_is_downloaded_whole_and_removed_whole ... FAILED
+test oauth_code_flow_with_pkce_gives_a_token ... FAILED
+test oauth_refused_wrong_state_and_wrong_client_end_in_plain_errors ... FAILED
+test search_and_the_file_list_with_plain_sizes ... FAILED
+test the_device_code_flow_polls_until_approved ... FAILED
+test the_rate_limit_is_waited_out ... FAILED
+test a_cut_download_resumes_from_where_it_stopped ... FAILED
+
+failures:
+
+---- a_file_that_does_not_match_its_listed_hash_is_deleted stdout ----
+
+thread 'a_file_that_does_not_match_its_listed_hash_is_deleted' (3676) panicked at crates\local-ai\tests\common\mod.rs:20:5:
+C:\Users\user\iwannaread-test\target\debug\examples/fake-llama is not built
+
+---- a_gated_repo_needs_the_token_and_the_token_is_sent stdout ----
+
+thread 'a_gated_repo_needs_the_token_and_the_token_is_sent' (43120) panicked at crates\local-ai\tests\common\mod.rs:20:5:
+C:\Users\user\iwannaread-test\target\debug\examples/fake-llama is not built
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- a_download_is_pinned_verified_listed_and_removed stdout ----
+
+thread 'a_download_is_pinned_verified_listed_and_removed' (35032) panicked at crates\local-ai\tests\common\mod.rs:20:5:
+C:\Users\user\iwannaread-test\target\debug\examples/fake-llama is not built
+
+---- a_split_model_is_downloaded_whole_and_removed_whole stdout ----
+
+thread 'a_split_model_is_downloaded_whole_and_removed_whole' (46788) panicked at crates\local-ai\tests\common\mod.rs:20:5:
+C:\Users\user\iwannaread-test\target\debug\examples/fake-llama is not built
+
+---- oauth_code_flow_with_pkce_gives_a_token stdout ----
+
+thread 'oauth_code_flow_with_pkce_gives_a_token' (52572) panicked at crates\local-ai\tests\common\mod.rs:20:5:
+C:\Users\user\iwannaread-test\target\debug\examples/fake-llama is not built
+
+---- oauth_refused_wrong_state_and_wrong_client_end_in_plain_errors stdout ----
+
+thread 'oauth_refused_wrong_state_and_wrong_client_end_in_plain_errors' (49768) panicked at crates\local-ai\tests\common\mod.rs:20:5:
+C:\Users\user\iwannaread-test\target\debug\examples/fake-llama is not built
+
+---- search_and_the_file_list_with_plain_sizes stdout ----
+
+thread 'search_and_the_file_list_with_plain_sizes' (49096) panicked at crates\local-ai\tests\common\mod.rs:20:5:
+C:\Users\user\iwannaread-test\target\debug\examples/fake-llama is not built
+
+---- the_device_code_flow_polls_until_approved stdout ----
+
+thread 'the_device_code_flow_polls_until_approved' (44100) panicked at crates\local-ai\tests\common\mod.rs:20:5:
+C:\Users\user\iwannaread-test\target\debug\examples/fake-llama is not built
+
+---- the_rate_limit_is_waited_out stdout ----
+
+thread 'the_rate_limit_is_waited_out' (19764) panicked at crates\local-ai\tests\common\mod.rs:20:5:
+C:\Users\user\iwannaread-test\target\debug\examples/fake-llama is not built
+
+---- a_cut_download_resumes_from_where_it_stopped stdout ----
+
+thread 'a_cut_download_resumes_from_where_it_stopped' (42344) panicked at crates\local-ai\tests\common\mod.rs:20:5:
+C:\Users\user\iwannaread-test\target\debug\examples/fake-llama is not built
+
+
+failures:
+    a_cut_download_resumes_from_where_it_stopped
+    a_download_is_pinned_verified_listed_and_removed
+    a_file_that_does_not_match_its_listed_hash_is_deleted
+    a_gated_repo_needs_the_token_and_the_token_is_sent
+    a_split_model_is_downloaded_whole_and_removed_whole
+    oauth_code_flow_with_pkce_gives_a_token
+    oauth_refused_wrong_state_and_wrong_client_end_in_plain_errors
+    search_and_the_file_list_with_plain_sizes
+    the_device_code_flow_polls_until_approved
+    the_rate_limit_is_waited_out
+
+test result: FAILED. 0 passed; 10 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+error: test failed, to rerun pass `-p iwr-local-ai --test hf`
+     Running tests\manager.rs (target\debug\deps\manager-cab972fa24f79d20.exe)
+
+running 1 test
+test the_three_ways_and_their_edges ... FAILED
+
+failures:
+
+---- the_three_ways_and_their_edges stdout ----
+
+thread 'the_three_ways_and_their_edges' (42412) panicked at crates\local-ai\tests\common\mod.rs:20:5:
+C:\Users\user\iwannaread-test\target\debug\examples/fake-llama is not built
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    the_three_ways_and_their_edges
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p iwr-local-ai --test manager`
+     Running tests\recommend.rs (target\debug\deps\recommend-edcd07b141c077ef.exe)
+
+running 4 tests
+test an_8gb_card_with_a_desktop_open_falls_to_the_small_model_by_the_rule ... ok
+test each_tier_gets_the_reports_model ... ok
+test no_card_offers_only_the_small_model_and_refuses_the_others ... ok
+test ollama_tags_follow_the_memory_tiers ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running tests\server_lifecycle.rs (target\debug\deps\server_lifecycle-563196126f6f017a.exe)
+
+running 6 tests
+test a_crash_is_restarted_once_and_it_comes_back ... FAILED
+test dropping_it_kills_the_child_too ... FAILED
+test a_server_that_never_answers_health_is_killed_and_retried_once ... FAILED
+test dying_twice_gives_up ... FAILED
+test it_comes_up_answers_and_leaves_no_child ... FAILED
+test a_missing_binary_fails_at_once_with_the_path ... ok
+
+failures:
+
+---- a_crash_is_restarted_once_and_it_comes_back stdout ----
+
+thread 'a_crash_is_restarted_once_and_it_comes_back' (21224) panicked at crates\local-ai\tests\common\mod.rs:20:5:
+C:\Users\user\iwannaread-test\target\debug\examples/fake-llama is not built
+
+---- dropping_it_kills_the_child_too stdout ----
+
+thread 'dropping_it_kills_the_child_too' (53036) panicked at crates\local-ai\tests\common\mod.rs:20:5:
+C:\Users\user\iwannaread-test\target\debug\examples/fake-llama is not built
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- a_server_that_never_answers_health_is_killed_and_retried_once stdout ----
+
+thread 'a_server_that_never_answers_health_is_killed_and_retried_once' (51288) panicked at crates\local-ai\tests\common\mod.rs:20:5:
+C:\Users\user\iwannaread-test\target\debug\examples/fake-llama is not built
+
+---- dying_twice_gives_up stdout ----
+
+thread 'dying_twice_gives_up' (40120) panicked at crates\local-ai\tests\common\mod.rs:20:5:
+C:\Users\user\iwannaread-test\target\debug\examples/fake-llama is not built
+
+---- it_comes_up_answers_and_leaves_no_child stdout ----
+
+thread 'it_comes_up_answers_and_leaves_no_child' (9948) panicked at crates\local-ai\tests\common\mod.rs:20:5:
+C:\Users\user\iwannaread-test\target\debug\examples/fake-llama is not built
+
+
+failures:
+    a_crash_is_restarted_once_and_it_comes_back
+    a_server_that_never_answers_health_is_killed_and_retried_once
+    dropping_it_kills_the_child_too
+    dying_twice_gives_up
+    it_comes_up_answers_and_leaves_no_child
+
+test result: FAILED. 1 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p iwr-local-ai --test server_lifecycle`
+     Running unittests src\lib.rs (target\debug\deps\iwr_minigames-d8e2d79a7d59a517.exe)
+
+running 23 tests
+test common::tests::thousands_separators ... ok
+test common::tests::rng_is_deterministic_and_seeds_differ ... ok
+test common::tests::common_flags_parse ... ok
+test novel::tests::backlog_lists_lines_and_scrolls ... ok
+test novel::tests::choices_branch_and_merge ... ok
+test novel::tests::clicks_hit_choices_and_quick_menu ... ok
+test novel::tests::menu_pauses_and_save_load_restore ... ok
+test novel::tests::title_card_then_typewriter_then_advance ... ok
+test novel::tests::typing_completes_on_time ... ok
+test novel::tests::truth_covers_every_line ... ok
+test rhythm::tests::charts_are_seeded ... ok
+test rhythm::tests::hits_judge_the_nearest_note_and_misses_expire ... ok
+test rhythm::tests::judgement_windows ... ok
+test rhythm::tests::keyboard_drives_select_and_lanes ... ok
+test rhythm::tests::lyrics_change_on_the_beat ... ok
+test rhythm::tests::scoring_and_combo ... ok
+test rhythm::tests::truth_has_every_lyric ... ok
+test ruby::tests::markup_parses_into_plain_and_ruby ... ok
+test ruby::tests::wrapping_keeps_groups_and_kinsoku ... ok
+test songs::tests::songs_last_a_minute_or_so ... ok
+test common::tests::logger_diffs_texts ... ok
+test novel::tests::autoplay_is_deterministic_whatever_the_tick_size ... ok
+test rhythm::tests::autoplay_is_deterministic_and_plays_every_song ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+
+     Running unittests src\bin\iwr-novel.rs (target\debug\deps\iwr_novel-38d78881ba990db4.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\iwr-rhythm.rs (target\debug\deps\iwr_rhythm-ca4d1ba3e91a0662.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\ocr.rs (target\debug\deps\ocr-bd27878a03992a95.exe)
+
+running 3 tests
+test ocr_reads_a_smaller_window ... ok
+test ocr_reads_the_rhythm_game ... ok
+test ocr_reads_the_novel ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\iwr_models-8e56fbed75b5ab58.exe)
+
+running 14 tests
+test download::tests::content_range_parsing ... ok
+test download::tests::rate_limits_back_off_exponentially_with_jitter_and_a_cap ... ok
+test download::tests::ordinary_failures_back_off_exponentially_three_tries ... ok
+test download::tests::retry_after_is_honoured_floored_and_bounded ... ok
+test download::tests::retry_after_parsing ... ok
+test download::tests::total_waiting_is_bounded ... ok
+test licence::tests::spdx_classification ... ok
+test manifest::tests::builtin_manifest_is_valid_and_has_the_phase0_models ... ok
+test licence::tests::dependencies_of_default_models_are_gated_too ... ok
+test licence::tests::builtin_manifest_passes_with_lgpl_warnings ... ok
+test licence::tests::contradictory_flags_fail_even_for_optional_models ... ok
+test manifest::tests::validation_collects_every_problem ... ok
+test manifest::tests::resolve_puts_dependencies_first_once ... ok
+test manifest::tests::unknown_fields_are_rejected ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\debug\deps\iwr_models-8670b06253b9d37c.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\cli.rs (target\debug\deps\cli-ddfa7d882f2ed27d.exe)
+
+running 7 tests
+test check_licences_fails_on_nc_or_non_commercial_defaults ... ok
+test check_licences_passes_on_the_repo_manifest ... ok
+test list_and_path ... ok
+test usage_errors_exit_2 ... ok
+test verify_with_nothing_installed ... ok
+test fetch_then_verify_then_corrupt ... ok
+test fetch_offline_fails_with_a_clear_message ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.09s
+
+     Running tests\fault_injection.rs (target\debug\deps\fault_injection-7a311107fc3fd85e.exe)
+
+running 21 tests
+test a_second_process_cannot_download_the_same_model ... ok
+test corrupted_byte_is_rejected_and_removed ... ok
+test dependencies_are_fetched_first ... ok
+test corrupted_source_falls_back_to_a_good_mirror ... ok
+test not_found_moves_to_the_mirror_at_once ... ok
+test corrupted_installed_file_is_downloaded_again ... ok
+test happy_path_installs_and_skips_verified_files ... ok
+test partial_from_an_earlier_run_resumes ... ok
+test rate_limit_that_does_not_end_gives_up_without_spinning ... ok
+test server_500_fails_over_to_mirror ... ok
+test server_that_always_truncates_without_range_gives_up ... ok
+test server_without_range_support_restarts_cleanly ... ok
+test server_without_range_support_survives_a_truncated_transfer ... ok
+test transient_500_recovers_on_the_same_endpoint ... ok
+test truncated_response_resumes_with_range ... ok
+test verify_reports_each_kind_of_damage ... ok
+test wrong_content_range_starts_over ... ok
+test wrong_size_and_oversized_bodies_are_rejected ... ok
+test rate_limit_without_retry_after_backs_off_exponentially_then_succeeds ... ok
+test rate_limit_with_retry_after_waits_as_asked_then_succeeds ... ok
+test offline_is_reported_as_offline ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.24s
+
+     Running tests\live_hf.rs (target\debug\deps\live_hf-02b50a90d9298b90.exe)
+
+running 1 test
+test fetch_pp_ocrv6_tiny_det_from_hugging_face ... ignored, downloads from huggingface.co; set IWR_LIVE_NET=1
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\remote.rs (target\debug\deps\remote-e9ab2e375a65c13f.exe)
+
+running 3 tests
+test an_unknown_revision_is_a_failure ... ok
+test flags_every_kind_of_mismatch ... ok
+test a_card_without_a_licence_answers_to_its_base_model ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src\lib.rs (target\debug\deps\iwr_pipeline-d42d94aaab98b871.exe)
+
+running 74 tests
+test capture::pool_tests::changes_are_always_read_presses_only_inside_the_window ... ok
+test capture::pool_tests::a_picture_still_held_is_never_written_over ... ok
+test capture::pool_tests::a_picture_the_overlay_let_go_is_written_again ... ok
+test capture::pool_tests::a_picture_of_another_size_drops_the_old_buffers ... ok
+test capture::pool_tests::clearing_the_pool_frees_what_the_overlay_does_not_hold ... ok
+test capture::pool_tests::the_pool_is_bounded_when_the_overlay_holds_everything ... ok
+test frame::tests::a_geometry_the_frame_has_is_borrowed ... ok
+test frame::tests::crop_into_a_reused_buffer_equals_a_fresh_crop ... ok
+test layout::tests::a_bordered_plate_on_a_wall_of_its_colour_is_found ... ok
+test layout::tests::a_fragment_of_a_line_does_not_cut_its_room ... ok
+test layout::tests::a_lines_room_stops_below_the_speakers_name ... ok
+test layout::tests::a_name_box_above_a_line_is_its_speaker ... ok
+test layout::tests::a_name_plate_and_its_line_are_two_texts ... ok
+test layout::tests::a_read_with_no_japanese_is_all_dialogue ... ok
+test layout::tests::a_block_is_never_shorter_than_its_glyphs ... ok
+test layout::tests::a_row_of_english_labels_is_not_part_of_the_line ... ok
+test layout::tests::a_textured_plate_around_a_name_is_found ... ok
+test layout::tests::a_tight_box_on_a_small_chip_takes_the_chip_colour ... ok
+test layout::tests::a_vertical_column_is_never_a_speaker ... ok
+test layout::tests::an_english_speaker_name_is_not_a_label ... ok
+test layout::tests::english_in_a_japanese_line_stays_in_it ... ok
+test layout::tests::fill_is_the_background_and_text_the_glyphs ... ok
+test layout::tests::flat_room_covers_glyphs_the_detector_missed ... ok
+test layout::tests::flat_room_is_the_whole_chip ... ok
+test layout::tests::gradients_are_not_flat ... ok
+test layout::tests::lines_group_into_blocks ... ok
+test layout::tests::lines_of_one_box_stay_together ... ok
+test layout::tests::narration_has_no_speaker ... ok
+test layout::tests::open_picture_and_tall_boxes_are_no_plates ... ok
+test layout::tests::short_first_line_above_is_the_speaker ... ok
+test layout::tests::split_boxes_of_one_line_rejoin ... ok
+test layout::tests::tategaki_columns_group_right_to_left ... ok
+test log::tests::a_long_series_stays_bounded_and_keeps_count_and_max ... ok
+test log::tests::a_short_series_summarises_exactly_as_before ... ok
+test log::tests::nearest_rank_percentiles ... ok
+test layout::tests::a_room_covers_the_unread_end_of_a_line ... ok
+test ocr::backdrop_tests::a_kept_picture_is_not_due_on_the_clock_frames_are_stamped_with ... ok
+test ocr::backdrop_tests::a_new_line_always_brings_its_picture ... ok
+test ocr::backdrop_tests::a_new_line_cancels_the_kept_picture ... ok
+test ocr::backdrop_tests::a_picture_of_an_older_region_is_dropped_not_sent ... ok
+test ocr::backdrop_tests::a_scene_that_cut_under_the_same_line_is_sent_by_the_timer ... ok
+test ocr::backdrop_tests::repeats_keep_their_picture_until_the_last_is_two_seconds_old ... ok
+test ocr::backdrop_tests::the_first_read_has_no_picture_yet_so_it_sends_one ... ok
+test ocr::backdrop_tests::the_newest_skipped_frame_is_the_one_kept ... ok
+test layout::tests::a_block_does_not_grow_over_artwork_beside_its_plate ... ok
+test models::tests::opus_mt_is_found_where_the_downloader_installs_it ... ok
+test ocr::text_tests::a_hyphen_beside_a_kanji_is_the_kanji_one ... ok
+test ocr::text_tests::a_lone_digit_or_letter_is_too_little_for_a_line ... ok
+test ocr::text_tests::a_much_shorter_line_is_new_text ... ok
+test ocr::text_tests::shapes_read_as_punctuation_are_not_text ... ok
+test probe::tests::a_frame_of_another_size_has_changed ... ok
+test probe::tests::a_watch_reports_a_gone_block_once ... ok
+test probe::tests::another_line_has_changed ... ok
+test probe::tests::no_text_has_changed ... ok
+test probe::tests::the_same_text_under_noise_has_not_changed ... ok
+test span_log::tests::writes_one_line_per_pipeline_span ... ok
+test track::tests::a_block_one_read_missed_stays_for_that_read_only ... ok
+test track::tests::a_block_whose_text_went_is_not_kept ... ok
+test track::tests::a_hint_read_with_and_without_its_button_stays_put ... ok
+test track::tests::a_line_that_grew_is_new_text ... ok
+test track::tests::a_line_typing_out_waits_and_a_whole_one_does_not ... ok
+test track::tests::a_new_screen_drops_everything_old_at_once ... ok
+test track::tests::new_text_in_the_same_place_replaces_the_old ... ok
+test track::tests::noise_is_one_edit_in_three ... ok
+test track::tests::similar_text_elsewhere_is_another_block ... ok
+test ocr::slot_tests::capture_never_waits_and_ocr_reads_the_newest_job ... ok
+test translate::tests::a_label_gets_the_rest_of_the_screen_but_its_speaker ... ok
+test translate::tests::a_name_box_matches_its_glossary_entry_however_it_is_spaced ... ok
+test translate::tests::a_name_box_one_character_off_gets_the_one_close_name ... ok
+test translate::tests::a_remembered_comment_on_the_task_is_not_shown_again ... ok
+test translate::tests::the_built_in_engine_says_it_cannot_write_another_language ... ok
+test ocr::slot_tests::a_waiting_reader_wakes_for_a_job_and_either_end_closes ... ok
+test capture::settle_tests::the_area_gate_waits_out_a_late_frame_in_a_typing_pause ... ok
+test translate::tests::a_busy_translation_memory_does_not_stall_the_runtime ... ok
+
+test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+     Running tests\fake_capture.rs (target\debug\deps\fake_capture-ae6839795e746624.exe)
+
+running 34 tests
+test a_card_that_is_busy_then_unplugged_comes_back_by_itself ... ok
+test a_comment_on_the_task_is_asked_again_without_the_screen ... ok
+test a_card_s_picture_reaches_the_mirror_without_text ... ok
+test a_block_without_japanese_is_left_as_the_game_shows_it ... ok
+test a_failed_block_is_asked_again_on_a_static_screen ... ok
+test a_line_typing_out_is_translated_once_whole ... ok
+test a_line_read_while_pausing_is_translated_after_the_resume ... ok
+test a_lesser_engine_s_translation_is_asked_again_and_replaced ... ok
+test a_name_plate_is_its_own_block_and_survives_a_dimmed_screen ... ok
+test a_new_area_sends_the_same_blocks_again ... ok
+test a_scene_cut_under_the_same_line_reaches_the_backdrop_within_two_seconds ... ok
+test a_shorter_line_inside_the_last_one_is_translated ... ok
+test a_stand_in_is_replaced_once_the_primary_answers ... ok
+test a_speaker_name_is_asked_without_the_screen ... ok
+test a_truncated_answer_is_shown_but_never_remembered ... ok
+test a_window_that_cannot_be_placed_draws_nothing_over_the_screen_and_says_so ... ok
+test an_unplaced_window_can_be_shown_as_a_translated_copy_until_it_is_placed ... ok
+test candidates_follow_a_late_first_frame ... ok
+test capture_card_frames_become_a_translated_mirror ... ok
+test area_blocks_are_read_in_place_with_their_colours ... ok
+test drawn_text_is_dropped_only_when_the_capture_can_see_the_overlay ... ok
+test live_real_game_names_with_claude ... ignored, live: needs OPENROUTER_API_KEY and costs about $0.001
+test in_place_is_refused_when_the_capture_sees_the_overlay ... ok
+test glossary_names_and_speakers_in_area_mode ... ok
+test lines_do_not_wait_for_a_stand_in_still_loading ... ok
+test opus_mt_loads_while_lines_are_translated ... ok
+test ocr_stops_while_capture_is_stuck ... ok
+test nothing_is_placed_before_the_window_geometry_and_the_area_lands_on_the_window ... ok
+test tategaki_columns_are_one_block_read_right_to_left ... ok
+test the_area_moves_with_the_game_window ... ok
+test the_slow_notice_goes_when_its_stand_in_leaves_the_screen ... ok
+test translation_does_not_wait_for_the_engine_s_pre_warm ... ok
+test ui_labels_and_an_empty_region_are_not_lines ... ok
+test visual_novel_lines_become_streamed_translations ... ok
+
+test result: ok. 33 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\spans.rs (target\debug\deps\spans-bd5405c59ddf826b.exe)
+
+running 1 test
+test every_captured_frame_opens_the_capture_frame_span ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running unittests src\main.rs (target\debug\deps\iwr_pipeline_report-374aaa602e1d554e.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\iwr_remote-5eac4e426fe5c6e7.exe)
+
+running 37 tests
+test http::tests::accept_key_matches_rfc_6455_example ... ok
+test http::tests::malformed_heads_are_refused ... ok
+test http::tests::parses_method_path_query_and_headers ... ok
+test http::tests::every_request_without_the_token_is_403 ... ok
+test http::tests::responses_carry_the_security_headers ... ok
+test http::tests::with_the_token_only_get_and_known_paths ... ok
+test http::tests::websocket_upgrades_are_checked ... ok
+test lan::tests::the_home_lan_comes_first ... ok
+test http::tests::read_head_stops_at_the_blank_line_and_caps_the_size ... ok
+test lan::tests::unusable_addresses_are_dropped ... ok
+test qr::tests::too_much_data_is_an_error_not_a_panic ... ok
+test lan::tests::listing_the_real_interfaces_never_panics ... ok
+test server::tests::a_theme_change_reaches_viewers_and_the_css ... ok
+test server::tests::hostile_language_tags_fall_back ... ok
+test server::tests::the_page_has_the_token_and_no_placeholders_or_inline_code ... ok
+test server::tests::updates_fan_out_to_every_subscriber_in_order ... ok
+test theme::tests::contrast_matches_wcag_reference_values ... ok
+test theme::tests::ensure_contrast_keeps_good_colours_and_fixes_bad_ones ... ok
+test theme::tests::midnight_dark_uses_the_theme_colours_unchanged ... ok
+test theme::tests::mixed_backgrounds_are_pulled_to_the_palette_side ... ok
+test theme::tests::named_themes_meet_wcag_aa_in_both_polarities ... ok
+test qr::tests::the_png_is_the_matrix_with_a_quiet_zone ... ok
+test theme::tests::theme_css_has_both_palettes_and_the_manual_override ... ok
+test token::tests::debug_never_prints_the_token ... ok
+test token::tests::generated_tokens_are_22_url_safe_chars_and_differ ... ok
+test token::tests::matches_only_the_exact_token ... ok
+test token::tests::weak_or_unsafe_tokens_are_refused ... ok
+test update::tests::a_new_line_clears_the_badge_and_errors_dedupe ... ok
+test update::tests::bad_numbers_never_reach_clients ... ok
+test update::tests::blocks_replace_ignore_stale_and_take_deltas ... ok
+test update::tests::deltas_append_until_done_and_old_lines_move_to_history ... ok
+test update::tests::history_is_capped_oldest_first ... ok
+test update::tests::text_is_cut_at_a_char_boundary_and_further_deltas_dropped ... ok
+test update::tests::wire_and_snapshot_shapes ... ok
+test qr::tests::the_code_decodes_back_to_the_url ... ok
+test server::tests::a_failed_send_is_logged_with_its_reason_and_no_text ... ok
+test theme::tests::random_themes_meet_wcag_aa_in_both_polarities ... ok
+
+test result: ok. 37 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.65s
+
+     Running tests\server.rs (target\debug\deps\server-1aa8f49b7820c800.exe)
+
+running 10 tests
+test area_blocks_reach_viewers ... ok
+test http_requests_need_the_token_and_get_the_security_headers ... ok
+test a_maximum_size_area_reaches_viewers ... ok
+test streaming_a_line_and_a_late_joiner ... ok
+test the_viewer_cap_holds_and_oversized_messages_are_refused ... ok
+test urls_and_their_qr_codes ... ok
+test websockets_without_the_right_token_or_origin_are_refused ... ok
+test a_silent_viewer_is_dropped_and_an_answering_one_kept ... ok
+test stopping_closes_viewers_with_going_away ... ok
+test one_address_holding_idle_connections_cannot_lock_out_another ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.84s
+
+     Running unittests src\lib.rs (target\debug\deps\iwr_stimulus-a6aca3dee1cf19b0.exe)
+
+running 3 tests
+test tests::script_rows_with_and_without_speaker ... ok
+test tests::without_a_script_the_line_and_speaker_stay ... ok
+test tests::advancing_wraps_and_logs_each_line ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src\main.rs (target\debug\deps\iwr_stimulus-1122985c281cdf46.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\ocr_dialogue.rs (target\debug\deps\ocr_dialogue-61f9741418a355f4.exe)
+
+running 2 tests
+test ocr_reads_the_stimulus_dialogue_box ... ok
+test typewriter_line_is_gated_until_complete_then_read ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\iwr_store-ee0e47befafed7e0.exe)
+
+running 35 tests
+test normalize::tests::canonical_forms_are_never_folded_again ... ok
+test normalize::tests::detached_voicing_mark_composes ... ok
+test glossary::tests::the_real_game_glossary_ships_and_parses ... ok
+test normalize::tests::different_lines_stay_different ... ok
+test normalize::tests::folds_the_pairs_named_in_the_design ... ok
+test normalize::tests::table_entries_are_nfkc_stable ... ok
+test normalize::tests::table_has_no_duplicate_sources ... ok
+test normalize::tests::width_variants_and_spaces_collapse ... ok
+test preset::tests::a_preset_changes_only_what_it_says ... ok
+test preset::tests::books_read_the_page_into_a_copy_and_wait_for_scrolling ... ok
+test preset::tests::game_reads_the_whole_area_in_place_and_quickly ... ok
+test preset::tests::learning_is_visual_novel_with_the_original_below ... ok
+test preset::tests::manga_reads_the_page_in_place_and_says_so_to_the_ai ... ok
+test preset::tests::visual_novel_reads_the_text_box_into_the_bar ... ok
+test profiles::tests::game_id_prefers_executable_file_name ... ok
+test preset::tests::every_offered_preset_round_trips_its_id_and_through_the_file ... ok
+test profiles::tests::monitor_layout_ignores_output_order_and_float_noise ... ok
+test secrets::tests::debug_never_shows_secrets ... ok
+test secrets::tests::every_settings_provider_is_a_valid_id ... ok
+test secrets::tests::in_memory_get_set_delete ... ok
+test secrets::tests::rejects_bad_provider_ids ... ok
+test settings::tests::defaults_round_trip ... ok
+test settings::tests::engine_serialises_as_a_tagged_table ... ok
+test settings::tests::read_on_ids_round_trip_and_default_to_changes ... ok
+test settings::tests::top_level_settings_plus_version_and_advanced ... ok
+test tm::tests::get_if_counts_only_an_accepted_entry ... ok
+test atomic::tests::replaces_contents_and_leaves_no_temp_files ... ok
+test tm::tests::put_then_get_counts_hits ... ok
+test tm::tests::remove_and_clear_game ... ok
+test tm::tests::replacing_keeps_hits_and_created_at ... ok
+test tm::tests::speaker_game_and_language_separate_entries ... ok
+test tm::tests::variants_of_the_same_line_hit_the_same_entry ... ok
+test glossary::tests::user_glossaries_add_to_and_override_the_built_in_ones ... ok
+test tm::tests::file_database_uses_wal_and_survives_reopen ... ok
+test tm::tests::refuses_a_newer_schema ... ok
+
+test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\key_props.rs (target\debug\deps\key_props-d2691426b3960459.exe)
+
+running 9 tests
+test confusable_folding_is_idempotent_for_any_unicode ... ok
+test confusable_swaps_share_a_key ... ok
+test key_is_idempotent_for_any_unicode ... ok
+test confusable_folding_is_idempotent ... ok
+test key_is_idempotent ... ok
+test key_ignores_whitespace_layout ... ok
+test whitespace_collapse_is_idempotent ... ok
+test key_is_stable_under_every_normal_form ... ok
+test tm_key_is_stable_under_variants ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+
+     Running tests\keyring_isolated.rs (target\debug\deps\keyring_isolated-2f5b434533a3cb8f.exe)
+
+running 4 tests
+test isolated_cleanup ... ignored, needs the isolated Secret Service from scripts/secrets/isolated-keyring.sh
+test isolated_no_secret_service ... ignored, needs the isolated session from scripts/secrets/isolated-keyring.sh
+test isolated_reads_secret_tool_item ... ignored, needs the isolated Secret Service from scripts/secrets/isolated-keyring.sh
+test isolated_round_trip ... ignored, needs the isolated Secret Service from scripts/secrets/isolated-keyring.sh
+
+test result: ok. 0 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\keyring_windows.rs (target\debug\deps\keyring_windows-c4f8aa53de417b4a.exe)
+
+running 1 test
+test a_key_round_trips_through_the_credential_manager ... ignored, writes (and removes) a credential in the real Windows Credential Manager
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\profiles.rs (target\debug\deps\profiles-a2b608863764ee17.exe)
+
+running 6 tests
+test refuses_a_newer_file ... ok
+test rejects_bad_geometry_and_empty_ids_without_touching_the_file ... ok
+test find_falls_back_to_the_latest_layout_for_the_game ... ok
+test failed_write_leaves_memory_unchanged ... ok
+test put_get_list_and_reopen ... ok
+test replace_and_remove ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\settings.rs (target\debug\deps\settings-eba8175540af9046.exe)
+
+running 15 tests
+test documented_defaults ... ok
+test a_claude_key_names_who_serves_it ... ok
+test keys_this_build_does_not_know_survive_a_save ... ok
+test corrupt_file_is_an_error_and_is_left_alone ... ok
+test migrates_v1_engine_variants ... ok
+test migrates_v1_file ... ok
+test missing_file_gives_defaults_without_creating_it ... ok
+test missing_hotkeys_are_restored_but_disabled_ones_stay_disabled ... ok
+test out_of_range_values_are_clamped_with_warnings ... ok
+test partial_file_fills_in_defaults ... ok
+test refuses_newer_and_invalid_versions ... ok
+test save_then_load_round_trips_and_is_atomic ... ok
+test migrated_file_saves_as_current_version_and_reloads_unchanged ... ok
+test her_own_server_config_is_unchanged_and_local_ai_has_its_own_kind ... ok
+test any_settings_round_trip ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests\tm_concurrency.rs (target\debug\deps\tm_concurrency-f10c7b9d4414f3a8.exe)
+
+running 5 tests
+test child_process_role ... ignored, child process entry point for processes_one_writer_many_readers
+test threads_sharing_one_handle_count_every_hit ... ok
+test concurrent_writers_queue_instead_of_failing ... ok
+test threads_one_writer_many_readers_with_own_handles ... ok
+test processes_one_writer_many_readers ... ok
+
+test result: ok. 4 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+     Running tests\xdg_paths.rs (target\debug\deps\xdg_paths-9b3f5db5b31c01ea.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\iwr_surface-5837da741246e7ec.exe)
+
+running 45 tests
+test backend::tests::availability_matches_the_backend_list ... ok
+test backend::tests::only_win32_realises_the_sheet_as_a_window ... ok
+test backend::tests::the_contract_comes_before_the_backend ... ok
+test backend::tests::the_linux_backends_honour_every_surface_the_app_opens ... ok
+test backend::tests::the_self_ocr_guard_trusts_only_excluded ... ok
+test backend::tests::unbuilt_backends_refuse_everything_and_say_why ... ok
+test backend::tests::unsupported_names_the_field ... ok
+test output::tests::active_and_unknown_leave_it_to_the_backend ... ok
+test output::tests::appkit_flips_against_the_first_screen ... ok
+test output::tests::containing_takes_the_centre_then_the_nearest ... ok
+test output::tests::local_and_global_round_trip ... ok
+test output::tests::named_matches_the_id_not_the_name ... ok
+test output::tests::usable_area_keeps_out_of_the_notch_and_optionally_the_panels ... ok
+test output::tests::win32_physical_pixels_use_the_monitors_own_scale ... ok
+test placement::tests::bar_goes_below_then_above_then_inside ... ok
+test placement::tests::clamp_after_unplug_brings_panel_back ... ok
+test placement::tests::click_picks_the_smallest_box_under_the_pointer ... ok
+test placement::tests::copy_opens_on_the_other_monitor_when_there_is_one ... ok
+test placement::tests::dropped_panel_fits_its_new_monitor ... ok
+test placement::tests::grid_corners_and_centre ... ok
+test placement::tests::leaves_free_positions_alone ... ok
+test placement::tests::letterbox_keeps_aspect_and_centres ... ok
+test placement::tests::map_rect_scales_into_the_copy ... ok
+test placement::tests::mirror_keeps_the_frame_aspect_inside_the_output ... ok
+test placement::tests::clamped_panel_is_inside_an_output ... ok
+test placement::tests::panel_moves_to_the_output_under_its_centre ... ok
+test placement::tests::resize_keeps_opposite_corner_and_minimum ... ok
+test placement::tests::rounded_region_stays_inside_the_rounded_rect ... ok
+test placement::tests::selection_normalises_and_stays_on_its_output ... ok
+test placement::tests::single_monitor_copy_avoids_detected_text ... ok
+test placement::tests::mapped_blocks_stay_inside_the_view ... ok
+test placement::tests::selection_is_inside_its_output ... ok
+test placement::tests::snaps_onto_dialogue_region_and_reports_guides ... ok
+test placement::tests::subtitle_bar_is_bottom_centre ... ok
+test placement::tests::subtitle_slot_moves_off_the_source_text ... ok
+test placement::tests::text_size_scales_and_floors ... ok
+test placement::tests::toolbar_takes_the_side_without_source_text ... ok
+test placement::tests::snapping_never_moves_more_than_the_threshold ... ok
+test spec::tests::a_sheet_takes_the_keyboard_on_demand_only ... ok
+test spec::tests::an_axis_from_the_anchors_needs_both_edges ... ok
+test spec::tests::input_region_rects ... ok
+test spec::tests::input_regions_hold_at_most_eight_rects ... ok
+test spec::tests::the_three_surfaces_the_app_opens_are_valid ... ok
+test spec::tests::translator_overlay_defaults_are_unobtrusive ... ok
+test tests::backend_json_names_match_ids ... ok
+
+test result: ok. 45 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\iwr_translate-fbf3437cbab8b290.exe)
+
+running 46 tests
+test clean::tests::a_latin_name_before_corner_brackets_is_an_echoed_label ... ok
+test clean::tests::a_closing_quote_nothing_opened_is_dropped ... ok
+test clean::tests::a_full_stop_that_belongs_to_the_text_stays ... ok
+test clean::tests::a_full_stop_after_a_short_label_is_dropped ... ok
+test clean::tests::a_translated_name_before_a_colon_goes_only_on_a_spoken_line ... ok
+test clean::tests::declining_a_misread_is_commentary ... ok
+test clean::tests::a_quote_that_was_opened_stays ... ok
+test clean::tests::label_wait_is_short ... ok
+test clean::tests::leading_whitespace_and_newlines ... ok
+test clean::tests::learned_labels_are_held_for ... ok
+test clean::tests::only_the_first_line_is_shown ... ok
+test clean::tests::validate_flags_unclean_text ... ok
+test clean::tests::the_quotes_of_other_languages_wrap_like_the_english_ones ... ok
+test clean::tests::wrapping_quotes_and_inner_quotes ... ok
+test context::tests::a_cancelled_line_does_not_introduce_its_terms ... ok
+test clean::tests::real_text_is_left_alone ... ok
+test clean::tests::s3_speaker_echo_forms_are_stripped ... ok
+test context::tests::a_source_note_follows_the_system_prompt_and_can_be_cleared ... ok
+test context::tests::a_truncated_answer_is_not_recorded ... ok
+test context::tests::begin_scene_resets_turns_and_sets_summary ... ok
+test context::tests::echoed_labels_are_learned_per_speaker ... ok
+test context::tests::empty_answers_are_not_recorded_and_history_is_clean ... ok
+test context::tests::glossary_terms_are_injected_only_when_they_appear ... ok
+test context::tests::block_d_drops_in_batches ... ok
+test context::tests::requests_are_pure_appends_between_rebases ... ok
+test context::tests::scene_block_rendering ... ok
+test context::tests::summary_refresh_is_deferred_to_the_next_rebase ... ok
+test deepl::tests::language_codes ... ok
+test context::tests::the_rest_of_the_screen_is_a_note_before_the_line ... ok
+test http::tests::api_key_never_prints ... ok
+test http::tests::redacted_hides_secret_headers ... ok
+test openai::tests::openrouter_settings_follow_the_model ... ok
+test context::tests::system_prompt_has_no_eval_names ... ok
+test prompt::tests::an_unlisted_tag_still_asks_for_that_language ... ok
+test prompt::tests::glossary_names_keep_latin_spellings_except_in_russian ... ok
+test prompt::tests::the_english_prompt_is_byte_identical_to_the_original ... ok
+test prompt::tests::each_language_has_its_own_register_rules_and_examples ... ok
+test sse::tests::byte_by_byte_and_crlf_split_across_chunks ... ok
+test prompt::tests::no_prompt_carries_eval_names ... ok
+test sse::tests::event_without_data_is_not_dispatched ... ok
+test sse::tests::named_events_and_comments ... ok
+test sse::tests::utf8_split_inside_a_character ... ok
+test tests::default_context_uses_default_system_prompt ... ok
+test tests::echo_streams_append_only_deltas ... ok
+test tests::stand_ins_rank_below_machine_translation_below_models ... ok
+test prompt::tests::every_target_gets_a_prompt_in_its_language_and_never_asks_for_english ... ok
+
+test result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\backends.rs (target\debug\deps\backends-1521b0fdfbb0b6fd.exe)
+
+running 21 tests
+test anthropic_docs_basic_stream ... ok
+test anthropic_error_event ... ok
+test anthropic_http_error_and_refusal ... ok
+test anthropic_prewarm_and_summary_round_trip ... ok
+test anthropic_prewarm_shape ... ok
+test anthropic_request_shape ... ok
+test an_answer_cut_off_at_the_output_limit_is_marked_truncated ... ok
+test anthropic_thinking_and_effort_are_configurable ... ok
+test anthropic_cache_usage_and_ttft ... ok
+test deepl_request_shape ... ok
+test anthropic_speaker_echo_is_cleaned_while_streaming ... ok
+test llama_cpp_request_shape ... ok
+test deepl_round_trip_and_quota_error ... ok
+test openai_error_chunk_and_summary ... ok
+test anthropic_thinking_is_never_shown ... ok
+test openrouter_request_shape ... ok
+test openrouter_recorded_stream ... ok
+test retries_a_connection_dropped_before_the_response ... ok
+test wire_requests_are_append_only ... ok
+test llama_server_recorded_stream ... ok
+test a_timeout_is_not_retried ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.32s
+
+     Running tests\cancel_fallback.rs (target\debug\deps\cancel_fallback-8885d26f041f1c69.exe)
+
+running 13 tests
+test a_newer_generation_cancels_the_older_stream ... ok
+test a_primary_failure_before_the_first_token_falls_back_at_once ... ok
+test a_fast_primary_never_starts_tier0 ... ok
+test a_slow_primary_falls_back_without_mixing ... ok
+test a_stale_request_never_reaches_the_backend ... ok
+test an_error_after_the_first_token_is_not_papered_over ... ok
+test an_empty_primary_answer_falls_back ... ok
+test both_failing_is_an_error ... ok
+test superseding_a_fallback_line_cancels_both_sides ... ok
+test stale_deltas_never_reach_a_consumer_polling_all_streams ... ok
+test the_primary_still_wins_a_race_after_the_deadline ... ok
+test waiting_for_a_first_token_is_interrupted ... ok
+test superseding_closes_the_http_connection ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.98s
+
+     Running tests\live_openrouter.rs (target\debug\deps\live_openrouter-4d5ecae72321ccbd.exe)
+
+running 1 test
+test openrouter_haiku_with_the_full_context_engine ... ignored, live: needs OPENROUTER_API_KEY and the network; costs about $0.01
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\live_screen_text.rs (target\debug\deps\live_screen_text-8c79a501f86ee6de.exe)
+
+running 2 tests
+test screen_labels_are_read_with_the_rest_of_the_screen ... ignored, live: needs OPENROUTER_API_KEY and the network; costs well under $0.01
+test screen_text_is_translated_not_described ... ignored, live: needs OPENROUTER_API_KEY and the network; costs well under $0.01
+
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\mt_replay.rs (target\debug\deps\mt_replay-3fc0a00f455d7b5b.exe)
+
+running 1 test
+test every_cassette_replays_through_the_session ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.08s
+
+     Running tests\opus_mt.rs (target\debug\deps\opus_mt-01e851727ecaa5dd.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\session.rs (target\debug\deps\session-10f7805f409a554c.exe)
+
+running 3 tests
+test a_superseded_line_is_not_recorded ... ok
+test lines_are_recorded_cleaned_and_the_scene_is_prewarmed ... ok
+test the_summary_refreshes_in_the_background_and_lands_at_a_rebase ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests\target_language.rs (target\debug\deps\target_language-4c8c069706ae10e8.exe)
+
+running 5 tests
+test the_prewarm_carries_the_target_too ... ok
+test switching_the_target_rewrites_block_a_and_clears_the_old_turns ... ok
+test the_prompt_is_stable_for_a_target_and_differs_between_targets ... ok
+test a_request_with_no_context_still_follows_its_target ... ok
+test the_session_target_is_in_every_engines_system_prompt ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src\lib.rs (target\debug\deps\iwr_ui-40ccced4aa1d113b.exe)
+
+running 22 tests
+test area::tests::a_word_is_never_broken_to_fit ... ok
+test area::tests::cjk_wraps_by_glyph_inside_narrow_boxes ... ok
+test area::tests::contrast_matches_wcag_reference_values ... ok
+test area::tests::fit_is_the_largest_size_that_fits ... ok
+test area::tests::ink_keeps_the_game_colour_only_when_it_is_readable ... ok
+test area::tests::long_text_in_a_tiny_box_reports_overflow ... ok
+test area::tests::outline_pushes_away_from_the_background ... ok
+test contrast::tests::a_block_switches_ink_before_it_hides_more_of_the_game ... ok
+test backdrop::tests::crops_are_clipped_to_the_picture ... ok
+test contrast::tests::a_dark_game_keeps_the_light_tint ... ok
+test backdrop::tests::flat_colour_stays_flat ... ok
+test contrast::tests::a_mid_grey_fill_still_reaches_the_bar ... ok
+test contrast::tests::a_light_game_makes_the_tint_more_opaque ... ok
+test contrast::tests::contrast_is_measured_both_ways_of_blending ... ok
+test contrast::tests::unknown_backgrounds_need_the_most ... ok
+test contrast::tests::samples_keep_thin_strokes ... ok
+test theme::tests::a_theme_file_overrides_colours_by_name ... ok
+test theme::tests::hex_round_trips_and_rejects_garbage ... ok
+test theme::tests::builtin_themes_meet_wcag_aa ... ok
+test theme::tests::ids_are_unique_and_default_is_first ... ok
+test theme::tests::the_default_theme_keeps_the_original_overlay_colours ... ok
+test backdrop::tests::text_like_detail_is_smeared ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\snapshots.rs (target\debug\deps\snapshots-8f08c002509a7586.exe)
+
+running 1 test
+test snapshots ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\iwr_vision-be16a16b7450c661.exe)
+
+running 77 tests
+test dedup::tests::cjk_threshold_is_lower_than_alphabetic ... ok
+test dedup::tests::jaro_reference_values ... ok
+test dedup::tests::dice_reference_values ... ok
+test dedup::tests::remembers_recent_lines_with_capacity_and_ttl ... ok
+test dedup::tests::ocr_noise_is_a_duplicate_and_new_lines_are_not ... ok
+test engines::ppocr::tests::boxes_sort_by_rows_then_left_to_right ... ok
+test engines::ppocr::tests::text_box_keeps_quad_and_bounds ... ok
+test engines::ppocr::tests::missing_files_fail_cleanly ... ok
+test engines::tests::defaults_follow_s2 ... ok
+test engines::tests::missing_model_is_a_typed_error ... ok
+test fusion::diff::tests::empty_history_makes_everything_new ... ok
+test fusion::diff::tests::a_line_inside_the_previous_one_is_changed_text ... ok
+test fusion::diff::tests::line_recovery_checks_the_frame_before_last ... ok
+test fusion::diff::tests::rewrapped_lines_still_match ... ok
+test fusion::diff::tests::unchanged_new_and_grown ... ok
+test fusion::diff::tests::the_same_text_read_differently_is_not_changed ... ok
+test fusion::diff::tests::width_and_small_kana_noise_is_not_a_change ... ok
+test fusion::furigana::tests::furigana_rows_are_dropped ... ok
+test fusion::furigana::tests::kanji_detection ... ok
+test fusion::furigana::tests::misread_tiny_ruby_is_still_dropped ... ok
+test fusion::furigana::tests::ratio_is_against_the_adjacent_base ... ok
+test fusion::furigana::tests::small_kanji_speaker_name_survives_the_default_filter ... ok
+test fusion::furigana::tests::spurious_tall_box_does_not_set_reference ... ok
+test fusion::furigana::tests::thin_line_far_from_any_base_survives_adjacency ... ok
+test fusion::furigana::tests::vertical_ruby_sits_right_of_its_column ... ok
+test fusion::order::tests::empty_and_single ... ok
+test fusion::order::tests::horizontal_rows_then_left_to_right ... ok
+test fusion::order::tests::vertical_columns_right_to_left ... ok
+test gate::tests::a_flicker_back_to_the_read_content_is_skipped ... ok
+test gate::tests::a_sparse_source_settles_on_the_clock_as_before ... ok
+test gate::tests::damage_outside_the_roi_skips_without_reading_pixels ... ok
+test gate::tests::first_frame_settles_after_150ms_of_quiet ... ok
+test engines::ppocr::tests::dictionary_from_text_file ... ok
+test gate::tests::reset_and_roi_change_force_a_new_read ... ok
+test gate::tests::time_going_backwards_is_clamped ... ok
+test gate::tests::quiet_is_judged_on_when_frames_were_drawn ... ok
+test gate::tests::continuous_change_is_capped_at_one_second ... ok
+test gate::tests::without_frames_a_steady_source_settles_after_the_grace ... ok
+test mask::tests::never_seen_pixels_get_the_ring_colour ... ok
+test mask::tests::overlay_is_replaced_by_the_last_clean_pixels ... ok
+test mask::tests::rgba_fill_and_union_counting ... ok
+test mask::tests::size_change_resets_the_plate ... ok
+test metrics::tests::cer_with_width_variants_and_whitespace ... ok
+test metrics::tests::classic_cases ... ok
+test metrics::tests::score_within_finds_the_best_stretch ... ok
+test pixels::tests::an_rgb_copy_converts_to_the_same_pixels ... ok
+test pixels::tests::bgra_and_rgba_give_the_same_rgb ... ok
+test pixels::tests::crop_is_a_window_into_the_same_buffer ... ok
+test pixels::tests::iou_of_identical_and_disjoint_rects ... ok
+test pixels::tests::owned_round_trip ... ok
+test pixels::tests::rejects_short_buffers_and_bad_strides ... ok
+test pixels::tests::rgb_conversion_follows_the_format ... ok
+test reader::tests::geometry_tolerance ... ok
+test reader::tests::invalid_image_is_an_error ... ok
+test gate::tests::typewriter_text_is_read_once_complete ... ok
+test reader::tests::only_the_changed_line_is_recognised ... ok
+test reader::tests::regions_and_rects ... ok
+test reader::tests::typewriter_growth_is_recognised_again ... ok
+test selfocr::tests::capacity_forgets_old_strings ... ok
+test selfocr::tests::exact_and_normalised_matches_are_rejected ... ok
+test selfocr::tests::game_text_is_not_rejected ... ok
+test selfocr::tests::wrapped_pieces_with_ocr_errors_are_rejected ... ok
+test tests::caller_rects_become_axis_aligned_boxes ... ok
+test tests::stub_engine_is_usable_as_trait_object ... ok
+test text::tests::joining ... ok
+test text::tests::kana_classes ... ok
+test text::tests::key_folds_width_case_punctuation_and_small_kana ... ok
+test text::tests::script_detection ... ok
+test thumbnail::tests::different_shapes_are_maximally_different ... ok
+test thumbnail::tests::empty_or_malformed_image_has_no_thumbnail ... ok
+test reader::tests::unchanged_lines_are_reused_not_recognised ... ok
+test thumbnail::tests::identical_frames_have_zero_difference ... ok
+test gate::tests::a_stall_in_a_typing_pause_is_not_quiet_for_a_steady_source ... ok
+test thumbnail::tests::rgba_and_bgra_thumbnails_agree ... ok
+test thumbnail::tests::new_text_block_is_detected ... ok
+test thumbnail::tests::one_small_glyph_moves_a_pixel_but_not_the_mean ... ok
+test gate::tests::typewriter_extension_is_itself_capped ... ok
+
+test result: ok. 77 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running tests\cer_gates.rs (target\debug\deps\cer_gates-59082cecd2fb5a20.exe)
+
+running 2 tests
+test real_game_screens_meet_their_gate ... ok
+test synthetic_buckets_meet_their_gates ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\invariants.rs (target\debug\deps\invariants-1ae53b0b62c162ce.exe)
+
+running 13 tests
+test gate_harness_sees_every_outcome ... ok
+test a_line_is_a_duplicate_of_itself ... ok
+test furigana_split_partitions_and_never_drops_kanji ... ok
+test a_frame_diffed_against_itself_is_unchanged ... ok
+test levenshtein_is_a_metric ... ok
+test pixel_rects_stay_inside_the_image ... ok
+test masking_restores_the_clean_frame ... ok
+test reading_order_is_a_permutation_independent_of_input_order ... ok
+test rendered_text_is_always_recognised_as_self ... ok
+test similarity_is_symmetric_and_bounded ... ok
+test unchanged_content_is_only_ever_skipped ... ok
+test gate_invariants_hold ... ok
+test gate_is_deterministic ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.00s
+
+     Running tests\ocr_models.rs (target\debug\deps\ocr_models-30fe8bc71c156e5d.exe)
+
+running 7 tests
+test dictionaries_match_the_recogniser_outputs ... ok
+test engine_reports_thread_settings_and_bgra_input_reads_the_same ... ok
+test committed_samples_meet_s2_gates ... ok
+test full_synthetic_set_meets_s2_gates ... ok
+test line_diff_and_rects_on_real_text ... ok
+test scaled_down_detection_keeps_full_size_boxes ... ok
+test self_ocr_guard_rejects_rendered_text_read_back ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\debug\deps\iwr_wl_input-5aad499e0670fc19.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\debug\deps\iwr_x11_probe-e2bab081e0c5cbd3.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_bus
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_capture
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_local_ai
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_minigames
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_models
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_pipeline
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_remote
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_stimulus
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_surface
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_translate
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_ui
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_vision
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 3 targets failed:
+    `-p iwr-local-ai --test hf`
+    `-p iwr-local-ai --test manager`
+    `-p iwr-local-ai --test server_lifecycle`
+exit 101

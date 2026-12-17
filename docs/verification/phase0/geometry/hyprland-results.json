@@ -1,0 +1,315 @@
+[
+  {
+    "tag": "hyprland-00-negative-control",
+    "compositor": "hyprland",
+    "source": "negative",
+    "pass": false,
+    "probe_rect": [
+      41,
+      340,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 236,
+    "game_is_fullscreen": null,
+    "window_moved": null,
+    "geometry": {
+      "source": "fullscreen, deliberately shifted 1 px right"
+    }
+  },
+  {
+    "tag": "hyprland-01-fullscreen-wl",
+    "compositor": "hyprland",
+    "source": "fullscreen-wl",
+    "pass": true,
+    "probe_rect": [
+      40,
+      340,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": true,
+    "window_moved": null,
+    "geometry": {
+      "source": "fullscreen: window == output at 0,0",
+      "game_is_fullscreen": true,
+      "game_configure": {
+        "event": "configure",
+        "w": 1280,
+        "h": 800,
+        "decoration": "Server",
+        "fullscreen": true,
+        "maximized": true,
+        "tiled": true
+      }
+    }
+  },
+  {
+    "tag": "hyprland-01-fullscreen-x11",
+    "compositor": "hyprland",
+    "source": "fullscreen-x11",
+    "pass": true,
+    "probe_rect": [
+      40,
+      340,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": true,
+    "window_moved": null,
+    "geometry": {
+      "source": "fullscreen: window == output at 0,0",
+      "game_is_fullscreen": true,
+      "x11_geom": {
+        "source": "xwayland",
+        "window": "0x600000",
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 800,
+        "root_w": 1280,
+        "root_h": 800,
+        "wm_name": "Hyprland :D",
+        "query_us": 127
+      }
+    }
+  },
+  {
+    "tag": "hyprland-02-xwayland",
+    "compositor": "hyprland",
+    "source": "xwayland",
+    "pass": true,
+    "probe_rect": [
+      340,
+      540,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": null,
+    "window_moved": null,
+    "geometry": {
+      "source": "xwayland",
+      "window": "0x600000",
+      "x": 300,
+      "y": 200,
+      "w": 800,
+      "h": 500,
+      "root_w": 1280,
+      "root_h": 800,
+      "wm_name": "Hyprland :D",
+      "query_us": 114
+    }
+  },
+  {
+    "tag": "hyprland-03-ipc-wl",
+    "compositor": "hyprland",
+    "source": "ipc-wl",
+    "pass": true,
+    "probe_rect": [
+      280,
+      490,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": null,
+    "window_moved": null,
+    "geometry": {
+      "source": "hyprctl clients -j: at",
+      "query_ms": 11,
+      "address": "0x55555680a0d0",
+      "class": "iwr-game",
+      "title": "iwr-game",
+      "xwayland": false,
+      "floating": true,
+      "fullscreen": 0,
+      "at": [
+        240,
+        150
+      ],
+      "size": [
+        800,
+        500
+      ],
+      "x": 240,
+      "y": 150,
+      "w": 800,
+      "h": 500
+    }
+  },
+  {
+    "tag": "hyprland-03-ipc-x11",
+    "compositor": "hyprland",
+    "source": "ipc-x11",
+    "pass": true,
+    "probe_rect": [
+      340,
+      540,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": null,
+    "window_moved": null,
+    "geometry": {
+      "source": "hyprctl clients -j: at",
+      "query_ms": 12,
+      "address": "0x55555680a0d0",
+      "class": "iwr-game",
+      "title": "iwr-game-x11",
+      "xwayland": true,
+      "floating": true,
+      "fullscreen": 0,
+      "at": [
+        300,
+        200
+      ],
+      "size": [
+        800,
+        500
+      ],
+      "x": 300,
+      "y": 200,
+      "w": 800,
+      "h": 500
+    }
+  },
+  {
+    "tag": "hyprland-04-locate",
+    "compositor": "hyprland",
+    "source": "locate",
+    "pass": true,
+    "probe_rect": [
+      280,
+      490,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": null,
+    "window_moved": null,
+    "geometry": {
+      "source": "image-search",
+      "x": 240,
+      "y": 150,
+      "w": 800,
+      "h": 500,
+      "ncc": 1.0000,
+      "ncc_coarse": 0.9578,
+      "screen": [
+        1280,
+        800
+      ],
+      "coarse_factor": 8,
+      "ms_coarse": 7.46,
+      "ms_refine": 10.96,
+      "ms_total": 18.47,
+      "repeats": 15,
+      "threads": 1,
+      "window_frame": "window frame from ext-image-copy-capture (toplevel)",
+      "monitor_frame": "scripts/nested/shot.sh screenshot",
+      "with_magenta_box_over_window": {
+        "x": 240,
+        "y": 150,
+        "ncc": 0.9024
+      }
+    }
+  },
+  {
+    "tag": "hyprland-05-follow-wl",
+    "compositor": "hyprland",
+    "source": "follow-wl",
+    "pass": true,
+    "probe_rect": [
+      190,
+      460,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": null,
+    "window_moved": true,
+    "geometry": {
+      "source": "hyprctl clients -j: at",
+      "query_ms": 11,
+      "address": "0x55555680a0d0",
+      "class": "iwr-game",
+      "title": "iwr-game",
+      "xwayland": false,
+      "floating": true,
+      "fullscreen": 0,
+      "at": [
+        150,
+        120
+      ],
+      "size": [
+        800,
+        500
+      ],
+      "x": 150,
+      "y": 120,
+      "w": 800,
+      "h": 500,
+      "before_move": {
+        "x": 240,
+        "y": 150
+      },
+      "moved_by": "hyprctl dispatch hl.dsp.window.move({ x = 150, y = 120 }) (floating window)",
+      "window_moved": true
+    }
+  },
+  {
+    "tag": "hyprland-05-follow-x11",
+    "compositor": "hyprland",
+    "source": "follow-x11",
+    "pass": true,
+    "probe_rect": [
+      190,
+      460,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": null,
+    "window_moved": true,
+    "geometry": {
+      "source": "xwayland",
+      "window": "0x600000",
+      "x": 150,
+      "y": 120,
+      "w": 800,
+      "h": 500,
+      "root_w": 1280,
+      "root_h": 800,
+      "wm_name": "Hyprland :D",
+      "query_us": 107,
+      "before_move": {
+        "x": 300,
+        "y": 200
+      },
+      "moved_by": "hyprctl dispatch hl.dsp.window.move({ x = 150, y = 120 }) (floating window)",
+      "window_moved": true
+    }
+  }
+]

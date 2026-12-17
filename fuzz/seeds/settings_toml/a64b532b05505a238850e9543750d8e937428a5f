@@ -1,0 +1,4 @@
+vers = 2
+targ= "en"
+modo = 23#rs = 150
+redn = true

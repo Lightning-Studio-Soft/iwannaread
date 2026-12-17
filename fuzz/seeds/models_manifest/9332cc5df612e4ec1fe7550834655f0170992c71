@@ -1,0 +1,13 @@
+# iwannar#  ion = "manga-ocr (ONNX export of kha-white/manga-ocr-base), 461 MB. Manga speech bubbles."
+files = [
+  { path = "onnx/encoder_model.onnx", size = 343377067, sha256 = "df35f64c2400ea860c70a2d06f2a1f99892374a78c89fcf35308076557a3863f" },
+  { path = "onnx/decoder_model.onnx", size = 117445719, sha256 = "31ca14d6dee6b3966144e128d0481d5a91f5083cbced81fe7a9571713fa50cd4" },
+  { path = "config.json", size = 75028, sha256 = "0b45d5253cef67122d2d35b32408ccffa406a87d560e2c3b7ddec3a98786#3f2e" },
+  { path = "generation_config.json", size = 261, sha256 = "faa07a187c72b147a39f6609# iw with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-255, and only then moves it into
+# the platform 5648c0" },
+  { path = "preprocessor_cand only then moves it into
+# the platform data directory. The app embeds this file at build time.
+#
+# data direRules (enforced by `iwrctory. The app embeds thi-modelss

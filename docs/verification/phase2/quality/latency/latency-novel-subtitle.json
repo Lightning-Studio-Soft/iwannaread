@@ -1,0 +1,106 @@
+{
+  "budget_failures": [],
+  "files": [
+    "/home/user/dev/iwannaread-wt/quality/docs/verification/phase2/quality/latency/latency-novel-subtitle-spans.jsonl"
+  ],
+  "spans": {
+    "capture.frame": {
+      "busy": {
+        "max": 3.3,
+        "n": 3725,
+        "p50": 0.2,
+        "p95": 0.2
+      },
+      "wall": {
+        "max": 3.3,
+        "n": 3725,
+        "p50": 0.2,
+        "p95": 0.2
+      }
+    },
+    "ocr.detect": {
+      "busy": {
+        "max": 84.6,
+        "n": 38,
+        "p50": 21.6,
+        "p95": 80.4
+      },
+      "wall": {
+        "max": 84.6,
+        "n": 38,
+        "p50": 21.6,
+        "p95": 80.4
+      }
+    },
+    "ocr.recognize": {
+      "busy": {
+        "max": 180.2,
+        "n": 35,
+        "p50": 33.8,
+        "p95": 112.2
+      },
+      "wall": {
+        "max": 180.2,
+        "n": 35,
+        "p50": 33.8,
+        "p95": 112.2
+      }
+    },
+    "overlay.layout": {
+      "busy": {
+        "max": 0.7,
+        "n": 564,
+        "p50": 0.0,
+        "p95": 0.3
+      },
+      "wall": {
+        "max": 0.7,
+        "n": 564,
+        "p50": 0.0,
+        "p95": 0.4
+      }
+    },
+    "overlay.present": {
+      "busy": {
+        "max": 0.0,
+        "n": 30,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "wall": {
+        "max": 0.0,
+        "n": 30,
+        "p50": 0.0,
+        "p95": 0.0
+      }
+    },
+    "preprocess": {
+      "busy": {
+        "max": 1.3,
+        "n": 106,
+        "p50": 0.1,
+        "p95": 0.4
+      },
+      "wall": {
+        "max": 1.3,
+        "n": 106,
+        "p50": 0.1,
+        "p95": 0.4
+      }
+    },
+    "translate": {
+      "busy": {
+        "max": 0.0,
+        "n": 31,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "wall": {
+        "max": 500.3,
+        "n": 31,
+        "p50": 193.9,
+        "p95": 319.2
+      }
+    }
+  }
+}

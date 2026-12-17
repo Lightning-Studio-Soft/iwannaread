@@ -1,0 +1,11 @@
+gnome-shell: GNOME Shell 50.4
+mutter: 50.4
+xwayland: xwayland-24.1.14
+xwayland cmdline: /nix/store/y5c3b9j894w7axsiaxxciywcw2lsldri-xwayland-24.1.14/bin/Xwayland :110 -rootless -noreset -accessx -core -auth /tmp/claude-1000/iwr-rt110/.mutter-Xwaylandauth.J6P3W3 -listenfd 4 -listenfd 5 -displayfd 6 -listenfd 7 -byteswappedclients -enable-ei-portal 
+experimental-features: []
+gsd-xsettings: flake nixpkgs
+mesa for the compositor: host /run/opengl-driver
+foot: foot version: 1.28.0 +pgo +ime +graphemes +toplevel-tag +blur -assertions
+overlay: /home/user/dev/iwannaread/.cache/target/x11-overlay/debug/x11-overlay
+date: 2026-10-08T19:06:21-04:00
+game: x11

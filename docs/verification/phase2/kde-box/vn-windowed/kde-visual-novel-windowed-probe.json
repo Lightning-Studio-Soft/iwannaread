@@ -1,0 +1,28 @@
+{
+ "tag": "kde-visual-novel-windowed",
+ "frame": [
+  80,
+  50,
+  1120,
+  728
+ ],
+ "client": [
+  80,
+  78,
+  1120,
+  700
+ ],
+ "box": {
+  "selection": {
+   "x": 80.0,
+   "y": 501.36002,
+   "width": 1120.0,
+   "height": 276.63998
+  },
+  "on_game_frame": true,
+  "blue_frame_at_left_edge": true,
+  "blue_frame_at_top_edge": true,
+  "blue_frame_at_screen_left": false,
+  "pass": true
+ }
+}

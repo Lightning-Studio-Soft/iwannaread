@@ -1,0 +1,16 @@
+{
+  "lang": "es",
+  "model": "google/gemini-3.1-flash-lite",
+  "loadavg": "84.90 74.86 66.23 27/9495 3720947",
+  "pass": true,
+  "checks": [
+    {
+      "check": "language_saved",
+      "pass": true
+    },
+    {
+      "check": "lines_translated",
+      "pass": true
+    }
+  ]
+}

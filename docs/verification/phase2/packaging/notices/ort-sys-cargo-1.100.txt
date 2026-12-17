@@ -1,0 +1,33 @@
+# ort-sys 2.0.0-rc.13 under Cargo 1.100.0 (rust-overlay rust-bin.stable."1.100.0".minimal), 2026-12-04, lane/release-polish
+# command: nix develop -c <script>: PATH=<rust-1.100.0>/bin:$PATH CARGO_TARGET_DIR=$PWD/.cache/target-100 cargo build --locked -p <crate>
+
+## 1. Unpatched (crates.io ort-sys), cargo build --locked -p iwr-vision
+cargo 1.100.0 (3acc79c0c 2026-11-05)
+error: failed to run custom build command for `ort-sys v2.0.0-rc.13`
+  thread 'main' panicked at ~/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ort-sys-2.0.0-rc.13/build/dynamic_link.rs:45:66:
+exit 101
+
+## 2. Target-directory fix only: the link into debug/ works, then examples/ is missing
+error: failed to run custom build command for `ort-sys v2.0.0-rc.13 (third_party/ort-sys)`
+  thread 'main' panicked at third_party/ort-sys/build/dynamic_link.rs:56:66:
+exit 101
+
+## 3. Both pieces (patches/ort-sys/0001-copy-dylibs-build-dir-layout.patch), cargo build --locked -p iwannaread
+cargo 1.100.0 (3acc79c0c 2026-11-05)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 48s
+exit 0
+
+## The links in target-100/debug/
+libonnxruntime_providers_openvino.so -> /nix/store/3rkximc0lgq702845dwk0j5s3dix0gyn-onnxruntime-1.27.1/lib/libonnxruntime_providers_openvino.so
+libonnxruntime_providers_shared.so -> /nix/store/3rkximc0lgq702845dwk0j5s3dix0gyn-onnxruntime-1.27.1/lib/libonnxruntime_providers_shared.so
+libonnxruntime.so -> /nix/store/3rkximc0lgq702845dwk0j5s3dix0gyn-onnxruntime-1.27.1/lib/libonnxruntime.so
+libonnxruntime.so.1 -> /nix/store/3rkximc0lgq702845dwk0j5s3dix0gyn-onnxruntime-1.27.1/lib/libonnxruntime.so.1
+libonnxruntime.so.1.27.1 -> /nix/store/3rkximc0lgq702845dwk0j5s3dix0gyn-onnxruntime-1.27.1/lib/libonnxruntime.so.1.27.1
+
+## the 1.100 binary's --version
+iwannaread 0.1.0
+Copyright © 2026 Lightning Studio LLC
+Licence: GPL-3.0-or-later <https://www.gnu.org/licenses/gpl-3.0.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Source: https://github.com/Lightning-Studio-Soft/iwannaread

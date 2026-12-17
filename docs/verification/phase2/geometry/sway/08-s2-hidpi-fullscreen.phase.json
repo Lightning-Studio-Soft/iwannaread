@@ -1,0 +1,71 @@
+{
+  "n": 8,
+  "tag": "s2-hidpi-fullscreen",
+  "long": false,
+  "output": "HEADLESS-1",
+  "output_rect": {
+    "x": 0,
+    "y": 0,
+    "width": 640,
+    "height": 400
+  },
+  "output_scale": 2.0,
+  "sway_content": [
+    0,
+    0,
+    640,
+    400
+  ],
+  "sway_fullscreen": true,
+  "frame_size": [
+    640,
+    400
+  ],
+  "ncc": {
+    "h": 400,
+    "ms": {
+      "n": 5,
+      "p50": 470.421
+    },
+    "ncc": 0.5490424036979675,
+    "ncc_coarse": 0.9390526413917542,
+    "w": 640,
+    "x": 8,
+    "y": 18
+  },
+  "ncc_logical": [
+    4,
+    9
+  ],
+  "geometry": {
+    "age_ms": 58.563,
+    "content": [
+      0.0,
+      0.0,
+      640.0,
+      400.0
+    ],
+    "fullscreen": true,
+    "logical": [
+      0.0,
+      0.0,
+      640.0,
+      400.0
+    ],
+    "output": "HEADLESS-1",
+    "provider": "fullscreen",
+    "scale": [
+      1.0,
+      1.0
+    ]
+  },
+  "loadavg": "65.74 123.69 120.09 55/13074 3171295",
+  "ncc_logical_match": {
+    "score": 0.9856396913528442,
+    "crop": "640x400+0+0",
+    "origin": [
+      0,
+      0
+    ]
+  }
+}

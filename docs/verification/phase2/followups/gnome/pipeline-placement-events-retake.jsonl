@@ -1,0 +1,6 @@
+{"backend":"portal","event":"capture_started","excludes_overlays":true,"external":false,"source":"window","t_ns":392925985628814,"window":null}
+{"content":{"height":1080.0,"width":1920.0,"x":0.0,"y":0.0},"event":"geometry","frame":[1920,1080],"fullscreen":true,"logical":{"height":1080.0,"width":1920.0,"x":0.0,"y":0.0},"provider":"fullscreen","scale":[1.0,1.0],"t_ns":392925986404873}
+{"event":"warning","message":"no window geometry yet: nothing is drawn over the game until it is known","t_ns":392934485066402}
+{"after_ms":2028,"event":"game_unplaced","t_ns":392936513327753}
+{"event":"mirror_unplaced","t_ns":392937796652132}
+{"content":{"height":665.0,"width":1120.0,"x":0.0,"y":0.0},"event":"geometry","frame":[1120,665],"fullscreen":false,"logical":{"height":665.0,"width":1120.0,"x":0.0,"y":0.0},"provider":"assumed","scale":[1.0,1.0],"t_ns":392937796718026}

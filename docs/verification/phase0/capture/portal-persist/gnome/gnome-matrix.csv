@@ -1,0 +1,5 @@
+desktop,phase,token_in,token_out,start_ms,picker_shown,frame
+gnome,run1,none,9N1MsEFKu8dDDjHR6Ed9yw,3105,1,yes
+gnome,run2-portals,9N1MsEFKu8dDDjHR6Ed9yw,9N1MsEFKu8dDDjHR6Ed9yw,12,0,yes
+gnome,run2-relaunch,9N1MsEFKu8dDDjHR6Ed9yw,9N1MsEFKu8dDDjHR6Ed9yw,3095,1,yes
+gnome,run2-full,9N1MsEFKu8dDDjHR6Ed9yw,9N1MsEFKu8dDDjHR6Ed9yw,3181,1,yes

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<components version="1.0">
+  <component type="desktop-application">
+    <id><old-app-id></id>
+    <name>iwannaread</name>
+    <summary>Translate games, visual novels and manga on your screen</summary>
+    <project_license>LicenseRef-pending-owner-decision</project_license>
+    <description>
+      <p>
+      iwannaread reads the text of the game you are playing and shows the translation in a
+      small bar over the game, or right over the original text. It reads the screen itself,
+      so it works with any game, visual novel, manga reader or e-book.
+    </p>
+      <ul>
+        <li>Optical character recognition and an offline Japanese to English translator run on your computer</li>
+        <li>Optional online or local language models for better translations, with the offline translator as a fallback</li>
+        <li>The translation bar never takes the keyboard or the mouse from the game</li>
+        <li>Translate a picked area in place, or as a translated copy on another monitor</li>
+        <li>Consoles through a capture card, and a page for phones and tablets on your network</li>
+      </ul>
+      <p>
+      The first start downloads the text-recognition and translation models (about 134 MB)
+      from Hugging Face. The overlay needs a Wayland desktop with the layer-shell protocol, or X11.
+      Inside the Flatpak sandbox only KDE Plasma offers layer-shell, so the Flatpak shows
+      the overlay on KDE Plasma only.
+    </p>
+    </description>
+    <developer id="<old-app-id>">
+      <name>Lightning Studio LLC</name>
+    </developer>
+    <developer_name>Lightning Studio LLC</developer_name>
+    <requires>
+      <display_length>768</display_length>
+    </requires>
+    <supports>
+      <control>pointing</control>
+      <control>keyboard</control>
+    </supports>
+    <launchable type="desktop-id"><old-app-id>.desktop</launchable>
+    <icon type="cached" width="48" height="48"><old-app-id>.png</icon>
+    <icon type="cached" width="64" height="64"><old-app-id>.png</icon>
+    <icon type="cached" width="64" height="64" scale="2"><old-app-id>.png</icon>
+    <icon type="remote" width="128" height="128">https://dl.flathub.org/media/<old-app-id>/fbfd025c84c478f85ded5f3a05c732ab/icons/128x128/<old-app-id>.png</icon>
+    <icon type="cached" width="128" height="128"><old-app-id>.png</icon>
+    <icon type="remote" width="128" height="128" scale="2">https://dl.flathub.org/media/<old-app-id>/fbfd025c84c478f85ded5f3a05c732ab/icons/128x128@2/<old-app-id>.png</icon>
+    <icon type="cached" width="128" height="128" scale="2"><old-app-id>.png</icon>
+    <icon type="stock"><old-app-id></icon>
+    <url type="homepage">https://github.com/Lightning-Studio-Soft/iwannaread</url>
+    <url type="bugtracker">https://github.com/Lightning-Studio-Soft/iwannaread/issues</url>
+    <url type="vcs-browser">https://github.com/Lightning-Studio-Soft/iwannaread</url>
+    <categories>
+      <category>Utility</category>
+    </categories>
+    <provides>
+      <binary>iwannaread</binary>
+    </provides>
+    <screenshots>
+      <screenshot type="default">
+        <caption>The translation bar under a visual novel's dialogue</caption>
+        <image type="source" width="1280" height="800">https://dl.flathub.org/media/<old-app-id>/fbfd025c84c478f85ded5f3a05c732ab/screenshots/image-1_orig.png</image>
+        <image type="thumbnail" width="1248" height="780">https://dl.flathub.org/media/<old-app-id>/fbfd025c84c478f85ded5f3a05c732ab/screenshots/image-1_1248x780@1.png</image>
+        <image type="thumbnail" width="752" height="470">https://dl.flathub.org/media/<old-app-id>/fbfd025c84c478f85ded5f3a05c732ab/screenshots/image-1_752x470@1.png</image>
+        <image type="thumbnail" width="624" height="390">https://dl.flathub.org/media/<old-app-id>/fbfd025c84c478f85ded5f3a05c732ab/screenshots/image-1_624x390@1.png</image>
+        <image type="thumbnail" width="224" height="140">https://dl.flathub.org/media/<old-app-id>/fbfd025c84c478f85ded5f3a05c732ab/screenshots/image-1_224x140@1.png</image>
+      </screenshot>
+      <screenshot>
+        <caption>A translation drawn in place, over the original text</caption>
+        <image type="source" width="1280" height="800">https://dl.flathub.org/media/<old-app-id>/fbfd025c84c478f85ded5f3a05c732ab/screenshots/image-2_orig.png</image>
+        <image type="thumbnail" width="1248" height="780">https://dl.flathub.org/media/<old-app-id>/fbfd025c84c478f85ded5f3a05c732ab/screenshots/image-2_1248x780@1.png</image>
+        <image type="thumbnail" width="752" height="470">https://dl.flathub.org/media/<old-app-id>/fbfd025c84c478f85ded5f3a05c732ab/screenshots/image-2_752x470@1.png</image>
+        <image type="thumbnail" width="624" height="390">https://dl.flathub.org/media/<old-app-id>/fbfd025c84c478f85ded5f3a05c732ab/screenshots/image-2_624x390@1.png</image>
+        <image type="thumbnail" width="224" height="140">https://dl.flathub.org/media/<old-app-id>/fbfd025c84c478f85ded5f3a05c732ab/screenshots/image-2_224x140@1.png</image>
+      </screenshot>
+      <screenshot>
+        <caption>Song lyrics in a rhythm game, translated as they change</caption>
+        <image type="source" width="1280" height="800">https://dl.flathub.org/media/<old-app-id>/fbfd025c84c478f85ded5f3a05c732ab/screenshots/image-3_orig.png</image>
+        <image type="thumbnail" width="1248" height="780">https://dl.flathub.org/media/<old-app-id>/fbfd025c84c478f85ded5f3a05c732ab/screenshots/image-3_1248x780@1.png</image>
+        <image type="thumbnail" width="752" height="470">https://dl.flathub.org/media/<old-app-id>/fbfd025c84c478f85ded5f3a05c732ab/screenshots/image-3_752x470@1.png</image>
+        <image type="thumbnail" width="624" height="390">https://dl.flathub.org/media/<old-app-id>/fbfd025c84c478f85ded5f3a05c732ab/screenshots/image-3_624x390@1.png</image>
+        <image type="thumbnail" width="224" height="140">https://dl.flathub.org/media/<old-app-id>/fbfd025c84c478f85ded5f3a05c732ab/screenshots/image-3_224x140@1.png</image>
+      </screenshot>
+    </screenshots>
+    <keywords>
+      <keyword>translate</keyword>
+      <keyword>translator</keyword>
+      <keyword>OCR</keyword>
+      <keyword>Japanese</keyword>
+      <keyword>visual novel</keyword>
+    </keywords>
+    <branding>
+      <color type="primary" scheme_preference="light">#bfdbfe</color>
+      <color type="primary" scheme_preference="dark">#1e3a8a</color>
+    </branding>
+    <releases>
+      <release type="stable" version="0.1.0" timestamp="1791504000">
+        <description>
+          <p>First packaged build.</p>
+        </description>
+      </release>
+    </releases>
+    <content_rating type="oars-1.1"/>
+  </component>
+</components>

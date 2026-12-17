@@ -1,0 +1,1 @@
+mirror panel 128,112 1024x576: grey stddev 120

@@ -1,0 +1,1 @@
+2026-12-02T23:19:13.643564Z  INFO iced_layershell::x11: x11 focus handed back (activate) window="0x600002"

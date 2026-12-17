@@ -1,0 +1,9 @@
+INFO Windows: Microsoft Windows 11 Home build 26200
+PASS novel: the window opened and the game ran 24 s
+INFO novel: 148 log events, 81 texts shown, screens: title_card, dialogue, choice, backlog, 3 captures
+PASS novel: it logged texts it put on screen, with their reference English
+PASS novel: its log is stamped on QueryPerformanceCounter (the shared clock)
+PASS rhythm: the window opened and the game ran 24 s
+INFO rhythm: 290 log events, 126 texts shown, screens: song_select, play, 3 captures
+PASS rhythm: it logged texts it put on screen, with their reference English
+PASS rhythm: its log is stamped on QueryPerformanceCounter (the shared clock)

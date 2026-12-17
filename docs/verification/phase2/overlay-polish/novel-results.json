@@ -1,0 +1,92 @@
+{
+  "part": "novel",
+  "compositor": "sway",
+  "loadavg": "78.20 55.71 47.50 83/12392 2453545",
+  "pass": true,
+  "checks": [
+    {
+      "check": "game_window_found",
+      "pass": true
+    },
+    {
+      "check": "capture_started",
+      "pass": true
+    },
+    {
+      "check": "dark_status_contrast_at_least_4_5",
+      "pass": true
+    },
+    {
+      "check": "dark_bar_measured_at_least_4_5",
+      "pass": true
+    },
+    {
+      "check": "light_status_contrast_at_least_4_5",
+      "pass": true
+    },
+    {
+      "check": "light_bar_measured_at_least_4_5",
+      "pass": true
+    },
+    {
+      "check": "light_sky_raised_the_tint",
+      "pass": true
+    },
+    {
+      "check": "peek_status",
+      "pass": true
+    },
+    {
+      "check": "peek_hides_the_bar_text",
+      "pass": true
+    },
+    {
+      "check": "peek_released",
+      "pass": true
+    },
+    {
+      "check": "peek_brings_the_bar_back",
+      "pass": true
+    },
+    {
+      "check": "wheel_up_goes_back_one",
+      "pass": true
+    },
+    {
+      "check": "history_shows_an_earlier_translation",
+      "pass": true
+    },
+    {
+      "check": "history_bar_takes_the_pointer",
+      "pass": true
+    },
+    {
+      "check": "wheel_up_again_goes_back_two",
+      "pass": true
+    },
+    {
+      "check": "wheel_down_returns_to_live",
+      "pass": true
+    },
+    {
+      "check": "live_bar_is_click_through_again",
+      "pass": true
+    },
+    {
+      "check": "back_again_before_idle",
+      "pass": true
+    },
+    {
+      "check": "idle_returns_to_live",
+      "pass": true
+    },
+    {
+      "check": "history_logged",
+      "pass": true
+    },
+    {
+      "check": "overlay_never_got_a_key",
+      "pass": true
+    }
+  ]
+}

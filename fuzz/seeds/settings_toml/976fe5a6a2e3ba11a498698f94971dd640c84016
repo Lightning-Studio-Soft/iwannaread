@@ -1,0 +1,9 @@
+versionarget_langua = "Alt+Shift+A"
+
+[engine]
+kl = "sugoi-14b-ultra-q4km"
+
+[advanced]
+preset = "visual-novel"
+settle_ms = 150
+reduce_motion = true

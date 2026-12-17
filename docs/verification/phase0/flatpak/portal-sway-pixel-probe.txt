@@ -1,0 +1,4 @@
+pixel-probe flatpak-portal-frame: 217731 px of #FF00FF; size=1280x800
+pixel-probe flatpak-portal-frame-restored: 217731 px of #FF00FF; size=1280x800
+pixel-probe native-portal-frame: 217731 px of #FF00FF; size=1280x800
+pixel-probe native-portal-frame-restored: 217731 px of #FF00FF; size=1280x800

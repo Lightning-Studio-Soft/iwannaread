@@ -1,0 +1,92 @@
+[
+  {
+    "backend": "openai",
+    "model": "anthropic/claude-haiku-5.5",
+    "mode": "cold",
+    "requests": 300,
+    "ok": 300,
+    "errors": 0,
+    "blocked": 0,
+    "ttft_ms": {
+      "n": 300,
+      "p50": 632.955,
+      "p95": 870.26035,
+      "mean": 653.4461099999999,
+      "min": 415.809,
+      "max": 3520.196
+    },
+    "ttft_ms_steady": {
+      "n": 260,
+      "p50": 633.6855,
+      "p95": 874.9639999999997,
+      "mean": 656.096446153846,
+      "min": 415.809,
+      "max": 3520.196
+    },
+    "total_ms": {
+      "n": 300,
+      "p50": 955.4014999999999,
+      "p95": 1214.6585,
+      "mean": 968.8108066666665,
+      "min": 467.175,
+      "max": 3543.798
+    },
+    "ttfb_ms": {
+      "n": 300,
+      "p50": 631.5165,
+      "p95": 869.9735000000001,
+      "mean": 652.2750966666665,
+      "min": 414.426,
+      "max": 3520.177
+    },
+    "prompt_tokens_evaluated": null,
+    "prompt_tokens_cached": null,
+    "cache_read_tokens": null,
+    "first_error": null
+  },
+  {
+    "backend": "openai",
+    "model": "anthropic/claude-haiku-5.5",
+    "mode": "warm",
+    "requests": 300,
+    "ok": 300,
+    "errors": 0,
+    "blocked": 0,
+    "ttft_ms": {
+      "n": 300,
+      "p50": 641.9265,
+      "p95": 812.2413,
+      "mean": 635.5732966666661,
+      "min": 391.43,
+      "max": 1344.906
+    },
+    "ttft_ms_steady": {
+      "n": 260,
+      "p50": 641.672,
+      "p95": 805.7355499999999,
+      "mean": 634.9483269230764,
+      "min": 454.937,
+      "max": 1344.906
+    },
+    "total_ms": {
+      "n": 300,
+      "p50": 969.6320000000001,
+      "p95": 1205.1303,
+      "mean": 961.1058766666673,
+      "min": 567.103,
+      "max": 1751.965
+    },
+    "ttfb_ms": {
+      "n": 300,
+      "p50": 641.9110000000001,
+      "p95": 808.9299000000001,
+      "mean": 634.7527666666664,
+      "min": 390.306,
+      "max": 1344.348
+    },
+    "prompt_tokens_evaluated": null,
+    "prompt_tokens_cached": null,
+    "cache_read_tokens": null,
+    "first_error": null
+  }
+]

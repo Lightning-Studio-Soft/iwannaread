@@ -1,0 +1,10 @@
+# iwannaread probe | jq .gpu (crates/app/src/gpu.rs). IWR_GPU_PROBE: default = probe only where NVIDIA's driver is loaded;
+# always = probe anywhere; pretend-opaque = probe, then treat the answer as opaque only (tests of the OpenGL fallback).
+
+## nested KWin 6.7.5 on this machine (scripts/nested/session.sh start kwin 145 …), dev build
+IWR_GPU_PROBE=always: {"nvidia":false,"overlay_backend":"default","user_backend":null,"vulkan_adapter":"llvmpipe (LLVM 21.1.8, 256 bits) (llvmpipe)","vulkan_alpha_modes":["Opaque","PreMultiplied"]}
+IWR_GPU_PROBE=pretend-opaque: {"nvidia":false,"overlay_backend":"gl","user_backend":null,"vulkan_adapter":"llvmpipe (LLVM 21.1.8, 256 bits) (llvmpipe)","vulkan_alpha_modes":["Opaque"]}
+
+## Fedora 44 KDE VM, the Flatpak (flatpak run --env=IWR_GPU_PROBE=… --command=iwannaread <old-app-id> probe)
+IWR_GPU_PROBE=default: {"nvidia":false,"overlay_backend":"default","user_backend":null}
+IWR_GPU_PROBE=pretend-opaque: {"nvidia":false,"overlay_backend":"gl","user_backend":null,"vulkan_adapter":"llvmpipe (LLVM 22.1.8, 256 bits) (llvmpipe)","vulkan_alpha_modes":["Opaque"]}

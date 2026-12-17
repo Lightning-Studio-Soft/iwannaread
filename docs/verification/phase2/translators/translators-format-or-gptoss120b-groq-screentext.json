@@ -1,0 +1,36 @@
+{
+  "run": "translators-or-gptoss120b-groq-screentext",
+  "model": "openai/gpt-oss-120b",
+  "lines": 20,
+  "errors": 0,
+  "error_examples": [],
+  "speaker_echo_raw": 0,
+  "speaker_echo_left": 0,
+  "wrapping_quotes_raw": 0,
+  "multi_line": 0,
+  "meta_commentary": 1,
+  "japanese_left": 0,
+  "empty": 0,
+  "too_long": 9,
+  "examples": {
+    "speaker_echo_raw": [],
+    "speaker_echo_left": [],
+    "wrapping_quotes_raw": [],
+    "multi_line": [],
+    "meta_commentary": [
+      "scr-08"
+    ],
+    "japanese_left": [],
+    "empty": [],
+    "too_long": [
+      "scr-01",
+      "scr-02",
+      "scr-08",
+      "scr-09",
+      "scr-10",
+      "scr-11",
+      "scr-12",
+      "scr-13"
+    ]
+  }
+}

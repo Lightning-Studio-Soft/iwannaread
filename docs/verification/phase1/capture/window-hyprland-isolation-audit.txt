@@ -1,0 +1,13 @@
+pid 2200908 (dbus-daemon): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus 
+pid 2201224 (labwc): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-RSUh8L4B49,guid=1db59d8f70d23de1ceadc6a46ac857c7 
+pid 2201923 (bwrap): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-RSUh8L4B49,guid=1db59d8f70d23de1ceadc6a46ac857c7 
+pid 2201929 (.Hyprland-wrapp): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-RSUh8L4B49,guid=1db59d8f70d23de1ceadc6a46ac857c7 
+      2   ok   -> /tmp/claude-1000/iwr-rt182/wayland-0
+pid 2202045 (iwr-stimulus): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-RSUh8L4B49,guid=1db59d8f70d23de1ceadc6a46ac857c7 
+      1   ok   -> /tmp/claude-1000/iwr-rt182/wayland-1
+      1   ok   -> /tmp/dbus-RSUh8L4B49
+pid 2202501 (iwannaread): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-RSUh8L4B49,guid=1db59d8f70d23de1ceadc6a46ac857c7 
+      1   ok   -> /tmp/claude-1000/iwr-rt182/wayland-1
+      1   ok   -> /tmp/dbus-RSUh8L4B49
+pid 2202681 (bash): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-RSUh8L4B49,guid=1db59d8f70d23de1ceadc6a46ac857c7 
+audit: PASS (no connection to the live session bus, system bus or any other outside socket; no login session named)

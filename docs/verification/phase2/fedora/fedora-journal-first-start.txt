@@ -1,0 +1,174 @@
+Received disconnect from 10.0.2.2 port 53246:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 53246
+Received disconnect from 10.0.2.2 port 53252:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 53252
+No default firefox profile found
+Started app-<old-app-id>@486082c9a2ce41109bd6d4635196fefa.service - iwannaread - Screen Translator.
+Started app-flatpak-<old-app-id>-952629301.scope.
+iwannaread: downloading ppocrv6-tiny-det, ppocrv6-small-rec, opus-mt-ja-en (134.2 MB) into /home/tester/.var/app/<old-app-id>/data/iwannaread/models
+2026-10-10T01:56:04.448093Z  INFO iwannaread::overlay: control socket listening path=/run/user/1000/app/<old-app-id>/iwannaread.sock
+Received disconnect from 10.0.2.2 port 53266:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 53266
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+2026-10-10T01:56:04.635003Z  WARN wgpu_hal::gles::egl: Re-initializing Gles context due to Wayland window
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: egl: failed to create dri2 screen
+2026-10-10T01:56:04.957178Z  WARN layershellev: No blur protocol available - compositor may not support blur
+iwannaread: [ppocrv6-tiny-det 1/2] inference.onnx: 1.8 MB of 1.8 MB (100%)
+2026-10-10T01:56:05.326173Z  WARN layershellev: No blur protocol available - compositor may not support blur
+iwannaread: [ppocrv6-tiny-det 1/2] inference.onnx: verified and installed
+iwannaread: [ppocrv6-tiny-det 2/2] inference.yml: 0.0 MB of 0.0 MB (100%)
+iwannaread: [ppocrv6-tiny-det 2/2] inference.yml: verified and installed
+Received disconnect from 10.0.2.2 port 37298:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 37298
+iwannaread: [ppocrv6-small-rec 1/2] inference.onnx: 21.2 MB of 21.2 MB (100%)
+iwannaread: [ppocrv6-small-rec 1/2] inference.onnx: verified and installed
+iwannaread: [ppocrv6-small-rec 2/2] inference.yml: 0.2 MB of 0.2 MB (100%)
+iwannaread: [ppocrv6-small-rec 2/2] inference.yml: verified and installed
+iwannaread: [opus-mt-ja-en 1/5] config.json: 0.0 MB of 0.0 MB (100%)
+iwannaread: [opus-mt-ja-en 1/5] config.json: verified and installed
+iwannaread: [opus-mt-ja-en 2/5] vocab.json: 1.6 MB of 1.6 MB (100%)
+iwannaread: [opus-mt-ja-en 2/5] vocab.json: verified and installed
+iwannaread: [opus-mt-ja-en 3/5] source.spm: 0.8 MB of 0.8 MB (100%)
+iwannaread: [opus-mt-ja-en 3/5] source.spm: verified and installed
+Received disconnect from 10.0.2.2 port 37308:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 37308
+iwannaread: [opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: 23.3 MB of 50.7 MB (46%)
+iwannaread: [opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: 50.2 MB of 50.7 MB (98%)
+iwannaread: [opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: 50.7 MB of 50.7 MB (100%)
+iwannaread: [opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: verified and installed
+Received disconnect from 10.0.2.2 port 37314:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 37314
+iwannaread: [opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: 0.0 MB of 58.0 MB (0%)
+iwannaread: [opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: 36.3 MB of 58.0 MB (62%)
+Received disconnect from 10.0.2.2 port 37316:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 37316
+iwannaread: [opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: 58.0 MB of 58.0 MB (100%)
+iwannaread: [opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: verified and installed
+iwannaread: 3 model(s) installed in 7.4 s
+2026-10-10T01:56:11.921702Z  INFO iwannaread::shell: tray item registered
+2026-10-10T01:56:11.922312Z  INFO iwannaread::overlay: control socket listening path=/run/user/1000/app/<old-app-id>/iwannaread.sock
+qrc:/qt/qml/plasma/applet/org/kde/plasma/systemtray/BackgroundAppItem.qml:21: TypeError: Cannot read property 'name' of null
+qrc:/qt/qml/plasma/applet/org/kde/plasma/systemtray/BackgroundAppItem.qml:76: TypeError: Cannot read property 'name' of null
+qrc:/qt/qml/plasma/applet/org/kde/plasma/systemtray/BackgroundAppItem.qml:32: TypeError: Cannot read property 'icon' of null
+qrc:/qt/qml/plasma/applet/org/kde/plasma/systemtray/BackgroundAppItem.qml:20: TypeError: Cannot read property 'itemId' of null
+qrc:/qt/qml/plasma/applet/org/kde/plasma/systemtray/BackgroundAppItem.qml:22: TypeError: Cannot read property 'name' of null
+qrc:/qt/qml/plasma/applet/org/kde/plasma/systemtray/BackgroundAppItem.qml:23: TypeError: Cannot read property 'message' of null
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+2026-10-10T01:56:12.080767Z  WARN wgpu_hal::gles::egl: Re-initializing Gles context due to Wayland window
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: egl: failed to create dri2 screen
+Received disconnect from 10.0.2.2 port 37328:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 37328
+Received disconnect from 10.0.2.2 port 37330:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 37330
+Received disconnect from 10.0.2.2 port 45354:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 45354
+Received disconnect from 10.0.2.2 port 45360:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 45360
+Received disconnect from 10.0.2.2 port 45374:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 45374
+2026-10-10T01:56:17.226954Z  INFO iwannaread::run: switching capture card=Some("/dev/video20")
+Received disconnect from 10.0.2.2 port 45384:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 45384
+Received disconnect from 10.0.2.2 port 45392:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 45392
+Received disconnect from 10.0.2.2 port 45406:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 45406
+Received disconnect from 10.0.2.2 port 56076:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 56076
+Received disconnect from 10.0.2.2 port 56078:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 56078
+Received disconnect from 10.0.2.2 port 56084:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 56084
+2026-10-10T01:56:38.629477Z  INFO iwannaread::run: switching glossary id=Some("real-game") terms=73
+Received disconnect from 10.0.2.2 port 56096:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 56096
+Received disconnect from 10.0.2.2 port 56104:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 56104
+Received disconnect from 10.0.2.2 port 56108:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 56108
+Received disconnect from 10.0.2.2 port 56120:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 56120
+2026-10-10T01:56:44.936911Z  WARN layershellev: mouse hasn't entered.
+2026-10-10T01:56:44.937914Z  INFO iwannaread::shell: hotkeys provider="portal-global-shortcuts" reason=org.freedesktop.portal.GlobalShortcuts version 2 is available
+2026-10-10T01:56:44.938561Z  WARN zbus::proxy: Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/request/1_421/ashpd_1WSfIuOWTd”. Property change streams will not produce values.
+2026-10-10T01:56:44.938736Z  WARN zbus::proxy: Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/session/1_421/ashpd_a2YDRuS2hf”. Property change streams will not produce values.
+2026-10-10T01:56:44.946871Z  WARN zbus::proxy: Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/request/1_421/ashpd_CEgqEweeRL”. Property change streams will not produce values.
+Received disconnect from 10.0.2.2 port 46560:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 46560
+Received disconnect from 10.0.2.2 port 46568:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 46568
+Received disconnect from 10.0.2.2 port 46582:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 46582
+2026-10-10T01:56:49.024286Z  INFO iwannaread::shell: hotkey id=toggle-arrange how=Alt+Shift+A
+2026-10-10T01:56:49.024316Z  INFO iwannaread::shell: hotkey id=snapshot how=Alt+Shift+S
+2026-10-10T01:56:49.037322Z  INFO iwannaread::run: setup done capture=Card translator="openrouter"
+Received disconnect from 10.0.2.2 port 46598:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 46598
+Received disconnect from 10.0.2.2 port 46608:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 46608
+Received disconnect from 10.0.2.2 port 46618:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 46618
+Received disconnect from 10.0.2.2 port 46620:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 46620
+Received disconnect from 10.0.2.2 port 36660:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 36660
+Received disconnect from 10.0.2.2 port 36672:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 36672
+Received disconnect from 10.0.2.2 port 36680:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 36680
+Received disconnect from 10.0.2.2 port 36686:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 36686
+Received disconnect from 10.0.2.2 port 36700:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 36700

@@ -1,0 +1,1 @@
+shlibs:Depends=libc6 (>= 2.35), libgcc-s1 (>= 4.3), libpipewire-0.3-0 (>= 0.3.1), libstdc++6 (>= 10.2)

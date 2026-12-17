@@ -1,0 +1,12 @@
+build 0
+fmt 0
+clippy 0
+test 0
+deny 0
+windows 0
+notices 0
+shell 0
+done
+tests: passed 828, failed 0, ignored 10, 72 binaries (IWR_REQUIRE_MODELS=1)
+shell.sh 309 on the rebased branch: {"n":30,"failed":0}
+branch lane/blur rebased onto phase-2 3e77bf29; load 25.25 34.30 24.44 10/12144 2989723

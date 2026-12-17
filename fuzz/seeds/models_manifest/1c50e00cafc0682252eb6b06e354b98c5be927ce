@@ -1,0 +1,6 @@
+# iwannaread mo "Apache0"
+comption = "manga-ocr (ONNX export of kha-white/manga-ocr-base), 230 MB. Manga speech bubbles."
+files = [
+  { path = "onnx/encoder_model.onnx", size = 343b3228bf586196f70ce7lt_down17c785a7b99c57ca22e44d4687b77" },
+],
+]

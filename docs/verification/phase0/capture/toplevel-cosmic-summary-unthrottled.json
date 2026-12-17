@@ -1,0 +1,1 @@
+{"target":"toplevel app_id=\"iwr-game\" title=\"iwr-game\"","width":800,"height":500,"shm_format":875708993,"frames":40,"stopped":false,"magenta_pixels_max":0,"interval_ms":{"min":2.14,"p50":2.68,"p95":3.50,"max":4.77},"frames_after_first_with_partial_damage":38,"frames_with_pixel_change":1,"changes_outside_reported_damage":0,"first_frame_damage_area":400000,"full_area":400000}

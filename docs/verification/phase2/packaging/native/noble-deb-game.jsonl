@@ -1,0 +1,36 @@
+{"event":"screen","mono_ns":155251418767,"screen":"title_card"}
+{"complete":true,"en":"Chapter One","event":"text_shown","id":"card-00","kind":"title","mono_ns":155251418767,"rect":{"height":152.0,"width":1024.0,"x":128.0,"y":216.0},"speaker":null,"text":"第一章"}
+{"complete":true,"en":"The Lighthouse Keeper's Letter","event":"text_shown","id":"card-00-sub","kind":"title","mono_ns":155251418767,"rect":{"height":80.0,"width":1024.0,"x":128.0,"y":416.0},"speaker":null,"text":"灯台守の手紙"}
+{"event":"resized","height":800.3076782226562,"mono_ns":155299910267,"width":1280.3076171875}
+{"event":"text_hidden","id":"card-00","kind":"title","mono_ns":155299952966,"text":"第一章"}
+{"event":"text_hidden","id":"card-00-sub","kind":"title","mono_ns":155299952966,"text":"灯台守の手紙"}
+{"complete":true,"en":"Chapter One","event":"text_shown","id":"card-00","kind":"title","mono_ns":155299952966,"rect":{"height":152.10000610351562,"width":1024.199951171875,"x":128.0,"y":216.10000610351562},"speaker":null,"text":"第一章"}
+{"complete":true,"en":"The Lighthouse Keeper's Letter","event":"text_shown","id":"card-00-sub","kind":"title","mono_ns":155299952966,"rect":{"height":80.0,"width":1024.199951171875,"x":128.0,"y":416.20001220703125},"speaker":null,"text":"灯台守の手紙"}
+{"event":"resized","height":800.3076782226562,"mono_ns":155316041366,"width":1280.3076171875}
+{"event":"resized","height":691.3845825195312,"mono_ns":155316082863,"width":1181.5384521484375}
+{"event":"text_hidden","id":"card-00","kind":"title","mono_ns":155316092732,"text":"第一章"}
+{"event":"text_hidden","id":"card-00-sub","kind":"title","mono_ns":155316092732,"text":"灯台守の手紙"}
+{"complete":true,"en":"Chapter One","event":"text_shown","id":"card-00","kind":"title","mono_ns":155316092732,"rect":{"height":131.39999389648438,"width":945.2000122070312,"x":118.19999694824219,"y":186.6999969482422},"speaker":null,"text":"第一章"}
+{"complete":true,"en":"The Lighthouse Keeper's Letter","event":"text_shown","id":"card-00-sub","kind":"title","mono_ns":155316092732,"rect":{"height":69.0999984741211,"width":945.2000122070312,"x":118.19999694824219,"y":359.5},"speaker":null,"text":"灯台守の手紙"}
+{"event":"focus","focused":false,"mono_ns":155316176988}
+{"event":"focus","focused":true,"mono_ns":155316185554}
+{"event":"screen","mono_ns":172833659399,"screen":"dialogue"}
+{"event":"text_hidden","id":"card-00","kind":"title","mono_ns":172833659399,"text":"第一章"}
+{"event":"text_hidden","id":"card-00-sub","kind":"title","mono_ns":172833659399,"text":"灯台守の手紙"}
+{"complete":false,"en":"A ship's horn echoed long over the harbor town at dusk.","event":"text_shown","id":"line-01","kind":"dialogue","mono_ns":172833659399,"rect":{"height":127.9000015258789,"width":1016.0999755859375,"x":82.69999694824219,"y":484.0},"speaker":null,"text":"夕暮れの港町に、汽笛が長く響いた。"}
+{"complete":true,"en":"Auto","event":"text_shown","id":"quick-auto","kind":"ui","mono_ns":172833659399,"rect":{"height":31.100000381469727,"width":76.80000305175781,"x":632.0999755859375,"y":617.4000244140625},"speaker":null,"text":"Auto"}
+{"complete":true,"en":"Load","event":"text_shown","id":"quick-load","kind":"ui","mono_ns":172833659399,"rect":{"height":31.100000381469727,"width":76.80000305175781,"x":948.7999877929688,"y":617.4000244140625},"speaker":null,"text":"Load"}
+{"complete":true,"en":"Log","event":"text_shown","id":"quick-log","kind":"ui","mono_ns":172833659399,"rect":{"height":31.100000381469727,"width":76.80000305175781,"x":790.4000244140625,"y":617.4000244140625},"speaker":null,"text":"Log"}
+{"complete":true,"en":"Menu","event":"text_shown","id":"quick-menu","kind":"ui","mono_ns":172833659399,"rect":{"height":31.100000381469727,"width":76.80000305175781,"x":1027.9000244140625,"y":617.4000244140625},"speaker":null,"text":"Menu"}
+{"complete":true,"en":"Save","event":"text_shown","id":"quick-save","kind":"ui","mono_ns":172833659399,"rect":{"height":31.100000381469727,"width":76.80000305175781,"x":869.5999755859375,"y":617.4000244140625},"speaker":null,"text":"Save"}
+{"complete":true,"en":"Skip","event":"text_shown","id":"quick-skip","kind":"ui","mono_ns":172833659399,"rect":{"height":31.100000381469727,"width":76.80000305175781,"x":711.2999877929688,"y":617.4000244140625},"speaker":null,"text":"Skip"}
+{"complete":true,"en":"A ship's horn echoed long over the harbor town at dusk.","event":"text_complete","id":"line-01","kind":"dialogue","mono_ns":173400359749,"rect":{"height":127.9000015258789,"width":1016.0999755859375,"x":82.69999694824219,"y":484.0},"speaker":null,"text":"夕暮れの港町に、汽笛が長く響いた。"}
+{"event":"text_hidden","id":"line-01","kind":"dialogue","mono_ns":179516899424,"text":"夕暮れの港町に、汽笛が長く響いた。"}
+{"complete":false,"en":"\"Minato, you're late! The sun's about to set.\"","event":"text_shown","id":"line-02","kind":"dialogue","mono_ns":179516899424,"rect":{"height":127.9000015258789,"width":1016.0999755859375,"x":82.69999694824219,"y":484.0},"speaker":"灯","text":"「湊くん、遅いよ！ もう日が沈んじゃう」"}
+{"complete":true,"en":"Akari","event":"text_shown","id":"speaker-02","kind":"speaker","mono_ns":179516899424,"rect":{"height":38.0,"width":236.3000030517578,"x":70.9000015258789,"y":430.70001220703125},"speaker":null,"text":"灯"}
+{"complete":true,"en":"\"Minato, you're late! The sun's about to set.\"","event":"text_complete","id":"line-02","kind":"dialogue","mono_ns":180200185951,"rect":{"height":127.9000015258789,"width":1016.0999755859375,"x":82.69999694824219,"y":484.0},"speaker":"灯","text":"「湊くん、遅いよ！ もう日が沈んじゃう」"}
+{"event":"text_hidden","id":"line-02","kind":"dialogue","mono_ns":186200439341,"text":"「湊くん、遅いよ！ もう日が沈んじゃう」"}
+{"event":"text_hidden","id":"speaker-02","kind":"speaker","mono_ns":186200439341,"text":"灯"}
+{"complete":false,"en":"\"Sorry. A weird cat blocked my way at the top of the hill.\"","event":"text_shown","id":"line-03","kind":"dialogue","mono_ns":186200439341,"rect":{"height":127.9000015258789,"width":1016.0999755859375,"x":82.69999694824219,"y":484.0},"speaker":"湊","text":"「ごめん。坂の上で、変な猫に道をふさがれてさ」"}
+{"complete":true,"en":"Minato","event":"text_shown","id":"speaker-03","kind":"speaker","mono_ns":186200439341,"rect":{"height":38.0,"width":236.3000030517578,"x":70.9000015258789,"y":430.70001220703125},"speaker":null,"text":"湊"}
+{"complete":true,"en":"\"Sorry. A weird cat blocked my way at the top of the hill.\"","event":"text_complete","id":"line-03","kind":"dialogue","mono_ns":186984275976,"rect":{"height":127.9000015258789,"width":1016.0999755859375,"x":82.69999694824219,"y":484.0},"speaker":"湊","text":"「ごめん。坂の上で、変な猫に道をふさがれてさ」"}

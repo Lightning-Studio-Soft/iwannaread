@@ -1,0 +1,79 @@
+{
+  "tag": "08-image-search",
+  "compositor": "cosmic",
+  "pass": true,
+  "source": "image-search",
+  "content_origin": [
+    240.0,
+    136.0
+  ],
+  "known_position": null,
+  "matches_known_position": null,
+  "check": {
+    "image": "/home/user/dev/iwannaread/.claude/worktrees/agent-ad82da74eb950be64/.cache/sessions/geometry-cosmic-184/geo/08-image-search.png",
+    "rect": [
+      280,
+      476,
+      720,
+      120
+    ],
+    "ring_pixels": 3344,
+    "ring_magenta": 3344,
+    "yellow_pixels": 0,
+    "first_yellow": null,
+    "inside": [
+      26,
+      42,
+      108
+    ],
+    "inside_is_navy": true,
+    "outside": [
+      34,
+      110,
+      84
+    ],
+    "outside_ok": true,
+    "pass": true
+  },
+  "geometry": {
+    "chain_errors": [],
+    "extra": {},
+    "found": true,
+    "geometry": {
+      "decorated": null,
+      "fullscreen": false,
+      "global": [
+        240.0,
+        136.0,
+        800.0,
+        500.0
+      ],
+      "output": null,
+      "output_rect": null,
+      "rect": [
+        240.0,
+        136.0,
+        800.0,
+        500.0
+      ],
+      "source": "image-search"
+    },
+    "provider": "image-search",
+    "query": {
+      "app_id": null,
+      "frame_size": null,
+      "handle": null,
+      "pid": null,
+      "title": null
+    },
+    "query_ms": {
+      "max": 267.122,
+      "n": 3,
+      "p50": 261.721
+    },
+    "setup_ms": 1.636,
+    "x": 240.0,
+    "y": 136.0,
+    "window_frame": "window frame from iwr-capture ExtImageCopyCapture"
+  }
+}

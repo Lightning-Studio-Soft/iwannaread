@@ -1,0 +1,14 @@
+pid 2192341 (dbus-daemon): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus 
+pid 2192348 (Xvfb): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-ZZYMMZTD9e,guid=6a26f6ee61111fd90c1706b46ac8577f 
+pid 2192432 (bwrap): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-ZZYMMZTD9e,guid=6a26f6ee61111fd90c1706b46ac8577f 
+pid 2192434 (.cosmic-comp-wr): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-ZZYMMZTD9e,guid=6a26f6ee61111fd90c1706b46ac8577f 
+      1   ok   -> /tmp/dbus-ZZYMMZTD9e
+      1   ok   -> @/tmp/.X11-unix/X180
+pid 2192534 (iwr-stimulus): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-ZZYMMZTD9e,guid=6a26f6ee61111fd90c1706b46ac8577f 
+      1   ok   -> /tmp/claude-1000/iwr-rt180/wayland-1
+      1   ok   -> /tmp/dbus-ZZYMMZTD9e
+pid 2193329 (iwannaread): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-ZZYMMZTD9e,guid=6a26f6ee61111fd90c1706b46ac8577f 
+      1   ok   -> /tmp/claude-1000/iwr-rt180/wayland-1
+      1   ok   -> /tmp/dbus-ZZYMMZTD9e
+pid 2194218 (bash): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-ZZYMMZTD9e,guid=6a26f6ee61111fd90c1706b46ac8577f 
+audit: PASS (no connection to the live session bus, system bus or any other outside socket; no login session named)

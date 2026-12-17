@@ -1,0 +1,1 @@
+/nix/store/rd80zp80kf406k9bm1z62h8qx2p14phv-llama-cpp-b13007/bin/llama-server -m /home/user/dev/iwannaread-wt/local-ai-cpu/.cache/models/tencent__Hy-MT3-1.8B-GGUF/Hy-MT3-1.8B-Q4_K_M.gguf --alias Hy-MT3-1.8B-Q4_K_M --host 127.0.0.1 --port 41287 --device none -ngl 0 -t 4 -c 8192 -np 2 -fa auto --jinja --swa-full --ctx-checkpoints 0 

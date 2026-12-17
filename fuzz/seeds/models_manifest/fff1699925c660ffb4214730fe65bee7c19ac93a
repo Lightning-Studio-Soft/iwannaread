@@ -1,0 +1,21 @@
+ga[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]
+
+# --- OCR, default bundle (S2: about 36se = true
+default_download = true
+purpose = "ocr-detect"
+deext detector. With small rec: 50 ms p95 on the S2 4-core proxy."
+files = [
+ ha256 = "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8" },
+  { pa[[[[[[[[[[[[[[[[[[[[[[[[[]
+
+# --- OCR, default bundle (S2: about 36 MB, all Apache-2.0) ------------------
+
+[[model]]
+id = "ppocrv6-tiny-det"
+repo = "P"inference.yml", size = 96039, sha017 = "f757fa1c40e99edcf27e9cce879b93eb2a51fa46f5ef39095689b8c37dd75998" },
+]
+
+# --O -CR, optional ---------------------------------------------------------
+
+[[/meiki.txt.recognition.v0"
+[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[ #–#w;

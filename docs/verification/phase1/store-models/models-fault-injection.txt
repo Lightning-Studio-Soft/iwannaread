@@ -1,0 +1,227 @@
+# downloader fault injection against a local HTTP server
+# date: 2026-10-08T22:58:44-04:00  commit: c0f8a00
+# host: Linux 7.2.9 x86_64  loadavg: 8.92 8.25 9.65
+
+$ nix develop -c cargo test -p iwr-models --test fault_injection -- --nocapture --test-threads=1
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.09s
+     Running tests/fault_injection.rs (target/debug/deps/fault_injection-e529e520392f0616)
+
+running 18 tests
+test a_second_process_cannot_download_the_same_model ... 
+== the per-model lock refuses a concurrent download
+    error: m is already being downloaded by another process (lock /tmp/nix-shell.DKy1EE/.tmp52lSNm/m/0123456789abcdef0123456789abcdef01234567/.lock)
+ok
+test corrupted_byte_is_rejected_and_removed ... 
+== one corrupted byte: hash mismatch, file removed, error
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 200 body 200000/200000 bytes
+    event f.onnx: Request { endpoint: "http://127.0.0.1:33799", attempt: 1, range_from: None }
+    event f.onnx: Verifying
+    event f.onnx: Rejected { reason: "SHA-256 mismatch: expected d429f09dd06a27bc3648927a1fe7ea36c7cd4f3a3f2459b9fa575b43915ee8ec, got 196745ba3271ce9b8160260bcbedc93dcef92d5f4b12589deed2f0d5ceca1e6b; deleted the download" }
+    (6 byte-progress events, monotonic per request: true)
+    error: m/f.onnx: every download source failed:
+  - http://127.0.0.1:33799: SHA-256 mismatch: expected d429f09dd06a27bc3648927a1fe7ea36c7cd4f3a3f2459b9fa575b43915ee8ec, got 196745ba3271ce9b8160260bcbedc93dcef92d5f4b12589deed2f0d5ceca1e6b
+ok
+test corrupted_installed_file_is_downloaded_again ... 
+== an installed file was damaged on disk: verify, delete, re-download
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 200 body 70000/70000 bytes
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 200 body 70000/70000 bytes
+    event f.onnx: Restarted { reason: "installed file failed verification (HashMismatch { actual: \"862fdcd53b4619e1e1dc6794ec260de169cf8872f2c6bdc41e4d2ddbd4b228fd\" }); downloading again" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:41701", attempt: 1, range_from: None }
+    event f.onnx: Verifying
+    event f.onnx: Installed { path: "/tmp/nix-shell.DKy1EE/.tmpNa2mQl/m/0123456789abcdef0123456789abcdef01234567/f.onnx" }
+    (4 byte-progress events, monotonic per request: true)
+ok
+test corrupted_source_falls_back_to_a_good_mirror ... 
+== corrupt primary, good mirror
+    primary <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 200 body 150000/150000 bytes
+    mirror  <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 200 body 150000/150000 bytes
+    event f.onnx: Request { endpoint: "http://127.0.0.1:34685", attempt: 1, range_from: None }
+    event f.onnx: Verifying
+    event f.onnx: Rejected { reason: "SHA-256 mismatch: expected 6a75cb0715608fd3e6632a9808ac1cef8f9463c3fcc76848ab16be1a25083e36, got 86f22512bdaee2d7654eabc6558a0fb78a1994c7287e1eebe650bacfd6685072; deleted the download" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:35675", attempt: 1, range_from: None }
+    event f.onnx: Verifying
+    event f.onnx: Installed { path: "/tmp/nix-shell.DKy1EE/.tmpQyVCPz/m/0123456789abcdef0123456789abcdef01234567/f.onnx" }
+    (12 byte-progress events, monotonic per request: true)
+ok
+test dependencies_are_fetched_first ... 
+== requires: fetching a model fetches its dependency first
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/b.bin range=- -> 200 body 6000/6000 bytes
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/a.bin range=- -> 200 body 5000/5000 bytes
+ok
+test happy_path_installs_and_skips_verified_files ... 
+== happy path: two files, then a second fetch that downloads nothing
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/a.onnx range=- -> 200 body 300000/300000 bytes
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/sub/b.yml range=- -> 200 body 50000/50000 bytes
+    event a.onnx: Request { endpoint: "http://127.0.0.1:45715", attempt: 1, range_from: None }
+    event a.onnx: Verifying
+    event a.onnx: Installed { path: "/tmp/nix-shell.DKy1EE/.tmphEkvoY/m/0123456789abcdef0123456789abcdef01234567/a.onnx" }
+    event sub/b.yml: Request { endpoint: "http://127.0.0.1:45715", attempt: 1, range_from: None }
+    event sub/b.yml: Verifying
+    event sub/b.yml: Installed { path: "/tmp/nix-shell.DKy1EE/.tmphEkvoY/m/0123456789abcdef0123456789abcdef01234567/sub/b.yml" }
+    (10 byte-progress events, monotonic per request: true)
+    event a.onnx: AlreadyInstalled
+    event sub/b.yml: AlreadyInstalled
+    (0 byte-progress events, monotonic per request: true)
+    result: installed, verified, second fetch made 0 requests
+ok
+test not_found_moves_to_the_mirror_at_once ... 
+== 404 on the primary: no retries there, straight to the mirror
+    primary <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 404 body 11/11 bytes
+    mirror  <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 200 body 10000/10000 bytes
+    event f.onnx: Request { endpoint: "http://127.0.0.1:41709", attempt: 1, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:41709", error: "HTTP 404" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:34551", attempt: 1, range_from: None }
+    event f.onnx: Verifying
+    event f.onnx: Installed { path: "/tmp/nix-shell.DKy1EE/.tmpC4hmw7/m/0123456789abcdef0123456789abcdef01234567/f.onnx" }
+    (2 byte-progress events, monotonic per request: true)
+ok
+test offline_is_reported_as_offline ... 
+== offline: a refused port and an unresolvable host
+    event f.onnx: Request { endpoint: "http://127.0.0.1:41479", attempt: 1, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:41479", error: "could not connect: error sending request for url (http://127.0.0.1:41479/test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx): client error (Connect): tcp connect error: Connection refused (os error 111)" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:41479", attempt: 2, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:41479", error: "could not connect: error sending request for url (http://127.0.0.1:41479/test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx): client error (Connect): tcp connect error: Connection refused (os error 111)" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:41479", attempt: 3, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:41479", error: "could not connect: error sending request for url (http://127.0.0.1:41479/test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx): client error (Connect): tcp connect error: Connection refused (os error 111)" }
+    event f.onnx: Request { endpoint: "http://iwr-download-test.invalid", attempt: 1, range_from: None }
+    event f.onnx: Retry { endpoint: "http://iwr-download-test.invalid", error: "could not connect: error sending request for url (http://iwr-download-test.invalid/test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx): client error (Connect): dns error: error resolving DNS: failed to lookup address information: Name or service not known" }
+    event f.onnx: Request { endpoint: "http://iwr-download-test.invalid", attempt: 2, range_from: None }
+    event f.onnx: Retry { endpoint: "http://iwr-download-test.invalid", error: "could not connect: error sending request for url (http://iwr-download-test.invalid/test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx): client error (Connect): dns error: error resolving DNS: failed to lookup address information: Name or service not known" }
+    event f.onnx: Request { endpoint: "http://iwr-download-test.invalid", attempt: 3, range_from: None }
+    event f.onnx: Retry { endpoint: "http://iwr-download-test.invalid", error: "could not connect: error sending request for url (http://iwr-download-test.invalid/test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx): client error (Connect): dns error: error resolving DNS: failed to lookup address information: Name or service not known" }
+    (0 byte-progress events, monotonic per request: true)
+    error after 24.482463ms: m/f.onnx: could not connect to any download source; are you offline?
+  - http://127.0.0.1:41479: could not connect: error sending request for url (http://127.0.0.1:41479/test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx): client error (Connect): tcp connect error: Connection refused (os error 111)
+  - http://127.0.0.1:41479: could not connect: error sending request for url (http://127.0.0.1:41479/test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx): client error (Connect): tcp connect error: Connection refused (os error 111)
+  - http://127.0.0.1:41479: could not connect: error sending request for url (http://127.0.0.1:41479/test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx): client error (Connect): tcp connect error: Connection refused (os error 111)
+  - http://iwr-download-test.invalid: could not connect: error sending request for url (http://iwr-download-test.invalid/test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx): client error (Connect): dns error: error resolving DNS: failed to lookup address information: Name or service not known
+  - http://iwr-download-test.invalid: could not connect: error sending request for url (http://iwr-download-test.invalid/test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx): client error (Connect): dns error: error resolving DNS: failed to lookup address information: Name or service not known
+  - http://iwr-download-test.invalid: could not connect: error sending request for url (http://iwr-download-test.invalid/test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx): client error (Connect): dns error: error resolving DNS: failed to lookup address information: Name or service not known
+ok
+test partial_from_an_earlier_run_resumes ... 
+== a .partial left by a killed process resumes with Range
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.bin range=bytes=123456- -> 206 Content-Range: bytes 123456-499999/500000; body 376544/376544 bytes
+    event f.bin: Request { endpoint: "http://127.0.0.1:45279", attempt: 1, range_from: Some(123456) }
+    event f.bin: Verifying
+    event f.bin: Installed { path: "/tmp/nix-shell.DKy1EE/.tmpi1H9PJ/m/0123456789abcdef0123456789abcdef01234567/f.bin" }
+    (7 byte-progress events, monotonic per request: true)
+    result: fetched only the missing 376544 bytes
+ok
+test server_500_fails_over_to_mirror ... 
+== primary answers 500 every time: 3 attempts, then the mirror
+    primary <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 500 body 11/11 bytes
+    primary <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 500 body 11/11 bytes
+    primary <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 500 body 11/11 bytes
+    mirror  <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 200 body 80000/80000 bytes
+    event f.onnx: Request { endpoint: "http://127.0.0.1:41043", attempt: 1, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:41043", error: "HTTP 500" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:41043", attempt: 2, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:41043", error: "HTTP 500" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:41043", attempt: 3, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:41043", error: "HTTP 500" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:33791", attempt: 1, range_from: None }
+    event f.onnx: Verifying
+    event f.onnx: Installed { path: "/tmp/nix-shell.DKy1EE/.tmpmeyaLU/m/0123456789abcdef0123456789abcdef01234567/f.onnx" }
+    (4 byte-progress events, monotonic per request: true)
+ok
+test server_that_always_truncates_without_range_gives_up ... 
+== no Range support and every transfer is cut at the same point: bounded retries
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 200 body 50000/100000 bytes
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=bytes=50000- -> 200 body 50000/100000 bytes
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=bytes=50000- -> 200 body 50000/100000 bytes
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=bytes=50000- -> 200 body 50000/100000 bytes
+    event f.onnx: Request { endpoint: "http://127.0.0.1:35403", attempt: 1, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:35403", error: "transfer stopped at 50000 of 100000 bytes (error decoding response body: request or response body error: error reading a body from connection: end of file before message length reached)" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:35403", attempt: 2, range_from: Some(50000) }
+    event f.onnx: Restarted { reason: "server ignored Range (200 instead of 206); discarded 50000 bytes" }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:35403", error: "transfer stopped at 50000 of 100000 bytes (error decoding response body: request or response body error: error reading a body from connection: end of file before message length reached)" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:35403", attempt: 3, range_from: Some(50000) }
+    event f.onnx: Restarted { reason: "server ignored Range (200 instead of 206); discarded 50000 bytes" }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:35403", error: "transfer stopped at 50000 of 100000 bytes (error decoding response body: request or response body error: error reading a body from connection: end of file before message length reached)" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:35403", attempt: 4, range_from: Some(50000) }
+    event f.onnx: Restarted { reason: "server ignored Range (200 instead of 206); discarded 50000 bytes" }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:35403", error: "transfer stopped at 50000 of 100000 bytes (error decoding response body: request or response body error: error reading a body from connection: end of file before message length reached)" }
+    (12 byte-progress events, monotonic per request: true)
+    error: m/f.onnx: every download source failed:
+  - http://127.0.0.1:35403: transfer stopped at 50000 of 100000 bytes (error decoding response body: request or response body error: error reading a body from connection: end of file before message length reached)
+  - http://127.0.0.1:35403: transfer stopped at 50000 of 100000 bytes (error decoding response body: request or response body error: error reading a body from connection: end of file before message length reached)
+  - http://127.0.0.1:35403: transfer stopped at 50000 of 100000 bytes (error decoding response body: request or response body error: error reading a body from connection: end of file before message length reached)
+  - http://127.0.0.1:35403: transfer stopped at 50000 of 100000 bytes (error decoding response body: request or response body error: error reading a body from connection: end of file before message length reached)
+ok
+test server_without_range_support_restarts_cleanly ... 
+== server ignores Range (200 with the whole file) while a .partial exists
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=bytes=200000- -> 200 body 400000/400000 bytes
+    event f.onnx: Request { endpoint: "http://127.0.0.1:38101", attempt: 1, range_from: Some(200000) }
+    event f.onnx: Restarted { reason: "server ignored Range (200 instead of 206); discarded 200000 bytes" }
+    event f.onnx: Verifying
+    event f.onnx: Installed { path: "/tmp/nix-shell.DKy1EE/.tmp5D4FBT/m/0123456789abcdef0123456789abcdef01234567/f.onnx" }
+    (8 byte-progress events, monotonic per request: true)
+ok
+test server_without_range_support_survives_a_truncated_transfer ... 
+== no Range support and the first transfer is cut: start over, succeed
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 200 body 300000/400000 bytes
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=bytes=300000- -> 200 body 400000/400000 bytes
+    event f.onnx: Request { endpoint: "http://127.0.0.1:33755", attempt: 1, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:33755", error: "transfer stopped at 300000 of 400000 bytes (error decoding response body: request or response body error: error reading a body from connection: end of file before message length reached)" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:33755", attempt: 2, range_from: Some(300000) }
+    event f.onnx: Restarted { reason: "server ignored Range (200 instead of 206); discarded 300000 bytes" }
+    event f.onnx: Verifying
+    event f.onnx: Installed { path: "/tmp/nix-shell.DKy1EE/.tmpYA5DLB/m/0123456789abcdef0123456789abcdef01234567/f.onnx" }
+    (15 byte-progress events, monotonic per request: true)
+ok
+test transient_500_recovers_on_the_same_endpoint ... 
+== one 503, then success from the same endpoint
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 503 body 11/11 bytes
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 200 body 60000/60000 bytes
+    event f.onnx: Request { endpoint: "http://127.0.0.1:45837", attempt: 1, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:45837", error: "HTTP 503" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:45837", attempt: 2, range_from: None }
+    event f.onnx: Verifying
+    event f.onnx: Installed { path: "/tmp/nix-shell.DKy1EE/.tmpLMFKqU/m/0123456789abcdef0123456789abcdef01234567/f.onnx" }
+    (4 byte-progress events, monotonic per request: true)
+ok
+test truncated_response_resumes_with_range ... 
+== truncated response, then resume with Range on the same endpoint
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/big.onnx range=- -> 200 body 400000/1000000 bytes
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/big.onnx range=bytes=400000- -> 206 Content-Range: bytes 400000-999999/1000000; body 600000/600000 bytes
+    event big.onnx: Request { endpoint: "http://127.0.0.1:42977", attempt: 1, range_from: None }
+    event big.onnx: Retry { endpoint: "http://127.0.0.1:42977", error: "transfer stopped at 400000 of 1000000 bytes (error decoding response body: request or response body error: error reading a body from connection: end of file before message length reached)" }
+    event big.onnx: Request { endpoint: "http://127.0.0.1:42977", attempt: 2, range_from: Some(400000) }
+    event big.onnx: Verifying
+    event big.onnx: Installed { path: "/tmp/nix-shell.DKy1EE/.tmpja5nBA/m/0123456789abcdef0123456789abcdef01234567/big.onnx" }
+    (17 byte-progress events, monotonic per request: true)
+    result: resumed at byte 400000, hash verified
+ok
+test verify_reports_each_kind_of_damage ... 
+== verify: ok, wrong size, hash mismatch, missing, partial
+    [Ok, WrongSize { actual: 10 }, HashMismatch { actual: "9960766e6214e492ccc200dcfac7ac8cd3d52a376edf16810eebbb9aea4a1c3a" }, Missing, Partial { bytes: 1004 }]
+ok
+test wrong_content_range_starts_over ... 
+== 206 with a Content-Range that does not start where we asked
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=bytes=100000- -> 206 Content-Range: bytes 0-299999/300000; body 300000/300000 bytes
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 200 body 300000/300000 bytes
+    event f.onnx: Request { endpoint: "http://127.0.0.1:34197", attempt: 1, range_from: Some(100000) }
+    event f.onnx: Restarted { reason: "server answered Range bytes=100000- with Content-Range \"bytes 0-299999/300000\"" }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:34197", error: "unexpected Content-Range bytes 0-299999/300000" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:34197", attempt: 2, range_from: None }
+    event f.onnx: Verifying
+    event f.onnx: Installed { path: "/tmp/nix-shell.DKy1EE/.tmp8S3nGd/m/0123456789abcdef0123456789abcdef01234567/f.onnx" }
+    (7 byte-progress events, monotonic per request: true)
+ok
+test wrong_size_and_oversized_bodies_are_rejected ... 
+== Content-Length disagrees with the manifest; body longer than the manifest size
+    content-length <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 200 body 50016/50016 bytes
+    no-length      <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 200 body 50016/50016 bytes
+    event f.onnx: Request { endpoint: "http://127.0.0.1:36185", attempt: 1, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:36185", error: "server announced 50016 bytes, manifest says 50000" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:34523", attempt: 1, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:34523", error: "server sent more than the expected 50000 bytes" }
+    (6 byte-progress events, monotonic per request: true)
+    error: m/f.onnx: every download source failed:
+  - http://127.0.0.1:36185: server announced 50016 bytes, manifest says 50000
+  - http://127.0.0.1:34523: server sent more than the expected 50000 bytes
+ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+(exit 0)

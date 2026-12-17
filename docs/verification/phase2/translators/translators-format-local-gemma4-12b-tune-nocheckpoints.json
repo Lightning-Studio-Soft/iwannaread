@@ -1,0 +1,25 @@
+{
+  "run": "translators-local-gemma4-12b-tune-nocheckpoints",
+  "model": "gemma4-12b",
+  "lines": 30,
+  "errors": 0,
+  "error_examples": [],
+  "speaker_echo_raw": 0,
+  "speaker_echo_left": 0,
+  "wrapping_quotes_raw": 0,
+  "multi_line": 0,
+  "meta_commentary": 0,
+  "japanese_left": 0,
+  "empty": 0,
+  "too_long": 0,
+  "examples": {
+    "speaker_echo_raw": [],
+    "speaker_echo_left": [],
+    "wrapping_quotes_raw": [],
+    "multi_line": [],
+    "meta_commentary": [],
+    "japanese_left": [],
+    "empty": [],
+    "too_long": []
+  }
+}

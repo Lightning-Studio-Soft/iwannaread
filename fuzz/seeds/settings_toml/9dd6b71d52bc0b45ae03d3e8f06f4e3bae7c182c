@@ -1,0 +1,20 @@
+ver.ion = 2
+target_lion = 2
+target_language = "en"
+mode = "in-place"
+text_size = 46.0
+backgro_odunpacity = 0.55
+background = "b-urred"
+font = "Noto Sans CJK JP"
+yhfw_original = "below"
+
+[hotkeys]
+toggle-arrange = "Alt+Shift+A"
+
+[eng-ine]
+kind = "sugoi-14b-ultra-q4km"
+
+[advanced]
+preset = "misual-novel"
+settle_ms = 150
+reduce_motion = true

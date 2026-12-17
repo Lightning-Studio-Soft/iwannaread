@@ -1,0 +1,53 @@
+{"generation":0,"t_ns":142590601446218,"stage":"frame_captured","frame":0}
+{"generation":1,"t_ns":142590751500853,"stage":"gate_settled","frame":0}
+{"generation":1,"t_ns":142590827460614,"stage":"ocr_done","text":"葵\n雨がやっと止んだね。川沿いを歩いて帰ろうか？"}
+{"generation":1,"t_ns":142590946811644,"stage":"translation_first_token"}
+{"generation":1,"t_ns":142591094543574,"stage":"translation_done","text":"It's finally stopped raining. Shall we walk along the river?"}
+{"generation":1,"t_ns":142591183281259,"stage":"frame_captured","frame":1}
+{"generation":1,"t_ns":142591258119571,"stage":"overlay_presented"}
+{"generation":1,"t_ns":142591264886299,"stage":"frame_captured","frame":2}
+{"generation":1,"t_ns":142591281217662,"stage":"frame_captured","frame":3}
+{"generation":1,"t_ns":142592281229181,"stage":"frame_captured","frame":4}
+{"generation":1,"t_ns":142593255889343,"stage":"frame_captured","frame":5}
+{"generation":1,"t_ns":142593321968023,"stage":"frame_captured","frame":6}
+{"generation":1,"t_ns":142593371491768,"stage":"frame_captured","frame":7}
+{"generation":1,"t_ns":142593859701769,"stage":"frame_captured","frame":8}
+{"generation":1,"t_ns":142593876831031,"stage":"frame_captured","frame":9}
+{"generation":1,"t_ns":142593891813149,"stage":"frame_captured","frame":10}
+{"generation":2,"t_ns":142594009757506,"stage":"gate_settled","frame":10}
+{"generation":2,"t_ns":142594043200680,"stage":"ocr_done","text":"葵 It's finally stopped raining. Shall we walk along the river?"}
+{"generation":2,"t_ns":142594058541501,"stage":"frame_captured","frame":11}
+{"generation":3,"t_ns":142594208596557,"stage":"gate_settled","frame":11}
+{"generation":3,"t_ns":142594245538747,"stage":"ocr_done","text":"葵 It's finally stopped raining. Shall we walk along the river?"}
+{"generation":3,"t_ns":142594259523681,"stage":"frame_captured","frame":12}
+{"generation":3,"t_ns":142595259041852,"stage":"frame_captured","frame":13}
+{"generation":3,"t_ns":142596262986503,"stage":"frame_captured","frame":14}
+{"generation":3,"t_ns":142597266570175,"stage":"frame_captured","frame":15}
+{"generation":3,"t_ns":142598223440153,"stage":"frame_captured","frame":16}
+{"generation":3,"t_ns":142598256942809,"stage":"frame_captured","frame":17}
+{"generation":3,"t_ns":142598273566371,"stage":"frame_captured","frame":18}
+{"generation":4,"t_ns":142598373621667,"stage":"gate_settled","frame":18}
+{"generation":4,"t_ns":142598407945516,"stage":"ocr_done","text":"葵\n雨がやっと止んだね。川沿いを歩いて帰ろうか？"}
+{"generation":4,"t_ns":142598420964684,"stage":"translation_first_token"}
+{"generation":4,"t_ns":142598425561433,"stage":"frame_captured","frame":19}
+{"generation":4,"t_ns":142598429990728,"stage":"overlay_presented"}
+{"generation":4,"t_ns":142598441963199,"stage":"frame_captured","frame":20}
+{"generation":4,"t_ns":142598462438741,"stage":"frame_captured","frame":21}
+{"generation":4,"t_ns":142598475825170,"stage":"frame_captured","frame":22}
+{"generation":4,"t_ns":142598493025396,"stage":"frame_captured","frame":23}
+{"generation":4,"t_ns":142598513306693,"stage":"frame_captured","frame":24}
+{"generation":4,"t_ns":142598526199845,"stage":"frame_captured","frame":25}
+{"generation":4,"t_ns":142598543406183,"stage":"frame_captured","frame":26}
+{"generation":4,"t_ns":142598561888699,"stage":"frame_captured","frame":27}
+{"generation":4,"t_ns":142598563313437,"stage":"translation_done","text":"It's finally stopped raining. Shall we walk along the river?"}
+{"generation":4,"t_ns":142598575166904,"stage":"frame_captured","frame":28}
+{"generation":4,"t_ns":142599575520246,"stage":"frame_captured","frame":29}
+{"generation":4,"t_ns":142600281559067,"stage":"frame_captured","frame":30}
+{"generation":4,"t_ns":142601281865090,"stage":"frame_captured","frame":31}
+{"generation":4,"t_ns":142601755576231,"stage":"frame_captured","frame":32}
+{"generation":4,"t_ns":142601770437762,"stage":"frame_captured","frame":33}
+{"generation":4,"t_ns":142601820599837,"stage":"frame_captured","frame":34}
+{"generation":4,"t_ns":142601887541949,"stage":"frame_captured","frame":35}
+{"generation":4,"t_ns":142602357590567,"stage":"frame_captured","frame":36}
+{"generation":4,"t_ns":142602373004136,"stage":"frame_captured","frame":37}
+{"generation":4,"t_ns":142602406022791,"stage":"frame_captured","frame":38}

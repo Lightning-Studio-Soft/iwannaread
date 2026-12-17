@@ -1,0 +1,76 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.09s
+     Running tests/fault_injection.rs (target/debug/deps/fault_injection-39d1203d2e286039)
+
+running 3 tests
+test rate_limit_that_does_not_end_gives_up_without_spinning ... 
+== 429 forever: Retry-After 3600 gives up at once; Retry-After 0 is floored; a bounded number of tries
+    long <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 429 body 11/11 bytes
+    zero <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 429 body 11/11 bytes
+    zero <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 429 body 11/11 bytes
+    zero <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 429 body 11/11 bytes
+    zero <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 429 body 11/11 bytes
+    event f.onnx: Request { endpoint: "http://127.0.0.1:35203", attempt: 1, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:35203", error: "HTTP 429" }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:35203", error: "HTTP 429, asked to wait 3600 s, longer than the download waits" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:42993", attempt: 1, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:42993", error: "HTTP 429" }
+    event f.onnx: Waiting { endpoint: "http://127.0.0.1:42993", delay: 50ms, rate_limited: true, retry_after: Some(0ns) }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:42993", attempt: 2, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:42993", error: "HTTP 429" }
+    event f.onnx: Waiting { endpoint: "http://127.0.0.1:42993", delay: 50ms, rate_limited: true, retry_after: Some(0ns) }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:42993", attempt: 3, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:42993", error: "HTTP 429" }
+    event f.onnx: Waiting { endpoint: "http://127.0.0.1:42993", delay: 50ms, rate_limited: true, retry_after: Some(0ns) }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:42993", attempt: 4, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:42993", error: "HTTP 429" }
+    (0 byte-progress events, monotonic per request: true)
+    error after 159.06816ms: m/f.onnx: every download source failed:
+  - http://127.0.0.1:35203: HTTP 429
+  - http://127.0.0.1:35203: HTTP 429, asked to wait 3600 s, longer than the download waits
+  - http://127.0.0.1:42993: HTTP 429
+  - http://127.0.0.1:42993: HTTP 429
+  - http://127.0.0.1:42993: HTTP 429
+  - http://127.0.0.1:42993: HTTP 429
+    gaps between requests to `zero`: [51.713907ms, 52.432896ms, 51.449972ms]
+ok
+test rate_limit_with_retry_after_waits_as_asked_then_succeeds ... 
+== 429 with Retry-After: 1, then success: one announced 1 s wait, then the file
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 429 body 11/11 bytes
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 200 body 40000/40000 bytes
+    event f.onnx: Request { endpoint: "http://127.0.0.1:32961", attempt: 1, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:32961", error: "HTTP 429" }
+    event f.onnx: Waiting { endpoint: "http://127.0.0.1:32961", delay: 1s, rate_limited: true, retry_after: Some(1s) }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:32961", attempt: 2, range_from: None }
+    event f.onnx: Verifying
+    event f.onnx: Installed { path: "/home/user/dev/iwannaread-wt/release-qa2/.cache/tmp/nix-shell.MNU7hx/.tmpXtQR7F/m/0123456789abcdef0123456789abcdef01234567/f.onnx" }
+    (3 byte-progress events, monotonic per request: true)
+    gaps between requests: [1.00253734s]
+ok
+test rate_limit_without_retry_after_backs_off_exponentially_then_succeeds ... 
+== 429 four times without Retry-After, then success: more tries than for a 500, growing waits
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 429 body 11/11 bytes
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 429 body 11/11 bytes
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 429 body 11/11 bytes
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 429 body 11/11 bytes
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 200 body 40000/40000 bytes
+    event f.onnx: Request { endpoint: "http://127.0.0.1:35033", attempt: 1, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:35033", error: "HTTP 429" }
+    event f.onnx: Waiting { endpoint: "http://127.0.0.1:35033", delay: 41.430936ms, rate_limited: true, retry_after: None }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:35033", attempt: 2, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:35033", error: "HTTP 429" }
+    event f.onnx: Waiting { endpoint: "http://127.0.0.1:35033", delay: 84.635209ms, rate_limited: true, retry_after: None }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:35033", attempt: 3, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:35033", error: "HTTP 429" }
+    event f.onnx: Waiting { endpoint: "http://127.0.0.1:35033", delay: 178.732791ms, rate_limited: true, retry_after: None }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:35033", attempt: 4, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:35033", error: "HTTP 429" }
+    event f.onnx: Waiting { endpoint: "http://127.0.0.1:35033", delay: 379.399197ms, rate_limited: true, retry_after: None }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:35033", attempt: 5, range_from: None }
+    event f.onnx: Verifying
+    event f.onnx: Installed { path: "/home/user/dev/iwannaread-wt/release-qa2/.cache/tmp/nix-shell.MNU7hx/.tmpim8KpH/m/0123456789abcdef0123456789abcdef01234567/f.onnx" }
+    (3 byte-progress events, monotonic per request: true)
+    gaps between requests: [44.675337ms, 87.557328ms, 180.623977ms, 382.08418ms]
+ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 18 filtered out; finished in 1.88s
+

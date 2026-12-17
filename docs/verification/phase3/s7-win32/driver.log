@@ -1,0 +1,100 @@
+11:59:09.187 session 1, idle 170968 ms, foreground before: (a window that is not the test's)
+11:59:09.420 INFO Windows: Microsoft Windows 11 Home 10.0.26200 build 26200; GPUs: Meta Virtual Monitor; AMD Radeon(TM) Graphics; NVIDIA GeForce RTX 4080 SUPER
+11:59:09.447 INFO monitor 0: \\.\DISPLAY2 rect [3840,0,2560,1440] dpi 96 primary False
+11:59:09.449 INFO monitor 1: \\.\DISPLAY1 rect [0,0,3840,2160] dpi 168 primary True
+11:59:09.454 INFO main suite on monitor 1 (\\.\DISPLAY1, 168 DPI); second monitor 0
+11:59:09.746 ok: game GAME window
+11:59:10.895 ok: the game covers the test monitor
+11:59:10.913 PASS the game is the foreground window (after a click on it if it could not take it)
+11:59:13.369 ok: overlay status
+11:59:14.450 INFO GPU: {"backend":"Dx12","adapter":"NVIDIA GeForce RTX 4080 SUPER","device_type":"DiscreteGpu","driver":"","swapchain":"DxgiFromVisual","format":"Bgra8UnormSrgb","alpha_mode":"PreMultiplied","present_mode":"Fifo","offered_alpha_modes":"[Auto, Inherit, Opaque, PostMultiplied, PreMultiplied]","power":"none"}; init 1706.2 ms; SetLayeredWindowAttributes ok True
+11:59:14.457 PASS wgpu runs on DX12 with a DirectComposition swap chain (DxgiFromVisual) and premultiplied alpha
+11:59:14.463 PASS overlay extended styles: NOACTIVATE TOOLWINDOW TOPMOST NOREDIRECTIONBITMAP, plus LAYERED TRANSPARENT for click-through
+11:59:14.470 PASS overlay style is WS_POPUP|WS_VISIBLE|WS_CLIPSIBLINGS (0x94000000)
+11:59:14.475 PASS SetLayeredWindowAttributes(255, LWA_ALPHA) succeeds on the no-redirection-bitmap window
+11:59:14.483 PASS the overlay covers its monitor (one surface per output)
+11:59:14.492 PASS the overlay runs Per-Monitor V2 DPI aware (thread awareness 2)
+11:59:14.503 PASS iced lays the panel out at the monitor's DPI (168): height round(170 x scale)
+11:59:14.556 PASS iced rendered a frame the size of the monitor, without errors
+11:59:14.563 INFO first render: {"why":"start","ms":324.08,"size":[3840,2160],"scale":1.75}
+11:59:14.570 PASS the Reading-mode input window covers only the grip and has no redirection bitmap
+11:59:14.584 PASS starting the overlay did not move the foreground, activation or focus
+11:59:14.679 screen capture 01-reading
+11:59:14.730 screen capture 02-block
+11:59:14.846 INFO DWM-composed pixels (affinity none): transparent [40,120,200], panel background [24,54,92] (linear-light blend [24,54,92], sRGB-space blend [23,52,87]), grip [234,138,20], block background [244,246,243] (linear [244,247,242], sRGB-space [234,236,232])
+11:59:14.854 PASS per-pixel alpha: where iced drew nothing (alpha 0) the game shows exactly (40,120,200)
+11:59:14.861 PASS per-pixel alpha: the opaque grip is exactly its colour (234,138,20 +-1)
+11:59:14.867 PASS per-pixel alpha: the panel background (alpha 180) is the premultiplied blend over the game (+-3)
+11:59:14.875 PASS per-pixel alpha: the in-place block (alpha 235) is the premultiplied blend over the game (+-3)
+11:59:14.881 INFO blend model that matches: panel linear-light (sRGB view)
+11:59:14.964 PASS SetWindowDisplayAffinity(WDA_EXCLUDEFROMCAPTURE) succeeds on the DirectComposition window and reads back 0x11
+11:59:14.972 PASS the input window takes the same affinity (0x11)
+11:59:15.045 INFO GDI capture with exclusion: panel bg 40,120,200 / CAPTUREBLT 40,120,200; grip 40,120,200; block 40,120,200
+11:59:15.051 PASS with WDA_EXCLUDEFROMCAPTURE a GDI capture (BitBlt, with and without CAPTUREBLT) shows only the game at the panel, the grip and the block
+11:59:15.141 screen capture 03-excluded
+11:59:15.252 PASS with affinity back to none the capture shows the panel again
+11:59:16.426 click reading/panel-body (1920,1913): expected game, got game, WindowFromPoint=GAME
+11:59:17.591 click reading/transparent (1920,1251): expected game, got game, WindowFromPoint=GAME
+11:59:18.754 click reading/block (950,407): expected game, got game, WindowFromPoint=GAME
+11:59:19.927 click reading/grip (740,1734): expected overlay, got overlay, WindowFromPoint=iwannaread-overlay-input
+11:59:19.938 PASS Reading mode: a click on the panel-body reaches the game
+11:59:19.944 PASS Reading mode: a click on the transparent reaches the game
+11:59:19.951 PASS Reading mode: a click on the block reaches the game
+11:59:19.958 PASS Reading mode: a click on the grip reaches the overlay
+11:59:19.964 PASS Reading mode: WindowFromPoint is the game at the panel body and the input window at the grip
+11:59:20.054 PASS Arrange mode: the input window covers the panel
+11:59:20.157 screen capture 04-arrange
+11:59:20.184 INFO Arrange mode, the input window without a redirection bitmap over the panel: panel background [24,54,92] (Reading mode: [24,54,92])
+11:59:20.191 PASS Arrange mode: the input window (no redirection bitmap, no content) is invisible: the panel background is unchanged
+11:59:20.302 INFO the same with S6's layered alpha-1/255 input window: panel background [24,54,92]
+11:59:21.582 click arrange/panel-body (1920,1913): expected overlay, got overlay, WindowFromPoint=iwannaread-overlay-input
+11:59:22.749 click arrange/transparent (1920,1251): expected game, got game, WindowFromPoint=GAME
+11:59:23.910 click arrange/block (950,407): expected game, got game, WindowFromPoint=GAME
+11:59:23.914 PASS Arrange mode: a click on the panel-body reaches the overlay
+11:59:23.922 PASS Arrange mode: a click on the transparent reaches the game
+11:59:23.928 PASS Arrange mode: a click on the block reaches the game
+11:59:25.821 PASS Arrange mode: a drag moved the panel 200 logical px up, redrawn by iced as it moved
+11:59:26.003 screen capture 05-arrange-dragged
+11:59:33.790 PASS a re-show in Arrange mode brings back the panel-sized input window
+11:59:33.881 PASS the game stayed the foreground window after each of 19 toggles, hides and shows
+11:59:33.889 PASS hide removes the overlay from the screen (the game shows at the grip, 3 of 3)
+11:59:33.896 PASS show brings it back without a redraw (the grip is drawn again, 3 of 3)
+11:59:35.081 click toggles/grip-after-reshow (740,1734): expected overlay, got overlay, WindowFromPoint=iwannaread-overlay-input
+11:59:36.264 click toggles/panel-body-after-reshow (1920,1913): expected game, got game, WindowFromPoint=GAME
+11:59:36.290 PASS after the re-shows Reading mode still takes the grip and lets the panel body through
+11:59:37.991 PASS keys typed with the pointer over the overlay reach the game
+11:59:38.023 PASS the game never lost foreground, activation or focus during the toggles, re-shows, clicks and keys
+11:59:38.189 INFO overlay counters: Counts { lbutton: 4, mouseactivate: 4, activate: 0, ncactivate: 0, setfocus: 0, keydown: 0, drag_moves: 7, renders: 25, render_errors: 0, dpichanged: 0, hides: 4, shows: 4, mode_changes: 16 }
+11:59:38.198 PASS the overlay was never activated, focused or sent a key (activate, setfocus, keydown = 0)
+11:59:38.209 PASS WM_MOUSEACTIVATE was answered MA_NOACTIVATE on the overlay's clicks
+11:59:38.263 PASS every game click and key logged GetForegroundWindow() == the game
+11:59:38.490 ok: game GAME-M1 window
+11:59:38.568 ok: GAME-M1 covers the second monitor
+11:59:41.572 INFO after ctl monitor 0: window [3840,0,2560,1440], dpi 96, GetDpiForWindow 96, panel [4420,1154,1400,170], render {"why":"monitor","ms":4.43,"size":[2560,1440],"scale":1}, WM_DPICHANGED: 96 applied after SetWindowPos
+11:59:41.582 PASS ctl monitor 0 moves the same HWND to \\.\DISPLAY2
+11:59:41.595 PASS moving to the 96 DPI monitor sends WM_DPICHANGED with that DPI, and the overlay applies it
+11:59:41.606 PASS iced re-lays out at 96 DPI (panel height round(170 x scale)) into a swap chain resized to the monitor
+11:59:41.684 screen capture 06-second-monitor
+11:59:41.763 INFO second monitor pixels: transparent 40,120,200, panel bg 24,54,92, grip 234,138,20
+11:59:41.774 PASS second monitor: per-pixel alpha holds (game exact through alpha 0, grip exact, panel blend +-3)
+11:59:42.943 click second-monitor/panel-body (5120,1282): expected game, got game, WindowFromPoint=GAME-M1
+11:59:44.109 click second-monitor/grip (4446,1180): expected overlay, got overlay, WindowFromPoint=iwannaread-overlay-input
+11:59:44.118 PASS second monitor, Reading mode: a click on the panel-body reaches the game
+11:59:44.124 PASS second monitor, Reading mode: a click on the grip reaches the overlay
+11:59:44.136 PASS second monitor: the game there kept the foreground
+11:59:45.310 PASS ctl monitor \\.\DISPLAY1 (by device name) moves it back: WM_DPICHANGED 168 applied, iced redrawn at the first monitor's size
+11:59:46.268 screen capture 07-back-on-first
+11:59:46.297 PASS back on the first monitor the panel is drawn as before (grip exact)
+11:59:48.110 ok: the novel window
+11:59:48.292 ok: the novel covers the test monitor
+11:59:52.819 INFO novel: WindowFromPoint at the panel body: GAME-novel; novel clicks logged 0 -> 1; overlay clicks 5 (was 5)
+11:59:52.826 PASS a Reading-mode click on the panel body reaches the novel mini game below (its log has the click; the overlay has none)
+11:59:52.844 PASS the novel stayed the foreground window
+11:59:55.066 screen capture 08-over-novel
+11:59:56.228 PASS finally excluded from capture again (reads 0x11; a capture at the grip shows the game)
+11:59:56.341 PASS over the whole run the overlay was never activated, focused or sent a key
+11:59:56.348 PASS no render errors over the whole run
+11:59:56.378 INFO final counters: Counts { lbutton: 5, mouseactivate: 5, activate: 0, ncactivate: 0, setfocus: 0, keydown: 0, drag_moves: 7, renders: 27, render_errors: 0, dpichanged: 2, hides: 4, shows: 4, mode_changes: 16 }
+11:59:58.486 PASS after the overlay quits the game is the foreground window
+11:59:58.493 PASS the overlay process exited after quit
+11:59:58.495 finish: done

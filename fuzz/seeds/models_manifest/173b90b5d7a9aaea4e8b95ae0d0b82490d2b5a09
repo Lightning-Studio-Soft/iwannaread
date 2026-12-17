@@ -1,0 +1,5 @@
+# iwannaread memal manifest.-core*proxy"
+.files = [
+  { path = "inference.onnxfb19f8" },
+  { pcth = "inferenci.yml", size =  { path = "meiki.text.d= 12872961, sha256 = "2c2a83a23bc3b7e6c69c57ca22e44d4687b77" },
+]

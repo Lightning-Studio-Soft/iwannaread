@@ -1,0 +1,32 @@
+# xdg-desktop-portal-wlr log, run 7, second session: the compositor drops xdpw's Wayland connection right after the stream starts; the client then sees 'target not found'.
+2026/10/08 18:31:52 [INFO] - dbus: session_handle: /org/freedesktop/portal/desktop/session/1_19/iwrs
+2026/10/08 18:31:52 [INFO] - dbus: app_id: dev.iwannaread.FlatpakProbe
+2026/10/08 18:31:52 [INFO] - dbus: parent_window: 
+2026/10/08 18:31:52 [DEBUG] - dbus: start: found matching session /org/freedesktop/portal/desktop/session/1_19/iwrs
+2026/10/08 18:31:52 [DEBUG] - ext: buffer constraints changed
+2026/10/08 18:31:52 [INFO] - wlroots: num_modififiers 9
+2026/10/08 18:31:52 [INFO] - wlroots: num_modififiers 9
+2026/10/08 18:31:52 [INFO] - pipewire: stream state changed to "connecting"
+2026/10/08 18:31:52 [INFO] - pipewire: node id is -1
+2026/10/08 18:31:52 [INFO] - pipewire: stream state changed to "paused"
+2026/10/08 18:31:52 [INFO] - pipewire: node id is 42
+2026/10/08 18:31:52 [DEBUG] - dbus: start: returning node 42
+2026/10/08 18:31:52 [DEBUG] - pipewire: Format negotiated:
+2026/10/08 18:31:52 [DEBUG] - pipewire: buffer_type: 0 (4)
+2026/10/08 18:31:52 [DEBUG] - pipewire: format: 7
+2026/10/08 18:31:52 [DEBUG] - pipewire: modifier: 0
+2026/10/08 18:31:52 [DEBUG] - pipewire: size: (1280, 800)
+2026/10/08 18:31:52 [DEBUG] - pipewire: max_framerate: (0 / 0)
+2026/10/08 18:31:52 [DEBUG] - pipewire: add buffer event handle
+2026/10/08 18:31:52 [DEBUG] - pipewire: add buffer event handle
+2026/10/08 18:31:52 [INFO] - pipewire: stream state changed to "streaming"
+2026/10/08 18:31:52 [INFO] - pipewire: node id is 42
+2026/10/08 18:31:52 [INFO] - pipewire: stream state changed to "paused"
+2026/10/08 18:31:52 [INFO] - pipewire: node id is 42
+2026/10/08 18:31:52 [INFO] - pipewire: stream state changed to "streaming"
+2026/10/08 18:31:52 [INFO] - pipewire: node id is 42
+2026/10/08 18:31:52 [INFO] - event-loop: disconnected from wayland
+2026/10/08 18:31:52 [DEBUG] - config: destroying config
+2026/10/08 18:31:53 [DEBUG] - config: outputname:  HEADLESS-1
+2026/10/08 18:31:53 [DEBUG] - config: max_fps:  0.000000
+2026/10/08 18:31:53 [DEBUG] - config: exec_before:  (null)

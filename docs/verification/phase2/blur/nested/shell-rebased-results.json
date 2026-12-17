@@ -1,0 +1,125 @@
+{
+  "compositor": "sway",
+  "checks": [
+    {
+      "check": "waybar_tray_host_running",
+      "pass": true
+    },
+    {
+      "check": "tray_item_registered",
+      "pass": true
+    },
+    {
+      "check": "tray_icon_drawn",
+      "pass": true
+    },
+    {
+      "check": "icon_click_enters_arrange",
+      "pass": true
+    },
+    {
+      "check": "second_icon_click_leaves_arrange",
+      "pass": true
+    },
+    {
+      "check": "menu_opens",
+      "pass": true
+    },
+    {
+      "check": "menu_arrange",
+      "pass": true
+    },
+    {
+      "check": "menu_settings_opens_window",
+      "pass": true
+    },
+    {
+      "check": "menu_pause",
+      "pass": true
+    },
+    {
+      "check": "pause_badge",
+      "pass": true
+    },
+    {
+      "check": "ctl_resume",
+      "pass": true
+    },
+    {
+      "check": "ctl_pause_greys_tray_icon",
+      "pass": true
+    },
+    {
+      "check": "first_menu_pause_click_after_ctl_pause_resumes",
+      "pass": true
+    },
+    {
+      "check": "tray_icon_blue_again",
+      "pass": true
+    },
+    {
+      "check": "blur_on_by_default",
+      "pass": true
+    },
+    {
+      "check": "setting_turns_blur_off",
+      "pass": true
+    },
+    {
+      "check": "settings_file_in_scratch_config",
+      "pass": true
+    },
+    {
+      "check": "saved_background_solid",
+      "pass": true
+    },
+    {
+      "check": "saved_opacity",
+      "pass": true
+    },
+    {
+      "check": "game_identified",
+      "pass": true
+    },
+    {
+      "check": "no_profile_yet",
+      "pass": true
+    },
+    {
+      "check": "profile_saved",
+      "pass": true
+    },
+    {
+      "check": "profile_file_written",
+      "pass": true
+    },
+    {
+      "check": "menu_quit_exits_overlay",
+      "pass": true
+    },
+    {
+      "check": "blur_still_off_after_restart",
+      "pass": true
+    },
+    {
+      "check": "opacity_still_saved",
+      "pass": true
+    },
+    {
+      "check": "drawn_tint_at_least_saved",
+      "pass": true
+    },
+    {
+      "check": "profile_restored",
+      "pass": true
+    },
+    {
+      "check": "profile_display_in_place",
+      "pass": true
+    },
+    {
+      "check": "profile_area_follows_window",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "backend": "wayland-layer-shell",
+  "blur": "ext_background_effect_manager_v1",
+  "gpu": {
+    "nvidia": true,
+    "overlay_backend": "default",
+    "user_backend": null,
+    "vulkan_adapter": "NVIDIA GeForce RTX 3080 Ti (NVIDIA)",
+    "vulkan_alpha_modes": [
+      "Opaque",
+      "PreMultiplied"
+    ]
+  },
+  "layer_shell_version": 5,
+  "ocr": {
+    "adapter": "NVIDIA GeForce RTX 3080 Ti (NVIDIA)",
+    "gpu": true
+  },
+  "reason": "Wayland compositor advertises zwlr_layer_shell_v1 v5",
+  "wayland_display": "wayland-0",
+  "x11_display": null
+}

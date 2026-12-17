@@ -1,0 +1,19 @@
+[workspace]
+
+[package]
+name = "x11-overlay"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Spike S1: click-through, never-focused ARGB overlay window for GNOME via XWayland"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+x11rb = { version = "0.13.2", features = ["shape", "image"] }
+tiny-skia = "0.11.4"
+ab_glyph = "0.2.32"
+anyhow = "1"
+serde_json = "1"
+
+[profile.dev]
+opt-level = 1

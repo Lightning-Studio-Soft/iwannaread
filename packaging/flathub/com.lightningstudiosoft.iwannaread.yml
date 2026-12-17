@@ -1,0 +1,117 @@
+# iwannaread for Flathub: the form that goes in the flathub/com.lightningstudiosoft.iwannaread
+# repository, next to the files it names (scripts/packaging/flatpak.sh
+# flathub-tree assembles that directory). Everything is built from source:
+# the app from a tagged commit of its git repository and every crate from
+# cargo-sources.json. ONNX Runtime is Microsoft's 1.27.0 WebGPU build from
+# PyPI (onnxruntime-webgpu.yml, as in packaging/flatpak), so OCR runs on the
+# GPU. Flathub reviewers may ask for a source build:
+# packaging/flatpak/ort-source/onnxruntime.yml is the drop-in (CPU only), but
+# its source, github.com/microsoft/onnxruntime, answers 404 since 2026-12-02.
+#
+# Before a submission (docs/phase2/packaging.md "Flathub"):
+# - tag the release and put the tag and its commit below;
+# - the app licence is GPL-3.0-or-later (docs/decisions/0003), in the metainfo.
+#
+# Local check, with the source pointed at this checkout's HEAD:
+#   nix develop .#flatpak -c scripts/packaging/flatpak.sh flathub-build
+app-id: com.lightningstudiosoft.iwannaread
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+  # libclang for bindgen (the PipeWire bindings).
+  - org.freedesktop.Sdk.Extension.llvm22
+command: iwannaread
+finish-args:
+  # The overlay is a Wayland layer-shell surface. (Inside the sandbox only
+  # KWin offers layer-shell; COSMIC, sway and niri hide it from Flatpak apps:
+  # docs/spikes/S4-flatpak-sandbox.md.)
+  - --socket=wayland
+  # The GPU (wgpu: Vulkan or GL) and V4L2 capture cards for consoles
+  # (/dev/video*). Flatpak has no narrower permission for video devices; the
+  # app never opens a device the user did not pick.
+  - --device=all
+  # Downloading the models on first run (Hugging Face), the online
+  # translators, a local llama.cpp server, Textractor's WebSocket and the
+  # phone view's LAN server.
+  - --share=network
+  # The tray item (StatusNotifierItem). Inside the sandbox the app is PID 2,
+  # so ksni's well-known name is org.kde.StatusNotifierItem-2-1.
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --own-name=org.kde.StatusNotifierItem-2-1
+  # API keys for the online translators live in the Secret Service.
+  - --talk-name=org.freedesktop.secrets
+  # Settings' "Fix" for a capture card stopped by USB power saving: it runs
+  # /app/libexec/iwannaread-usb-power-fix on the host as root, through
+  # `flatpak-spawn --host pkexec`, so the desktop asks for the user's password
+  # each time (crates/app/src/cards.rs, docs/phase2/capture-card.md "Real hardware"). Nothing else
+  # starts on the host. Flathub would want this justified or dropped, with
+  # the command shown for a terminal instead.
+  - --talk-name=org.freedesktop.Flatpak
+  # The overlay draws with the bundled Noto Sans CJK (the runtime has no CJK font).
+  - --env=IWR_FONT_REGULAR=/app/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc
+  - --env=IWR_FONT_BOLD=/app/share/fonts/noto-cjk/NotoSansCJK-Bold.ttc
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin:/usr/lib/sdk/llvm22/bin
+modules:
+  # ONNX Runtime 1.27.0 with the WebGPU provider (the `ort` crate links it
+  # dynamically, api-27).
+  - onnxruntime-webgpu.yml
+
+  # llama-server for "Run by iwannaread" (llama-cpp.yml; the release is named in
+  # packaging/llama-cpp.toml).
+  - llama-cpp.yml
+
+  # Noto Sans CJK 2.004 (SIL OFL 1.1), the same files as the dev shell's.
+  - name: noto-sans-cjk
+    buildsystem: simple
+    sources:
+      - type: file
+        url: https://raw.githubusercontent.com/notofonts/noto-cjk/523d033d6cb47f4a80c58a35753646f5c3608a78/Sans/OTC/NotoSansCJK-Regular.ttc
+        sha256: b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a
+      - type: file
+        url: https://raw.githubusercontent.com/notofonts/noto-cjk/523d033d6cb47f4a80c58a35753646f5c3608a78/Sans/OTC/NotoSansCJK-Bold.ttc
+        sha256: faa5f3656a78b2e2d450d27fe8382c778bc2b6bb5ea29c986664a6a435056ceb
+      - type: file
+        url: https://raw.githubusercontent.com/notofonts/noto-cjk/523d033d6cb47f4a80c58a35753646f5c3608a78/LICENSE
+        sha256: 6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2
+        dest-filename: OFL.txt
+    # → /app/share/licenses/com.lightningstudiosoft.iwannaread/noto-sans-cjk/
+    license-files:
+      - OFL.txt
+    build-commands:
+      - install -Dm644 -t /app/share/fonts/noto-cjk NotoSansCJK-Regular.ttc NotoSansCJK-Bold.ttc
+
+  - name: iwannaread
+    buildsystem: simple
+    build-options:
+      env:
+        CARGO_HOME: /run/build/iwannaread/cargo
+        CARGO_NET_OFFLINE: 'true'
+        LIBCLANG_PATH: /usr/lib/sdk/llvm22/lib
+        # ort links /app/lib/libonnxruntime.so (the module above).
+        ORT_LIB_LOCATION: /app/lib
+        ORT_PREFER_DYNAMIC_LINK: '1'
+    sources:
+      # The release. Git LFS is not needed: the app's own tree has no LFS
+      # files (the cosmic-text fork's LFS fonts come through cargo-sources.json,
+      # which cargo fetches without LFS).
+      - type: git
+        url: https://github.com/Lightning-Studio-Soft/iwannaread.git
+        tag: v0.1.0
+        commit: RELEASE_COMMIT
+      - cargo-sources.json
+    # → /app/share/licenses/com.lightningstudiosoft.iwannaread/iwannaread/: the GPL and
+    # every third-party licence (scripts/notices.sh).
+    license-files:
+      - LICENSE
+      - THIRD-PARTY-NOTICES
+    build-commands:
+      - cargo --offline build --release --locked -p iwannaread
+      - install -Dm755 target/release/iwannaread /app/libexec/iwannaread
+      - install -Dm755 packaging/flatpak/iwannaread.sh /app/bin/iwannaread
+      - install -Dm755 packaging/iwannaread-usb-power-fix /app/libexec/iwannaread-usb-power-fix
+      - install -Dm644 packaging/com.lightningstudiosoft.iwannaread.desktop /app/share/applications/com.lightningstudiosoft.iwannaread.desktop
+      - install -Dm644 packaging/com.lightningstudiosoft.iwannaread.metainfo.xml /app/share/metainfo/com.lightningstudiosoft.iwannaread.metainfo.xml
+      - install -Dm644 packaging/icons/com.lightningstudiosoft.iwannaread.svg /app/share/icons/hicolor/scalable/apps/com.lightningstudiosoft.iwannaread.svg

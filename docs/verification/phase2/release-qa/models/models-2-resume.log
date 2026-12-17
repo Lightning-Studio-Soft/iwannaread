@@ -1,0 +1,40 @@
+models dir: /home/user/dev/iwannaread-wt/release-qa/.cache/qa/models-dl
+endpoints: https://huggingface.co
+[ppocrv6-tiny-det 1/2] inference.onnx: already installed and verified
+[ppocrv6-tiny-det 2/2] inference.yml: already installed and verified
+[ppocrv6-small-rec 1/2] inference.onnx: GET https://huggingface.co (attempt 1, resuming with Range: bytes=5406054-)
+[ppocrv6-small-rec 1/2] inference.onnx: 18.9 MB / 21.2 MB (89%)
+[ppocrv6-small-rec 1/2] inference.onnx: 21.2 MB / 21.2 MB (100%)
+[ppocrv6-small-rec 1/2] inference.onnx: verifying SHA-256
+[ppocrv6-small-rec 1/2] inference.onnx: installed /home/user/dev/iwannaread-wt/release-qa/.cache/qa/models-dl/ppocrv6-small-rec/b8f84f0b80c529de40b4fbb3544b84fa7233a513/inference.onnx
+[ppocrv6-small-rec 2/2] inference.yml: GET https://huggingface.co (attempt 1)
+[ppocrv6-small-rec 2/2] inference.yml: 150.6 KB / 150.6 KB (100%)
+[ppocrv6-small-rec 2/2] inference.yml: verifying SHA-256
+[ppocrv6-small-rec 2/2] inference.yml: installed /home/user/dev/iwannaread-wt/release-qa/.cache/qa/models-dl/ppocrv6-small-rec/b8f84f0b80c529de40b4fbb3544b84fa7233a513/inference.yml
+[opus-mt-ja-en 1/5] config.json: GET https://huggingface.co (attempt 1)
+[opus-mt-ja-en 1/5] config.json: 1.4 KB / 1.4 KB (100%)
+[opus-mt-ja-en 1/5] config.json: verifying SHA-256
+[opus-mt-ja-en 1/5] config.json: installed /home/user/dev/iwannaread-wt/release-qa/.cache/qa/models-dl/opus-mt-ja-en/1a906cfaaf7c8f4193f67f5885c082aa6dbd9d16/config.json
+[opus-mt-ja-en 2/5] vocab.json: GET https://huggingface.co (attempt 1)
+[opus-mt-ja-en 2/5] vocab.json: 1.6 MB / 1.6 MB (100%)
+[opus-mt-ja-en 2/5] vocab.json: verifying SHA-256
+[opus-mt-ja-en 2/5] vocab.json: installed /home/user/dev/iwannaread-wt/release-qa/.cache/qa/models-dl/opus-mt-ja-en/1a906cfaaf7c8f4193f67f5885c082aa6dbd9d16/vocab.json
+[opus-mt-ja-en 3/5] source.spm: GET https://huggingface.co (attempt 1)
+[opus-mt-ja-en 3/5] source.spm: 781.9 KB / 781.9 KB (100%)
+[opus-mt-ja-en 3/5] source.spm: verifying SHA-256
+[opus-mt-ja-en 3/5] source.spm: installed /home/user/dev/iwannaread-wt/release-qa/.cache/qa/models-dl/opus-mt-ja-en/1a906cfaaf7c8f4193f67f5885c082aa6dbd9d16/source.spm
+[opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: GET https://huggingface.co (attempt 1)
+[opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: 31.2 MB / 50.7 MB (61%)
+[opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: 50.7 MB / 50.7 MB (100%)
+[opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: verifying SHA-256
+[opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: installed /home/user/dev/iwannaread-wt/release-qa/.cache/qa/models-dl/opus-mt-ja-en/1a906cfaaf7c8f4193f67f5885c082aa6dbd9d16/onnx/encoder_model_quantized.onnx
+[opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: GET https://huggingface.co (attempt 1)
+[opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: 28.2 MB / 58.0 MB (48%)
+[opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: 56.3 MB / 58.0 MB (97%)
+[opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: 58.0 MB / 58.0 MB (100%)
+[opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: verifying SHA-256
+[opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: installed /home/user/dev/iwannaread-wt/release-qa/.cache/qa/models-dl/opus-mt-ja-en/1a906cfaaf7c8f4193f67f5885c082aa6dbd9d16/onnx/decoder_model_merged_quantized.onnx
+ok: ppocrv6-tiny-det: 2 file(s)
+ok: ppocrv6-small-rec: 2 file(s)
+ok: opus-mt-ja-en: 5 file(s)
+done in 5.1 s

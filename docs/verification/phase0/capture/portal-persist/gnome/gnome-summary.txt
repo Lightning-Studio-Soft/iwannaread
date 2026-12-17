@@ -1,0 +1,43 @@
+# portal window persistence on gnome, 2026-10-08T20:58:22-04:00, runtime dir /tmp/claude-1000/iwr-rt144
+# command: /home/user/dev/iwannaread/spikes/capture/portal-persist/scripts/run.sh gnome 144
+== run1
+  game window identity: [{"title":"Stimulus VN","wm_class":"","shell_app_id":"window:1","stable_sequence":1}]
+  restore token in: none
+  PICKER shown (detected by window list): gnome-02-run1-picker.png
+  run1: GNOME picker at [607,306,707x500]; click row 2 ('Stimulus VN') at 738,553, then Share at 1269,329
+  isolation: audit: PASS (no connection to the live session bus, system bus or any other outside socket; no login session named)
+  client: {"portal_version":5,"available_source_types":"BitFlags<SourceType>(0b111, Monitor | Window | Virtual)","used_restore_token":null,"start_ms":3105,"streams":[{"node_id":45,"size":[1920,1080],"position":null,"source_type":"Window","id":"0"}],"new_restore_token":"9N1MsEFKu8dDDjHR6Ed9yw"} (exit 0)
+  frame: {"buffer":"run1-frame-buf01.png","buffer_size":"1920x1080","content_crop":"800x500+0+0","gradient_top_left_rgb":[0.825271,0.499854,0.499575],"dialogue_box_rgb":[0.090527,0.107355,0.235304],"checks":{"size_is_game_window":true,"top_left_is_warm_gradient":true,"box_is_navy":true},"pass":true}
+-- stopped PipeWire, WirePlumber, the permission store, the backend and the frontend (the client had exited)
+== run2-portals
+  game window identity: [{"title":"Stimulus VN","wm_class":"","shell_app_id":"window:1","stable_sequence":1}]
+  restore token in: 9N1MsEFKu8dDDjHR6Ed9yw
+  no picker: Start answered with no input; picker window after Start: no; pixels changed vs before Start: 0 (gnome-07-run2-portals-after-start.png)
+  isolation: audit: PASS (no connection to the live session bus, system bus or any other outside socket; no login session named)
+  client: {"portal_version":5,"available_source_types":"BitFlags<SourceType>(0b111, Monitor | Window | Virtual)","used_restore_token":"9N1MsEFKu8dDDjHR6Ed9yw","start_ms":12,"streams":[{"node_id":45,"size":[1920,1080],"position":null,"source_type":"Window","id":"0"}],"new_restore_token":"9N1MsEFKu8dDDjHR6Ed9yw"} (exit 0)
+  frame: {"buffer":"run2-portals-frame-buf00.png","buffer_size":"1920x1080","content_crop":"800x500+0+0","gradient_top_left_rgb":[0.825271,0.499854,0.499575],"dialogue_box_rgb":[0.090527,0.107355,0.235304],"checks":{"size_is_game_window":true,"top_left_is_warm_gradient":true,"box_is_navy":true},"pass":true}
+== run2-relaunch
+  game window identity: [{"title":"Stimulus VN","wm_class":"","shell_app_id":"window:3","stable_sequence":3}]
+  restore token in: 9N1MsEFKu8dDDjHR6Ed9yw
+  PICKER shown (detected by window list): gnome-10-run2-relaunch-picker.png
+  run2-relaunch: GNOME picker at [607,306,707x500]; click row 2 ('Stimulus VN') at 738,553, then Share at 1269,329
+  isolation: audit: PASS (no connection to the live session bus, system bus or any other outside socket; no login session named)
+  client: {"portal_version":5,"available_source_types":"BitFlags<SourceType>(0b111, Monitor | Window | Virtual)","used_restore_token":"9N1MsEFKu8dDDjHR6Ed9yw","start_ms":3095,"streams":[{"node_id":45,"size":[1920,1080],"position":null,"source_type":"Window","id":"0"}],"new_restore_token":"9N1MsEFKu8dDDjHR6Ed9yw"} (exit 0)
+  frame: {"buffer":"run2-relaunch-frame-buf01.png","buffer_size":"1920x1080","content_crop":"800x500+0+0","gradient_top_left_rgb":[0.825271,0.499854,0.499575],"dialogue_box_rgb":[0.090527,0.107355,0.235304],"checks":{"size_is_game_window":true,"top_left_is_warm_gradient":true,"box_is_navy":true},"pass":true}
+-- stopped the compositor, the game and the portal stack; kept only /home/user/dev/iwannaread/.cache/portal-persist/run-gnome/persist (the permission store DB)
+== run2-full
+  game window identity: [{"title":"Stimulus VN","wm_class":"","shell_app_id":"window:1","stable_sequence":1}]
+  restore token in: 9N1MsEFKu8dDDjHR6Ed9yw
+  PICKER shown (detected by window list): gnome-15-run2-full-picker.png
+  run2-full: GNOME picker at [607,306,707x500]; click row 2 ('Stimulus VN') at 738,553, then Share at 1269,329
+  isolation: audit: PASS (no connection to the live session bus, system bus or any other outside socket; no login session named)
+  client: {"portal_version":5,"available_source_types":"BitFlags<SourceType>(0b111, Monitor | Window | Virtual)","used_restore_token":"9N1MsEFKu8dDDjHR6Ed9yw","start_ms":3181,"streams":[{"node_id":45,"size":[1920,1080],"position":null,"source_type":"Window","id":"0"}],"new_restore_token":"9N1MsEFKu8dDDjHR6Ed9yw"} (exit 0)
+  frame: {"buffer":"run2-full-frame-buf01.png","buffer_size":"1920x1080","content_crop":"800x500+0+0","gradient_top_left_rgb":[0.825271,0.499854,0.499575],"dialogue_box_rgb":[0.090527,0.107355,0.235304],"checks":{"size_is_game_window":true,"top_left_is_warm_gradient":true,"box_is_navy":true},"pass":true}
+# host journal lines from this run's programs:  none;
+# matrix
+  desktop,phase,token_in,token_out,start_ms,picker_shown,frame
+  gnome,run1,none,9N1MsEFKu8dDDjHR6Ed9yw,3105,1,yes
+  gnome,run2-portals,9N1MsEFKu8dDDjHR6Ed9yw,9N1MsEFKu8dDDjHR6Ed9yw,12,0,yes
+  gnome,run2-relaunch,9N1MsEFKu8dDDjHR6Ed9yw,9N1MsEFKu8dDDjHR6Ed9yw,3095,1,yes
+  gnome,run2-full,9N1MsEFKu8dDDjHR6Ed9yw,9N1MsEFKu8dDDjHR6Ed9yw,3181,1,yes
+# processes left with this run's runtime dir:  none

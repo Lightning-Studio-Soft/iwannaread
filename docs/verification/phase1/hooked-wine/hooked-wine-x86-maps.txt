@@ -1,0 +1,4 @@
+# game pid 252: C:\games\iwr-vn-gdi\iwr-vn-gdi.exe --script C:\games\iwr-vn-gdi\script.txt --log Z:/tmp/claude-1000/iwr-hw-x86/run/game.jsonl --auto-ms 1500 --pos 16,16 --size 900,200                                                                                                                                                                                       
+/tmp/claude-1000/iwr-hw-x86/pfx/drive_c/Textractor/texthook.dll
+# Textractor pid 304: C:\Textractor\Textractor.exe -piwr-vn-gdi.exe                                                                                                                                                                                       
+/tmp/claude-1000/iwr-hw-x86/pfx/drive_c/Textractor/textractor_websocket_x86.xdll

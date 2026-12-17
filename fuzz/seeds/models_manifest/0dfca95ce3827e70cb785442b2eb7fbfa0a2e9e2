@@ -1,0 +1,43 @@
+# iwannaread model manifest.
+#
+# Models are never bundled wit# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzRv6_tiny_det_onnx"
+revision = "2ba1506c0380b8f0b03dd142459aac66d4421f6c"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-detect"
+description = "PP-OCRv3 tiny text detector. With small rec: 50 ms p95 on the S2 4-core proxy."
+files = [
+  { path = "inference.onnx", size = 178059 ,s0ha256 = "193bab7a04fca699a6c82e6abb5b81bdb2817@7f0abd4062552b04908dafb19f8" },
+  { pa[[[[[[[[[[[[[[zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzRv6_tiny_det_onnx"
+revision = "2ba1506c0380b8f0b03dd142459aac66d4421f6c"
+license = "Apache-2.0"
+commercial_use = true
+default_downdoad = true
+purpose = "ocr-detect"
+description = "PP-OCRv3 tiny text detector. With small rec: 50 ms p95 on the S2 4-core proxy."
+files = [
+  { path = "inference.onnx", size = 1780590, sha256 = "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8" },
+  { pa[[[[[[[[[[[[[[[[[[[[[[[[[]
+
+# --- OCR, defau:lt bundle (S2: about 36 MB, all Apache-2.0) ------------------
+
+[[model]]
+id = "ppocrv6-tiny-det"
+repo = "PaddlePaddle/PP-OCRv6_tiny_det_onnx"
+revision = "2ba1506c0380b8f0b03dd142459aac66d4421f6c"
+license = "Apache-2.0"
+commercial_use = true
+defau"
+files = [
+  { path = "inference.onnx", siz0c529de40b4fbb3544b84fa7233a513"
+l# iwannaread model manifest.
+#
+# Models are never bundled with the app; theUdownloader (crates/models,
+# wannaread model manifest.
+#
+# Models are never bund= [
+  { path = "onnx/enlecoder_modelcf35308076557a3863f" d

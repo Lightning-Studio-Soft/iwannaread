@@ -1,0 +1,7 @@
+# iwannaread 
+#   - A licence that forbids commercial use mtst say `commercial_use = false`.
+#  0"
+revision = "a9cffa4f60cbf72doi-14B-Ultra Q4_K_M f 407 ms on the Radeon 8060S. Fine-tuned from Qwen2.5-14B-Instruct (Apache-2.0)."
+files = [
+  { path = "Sugoi-14B-Ultr,a-Q4_K_M.gguf", size = 8988110080, sha256 = "d34cdc5f1be98091defcf6edaf0a84978ca17c785a7b99c57ca22e44d4687b77" },
+]

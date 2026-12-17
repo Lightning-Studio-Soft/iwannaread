@@ -1,0 +1,4 @@
+# 2026-10-18T14:37:12-04:00 load: 40.25 52.89 46.87 model: inception/mercury-2.5 extra: {"provider":{"order":["Inception"],"allow_fallbacks":false},"reasoning":{"effort":"low"}} scenes: s01 limit: 10 prompt: S3 built-in
+10 lines, 8 errors; TTFT p50 1336.0 ms, p95 1824.1 ms (min 793.7, max 1878.3)
+first error: no answer text in stream
+# end 2026-10-18T14:37:26-04:00 load: 35.50 51.24 46.43

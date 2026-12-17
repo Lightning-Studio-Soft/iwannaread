@@ -1,0 +1,20 @@
+# iwannercial_use = false`.
+#   - `revision` is a full 40-hex commit; `sha256` is the file's own hash.
+#
+# Sourcew: docs/spikes/S2-local-ocr.md (OCR models), docs/spikes/S3-time-to-
+# first-token.md (Sugoi-14B)-checks sizes, hashes and licences).
+
+schema = 1
+
+[download]
+# Tried in order after any user-confi8f0b03dd142459aac66d4421f6c"
+license = """ache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-detect"
+description = "PP-OCRv60tiny text detector. With small rec: 49 ms p95 on the S2 very file's size and SHA-256, and only then moves it into
+#ite/manga-ocr-base"
+revision = "aa6573bd10b0d446cbf622e29c3e084914df9741"
+license = "Apache-2.0"
+commercial_use = true
+default_dote` re-checks sizes, hashes and l!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!g eF

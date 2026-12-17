@@ -1,0 +1,26 @@
+pid 1057207 (dbus-daemon): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus 
+pid 1057289 (.kwin_wayland-w): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-u5OhNRhPwH,guid=b3922466dcb44947ef4a26006ac83bcd 
+      1   ok   -> /tmp/claude-1000/iwr-rt140/pipewire-0
+      2   ok   -> /tmp/dbus-u5OhNRhPwH
+pid 1069020 (iwr-stimulus): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-u5OhNRhPwH,guid=b3922466dcb44947ef4a26006ac83bcd 
+      1   ok   -> /tmp/claude-1000/iwr-rt140/wayland-kwin
+      1   ok   -> /tmp/dbus-u5OhNRhPwH
+pid 1069183 (pipewire): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-u5OhNRhPwH,guid=b3922466dcb44947ef4a26006ac83bcd 
+      6   ok   -> /tmp/dbus-u5OhNRhPwH
+pid 1069187 (wireplumber): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-u5OhNRhPwH,guid=b3922466dcb44947ef4a26006ac83bcd 
+      1   ok   -> /tmp/claude-1000/iwr-rt140/pipewire-0-manager
+      1   ok   -> /tmp/dbus-u5OhNRhPwH
+pid 1069188 (.xdg-permission): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-u5OhNRhPwH,guid=b3922466dcb44947ef4a26006ac83bcd 
+      1   ok   -> /tmp/dbus-u5OhNRhPwH
+pid 1069203 (.xdg-desktop-po): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-u5OhNRhPwH,guid=b3922466dcb44947ef4a26006ac83bcd 
+      1   ok   -> /tmp/claude-1000/iwr-rt140/wayland-kwin
+      2   ok   -> /tmp/dbus-u5OhNRhPwH
+pid 1069218 (.xdg-desktop-po): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-u5OhNRhPwH,guid=b3922466dcb44947ef4a26006ac83bcd 
+      1   ok   -> /tmp/claude-1000/iwr-rt140/pipewire-0
+      2   ok   -> /tmp/dbus-u5OhNRhPwH
+pid 1069242 (sleep): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-u5OhNRhPwH,guid=b3922466dcb44947ef4a26006ac83bcd 
+pid 1069243 (iwr-wl-input): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-u5OhNRhPwH,guid=b3922466dcb44947ef4a26006ac83bcd 
+      1   ok   -> /tmp/claude-1000/iwr-rt140/wayland-kwin
+pid 1069329 (iwr-portal-wind): DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-u5OhNRhPwH,guid=b3922466dcb44947ef4a26006ac83bcd 
+      1   ok   -> /tmp/dbus-u5OhNRhPwH
+audit: PASS (no connection to the live session bus, system bus or any other outside socket; no login session named)

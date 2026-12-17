@@ -1,0 +1,118 @@
+[
+  {
+    "check": "the_vm_answers",
+    "pass": true
+  },
+  {
+    "check": "no_key_before",
+    "pass": true
+  },
+  {
+    "check": "old_app_installed",
+    "pass": true
+  },
+  {
+    "check": "old_first_start_downloads_and_opens_the_setup",
+    "pass": true
+  },
+  {
+    "check": "key_stored_in_the_keyring",
+    "pass": true
+  },
+  {
+    "check": "old_has_settings",
+    "pass": true
+  },
+  {
+    "check": "old_has_the_glossary",
+    "pass": true
+  },
+  {
+    "check": "old_has_the_models",
+    "pass": true
+  },
+  {
+    "check": "old_has_three_model_folders",
+    "pass": true
+  },
+  {
+    "check": "new_app_installed",
+    "pass": true
+  },
+  {
+    "check": "both_installed",
+    "pass": true
+  },
+  {
+    "check": "new_app_starts",
+    "pass": true
+  },
+  {
+    "check": "no_setup_again_the_settings_came_over",
+    "pass": true
+  },
+  {
+    "check": "the_move_is_logged",
+    "pass": true
+  },
+  {
+    "check": "no_download_on_the_new_start",
+    "pass": true
+  },
+  {
+    "check": "every_old_file_is_there_with_its_size",
+    "pass": true
+  },
+  {
+    "check": "every_old_file_has_the_same_hash",
+    "pass": true
+  },
+  {
+    "check": "the_models_are_still_in_the_new_data",
+    "pass": true
+  },
+  {
+    "check": "the_old_folders_are_gone",
+    "pass": true
+  },
+  {
+    "check": "the_marker_is_written",
+    "pass": true
+  },
+  {
+    "check": "the_key_is_still_in_the_keyring",
+    "pass": true
+  },
+  {
+    "check": "the_app_finds_the_key",
+    "pass": true
+  },
+  {
+    "check": "without_the_key_the_run_says_so",
+    "pass": true
+  },
+  {
+    "check": "new_app_starts_again",
+    "pass": true
+  },
+  {
+    "check": "old_app_is_gone",
+    "pass": true
+  },
+  {
+    "check": "new_app_runs_without_the_old_one",
+    "pass": true
+  },
+  {
+    "check": "still_no_setup",
+    "pass": true
+  },
+  {
+    "check": "files_still_there_after_uninstall",
+    "pass": true
+  },
+  {
+    "check": "no_download_after_uninstall",
+    "pass": true
+  }
+]

@@ -1,0 +1,3 @@
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"speaker-07","kind":"speaker","read":"灯","truth":"灯"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[OcrLine { text: \"つくえ\", confidence: 0.99914813, bbox: Rect { x: 405.0, y: 4.0, width: 75.0, height: 32.0 }, vertical: false }]","id":"line-07","kind":"dialogue","read":"「おじいちゃんの机から出てきたんでしょ？」","truth":"「おじいちゃんの机から出てきたんでしょ？」"}
+{"bound":0.01,"chars":22,"edits":0,"reads":2,"summary":true,"total_cer":0.0,"worst_cer":0.0}

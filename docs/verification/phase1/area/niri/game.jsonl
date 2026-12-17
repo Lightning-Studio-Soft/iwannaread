@@ -1,0 +1,22 @@
+{"event":"resized","height":800.0,"width":1280.0}
+{"blocks":[{"height":56.0,"text":"♪ 真夜中のサイファー","width":384.0,"x":38.39999771118164,"y":32.0},{"height":56.0,"text":"スコア 1,284,500","width":345.6000061035156,"x":896.0,"y":32.0},{"height":64.0,"text":"コンボ 128","width":256.0,"x":972.7999877929688,"y":240.00001525878906},{"height":80.0,"text":"パーフェクト！","width":435.20001220703125,"x":422.4000244140625,"y":336.0},{"height":72.0,"text":"言葉の弾丸で 夜を撃ち抜け","width":972.7999877929688,"x":153.59999084472656,"y":592.0},{"height":48.0,"text":"マイクを握れば 俺たちは自由","width":768.0,"x":256.0,"y":680.0}],"event":"blocks"}
+{"event":"resized","height":800.0,"width":1280.0}
+{"blocks":[{"height":56.0,"text":"♪ 真夜中のサイファー","width":384.0,"x":38.39999771118164,"y":32.0},{"height":56.0,"text":"スコア 1,284,500","width":345.6000061035156,"x":896.0,"y":32.0},{"height":64.0,"text":"コンボ 128","width":256.0,"x":972.7999877929688,"y":240.00001525878906},{"height":80.0,"text":"パーフェクト！","width":435.20001220703125,"x":422.4000244140625,"y":336.0},{"height":72.0,"text":"言葉の弾丸で 夜を撃ち抜け","width":972.7999877929688,"x":153.59999084472656,"y":592.0},{"height":48.0,"text":"マイクを握れば 俺たちは自由","width":768.0,"x":256.0,"y":680.0}],"event":"blocks"}
+{"event":"focus","focused":true}
+{"event":"pointer_press","x":640.0,"y":200.0}
+{"event":"key_press","key":"Character(\"a\")"}
+{"event":"key_press","key":"Character(\"b\")"}
+{"event":"key_press","key":"Character(\"c\")"}
+{"event":"key_press","key":"Character(\"p\")"}
+{"event":"key_press","key":"Character(\"q\")"}
+{"event":"pointer_press","x":639.0,"y":628.0}
+{"event":"key_press","key":"Character(\"x\")"}
+{"event":"key_press","key":"Character(\"y\")"}
+{"event":"key_press","key":"Character(\"z\")"}
+{"event":"focus","focused":false}
+{"event":"focus","focused":true}
+{"event":"pointer_press","x":600.0,"y":400.0}
+{"event":"focus","focused":false}
+{"event":"focus","focused":true}
+{"event":"key_press","key":"Character(\"r\")"}
+{"event":"key_press","key":"Character(\"s\")"}

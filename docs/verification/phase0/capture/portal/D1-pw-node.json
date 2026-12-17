@@ -1,0 +1,105 @@
+[
+  {
+    "id": 42,
+    "type": "PipeWire:Interface:Node",
+    "version": 3,
+    "permissions": [ "r", "w", "x", "m" ],
+    "info": {
+      "max-input-ports": 0,
+      "max-output-ports": 2,
+      "change-mask": [ "input-ports", "output-ports", "state", "props", "params" ],
+      "n-input-ports": 0,
+      "n-output-ports": 1,
+      "state": "suspended",
+      "error": null,
+      "props": {
+        "adapt.follower.spa-node": "",
+        "client.id": 36,
+        "clock.quantum-limit": 8192,
+        "factory.id": 8,
+        "library.name": "videoconvert/libspa-videoconvert",
+        "media.class": "Video/Source",
+        "media.name": "xdpw-stream-Oikfab",
+        "node.async": true,
+        "node.driver": true,
+        "node.loop.class": "main",
+        "node.loop.name": "",
+        "node.name": ".xdg-desktop-portal-wlr-wrapped",
+        "node.want-driver": true,
+        "object.id": 42,
+        "object.register": false,
+        "object.serial": 44,
+        "port.group": "stream.0",
+        "stream.is-live": true
+      },
+      "params": {
+        "EnumFormat": [
+          {
+            "mediaType": "video",
+            "mediaSubtype": "raw",
+            "format": "BGRx",
+            "modifier": {
+              "default": 144115188485503748,
+              "alt1": 144115188485503748,
+              "alt2": 144115188485241604,
+              "alt3": 144115188485225220,
+              "alt4": 144115188485028612,
+              "alt5": 144115188484807428,
+              "alt6": 144115188484806148,
+              "alt7": 144115188075858436,
+              "alt8": 0,
+              "alt9": 72057594037927935
+            },
+            "size": { "width": 1276, "height": 773 },
+            "framerate": { "num": 0, "denom": 1 }
+          },
+          {
+            "mediaType": "video",
+            "mediaSubtype": "raw",
+            "format": "BGRA",
+            "modifier": {
+              "default": 144115188485503748,
+              "alt1": 144115188485503748,
+              "alt2": 144115188485241604,
+              "alt3": 144115188485225220,
+              "alt4": 144115188485028612,
+              "alt5": 144115188484807428,
+              "alt6": 144115188484806148,
+              "alt7": 144115188075858436,
+              "alt8": 0,
+              "alt9": 72057594037927935
+            },
+            "size": { "width": 1276, "height": 773 },
+            "framerate": { "num": 0, "denom": 1 }
+          },
+          {
+            "mediaType": "video",
+            "mediaSubtype": "raw",
+            "format": "RGBx",
+            "size": { "width": 1276, "height": 773 },
+            "framerate": { "num": 0, "denom": 1 }
+          }
+        ],
+        "PropInfo": [ ],
+        "Props": [ ],
+        "Format": [ ],
+        "EnumPortConfig": [
+          {
+            "direction": "Output",
+            "mode": "passthrough"
+          }
+        ],
+        "PortConfig": [
+          {
+            "direction": "Output",
+            "mode": "passthrough"
+          }
+        ],
+        "Latency": [ ],
+        "ProcessLatency": [
+        ],
+        "Tag": [ ]
+      }
+    }
+  }
+]

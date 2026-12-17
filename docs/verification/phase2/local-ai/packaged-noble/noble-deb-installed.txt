@@ -1,0 +1,89 @@
+Package: iwannaread
+Status: install ok installed
+Priority: optional
+Section: utils
+Installed-Size: 168936
+Maintainer: Lightning Studio LLC <support@lightningstudiosoft.com>
+Architecture: amd64
+Version: 0.1.0-1
+Depends: libc6 (>= 2.35), libgcc-s1 (>= 4.3), libgomp1 (>= 6), libpipewire-0.3-0 (>= 0.3.1), libssl3 (>= 3.0.0~~alpha1), libstdc++6 (>= 12), libvulkan1 (>= 1.2.131.2), fonts-noto-cjk, libwayland-client0, libxkbcommon0
+Recommends: mesa-vulkan-drivers, libegl1, xdg-desktop-portal, pipewire, pkexec | policykit-1
+Description: translate games, visual novels and manga on your screen
+ iwannaread reads the text of the game you are playing and shows the
+ translation in a small bar over the game, or right over the original text.
+ Text recognition and an offline Japanese to English translator run on your
+ computer; online or local language models are optional.
+ .
+ The first start downloads the text-recognition and translation models
+ (about 134 MB) from Hugging Face. ONNX Runtime 1.27.0 (MIT, with its WebGPU
+ provider for text recognition on the GPU) and llama.cpp (MIT, its
+ Vulkan build, the engine for "Run by iwannaread" in Settings) are included in
+ /usr/lib/iwannaread.
+Homepage: https://github.com/Lightning-Studio-Soft/iwannaread
+/.
+/usr
+/usr/bin
+/usr/bin/iwannaread
+/usr/lib
+/usr/lib/iwannaread
+/usr/lib/iwannaread/bin
+/usr/lib/iwannaread/bin/iwannaread
+/usr/lib/iwannaread/lib
+/usr/lib/iwannaread/lib/libonnxruntime.so.1.27.0
+/usr/lib/iwannaread/libexec
+/usr/lib/iwannaread/libexec/iwannaread-usb-power-fix
+/usr/lib/iwannaread/llama
+/usr/lib/iwannaread/llama/libggml-base.so.1.2.0
+/usr/lib/iwannaread/llama/libggml-cpu-alderlake.so
+/usr/lib/iwannaread/llama/libggml-cpu-cannonlake.so
+/usr/lib/iwannaread/llama/libggml-cpu-cascadelake.so
+/usr/lib/iwannaread/llama/libggml-cpu-cooperlake.so
+/usr/lib/iwannaread/llama/libggml-cpu-haswell.so
+/usr/lib/iwannaread/llama/libggml-cpu-icelake.so
+/usr/lib/iwannaread/llama/libggml-cpu-ivybridge.so
+/usr/lib/iwannaread/llama/libggml-cpu-piledriver.so
+/usr/lib/iwannaread/llama/libggml-cpu-sandybridge.so
+/usr/lib/iwannaread/llama/libggml-cpu-sapphirerapids.so
+/usr/lib/iwannaread/llama/libggml-cpu-skylakex.so
+/usr/lib/iwannaread/llama/libggml-cpu-sse42.so
+/usr/lib/iwannaread/llama/libggml-cpu-x64.so
+/usr/lib/iwannaread/llama/libggml-cpu-zen4.so
+/usr/lib/iwannaread/llama/libggml-vulkan.so
+/usr/lib/iwannaread/llama/libggml.so.1.2.0
+/usr/lib/iwannaread/llama/libllama-common.so.1.1.1
+/usr/lib/iwannaread/llama/libllama-server-impl.so
+/usr/lib/iwannaread/llama/libllama.so.1.1.1
+/usr/lib/iwannaread/llama/libmtmd.so.1.1.1
+/usr/lib/iwannaread/llama/llama-server
+/usr/share
+/usr/share/applications
+/usr/share/applications/<old-app-id>.desktop
+/usr/share/doc
+/usr/share/doc/iwannaread
+/usr/share/doc/iwannaread/THIRD-PARTY-NOTICES
+/usr/share/doc/iwannaread/changelog.Debian.gz
+/usr/share/doc/iwannaread/copyright
+/usr/share/doc/iwannaread/llama-cpp
+/usr/share/doc/iwannaread/llama-cpp/LICENSE
+/usr/share/doc/iwannaread/onnxruntime
+/usr/share/doc/iwannaread/onnxruntime/LICENSE
+/usr/share/doc/iwannaread/onnxruntime/ThirdPartyNotices.txt
+/usr/share/icons
+/usr/share/icons/hicolor
+/usr/share/icons/hicolor/scalable
+/usr/share/icons/hicolor/scalable/apps
+/usr/share/icons/hicolor/scalable/apps/<old-app-id>.svg
+/usr/share/metainfo
+/usr/share/metainfo/<old-app-id>.metainfo.xml
+/usr/lib/iwannaread/bin/llama-server
+/usr/lib/iwannaread/lib/libonnxruntime.so.1
+/usr/lib/iwannaread/llama/libggml-base.so
+/usr/lib/iwannaread/llama/libggml-base.so.1
+/usr/lib/iwannaread/llama/libggml.so
+/usr/lib/iwannaread/llama/libggml.so.1
+/usr/lib/iwannaread/llama/libllama-common.so
+/usr/lib/iwannaread/llama/libllama-common.so.1
+/usr/lib/iwannaread/llama/libllama.so
+/usr/lib/iwannaread/llama/libllama.so.1
+/usr/lib/iwannaread/llama/libmtmd.so
+/usr/lib/iwannaread/llama/libmtmd.so.1

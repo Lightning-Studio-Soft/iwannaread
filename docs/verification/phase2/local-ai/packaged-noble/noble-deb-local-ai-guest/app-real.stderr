@@ -1,0 +1,13 @@
+[2m2026-12-05T16:55:44.700828Z[0m [32m INFO[0m [2miwannaread[0m[2m:[0m graphics [3mgpu[0m[2m=[0m{"nvidia":false,"overlay_backend":"default","user_backend":null}
+[2m2026-12-05T16:55:44.717234Z[0m [33m WARN[0m [2miwannaread::run[0m[2m:[0m saved engine unavailable; using the built-in one [3merror[0m[2m=[0mLocal AI is starting… Translating with the built-in engine until then.
+[2m2026-12-05T16:55:44.717456Z[0m [33m WARN[0m [2miwr_local_ai::manager[0m[2m:[0m local AI: nothing usable answers at http://127.0.0.1:18473/v1 [3mdetail[0m[2m=[0mConnection refused (os error 111)
+[2m2026-12-05T16:55:44.717476Z[0m [33m WARN[0m [2miwr_local_ai::manager[0m[2m:[0m local AI cannot run [3mwhy[0m[2m=[0mnothing usable answers at http://127.0.0.1:18473/v1
+[2m2026-12-05T16:55:44.744673Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m OCR device [3mreport[0m[2m=[0m{"gpu":false,"why":"Vulkan lists no GPU, only llvmpipe (LLVM 20.1.2, 256 bits)"}
+[2m2026-12-05T16:55:44.747397Z[0m [33m WARN[0m [2miwannaread::run[0m[2m:[0m saved engine unavailable; using the built-in one [3merror[0m[2m=[0mLocal AI is not available: nothing usable answers at http://127.0.0.1:18473/v1. Translating with the built-in engine. Settings, under Engine, has Try again.
+[2m2026-12-05T16:55:44.802595Z[0m [32m INFO[0m [2miwannaread::shell[0m[2m:[0m tray item registered
+[2m2026-12-05T16:55:44.805411Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/run/user/1000/iwannaread.sock
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+[2m2026-12-05T16:55:45.430797Z[0m [33m WARN[0m [2miwannaread::run[0m[2m:[0m saved engine unavailable; using the built-in one [3merror[0m[2m=[0mLocal AI is starting… Translating with the built-in engine until then.
+[2m2026-12-05T16:55:45.538556Z[0m [33m WARN[0m [2miwr_local_ai::manager[0m[2m:[0m local AI cannot run [3mwhy[0m[2m=[0mno graphics card found
+[2m2026-12-05T16:55:45.538900Z[0m [33m WARN[0m [2miwannaread::run[0m[2m:[0m saved engine unavailable; using the built-in one [3merror[0m[2m=[0mLocal AI is not available: no graphics card found. Translating with the built-in engine.

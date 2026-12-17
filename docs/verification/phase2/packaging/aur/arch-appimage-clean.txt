@@ -1,0 +1,2 @@
+error: package 'iwannaread' was not found
+error: package 'noto-fonts-cjk' was not found

@@ -1,0 +1,58 @@
+# cargo-deny policy. Run: nix develop -c cargo deny check
+[graph]
+all-features = false
+
+[licenses]
+# The app is GPL-3.0-or-later (docs/decisions/0003-app-licence-gpl-3.0-or-later.md):
+# every dependency must be compatible with it. Permissive licences and MPL-2.0
+# today; LGPL and GPL-3.0 may be added here when a dependency needs them (no
+# dependency does yet, and cargo-deny warns on unused entries). Never
+# GPL-2.0-only, AGPL or a non-commercial licence.
+allow = [
+  "MIT",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Zlib",
+  "Unicode-3.0",
+  "CC0-1.0",
+  "BSL-1.0",
+  "MPL-2.0",
+  "OFL-1.1",
+  "Unlicense",
+  "CDLA-Permissive-2.0",
+]
+confidence-threshold = 0.8
+
+# libfuzzer-sys ((MIT OR Apache-2.0) AND NCSA; NCSA is BSD-like) is a
+# cfg(fuzzing)-only dependency of rav1e, which `image`'s default AVIF feature
+# pulls in through oar-ocr and imageproc (iwr-vision). It is never built
+# (`cargo tree -i libfuzzer-sys` prints nothing), but cargo-deny checks every
+# target.
+[[licenses.exceptions]]
+crate = "libfuzzer-sys"
+allow = ["NCSA"]
+
+[licenses.private]
+ignore = true
+
+[bans]
+multiple-versions = "allow"
+wildcards = "allow"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-git = []
+
+[sources.allow-org]
+# The UI forks (iced, winit, wgpu, cosmic-text, cryoglyph, exwlshelleventloop, cosmic-protocols).
+github = ["playtron-os"]
+
+[advisories]
+yanked = "warn"
+# Flag unmaintained crates we depend on directly. Transitive ones (paste,
+# ttf-parser via the iced fork's text stack, 2026-10-08) are the forks' to fix.
+unmaintained = "workspace"

@@ -1,0 +1,43 @@
+{
+  "address": "0x555557533de0",
+  "mapped": true,
+  "hidden": false,
+  "visible": true,
+  "acceptsInput": true,
+  "at": [
+    0,
+    0
+  ],
+  "size": [
+    1280,
+    800
+  ],
+  "workspace": {
+    "id": 1,
+    "name": "1"
+  },
+  "floating": true,
+  "monitor": 0,
+  "class": "",
+  "title": "iwr hypr game",
+  "initialClass": "",
+  "initialTitle": "iwr hypr game",
+  "pid": 105882,
+  "xwayland": false,
+  "pinned": false,
+  "pinFullscreened": false,
+  "fullscreen": 2,
+  "fullscreenClient": 2,
+  "fullscreenHandler": "default",
+  "allowedOverFullscreen": true,
+  "grouped": [],
+  "tags": [],
+  "swallowing": "0x0",
+  "focusHistoryID": 1,
+  "inhibitingIdle": false,
+  "xdgTag": "",
+  "xdgDescription": "",
+  "contentType": "none",
+  "tearingHint": false,
+  "stableId": "18000002"
+}

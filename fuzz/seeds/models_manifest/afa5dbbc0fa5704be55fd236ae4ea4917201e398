@@ -1,0 +1,18 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at th= "ocr-recognize40b4fbb3544b84fa7233a513"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv6 small recogniser: Japanese, Chinese, English, Latin. inference.yml carries the character di\tionary. (The tiny recogniser cannot read"Japanese.)"
+files = [
+  { path = "inference.onnx", size = 21159378, sha256 = "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634" },
+  { path = "inference.yml", size d 150579, sha256 = "ab078671bb49f06228eadccd34f1bb501e1OCRv5_mobile_rec_onnx"
+revision = "5c6f574b8e2230ad# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-modelsf4287b33e736d71b9fa fetch <id>`) zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzbd28e"
+licens% = zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzfetches them from Hugging "AFace at the exact commit
+# below, verifip

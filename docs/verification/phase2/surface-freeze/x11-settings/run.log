@@ -1,0 +1,33 @@
+X11 session :270 up (wm openbox, 1280x800, Xft.dpi 96); source /home/user/dev/iwannaread-wt/surface-freeze/.cache/sessions/e2e-x11-settings-openbox-270/env
+PASS the overlay runs on the X11 backend
+PASS the sheet is a mapped X window (WM_HINTS input = True)
+PASS the sheet is override-redirect, as the overlay on Openbox
+PASS the sheet is the top window
+PASS opening it left the focus on the game
+PASS opening it left the game the active window
+PASS the game logged no focus loss since
+true
+PASS scrolled, ctl status reports both text fields on screen
+PASS scrolling left the focus on the game
+api_key field centre 1070,663; model field centre 1101,784 (root px)
+PASS a click in the API-key field gives the sheet the X focus
+PASS the typed key reached the API-key field (16 characters)
+PASS the game got none of the typed keys
+PASS Ctrl+V pasted the CLIPBOARD into the API-key field (16 + 15 characters)
+PASS the typed text reached the model field
+PASS Ctrl+V pasted into the model field
+PASS the game still got none of the keys
+CLIPBOARD after Ctrl+A Ctrl+C in the model field: my-org/model-1-pasted
+PASS Ctrl+A Ctrl+C copied the model field to the CLIPBOARD
+PASS Escape typed into the sheet closed it
+PASS the focus went back to the game
+PASS the game is the active window again
+PASS the game logged getting the focus back
+PASS no sheet window is left
+PASS keys typed after closing reach the game
+cursor sums: game d227a5bf7ba486be, text field db3415edfb30e806, grip 8b50aa7f3241f787, handle a5a5c406b1892914
+PASS the pointer over the text field is not the game's
+PASS the pointer over the grip is not the game's
+PASS the pointer over a resize handle is not the game's nor the grip's
+PASS no panic
+results: /home/user/dev/iwannaread-wt/surface-freeze/docs/verification/phase2/surface-freeze/x11-settings/results.json (fail=0)

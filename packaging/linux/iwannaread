@@ -1,0 +1,39 @@
+#!/bin/sh
+# /usr/bin/iwannaread in the native packages (.deb, the AUR package) and
+# AppRun's target in the AppImage: picks the CJK font and starts the app.
+#
+# The program itself is <prefix>/lib/iwannaread/bin/iwannaread, next to its
+# private ONNX Runtime (<prefix>/lib/iwannaread/lib, through its RUNPATH
+# $ORIGIN/../lib) and the capture card's USB power fix
+# (<prefix>/lib/iwannaread/libexec, found as ../libexec from the program).
+#
+# The overlay draws with the font files named by IWR_FONT_REGULAR and
+# IWR_FONT_BOLD (Noto Sans CJK); a value you set yourself wins. The AppImage
+# bundles them ($APPDIR); the distribution packages depend on the
+# distribution's Noto Sans CJK, whose path differs between distributions.
+here=$(dirname "$(readlink -f "$0")")
+prefix=$(cd "$here/.." && pwd)
+pick() { # pick VAR FILE...: the first existing file, unless VAR is set
+  var=$1; shift
+  eval "cur=\${$var:-}"
+  [ -n "$cur" ] && return 0
+  for f in "$@"; do
+    if [ -f "$f" ]; then
+      export "$var=$f"
+      return 0
+    fi
+  done
+}
+for style in Regular Bold; do
+  var=IWR_FONT_REGULAR
+  [ "$style" = Bold ] && var=IWR_FONT_BOLD
+  pick "$var" \
+    "$prefix/share/fonts/noto-cjk/NotoSansCJK-$style.ttc" \
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-$style.ttc" \
+    "/usr/share/fonts/noto-cjk/NotoSansCJK-$style.ttc" \
+    "/usr/share/fonts/google-noto-sans-cjk-fonts/NotoSansCJK-$style.ttc" \
+    "/usr/share/fonts/google-noto-cjk/NotoSansCJK-$style.ttc"
+done
+# With no arguments it starts translating, as the menu entry does.
+[ "$#" -eq 0 ] && set -- run
+exec "$prefix/lib/iwannaread/bin/iwannaread" "$@"

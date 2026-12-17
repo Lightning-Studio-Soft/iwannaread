@@ -1,0 +1,32 @@
+[
+  {
+    "generation": 1,
+    "source": "雨がやっと止んだね。川沿いを歩いて帰ろうか？",
+    "translation": "It's finally stopped raining. Shall we walk along the river?",
+    "translator": "opus-mt"
+  },
+  {
+    "generation": 2,
+    "source": "いいね。でも、その前に駅前の本屋に寄りたい。",
+    "translation": "Nice, but I want to stop at the bookstore in front of the station before that.",
+    "translator": "opus-mt"
+  },
+  {
+    "generation": 3,
+    "source": "また漫画を買うの？もう棚に入らないでしょう。",
+    "translation": "Are you buying comic books again? You won't be on the shelf again.",
+    "translator": "opus-mt"
+  },
+  {
+    "generation": 4,
+    "source": "今日は参考書だよ。来週から試験なんだ。",
+    "translation": "It's a reference book today. It's next week's exams.",
+    "translator": "opus-mt"
+  },
+  {
+    "generation": 5,
+    "source": "今日は参考書だよ。来週から試験なんだ。",
+    "translation": "It's a reference book today. It's next week's exams.",
+    "translator": "opus-mt"
+  }
+]

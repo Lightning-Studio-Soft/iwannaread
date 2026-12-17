@@ -1,0 +1,21 @@
+[package]
+name = "iwr-x11-probe"
+description = "Test driver for the X11 overlay backend: window properties, input shape, stacking and focus as the X server sees them"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "iwr-x11-probe"
+path = "src/main.rs"
+
+# Linux only: x11rb's `dl-libxcb` does not build elsewhere, and this tool is a
+# workspace member that Windows and macOS build too.
+[target.'cfg(target_os = "linux")'.dependencies]
+serde_json.workspace = true
+x11rb = { version = "0.14", features = ["allow-unsafe-code", "dl-libxcb", "shape", "xfixes"] }
+
+[lints]
+workspace = true

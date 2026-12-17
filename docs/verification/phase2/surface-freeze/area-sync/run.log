@@ -1,0 +1,42 @@
+sway ready: WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt273 
+PASS a_no_area_shows_the_bar
+PASS a_saved_copy_is_the_display_of_the_first_area
+game at 62,85 956x573
+PASS b_capture_started
+PASS b_pipeline_reads_the_picked_area
+PASS b_blocks_drawn
+PASS b1_drag_moved_the_area
+PASS b1_pipeline_reads_the_dragged_area
+PASS b1_pipeline_heard_it_once
+PASS b1_overlay_sent_it_once
+PASS b1_dragged_area_read
+PASS b2_nudge_moved_the_area
+PASS b2_pipeline_reads_the_nudged_area
+PASS b2_pipeline_reads_the_area_set_by_ctl_panel
+game moved by 200,40
+PASS b3_window_moved
+PASS b3_area_follows_the_window
+PASS b3_pipeline_reads_the_moved_area
+PASS b3_ends_on_the_same_text
+PASS b3_pipeline_followed_the_window_itself
+lyric now at [377,549,727,52]
+true
+PASS b3_a_translation_sits_on_the_moved_lyric
+PASS b4_new_text_after_the_move_is_read
+lyric texts: before ["[言葉の弾丸で夜を撃ち抜け]"], after ["[止まらない鼓動を刻め]"]
+PASS c_mirror_of_the_whole_frame
+PASS c_pipeline_reads_my_area
+PASS c1_escape_picking_shows_the_whole_frame
+PASS c1_escape_cancel_restores_my_area
+PASS c1_escape_cancel_keeps_the_copy
+PASS c1_escape_cancel_restores_the_mirror_panel
+PASS c1_escape_pipeline_reads_my_area_again
+PASS c1_rightclick_picking_shows_the_whole_frame
+PASS c1_rightclick_cancel_restores_my_area
+PASS c1_rightclick_cancel_keeps_the_copy
+PASS c1_rightclick_cancel_restores_the_mirror_panel
+PASS c1_rightclick_pipeline_reads_my_area_again
+PASS c2_translating_restarts
+PASS c2_saved_target_is_german
+PASS c2_restart_translates_into_german
+results: /home/user/dev/iwannaread-wt/surface-freeze/docs/verification/phase2/surface-freeze/area-sync/results.json (fail=0)

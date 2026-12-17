@@ -1,0 +1,3 @@
+[1400,32,520,1048]
+2026-12-02T22:49:20.591815Z  INFO iced_layershell::x11: x11 window opened xid="0xe00024" namespace="iwannaread-settings" x=1400 y=32 width=520 height=1048 override_redirect=false takes_keys=true
+{"x":1400.0,"y":32.0,"width":520.0,"height":1048.0}

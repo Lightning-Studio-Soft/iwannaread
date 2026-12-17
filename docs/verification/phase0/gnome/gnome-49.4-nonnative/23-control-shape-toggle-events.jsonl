@@ -1,0 +1,15 @@
+{"above":true,"event":"ready","font":"Noto Sans CJK JP","font_weight":700.0,"mode":"click-through","panel_rect":[0,0,760,196],"pid":842888,"root":[1920,1080],"scale":1.0,"scale_source":"Xft.dpi","surface":"panel","t_ms":14,"take_focus":false,"type":"utility","unix_ms":1791500908233,"visual":"0x70","window":"0x800001","window_rect":[580,824,760,196],"wm_hints_input":false}
+{"event":"net-wm-state","state":["_NET_WM_STATE_ABOVE","_NET_WM_STATE_STICKY","_NET_WM_STATE_SKIP_TASKBAR","_NET_WM_STATE_SKIP_PAGER"],"t_ms":14,"unix_ms":1791500908233}
+{"event":"net-wm-state","state":["_NET_WM_STATE_SKIP_PAGER","_NET_WM_STATE_SKIP_TASKBAR","_NET_WM_STATE_ABOVE","_NET_WM_STATE_STICKY"],"t_ms":14,"unix_ms":1791500908233}
+{"above_sibling":"0x0","event":"configure","height":196,"t_ms":14,"unix_ms":1791500908233,"width":760,"x":580,"y":824}
+{"event":"net-wm-state","state":["_NET_WM_STATE_SKIP_PAGER","_NET_WM_STATE_SKIP_TASKBAR","_NET_WM_STATE_ABOVE","_NET_WM_STATE_STICKY"],"t_ms":15,"unix_ms":1791500908233}
+{"event":"map-notify","t_ms":27,"unix_ms":1791500908245}
+{"event":"expose","t_ms":28,"unix_ms":1791500908247,"uploaded":[760,196]}
+{"event":"net-wm-state","state":["_NET_WM_STATE_SKIP_PAGER","_NET_WM_STATE_SKIP_TASKBAR","_NET_WM_STATE_ABOVE","_NET_WM_STATE_DEMANDS_ATTENTION","_NET_WM_STATE_STICKY"],"t_ms":28,"unix_ms":1791500908247}
+{"event":"net-wm-state","state":["_NET_WM_STATE_SKIP_PAGER","_NET_WM_STATE_SKIP_TASKBAR","_NET_WM_STATE_ABOVE","_NET_WM_STATE_DEMANDS_ATTENTION","_NET_WM_STATE_STICKY"],"t_ms":44,"unix_ms":1791500908263}
+{"event":"mode","mode":"interactive","strategy":"shape","t_ms":920,"unix_ms":1791500909138}
+{"event":"mode","mode":"click-through","strategy":"shape","t_ms":2324,"unix_ms":1791500910543}
+{"event":"mode","mode":"interactive","strategy":"shape","t_ms":2934,"unix_ms":1791500911153}
+{"event":"mode","mode":"click-through","strategy":"shape","t_ms":4333,"unix_ms":1791500912552}
+{"event":"mode","mode":"interactive","strategy":"shape","t_ms":4942,"unix_ms":1791500913161}
+{"event":"mode","mode":"click-through","strategy":"shape","t_ms":6350,"unix_ms":1791500914569}

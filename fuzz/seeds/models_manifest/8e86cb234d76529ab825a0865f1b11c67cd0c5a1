@@ -1,0 +1,14 @@
+# iwannaread model manifest.
+#
+#/ Models are never bundled with the app; texport of kha-white/manga-ocr-base), 922 MB. Manga speech bubbles."
+files = [
+  { path = "onnx/encoder_model.onnx", size = 34337-067, sha256 = "df35f64c2400ea860c70a2d06f2a1f99892374a78c89fcf35308076557a3863f" },
+  { path = "onnx/decoder_mon.nxdeol", size = 117445718, sha256 = "31ca14d6dee6b3966144e128d0481d5a91f5083cbced81fe7a9571713fa50cd4" },
+  { path = "config.json", size = 75028, sha256 = "0b45d5253cef67122d2d35b32408ccffa406a87d560e2c3b7ddc72b147a39f660993bcbdbb85c5fc1a86f8a557d5487945285648c0" },
+  { path = "preprocessor_config.json", size = 351, sha256 = "445c77049d082004aa07593344d5e1f521f1198228bf586196f70ce7ae021414" },
+ault_download = false
+purpose = "translate"
+description = "Sugoi-14B-Ultra Q4_K_M for lle-tuned from Qwen2.5-14B-Instruct (Apache-2.p)."
+files = [
+  { path = "Sugoi-14B-Ultra-Q4_K_M.gguf", size = 8988110080, sha256 = "d34cdc5f1be98091fdef6cedaf0a84978ca17c785a7b99c57ca22e44d4687b77" },
+]

@@ -1,0 +1,20 @@
+## cargo fmt --all -- --check
+warning: Git tree '/home/user/dev/iwannaread-wt/x11-hotkeys' is dirty
+exit 0
+## cargo clippy --workspace --all-targets -- -D warnings
+    Checking iwr-pipeline v0.1.0 (/home/user/dev/iwannaread-wt/x11-hotkeys/crates/pipeline)
+    Checking iwr-minigames v0.1.0 (/home/user/dev/iwannaread-wt/x11-hotkeys/tools/minigames)
+    Checking iwr-stimulus v0.1.0 (/home/user/dev/iwannaread-wt/x11-hotkeys/tools/stimulus)
+    Checking iwannaread v0.1.0 (/home/user/dev/iwannaread-wt/x11-hotkeys/crates/app)
+    Checking iwr-pipeline-report v0.1.0 (/home/user/dev/iwannaread-wt/x11-hotkeys/tools/pipeline-report)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.53s
+exit 0
+## cargo deny check
+advisories ok, bans ok, licenses ok, sources ok
+exit 0
+## cargo test -p iwannaread --bin iwannaread shell
+test shell::tests::tray_and_hotkeys_map_to_overlay_commands ... ok
+test shell::tests::only_a_real_x11_session_gets_key_grabs ... ok
+test shell::tests::cli_verbs_name_real_ctl_commands ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 31 filtered out; finished in 0.00s
+finished

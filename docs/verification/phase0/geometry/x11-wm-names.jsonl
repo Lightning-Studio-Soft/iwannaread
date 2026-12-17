@@ -1,0 +1,4 @@
+{"compositor":"cosmic","wm_name":"Smithay X WM","x":240,"y":136,"w":800,"h":496}
+{"compositor":"kwin","wm_name":"KWin","x":300,"y":236,"w":800,"h":500}
+{"compositor":"sway","wm_name":"wlroots wm","x":2,"y":25,"w":1276,"h":773}
+{"compositor":"niri","wm_name":"xwayland-satellite","x":0,"y":0,"w":616,"h":768}

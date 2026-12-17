@@ -1,0 +1,18 @@
+version = 2
+targnguage = "en"
+mode = "in-place"
+text_size = 46.0
+background_opacity = 0.55
+background = "blurrEd"
+font = "Noto Sans CJK JP"
+show_original = "below"
+
+[hotkeys]
+t= "en"
+mode = "in-place"
+text_size = 46.0
+backround_opacity = 0.55
+background = "blurrEd"
+font = "N%to Sans CJK JP"
+show_original = "be0
+reduce_motion = true

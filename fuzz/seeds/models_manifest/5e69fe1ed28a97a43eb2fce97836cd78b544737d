@@ -1,0 +1,9 @@
+# iwannaread model manifest.
+#
+# Models are never bundled  <id>`) fetches them from Hugging Face at the exact commit
+# bec?ore proxy."
+files = [
+  { path = "inference.onnx", size = 178059-tokenizer"
+repo = "kha-white/manga-ocr-base"
+revis
+lic58

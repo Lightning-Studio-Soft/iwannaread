@@ -1,0 +1,50 @@
+{
+  "tag": "02-xwayland-sway",
+  "compositor": "sway",
+  "source": "xwayland",
+  "note": "",
+  "geometry": {
+    "source": "xwayland",
+    "window": "0x600000",
+    "x": 2,
+    "y": 25,
+    "w": 1276,
+    "h": 773,
+    "root_w": 1280,
+    "root_h": 800,
+    "query_us": 109
+  },
+  "probe_rect": [
+    42,
+    365,
+    720,
+    120
+  ],
+  "check": {
+    "image": "/home/user/dev/iwannaread/.cache/s5-all/sway/s5-xwayland/02-xwayland-sway.png",
+    "rect": [
+      42,
+      365,
+      720,
+      120
+    ],
+    "ring_pixels": 3344,
+    "ring_magenta": 3344,
+    "yellow_pixels": 0,
+    "first_yellow": null,
+    "inside": [
+      26,
+      42,
+      108
+    ],
+    "inside_is_navy": true,
+    "outside": [
+      32,
+      89,
+      84
+    ],
+    "outside_ok": true,
+    "pass": true
+  },
+  "pass": true
+}

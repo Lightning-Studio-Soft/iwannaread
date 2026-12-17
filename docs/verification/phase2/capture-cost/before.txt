@@ -1,0 +1,41 @@
+36.34 25.56 18.24 43/11935 4086920
+30 frames per row; loadavg before 36.34 25.56 18.24 44/11934 4086922 / after 35.82 25.81 18.39 33/11908 4090120
+| path | size | transform | crop | version | B/frame | allocs/frame | median µs | p90 µs |
+|---|---|---|---|---|---:|---:|---:|---:|
+| window | 1080p | Normal | no | before | 80 | 3 | 592 | 723 |
+| window | 1080p | Normal | yes | before | 1659064 | 6 | 333 | 374 |
+| window | 1080p | Rot90 | no | before | 80 | 3 | 3820 | 6540 |
+| window | 1080p | Rot90 | yes | before | 1659064 | 6 | 3256 | 3934 |
+| window | 1080p | Rot180 | no | before | 80 | 3 | 1751 | 2268 |
+| window | 1080p | Rot180 | yes | before | 1659064 | 6 | 1924 | 2171 |
+| window | 1080p | Rot270 | no | before | 80 | 3 | 2878 | 3286 |
+| window | 1080p | Rot270 | yes | before | 1659064 | 6 | 3134 | 3410 |
+| window | 1080p | Flipped | no | before | 80 | 3 | 2946 | 3248 |
+| window | 1080p | Flipped | yes | before | 1659064 | 6 | 3088 | 3386 |
+| window | 1080p | Flipped90 | no | before | 80 | 3 | 4672 | 5284 |
+| window | 1080p | Flipped90 | yes | before | 1659064 | 6 | 5171 | 7678 |
+| window | 1080p | Flipped180 | no | before | 80 | 3 | 4584 | 8182 |
+| window | 1080p | Flipped180 | yes | before | 1659064 | 6 | 4480 | 4663 |
+| window | 1080p | Flipped270 | no | before | 80 | 3 | 3984 | 4128 |
+| window | 1080p | Flipped270 | yes | before | 1659064 | 6 | 4092 | 4981 |
+| portal | 1080p | Normal | no | before | 8294464 | 3 | 547 | 638 |
+| portal | 1080p | Normal | yes | before | 9953448 | 6 | 622 | 699 |
+| window | 4k | Normal | no | before | 80 | 3 | 2516 | 2690 |
+| window | 4k | Normal | yes | before | 6635704 | 6 | 3447 | 4027 |
+| window | 4k | Rot90 | no | before | 80 | 3 | 13191 | 14116 |
+| window | 4k | Rot90 | yes | before | 6635704 | 6 | 13976 | 14708 |
+| window | 4k | Rot180 | no | before | 80 | 3 | 7544 | 7976 |
+| window | 4k | Rot180 | yes | before | 6635704 | 6 | 7889 | 9371 |
+| window | 4k | Rot270 | no | before | 80 | 3 | 13021 | 13849 |
+| window | 4k | Rot270 | yes | before | 6635704 | 6 | 13527 | 14243 |
+| window | 4k | Flipped | no | before | 80 | 3 | 13064 | 13576 |
+| window | 4k | Flipped | yes | before | 6635704 | 6 | 13049 | 13861 |
+| window | 4k | Flipped90 | no | before | 80 | 3 | 16993 | 17858 |
+| window | 4k | Flipped90 | yes | before | 6635704 | 6 | 17001 | 17423 |
+| window | 4k | Flipped180 | no | before | 80 | 3 | 16765 | 17605 |
+| window | 4k | Flipped180 | yes | before | 6635704 | 6 | 17307 | 18353 |
+| window | 4k | Flipped270 | no | before | 80 | 3 | 13575 | 16161 |
+| window | 4k | Flipped270 | yes | before | 6635704 | 6 | 14589 | 15834 |
+| portal | 4k | Normal | no | before | 33177664 | 3 | 2556 | 2800 |
+| portal | 4k | Normal | yes | before | 39813288 | 6 | 3340 | 3516 |
+exit 0

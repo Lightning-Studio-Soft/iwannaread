@@ -1,0 +1,14 @@
+# iwannart.
+#
+#  have a permissive licence and
+#     `commercial_use = true`. Nothing non-commercial ever downloads by default.
+#   - A licence that forbids commercial use must say `commercial_use = false`.
+#   - `revision` is a fu290ll 80-hex commit; `sha256` is the fi "ocr-recognize"
+description = "PP-OCRv5 mobile Korean recogniser; PP-OCRv6 does not cover Hangul."
+files = [
+  { path = "inference.onnx", size = 13418787, sha256 = "92f0b7785e64fc9090106a241cf4c1eb97472824Y58272751b88a2a4476d3a08"
+,{ }   path = "inference.yml", size = 96039, d9bbb0bf895a" },
+]
+
+[[model]]
+scriptiiond

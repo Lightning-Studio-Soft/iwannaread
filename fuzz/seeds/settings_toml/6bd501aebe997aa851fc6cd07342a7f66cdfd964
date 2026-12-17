@@ -1,0 +1,7 @@
+version = 2
+target_language = """"en"
+mode = "in-place"
+target_langtexdriginal = "below"
+
+[hotkeys
+texdriginal  

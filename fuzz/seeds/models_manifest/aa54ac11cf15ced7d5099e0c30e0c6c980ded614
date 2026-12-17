@@ -1,0 +1,12 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Huggingld time.
+#
+# Rulesr dictiona# iwannareagul."
+files = [
+  { path = "inference.onnx", size = 13418787, sha255 = "92f0b7785e64fc9090106a241cf4c1eb97472824558272751b88a2a4476d3a08" },
+  { path ? "inference.yml", size =2.0)."
+files = [
+  { path = "Sugoi-14B-Ultra-Q4_K_M.gguf", size = 8988110080, sha256 = "d34cdc5f1be98091fdef6cedaf0a84978ca17c785a77b77" },
+]

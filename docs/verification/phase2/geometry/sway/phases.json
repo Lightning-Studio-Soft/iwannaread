@@ -1,0 +1,884 @@
+[
+  {
+    "n": 1,
+    "tag": "s1-windowed",
+    "long": true,
+    "output": "HEADLESS-1",
+    "output_rect": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 800
+    },
+    "output_scale": 1.0,
+    "sway_content": [
+      102,
+      105,
+      800,
+      500
+    ],
+    "sway_fullscreen": false,
+    "frame_size": [
+      800,
+      500
+    ],
+    "ncc": {
+      "h": 500,
+      "ms": {
+        "n": 5,
+        "p50": 451.365
+      },
+      "ncc": 0.9629631042480469,
+      "ncc_coarse": 0.960471510887146,
+      "w": 800,
+      "x": 102,
+      "y": 105
+    },
+    "ncc_logical": [
+      102,
+      105
+    ],
+    "geometry": {
+      "age_ms": 113.131,
+      "content": [
+        102.0,
+        105.0,
+        800.0,
+        500.0
+      ],
+      "fullscreen": false,
+      "logical": [
+        102.0,
+        105.0,
+        800.0,
+        500.0
+      ],
+      "output": "HEADLESS-1",
+      "provider": "sway-ipc",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "loadavg": "71.46 132.81 122.73 56/13118 3169237"
+  },
+  {
+    "n": 2,
+    "tag": "s1-fullscreen",
+    "long": true,
+    "output": "HEADLESS-1",
+    "output_rect": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 800
+    },
+    "output_scale": 1.0,
+    "sway_content": [
+      0,
+      0,
+      1280,
+      800
+    ],
+    "sway_fullscreen": true,
+    "frame_size": [
+      1280,
+      800
+    ],
+    "ncc": {
+      "h": 800,
+      "ms": {
+        "n": 5,
+        "p50": 376.316
+      },
+      "ncc": 0.9923195838928223,
+      "ncc_coarse": 0.9939613938331604,
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "ncc_logical": [
+      0,
+      0
+    ],
+    "geometry": {
+      "age_ms": 99.213,
+      "content": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "fullscreen": true,
+      "logical": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "output": "HEADLESS-1",
+      "provider": "fullscreen",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "loadavg": "71.27 131.76 122.44 58/13108 3169344"
+  },
+  {
+    "n": 3,
+    "tag": "s1-desktop-size-windowed",
+    "long": false,
+    "output": "HEADLESS-1",
+    "output_rect": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 800
+    },
+    "output_scale": 1.0,
+    "sway_content": [
+      2,
+      25,
+      1280,
+      800
+    ],
+    "sway_fullscreen": false,
+    "frame_size": [
+      1280,
+      800
+    ],
+    "ncc": {
+      "h": 800,
+      "ms": {
+        "n": 5,
+        "p50": 274.966
+      },
+      "ncc": 0.7558274865150452,
+      "ncc_coarse": 0.8568267226219177,
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "ncc_logical": [
+      0,
+      0
+    ],
+    "geometry": {
+      "age_ms": 249.157,
+      "content": [
+        2.0,
+        25.0,
+        1280.0,
+        800.0
+      ],
+      "fullscreen": false,
+      "logical": [
+        2.0,
+        25.0,
+        1280.0,
+        800.0
+      ],
+      "output": "HEADLESS-1",
+      "provider": "sway-ipc",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "loadavg": "69.80 130.45 122.07 62/13174 3169678"
+  },
+  {
+    "n": 4,
+    "tag": "s2-windowed",
+    "long": true,
+    "output": "HEADLESS-1",
+    "output_rect": {
+      "x": 0,
+      "y": 0,
+      "width": 640,
+      "height": 400
+    },
+    "output_scale": 2.0,
+    "sway_content": [
+      52,
+      65,
+      400,
+      250
+    ],
+    "sway_fullscreen": false,
+    "frame_size": [
+      400,
+      250
+    ],
+    "ncc": {
+      "h": 250,
+      "ms": {
+        "n": 5,
+        "p50": 319.87
+      },
+      "ncc": 0.6797377467155457,
+      "ncc_coarse": 0.7333991527557373,
+      "w": 400,
+      "x": 127,
+      "y": 308
+    },
+    "ncc_logical": [
+      63.5,
+      154
+    ],
+    "geometry": {
+      "age_ms": 240.788,
+      "content": [
+        52.0,
+        65.0,
+        400.0,
+        250.0
+      ],
+      "fullscreen": false,
+      "logical": [
+        52.0,
+        65.0,
+        400.0,
+        250.0
+      ],
+      "output": "HEADLESS-1",
+      "provider": "sway-ipc",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "loadavg": "68.69 128.21 121.43 64/13084 3169818"
+  },
+  {
+    "n": 5,
+    "tag": "s2-fullscreen",
+    "long": true,
+    "output": "HEADLESS-1",
+    "output_rect": {
+      "x": 0,
+      "y": 0,
+      "width": 640,
+      "height": 400
+    },
+    "output_scale": 2.0,
+    "sway_content": [
+      0,
+      0,
+      640,
+      400
+    ],
+    "sway_fullscreen": true,
+    "frame_size": [
+      640,
+      400
+    ],
+    "ncc": {
+      "h": 400,
+      "ms": {
+        "n": 5,
+        "p50": 590.516
+      },
+      "ncc": 0.6915251612663269,
+      "ncc_coarse": 0.7741853594779968,
+      "w": 640,
+      "x": 35,
+      "y": 283
+    },
+    "ncc_logical": [
+      17.5,
+      141.5
+    ],
+    "geometry": {
+      "age_ms": 51.194,
+      "content": [
+        0.0,
+        0.0,
+        640.0,
+        400.0
+      ],
+      "fullscreen": true,
+      "logical": [
+        0.0,
+        0.0,
+        640.0,
+        400.0
+      ],
+      "output": "HEADLESS-1",
+      "provider": "fullscreen",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "loadavg": "67.67 127.01 121.08 57/13073 3169870"
+  },
+  {
+    "n": 6,
+    "tag": "s2-desktop-size-windowed",
+    "long": false,
+    "output": "HEADLESS-1",
+    "output_rect": {
+      "x": 0,
+      "y": 0,
+      "width": 640,
+      "height": 400
+    },
+    "output_scale": 2.0,
+    "sway_content": [
+      2,
+      25,
+      640,
+      400
+    ],
+    "sway_fullscreen": false,
+    "frame_size": [
+      640,
+      400
+    ],
+    "ncc": {
+      "h": 400,
+      "ms": {
+        "n": 5,
+        "p50": 532.157
+      },
+      "ncc": 0.6898255944252014,
+      "ncc_coarse": 0.7603614330291748,
+      "w": 640,
+      "x": 39,
+      "y": 333
+    },
+    "ncc_logical": [
+      19.5,
+      166.5
+    ],
+    "geometry": {
+      "age_ms": 43.817,
+      "content": [
+        2.0,
+        25.0,
+        640.0,
+        400.0
+      ],
+      "fullscreen": false,
+      "logical": [
+        2.0,
+        25.0,
+        640.0,
+        400.0
+      ],
+      "output": "HEADLESS-1",
+      "provider": "sway-ipc",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "loadavg": "67.54 126.00 120.78 55/13081 3170086"
+  },
+  {
+    "n": 7,
+    "tag": "s2-hidpi-windowed",
+    "long": false,
+    "output": "HEADLESS-1",
+    "output_rect": {
+      "x": 0,
+      "y": 0,
+      "width": 640,
+      "height": 400
+    },
+    "output_scale": 2.0,
+    "sway_content": [
+      52,
+      65,
+      400,
+      250
+    ],
+    "sway_fullscreen": false,
+    "frame_size": [
+      400,
+      250
+    ],
+    "ncc": {
+      "h": 250,
+      "ms": {
+        "n": 5,
+        "p50": 305.461
+      },
+      "ncc": 0.6688514351844788,
+      "ncc_coarse": 0.9946595430374146,
+      "w": 400,
+      "x": 116,
+      "y": 143
+    },
+    "ncc_logical": [
+      58,
+      71.5
+    ],
+    "geometry": {
+      "age_ms": 50.843,
+      "content": [
+        52.0,
+        65.0,
+        400.0,
+        250.0
+      ],
+      "fullscreen": false,
+      "logical": [
+        52.0,
+        65.0,
+        400.0,
+        250.0
+      ],
+      "output": "HEADLESS-1",
+      "provider": "sway-ipc",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "loadavg": "66.93 124.90 120.45 52/13085 3171147"
+  },
+  {
+    "n": 8,
+    "tag": "s2-hidpi-fullscreen",
+    "long": false,
+    "output": "HEADLESS-1",
+    "output_rect": {
+      "x": 0,
+      "y": 0,
+      "width": 640,
+      "height": 400
+    },
+    "output_scale": 2.0,
+    "sway_content": [
+      0,
+      0,
+      640,
+      400
+    ],
+    "sway_fullscreen": true,
+    "frame_size": [
+      640,
+      400
+    ],
+    "ncc": {
+      "h": 400,
+      "ms": {
+        "n": 5,
+        "p50": 470.421
+      },
+      "ncc": 0.5490424036979675,
+      "ncc_coarse": 0.9390526413917542,
+      "w": 640,
+      "x": 8,
+      "y": 18
+    },
+    "ncc_logical": [
+      4,
+      9
+    ],
+    "geometry": {
+      "age_ms": 58.563,
+      "content": [
+        0.0,
+        0.0,
+        640.0,
+        400.0
+      ],
+      "fullscreen": true,
+      "logical": [
+        0.0,
+        0.0,
+        640.0,
+        400.0
+      ],
+      "output": "HEADLESS-1",
+      "provider": "fullscreen",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "loadavg": "65.74 123.69 120.09 55/13074 3171295"
+  },
+  {
+    "n": 9,
+    "tag": "s2-hidpi-desktop-size-windowed",
+    "long": false,
+    "output": "HEADLESS-1",
+    "output_rect": {
+      "x": 0,
+      "y": 0,
+      "width": 640,
+      "height": 400
+    },
+    "output_scale": 2.0,
+    "sway_content": [
+      2,
+      25,
+      876,
+      523
+    ],
+    "sway_fullscreen": false,
+    "frame_size": [
+      876,
+      523
+    ],
+    "ncc": {
+      "h": 523,
+      "ms": {
+        "n": 5,
+        "p50": 516.99
+      },
+      "ncc": 0.6688901782035828,
+      "ncc_coarse": 0.9884896874427795,
+      "w": 876,
+      "x": 16,
+      "y": 63
+    },
+    "ncc_logical": [
+      8,
+      31.5
+    ],
+    "geometry": {
+      "age_ms": 96.134,
+      "content": [
+        2.0,
+        25.0,
+        876.0,
+        523.0
+      ],
+      "fullscreen": false,
+      "logical": [
+        2.0,
+        25.0,
+        876.0,
+        523.0
+      ],
+      "output": "HEADLESS-1",
+      "provider": "sway-ipc",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "loadavg": "65.44 121.71 119.48 56/13155 3171453"
+  },
+  {
+    "n": 10,
+    "tag": "two-windowed-on-scale1",
+    "long": true,
+    "output": "HEADLESS-2",
+    "output_rect": {
+      "x": 640,
+      "y": 0,
+      "width": 1920,
+      "height": 1080
+    },
+    "output_scale": 1.0,
+    "sway_content": [
+      842,
+      175,
+      800,
+      500
+    ],
+    "sway_fullscreen": false,
+    "frame_size": [
+      800,
+      500
+    ],
+    "ncc": {
+      "h": 500,
+      "ms": {
+        "n": 5,
+        "p50": 2204.581
+      },
+      "ncc": 0.9692841172218323,
+      "ncc_coarse": 0.9580298662185669,
+      "w": 800,
+      "x": 202,
+      "y": 175
+    },
+    "ncc_logical": [
+      842,
+      175
+    ],
+    "geometry": {
+      "age_ms": 70.188,
+      "content": [
+        842.0,
+        175.0,
+        800.0,
+        500.0
+      ],
+      "fullscreen": false,
+      "logical": [
+        842.0,
+        175.0,
+        800.0,
+        500.0
+      ],
+      "output": "HEADLESS-2",
+      "provider": "sway-ipc",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "loadavg": "94.00 125.27 120.68 190/13199 3171927"
+  },
+  {
+    "n": 11,
+    "tag": "two-fullscreen-on-scale1",
+    "long": true,
+    "output": "HEADLESS-2",
+    "output_rect": {
+      "x": 640,
+      "y": 0,
+      "width": 1920,
+      "height": 1080
+    },
+    "output_scale": 1.0,
+    "sway_content": [
+      640,
+      0,
+      1920,
+      1080
+    ],
+    "sway_fullscreen": true,
+    "frame_size": [
+      1920,
+      1080
+    ],
+    "ncc": {
+      "h": 1080,
+      "ms": {
+        "n": 5,
+        "p50": 1016.805
+      },
+      "ncc": 0.9974202513694763,
+      "ncc_coarse": 0.998091459274292,
+      "w": 1920,
+      "x": 0,
+      "y": 0
+    },
+    "ncc_logical": [
+      640,
+      0
+    ],
+    "geometry": {
+      "age_ms": 218.467,
+      "content": [
+        640.0,
+        0.0,
+        1920.0,
+        1080.0
+      ],
+      "fullscreen": true,
+      "logical": [
+        640.0,
+        0.0,
+        1920.0,
+        1080.0
+      ],
+      "output": "HEADLESS-2",
+      "provider": "fullscreen",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "loadavg": "108.85 127.42 121.43 187/13250 3172634"
+  },
+  {
+    "n": 12,
+    "tag": "two-across-outputs",
+    "long": true,
+    "output": "HEADLESS-2",
+    "output_rect": {
+      "x": 640,
+      "y": 0,
+      "width": 1920,
+      "height": 1080
+    },
+    "output_scale": 1.0,
+    "sway_content": [
+      342,
+      85,
+      800,
+      300
+    ],
+    "sway_fullscreen": false,
+    "frame_size": [
+      800,
+      300
+    ],
+    "ncc": {
+      "h": 300,
+      "ms": {
+        "n": 5,
+        "p50": 2026.75
+      },
+      "ncc": 0.6502557396888733,
+      "ncc_coarse": 0.7488417625427246,
+      "w": 800,
+      "x": 1,
+      "y": 85
+    },
+    "ncc_logical": [
+      641,
+      85
+    ],
+    "geometry": {
+      "age_ms": 69.464,
+      "content": [
+        342.0,
+        85.0,
+        800.0,
+        300.0
+      ],
+      "fullscreen": false,
+      "logical": [
+        342.0,
+        85.0,
+        800.0,
+        300.0
+      ],
+      "output": "HEADLESS-2",
+      "provider": "sway-ipc",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "loadavg": "129.46 131.02 122.70 191/13228 3173606"
+  },
+  {
+    "n": 13,
+    "tag": "two-windowed-on-scale2",
+    "long": true,
+    "output": "HEADLESS-1",
+    "output_rect": {
+      "x": 0,
+      "y": 0,
+      "width": 640,
+      "height": 400
+    },
+    "output_scale": 2.0,
+    "sway_content": [
+      262,
+      100,
+      400,
+      250
+    ],
+    "sway_fullscreen": false,
+    "frame_size": [
+      400,
+      250
+    ],
+    "ncc": {
+      "h": 250,
+      "ms": {
+        "n": 5,
+        "p50": 819.394
+      },
+      "ncc": 0.6958427429199219,
+      "ncc_coarse": 0.7535769939422607,
+      "w": 400,
+      "x": 547,
+      "y": 378
+    },
+    "ncc_logical": [
+      273.5,
+      189
+    ],
+    "geometry": {
+      "age_ms": 1.801,
+      "content": [
+        262.0,
+        100.0,
+        400.0,
+        250.0
+      ],
+      "fullscreen": false,
+      "logical": [
+        262.0,
+        100.0,
+        400.0,
+        250.0
+      ],
+      "output": "HEADLESS-1",
+      "provider": "sway-ipc",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "loadavg": "135.75 132.30 123.16 195/13236 3177280"
+  },
+  {
+    "n": 14,
+    "tag": "unplugged-windowed-on-scale2",
+    "long": true,
+    "output": "HEADLESS-1",
+    "output_rect": {
+      "x": 0,
+      "y": 0,
+      "width": 640,
+      "height": 400
+    },
+    "output_scale": 2.0,
+    "sway_content": [
+      122,
+      115,
+      400,
+      250
+    ],
+    "sway_fullscreen": false,
+    "frame_size": [
+      400,
+      250
+    ],
+    "ncc": {
+      "h": 250,
+      "ms": {
+        "n": 5,
+        "p50": 892.23
+      },
+      "ncc": 0.6870048642158508,
+      "ncc_coarse": 0.7576669454574585,
+      "w": 400,
+      "x": 267,
+      "y": 408
+    },
+    "ncc_logical": [
+      133.5,
+      204
+    ],
+    "geometry": {
+      "age_ms": 150.081,
+      "content": [
+        122.0,
+        115.0,
+        400.0,
+        250.0
+      ],
+      "fullscreen": false,
+      "logical": [
+        122.0,
+        115.0,
+        400.0,
+        250.0
+      ],
+      "output": "HEADLESS-1",
+      "provider": "sway-ipc",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "loadavg": "144.45 134.28 123.90 188/13236 3178271"
+  }
+]

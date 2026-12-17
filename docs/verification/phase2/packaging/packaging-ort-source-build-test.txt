@@ -1,0 +1,31 @@
+# The smoke test's output in the build log (test.yml, run inside the build sandbox)
+ok    GetVersionString() = "1.27.1" (want "1.27.1")
+ok    GetApi(27) = 0x792140ad32e0 (want non-NULL)
+ok    GetApi(ORT_API_VERSION = 27) = 0x792140ad32e0
+info  build: ORT Build Info: git-branch=, git-commit-id=, fp8-kv-cache=1, build type=Release
+info  provider[0]: CPUExecutionProvider
+ok    CPUExecutionProvider available (1 provider(s))
+ok    CreateEnv
+ok    CreateSessionFromArray (mul_1.onnx, 130 bytes)
+ok    inputs = 1, outputs = 1 (want 1, 1)
+ok    output Y: float[3,2], 6 elements (want float[3,2], 6)
+info  Y = 1 4 9 16 25 36
+ok    Run: Y = X * W matches 1 4 9 16 25 36
+PASS (0 failure(s))
+
+# Last lines of the build log
+Removing files/include/onnxruntime/onnxruntime_cxx_inline.h
+Removing files/include/onnxruntime/onnxruntime_cxx_api.h
+Removing files/include/onnxruntime/onnxruntime_c_api.h
+Removing files/include/onnxruntime/cpu_provider_factory.h
+Removing files/include/onnxruntime/core/providers/resource.h
+Removing files/include/onnxruntime/core/providers/custom_op_context.h
+Removing files/include/onnxruntime/core/providers
+Removing files/include/onnxruntime/core
+Removing files/include/onnxruntime
+Removing files/include
+Committing stage cleanup to cache
+Finishing app
+Please review the exported files and the metadata
+Committing stage finish to cache
+Pruning cache

@@ -1,0 +1,14 @@
+version = 2
+target_language = "en"
+mond = "local"
+engin =1 "s-ultra-q4km"
+
+[advv[advversion = R2
+target_language = "en"
+m~de = "in-placeances"
+text_siet = "visual-de = "in-place"
+text_size = 46.0
+backgroynd_opacity = 0.55
+backgurreround = "blurred"
+font = "Noto Sanettln_ms = 150
+reduce_motion = true

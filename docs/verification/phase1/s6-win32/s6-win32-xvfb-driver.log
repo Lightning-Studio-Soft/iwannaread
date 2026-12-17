@@ -1,0 +1,125 @@
+08:46:14.846 sandbox pid 2, variant xvfb, DISPLAY=:230, net lo UNKNOWN 127.0.0.1/8 ::1/128 
+08:46:15.052 ok: Xvfb :230
+08:46:23.200 prefix ready: wine-11.0
+08:46:23.612 ok: game GAME window
+08:46:24.714 PASS Wine reports one 1280x800 monitor at 96 DPI; Per-Monitor V2 accepted
+08:46:24.718 PASS the game is a borderless monitor-sized WS_POPUP
+08:46:24.722 PASS the game is the foreground window
+08:46:24.809 screenshot 01-game-only
+08:46:25.019 ok: overlay status
+08:46:26.537 geometry: panel 192,566 896x170 grip 200,574 36x36 body 640,694 bg 207,724 away 640,316
+08:46:27.136 screenshot 02-reading-no-compositor
+08:46:27.141 PASS overlay extended styles: LAYERED TRANSPARENT TOPMOST NOACTIVATE TOOLWINDOW
+08:46:27.145 PASS overlay style is WS_POPUP|WS_VISIBLE|WS_CLIPSIBLINGS (0x94000000)
+08:46:27.148 PASS the overlay covers its monitor (one surface per output)
+08:46:27.152 PASS the overlay runs Per-Monitor V2 DPI aware (thread awareness 2)
+08:46:27.209 INFO no compositing manager: transparent area 40,120,200, panel background 8,8,14 (the premultiplied 8,8,14, unblended)
+08:46:27.210 PASS wine: with no compositing manager, alpha-0 pixels show the game (X shape) and alpha 180 is drawn opaque
+08:46:29.315 screenshot 03-reading
+08:46:29.424 INFO composited: transparent area 40,120,200, panel background 20,43,73 (expected 20,43,73), grip 233,137,20 (expected 234,138,20), brightest text pixel 255
+08:46:29.426 PASS per-pixel alpha: the game shows unchanged through the transparent area (40,120,200)
+08:46:29.429 PASS per-pixel alpha: the panel background is the alpha-180 blend over the game (20,43,73 +-3)
+08:46:29.432 PASS per-pixel alpha: the grip is the alpha-230 blend (234,138,20 +-3)
+08:46:29.433 PASS the translation text is drawn (white pixels in the panel)
+08:46:29.491 PASS Win32 z-order: the overlay is above the game
+08:46:29.502 PASS wine: the overlay's X window is 32-bit ARGB with a bounding shape (alpha-0 pixels cut out)
+08:46:29.506 PASS starting the overlay did not move the foreground, activation or focus
+08:46:29.509 PASS wine: SetWindowDisplayAffinity(WDA_EXCLUDEFROMCAPTURE) returns FALSE with ERROR_NOT_ENOUGH_MEMORY (stub)
+08:46:29.512 PASS wine: GetWindowDisplayAffinity reports WDA_NONE
+08:46:29.771 PASS wine: a GDI screen capture (BitBlt with and without CAPTUREBLT) contains the overlay
+08:46:31.174 click alpha/reading-panel-body (640,694): expected game, got overlay, WindowFromPoint=iwannaread-overlay
+08:46:32.460 click alpha/reading-transparent (640,316): expected game, got game, WindowFromPoint=iwannaread-overlay
+08:46:33.753 click alpha/reading-grip (218,592): expected overlay, got overlay, WindowFromPoint=iwannaread-overlay
+08:46:37.079 click alpha/reading-grip-race (218,592): expected overlay, got overlay, WindowFromPoint=-
+08:46:40.405 click alpha/reading-body-race (640,694): expected game, got overlay, WindowFromPoint=-
+08:46:41.741 click alpha/arrange-panel (640,694): expected overlay, got overlay, WindowFromPoint=iwannaread-overlay
+08:46:43.014 click alpha/arrange-outside (640,316): expected game, got game, WindowFromPoint=iwannaread-overlay
+08:46:46.455 click nchittest/reading-panel-body (640,694): expected game, got none, WindowFromPoint=iwannaread-overlay
+08:46:47.744 click nchittest/reading-transparent (640,316): expected game, got game, WindowFromPoint=iwannaread-overlay
+08:46:49.036 click nchittest/reading-grip (218,592): expected overlay, got overlay, WindowFromPoint=iwannaread-overlay
+08:46:52.362 click nchittest/reading-grip-race (218,592): expected overlay, got overlay, WindowFromPoint=-
+08:46:55.689 click nchittest/reading-body-race (640,694): expected game, got none, WindowFromPoint=-
+08:46:57.025 click nchittest/arrange-panel (640,694): expected overlay, got overlay, WindowFromPoint=iwannaread-overlay
+08:46:58.304 click nchittest/arrange-outside (640,316): expected game, got game, WindowFromPoint=iwannaread-overlay
+08:47:01.699 click poll/reading-panel-body (640,694): expected game, got game, WindowFromPoint=GAME
+08:47:02.982 click poll/reading-transparent (640,316): expected game, got game, WindowFromPoint=GAME
+08:47:04.268 click poll/reading-grip (218,592): expected overlay, got overlay, WindowFromPoint=iwannaread-overlay
+08:47:07.600 click poll/reading-grip-race (218,592): expected overlay, got game, WindowFromPoint=-
+08:47:10.931 click poll/reading-body-race (640,694): expected game, got game, WindowFromPoint=-
+08:47:12.269 click poll/arrange-panel (640,694): expected overlay, got overlay, WindowFromPoint=iwannaread-overlay
+08:47:13.552 click poll/arrange-outside (640,316): expected game, got game, WindowFromPoint=GAME
+08:47:16.914 click llhook/reading-panel-body (640,694): expected game, got game, WindowFromPoint=GAME
+08:47:18.207 click llhook/reading-transparent (640,316): expected game, got game, WindowFromPoint=GAME
+08:47:19.482 click llhook/reading-grip (218,592): expected overlay, got overlay, WindowFromPoint=iwannaread-overlay
+08:47:22.805 click llhook/reading-grip-race (218,592): expected overlay, got game, WindowFromPoint=-
+08:47:26.131 click llhook/reading-body-race (640,694): expected game, got game, WindowFromPoint=-
+08:47:27.465 click llhook/arrange-panel (640,694): expected overlay, got overlay, WindowFromPoint=iwannaread-overlay
+08:47:28.746 click llhook/arrange-outside (640,316): expected game, got game, WindowFromPoint=GAME
+08:47:32.129 click split/reading-panel-body (640,694): expected game, got game, WindowFromPoint=GAME
+08:47:33.412 click split/reading-transparent (640,316): expected game, got game, WindowFromPoint=GAME
+08:47:34.693 click split/reading-grip (218,592): expected overlay, got overlay, WindowFromPoint=iwannaread-overlay-input
+08:47:38.018 click split/reading-grip-race (218,592): expected overlay, got overlay, WindowFromPoint=-
+08:47:41.342 click split/reading-body-race (640,694): expected game, got game, WindowFromPoint=-
+08:47:42.666 click split/arrange-panel (640,694): expected overlay, got overlay, WindowFromPoint=iwannaread-overlay-input
+08:47:43.943 click split/arrange-outside (640,316): expected game, got game, WindowFromPoint=GAME
+08:47:46.216 screenshot 05-arrange-dragged
+08:47:46.331 PASS split: reading-panel-body reaches the game
+08:47:46.337 PASS split: reading-transparent reaches the game
+08:47:46.342 PASS split: reading-grip reaches the overlay
+08:47:46.346 PASS split: reading-grip-race reaches the overlay
+08:47:46.351 PASS split: reading-body-race reaches the game
+08:47:46.356 PASS split: arrange-panel reaches the overlay
+08:47:46.361 PASS split: arrange-outside reaches the game
+08:47:46.366 PASS split: WindowFromPoint is the input window at the grip and the game at the panel body
+08:47:46.376 PASS poll: every click after the pointer rested reaches the right window (5 cases)
+08:47:46.378 INFO poll: clicks right after jumping onto the grip went to: game (the WS_EX_TRANSPARENT toggle races Wine's X-level input routing)
+08:47:46.387 PASS llhook: every click after the pointer rested reaches the right window (5 cases)
+08:47:46.390 INFO llhook: clicks right after jumping onto the grip went to: game (the WS_EX_TRANSPARENT toggle races Wine's X-level input routing)
+08:47:46.394 PASS alpha: alpha-0 pixels let clicks through to the game, in both modes
+08:47:46.397 PASS alpha: the visible panel takes clicks in Reading mode (it cannot be visible and click-through)
+08:47:46.400 PASS wine: nchittest: HTTRANSPARENT over another process's window drops the click (nobody gets it)
+08:47:46.402 PASS alpha: an Arrange-mode drag moved the panel 200 px up
+08:47:46.405 PASS nchittest: an Arrange-mode drag moved the panel 200 px up
+08:47:46.408 PASS poll: an Arrange-mode drag moved the panel 200 px up
+08:47:46.411 PASS llhook: an Arrange-mode drag moved the panel 200 px up
+08:47:46.413 PASS split: an Arrange-mode drag moved the panel 200 px up
+08:47:46.416 INFO new owned input windows created below their owner (Win32 z-order), per creation: [false,false]
+08:47:46.419 PASS after an explicit SetWindowPos(HWND_TOPMOST), every input window is above the visual surface
+08:47:46.431 INFO API requirement met, per strategy (7 cases):alpha 5/7; nchittest 5/7; poll 6/7; llhook 6/7; split 7/7; 
+08:47:47.761 click split/arrange-panel-before-typing (640,694): expected overlay, got overlay, WindowFromPoint=iwannaread-overlay-input
+08:47:49.480 PASS keys typed right after clicking the overlay reach the game
+08:47:51.114 INFO X input focus with no window manager: XGetInputFocus returned the focused window of 1. This is likely a bug in the X server.
+08:47:51.118 PASS wine: with PointerRoot X focus, keys typed with the pointer over the overlay's input window are dropped
+08:47:52.757 PASS with X focus on the game's X window (as a window manager sets it), keys typed over the overlay reach the game
+08:47:52.864 PASS the game never lost foreground, activation or focus during all clicks, drags and keys
+08:47:52.875 PASS the overlay was never activated, focused or sent a key (activate, setfocus, keydown = 0)
+08:47:52.880 PASS WM_MOUSEACTIVATE was answered MA_NOACTIVATE on the overlay's clicks
+08:47:52.883 PASS every game click and key logged GetForegroundWindow() == the game
+08:47:52.887 INFO overlay counters: Counts { lbutton: 29, lbutton_input_window: 7, mouseactivate: 29, nchittest: 84, nchittest_transparent: 13, activate: 0, ncactivate: 0, setfocus: 0, keydown: 0, reraise: 0, toggles: 26, drag_moves: 35, winevent_foreground: 0 }
+08:47:52.945 PASS after all those game clicks the overlay is still above the game (Win32 z-order)
+08:47:53.036 screenshot 06-after-clicks
+08:47:53.064 PASS and on screen: the panel background pixel is still the blend
+08:47:53.318 ok: game GAME2 window
+08:47:54.876 PASS a later WS_EX_TOPMOST game that activates goes above the overlay (same band, Windows semantics)
+08:47:54.964 screenshot 07-topmost-game-covers
+08:47:57.042 PASS when that game exits, the foreground does not go to the overlay
+08:47:57.303 ok: game GAME2b window
+08:47:58.864 PASS SetWinEventHook(EVENT_SYSTEM_FOREGROUND) fires under Wine when the topmost game activates
+08:47:58.868 PASS the overlay raises itself (HWND_TOPMOST) on that event
+08:47:58.874 INFO event-only re-assertion, 1.5 s later: overlay below GAME2b (racy: the game's activation may raise it after the event)
+08:48:00.658 ok: game GAME2c window
+08:48:02.226 PASS event + 250 ms z-order check: the overlay is back above the topmost game (Win32 z-order)
+08:48:02.231 PASS and the grip's input window is above the topmost game too
+08:48:02.290 PASS WindowFromPoint at the grip agrees: the overlay's input window
+08:48:02.293 INFO raises after GAME2c started: ["foreground event","covered by {\"hwnd\":\"0x30082\",\"title\":\"GAME2c\",\"class\":\"IwrW32Game\",\"pid\":828}"]
+08:48:02.383 screenshot 08-reasserted-x-stacking
+08:48:02.411 INFO after the re-assertion the screen shows 200,60,40 at the panel (the topmost game's red is 200,60,40)
+08:48:02.413 PASS wine: with no window manager, the X stacking does not follow that re-raise (winex11 restacks only a new top window, once)
+08:48:03.994 INFO foreground after the topmost games exited: null (Wine activates no other window)
+08:48:05.250 PASS a click on the game makes it the foreground window again
+08:48:05.255 PASS up to here, no foreground change or activation in the game's log went to an overlay window
+08:48:06.629 click split-defwindowproc/arrange-panel (640,694): expected overlay, got overlay, WindowFromPoint=iwannaread-overlay-input
+08:48:06.679 PASS wine: with DefWindowProc answering WM_MOUSEACTIVATE (MA_ACTIVATE), a click activates the overlay despite WS_EX_NOACTIVATE
+08:48:09.621 PASS after a click on the game and the overlay quitting, the game is the foreground window
+08:48:09.709 screenshot 09-final
+08:48:09.764 done

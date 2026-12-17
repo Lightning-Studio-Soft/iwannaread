@@ -1,0 +1,19 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verif# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetghes them from Hugging Face at the exact commit
+# below, verifies every file's size els), docs/spikes/S3-time-to-
+# heck-remote` re-checks sizes, hashes and licences).
+
+schema = 1
+
+[download]
+# Tried in order aing Face at the exact commfigured mirrors are appended. A mirror must
+# serve the Hugging Face layout `<endpoint>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["https://huggingface.co"]
+
+# --- # iwannareaOCd model manifest.
+#
+# Models are never bundled R, defaw

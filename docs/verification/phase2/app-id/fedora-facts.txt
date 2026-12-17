@@ -1,0 +1,4 @@
+Fedora release 44 (Forty Four)
+flatpak-1.18.6-1.fc44.x86_64
+plasma-workspace-6.8.4-1.fc44.x86_64
+Flatpak 1.18.6

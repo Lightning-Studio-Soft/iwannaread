@@ -1,0 +1,151 @@
+{
+  "kind": "flatpak-kde",
+  "models": "seed",
+  "pass": true,
+  "checks": [
+    {
+      "check": "models_seeded_and_verified",
+      "pass": true
+    },
+    {
+      "check": "ctl_status_answers",
+      "pass": true
+    },
+    {
+      "check": "app_has_a_cjk_font",
+      "pass": true
+    },
+    {
+      "check": "app_font_is_the_packages_own",
+      "pass": true
+    },
+    {
+      "check": "portal_picker_shown",
+      "pass": true
+    },
+    {
+      "check": "capture_started",
+      "pass": true
+    },
+    {
+      "check": "window_capture_through_portal",
+      "pass": true
+    },
+    {
+      "check": "first_line_translated",
+      "pass": true
+    },
+    {
+      "check": "overlay_is_layer_shell",
+      "pass": true
+    },
+    {
+      "check": "overlay_shows_english",
+      "pass": true
+    },
+    {
+      "check": "host_ctl_reaches_the_same_overlay",
+      "pass": true
+    },
+    {
+      "check": "game_visible_beside_the_first_line",
+      "pass": true
+    },
+    {
+      "check": "game_visible_beside_line_1",
+      "pass": true
+    },
+    {
+      "check": "game_visible_beside_line_2",
+      "pass": true
+    },
+    {
+      "check": "game_visible_beside_line_3",
+      "pass": true
+    },
+    {
+      "check": "every_line_translated",
+      "pass": true
+    },
+    {
+      "check": "game_kept_focus",
+      "pass": true
+    },
+    {
+      "check": "ocr_never_read_the_overlay",
+      "pass": true
+    },
+    {
+      "check": "ctl_pause",
+      "pass": true
+    },
+    {
+      "check": "ctl_resume",
+      "pass": true
+    },
+    {
+      "check": "idle_cpu_under_25_percent",
+      "pass": true
+    },
+    {
+      "check": "rss_under_1500_mb",
+      "pass": true
+    },
+    {
+      "check": "overlay_never_got_a_click",
+      "pass": true
+    },
+    {
+      "check": "models_from_the_apps_own_directory",
+      "pass": true
+    },
+    {
+      "check": "opus_mt_loaded",
+      "pass": true
+    },
+    {
+      "check": "ocr_on_the_gpu",
+      "pass": true
+    },
+    {
+      "check": "nothing_downloaded",
+      "pass": true
+    },
+    {
+      "check": "local_ai_ready",
+      "pass": true
+    },
+    {
+      "check": "llama_server_is_running",
+      "pass": true
+    },
+    {
+      "check": "llama_server_is_the_packages_own",
+      "pass": true
+    },
+    {
+      "check": "llama_server_runs_vulkan",
+      "pass": true
+    },
+    {
+      "check": "llama_server_had_no_override",
+      "pass": true
+    },
+    {
+      "check": "translated_by_the_local_model",
+      "pass": true
+    },
+    {
+      "check": "quit_leaves_no_llama_server",
+      "pass": true
+    },
+    {
+      "check": "app_quits_cleanly_with_local_ai",
+      "pass": true
+    },
+    {
+      "check": "app_quits_cleanly",
+      "pass": true
+    }
+  ]
+}

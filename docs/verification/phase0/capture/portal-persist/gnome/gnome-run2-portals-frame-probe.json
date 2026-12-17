@@ -1,0 +1,21 @@
+{
+  "buffer": "run2-portals-frame-buf00.png",
+  "buffer_size": "1920x1080",
+  "content_crop": "800x500+0+0",
+  "gradient_top_left_rgb": [
+    0.825271,
+    0.499854,
+    0.499575
+  ],
+  "dialogue_box_rgb": [
+    0.090527,
+    0.107355,
+    0.235304
+  ],
+  "checks": {
+    "size_is_game_window": true,
+    "top_left_is_warm_gradient": true,
+    "box_is_navy": true
+  },
+  "pass": true
+}

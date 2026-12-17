@@ -1,0 +1,8 @@
+[2m2026-10-09T14:30:26.039896Z[0m [32m INFO[0m [2miwannaread::shell[0m[2m:[0m no tray on this desktop [3me[0m[2m=[0mtray item could not start: failed to register to the StatusNotifierWatcher: org.freedesktop.DBus.Error.ServiceUnknown: The name org.kde.StatusNotifierWatcher was not provided by any .service files
+[2m2026-10-09T14:30:26.040511Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/tmp/claude-1000/iwr-rt104/iwannaread.sock
+[2m2026-10-09T14:30:26.041129Z[0m [32m INFO[0m [2miwannaread::shell[0m[2m:[0m hotkeys [3mprovider[0m[2m=[0m"cli-verbs" [3mreason[0m[2m=[0mhotkey provider unavailable: no org.freedesktop.portal.Desktop: The name org.freedesktop.portal.Desktop was not provided by any .service files; bind `iwannaread ctl <verb>` in the compositor instead
+[2m2026-10-09T14:30:26.041160Z[0m [32m INFO[0m [2miwannaread::shell[0m[2m:[0m hotkey [3mid[0m[2m=[0msnapshot [3mhow[0m[2m=[0miwannaread ctl snapshot
+[2m2026-10-09T14:30:26.041166Z[0m [32m INFO[0m [2miwannaread::shell[0m[2m:[0m hotkey [3mid[0m[2m=[0mtoggle-arrange [3mhow[0m[2m=[0miwannaread ctl toggle-arrange
+[2m2026-10-09T14:30:26.212566Z[0m [33m WARN[0m [2mwgpu_hal::gles::egl[0m[2m:[0m Re-initializing Gles context due to Wayland window
+[2m2026-10-09T14:30:37.475346Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m mouse hasn't entered.
+[2m2026-10-09T14:30:55.099187Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m mouse hasn't entered.

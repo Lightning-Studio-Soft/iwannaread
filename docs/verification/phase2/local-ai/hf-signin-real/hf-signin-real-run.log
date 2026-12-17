@@ -1,0 +1,11 @@
+sway ready: WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt141 
+game at 82,75 1116x673
+PASS game_window_found
+PASS oauth_shown_with_the_built_in_client_id
+PASS authorize_url_names_the_built_in_app
+PASS authorize_url_redirects_to_loopback
+OPEN: https://huggingface.co/oauth/authorize?client_id=de0c3c29-8b15-4ede-8ef2-52b7a89c3d20&redirect_uri=http%3A%2F%2F127.0.0.1%3A45747%2Fcallback&response_type=code&scope=openid%20profile%20gated-repos&code_challenge_method=S256
+PASS real_sign_in_names_the_account
+signed in: <account name removed>
+PASS sign_out_clears_the_account
+hf-signin-real: fail=0

@@ -1,0 +1,124 @@
+# S4 portal stability on nested sway 1.12 + xdg-desktop-portal 1.22.1 + xdg-desktop-portal-wlr 0.8.4
+# Each run: 2 Flatpak sessions (first, then a new sandbox instance with the restore token) and 2 native sessions (same client via nix python3).
+# Runs 1-6 and 11: Flatpak first. Runs 7-10: alternating order. A good frame is a PNG whose last buffer has exactly 217731 #FF00FF px (the overlay).
+# 'xdpw: died' lines: xdpw exited and run-portal.sh restarted it. Status 0/1: xdpw quit (in run 7's log right after 'event-loop: disconnected from wayland'); 139: SIGSEGV.
+
+## run 1
+flatpak: gst.exit: 1 ERROR: from element /GstPipeline:pipeline0/GstPipeWireSrc:pipewiresrc0: stream error: target not found frame: none 
+flatpak-restore: gst.exit: 1 ERROR: from element /GstPipeline:pipeline0/GstPipeWireSrc:pipewiresrc0: stream error: target not found frame: none 
+native: gst.exit: 1 ERROR: from element /GstPipeline:pipeline0/GstPipeWireSrc:pipewiresrc0: stream error: target not found frame: none 
+native-restore: gst.exit: 0  frame: native-portal-frame-restored.png 59279 bytes (last buffer) 
+pixel-probe flatpak-portal-frame: no frame
+pixel-probe flatpak-portal-frame-restored: no frame
+pixel-probe native-portal-frame: no frame
+pixel-probe native-portal-frame-restored: 217731 px of #FF00FF; size=1280x800
+xdpw: died after flatpak session 1 with status 0 (139 = SIGSEGV); restarted
+xdpw: died after flatpak session 2 with status 1 (139 = SIGSEGV); restarted
+xdpw: died after native session 1 with status 0 (139 = SIGSEGV); restarted
+## run 2
+flatpak: gst.exit: timeout frame: flatpak-portal-frame.png 39174 bytes (last buffer) 
+flatpak-restore: gst.exit: timeout frame: flatpak-portal-frame-restored.png 60653 bytes (last buffer) 
+native: gst.exit: timeout frame: native-portal-frame.png 57747 bytes (last buffer) 
+native-restore: gst.exit: 0  frame: native-portal-frame-restored.png 56552 bytes (last buffer) 
+pixel-probe flatpak-portal-frame: 217731 px of #FF00FF; size=1280x800
+pixel-probe flatpak-portal-frame-restored: 217731 px of #FF00FF; size=1280x800
+pixel-probe native-portal-frame: 217731 px of #FF00FF; size=1280x800
+pixel-probe native-portal-frame-restored: 217731 px of #FF00FF; size=1280x800
+xdpw: died after native session 1 with status 139 (139 = SIGSEGV); restarted
+## run 3
+flatpak: gst.exit: 0  frame: flatpak-portal-frame.png 36661 bytes (last buffer) 
+flatpak-restore: gst.exit: 0  frame: flatpak-portal-frame-restored.png 51876 bytes (last buffer) 
+native: gst.exit: 0  frame: native-portal-frame.png 55053 bytes (last buffer) 
+native-restore: gst.exit: 0  frame: native-portal-frame-restored.png 54509 bytes (last buffer) 
+pixel-probe flatpak-portal-frame: 217731 px of #FF00FF; size=1280x800
+pixel-probe flatpak-portal-frame-restored: 217731 px of #FF00FF; size=1280x800
+pixel-probe native-portal-frame: 217731 px of #FF00FF; size=1280x800
+pixel-probe native-portal-frame-restored: 217731 px of #FF00FF; size=1280x800
+xdpw: no crash
+## run 4
+flatpak: gst.exit: 1 ERROR: from element /GstPipeline:pipeline0/GstPipeWireSrc:pipewiresrc0: stream error: target not found frame: none 
+flatpak-restore: gst.exit: 0  frame: flatpak-portal-frame-restored.png 53560 bytes (last buffer) 
+native: gst.exit: timeout frame: native-portal-frame.png 55998 bytes (last buffer) 
+native-restore: gst.exit: 0  frame: native-portal-frame-restored.png 58271 bytes (last buffer) 
+pixel-probe flatpak-portal-frame: no frame
+pixel-probe flatpak-portal-frame-restored: 217731 px of #FF00FF; size=1280x800
+pixel-probe native-portal-frame: 217731 px of #FF00FF; size=1280x800
+pixel-probe native-portal-frame-restored: 217731 px of #FF00FF; size=1280x800
+xdpw: died after flatpak session 1 with status 1 (139 = SIGSEGV); restarted
+xdpw: died after native session 1 with status 139 (139 = SIGSEGV); restarted
+## run 5
+flatpak: gst.exit: 0  frame: flatpak-portal-frame.png 39769 bytes (last buffer) 
+flatpak-restore: gst.exit: 1 ERROR: from element /GstPipeline:pipeline0/GstPipeWireSrc:pipewiresrc0: stream error: target not found frame: none 
+native: gst.exit: timeout frame: native-portal-frame.png 58620 bytes (last buffer) 
+native-restore: gst.exit: timeout frame: native-portal-frame-restored.png 58071 bytes (last buffer) 
+pixel-probe flatpak-portal-frame: 217731 px of #FF00FF; size=1280x800
+pixel-probe flatpak-portal-frame-restored: no frame
+pixel-probe native-portal-frame: 217731 px of #FF00FF; size=1280x800
+pixel-probe native-portal-frame-restored: 217731 px of #FF00FF; size=1280x800
+xdpw: died after flatpak session 2 with status 0 (139 = SIGSEGV); restarted
+xdpw: died after native session 1 with status 139 (139 = SIGSEGV); restarted
+xdpw: died after native session 2 with status 139 (139 = SIGSEGV); restarted
+## run 6
+flatpak: gst.exit: 0  frame: flatpak-portal-frame.png 39218 bytes (last buffer) 
+flatpak-restore: gst.exit: 0  frame: flatpak-portal-frame-restored.png 55253 bytes (last buffer) 
+native: gst.exit: 0  frame: native-portal-frame.png 58812 bytes (last buffer) 
+native-restore: gst.exit: 0  frame: native-portal-frame-restored.png 58817 bytes (last buffer) 
+pixel-probe flatpak-portal-frame: 217731 px of #FF00FF; size=1280x800
+pixel-probe flatpak-portal-frame-restored: 217731 px of #FF00FF; size=1280x800
+pixel-probe native-portal-frame: 217731 px of #FF00FF; size=1280x800
+pixel-probe native-portal-frame-restored: 217731 px of #FF00FF; size=1280x800
+xdpw: no crash
+## run 7 (flatpak-first)
+flatpak: gst.exit: 0  frame: flatpak-portal-frame.png 39428 bytes (last buffer) 
+flatpak-restore: gst.exit: 1 ERROR: from element /GstPipeline:pipeline0/GstPipeWireSrc:pipewiresrc0: stream error: target not found frame: none 
+native: gst.exit: 0  frame: native-portal-frame.png 55783 bytes (last buffer) 
+native-restore: gst.exit: 1 ERROR: from element /GstPipeline:pipeline0/GstPipeWireSrc:pipewiresrc0: stream error: target not found frame: none 
+pixel-probe flatpak-portal-frame: 217731 px of #FF00FF; size=1280x800
+pixel-probe flatpak-portal-frame-restored: no frame
+pixel-probe native-portal-frame: 217731 px of #FF00FF; size=1280x800
+pixel-probe native-portal-frame-restored: no frame
+xdpw: died after flatpak session 2 with status 0 (139 = SIGSEGV); restarted
+xdpw: died after native session 2 with status 0 (139 = SIGSEGV); restarted
+## run 8 (native-first)
+flatpak: gst.exit: timeout frame: flatpak-portal-frame.png 60639 bytes (last buffer) 
+flatpak-restore: gst.exit: 0  frame: flatpak-portal-frame-restored.png 59302 bytes (last buffer) 
+native: gst.exit: 0  frame: native-portal-frame.png 37982 bytes (last buffer) 
+native-restore: gst.exit: 0  frame: native-portal-frame-restored.png 50951 bytes (last buffer) 
+pixel-probe flatpak-portal-frame: 217731 px of #FF00FF; size=1280x800
+pixel-probe flatpak-portal-frame-restored: 217731 px of #FF00FF; size=1280x800
+pixel-probe native-portal-frame: 217731 px of #FF00FF; size=1280x800
+pixel-probe native-portal-frame-restored: 217731 px of #FF00FF; size=1280x800
+xdpw: no crash
+## run 9 (flatpak-first)
+flatpak: gst.exit: 0  frame: flatpak-portal-frame.png 40140 bytes (last buffer) 
+flatpak-restore: gst.exit: 0  frame: flatpak-portal-frame-restored.png 56438 bytes (last buffer) 
+native: gst.exit: 0  frame: native-portal-frame.png 59019 bytes (last buffer) 
+native-restore: gst.exit: 0  frame: native-portal-frame-restored.png 59356 bytes (last buffer) 
+pixel-probe flatpak-portal-frame: 217731 px of #FF00FF; size=1280x800
+pixel-probe flatpak-portal-frame-restored: 217731 px of #FF00FF; size=1280x800
+pixel-probe native-portal-frame: 217731 px of #FF00FF; size=1280x800
+pixel-probe native-portal-frame-restored: 217731 px of #FF00FF; size=1280x800
+xdpw: no crash
+## run 10 (native-first)
+flatpak: gst.exit: timeout frame: flatpak-portal-frame.png 56603 bytes (last buffer) 
+flatpak-restore: gst.exit: 0  frame: flatpak-portal-frame-restored.png 60147 bytes (last buffer) 
+native: gst.exit: timeout frame: native-portal-frame.png 35576 bytes (last buffer) 
+native-restore: gst.exit: 0  frame: native-portal-frame-restored.png 54962 bytes (last buffer) 
+pixel-probe flatpak-portal-frame: 217731 px of #FF00FF; size=1280x800
+pixel-probe flatpak-portal-frame-restored: 217731 px of #FF00FF; size=1280x800
+pixel-probe native-portal-frame: 217731 px of #FF00FF; size=1280x800
+pixel-probe native-portal-frame-restored: 217731 px of #FF00FF; size=1280x800
+xdpw: died after flatpak session 1 with status 139 (139 = SIGSEGV); restarted
+## run 11 (flatpak-first)
+flatpak: gst.exit: 0  frame: flatpak-portal-frame.png 33120 bytes (last buffer) 
+flatpak-restore: gst.exit: 0  frame: flatpak-portal-frame-restored.png 46719 bytes (last buffer) 
+native: gst.exit: 0  frame: native-portal-frame.png 54582 bytes (last buffer) 
+native-restore: gst.exit: 0  frame: native-portal-frame-restored.png 54753 bytes (last buffer) 
+pixel-probe flatpak-portal-frame: 217731 px of #FF00FF; size=1280x800
+pixel-probe flatpak-portal-frame-restored: 217731 px of #FF00FF; size=1280x800
+pixel-probe native-portal-frame: 217731 px of #FF00FF; size=1280x800
+pixel-probe native-portal-frame-restored: 217731 px of #FF00FF; size=1280x800
+xdpw: no crash
+
+# total native: 20/22 good frames (alternating-order runs 7-10: 7/8)
+# total flatpak: 17/22 good frames (alternating-order runs 7-10: 7/8)

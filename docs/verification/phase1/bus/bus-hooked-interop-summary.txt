@@ -1,0 +1,14 @@
+# bus-hooked-interop 2026-10-08T22:53:19-04:00
+commit cd1fbc7
+textractor_websocket 7bbf74e84861da9bbd8c0afeee2dedd8b751257e, LunaTranslator b0c0c2d2a03b330c388b42d7e8f0556b6d230980
+9e43ec211c9df89ea0e999c4fa7a2b7375dc5b8d6b016f06d5c187a37da922cd  src-textractor/mio_channel.rs
+69ae15fc3c9acc26e19a3e72af40d2fed11887b085c625d412e848e8fa3102c4  src-textractor/websocket.rs
+b57000dc9b036dc25cb6bc2ce77810efbae8244d1445562bc94ccd8839e3500d  src-luna/tcpservice.py
+PASS Textractor: the client connects to textractor_websocket's server
+PASS Textractor: all expected lines arrive, filtered, in order
+PASS Textractor: client exits 0
+PASS Luna: the client completes the handshake with Luna's tcpservice.py
+PASS Luna: all expected lines arrive, in order
+PASS Luna: client exits 0
+PASS Luna: a wrong path is a 404 handshake failure followed by retries
+result: PASS

@@ -1,0 +1,1 @@
+{"chain_errors":[],"extra":{"compositor":"niri","order":["fullscreen","xwayland","niri-ipc","image-search"]},"found":false,"geometry":null,"provider":"auto","query":{"app_id":null,"frame_size":null,"handle":null,"pid":null,"title":null},"query_ms":{"max":0.082,"n":1,"p50":0.082},"setup_ms":60.233,"x":null,"y":null}

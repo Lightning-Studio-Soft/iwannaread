@@ -1,0 +1,21 @@
+warning: Git tree '/home/user/dev/iwannaread-wt/overlay-polish' is dirty
+sway ready: WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt306 
+game at 82,75 1116x673
+PASS game_window_found
+PASS capture_started
+block {"text":"[夕暮れの港町に、汽笛が長く響いた。]","color":"#ffffff","contrast":17.177996}
+block {"text":"[「湊くん、遅いよ! もう日が沈んじゃう」]","color":"#e6e6ea","contrast":13.800826}
+block {"text":"[「ごめん。坂の上で、変な猫に道をふさがれてさ」]","color":"#f3f3f5","contrast":15.34212}
+block {"text":"[「また猫のせいにする。……それで、例の手紙は？」]","color":"#e8e7eb","contrast":13.813122}
+blocks measured 4, at 4.5:1 or more 4
+PASS blocks_measured
+PASS every_block_at_least_4_5
+PASS peek_shots_taken
+PASS peek_status
+PASS peek_hides_blocks
+block rect 157.28,548.28,608.43994,55.439972: 4692 pixels change while held, 0 after let go
+PASS peek_shows_the_game_under_the_block
+PASS peek_let_go_brings_the_block_back
+PASS peek_released
+PASS overlay_never_got_a_key
+results: /home/user/dev/iwannaread-wt/overlay-polish/.cache/e2e/op6/novel-area-results.json (fail=0)

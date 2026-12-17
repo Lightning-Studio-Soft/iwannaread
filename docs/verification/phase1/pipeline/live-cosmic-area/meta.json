@@ -1,0 +1,15 @@
+{
+  "compositor": "cosmic-live",
+  "display": 0,
+  "test": "area",
+  "translator": "opus-mt",
+  "profile": "release",
+  "cpus": "taskset -c 0-3",
+  "loadavg_start": "2.78 2.96 4.77 2/6065 133024",
+  "loadavg_end": "2.76 2.94 4.73 8/6049 133848",
+  "clicks": 0,
+  "keys_typed": 11,
+  "game_output": "HDMI-A-1 scale 2",
+  "game_rect": "1707 0 1920 1080",
+  "dump": "/home/user/dev/iwannaread/.cache/sessions/e2e-pipeline-live-cosmic-live-0/dump"
+}

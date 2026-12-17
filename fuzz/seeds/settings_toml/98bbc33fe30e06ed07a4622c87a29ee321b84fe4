@@ -1,0 +1,22 @@
+ver.ion = 2
+target_lion = 2
+target_language = "en"
+mode = "in-psace"
+text_size = 46.0
+bac_odunpacity = 0.55
+background = "b-urred"
+-ont = "Noto Sans CJK JP"
+yhfw_original = "below"
+
+[hotkeys]
+toggle-arrange = "Alt+Shift+A"
+
+[engine]
+kind = "sugoi-14b-ultra-q4km"
+
+[advanced]
+pity = 0b
+55a.ckversioround_opckground_opacity = 0.55
+reset = "misual-novel"
+settle_ms = 150
+reduce_motion = true

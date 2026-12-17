@@ -1,0 +1,9 @@
+# 2026-12-05T09:26:56-05:00 load: 114.77 73.32 59.07
+| model                          |       size |     params | backend    | ngl |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --: | --------------: | -------------------: |
+| hunyuan-dense 1.8B Q4_K - Medium |   1.25 GiB |     1.79 B | Vulkan     | 999 |   1 |           pp512 |     2521.38 ± 852.68 |
+| hunyuan-dense 1.8B Q4_K - Medium |   1.25 GiB |     1.79 B | Vulkan     | 999 |   1 |            pp64 |     1601.66 ± 440.52 |
+| hunyuan-dense 1.8B Q4_K - Medium |   1.25 GiB |     1.79 B | Vulkan     | 999 |   1 |            pp32 |     1083.17 ± 209.23 |
+| hunyuan-dense 1.8B Q4_K - Medium |   1.25 GiB |     1.79 B | Vulkan     | 999 |   1 |            tg32 |        93.17 ± 19.37 |
+build: 8f50b1db9 (13007)
+# end 2026-12-05T09:27:13-05:00 load: 100.27 72.18 58.93

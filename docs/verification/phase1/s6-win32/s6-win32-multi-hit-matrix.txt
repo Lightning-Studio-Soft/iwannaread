@@ -1,0 +1,9 @@
+strategy      case                   point     expected  got      WindowFromPoint           result
+split         m1-reading-panel-body  1792,664  game      game     GAME-M1                   ok
+split         m1-reading-grip        1460,562  overlay   overlay  iwannaread-overlay-input  ok
+split         m1-arrange-panel       1792,664  overlay   overlay  iwannaread-overlay-input  ok
+split         m1-arrange-outside     1792,286  game      game     GAME-M1                   ok
+split         m0-reading-panel-body  640,694   game      game     GAME-M0                   ok
+split         m0-reading-grip        218,592   overlay   overlay  iwannaread-overlay-input  ok
+split-144dpi  reading-panel-body     1792,643  game      game     GAME-M1-144               ok
+split-144dpi  reading-grip           1473,490  overlay   overlay  iwannaread-overlay-input  ok

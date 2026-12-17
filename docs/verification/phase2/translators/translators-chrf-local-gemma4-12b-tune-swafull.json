@@ -1,0 +1,55 @@
+{
+  "refs": "eval/mt/vn-lines-v1.jsonl",
+  "hyps": "docs/verification/phase2/translators/translators-local-gemma4-12b-tune-swafull.jsonl",
+  "scored": 30,
+  "reference_lines": 300,
+  "missing": 270,
+  "missing_policy": "skipped",
+  "chrf_name": "chrF2",
+  "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|impl:mt-eval-0.1.0 (sacreBLEU-2.6.0-compatible)",
+  "chrf": 62.316489144617314,
+  "chrf_pp_name": "chrF2++",
+  "chrf_pp_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|impl:mt-eval-0.1.0 (sacreBLEU-2.6.0-compatible)",
+  "chrf_pp": 61.1977146654628,
+  "by_register": {
+    "casual": {
+      "n": 16,
+      "chrf": 55.82423376774906,
+      "chrf_pp": 54.3389068170322
+    },
+    "narration": {
+      "n": 1,
+      "chrf": 40.54434118342718,
+      "chrf_pp": 36.09800682356387
+    },
+    "polite": {
+      "n": 13,
+      "chrf": 71.88799090356933,
+      "chrf_pp": 71.47910027056146
+    }
+  },
+  "by_honorific": {
+    "honorific": {
+      "n": 5,
+      "chrf": 74.53053022193423,
+      "chrf_pp": 73.88582211997968
+    },
+    "no-honorific": {
+      "n": 25,
+      "chrf": 59.707581849704624,
+      "chrf_pp": 58.51703789631328
+    }
+  },
+  "by_scene": {
+    "s01": {
+      "n": 15,
+      "chrf": 57.167481290027176,
+      "chrf_pp": 55.61699383177169
+    },
+    "s02": {
+      "n": 15,
+      "chrf": 67.2902546442233,
+      "chrf_pp": 66.62772513674373
+    }
+  }
+}

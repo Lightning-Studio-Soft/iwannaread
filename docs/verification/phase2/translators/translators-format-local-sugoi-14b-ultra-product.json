@@ -1,0 +1,36 @@
+{
+  "run": "translators-local-sugoi-14b-ultra-product",
+  "model": "sugoi-14b-ultra",
+  "lines": 300,
+  "errors": 0,
+  "error_examples": [],
+  "speaker_echo_raw": 4,
+  "speaker_echo_left": 1,
+  "wrapping_quotes_raw": 1,
+  "multi_line": 0,
+  "meta_commentary": 0,
+  "japanese_left": 1,
+  "empty": 0,
+  "too_long": 0,
+  "examples": {
+    "speaker_echo_raw": [
+      "s01-02",
+      "s04-01",
+      "s07-01",
+      "s20-02"
+    ],
+    "speaker_echo_left": [
+      "s04-01"
+    ],
+    "wrapping_quotes_raw": [
+      "s08-01"
+    ],
+    "multi_line": [],
+    "meta_commentary": [],
+    "japanese_left": [
+      "s01-03"
+    ],
+    "empty": [],
+    "too_long": []
+  }
+}

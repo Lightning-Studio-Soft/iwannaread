@@ -1,0 +1,7 @@
+{"command": "taskset -c 0-3 target/release/examples/debug_events_bench (x3)", "loadavg": "9.93 9.51 10.66 4/4998 2144333", "runs": [
+{"clock":"CLOCK_MONOTONIC","disabled_emit_ns":0.2094698,"disabled_emit_with_ns":0.2104536,"enabled_emit_ns_file_sink":45.720035,"enabled_events":200000,"monotonic_ns_call_ns":17.5656432,"writer_drained":true}
+,
+{"clock":"CLOCK_MONOTONIC","disabled_emit_ns":0.274255,"disabled_emit_with_ns":0.2060074,"enabled_emit_ns_file_sink":48.693495,"enabled_events":200000,"monotonic_ns_call_ns":18.8198194,"writer_drained":true}
+,
+{"clock":"CLOCK_MONOTONIC","disabled_emit_ns":0.2192482,"disabled_emit_with_ns":0.2201278,"enabled_emit_ns_file_sink":48.510355,"enabled_events":200000,"monotonic_ns_call_ns":18.7851906,"writer_drained":true}
+]}

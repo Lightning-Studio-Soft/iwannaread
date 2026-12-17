@@ -1,0 +1,6 @@
+output for the app: 0,32 1920x1048; X work area: 0,32 1920x1048
+panel corner probe (600,978): game 0,95,0, overlay 4,49,8
+drag: panel y 789 -> 389
+[Reading after 1] Mutter picks at 960,509: iwr-game
+[Reading after 2] Mutter picks at 960,509: iwr-game
+panel probe over the second game (959,393): over the first game 140,141,119, over the second 126,160,171

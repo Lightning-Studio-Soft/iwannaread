@@ -1,0 +1,5 @@
+# 2026-10-18T16:38:48-04:00 load: 21.93 38.90 56.80 model: qwen35-9b gguf: .cache/models/unsloth__Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf server args: none
+# gtt_used before load: 13343772672, after load: 19499823104 (delta 5870 MiB)
+# sampling: temperature 0.1 + {"top_k":40,"top_p":0.95,"min_p":0.05,"repeat_penalty":1.1,"seed":42,"chat_template_kwargs":{"enable_thinking":false}}; prompt: docs/verification/phase2/translators/translators-product-system-prompt.txt; clean: strict
+30 lines, 0 errors; TTFT p50 580.5 ms, p95 772.0 ms (min 175.2, max 808.6)
+# end 2026-10-18T16:39:24-04:00 load: 31.53 39.58 56.37

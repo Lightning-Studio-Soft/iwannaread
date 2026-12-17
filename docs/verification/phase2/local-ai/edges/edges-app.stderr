@@ -1,0 +1,12 @@
+[2m2026-12-05T14:22:52.377671Z[0m [32m INFO[0m [2miwannaread[0m[2m:[0m graphics [3mgpu[0m[2m=[0m{"nvidia":false,"overlay_backend":"default","user_backend":null}
+[2m2026-12-05T14:22:52.382698Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m OCR device [3mreport[0m[2m=[0m{"gpu":false,"why":"this ONNX Runtime has no WebGPU provider"}
+[2m2026-12-05T14:22:52.412732Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/tmp/claude-1000/iwr-rt316/iwannaread.sock
+[2m2026-12-05T14:22:52.681902Z[0m [33m WARN[0m [2mwgpu_hal::gles::egl[0m[2m:[0m Re-initializing Gles context due to Wayland window
+[2m2026-12-05T14:22:54.639660Z[0m [33m WARN[0m [2miwr_local_ai::manager[0m[2m:[0m local AI cannot run [3mwhy[0m[2m=[0m/home/user/dev/iwannaread-wt/local-ai/.cache/sessions/e2e-local-ai-sway-316/corrupt.gguf is not a model file iwannaread can run
+[2m2026-12-05T14:22:54.640104Z[0m [33m WARN[0m [2miwannaread::run[0m[2m:[0m saved engine unavailable; using the built-in one [3merror[0m[2m=[0mLocal AI is not available: /home/user/dev/iwannaread-wt/local-ai/.cache/sessions/e2e-local-ai-sway-316/corrupt.gguf is not a model file iwannaread can run
+[2m2026-12-05T14:22:54.640702Z[0m [33m WARN[0m [2miwannaread::run[0m[2m:[0m saved engine unavailable; using the built-in one [3merror[0m[2m=[0mLocal AI is not available: /home/user/dev/iwannaread-wt/local-ai/.cache/sessions/e2e-local-ai-sway-316/corrupt.gguf is not a model file iwannaread can run
+[2m2026-12-05T14:22:57.532264Z[0m [33m WARN[0m [2miwr_local_ai::manager[0m[2m:[0m local AI cannot run [3mwhy[0m[2m=[0mthe server at http://127.0.0.1:19413/v1 has no model loaded
+[2m2026-12-05T14:22:57.532576Z[0m [33m WARN[0m [2miwannaread::run[0m[2m:[0m saved engine unavailable; using the built-in one [3merror[0m[2m=[0mLocal AI is not available: the server at http://127.0.0.1:19413/v1 has no model loaded
+[2m2026-12-05T14:22:57.532923Z[0m [33m WARN[0m [2miwannaread::run[0m[2m:[0m saved engine unavailable; using the built-in one [3merror[0m[2m=[0mLocal AI is not available: the server at http://127.0.0.1:19413/v1 has no model loaded
+[2m2026-12-05T14:22:59.389992Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m switching translator [3mtranslator[0m[2m=[0m"opus-mt"
+[2m2026-12-05T14:22:59.635010Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m translating [3mtarget_language[0m[2m=[0men

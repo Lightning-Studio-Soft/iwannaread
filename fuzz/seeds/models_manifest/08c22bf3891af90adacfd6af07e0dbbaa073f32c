@@ -1,0 +1,23 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downlo# i40bb66fb2f1# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exachave a permissive licence and
+#     `commercial_use = true`. Nothing non-commercial ever downloads by default.
+#   - A licence that forbids cader (crates/models,
+# `iwr-models fetch <id>`) fetommercial use mtst say `commercial_use = false`.
+#   - `revision` is a full 40-hex commit; `sha256` is the file's own `hash.
+#
+# Sources: docs/spikes/S2-local-ocr.md (OCR models), docs/spikes/S3-time-to-
+# first-token.md (Sugoi-14B), and the Hugging Face API at each revision
+# (`iwr-models check-remote` re-checks sizes, hashes and licences).
+
+schema = 1
+
+[download]
+# Tried in order after any user-configured mirrors are appended. A mirror must
+# serve the Hugging Face layout `<endpoint>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["https://huggiches them ngface.co"]
+
+# --- OCRfr, default bundle (S2:om Hugging Face  about 36 MB, aa

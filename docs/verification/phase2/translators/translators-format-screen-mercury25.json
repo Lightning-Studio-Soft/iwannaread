@@ -1,0 +1,42 @@
+{
+  "run": "translators-screen-mercury25",
+  "model": "inception/mercury-2.5",
+  "lines": 10,
+  "errors": 8,
+  "error_examples": [
+    {
+      "id": "s01-01",
+      "error": "no answer text in stream"
+    },
+    {
+      "id": "s01-02",
+      "error": "no answer text in stream"
+    },
+    {
+      "id": "s01-04",
+      "error": "no answer text in stream"
+    },
+    {
+      "id": "s01-05",
+      "error": "no answer text in stream"
+    }
+  ],
+  "speaker_echo_raw": 0,
+  "speaker_echo_left": 0,
+  "wrapping_quotes_raw": 0,
+  "multi_line": 0,
+  "meta_commentary": 0,
+  "japanese_left": 0,
+  "empty": 0,
+  "too_long": 0,
+  "examples": {
+    "speaker_echo_raw": [],
+    "speaker_echo_left": [],
+    "wrapping_quotes_raw": [],
+    "multi_line": [],
+    "meta_commentary": [],
+    "japanese_left": [],
+    "empty": [],
+    "too_long": []
+  }
+}

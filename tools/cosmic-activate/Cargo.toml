@@ -1,0 +1,21 @@
+[package]
+name = "iwr-cosmic-activate"
+description = "Test tool: give a COSMIC window keyboard focus by title (zcosmic_toplevel_manager_v1), as the dock does"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "iwr-cosmic-activate"
+path = "src/main.rs"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+wayland-client.workspace = true
+wayland-backend = "0.3.11"
+wayland-scanner = "0.31.7"
+wayland-protocols = { version = "0.32.9", features = ["client", "staging"] }
+
+[lints]
+workspace = true

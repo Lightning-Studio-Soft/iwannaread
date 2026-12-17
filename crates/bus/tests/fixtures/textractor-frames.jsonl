@@ -1,0 +1,9 @@
+{"after_ms":0,"text":"恵恵恵麻麻麻さささんんんははは再再再びびび液液液タタタブブブへへへ視視視線線線ををを落落落とととすすす。。。","expect":"恵麻さんは再び液タブへ視線を落とす。","why":"shadow + outline + fill: every glyph three times (Luna's own example)"}
+{"after_ms":15,"text":"「「「おおおはははよよよううう」」」","expect":"「おはよう」","why":"tripled glyphs including brackets"}
+{"after_ms":15,"text":"今日はいい天気ですね。今日はいい天気ですね。","expect":"今日はいい天気ですね。","why":"the whole line drawn twice"}
+{"after_ms":15,"text":"今日はいい天気ですね。","expect":null,"why":"the game re-sent the current line: dropped as a repeat"}
+{"after_ms":15,"text":"ああ、そうか……","expect":"ああ、そうか……","why":"natural doubled characters survive"}
+{"after_ms":15,"text":"一行目\r\n二行目","expect":"一行目\n二行目","why":"CRLF from a Windows hook becomes LF"}
+{"after_ms":15,"text":"   ","expect":null,"why":"blank: dropped"}
+{"after_ms":15,"text":"Hello, world. I'll see you tomorrow.","expect":"Hello, world. I'll see you tomorrow.","why":"Latin text with natural double letters survives"}
+{"after_ms":15,"text":"……","expect":"……","why":"a one-character line is never collapsed"}

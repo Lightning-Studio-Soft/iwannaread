@@ -1,0 +1,72 @@
+# live: fetch PP-OCRv6 tiny det from huggingface.co, verify, resume against the CDN
+# date: 2026-10-08T22:59:00-04:00  commit: c0f8a00
+# host: Linux 7.2.9 x86_64  loadavg: 11.84 8.87 9.82
+
+$ nix develop -c env IWR_MODELS_DIR=/tmp/claude-1000/iwr-evidence-store-models/models cargo run -q -p iwr-models -- fetch ppocrv6-tiny-det
+models dir: /tmp/claude-1000/iwr-evidence-store-models/models
+endpoints: https://huggingface.co
+[ppocrv6-tiny-det 1/2] inference.onnx: GET https://huggingface.co (attempt 1)
+[ppocrv6-tiny-det 1/2] inference.onnx: 1.8 MB / 1.8 MB (100%)
+[ppocrv6-tiny-det 1/2] inference.onnx: verifying SHA-256
+[ppocrv6-tiny-det 1/2] inference.onnx: installed /tmp/claude-1000/iwr-evidence-store-models/models/ppocrv6-tiny-det/2ba1506c0380b8f0b03dd142459aac66d4421f6c/inference.onnx
+[ppocrv6-tiny-det 2/2] inference.yml: GET https://huggingface.co (attempt 1)
+[ppocrv6-tiny-det 2/2] inference.yml: 883 B / 883 B (100%)
+[ppocrv6-tiny-det 2/2] inference.yml: verifying SHA-256
+[ppocrv6-tiny-det 2/2] inference.yml: installed /tmp/claude-1000/iwr-evidence-store-models/models/ppocrv6-tiny-det/2ba1506c0380b8f0b03dd142459aac66d4421f6c/inference.yml
+ok: ppocrv6-tiny-det: 2 file(s)
+done in 1.1 s
+(exit 0)
+
+$ nix develop -c env IWR_MODELS_DIR=/tmp/claude-1000/iwr-evidence-store-models/models cargo run -q -p iwr-models -- verify ppocrv6-tiny-det
+models dir: /tmp/claude-1000/iwr-evidence-store-models/models
+  ppocrv6-tiny-det/inference.onnx: ok (1780590 bytes, sha256 193bab7a04fca699)
+  ppocrv6-tiny-det/inference.yml: ok (883 bytes, sha256 3ac018be6f97499a)
+ppocrv6-tiny-det: installed
+(exit 0)
+
+# independent check with coreutils sha256sum, against models.toml
+193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8  inference.onnx
+3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593  inference.yml
+inference.onnx 1780590 bytes
+inference.yml 883 bytes
+models.toml:   { path = "inference.onnx", size = 1780590, sha256 = "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8" },
+models.toml:   { path = "inference.yml", size = 883, sha256 = "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },
+
+$ nix develop -c env IWR_MODELS_DIR=/tmp/claude-1000/iwr-evidence-store-models/models cargo run -q -p iwr-models -- fetch ppocrv6-tiny-det
+models dir: /tmp/claude-1000/iwr-evidence-store-models/models
+endpoints: https://huggingface.co
+[ppocrv6-tiny-det 1/2] inference.onnx: already installed and verified
+[ppocrv6-tiny-det 2/2] inference.yml: already installed and verified
+ok: ppocrv6-tiny-det: 2 file(s)
+done in 0.0 s
+(exit 0)
+
+$ nix develop -c env IWR_LIVE_NET=1 cargo test -p iwr-models --test live_hf -- --ignored --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s
+     Running tests/live_hf.rs (target/debug/deps/live_hf-03e6c85a4e673274)
+
+running 1 test
+model: ppocrv6-tiny-det (PaddlePaddle/PP-OCRv6_tiny_det_onnx@2ba1506c0380b8f0b03dd142459aac66d4421f6c)
+endpoints: ["https://huggingface.co"]
+  inference.onnx: Request { endpoint: "https://huggingface.co", attempt: 1, range_from: None }
+  inference.onnx: 1780590/1780590 bytes
+  inference.onnx: Verifying
+  inference.onnx: Installed { path: "/tmp/nix-shell.HJan2O/.tmpSlUG16/ppocrv6-tiny-det/2ba1506c0380b8f0b03dd142459aac66d4421f6c/inference.onnx" }
+  inference.yml: Request { endpoint: "https://huggingface.co", attempt: 1, range_from: None }
+  inference.yml: 883/883 bytes
+  inference.yml: Verifying
+  inference.yml: Installed { path: "/tmp/nix-shell.HJan2O/.tmpSlUG16/ppocrv6-tiny-det/2ba1506c0380b8f0b03dd142459aac66d4421f6c/inference.yml" }
+fresh download: 0.70 s
+  verify inference.onnx: Ok (sha256 193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8)
+  verify inference.yml: Ok (sha256 3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593)
+  inference.onnx: Request { endpoint: "https://huggingface.co", attempt: 1, range_from: Some(1000000) }
+  inference.onnx: Verifying
+  inference.onnx: Installed { path: "/tmp/nix-shell.HJan2O/.tmpSlUG16/ppocrv6-tiny-det/2ba1506c0380b8f0b03dd142459aac66d4421f6c/inference.onnx" }
+  inference.yml: AlreadyInstalled
+resume: Range requests [Some(1000000)]; first progress after resume at byte Some(1016375)
+live check passed
+test fetch_pp_ocrv6_tiny_det_from_hugging_face ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.92s
+
+(exit 0)

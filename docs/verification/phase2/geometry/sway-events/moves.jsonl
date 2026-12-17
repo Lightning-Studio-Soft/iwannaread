@@ -1,0 +1,13 @@
+{"kind":"configure-notify","session":"x11","cmd":"move absolute position 600 60","t_ms":1796230995966.812,"before":[702,85,400,300],"sway_content":[602,85,400,300],"loadavg":"85.13 76.26 56.31 79/12322 72171"}
+{"kind":"configure-notify","session":"x11","cmd":"move absolute position 500 60","t_ms":1796230997533.271,"before":[602,85,400,300],"sway_content":[502,85,400,300],"loadavg":"85.13 76.26 56.31 83/12312 72193"}
+{"kind":"configure-notify","session":"x11","cmd":"move absolute position 650 60","t_ms":1796230999142.353,"before":[502,85,400,300],"sway_content":[652,85,400,300],"loadavg":"85.13 76.26 56.31 88/12367 72238"}
+{"kind":"configure-notify","session":"x11","cmd":"move absolute position 450 60","t_ms":1796231000697.45,"before":[652,85,400,300],"sway_content":[452,85,400,300],"loadavg":"85.12 76.41 56.46 77/12336 72266"}
+{"kind":"configure-notify","session":"x11","cmd":"move absolute position 700 60","t_ms":1796231002322.361,"before":[452,85,400,300],"sway_content":[702,85,400,300],"loadavg":"85.12 76.41 56.46 83/12371 72321"}
+{"kind":"configure-notify","session":"x11","cmd":"move absolute position 550 60","t_ms":1796231003886.236,"before":[702,85,400,300],"sway_content":[552,85,400,300],"loadavg":"85.12 76.41 56.46 92/12340 72391"}
+{"kind":"sway-window-event","session":"wayland","cmd":"move right","t_ms":1796231011489.05,"before":[2,25,636,773],"sway_content":[642,25,636,773],"loadavg":"84.73 76.61 56.74 85/12341 72592"}
+{"kind":"sway-window-event","session":"wayland","cmd":"move left","t_ms":1796231013076.637,"before":[642,25,636,773],"sway_content":[2,25,636,773],"loadavg":"84.73 76.61 56.74 85/12362 72620"}
+{"kind":"sway-window-event","session":"wayland","cmd":"move right","t_ms":1796231014637.681,"before":[2,25,636,773],"sway_content":[642,25,636,773],"loadavg":"85.00 76.80 56.91 89/12341 72637"}
+{"kind":"sway-window-event","session":"wayland","cmd":"move left","t_ms":1796231016223.212,"before":[642,25,636,773],"sway_content":[2,25,636,773],"loadavg":"85.00 76.80 56.91 88/12348 72701"}
+{"kind":"sway-window-event","session":"wayland","cmd":"move right","t_ms":1796231017795.118,"before":[2,25,636,773],"sway_content":[642,25,636,773],"loadavg":"85.00 76.80 56.91 89/12354 72722"}
+{"kind":"sway-window-event","session":"wayland","cmd":"move left","t_ms":1796231019387.393,"before":[642,25,636,773],"sway_content":[2,25,636,773],"loadavg":"85.00 76.80 56.91 84/12323 72751"}
+{"kind":"none-control","session":"wayland","cmd":"move absolute position 300 420","t_ms":1796231028907.796,"before":[440,250,400,300],"sway_content":[302,445,400,300],"loadavg":"85.78 77.37 57.42 79/12233 73548"}

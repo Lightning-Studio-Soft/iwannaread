@@ -1,0 +1,11 @@
+gnome-shell: GNOME Shell 49.4
+mutter: 49.4
+xwayland: xwayland-24.1.12
+xwayland cmdline: /nix/store/9dvybknqj4ryl2li9c3jnk44zsaghylr-xwayland-24.1.12/bin/Xwayland :114 -rootless -noreset -accessx -core -auth /tmp/claude-1000/iwr-rt114/.mutter-Xwaylandauth.NVVOW3 -listenfd 4 -listenfd 5 -displayfd 6 -listenfd 7 -byteswappedclients -enable-ei-portal 
+experimental-features: [scale-monitor-framebuffer,xwayland-native-scaling]
+gsd-xsettings: /nix/store/yjcffnriqddwdmd4488fzxxw77b0i93m-gnome-settings-daemon-49.1/libexec/gsd-xsettings
+mesa for the compositor: /nix/store/x2mh4drhlh7wk3plcjj0b8ynsy3lphnj-mesa-25.2.6
+foot: foot version: 1.28.0 +pgo +ime +graphemes +toplevel-tag +blur -assertions
+overlay: /home/user/dev/iwannaread/.cache/target/x11-overlay/debug/x11-overlay
+date: 2026-10-08T19:07:18-04:00
+game: foot

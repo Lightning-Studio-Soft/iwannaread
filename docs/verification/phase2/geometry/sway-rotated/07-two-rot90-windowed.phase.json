@@ -1,0 +1,102 @@
+{
+  "n": 7,
+  "tag": "two-rot90-windowed",
+  "long": false,
+  "output": "HEADLESS-2",
+  "output_rect": {
+    "x": 1280,
+    "y": 0,
+    "width": 1080,
+    "height": 1920
+  },
+  "output_scale": 1.0,
+  "output_transform": "90",
+  "output_mode": {
+    "width": 1920,
+    "height": 1080,
+    "refresh": 0
+  },
+  "sway_content": [
+    1502,
+    725,
+    600,
+    400
+  ],
+  "sway_fullscreen": false,
+  "frame_size": [
+    600,
+    400
+  ],
+  "ncc": {
+    "h": 400,
+    "ms": {
+      "n": 5,
+      "p50": 1352.354
+    },
+    "ncc": 0.9902125597000122,
+    "ncc_coarse": 0.9243556261062622,
+    "w": 600,
+    "x": 222,
+    "y": 725
+  },
+  "ncc_logical": [
+    1502,
+    725
+  ],
+  "geometry": {
+    "age_ms": 39.845,
+    "content": [
+      1502.0,
+      725.0,
+      600.0,
+      400.0
+    ],
+    "fullscreen": false,
+    "logical": [
+      1502.0,
+      725.0,
+      600.0,
+      400.0
+    ],
+    "measured_wall_ms": 1796230602911.326,
+    "output": "HEADLESS-2",
+    "provider": "sway-ipc",
+    "scale": [
+      1.0,
+      1.0
+    ]
+  },
+  "map_box": [
+    37,
+    200,
+    525,
+    198
+  ],
+  "map_box_logical": [
+    1539.0,
+    925.0,
+    525.0,
+    198.0
+  ],
+  "xwayland_alone": null,
+  "loadavg": "73.44 61.12 43.48 77/12136 39442",
+  "ncc_logical_match": {
+    "score": 0.9902125597000122,
+    "crop": "600x400+0+0",
+    "origin": [
+      1502,
+      725
+    ]
+  },
+  "map_match": {
+    "score": 1.0,
+    "found": [
+      1539,
+      925
+    ],
+    "expected": [
+      1539.0,
+      925.0
+    ]
+  }
+}

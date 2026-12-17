@@ -1,0 +1,10 @@
+versiy = 0.55
+versionund = "blurred"
+font = "Not SaversionJP"
+show_original = "below"
+
+[hotkeys]
+toggle-arrange = "Alt+Shif=t+A"
+
+
+settion = true

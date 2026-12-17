@@ -1,0 +1,34 @@
+{
+  "kind": "models",
+  "pass": true,
+  "checks": [
+    {
+      "check": "interrupted_with_a_partial_file",
+      "pass": true
+    },
+    {
+      "check": "resume_finished",
+      "pass": true
+    },
+    {
+      "check": "resumed_with_range",
+      "pass": true
+    },
+    {
+      "check": "second_run_succeeds",
+      "pass": true
+    },
+    {
+      "check": "second_run_downloads_nothing",
+      "pass": true
+    },
+    {
+      "check": "every_file_verifies",
+      "pass": true
+    },
+    {
+      "check": "no_partial_left",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+/nix/store/rd80zp80kf406k9bm1z62h8qx2p14phv-llama-cpp-b13007/bin/llama-server

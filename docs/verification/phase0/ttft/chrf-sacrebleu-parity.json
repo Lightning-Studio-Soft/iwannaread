@@ -1,0 +1,48 @@
+{
+  "n_pairs": 40,
+  "sacrebleu": {
+    "chrf": {
+      "name": "chrF2",
+      "score": 55.21736752826063,
+      "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+      "nrefs": "1",
+      "case": "mixed",
+      "eff": "yes",
+      "nc": "6",
+      "nw": "0",
+      "space": "no",
+      "version": "2.6.0"
+    },
+    "chrfpp": {
+      "name": "chrF2++",
+      "score": 53.747414112188,
+      "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+      "nrefs": "1",
+      "case": "mixed",
+      "eff": "yes",
+      "nc": "6",
+      "nw": "2",
+      "space": "no",
+      "version": "2.6.0"
+    }
+  },
+  "mteval": {
+    "chrf": {
+      "name": "chrF2",
+      "score": 55.21736752826063,
+      "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|impl:mt-eval-0.1.0 (sacreBLEU-2.6.0-compatible)"
+    },
+    "chrfpp": {
+      "name": "chrF2++",
+      "score": 53.747414112188,
+      "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|impl:mt-eval-0.1.0 (sacreBLEU-2.6.0-compatible)"
+    }
+  },
+  "corpus_abs_diff": {
+    "chrf": 0,
+    "chrfpp": 0
+  },
+  "max_sentence_abs_diff_chrf": 0,
+  "max_sentence_abs_diff_chrfpp": 0,
+  "note": "sacreBLEU CLI sentence scores are printed with -w 16 (16 decimals), so diffs below 1e-13 are print rounding. The cargo test sacrebleu_parity compares the Python API at full precision and requires bit-identical results."
+}

@@ -1,0 +1,6 @@
+version = 1
+tar= "Noto Sans CJK JP"
+show_original = "below"
+
+[hotkeys]
+tackground_opren = true

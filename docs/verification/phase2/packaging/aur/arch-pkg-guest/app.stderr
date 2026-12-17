@@ -1,0 +1,40 @@
+2026-12-03T03:13:55.755475Z  INFO iwannaread: graphics gpu={"nvidia":false,"overlay_backend":"default","user_backend":null}
+2026-12-03T03:13:55.765652Z  INFO iwannaread: graphics gpu={"nvidia":false,"overlay_backend":"default","user_backend":null}
+iwannaread: downloading ppocrv6-tiny-det, ppocrv6-small-rec, opus-mt-ja-en (134.2 MB) into /home/tester/.local/share/iwannaread/models
+2026-12-03T03:13:55.805805Z  INFO iwannaread::overlay: control socket listening path=/tmp/rt/iwannaread.sock
+2026-12-03T03:13:56.146469Z  WARN wgpu_hal::gles::egl: Re-initializing Gles context due to Wayland window
+iwannaread: [ppocrv6-tiny-det 1/2] inference.onnx: 1.8 MB of 1.8 MB (100%)
+2026-12-03T03:13:56.672560Z  WARN cosmic_text::font::system: failed to get system locale, falling back to en-US
+iwannaread: [ppocrv6-tiny-det 1/2] inference.onnx: verified and installed
+iwannaread: [ppocrv6-tiny-det 2/2] inference.yml: 0.0 MB of 0.0 MB (100%)
+iwannaread: [ppocrv6-tiny-det 2/2] inference.yml: verified and installed
+iwannaread: [ppocrv6-small-rec 1/2] inference.onnx: 10.7 MB of 21.2 MB (50%)
+iwannaread: [ppocrv6-small-rec 1/2] inference.onnx: 20.3 MB of 21.2 MB (96%)
+iwannaread: [ppocrv6-small-rec 1/2] inference.onnx: 21.2 MB of 21.2 MB (100%)
+iwannaread: [ppocrv6-small-rec 1/2] inference.onnx: verified and installed
+iwannaread: [ppocrv6-small-rec 2/2] inference.yml: 0.2 MB of 0.2 MB (100%)
+iwannaread: [ppocrv6-small-rec 2/2] inference.yml: verified and installed
+iwannaread: [opus-mt-ja-en 1/5] config.json: 0.0 MB of 0.0 MB (100%)
+iwannaread: [opus-mt-ja-en 1/5] config.json: verified and installed
+iwannaread: [opus-mt-ja-en 2/5] vocab.json: 1.6 MB of 1.6 MB (100%)
+iwannaread: [opus-mt-ja-en 2/5] vocab.json: verified and installed
+iwannaread: [opus-mt-ja-en 3/5] source.spm: 0.8 MB of 0.8 MB (100%)
+iwannaread: [opus-mt-ja-en 3/5] source.spm: verified and installed
+iwannaread: [opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: 6.4 MB of 50.7 MB (12%)
+iwannaread: [opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: 18.8 MB of 50.7 MB (37%)
+iwannaread: [opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: 29.6 MB of 50.7 MB (58%)
+iwannaread: [opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: 39.9 MB of 50.7 MB (78%)
+iwannaread: [opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: 50.7 MB of 50.7 MB (100%)
+iwannaread: [opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: verified and installed
+iwannaread: [opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: 6.0 MB of 58.0 MB (10%)
+iwannaread: [opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: 15.4 MB of 58.0 MB (26%)
+iwannaread: [opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: 25.6 MB of 58.0 MB (44%)
+iwannaread: [opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: 38.9 MB of 58.0 MB (67%)
+iwannaread: [opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: 51.0 MB of 58.0 MB (87%)
+iwannaread: [opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: 58.0 MB of 58.0 MB (100%)
+iwannaread: [opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: verified and installed
+iwannaread: 3 model(s) installed in 14.9 s
+2026-12-03T03:14:11.231655Z  INFO iwannaread::run: OCR device report={"gpu":false,"why":"Vulkan lists no GPU, only llvmpipe (LLVM 23.1.5, 256 bits)"}
+2026-12-03T03:14:11.336106Z  INFO iwannaread::overlay: control socket listening path=/tmp/rt/iwannaread.sock
+2026-12-03T03:14:11.902145Z  WARN wgpu_hal::gles::egl: Re-initializing Gles context due to Wayland window
+2026-12-03T03:14:12.539082Z  WARN cosmic_text::font::system: failed to get system locale, falling back to en-US

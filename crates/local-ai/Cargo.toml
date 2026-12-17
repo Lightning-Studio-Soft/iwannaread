@@ -1,0 +1,32 @@
+[package]
+name = "iwr-local-ai"
+description = "Local AI for iwannaread: the managed llama-server, Ollama and running servers, the hardware check and the speed check"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+iwr-core.workspace = true
+iwr-translate.workspace = true
+iwr-models.workspace = true
+futures.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+toml = "1.1"
+getrandom = "0.3"
+sha2 = "0.10"
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls-no-provider", "http2", "system-proxy"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+tokio = { version = "1.53", features = ["rt", "time", "net", "fs"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+tempfile = "3.27"
+
+[lints]
+workspace = true

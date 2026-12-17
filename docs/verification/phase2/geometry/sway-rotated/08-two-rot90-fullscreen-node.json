@@ -1,0 +1,61 @@
+{
+  "id": 7,
+  "type": "floating_con",
+  "orientation": "none",
+  "percent": 1.0,
+  "urgent": false,
+  "marks": [],
+  "focused": false,
+  "layout": "none",
+  "border": "normal",
+  "current_border_width": 2,
+  "rect": {
+    "x": 1280,
+    "y": 0,
+    "width": 1080,
+    "height": 1920
+  },
+  "deco_rect": {
+    "x": 0,
+    "y": 0,
+    "width": 0,
+    "height": 0
+  },
+  "window_rect": {
+    "x": 0,
+    "y": 0,
+    "width": 1080,
+    "height": 1920
+  },
+  "geometry": {
+    "x": 0,
+    "y": 0,
+    "width": 600,
+    "height": 400
+  },
+  "name": "iwr rotated game",
+  "window": null,
+  "nodes": [],
+  "floating_nodes": [],
+  "focus": [],
+  "fullscreen_mode": 1,
+  "sticky": false,
+  "floating": "user_on",
+  "scratchpad_state": "none",
+  "pid": 35794,
+  "app_id": "",
+  "foreign_toplevel_identifier": "9d184b36584f32ce0bef3a736c42abb7",
+  "visible": true,
+  "max_render_time": 0,
+  "allow_tearing": false,
+  "shell": "xdg_shell",
+  "inhibit_idle": false,
+  "sandbox_engine": null,
+  "sandbox_app_id": null,
+  "sandbox_instance_id": null,
+  "tag": null,
+  "idle_inhibitors": {
+    "user": "none",
+    "application": "none"
+  }
+}

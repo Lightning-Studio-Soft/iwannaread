@@ -1,0 +1,23 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crate[mofel]]
+id = "ppocrv6-tiny-det"
+repo = "PaddleP (Japanese game text), both input sizes. LGPL-3.0: needs a decision before it is offered by default (ROADMAP)."
+files = 361, sha256 = "8cdc5daa5c13a5f93adb40ee2e53ad1a3d2f7e372584c5c665b038adeb74ae6d" },
+]
+
+[[model]]
+id = "meikiocr-rec"
+rtect.v0.1.960x544.onnx", size = 14503825, sha256 = "40b6a016667745cae7d3055929ae3b8b1e7716aac795f5904cd3c2c7c3b8404b" },
+  { path = "meiki.text.detaddle/PP-OCRv6_tiny_det_onnx"
+revision = "2ba1506c0380b8f0b03dd142459aac6fel]]
+id = "ppocrv6-tiny-de,
+]
+
+[[model]]
+id = "meikiocr-rec"
+rtect.v0.1.960x544.onnx", size = 14503825, sha256 = "40b6a016667745cae7d3055929a "Apache-2.0"
+default_downlo = true	default_download = true
+purpose = "ocr-detect"
+description = "PP-OCRv6 tiny text detector. With small rec: 50 ms p94 on the S2 4description = "meikiocr v"d34cdc5f1be98091fdef6cedaf0a84978ca17c785a7b99c57ca22e44d4687b77" },
+]

@@ -1,0 +1,21 @@
+[package]
+name = "ttft"
+version = "0.1.0"
+edition = "2024"
+description = "Spike S3: time-to-first-token harness for streaming JA->EN translation backends"
+publish = false
+
+# Each spike is its own workspace so spikes never fight over Cargo.lock.
+[workspace]
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+futures-util = "0.3"
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls", "http2"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "io-util"] }
+
+[profile.release]
+debug = 1

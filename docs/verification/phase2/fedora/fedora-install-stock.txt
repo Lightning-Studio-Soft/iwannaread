@@ -1,0 +1,36 @@
+a3e9f03b7250744c635a96de0d385910cd1306c38510dc1e1227d903e655c17b  iwannaread.flatpak
+fedora	system,oci
+fedora-testing	system,disabled,oci
+Installing runtime/org.freedesktop.Platform.GL.default/x86_64/26.08
+Installing runtime/org.freedesktop.Platform.GL.default/x86_64/26.08-extra
+Installing runtime/org.freedesktop.Platform.Locale/x86_64/26.08
+Installing runtime/org.freedesktop.Platform.codecs-extra/x86_64/26.08-extra
+Installing runtime/org.gtk.Gtk3theme.Breeze/x86_64/3.22
+Installing runtime/org.freedesktop.Platform/x86_64/26.08
+Installing app/<old-app-id>/x86_64/stable
+
+real	0m15.185s
+user	0m6.816s
+sys	0m2.781s
+
+flathub
+iwannaread-origin	disabled,no-enumerate,no-gpg-verify
+<old-app-id>	0.1.0	stable	iwannaread-origin	113.1 MB
+org.freedesktop.Platform	freedesktop-sdk-26.08.2	26.08	flathub	721.9 MB
+org.freedesktop.Platform.GL.default	26.2.2	26.08	flathub	469.9 MB
+org.freedesktop.Platform.GL.default	26.2.2	26.08-extra	flathub	469.9 MB
+org.freedesktop.Platform.codecs-extra		26.08-extra	flathub	45.6 MB
+org.gtk.Gtk3theme.Breeze	6.7.2	3.22	flathub	649.7 kB
+[Context]
+shared=network;
+sockets=wayland;
+devices=all;
+
+[Session Bus Policy]
+org.kde.StatusNotifierWatcher=talk
+org.kde.StatusNotifierItem-2-1=own
+org.freedesktop.secrets=talk
+
+[Environment]
+IWR_FONT_REGULAR=/app/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc
+IWR_FONT_BOLD=/app/share/fonts/noto-cjk/NotoSansCJK-Bold.ttc

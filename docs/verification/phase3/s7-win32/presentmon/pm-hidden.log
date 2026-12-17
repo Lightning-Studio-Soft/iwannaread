@@ -1,0 +1,11 @@
+exit 0
+--- stdout
+Started recording.
+Stopped recording.
+
+--- stderr
+warning: PresentMon requires elevated privilege in order to query processes that are
+         short-running or started on another account.  Without it, those processes will
+         be listed as '<unknown>' and they can't be targeted by --process_name nor trigger
+         --terminate_on_proc_exit.
+

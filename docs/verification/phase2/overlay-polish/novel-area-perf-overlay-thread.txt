@@ -1,0 +1,46 @@
+# perf record -F 499 -t <main thread> on a lane novel-area run (passed); perf report --no-children --sort symbol, top 45
+     4.58%  [.] <iced_widget::pin::Pin<iwannaread::overlay::Message> as core::convert::Into<iced_core::element::Element<iwannaread::overlay::Message, iced_core:
+     4.14%  [.] <cosmic_text::buffer::LayoutRunIter as core::iter::traits::iterator::Iterator>::next                                                            
+     3.77%  [.] __powf_fma                                                                                                                                      
+     3.14%  [.] <wayland_backend::sys::client_impl::InnerBackend>::send_request                                                                                 
+     2.86%  [.] <alloc::vec::into_iter::IntoIter<alloc::rc::Rc<core::cell::RefCell<dyn calloop::sources::IdleDispatcher<<layershellev::WindowState<_>>::running_
+     2.17%  [.] <smallvec::SmallVec<[wayland_backend::protocol::Argument<wayland_backend::sys::client::ObjectId, i32>; 4]> as core::iter::traits::collect::Exten
+     1.93%  [.] _int_free_chunk                                                                                                                                 
+     1.54%  [.] __memmove_avx512_unaligned_erms                                                                                                                 
+     1.48%  [.] core::sync::atomic::atomic_compare_exchange::<u32>                                                                                              
+     1.47%  [.] pthread_mutex_lock@@GLIBC_2.2.5                                                                                                                 
+     1.45%  [.] <u64 as core::borrow::Borrow<u64>>::borrow                                                                                                      
+     1.44%  [.] <calloop::list::SourceList<<layershellev::WindowState<_>>::running_with_proxy_option::EventWrapper<layershellev::WindowState<iced_core::window::
+     1.41%  [.] <wgpu::backend::wgpu_core::CoreSurface as wgpu::dispatch::SurfaceInterface>::get_current_texture                                                
+     1.28%  [.] <iced_wgpu::Renderer as iced_core::renderer::Renderer>::end_layer                                                                               
+     1.21%  [.] <polling::Poller>::wait_impl                                                                                                                    
+     1.15%  [.] <wayland_backend::sys::client_impl::InnerBackend>::info                                                                                         
+     0.98%  [.] _int_malloc                                                                                                                                     
+     0.97%  [.] <wgpu_core::registry::Registry<wgpu_core::resource::Fallible<wgpu_core::resource::Buffer>>>::get                                                
+     0.92%  [.] core::sync::atomic::atomic_load::<usize>                                                                                                        
+     0.83%  [.] wl_list_insert                                                                                                                                  
+     0.83%  [.] core::ptr::drop_glue::<iced_layershell::multi_window::event_queue::batches::{closure#0}>                                                        
+     0.82%  [.] <iced_layershell::multi_window::Context<iced_layershell::build_pattern::daemon::with_title::WithTitle<iced_layershell::build_pattern::daemon::wi
+     0.82%  [.] <alloc::vec::Vec<iwr_core::geometry::Rect>>::extend_trusted::<core::iter::adapters::map::Map<core::slice::iter::Iter<iwannaread::overlay::AreaBl
+     0.81%  [.] <std::collections::hash::map::Entry<iced_core::window::id::Id, iced_runtime::user_interface::Cache>>::or_insert_with::<<iced_layershell::user_in
+     0.80%  [.] <smallvec::SmallVec<[wayland_backend::protocol::Argument<wayland_backend::sys::client::ObjectId, i32>; 4]> as core::iter::traits::collect::FromI
+     0.79%  [.] <wayland_backend::sys::client_impl::InnerBackend>::lock_state                                                                                   
+     0.78%  [.] _mesa_trace_scope_begin.constprop.0                                                                                                             
+     0.76%  [.] <core::option::Option<iced_core::theme::Theme> as core::convert::From<iced_core::theme::Theme>>::from                                           
+     0.74%  [.] <wgpu_core::track::buffer::BufferTracker>::set_single                                                                                           
+     0.73%  [.] core::ptr::drop_glue::<[wayland_backend::protocol::Argument<wayland_backend::sys::client::ObjectId, std::os::fd::owned::BorrowedFd>]>           
+     0.71%  [.] malloc                                                                                                                                          
+     0.68%  [.] <smallvec::SmallVec<[wayland_backend::protocol::Argument<wayland_backend::sys::client::ObjectId, i32>; 4]>>::triple_mut                         
+     0.68%  [.] <char>::is_whitespace                                                                                                                           
+     0.66%  [.] core::ptr::drop_glue::<alloc::vec::drain::Drain<calloop::sys::PollEvent>>                                                                       
+     0.66%  [.] <layershellev::WindowState<iced_core::window::id::Id>>::running_with_proxy_option::<iced_layershell::multi_window::run<iced_layershell::build_pa
+     0.65%  [.] <wayland_backend::sys::client_impl::InnerBackend>::dispatch_inner_queue                                                                         
+     0.65%  [.] __GI___pthread_mutex_unlock_usercnt                                                                                                             
+     0.61%  [.] <calloop::loop_logic::EventLoop<<layershellev::WindowState<_>>::running_with_proxy_option::EventWrapper<layershellev::WindowState<iced_core::win
+     0.60%  [.] <alloc::vec::into_iter::IntoIter<alloc::boxed::Box<dyn iced_futures::subscription::Recipe<Output = iced_layershell::event::OutputLayoutEvent>>> 
+     0.59%  [.] <alloc::raw_vec::RawVec<iced_futures::subscription::Subscription<iwannaread::overlay::Message>>>::grow_one                                      
+     0.57%  [.] <futures_channel::oneshot::Sender<()> as core::ops::drop::Drop>::drop                                                                           
+     0.56%  [.] <smallvec::SmallVec<[ash::vk::definitions::BufferCopy; 32]> as core::iter::traits::collect::Extend<ash::vk::definitions::BufferCopy>>::extend::<
+     0.55%  [.] <calloop::loop_logic::EventIterator as core::iter::traits::iterator::Iterator>::next                                                            
+     0.54%  [.] <layershellev::WindowState<iced_core::window::id::Id>>::running_with_proxy_option::<iced_layershell::multi_window::run<iced_layershell::build_pa
+     0.53%  [.] <alloc::vec::Vec<iced_core::element::Element<iwannaread::overlay::Message, iced_core::theme::Theme, iced_renderer::fallback::Renderer<iced_wgpu:

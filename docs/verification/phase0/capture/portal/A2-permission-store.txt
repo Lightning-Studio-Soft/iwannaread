@@ -1,0 +1,25 @@
+# PermissionStore.List("screencast")
+method return time=1791498769.288868 sender=:1.2 -> destination=:1.15 serial=11 reply_serial=2
+   array [
+      string "YRSyZG4cG9sx4LEJVr_CDQ"
+   ]
+# PermissionStore.Lookup("screencast", "YRSyZG4cG9sx4LEJVr_CDQ")
+method return time=1791498769.295393 sender=:1.2 -> destination=:1.17 serial=13 reply_serial=2
+   array [
+      dict entry(
+         string "io.github.iwannaread.Spike"
+         array [
+            string "yes"
+         ]
+      )
+   ]
+   variant       struct {
+         string "wlroots"
+         uint32 1
+         variant             array [
+               dict entry(
+                  string "output_name"
+                  variant                      string "HEADLESS-1"
+               )
+            ]
+      }

@@ -1,0 +1,8 @@
+./bin/iwannaread
+./bin/.iwannaread-wrapped
+./libexec/iwannaread-usb-power-fix
+./share/applications/<old-app-id>.desktop
+./share/icons/hicolor/scalable/apps/<old-app-id>.svg
+./share/licenses/iwannaread/LICENSE
+./share/licenses/iwannaread/THIRD-PARTY-NOTICES
+./share/metainfo/<old-app-id>.metainfo.xml

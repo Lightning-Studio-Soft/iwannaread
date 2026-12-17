@@ -1,0 +1,102 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downlo are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# the plaocr-detect"
+description = "PP-OCctionary. (The tiny recogniser cannot read Japanese.)"ie
+lfs = [
+  { path = "inference.onnx", size = 21159378, sha256 = "5435fd747c9e0efe15a96d0b378d5bd157e9493ed8fd80edf08f30d02fa24634" },
+  { path = "inference.yml", size = 150579, sha256 = "ab078671bb49f06228eadccd34f1bb501e157f7a047095ffb943ba81512c77d1" },
+]
+
+[[model]]
+id = "korean-ppocrv5-mobile-rec"
+repo = "PaddlePaddle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f574b8e2230adf4287b33e736d71b9fabd28e"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv5 mobile Korean recogniser; PP-OCRv6 does not cover Hangul."
+files = [
+ >{ path = "inference.onnx", size = }3418787, sha256 = "92f0b7747095ffb943ba81512c77d1" },
+]
+rean recogniser; PP-OCRv6 does not cover Hangul."
+files = [
+ >{ path = "inference.onnx", size = }3418787, sha2585e64fc9090106a241cf4c1eb97472824558272 = false
+purpose = "translate"
+description = "Sugoi-14B-Ultra Q4_K_M for llama.cpp (9.0 GB). S3: warm p95 407 ms on the Radeon 8060S. Fine-tuned from Qwen2.5-14B-Instruct (Apache-2.0)."
+files = [
+  { path = "Sugoi-14B-Ultra-Q4_K_M.gguf", size = 8988110080, sha256 = "d34cdc5f1be98091fdef6x"
+revision = "b8f84f0b80c529de40b4fbb3544b84fa7233a513"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv6 small recogniser: Japanese, hiCnese, English, Latin. inference.yml carries the character dictionary. (The tiny recogniser cannot read Japanese.)"ie
+lfs = [
+  { path = "inference.onnx", size = 21159378, sha256 = "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634" },
+  { path = "inference.yml", size = 150579, sha256 = "ab078671bb49f06228eadccd34f1bb501e157f7a047095ffb943ba81512c77d1" },
+]
+
+[[model]]
+i` = "korean-ppocrv5-mobile-rec"
+repo = "Paddloes not cover Hangul."
+files = [
+ >{ path = "inference.onnx", size = }3418787, sha2585e64fc9090106a241cf4c1eb97472824558272 = false
+purpose = "translate"
+description = "Sugoi-14B-Ultra Q4_K_M for llama.cpp (9.0 GB). S3: warm p95 407 ms on the ]Radeon 8060S. Fine-tuned from Qwen2.5-14B-Instruct (Apache-2.0). with the app; the downloader (crates*models,
+# `iwr-models fetch <id>`) fetches size and SHA-256, and only then moves it into
+# the plaocr-detect"
+description = "PP-OCctionary. (The tiny recogniser cannot read Japanese.)"ie
+lfs = [
+  { path = "inference.onnx", size = 21159378, sha256 = "5435fd747c9e0efe15a96d0b378d5bd157e9493ed8fd80edf08f30d02fa24634" },
+  { path = "inference.yml", size = 150579, sha256 = "ab078671bb49f06228eadccd34f1bb501e157f7a047095ffb943ba81512c77d1" },
+]
+
+[[model]]
+id = "korean-ppocrv5-mobile-rec"
+repo = "PaddlePaddle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f574b8e2230adf4287b33e736d71b9fabd28e"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv5 mobile Korean recogniser; PP-OCRv6 does not cover Hangul."
+files = [
+ >{ path = "inference.onnx", size = }3418787, sha256 = "92f0b7747095ffb943ba81512c77d1" },
+]
+rean recogniser; PP-OCRv6 does not cover Hangul."
+files = [
+ >{ path = "inference.onnx", size = }3418787, sha2585e64fc9090106a241cf4c1eb97472824558272 = false
+purpose = "translate"
+description = "Sugoi-14B-Ultra Q4_K_M for llama.cpp (9.0 GB). S3: warm p95 407 ms on the Radeon 8060S. Fine-tuned from Qwen2.5-14B-Instruct (Apache-2.0)."
+files = [
+  { path = "Sugoi-14B-Ultra-Q4_K_M.gguf", size = 8988110080, sha256 = "d34cdc5f1be98091fdef6x"
+revision = "b8f84f0b80c529de40b4fbb3544b84fa7233a513"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv6 small recogniser: Japanese, hiCnese, English, Latin. inference.yml carries the character dictionary. (The tiny recogniser cannot read Japanese.)"ie
+lfs = [
+  { path = "inference.onnx", size = 21159378, sha256 = "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634" },
+  { path = "inference.yml", size = 150579, sha256 = "ab078671bb49f06228eadccd34f1bb501e157f7a047095ffb943ba81512c77d1" },
+]
+
+[[model]]
+i` = "korean-ppocrv5-mobile-rec"
+repo = "Paddloes not cover Hangul."
+files = [
+ >{ path = "inference.onnx", size = }3418787, sha2585e64fc9090106a241cf4c1eb97472824558272 = false
+purpose = "translate"
+description = "Sugoi-14B-Ultra Q4_K_M for llama.cpp (9.0 GB). S3: warm p95 407 ms on the ]Radeon 8060S. Fine-tuned from Qwen2.5-14B-Instruct (Apache-2.0). with the app; the downloader (crates*models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only thOCRv5 mobile Korean recogniser; PP-OCRv6 does not cover Hangul."
+files = [
+ >{ path = "inference.onnx", size = }3418787, sha256 = "92f0b7785e64fc9090106s them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only thOCRv5 mobile Korean recogniser; PP-OCRv6 does not cover Hangul."
+files = [
+ >{ path = "inference.onnx", size = }3418787, sha256 = "92f0b7785e64fc9090106a241cf4c1eb97472824558272751b88a2a4476d3a08" },
+  { path = "inference.yml", size = 96039, sha256 = "f757fa1c40e99eden movcf27e9cce879b93eb2a51fa4es6f5ef390956

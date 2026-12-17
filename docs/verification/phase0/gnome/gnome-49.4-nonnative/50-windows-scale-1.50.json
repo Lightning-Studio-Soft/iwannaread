@@ -1,0 +1,54 @@
+{
+  "focus_window": {
+    "title": "iwr-game",
+    "wm_class": "iwr-game",
+    "client": "wayland",
+    "type": 0,
+    "above": false,
+    "fullscreen": true,
+    "has_focus": true,
+    "skip_taskbar": false,
+    "rect": [
+      0,
+      0,
+      1280,
+      720
+    ]
+  },
+  "overview_visible": false,
+  "monitor_scale": 1.5,
+  "stack_bottom_to_top": [
+    {
+      "title": "iwr-game",
+      "wm_class": "iwr-game",
+      "client": "wayland",
+      "type": 0,
+      "above": false,
+      "fullscreen": true,
+      "has_focus": true,
+      "skip_taskbar": false,
+      "rect": [
+        0,
+        0,
+        1280,
+        720
+      ]
+    },
+    {
+      "title": "iwr-x11-overlay",
+      "wm_class": "IwrX11Overlay",
+      "client": "x11",
+      "type": 7,
+      "above": true,
+      "fullscreen": false,
+      "has_focus": false,
+      "skip_taskbar": true,
+      "rect": [
+        260,
+        464,
+        760,
+        196
+      ]
+    }
+  ]
+}

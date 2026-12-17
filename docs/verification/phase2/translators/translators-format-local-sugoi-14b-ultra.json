@@ -1,0 +1,47 @@
+{
+  "run": "translators-local-sugoi-14b-ultra",
+  "model": "sugoi-14b-ultra",
+  "lines": 300,
+  "errors": 0,
+  "error_examples": [],
+  "speaker_echo_raw": 21,
+  "speaker_echo_left": 15,
+  "wrapping_quotes_raw": 3,
+  "multi_line": 0,
+  "meta_commentary": 0,
+  "japanese_left": 0,
+  "empty": 0,
+  "too_long": 0,
+  "examples": {
+    "speaker_echo_raw": [
+      "s01-02",
+      "s03-02",
+      "s04-01",
+      "s06-01",
+      "s07-01",
+      "s09-01",
+      "s16-01",
+      "s17-01"
+    ],
+    "speaker_echo_left": [
+      "s03-02",
+      "s04-01",
+      "s20-02",
+      "s20-03",
+      "s20-04",
+      "s20-05",
+      "s20-06",
+      "s20-07"
+    ],
+    "wrapping_quotes_raw": [
+      "s08-01",
+      "s10-01",
+      "s12-01"
+    ],
+    "multi_line": [],
+    "meta_commentary": [],
+    "japanese_left": [],
+    "empty": [],
+    "too_long": []
+  }
+}

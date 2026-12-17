@@ -1,0 +1,17 @@
+$ iwr-pipeline-report spans docs/verification/phase2/quality/latency/latency-novel-subtitle-spans.jsonl --budget scripts/e2e/latency-budget.json
+exit 0
+budget capture.frame: p95 0.2 <= 5 ms ok
+budget ocr.detect: p95 80.4 <= 300 ms ok
+budget ocr.recognize: p95 112.2 <= 400 ms ok
+budget overlay.layout: p95 0.4 <= 10 ms ok
+budget preprocess: p95 0.4 <= 10 ms ok
+budget translate: p95 319.2 <= 1500 ms ok
+
+# mutation: ocr.detect budgeted at 10 ms
+exit 1
+budget capture.frame: p95 0.2 <= 5 ms ok
+budget ocr.recognize: p95 112.2 <= 400 ms ok
+budget overlay.layout: p95 0.4 <= 10 ms ok
+budget preprocess: p95 0.4 <= 10 ms ok
+budget translate: p95 319.2 <= 1500 ms ok
+FAIL budget ocr.detect: p95 80.4 > 10 ms

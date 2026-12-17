@@ -1,0 +1,14 @@
+idle ok 715375 ms
+game pid 12108 hwnd 0x670094 listed pid 12108 z 11 rect 3840,0,2560,1440 ex []
+point 5120,700 : hit hwnd 0xb403e4 same_as_game False pid 27164 pid_is_game False title_empty False in_windows_list False z  rect  ex [TOPMOST]
+point 3900,50 : hit hwnd 0x1e0126 same_as_game False pid 27164 pid_is_game False title_empty True in_windows_list False z  rect  ex [LAYERED TOPMOST]
+point 6300,1300 : hit hwnd 0x1e0126 same_as_game False pid 27164 pid_is_game False title_empty True in_windows_list False z  rect  ex [LAYERED TOPMOST]
+point 4500,400 : hit hwnd 0x1e0126 same_as_game False pid 27164 pid_is_game False title_empty True in_windows_list False z  rect  ex [LAYERED TOPMOST]
+point 5120,1380 : hit hwnd 0x1e0126 same_as_game False pid 27164 pid_is_game False title_empty True in_windows_list False z  rect  ex [LAYERED TOPMOST]
+foreground hwnd 0xb403e4 is_game False pid_is_game False
+z 2 rect 3623,48,217,64 ex [LAYERED TOPMOST TOOLWINDOW] pid_is_game False title_empty True
+z 3 rect 0,2076,3840,84 ex [TOPMOST TOOLWINDOW] pid_is_game False title_empty True
+z 11 rect 3840,0,2560,1440 ex [] pid_is_game True title_empty False
+z 15 rect 0,0,0,0 ex [] pid_is_game False title_empty False
+z 28 rect -12,-12,3864,2100 ex [] pid_is_game False title_empty False
+z 34 rect 3828,-12,2584,1416 ex [] pid_is_game False title_empty False

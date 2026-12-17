@@ -1,0 +1,108 @@
+(xdg-desktop-portal-gnome:1073765): GLib-DEBUG: 20:58:31.033: setenv()/putenv() are not thread-safe and should not be used after threads are created
+(xdg-desktop-portal-gnome:1073765): GLib-DEBUG: 20:58:31.033: setenv()/putenv() are not thread-safe and should not be used after threads are created
+(xdg-desktop-portal-gnome:1073765): GLib-GIO-DEBUG: 20:58:31.037: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+(xdg-desktop-portal-gnome:1073765): GLib-GIO-DEBUG: 20:58:31.045: _g_io_module_get_default: Found default implementation keyfile (GKeyfileSettingsBackend) for ‘gsettings-backend’
+XDP: org.gnome.settings-daemon.plugins.xsettings schema not found
+=== run1 2026-10-08T20:58:31-04:00 ===
+
+** (xdg-desktop-portal-gnome:1073765): WARNING **: 20:58:32.247: Failed to associate portal window with parent window 
+nts-minimal-2.37/share/fonts
+XDP: providing org.freedesktop.impl.portal.Settings
+XDP: providing org.freedesktop.impl.portal.FileChooser
+XDP: providing org.freedesktop.impl.portal.Access
+XDP: providing org.freedesktop.impl.portal.Account
+XDP: providing org.freedesktop.impl.portal.AppChooser
+XDP: providing org.freedesktop.impl.portal.Background
+XDP: providing org.freedesktop.impl.portal.Lockdown
+XDP: providing org.freedesktop.impl.portal.Print
+XDP: providing org.freedesktop.impl.portal.Screenshot
+XDP: providing org.freedesktop.impl.portal.Wallpaper
+XDP: providing org.freedesktop.impl.portal.DynamicLauncher
+XDP: providing org.freedesktop.impl.portal.Notification
+XDP: providing org.freedesktop.impl.portal.Usb
+XDP: providing org.freedesktop.impl.portal.GlobalShortcuts
+XDP: org.freedesktop.impl.portal.desktop.gnome acquired
+XDP: providing org.freedesktop.impl.portal.ScreenCast
+XDP: providing org.freedesktop.impl.portal.Clipboard
+XDP: providing org.freedesktop.impl.portal.InputCapture
+XDP: providing org.freedesktop.impl.portal.RemoteDesktop
+XDP: Received running-applications-changed from gnome-shell
+XDP: Emitting RunningApplicationsChanged
+XDP: Received running-applications-changed from gnome-shell
+XDP: Received running-applications-changed from gnome-shell
+XDP: Received running-applications-changed from gnome-shell
+(xdg-desktop-portal-gnome:1073765): Gtk-DEBUG: 20:58:34.077: snapshot symbolic icon as recolored node
+(xdg-desktop-portal-gnome:1075316): GLib-DEBUG: 20:58:50.985: setenv()/putenv() are not thread-safe and should not be used after threads are created
+(xdg-desktop-portal-gnome:1075316): GLib-DEBUG: 20:58:50.986: setenv()/putenv() are not thread-safe and should not be used after threads are created
+(xdg-desktop-portal-gnome:1075316): GLib-GIO-DEBUG: 20:58:50.990: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+(xdg-desktop-portal-gnome:1075316): GLib-GIO-DEBUG: 20:58:50.998: _g_io_module_get_default: Found default implementation keyfile (GKeyfileSettingsBackend) for ‘gsettings-backend’
+XDP: org.gnome.settings-daemon.plugins.xsettings schema not found
+=== run2-portals 2026-10-08T20:58:51-04:00 ===
+(xdg-desktop-portal-gnome:1076755): GLib-DEBUG: 20:59:09.915: setenv()/putenv() are not thread-safe and should not be used after threads are created
+(xdg-desktop-portal-gnome:1076755): GLib-DEBUG: 20:59:09.916: setenv()/putenv() are not thread-safe and should not be used after threads are created
+(xdg-desktop-portal-gnome:1076755): GLib-GIO-DEBUG: 20:59:09.922: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+(xdg-desktop-portal-gnome:1076755): GLib-GIO-DEBUG: 20:59:09.929: _g_io_module_get_default: Found default implementation keyfile (GKeyfileSettingsBackend) for ‘gsettings-backend’
+XDP: org.gnome.settings-daemon.plugins.xsettings schema not found
+=== run2-relaunch 2026-10-08T20:59:10-04:00 ===
+
+** (xdg-desktop-portal-gnome:1076755): WARNING **: 20:59:11.152: Failed to associate portal window with parent window 
+nts-minimal-2.37/share/fonts
+XDP: providing org.freedesktop.impl.portal.Settings
+XDP: providing org.freedesktop.impl.portal.FileChooser
+XDP: providing org.freedesktop.impl.portal.Access
+XDP: providing org.freedesktop.impl.portal.Account
+XDP: providing org.freedesktop.impl.portal.AppChooser
+XDP: providing org.freedesktop.impl.portal.Background
+XDP: providing org.freedesktop.impl.portal.Lockdown
+XDP: providing org.freedesktop.impl.portal.Print
+XDP: providing org.freedesktop.impl.portal.Screenshot
+XDP: providing org.freedesktop.impl.portal.Wallpaper
+XDP: providing org.freedesktop.impl.portal.DynamicLauncher
+XDP: providing org.freedesktop.impl.portal.Notification
+XDP: providing org.freedesktop.impl.portal.Usb
+XDP: providing org.freedesktop.impl.portal.GlobalShortcuts
+XDP: org.freedesktop.impl.portal.desktop.gnome acquired
+XDP: providing org.freedesktop.impl.portal.ScreenCast
+XDP: providing org.freedesktop.impl.portal.RemoteDesktop
+XDP: providing org.freedesktop.impl.portal.Clipboard
+XDP: providing org.freedesktop.impl.portal.InputCapture
+XDP: Received running-applications-changed from gnome-shell
+XDP: Emitting RunningApplicationsChanged
+XDP: Received running-applications-changed from gnome-shell
+XDP: Received running-applications-changed from gnome-shell
+XDP: Received running-applications-changed from gnome-shell
+(xdg-desktop-portal-gnome:1076755): Gtk-DEBUG: 20:59:12.990: snapshot symbolic icon as recolored node
+(xdg-desktop-portal-gnome:1079303): GLib-DEBUG: 20:59:40.487: setenv()/putenv() are not thread-safe and should not be used after threads are created
+(xdg-desktop-portal-gnome:1079303): GLib-DEBUG: 20:59:40.488: setenv()/putenv() are not thread-safe and should not be used after threads are created
+(xdg-desktop-portal-gnome:1079303): GLib-GIO-DEBUG: 20:59:40.492: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+(xdg-desktop-portal-gnome:1079303): GLib-GIO-DEBUG: 20:59:40.500: _g_io_module_get_default: Found default implementation keyfile (GKeyfileSettingsBackend) for ‘gsettings-backend’
+XDP: org.gnome.settings-daemon.plugins.xsettings schema not found
+=== run2-full 2026-10-08T20:59:40-04:00 ===
+
+** (xdg-desktop-portal-gnome:1079303): WARNING **: 20:59:41.731: Failed to associate portal window with parent window 
+nts-minimal-2.37/share/fonts
+XDP: providing org.freedesktop.impl.portal.Settings
+XDP: providing org.freedesktop.impl.portal.FileChooser
+XDP: providing org.freedesktop.impl.portal.Access
+XDP: providing org.freedesktop.impl.portal.Account
+XDP: providing org.freedesktop.impl.portal.AppChooser
+XDP: providing org.freedesktop.impl.portal.Background
+XDP: providing org.freedesktop.impl.portal.Lockdown
+XDP: providing org.freedesktop.impl.portal.Print
+XDP: providing org.freedesktop.impl.portal.Screenshot
+XDP: providing org.freedesktop.impl.portal.Wallpaper
+XDP: providing org.freedesktop.impl.portal.DynamicLauncher
+XDP: providing org.freedesktop.impl.portal.Notification
+XDP: providing org.freedesktop.impl.portal.Usb
+XDP: providing org.freedesktop.impl.portal.GlobalShortcuts
+XDP: org.freedesktop.impl.portal.desktop.gnome acquired
+XDP: providing org.freedesktop.impl.portal.ScreenCast
+XDP: providing org.freedesktop.impl.portal.RemoteDesktop
+XDP: providing org.freedesktop.impl.portal.Clipboard
+XDP: providing org.freedesktop.impl.portal.InputCapture
+XDP: Received running-applications-changed from gnome-shell
+XDP: Emitting RunningApplicationsChanged
+XDP: Received running-applications-changed from gnome-shell
+XDP: Received running-applications-changed from gnome-shell
+XDP: Received running-applications-changed from gnome-shell
+(xdg-desktop-portal-gnome:1079303): Gtk-DEBUG: 20:59:43.580: snapshot symbolic icon as recolored node

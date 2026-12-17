@@ -1,0 +1,1 @@
+2026-10-18T19:03:32.789593Z  INFO iwannaread::run: OCR device report={"adapter":"AMD Radeon 8060S Graphics (RADV STRIX_HALO) (radv)","gpu":true}

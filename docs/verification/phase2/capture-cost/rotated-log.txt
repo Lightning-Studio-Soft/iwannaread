@@ -1,0 +1,42 @@
+normal: {"size_first":[1280,800],"transform":0,"error":null} vs grim {"differing":0,"total":1024000}
+PASS normal_frame_delivered_at_1280x800
+PASS normal_transform_reported
+PASS normal_frame_equals_grim
+90: {"size_first":[800,1280],"transform":3,"error":null} vs grim {"differing":0,"total":1024000}
+PASS 90_frame_delivered_at_800x1280
+PASS 90_transform_reported
+PASS 90_frame_equals_grim
+180: {"size_first":[1280,800],"transform":2,"error":null} vs grim {"differing":0,"total":1024000}
+PASS 180_frame_delivered_at_1280x800
+PASS 180_transform_reported
+PASS 180_frame_equals_grim
+PASS 180_frame_equals_normal_frame
+270: {"size_first":[800,1280],"transform":1,"error":null} vs grim {"differing":0,"total":1024000}
+PASS 270_frame_delivered_at_800x1280
+PASS 270_transform_reported
+PASS 270_frame_equals_grim
+PASS 270_frame_equals_90_frame
+flipped: {"size_first":[1280,800],"transform":4,"error":null} vs grim {"differing":0,"total":1024000}
+PASS flipped_frame_delivered_at_1280x800
+PASS flipped_transform_reported
+PASS flipped_frame_equals_grim
+PASS flipped_frame_equals_normal_frame
+flipped-90: {"size_first":[800,1280],"transform":7,"error":null} vs grim {"differing":0,"total":1024000}
+PASS flipped-90_frame_delivered_at_800x1280
+PASS flipped-90_transform_reported
+PASS flipped-90_frame_equals_grim
+PASS flipped-90_frame_equals_90_frame
+flipped-180: {"size_first":[1280,800],"transform":6,"error":null} vs grim {"differing":0,"total":1024000}
+PASS flipped-180_frame_delivered_at_1280x800
+PASS flipped-180_transform_reported
+PASS flipped-180_frame_equals_grim
+PASS flipped-180_frame_equals_normal_frame
+flipped-270: {"size_first":[800,1280],"transform":5,"error":null} vs grim {"differing":0,"total":1024000}
+PASS flipped-270_frame_delivered_at_800x1280
+PASS flipped-270_transform_reported
+PASS flipped-270_frame_equals_grim
+PASS flipped-270_frame_equals_90_frame
+window 796x1253, region 79,751,557x313: {"size_first":[557,313],"error":null} vs cut {"differing":0,"total":174341}
+PASS window_region_size
+PASS window_region_equals_cut_of_whole
+rotated: ALL PASS

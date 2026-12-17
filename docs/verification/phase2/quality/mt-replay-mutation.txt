@@ -1,0 +1,26 @@
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+== llama-sugoi14b
+gate chrf                    56.66 >=  56.28  ok
+gate chrf_pp                 55.48 >=  55.16  ok
+gate honorific:honorific     57.50 >=  56.40  ok
+gate honorific:no-honorific  56.47 >=  55.04  ok
+gate register:archaic        53.59 >=  52.16  ok
+gate register:casual         57.35 >=  55.94  ok
+gate register:keigo          56.65 >=  55.40  ok
+gate register:narration      56.44 >=  54.93  ok
+gate register:polite         62.22 >=  61.01  ok
+gate register:rough          49.39 >=  47.90  ok
+gate llama-sugoi14b: 10 floors met
+== openrouter-haiku55
+gate chrf                    63.58 >=  63.67  FAIL
+gate chrf_pp                 62.17 >=  62.52  FAIL
+gate honorific:honorific     66.52 >=  65.85  ok
+gate honorific:no-honorific  62.95 >=  61.99  ok
+gate register:archaic        57.79 >=  56.62  ok
+gate register:casual         62.32 >=  61.65  ok
+gate register:keigo          68.57 >=  67.82  ok
+gate register:narration      67.11 >=  65.60  ok
+gate register:polite         65.13 >=  64.25  ok
+gate register:rough          62.62 >=  61.77  ok
+Error: gate openrouter-haiku55 failed: chrf 63.58 < 63.67, chrf_pp 62.17 < 62.52
+script exit: 

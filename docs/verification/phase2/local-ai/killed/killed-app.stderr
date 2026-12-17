@@ -1,0 +1,21 @@
+[2m2026-12-05T14:42:25.318743Z[0m [32m INFO[0m [2miwannaread[0m[2m:[0m graphics [3mgpu[0m[2m=[0m{"nvidia":false,"overlay_backend":"default","user_backend":null}
+[2m2026-12-05T14:42:25.332179Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m OCR device [3mreport[0m[2m=[0m{"gpu":false,"why":"this ONNX Runtime has no WebGPU provider"}
+[2m2026-12-05T14:42:25.584121Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/tmp/claude-1000/iwr-rt316/iwannaread.sock
+[2m2026-12-05T14:42:26.196045Z[0m [33m WARN[0m [2mwgpu_hal::gles::egl[0m[2m:[0m Re-initializing Gles context due to Wayland window
+[2m2026-12-05T14:42:27.220573Z[0m [33m WARN[0m [2miwannaread::run[0m[2m:[0m saved engine unavailable; using the built-in one [3merror[0m[2m=[0mLocal AI is starting… Translating with the built-in engine until then.
+[2m2026-12-05T14:42:34.169282Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m Local AI changed; switching translator [3mtranslator[0m[2m=[0m"llama"
+[2m2026-12-05T14:42:34.332128Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m translating [3mtarget_language[0m[2m=[0men
+[2m2026-12-05T14:42:37.671534Z[0m [33m WARN[0m [2miwr_local_ai::server[0m[2m:[0m llama-server died; starting it once more [3mreason[0m[2m=[0mllama-server stopped (signal: 9 (SIGKILL))
+[2m2026-12-05T14:42:37.718043Z[0m [33m WARN[0m [2miwannaread::run[0m[2m:[0m saved engine unavailable; using the built-in one [3merror[0m[2m=[0mLocal AI stopped working; starting it again… Translating with the built-in engine until then.
+[2m2026-12-05T14:42:37.718334Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m Local AI changed; switching translator [3mtranslator[0m[2m=[0m"opus-mt"
+[2m2026-12-05T14:42:37.921065Z[0m [33m WARN[0m [2miwannaread::run[0m[2m:[0m saved engine unavailable; using the built-in one [3merror[0m[2m=[0mLocal AI stopped working; starting it again… Translating with the built-in engine until then.
+[2m2026-12-05T14:42:37.921472Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m translating [3mtarget_language[0m[2m=[0men
+[2m2026-12-05T14:42:39.908591Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m Local AI changed; switching translator [3mtranslator[0m[2m=[0m"llama"
+[2m2026-12-05T14:42:40.130220Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m translating [3mtarget_language[0m[2m=[0men
+[2m2026-12-05T14:42:42.244339Z[0m [33m WARN[0m [2miwr_translate::fallback[0m[2m:[0m primary failed before its first token; using tier 0 [3merror[0m[2m=[0mnetwork error: error sending request for url (http://127.0.0.1:39679/v1/chat/completions): client error (Connect): tcp connect error: Connection refused (os error 111)
+[2m2026-12-05T14:42:42.407727Z[0m [33m WARN[0m [2miwr_local_ai::manager[0m[2m:[0m local AI: the model server stopped working [3mdetail[0m[2m=[0mllama-server stopped (signal: 9 (SIGKILL))
+[2m2026-12-05T14:42:42.407860Z[0m [33m WARN[0m [2miwr_local_ai::manager[0m[2m:[0m local AI cannot run [3mwhy[0m[2m=[0mthe model server stopped working
+[2m2026-12-05T14:42:42.408850Z[0m [33m WARN[0m [2miwannaread::run[0m[2m:[0m saved engine unavailable; using the built-in one [3merror[0m[2m=[0mLocal AI is not available: the model server stopped working. Translating with the built-in engine. Settings, under Engine, has Try again.
+[2m2026-12-05T14:42:42.412286Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m Local AI changed; switching translator [3mtranslator[0m[2m=[0m"opus-mt"
+[2m2026-12-05T14:42:42.597048Z[0m [33m WARN[0m [2miwannaread::run[0m[2m:[0m saved engine unavailable; using the built-in one [3merror[0m[2m=[0mLocal AI is not available: the model server stopped working. Translating with the built-in engine. Settings, under Engine, has Try again.
+[2m2026-12-05T14:42:42.597149Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m translating [3mtarget_language[0m[2m=[0men

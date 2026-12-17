@@ -1,0 +1,66 @@
+{"generation":0,"t_ns":534220422519802,"stage":"frame_captured","frame":0}
+{"generation":1,"t_ns":534220572591272,"stage":"gate_settled","frame":0}
+{"generation":1,"t_ns":534220641753104,"stage":"ocr_done","text":"葵\n雨がやっと止んだね。川沿いを歩いて帰ろうか？"}
+{"generation":1,"t_ns":534220841934906,"stage":"translation_first_token"}
+{"generation":1,"t_ns":534220852761470,"stage":"overlay_presented"}
+{"generation":1,"t_ns":534220990457835,"stage":"translation_done","text":"It's finally stopped raining. Shall we walk along the river?"}
+{"generation":1,"t_ns":534221421405049,"stage":"frame_captured","frame":1}
+{"generation":1,"t_ns":534222421534955,"stage":"frame_captured","frame":2}
+{"generation":1,"t_ns":534223041028436,"stage":"frame_captured","frame":3}
+{"generation":1,"t_ns":534223194655167,"stage":"frame_captured","frame":4}
+{"generation":1,"t_ns":534223346363201,"stage":"frame_captured","frame":5}
+{"generation":2,"t_ns":534223496443558,"stage":"gate_settled","frame":5}
+{"generation":2,"t_ns":534223550769291,"stage":"ocr_done","text":"陽斗\nいいね。でも、その前に駅前の本屋に寄りたい。"}
+{"generation":2,"t_ns":534223562806000,"stage":"translation_first_token"}
+{"generation":2,"t_ns":534223570755507,"stage":"overlay_presented"}
+{"generation":2,"t_ns":534223715227054,"stage":"translation_done","text":"Nice, but I want to stop at the bookstore in front of the station before that."}
+{"generation":2,"t_ns":534224346228350,"stage":"frame_captured","frame":6}
+{"generation":2,"t_ns":534224567863355,"stage":"frame_captured","frame":7}
+{"generation":2,"t_ns":534224963729798,"stage":"frame_captured","frame":8}
+{"generation":2,"t_ns":534225118155500,"stage":"frame_captured","frame":9}
+{"generation":2,"t_ns":534225272360056,"stage":"frame_captured","frame":10}
+{"generation":3,"t_ns":534225422440282,"stage":"gate_settled","frame":10}
+{"generation":3,"t_ns":534225479249943,"stage":"ocr_done","text":"葵\nまた漫画を買うの？もう棚に入らないでしょう。"}
+{"generation":3,"t_ns":534225491303393,"stage":"translation_first_token"}
+{"generation":3,"t_ns":534225500096596,"stage":"overlay_presented"}
+{"generation":3,"t_ns":534225650253977,"stage":"translation_done","text":"Are you buying comic books again? You won't be on the shelf again."}
+{"generation":3,"t_ns":534226272173869,"stage":"frame_captured","frame":11}
+{"generation":3,"t_ns":534226493807130,"stage":"frame_captured","frame":12}
+{"generation":3,"t_ns":534226916508639,"stage":"frame_captured","frame":13}
+{"generation":3,"t_ns":534227070339654,"stage":"frame_captured","frame":14}
+{"generation":3,"t_ns":534227223780605,"stage":"frame_captured","frame":15}
+{"generation":4,"t_ns":534227373840232,"stage":"gate_settled","frame":15}
+{"generation":4,"t_ns":534227416480628,"stage":"ocr_done","text":"陽斗\n今日は参考書だよ。来週から試験なんだ。"}
+{"generation":4,"t_ns":534227428590364,"stage":"translation_first_token"}
+{"generation":4,"t_ns":534227436491420,"stage":"overlay_presented"}
+{"generation":4,"t_ns":534227571707986,"stage":"translation_done","text":"It's a reference book today. It's next week's exams."}
+{"generation":4,"t_ns":534228223700788,"stage":"frame_captured","frame":16}
+{"generation":4,"t_ns":534228446971065,"stage":"frame_captured","frame":17}
+{"generation":5,"t_ns":534229097889838,"stage":"gate_settled","frame":17}
+{"generation":5,"t_ns":534229120026525,"stage":"ocr_done","text":"陽斗\n今日は参考書だよ。来週から試験なんだ。"}
+{"generation":5,"t_ns":534229131777487,"stage":"translation_first_token"}
+{"generation":5,"t_ns":534229140468097,"stage":"overlay_presented"}
+{"generation":5,"t_ns":534229286019624,"stage":"translation_done","text":"It's a reference book today. It's next week's exams."}
+{"generation":5,"t_ns":534229446768557,"stage":"frame_captured","frame":18}
+{"generation":5,"t_ns":534230446875511,"stage":"frame_captured","frame":19}
+{"generation":5,"t_ns":534231447019044,"stage":"frame_captured","frame":20}
+{"generation":5,"t_ns":534232447032091,"stage":"frame_captured","frame":21}
+{"generation":5,"t_ns":534233447149855,"stage":"frame_captured","frame":22}
+{"generation":5,"t_ns":534234447252241,"stage":"frame_captured","frame":23}
+{"generation":5,"t_ns":534235447359065,"stage":"frame_captured","frame":24}
+{"generation":5,"t_ns":534236447474986,"stage":"frame_captured","frame":25}
+{"generation":5,"t_ns":534237447580718,"stage":"frame_captured","frame":26}
+{"generation":5,"t_ns":534238447689066,"stage":"frame_captured","frame":27}
+{"generation":5,"t_ns":534239447807001,"stage":"frame_captured","frame":28}
+{"generation":5,"t_ns":534240447911291,"stage":"frame_captured","frame":29}
+{"generation":5,"t_ns":534241448022263,"stage":"frame_captured","frame":30}
+{"generation":5,"t_ns":534242448131954,"stage":"frame_captured","frame":31}
+{"generation":5,"t_ns":534243448272322,"stage":"frame_captured","frame":32}
+{"generation":5,"t_ns":534244448380559,"stage":"frame_captured","frame":33}
+{"generation":5,"t_ns":534245448488025,"stage":"frame_captured","frame":34}
+{"generation":5,"t_ns":534246448594961,"stage":"frame_captured","frame":35}
+{"generation":5,"t_ns":534247448701796,"stage":"frame_captured","frame":36}
+{"generation":5,"t_ns":534248448809834,"stage":"frame_captured","frame":37}
+{"generation":5,"t_ns":534249448912702,"stage":"frame_captured","frame":38}
+{"generation":5,"t_ns":534250449047651,"stage":"frame_captured","frame":39}
+{"generation":5,"t_ns":534251449154196,"stage":"frame_captured","frame":40}

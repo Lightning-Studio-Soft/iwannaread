@@ -1,0 +1,6 @@
+run	lines	in_language	japanese_left	empty	failing_ids
+gemma4-12b-product-de	30	28	0	0	s18-11:lang s20-10:lang
+gemma4-12b-qat-product-de	30	28	1	0	s06-10:ja s18-11:lang s20-10:lang
+gemma4-26b-a4b-qat-product-de	30	27	0	0	s04-10:lang s18-01:lang s18-11:lang
+gemma4-e4b-qat-product-de	30	30	0	0	
+hy-mt3-7b-product-de	30	29	0	0	s18-11:lang

@@ -1,0 +1,6 @@
+PASS blocks_land_on_the_text
+PASS cer_of_read_lines_le_0.02
+PASS lines_shown
+PASS no_partial_reads
+PASS read_90pct_of_lines
+area: 40/40 lines read (CER of read lines 0.0000), 0 partial, 6 unmatched reads, translated once 0, speakers 0/0, blocks on text 133/133, panel on game 0/0

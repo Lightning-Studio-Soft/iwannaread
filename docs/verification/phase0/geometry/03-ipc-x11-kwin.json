@@ -1,0 +1,69 @@
+{
+  "tag": "03-ipc-x11-kwin",
+  "compositor": "kwin",
+  "source": "ipc-x11",
+  "note": "",
+  "geometry": {
+    "source": "KWin script via D-Bus: clientGeometry",
+    "round_trip_ms": 3.8,
+    "caption": "iwr-game-x11",
+    "resourceClass": "iwr-game",
+    "pid": 738056,
+    "client": [
+      300,
+      236,
+      800,
+      500
+    ],
+    "frame": [
+      300,
+      200,
+      800,
+      536
+    ],
+    "buffer": [
+      300,
+      236,
+      800,
+      500
+    ],
+    "output": "X11-0",
+    "fullScreen": false,
+    "noBorder": false,
+    "x": 300,
+    "y": 236
+  },
+  "probe_rect": [
+    340,
+    576,
+    720,
+    120
+  ],
+  "check": {
+    "image": "/home/user/dev/iwannaread/.cache/s5-all/kwin/s5-ipc-x11/03-ipc-x11-kwin.png",
+    "rect": [
+      340,
+      576,
+      720,
+      120
+    ],
+    "ring_pixels": 3344,
+    "ring_magenta": 3344,
+    "yellow_pixels": 0,
+    "first_yellow": null,
+    "inside": [
+      26,
+      42,
+      108
+    ],
+    "inside_is_navy": true,
+    "outside": [
+      34,
+      110,
+      84
+    ],
+    "outside_ok": true,
+    "pass": true
+  },
+  "pass": true
+}

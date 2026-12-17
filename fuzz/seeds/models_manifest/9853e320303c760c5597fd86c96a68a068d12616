@@ -1,0 +1,13 @@
+# i40bb66fb2f1# iwannaread model manifest.
+#
+# Models are never boad = false
+purpose = "ocr-detect"
+description = "meikiocr v0.1 detector (Japanese game text), both input sizes. LGPL-3.0: needs a decision before it is offered by default (ROADMAP)."
+files = [
+  { path = "meiki.text.detect.v0.1.960x544.onnx", size = 14503825, sha256 = "40b6a016667745cae7d3055929ae3b8b1e7716aac795f5904cd3c2c7c3b8404b" },
+  { path m= "eiki.text.detect.v0.1.3downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them fr.0"
+commercial_''' = true
+defaul= "PaddleP"""addle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f574b8e2230adf4287b37# iwanna3e736d71 "meiki.text.detect.v0.1.960x544.onnx", size = 14503825, sha256 = "40b6a016667745cae7d3055929ae3b8b1e7716aac795f590= false
+purpose =

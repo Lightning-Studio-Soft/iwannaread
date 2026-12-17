@@ -1,0 +1,43 @@
+{"generation":0,"t_ns":181251338292101,"stage":"frame_captured","frame":0}
+{"generation":0,"t_ns":181251344123648,"stage":"frame_captured","frame":1}
+{"generation":1,"t_ns":181251488363445,"stage":"gate_settled","frame":1}
+{"generation":1,"t_ns":181251540673827,"stage":"ocr_done","text":"葵\n雨がやっと止んだね。川沿いを歩いて帰ろうか？"}
+{"generation":1,"t_ns":181251658243645,"stage":"translation_first_token"}
+{"generation":1,"t_ns":181251775885779,"stage":"overlay_presented"}
+{"generation":1,"t_ns":181251812123829,"stage":"translation_done","text":"It's finally stopped raining. Shall we walk along the river?"}
+{"generation":1,"t_ns":181252342938122,"stage":"frame_captured","frame":2}
+{"generation":1,"t_ns":181253348125201,"stage":"frame_captured","frame":3}
+{"generation":1,"t_ns":181254349901928,"stage":"frame_captured","frame":4}
+{"generation":1,"t_ns":181254921542626,"stage":"frame_captured","frame":5}
+{"generation":1,"t_ns":181255071283367,"stage":"frame_captured","frame":6}
+{"generation":1,"t_ns":181255239292775,"stage":"frame_captured","frame":7}
+{"generation":2,"t_ns":181255389347647,"stage":"gate_settled","frame":7}
+{"generation":2,"t_ns":181255430546955,"stage":"ocr_done","text":"陽斗\nいいね。でも、その前に駅前の本屋に寄りたい。"}
+{"generation":2,"t_ns":181255444040924,"stage":"translation_first_token"}
+{"generation":2,"t_ns":181255446504531,"stage":"overlay_presented"}
+{"generation":2,"t_ns":181255615638426,"stage":"translation_done","text":"Nice, but I want to stop at the bookstore in front of the station before that."}
+{"generation":2,"t_ns":181256242826006,"stage":"frame_captured","frame":8}
+{"generation":2,"t_ns":181256476927746,"stage":"frame_captured","frame":9}
+{"generation":2,"t_ns":181257479164605,"stage":"frame_captured","frame":10}
+{"generation":2,"t_ns":181257966233344,"stage":"frame_captured","frame":11}
+{"generation":2,"t_ns":181258133642151,"stage":"frame_captured","frame":12}
+{"generation":2,"t_ns":181258284041311,"stage":"frame_captured","frame":13}
+{"generation":3,"t_ns":181258434096603,"stage":"gate_settled","frame":13}
+{"generation":3,"t_ns":181258477822527,"stage":"ocr_done","text":"葵\nまた漫画を買うの？もう棚に入らないでしょう。"}
+{"generation":3,"t_ns":181258490681901,"stage":"translation_first_token"}
+{"generation":3,"t_ns":181258493676749,"stage":"overlay_presented"}
+{"generation":3,"t_ns":181258653500167,"stage":"translation_done","text":"Are you buying comic books again? You won't be on the shelf again."}
+{"generation":3,"t_ns":181259288320722,"stage":"frame_captured","frame":14}
+{"generation":3,"t_ns":181259522343082,"stage":"frame_captured","frame":15}
+{"generation":3,"t_ns":181260526225404,"stage":"frame_captured","frame":16}
+{"generation":3,"t_ns":181260660036140,"stage":"frame_captured","frame":17}
+{"generation":3,"t_ns":181260828579060,"stage":"frame_captured","frame":18}
+{"generation":3,"t_ns":181260978876318,"stage":"frame_captured","frame":19}
+{"generation":4,"t_ns":181261128934125,"stage":"gate_settled","frame":19}
+{"generation":4,"t_ns":181261165632490,"stage":"ocr_done","text":"陽斗\n今日は参考書だよ。来週から試験なんだ。"}
+{"generation":4,"t_ns":181261177590127,"stage":"translation_first_token"}
+{"generation":4,"t_ns":181261182052066,"stage":"overlay_presented"}
+{"generation":4,"t_ns":181261341870655,"stage":"translation_done","text":"It's a reference book today. It's next week's exams."}
+{"generation":4,"t_ns":181261982865349,"stage":"frame_captured","frame":20}
+{"generation":4,"t_ns":181262217106810,"stage":"frame_captured","frame":21}
+{"generation":4,"t_ns":181263220876276,"stage":"frame_captured","frame":22}

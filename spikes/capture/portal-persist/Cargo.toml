@@ -1,0 +1,25 @@
+[workspace]
+
+[package]
+name = "portal-persist-window"
+version = "0.0.0"
+edition = "2024"
+publish = false
+description = "Portal ScreenCast WINDOW source with persist_mode=2 on KDE, COSMIC and GNOME, picker driven by injected input."
+
+[[bin]]
+name = "iwr-portal-window"
+path = "src/main.rs"
+
+[[bin]]
+name = "iwr-kwin-shot"
+path = "src/bin/kwin-shot.rs"
+
+[dependencies]
+ashpd = { version = "0.13", default-features = false, features = ["tokio", "screencast"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
+libc = "0.2"
+zbus = { version = "5", default-features = false, features = ["tokio", "blocking-api"] }
+
+[profile.release]
+debug = false

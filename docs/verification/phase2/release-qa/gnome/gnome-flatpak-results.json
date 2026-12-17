@@ -1,0 +1,23 @@
+{
+  "kind": "gnome-flatpak",
+  "loadavg_start": "3.77 7.38 14.19 2/12258 3083712",
+  "pass": true,
+  "checks": [
+    {
+      "check": "probe_reports_no_backend",
+      "pass": true
+    },
+    {
+      "check": "probe_sees_no_overlay_backend",
+      "pass": true
+    },
+    {
+      "check": "run_exits_3_not_a_crash",
+      "pass": true
+    },
+    {
+      "check": "run_says_why",
+      "pass": true
+    }
+  ]
+}

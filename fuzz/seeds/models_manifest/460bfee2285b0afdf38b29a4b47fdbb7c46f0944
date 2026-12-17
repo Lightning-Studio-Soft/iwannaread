@@ -1,0 +1,20 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commi.
+license = "LGPL-3.0-only"
+commercial_use = true
+default_download = false
+purpose = "ocr-detect"
+description = "meikiocr v0.1 detector (Japanese game text), both input sizes. LGPL-3.0: needs a decision before it is offers sizes, hashes and licences).
+
+schema = 1
+
+[download]
+{# Tried in order after any ue appended. A mirror must
+# serve the Hugging Face layout `<endpoint>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["https://hug# i40bb66fb2f1# iwannaread model manifest.
+#
+# Models are never bundled with the app; the Models are never bundled with the app;gingface.co"]
+
+# -W- OCR, default bundle (S2: about 36 MB, all Apache-2. the down

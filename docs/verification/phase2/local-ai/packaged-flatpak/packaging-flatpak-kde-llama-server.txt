@@ -1,0 +1,17 @@
+pid 662538 exe /app/libexec/llama/llama-server
+== command line
+/app/libexec/llama-server -m /home/user/dev/iwannaread-wt/local-ai/.cache/sessions/e2e-packaging-kde-317/home/.var/app/<old-app-id>/data/iwannaread/local/model.gguf --alias model --host 127.0.0.1 --port 38523 -ngl 999 -c 8192 -np 2 -fa auto --jinja --swa-full --ctx-checkpoints 0 
+== environment has no override
+0
+== libraries mapped
+/app/libexec/llama/libggml-base.so.1.2.0
+/app/libexec/llama/libggml-cpu-zen4.so
+/app/libexec/llama/libggml.so.1.2.0
+/app/libexec/llama/libggml-vulkan.so
+/app/libexec/llama/libllama-common.so.1.1.1
+/app/libexec/llama/libllama-server-impl.so
+/app/libexec/llama/libllama.so.1.1.1
+/app/libexec/llama/libmtmd.so.1.1.1
+/usr/lib/x86_64-linux-gnu/GL/default/lib/libvulkan_lvp.so
+/usr/lib/x86_64-linux-gnu/GL/default/lib/libvulkan_radeon.so
+/usr/lib/x86_64-linux-gnu/libvulkan.so.1.4.357

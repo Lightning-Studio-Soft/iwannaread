@@ -1,0 +1,32 @@
+{
+  "kind": "update",
+  "old": "/nix/store/jhygwshsc6awhisx8nxrjfh89f5b9l3x-iwannaread-0.1.0/bin/iwannaread",
+  "new": "/nix/store/6by3s1hnigg3f9g8nrif488c022cj4wg-iwannaread-0.1.0/bin/iwannaread",
+  "pass": true,
+  "checks": [
+    {
+      "check": "old_build_wrote_settings",
+      "pass": true
+    },
+    {
+      "check": "old_build_filled_the_tm",
+      "pass": true
+    },
+    {
+      "check": "new_build_kept_the_theme",
+      "pass": true
+    },
+    {
+      "check": "new_build_kept_the_opacity",
+      "pass": true
+    },
+    {
+      "check": "user_glossary_file_untouched",
+      "pass": true
+    },
+    {
+      "check": "new_build_reads_the_old_tm",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+listening on 127.0.0.1:46677
+sent "恵恵恵麻麻麻さささんんんははは再再再びびび液液液タタタブブブへへへ視視視線線線ををを落落落とととすすす。。。"
+sent "「「「おおおはははよよよううう」」」"
+sent "今日はいい天気ですね。今日はいい天気ですね。"
+sent "今日はいい天気ですね。"
+sent "ああ、そうか……"
+sent "一行目\r\n二行目"
+sent "   "
+sent "Hello, world. I'll see you tomorrow."
+sent "……"
+
+thread '<unnamed>' (2160242) panicked at src/websocket.rs:460:49:
+failed to read messages on WebSocket: WebSocket(Protocol(ResetWithoutClosingHandshake))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

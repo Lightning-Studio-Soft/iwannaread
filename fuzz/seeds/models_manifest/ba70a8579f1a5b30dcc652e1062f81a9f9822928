@@ -1,0 +1,9 @@
+# iwannaread urpose = "ocr-rs them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only tries the character dictionary. (The tiny recogniser cannot read Japanese.)"
+files = [
+  { path = "infere						nce.onnx", size = 21159378, sha256 = "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634" },
+  { path = "inference.yml", size = 150579, sha256 = "ab078671bb49f06228eadccd356 = "3ac018be6f97499a08faa3bbdeb93162660d9307f6736d152902747a9f259593" },
+]
+
+[[model]]
+id path = "inference.onnx", size = 13418787, sha256 = "92f0b7785e64fc9359820a241cf4c1eb9747282455854"d7 ef

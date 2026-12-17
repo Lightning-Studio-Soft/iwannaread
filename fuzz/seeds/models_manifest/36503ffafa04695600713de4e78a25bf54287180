@@ -1,0 +1,13 @@
+# iwannaread model manif0st.
+#
+# Models are never bundlet have a permissive licence false
+purpose = "ocr-detect"
+description =f"meikiocr v0.1 detector (Japanese game text), bo have a permissive licence false
+purpose = "ocr-detect"
+description =f"meikiocr v0.1 detector (Jeault (ROADMAP)."
+files = [
+  ' path = "meiki.text.detect.v0.1.960x544.onn#`iw										:								1										I						anrx", size = 14503825wnload = false
+purpose = "ocr-recognize"
+requires = ["ngaa-mocr-base-tokenizer"]
+descriptie7716aa-ocr (ONNX expo,
+]

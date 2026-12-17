@@ -1,0 +1,55 @@
+From: iwannaread <noreply@iwannaread.invalid>
+Subject: [PATCH] Return an error instead of panicking without layer-shell
+
+layershellev: WindowState::build() unwrapped the zwlr_layer_shell_v1 bind.
+Add LayerEventError::LayerShellNotSupported and return it.
+
+iced_layershell: multi_window::run() called .expect() on build(). Map the
+error to Error::WindowCreationFailed and return it, so apps can fall back
+(e.g. to X11 under XWayland on GNOME) instead of panicking.
+
+---
+--- a/layershellev/src/lib.rs
++++ b/layershellev/src/lib.rs
+@@ -279,6 +279,8 @@
+     TempFileCreateFailed(#[from] std::io::Error),
+     #[error("Event Loop Error")]
+     EventLoopInitError(#[from] CallLoopError),
++    #[error("the compositor does not support wlr-layer-shell (zwlr_layer_shell_v1): {0}")]
++    LayerShellNotSupported(BindError),
+ }
+ 
+ pub mod reexport {
+@@ -7114,7 +7116,7 @@
+             let wl_surface = wmcompositer.create_surface(&qh, ()); // and create a surface. if two or more,
+             let layer_shell = globals
+                 .bind::<ZwlrLayerShellV1, _, _>(&qh, 3..=4, ())
+-                .unwrap();
++                .map_err(LayerEventError::LayerShellNotSupported)?;
+             let layer = layer_shell.get_layer_surface(
+                 &wl_surface,
+                 binded_output.as_ref(),
+@@ -7236,7 +7238,7 @@
+                 let wl_surface = wmcompositer.create_surface(&qh, ()); // and create a surface. if two or more,
+                 let layer_shell = globals
+                     .bind::<ZwlrLayerShellV1, _, _>(&qh, 3..=4, ())
+-                    .unwrap();
++                    .map_err(LayerEventError::LayerShellNotSupported)?;
+                 let layer = layer_shell.get_layer_surface(
+                     &wl_surface,
+                     Some(output_display),
+--- a/iced_layershell/src/multi_window.rs
++++ b/iced_layershell/src/multi_window.rs
+@@ -153,7 +153,11 @@
+         ev
+     };
+ 
+-    let ev = ev.build().expect("Cannot create layershell");
++    // Return the error (e.g. no layer-shell on GNOME/Weston) so the app can fall
++    // back, instead of panicking.
++    let ev = ev
++        .build()
++        .map_err(|e| Error::WindowCreationFailed(Box::new(e)))?;
+ 
+     #[cfg(all(feature = "linux-theme-detection", target_os = "linux"))]
+     let system_theme = {

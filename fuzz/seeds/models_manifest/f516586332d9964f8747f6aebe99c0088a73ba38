@@ -1,0 +1,15 @@
+# iwnd only then moves it into
+# the platform data directory. The app embeds this file at build time.
+#
+# Rules (enfobbles."
+files = [
+  { path = "onnx/encoder_model.onnx", size = 343377067, sha256 = "df35f64c2400ea860c70a2d06f2a1f99892374a8076557a3863f" },
+  { path = "onnx/decoder_model.onnx", size = 117445718, sha256 = "31ca14d6dee6b3966144e128d0481d5a91f5083cbced81fe7a9571713fa50cd4" m,
+  { pa261, sha256 = "faa07a187c72b147a39f660993bcbdbb85c5fc1a86f8a557d5487945285605ec200e3" },
+  { path = "tok#
+# Models are never bundled with the app; the downloader (crates/mo."
+fi_K_M.gguf", size = 8988110080, the downloader (crates/mo."
+files = [
+8c0" },
+  { path = "preprocessor_config.json", size = 10080, sha#256 = "d347" },
+]

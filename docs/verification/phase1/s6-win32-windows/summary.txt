@@ -1,0 +1,7 @@
+# s6-win32-windows 2026-12-01T22:11:59-05:00
+commit 3397a377+dirty
+  ae42b1a7b81b0871635e4e967ad093ad85cca4eeac5bffde70256efbb0b7fcc8  iwr-w32-game.exe
+  3e958163b97f4a357b8035d25373592e69ded6e57e6fae1ab4459f0d2b6acc3f  iwr-w32-overlay.exe
+  170ddaba665c1dbc28bb835bdc4a06ad336e39e06c1a22871f3aa48c505dd84f  iwr-w32-probe.exe
+session: done
+checks: 74 passed, 0 failed

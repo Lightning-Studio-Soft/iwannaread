@@ -1,0 +1,31 @@
+# licence gate: the repo manifest passes, an NC fixture fails
+# date: 2026-10-08T22:58:44-04:00  commit: c0f8a00
+# host: Linux 7.2.9 x86_64  loadavg: 8.92 8.25 9.65
+
+$ nix develop -c cargo run -q -p iwr-models -- check-licences
+licence check of built-in models.toml: 8 models
+  ppocrv6-tiny-det             Apache-2.0      commercial_use=true  default_download=true
+  ppocrv6-small-rec            Apache-2.0      commercial_use=true  default_download=true
+  korean-ppocrv5-mobile-rec    Apache-2.0      commercial_use=true  default_download=true
+  meikiocr-det                 LGPL-3.0-only   commercial_use=true  default_download=false
+  meikiocr-rec                 LGPL-3.0-only   commercial_use=true  default_download=false
+  manga-ocr-base-onnx          Apache-2.0      commercial_use=true  default_download=false
+  manga-ocr-base-tokenizer     Apache-2.0      commercial_use=true  default_download=false
+  sugoi-14b-ultra-q4km         Apache-2.0      commercial_use=true  default_download=false
+default download set: ppocrv6-tiny-det, ppocrv6-small-rec, korean-ppocrv5-mobile-rec
+warning: meikiocr-det: LGPL-3.0-only: optional, copyleft; bundling or a default download needs a decision
+warning: meikiocr-rec: LGPL-3.0-only: optional, copyleft; bundling or a default download needs a decision
+ok: no default download is non-commercial or has commercial_use = false
+(exit 0)
+
+$ nix develop -c cargo run -q -p iwr-models -- --manifest crates/models/tests/fixtures/nc-default.toml check-licences
+licence check of crates/models/tests/fixtures/nc-default.toml: 3 models
+  ok-default                   Apache-2.0      commercial_use=true  default_download=true
+  nllb-200-distilled-600m      CC-BY-NC-4.0    commercial_use=false default_download=true
+  flag-says-no                 MIT             commercial_use=false default_download=true
+default download set: ok-default, nllb-200-distilled-600m, flag-says-no
+FAIL: nllb-200-distilled-600m: default_download, but commercial_use = false
+FAIL: nllb-200-distilled-600m: default_download, but licence CC-BY-NC-4.0 is non-commercial
+FAIL: flag-says-no: default_download, but commercial_use = false
+licence check FAILED: 3 problem(s)
+(exit 1)

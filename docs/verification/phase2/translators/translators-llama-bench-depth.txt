@@ -1,0 +1,25 @@
+# 2026-10-18T16:35:00-04:00 load: 41.50 56.90 66.19 sugoitoolkit__Sugoi-14B-Ultra-GGUF/Sugoi-14B-Ultra-Q4_K_M.gguf fa=1
+| model                          |       size |     params | backend    | ngl |  fa |            test |                  t/s |
+| qwen2 14B Q4_K - Medium        |   8.37 GiB |    14.77 B | Vulkan     | 999 |   1 |    pp32 @ d1024 |       125.37 ± 18.10 |
+| qwen2 14B Q4_K - Medium        |   8.37 GiB |    14.77 B | Vulkan     | 999 |   1 |    tg16 @ d1024 |         21.17 ± 0.68 |
+# 2026-10-18T16:35:15-04:00 load: 42.08 56.27 65.84 tencent__Hy-MT2-7B-GGUF/Hy-MT2-7B-Q4_K_M.gguf fa=1
+| model                          |       size |     params | backend    | ngl |  fa |            test |                  t/s |
+| hunyuan-dense 7B Q4_K - Medium |   4.30 GiB |     7.50 B | Vulkan     | 999 |   1 |    pp32 @ d1024 |        474.01 ± 4.37 |
+| hunyuan-dense 7B Q4_K - Medium |   4.30 GiB |     7.50 B | Vulkan     | 999 |   1 |    tg16 @ d1024 |         39.23 ± 1.50 |
+# 2026-10-18T16:35:21-04:00 load: 39.19 55.43 65.52 unsloth__Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf fa=1
+| model                          |       size |     params | backend    | ngl |  fa |            test |                  t/s |
+| qwen35 9B Q4_K - Medium        |   5.28 GiB |     8.95 B | Vulkan     | 999 |   1 |    pp32 @ d1024 |       422.35 ± 10.35 |
+| qwen35 9B Q4_K - Medium        |   5.28 GiB |     8.95 B | Vulkan     | 999 |   1 |    tg16 @ d1024 |         35.32 ± 1.07 |
+# 2026-10-18T16:35:28-04:00 load: 34.08 53.80 64.88 unsloth__gemma-4-12b-it-GGUF/gemma-4-12b-it-Q4_K_M.gguf fa=1
+| model                          |       size |     params | backend    | ngl |  fa |            test |                  t/s |
+| gemma4 ?B Q4_K - Medium        |   6.62 GiB |    11.91 B | Vulkan     | 999 |   1 |    pp32 @ d1024 |        273.28 ± 4.85 |
+| gemma4 ?B Q4_K - Medium        |   6.62 GiB |    11.91 B | Vulkan     | 999 |   1 |    tg16 @ d1024 |         24.36 ± 0.53 |
+# 2026-10-18T16:35:38-04:00 load: 29.91 52.26 64.26 unsloth__gemma-4-12b-it-GGUF/gemma-4-12b-it-Q4_K_M.gguf fa=0
+| model                          |       size |     params | backend    | ngl |  fa |            test |                  t/s |
+| gemma4 ?B Q4_K - Medium        |   6.62 GiB |    11.91 B | Vulkan     | 999 |   0 |    pp32 @ d1024 |       245.12 ± 52.77 |
+| gemma4 ?B Q4_K - Medium        |   6.62 GiB |    11.91 B | Vulkan     | 999 |   0 |    tg16 @ d1024 |         22.40 ± 0.41 |
+# 2026-10-18T16:35:49-04:00 load: 26.62 50.82 63.66 mradermacher__shisa-v2.1-unphi4-14b-GGUF/shisa-v2.1-unphi4-14b.Q4_K_M.gguf fa=1
+| model                          |       size |     params | backend    | ngl |  fa |            test |                  t/s |
+| llama 13B Q4_K - Medium        |   8.28 GiB |    14.66 B | Vulkan     | 999 |   1 |    pp32 @ d1024 |       247.68 ± 10.64 |
+| llama 13B Q4_K - Medium        |   8.28 GiB |    14.66 B | Vulkan     | 999 |   1 |    tg16 @ d1024 |         22.40 ± 0.39 |
+# end 2026-10-18T16:35:59-04:00 load: 23.15 49.28 63.02

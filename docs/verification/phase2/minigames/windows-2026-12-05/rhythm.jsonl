@@ -1,0 +1,289 @@
+{"event":"screen","mono_ns":108244772641600,"screen":"song_select"}
+{"complete":true,"en":"Vocals: Harukaze","event":"text_shown","id":"artist-hidamari","kind":"ui","mono_ns":108244772641600,"rect":{"height":48.0,"width":384.0,"x":115.19999694824219,"y":600.0},"speaker":null,"text":"うた：ハルカゼ"}
+{"complete":true,"en":"Vocals: Sorano","event":"text_shown","id":"artist-neon","kind":"ui","mono_ns":108244772641600,"rect":{"height":48.0,"width":384.0,"x":115.19999694824219,"y":412.0},"speaker":null,"text":"うた：ソラノ"}
+{"complete":true,"en":"Vocals: Mitsuba","event":"text_shown","id":"artist-stardust","kind":"ui","mono_ns":108244772641600,"rect":{"height":48.0,"width":384.0,"x":115.19999694824219,"y":224.0},"speaker":null,"text":"うた：ミツバ"}
+{"complete":true,"en":"BPM 96","event":"text_shown","id":"bpm-hidamari","kind":"ui","mono_ns":108244772641600,"rect":{"height":48.0,"width":230.39999389648438,"x":537.5999755859375,"y":600.0},"speaker":null,"text":"BPM 96"}
+{"complete":true,"en":"BPM 160","event":"text_shown","id":"bpm-neon","kind":"ui","mono_ns":108244772641600,"rect":{"height":48.0,"width":230.39999389648438,"x":537.5999755859375,"y":412.0},"speaker":null,"text":"BPM 160"}
+{"complete":true,"en":"BPM 128","event":"text_shown","id":"bpm-stardust","kind":"ui","mono_ns":108244772641600,"rect":{"height":48.0,"width":230.39999389648438,"x":537.5999755859375,"y":224.0},"speaker":null,"text":"BPM 128"}
+{"complete":true,"en":"Easy Lv.4","event":"text_shown","id":"diff-0","kind":"menu","mono_ns":108244772641600,"rect":{"height":88.0,"width":345.6000061035156,"x":870.4000244140625,"y":192.0},"speaker":null,"text":"かんたん　Lv.4"}
+{"complete":true,"en":"Normal Lv.7","event":"text_shown","id":"diff-1","kind":"menu","mono_ns":108244772641600,"rect":{"height":88.0,"width":345.6000061035156,"x":870.4000244140625,"y":312.0},"speaker":null,"text":"ふつう　Lv.7"}
+{"complete":true,"en":"Hard Lv.11","event":"text_shown","id":"diff-2","kind":"menu","mono_ns":108244772641600,"rect":{"height":88.0,"width":345.6000061035156,"x":870.4000244140625,"y":432.0},"speaker":null,"text":"むずかしい　Lv.11"}
+{"complete":true,"en":"Difficulty","event":"text_shown","id":"diff-head","kind":"ui","mono_ns":108244772641600,"rect":{"height":48.0,"width":345.6000061035156,"x":870.4000244140625,"y":120.0},"speaker":null,"text":"難易度"}
+{"complete":true,"en":"Up/Down: choose a song   Left/Right: difficulty   Enter: start","event":"text_shown","id":"select-hint","kind":"ui","mono_ns":108244772641600,"rect":{"height":40.0,"width":1152.0,"x":64.0,"y":720.0},"speaker":null,"text":"↑↓：曲を選ぶ　←→：難易度　Enter：スタート"}
+{"complete":true,"en":"Song Select","event":"text_shown","id":"select-title","kind":"ui","mono_ns":108244772641600,"rect":{"height":64.0,"width":640.0,"x":64.0,"y":32.0},"speaker":null,"text":"楽曲選択"}
+{"complete":true,"en":"Song of the Sunny Spot","event":"text_shown","id":"song-hidamari","kind":"song_title","mono_ns":108244772641600,"rect":{"height":72.0,"width":665.5999755859375,"x":115.19999694824219,"y":516.0},"speaker":null,"text":"ひだまりの歌"}
+{"complete":true,"en":"After-School Neon","event":"text_shown","id":"song-neon","kind":"song_title","mono_ns":108244772641600,"rect":{"height":72.0,"width":665.5999755859375,"x":115.19999694824219,"y":328.0},"speaker":null,"text":"放課後ネオン"}
+{"complete":true,"en":"Stardust Runaway","event":"text_shown","id":"song-stardust","kind":"song_title","mono_ns":108244772641600,"rect":{"height":72.0,"width":665.5999755859375,"x":115.19999694824219,"y":140.0},"speaker":null,"text":"星屑ランナウェイ"}
+{"event":"resized","height":800.0,"mono_ns":108244777274000,"width":1280.0}
+{"event":"resized","height":800.0,"mono_ns":108244777341000,"width":1280.0}
+{"event":"resized","height":800.0,"mono_ns":108244777406600,"width":1280.0}
+{"difficulty":"Normal","event":"song_start","length_ms":64500.0,"mono_ns":108247286465400,"notes":144,"song":"neon","title":"放課後ネオン"}
+{"event":"screen","mono_ns":108247286604700,"screen":"play"}
+{"event":"text_hidden","id":"artist-hidamari","kind":"ui","mono_ns":108247286604700,"text":"うた：ハルカゼ"}
+{"event":"text_hidden","id":"artist-neon","kind":"ui","mono_ns":108247286604700,"text":"うた：ソラノ"}
+{"event":"text_hidden","id":"artist-stardust","kind":"ui","mono_ns":108247286604700,"text":"うた：ミツバ"}
+{"event":"text_hidden","id":"bpm-hidamari","kind":"ui","mono_ns":108247286604700,"text":"BPM 96"}
+{"event":"text_hidden","id":"bpm-neon","kind":"ui","mono_ns":108247286604700,"text":"BPM 160"}
+{"event":"text_hidden","id":"bpm-stardust","kind":"ui","mono_ns":108247286604700,"text":"BPM 128"}
+{"event":"text_hidden","id":"diff-0","kind":"menu","mono_ns":108247286604700,"text":"かんたん　Lv.4"}
+{"event":"text_hidden","id":"diff-1","kind":"menu","mono_ns":108247286604700,"text":"ふつう　Lv.7"}
+{"event":"text_hidden","id":"diff-2","kind":"menu","mono_ns":108247286604700,"text":"むずかしい　Lv.11"}
+{"event":"text_hidden","id":"diff-head","kind":"ui","mono_ns":108247286604700,"text":"難易度"}
+{"event":"text_hidden","id":"select-hint","kind":"ui","mono_ns":108247286604700,"text":"↑↓：曲を選ぶ　←→：難易度　Enter：スタート"}
+{"event":"text_hidden","id":"select-title","kind":"ui","mono_ns":108247286604700,"text":"楽曲選択"}
+{"event":"text_hidden","id":"song-hidamari","kind":"song_title","mono_ns":108247286604700,"text":"ひだまりの歌"}
+{"event":"text_hidden","id":"song-neon","kind":"song_title","mono_ns":108247286604700,"text":"放課後ネオン"}
+{"event":"text_hidden","id":"song-stardust","kind":"song_title","mono_ns":108247286604700,"text":"星屑ランナウェイ"}
+{"complete":true,"en":"Normal","event":"text_shown","id":"difficulty","kind":"ui","mono_ns":108247286604700,"rect":{"height":48.0,"width":179.1999969482422,"x":512.0,"y":28.0},"speaker":null,"text":"ふつう"}
+{"complete":true,"en":"D","event":"text_shown","id":"key-d","kind":"ui","mono_ns":108247286604700,"rect":{"height":36.0,"width":69.0999984741211,"x":432.6000061035156,"y":540.0},"speaker":null,"text":"D"}
+{"complete":true,"en":"F","event":"text_shown","id":"key-f","kind":"ui","mono_ns":108247286604700,"rect":{"height":36.0,"width":69.0999984741211,"x":547.7999877929688,"y":540.0},"speaker":null,"text":"F"}
+{"complete":true,"en":"J","event":"text_shown","id":"key-j","kind":"ui","mono_ns":108247286604700,"rect":{"height":36.0,"width":69.0999984741211,"x":663.0,"y":540.0},"speaker":null,"text":"J"}
+{"complete":true,"en":"K","event":"text_shown","id":"key-k","kind":"ui","mono_ns":108247286604700,"rect":{"height":36.0,"width":69.0999984741211,"x":778.2000122070312,"y":540.0},"speaker":null,"text":"K"}
+{"complete":true,"en":"When the bell rings, it's magic time","event":"text_shown","id":"next-neon-00","kind":"lyric_next","mono_ns":108247286604700,"rect":{"height":48.0,"width":870.4000244140625,"x":204.8000030517578,"y":688.0},"speaker":null,"text":"チャイムが鳴ったら 魔法の時間"}
+{"complete":true,"en":"Score 0","event":"text_shown","id":"score","kind":"counter","mono_ns":108247286604700,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　0"}
+{"complete":true,"en":"After-School Neon","event":"text_shown","id":"title-neon","kind":"song_title","mono_ns":108247286604700,"rect":{"height":56.0,"width":460.79998779296875,"x":38.400001525878906,"y":24.0},"speaker":null,"text":"放課後ネオン"}
+{"combo":1,"dt_ms":-3.090010826091884,"event":"judgement","judgement":"Perfect","lane":3,"mono_ns":108250786469200,"score":1005}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108250786607200,"text":"スコア　0"}
+{"complete":true,"en":"Perfect","event":"text_shown","id":"judgement","kind":"judgement","mono_ns":108250786607200,"rect":{"height":72.0,"width":460.79998779296875,"x":409.6000061035156,"y":320.0},"speaker":null,"text":"パーフェクト"}
+{"complete":true,"en":"Score 1,005","event":"text_shown","id":"score","kind":"counter","mono_ns":108250786607200,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　1,005"}
+{"combo":2,"dt_ms":-13.029264230987337,"event":"judgement","judgement":"Perfect","lane":2,"mono_ns":108251152982900,"score":2015}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108251153098000,"text":"スコア　1,005"}
+{"complete":true,"en":"Combo 2","event":"text_shown","id":"combo","kind":"counter","mono_ns":108251153098000,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　2"}
+{"complete":true,"en":"Score 2,015","event":"text_shown","id":"score","kind":"counter","mono_ns":108251153098000,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　2,015"}
+{"combo":3,"dt_ms":29.510007398303514,"event":"judgement","judgement":"Perfect","lane":3,"mono_ns":108251569813100,"score":3030}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108251569926000,"text":"コンボ　2"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108251569926000,"text":"スコア　2,015"}
+{"complete":true,"en":"Combo 3","event":"text_shown","id":"combo","kind":"counter","mono_ns":108251569926000,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　3"}
+{"complete":true,"en":"Score 3,030","event":"text_shown","id":"score","kind":"counter","mono_ns":108251569926000,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　3,030"}
+{"combo":4,"dt_ms":-23.149198953724863,"event":"judgement","judgement":"Perfect","lane":1,"mono_ns":108251902975800,"score":4050}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108251903144700,"text":"コンボ　3"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108251903144700,"text":"スコア　3,030"}
+{"complete":true,"en":"Combo 4","event":"text_shown","id":"combo","kind":"counter","mono_ns":108251903144700,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　4"}
+{"complete":true,"en":"Score 4,050","event":"text_shown","id":"score","kind":"counter","mono_ns":108251903144700,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　4,050"}
+{"combo":5,"dt_ms":-27.67134598350185,"event":"judgement","judgement":"Perfect","lane":3,"mono_ns":108252269744200,"score":5075}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108252269877300,"text":"コンボ　4"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108252269877300,"text":"スコア　4,050"}
+{"complete":true,"en":"Combo 5","event":"text_shown","id":"combo","kind":"counter","mono_ns":108252269877300,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　5"}
+{"complete":true,"en":"Score 5,075","event":"text_shown","id":"score","kind":"counter","mono_ns":108252269877300,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　5,075"}
+{"event":"text_hidden","id":"next-neon-00","kind":"lyric_next","mono_ns":108252303171000,"text":"チャイムが鳴ったら 魔法の時間"}
+{"complete":true,"en":"When the bell rings, it's magic time","event":"text_shown","id":"lyric-neon-00","kind":"lyric","mono_ns":108252303171000,"rect":{"height":72.0,"width":1075.199951171875,"x":102.4000015258789,"y":608.0},"speaker":null,"text":"チャイムが鳴ったら 魔法の時間"}
+{"complete":true,"en":"Toss the bag and dash to the roof","event":"text_shown","id":"next-neon-01","kind":"lyric_next","mono_ns":108252303171000,"rect":{"height":48.0,"width":870.4000244140625,"x":204.8000030517578,"y":688.0},"speaker":null,"text":"カバンを投げて 屋上へダッシュ"}
+{"event":"text_hidden","id":"judgement","kind":"judgement","mono_ns":108252769751300,"text":"パーフェクト"}
+{"combo":6,"dt_ms":-17.4016130416112,"event":"judgement","judgement":"Perfect","lane":0,"mono_ns":108253019488900,"score":6105}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108253019617900,"text":"コンボ　5"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108253019617900,"text":"スコア　5,075"}
+{"complete":true,"en":"Combo 6","event":"text_shown","id":"combo","kind":"counter","mono_ns":108253019617900,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　6"}
+{"complete":true,"en":"Perfect","event":"text_shown","id":"judgement","kind":"judgement","mono_ns":108253019617900,"rect":{"height":72.0,"width":460.79998779296875,"x":409.6000061035156,"y":320.0},"speaker":null,"text":"パーフェクト"}
+{"complete":true,"en":"Score 6,105","event":"text_shown","id":"score","kind":"counter","mono_ns":108253019617900,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　6,105"}
+{"combo":7,"dt_ms":-4.476568131325621,"event":"judgement","judgement":"Perfect","lane":1,"mono_ns":108253419793500,"score":7140}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108253419911700,"text":"コンボ　6"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108253419911700,"text":"スコア　6,105"}
+{"complete":true,"en":"Combo 7","event":"text_shown","id":"combo","kind":"counter","mono_ns":108253419911700,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　7"}
+{"complete":true,"en":"Score 7,140","event":"text_shown","id":"score","kind":"counter","mono_ns":108253419911700,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　7,140"}
+{"combo":8,"dt_ms":-8.501995646260184,"event":"judgement","judgement":"Perfect","lane":2,"mono_ns":108253786553700,"score":8180}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108253786695900,"text":"コンボ　7"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108253786695900,"text":"スコア　7,140"}
+{"complete":true,"en":"Combo 8","event":"text_shown","id":"combo","kind":"counter","mono_ns":108253786695900,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　8"}
+{"complete":true,"en":"Score 8,180","event":"text_shown","id":"score","kind":"counter","mono_ns":108253786695900,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　8,180"}
+{"combo":9,"dt_ms":73.22479936970558,"event":"judgement","judgement":"Great","lane":3,"mono_ns":108254236256800,"score":8911}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108254236432700,"text":"コンボ　8"}
+{"event":"text_hidden","id":"judgement","kind":"judgement","mono_ns":108254236432700,"text":"パーフェクト"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108254236432700,"text":"スコア　8,180"}
+{"complete":true,"en":"Combo 9","event":"text_shown","id":"combo","kind":"counter","mono_ns":108254236432700,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　9"}
+{"complete":true,"en":"Great","event":"text_shown","id":"judgement","kind":"judgement","mono_ns":108254236432700,"rect":{"height":72.0,"width":460.79998779296875,"x":409.6000061035156,"y":320.0},"speaker":null,"text":"グレート"}
+{"complete":true,"en":"Score 8,911","event":"text_shown","id":"score","kind":"counter","mono_ns":108254236432700,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　8,911"}
+{"combo":10,"dt_ms":27.648147236885052,"event":"judgement","judgement":"Perfect","lane":2,"mono_ns":108254569587000,"score":9961}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108254569732900,"text":"コンボ　9"}
+{"event":"text_hidden","id":"judgement","kind":"judgement","mono_ns":108254569732900,"text":"グレート"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108254569732900,"text":"スコア　8,911"}
+{"complete":true,"en":"Combo 10","event":"text_shown","id":"combo","kind":"counter","mono_ns":108254569732900,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　10"}
+{"complete":true,"en":"Perfect","event":"text_shown","id":"judgement","kind":"judgement","mono_ns":108254569732900,"rect":{"height":72.0,"width":460.79998779296875,"x":409.6000061035156,"y":320.0},"speaker":null,"text":"パーフェクト"}
+{"complete":true,"en":"Score 9,961","event":"text_shown","id":"score","kind":"counter","mono_ns":108254569732900,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　9,961"}
+{"combo":11,"dt_ms":-7.210826286093834,"event":"judgement","judgement":"Perfect","lane":1,"mono_ns":108254919901400,"score":11016}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108254920043800,"text":"コンボ　10"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108254920043800,"text":"スコア　9,961"}
+{"complete":true,"en":"Combo 11","event":"text_shown","id":"combo","kind":"counter","mono_ns":108254920043800,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　11"}
+{"complete":true,"en":"Score 11,016","event":"text_shown","id":"score","kind":"counter","mono_ns":108254920043800,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　11,016"}
+{"combo":12,"dt_ms":-17.016214983729697,"event":"judgement","judgement":"Perfect","lane":3,"mono_ns":108255269568900,"score":12076}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108255269711800,"text":"コンボ　11"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108255269711800,"text":"スコア　11,016"}
+{"complete":true,"en":"Combo 12","event":"text_shown","id":"combo","kind":"counter","mono_ns":108255269711800,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　12"}
+{"complete":true,"en":"Score 12,076","event":"text_shown","id":"score","kind":"counter","mono_ns":108255269711800,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　12,076"}
+{"event":"text_hidden","id":"lyric-neon-00","kind":"lyric","mono_ns":108255286704600,"text":"チャイムが鳴ったら 魔法の時間"}
+{"event":"text_hidden","id":"next-neon-01","kind":"lyric_next","mono_ns":108255286704600,"text":"カバンを投げて 屋上へダッシュ"}
+{"complete":true,"en":"Toss the bag and dash to the roof","event":"text_shown","id":"lyric-neon-01","kind":"lyric","mono_ns":108255286704600,"rect":{"height":72.0,"width":1075.199951171875,"x":102.4000015258789,"y":608.0},"speaker":null,"text":"カバンを投げて 屋上へダッシュ"}
+{"complete":true,"en":"The doodles in my notebook's margins","event":"text_shown","id":"next-neon-02","kind":"lyric_next","mono_ns":108255286704600,"rect":{"height":48.0,"width":870.4000244140625,"x":204.8000030517578,"y":688.0},"speaker":null,"text":"ノートの端の 落書きたちが"}
+{"combo":13,"dt_ms":-16.97127854950577,"event":"judgement","judgement":"Perfect","lane":2,"mono_ns":108255653054400,"score":13141}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108255653187200,"text":"コンボ　12"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108255653187200,"text":"スコア　12,076"}
+{"complete":true,"en":"Combo 13","event":"text_shown","id":"combo","kind":"counter","mono_ns":108255653187200,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　13"}
+{"complete":true,"en":"Score 13,141","event":"text_shown","id":"score","kind":"counter","mono_ns":108255653187200,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　13,141"}
+{"combo":14,"dt_ms":-4.1847605603161355,"event":"judgement","judgement":"Perfect","lane":1,"mono_ns":108256036192200,"score":14211}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108256036334400,"text":"コンボ　13"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108256036334400,"text":"スコア　13,141"}
+{"complete":true,"en":"Combo 14","event":"text_shown","id":"combo","kind":"counter","mono_ns":108256036334400,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　14"}
+{"complete":true,"en":"Score 14,211","event":"text_shown","id":"score","kind":"counter","mono_ns":108256036334400,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　14,211"}
+{"combo":15,"dt_ms":61.82488219244715,"event":"judgement","judgement":"Great","lane":3,"mono_ns":108256486627500,"score":14963}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108256486765000,"text":"コンボ　14"}
+{"event":"text_hidden","id":"judgement","kind":"judgement","mono_ns":108256486765000,"text":"パーフェクト"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108256486765000,"text":"スコア　14,211"}
+{"complete":true,"en":"Combo 15","event":"text_shown","id":"combo","kind":"counter","mono_ns":108256486765000,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　15"}
+{"complete":true,"en":"Great","event":"text_shown","id":"judgement","kind":"judgement","mono_ns":108256486765000,"rect":{"height":72.0,"width":460.79998779296875,"x":409.6000061035156,"y":320.0},"speaker":null,"text":"グレート"}
+{"complete":true,"en":"Score 14,963","event":"text_shown","id":"score","kind":"counter","mono_ns":108256486765000,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　14,963"}
+{"combo":16,"dt_ms":25.209543883248443,"event":"judgement","judgement":"Perfect","lane":1,"mono_ns":108256819527200,"score":16043}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108256819664100,"text":"コンボ　15"}
+{"event":"text_hidden","id":"judgement","kind":"judgement","mono_ns":108256819664100,"text":"グレート"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108256819664100,"text":"スコア　14,963"}
+{"complete":true,"en":"Combo 16","event":"text_shown","id":"combo","kind":"counter","mono_ns":108256819664100,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　16"}
+{"complete":true,"en":"Perfect","event":"text_shown","id":"judgement","kind":"judgement","mono_ns":108256819664100,"rect":{"height":72.0,"width":460.79998779296875,"x":409.6000061035156,"y":320.0},"speaker":null,"text":"パーフェクト"}
+{"complete":true,"en":"Score 16,043","event":"text_shown","id":"score","kind":"counter","mono_ns":108256819664100,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　16,043"}
+{"combo":17,"dt_ms":-28.84839885303427,"event":"judgement","judgement":"Perfect","lane":0,"mono_ns":108257136331200,"score":17128}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108257136503400,"text":"コンボ　16"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108257136503400,"text":"スコア　16,043"}
+{"complete":true,"en":"Combo 17","event":"text_shown","id":"combo","kind":"counter","mono_ns":108257136503400,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　17"}
+{"complete":true,"en":"Score 17,128","event":"text_shown","id":"score","kind":"counter","mono_ns":108257136503400,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　17,128"}
+{"combo":18,"dt_ms":8.2813913765076,"event":"judgement","judgement":"Perfect","lane":2,"mono_ns":108257552915400,"score":18218}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108257553089300,"text":"コンボ　17"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108257553089300,"text":"スコア　17,128"}
+{"complete":true,"en":"Combo 18","event":"text_shown","id":"combo","kind":"counter","mono_ns":108257553089300,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　18"}
+{"complete":true,"en":"Score 18,218","event":"text_shown","id":"score","kind":"counter","mono_ns":108257553089300,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　18,218"}
+{"combo":19,"dt_ms":10.688287598939496,"event":"judgement","judgement":"Perfect","lane":0,"mono_ns":108257936352800,"score":19313}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108257936490900,"text":"コンボ　18"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108257936490900,"text":"スコア　18,218"}
+{"complete":true,"en":"Combo 19","event":"text_shown","id":"combo","kind":"counter","mono_ns":108257936490900,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　19"}
+{"complete":true,"en":"Score 19,313","event":"text_shown","id":"score","kind":"counter","mono_ns":108257936490900,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　19,313"}
+{"event":"text_hidden","id":"lyric-neon-01","kind":"lyric","mono_ns":108258286670100,"text":"カバンを投げて 屋上へダッシュ"}
+{"event":"text_hidden","id":"next-neon-02","kind":"lyric_next","mono_ns":108258286670100,"text":"ノートの端の 落書きたちが"}
+{"complete":true,"en":"The doodles in my notebook's margins","event":"text_shown","id":"lyric-neon-02","kind":"lyric","mono_ns":108258286670100,"rect":{"height":72.0,"width":1075.199951171875,"x":102.4000015258789,"y":608.0},"speaker":null,"text":"ノートの端の 落書きたちが"}
+{"complete":true,"en":"Start dancing on stage tonight","event":"text_shown","id":"next-neon-03","kind":"lyric_next","mono_ns":108258286670100,"rect":{"height":48.0,"width":870.4000244140625,"x":204.8000030517578,"y":688.0},"speaker":null,"text":"今夜はステージで 踊りだす"}
+{"event":"text_hidden","id":"judgement","kind":"judgement","mono_ns":108258436476700,"text":"パーフェクト"}
+{"combo":0,"dt_ms":null,"event":"judgement","judgement":"Miss","lane":3,"mono_ns":108258803210600,"score":19313}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108258803333200,"text":"コンボ　19"}
+{"complete":true,"en":"Miss","event":"text_shown","id":"judgement","kind":"judgement","mono_ns":108258803333200,"rect":{"height":72.0,"width":460.79998779296875,"x":409.6000061035156,"y":320.0},"speaker":null,"text":"ミス"}
+{"combo":1,"dt_ms":24.856545361144526,"event":"judgement","judgement":"Perfect","lane":1,"mono_ns":108259069764700,"score":20318}
+{"event":"text_hidden","id":"judgement","kind":"judgement","mono_ns":108259069895400,"text":"ミス"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108259069895400,"text":"スコア　19,313"}
+{"complete":true,"en":"Perfect","event":"text_shown","id":"judgement","kind":"judgement","mono_ns":108259069895400,"rect":{"height":72.0,"width":460.79998779296875,"x":409.6000061035156,"y":320.0},"speaker":null,"text":"パーフェクト"}
+{"complete":true,"en":"Score 20,318","event":"text_shown","id":"score","kind":"counter","mono_ns":108259069895400,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　20,318"}
+{"combo":2,"dt_ms":7.713805731582397,"event":"judgement","judgement":"Perfect","lane":0,"mono_ns":108259419956800,"score":21328}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108259421098000,"text":"スコア　20,318"}
+{"complete":true,"en":"Combo 2","event":"text_shown","id":"combo","kind":"counter","mono_ns":108259421098000,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　2"}
+{"complete":true,"en":"Score 21,328","event":"text_shown","id":"score","kind":"counter","mono_ns":108259421098000,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　21,328"}
+{"combo":3,"dt_ms":12.071813647455201,"event":"judgement","judgement":"Perfect","lane":1,"mono_ns":108259803051100,"score":22343}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108259803186800,"text":"コンボ　2"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108259803186800,"text":"スコア　21,328"}
+{"complete":true,"en":"Combo 3","event":"text_shown","id":"combo","kind":"counter","mono_ns":108259803186800,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　3"}
+{"complete":true,"en":"Score 22,343","event":"text_shown","id":"score","kind":"counter","mono_ns":108259803186800,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　22,343"}
+{"event":"text_hidden","id":"judgement","kind":"judgement","mono_ns":108260319580100,"text":"パーフェクト"}
+{"combo":4,"dt_ms":-6.607829372829656,"event":"judgement","judgement":"Perfect","lane":1,"mono_ns":108260536616000,"score":23363}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108260536774400,"text":"コンボ　3"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108260536774400,"text":"スコア　22,343"}
+{"complete":true,"en":"Combo 4","event":"text_shown","id":"combo","kind":"counter","mono_ns":108260536774400,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　4"}
+{"complete":true,"en":"Perfect","event":"text_shown","id":"judgement","kind":"judgement","mono_ns":108260536774400,"rect":{"height":72.0,"width":460.79998779296875,"x":409.6000061035156,"y":320.0},"speaker":null,"text":"パーフェクト"}
+{"complete":true,"en":"Score 23,363","event":"text_shown","id":"score","kind":"counter","mono_ns":108260536774400,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　23,363"}
+{"combo":5,"dt_ms":4.30745685396505,"event":"judgement","judgement":"Perfect","lane":0,"mono_ns":108260919817200,"score":24388}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108260919951600,"text":"コンボ　4"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108260919951600,"text":"スコア　23,363"}
+{"complete":true,"en":"Combo 5","event":"text_shown","id":"combo","kind":"counter","mono_ns":108260919951600,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　5"}
+{"complete":true,"en":"Score 24,388","event":"text_shown","id":"score","kind":"counter","mono_ns":108260919951600,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　24,388"}
+{"combo":6,"dt_ms":0.08993723175990453,"event":"judgement","judgement":"Perfect","lane":2,"mono_ns":108261303305000,"score":25418}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108261303483500,"text":"コンボ　5"}
+{"event":"text_hidden","id":"lyric-neon-02","kind":"lyric","mono_ns":108261303483500,"text":"ノートの端の 落書きたちが"}
+{"event":"text_hidden","id":"next-neon-03","kind":"lyric_next","mono_ns":108261303483500,"text":"今夜はステージで 踊りだす"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108261303483500,"text":"スコア　24,388"}
+{"complete":true,"en":"Combo 6","event":"text_shown","id":"combo","kind":"counter","mono_ns":108261303483500,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　6"}
+{"complete":true,"en":"Start dancing on stage tonight","event":"text_shown","id":"lyric-neon-03","kind":"lyric","mono_ns":108261303483500,"rect":{"height":72.0,"width":1075.199951171875,"x":102.4000015258789,"y":608.0},"speaker":null,"text":"今夜はステージで 踊りだす"}
+{"complete":true,"en":"After-school neon, shine","event":"text_shown","id":"next-neon-04","kind":"lyric_next","mono_ns":108261303483500,"rect":{"height":48.0,"width":870.4000244140625,"x":204.8000030517578,"y":688.0},"speaker":null,"text":"放課後ネオン 光って"}
+{"complete":true,"en":"Score 25,418","event":"text_shown","id":"score","kind":"counter","mono_ns":108261303483500,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　25,418"}
+{"combo":7,"dt_ms":-28.761806342292402,"event":"judgement","judgement":"Perfect","lane":0,"mono_ns":108261636257800,"score":26453}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108261636389900,"text":"コンボ　6"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108261636389900,"text":"スコア　25,418"}
+{"complete":true,"en":"Combo 7","event":"text_shown","id":"combo","kind":"counter","mono_ns":108261636389900,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　7"}
+{"complete":true,"en":"Score 26,453","event":"text_shown","id":"score","kind":"counter","mono_ns":108261636389900,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　26,453"}
+{"combo":8,"dt_ms":8.118060894452356,"event":"judgement","judgement":"Perfect","lane":3,"mono_ns":108262052908200,"score":27493}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108262053068600,"text":"コンボ　7"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108262053068600,"text":"スコア　26,453"}
+{"complete":true,"en":"Combo 8","event":"text_shown","id":"combo","kind":"counter","mono_ns":108262053068600,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　8"}
+{"complete":true,"en":"Score 27,493","event":"text_shown","id":"score","kind":"counter","mono_ns":108262053068600,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　27,493"}
+{"event":"text_hidden","id":"judgement","kind":"judgement","mono_ns":108262552995400,"text":"パーフェクト"}
+{"combo":9,"dt_ms":13.300598572957824,"event":"judgement","judgement":"Perfect","lane":0,"mono_ns":108262803027700,"score":28538}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108262803158200,"text":"コンボ　8"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108262803158200,"text":"スコア　27,493"}
+{"complete":true,"en":"Combo 9","event":"text_shown","id":"combo","kind":"counter","mono_ns":108262803158200,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　9"}
+{"complete":true,"en":"Perfect","event":"text_shown","id":"judgement","kind":"judgement","mono_ns":108262803158200,"rect":{"height":72.0,"width":460.79998779296875,"x":409.6000061035156,"y":320.0},"speaker":null,"text":"パーフェクト"}
+{"complete":true,"en":"Score 28,538","event":"text_shown","id":"score","kind":"counter","mono_ns":108262803158200,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　28,538"}
+{"combo":10,"dt_ms":-20.495152728013636,"event":"judgement","judgement":"Perfect","lane":2,"mono_ns":108263153309000,"score":29588}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108263153478000,"text":"コンボ　9"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108263153478000,"text":"スコア　28,538"}
+{"complete":true,"en":"Combo 10","event":"text_shown","id":"combo","kind":"counter","mono_ns":108263153478000,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　10"}
+{"complete":true,"en":"Score 29,588","event":"text_shown","id":"score","kind":"counter","mono_ns":108263153478000,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　29,588"}
+{"event":"text_hidden","id":"judgement","kind":"judgement","mono_ns":108263669650600,"text":"パーフェクト"}
+{"combo":11,"dt_ms":12.37579971289415,"event":"judgement","judgement":"Perfect","lane":1,"mono_ns":108263936404200,"score":30643}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108263936578500,"text":"コンボ　10"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108263936578500,"text":"スコア　29,588"}
+{"complete":true,"en":"Combo 11","event":"text_shown","id":"combo","kind":"counter","mono_ns":108263936578500,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　11"}
+{"complete":true,"en":"Perfect","event":"text_shown","id":"judgement","kind":"judgement","mono_ns":108263936578500,"rect":{"height":72.0,"width":460.79998779296875,"x":409.6000061035156,"y":320.0},"speaker":null,"text":"パーフェクト"}
+{"complete":true,"en":"Score 30,643","event":"text_shown","id":"score","kind":"counter","mono_ns":108263936578500,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　30,643"}
+{"combo":12,"dt_ms":6.735832053349441,"event":"judgement","judgement":"Perfect","lane":3,"mono_ns":108264303098100,"score":31703}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108264303231700,"text":"コンボ　11"}
+{"event":"text_hidden","id":"lyric-neon-03","kind":"lyric","mono_ns":108264303231700,"text":"今夜はステージで 踊りだす"}
+{"event":"text_hidden","id":"next-neon-04","kind":"lyric_next","mono_ns":108264303231700,"text":"放課後ネオン 光って"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108264303231700,"text":"スコア　30,643"}
+{"complete":true,"en":"Combo 12","event":"text_shown","id":"combo","kind":"counter","mono_ns":108264303231700,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　12"}
+{"complete":true,"en":"After-school neon, shine","event":"text_shown","id":"lyric-neon-04","kind":"lyric","mono_ns":108264303231700,"rect":{"height":72.0,"width":1075.199951171875,"x":102.4000015258789,"y":608.0},"speaker":null,"text":"放課後ネオン 光って"}
+{"complete":true,"en":"Turn up the volume, more","event":"text_shown","id":"next-neon-05","kind":"lyric_next","mono_ns":108264303231700,"rect":{"height":48.0,"width":870.4000244140625,"x":204.8000030517578,"y":688.0},"speaker":null,"text":"ボリュームを上げて もっと"}
+{"complete":true,"en":"Score 31,703","event":"text_shown","id":"score","kind":"counter","mono_ns":108264303231700,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　31,703"}
+{"combo":13,"dt_ms":28.637902439462778,"event":"judgement","judgement":"Perfect","lane":2,"mono_ns":108264703086300,"score":32768}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108264703268600,"text":"コンボ　12"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108264703268600,"text":"スコア　31,703"}
+{"complete":true,"en":"Combo 13","event":"text_shown","id":"combo","kind":"counter","mono_ns":108264703268600,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　13"}
+{"complete":true,"en":"Score 32,768","event":"text_shown","id":"score","kind":"counter","mono_ns":108264703268600,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　32,768"}
+{"combo":14,"dt_ms":-26.95608882945635,"event":"judgement","judgement":"Perfect","lane":1,"mono_ns":108265019555100,"score":33838}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108265019686300,"text":"コンボ　13"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108265019686300,"text":"スコア　32,768"}
+{"complete":true,"en":"Combo 14","event":"text_shown","id":"combo","kind":"counter","mono_ns":108265019686300,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　14"}
+{"complete":true,"en":"Score 33,838","event":"text_shown","id":"score","kind":"counter","mono_ns":108265019686300,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　33,838"}
+{"combo":15,"dt_ms":-3.3496989336199476,"event":"judgement","judgement":"Perfect","lane":2,"mono_ns":108265419641100,"score":34913}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108265419825300,"text":"コンボ　14"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108265419825300,"text":"スコア　33,838"}
+{"complete":true,"en":"Combo 15","event":"text_shown","id":"combo","kind":"counter","mono_ns":108265419825300,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　15"}
+{"complete":true,"en":"Score 34,913","event":"text_shown","id":"score","kind":"counter","mono_ns":108265419825300,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　34,913"}
+{"combo":16,"dt_ms":-25.950014186404587,"event":"judgement","judgement":"Perfect","lane":3,"mono_ns":108265770023300,"score":35993}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108265770158900,"text":"コンボ　15"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108265770158900,"text":"スコア　34,913"}
+{"complete":true,"en":"Combo 16","event":"text_shown","id":"combo","kind":"counter","mono_ns":108265770158900,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　16"}
+{"complete":true,"en":"Score 35,993","event":"text_shown","id":"score","kind":"counter","mono_ns":108265770158900,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　35,993"}
+{"combo":17,"dt_ms":-7.3269017853926925,"event":"judgement","judgement":"Perfect","lane":0,"mono_ns":108266169745100,"score":37078}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108266169870600,"text":"コンボ　16"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108266169870600,"text":"スコア　35,993"}
+{"complete":true,"en":"Combo 17","event":"text_shown","id":"combo","kind":"counter","mono_ns":108266169870600,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　17"}
+{"complete":true,"en":"Score 37,078","event":"text_shown","id":"score","kind":"counter","mono_ns":108266169870600,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　37,078"}
+{"combo":18,"dt_ms":27.449448510484217,"event":"judgement","judgement":"Perfect","lane":3,"mono_ns":108266569457900,"score":38168}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108266569618600,"text":"コンボ　17"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108266569618600,"text":"スコア　37,078"}
+{"complete":true,"en":"Combo 18","event":"text_shown","id":"combo","kind":"counter","mono_ns":108266569618600,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　18"}
+{"complete":true,"en":"Score 38,168","event":"text_shown","id":"score","kind":"counter","mono_ns":108266569618600,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　38,168"}
+{"combo":19,"dt_ms":-0.20843081380735384,"event":"judgement","judgement":"Perfect","lane":0,"mono_ns":108266920054100,"score":39263}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108266920196900,"text":"コンボ　18"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108266920196900,"text":"スコア　38,168"}
+{"complete":true,"en":"Combo 19","event":"text_shown","id":"combo","kind":"counter","mono_ns":108266920196900,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　19"}
+{"complete":true,"en":"Score 39,263","event":"text_shown","id":"score","kind":"counter","mono_ns":108266920196900,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　39,263"}
+{"combo":20,"dt_ms":-12.46522714884486,"event":"judgement","judgement":"Perfect","lane":3,"mono_ns":108267286180600,"score":40363}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108267286346000,"text":"コンボ　19"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108267286346000,"text":"スコア　39,263"}
+{"complete":true,"en":"Combo 20","event":"text_shown","id":"combo","kind":"counter","mono_ns":108267286346000,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　20"}
+{"complete":true,"en":"Score 40,363","event":"text_shown","id":"score","kind":"counter","mono_ns":108267286346000,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　40,363"}
+{"event":"text_hidden","id":"lyric-neon-04","kind":"lyric","mono_ns":108267303003600,"text":"放課後ネオン 光って"}
+{"event":"text_hidden","id":"next-neon-05","kind":"lyric_next","mono_ns":108267303003600,"text":"ボリュームを上げて もっと"}
+{"complete":true,"en":"Turn up the volume, more","event":"text_shown","id":"lyric-neon-05","kind":"lyric","mono_ns":108267303003600,"rect":{"height":72.0,"width":1075.199951171875,"x":102.4000015258789,"y":608.0},"speaker":null,"text":"ボリュームを上げて もっと"}
+{"complete":true,"en":"Homework can wait till later","event":"text_shown","id":"next-neon-06","kind":"lyric_next","mono_ns":108267303003600,"rect":{"height":48.0,"width":870.4000244140625,"x":204.8000030517578,"y":688.0},"speaker":null,"text":"宿題なんて あとでいい"}
+{"combo":21,"dt_ms":0.7985790231759893,"event":"judgement","judgement":"Perfect","lane":3,"mono_ns":108267669742300,"score":41468}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108267669926000,"text":"コンボ　20"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108267669926000,"text":"スコア　40,363"}
+{"complete":true,"en":"Combo 21","event":"text_shown","id":"combo","kind":"counter","mono_ns":108267669926000,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　21"}
+{"complete":true,"en":"Score 41,468","event":"text_shown","id":"score","kind":"counter","mono_ns":108267669926000,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　41,468"}
+{"combo":22,"dt_ms":-11.06142753059612,"event":"judgement","judgement":"Perfect","lane":3,"mono_ns":108268036460500,"score":42578}
+{"event":"text_hidden","id":"combo","kind":"counter","mono_ns":108268036631400,"text":"コンボ　21"}
+{"event":"text_hidden","id":"score","kind":"counter","mono_ns":108268036631400,"text":"スコア　41,468"}
+{"complete":true,"en":"Combo 22","event":"text_shown","id":"combo","kind":"counter","mono_ns":108268036631400,"rect":{"height":80.0,"width":320.0,"x":921.5999755859375,"y":240.0},"speaker":null,"text":"コンボ　22"}
+{"complete":true,"en":"Score 42,578","event":"text_shown","id":"score","kind":"counter","mono_ns":108268036631400,"rect":{"height":56.0,"width":473.6000061035156,"x":768.0,"y":24.0},"speaker":null,"text":"スコア　42,578"}

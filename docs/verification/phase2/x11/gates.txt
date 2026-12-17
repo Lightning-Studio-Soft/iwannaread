@@ -1,0 +1,17 @@
+# Gates, worktree lane/x11-overlay on phase-2 01c8cdab, 2026-12-02. CARGO_BUILD_JOBS=8 CARGO_INCREMENTAL=0; DISPLAY and WAYLAND_DISPLAY unset; IWR_X11_TEST_DISPLAY=:274
+# loadavg at start: 25.62 39.32 62.34 28/12884 1149415
+nix develop -c cargo build --workspace
+nix develop -c cargo fmt --all -- --check
+nix develop -c cargo clippy --workspace --all-targets -- -D warnings
+IWR_REQUIRE_MODELS=1 IWR_MODELS_DIR=<main checkout>/.cache/models nix develop -c cargo test --workspace
+nix develop -c cargo deny check
+
+build exit=0 16:52:36 load=[25.62 39.32 62.34 25/12882 1149468]
+fmt exit=0 16:52:38 load=[25.62 39.32 62.34 14/12856 1149521]
+clippy exit=0 16:52:44 load=[24.29 38.59 61.85 23/12814 1149614]
+test exit=0 16:56:53 load=[52.37 45.87 59.30 26/11869 1198799]
+deny exit=0 16:57:08 load=[49.58 45.55 58.98 24/11811 1198872]
+ALLDONE
+
+# cargo test totals: passed 732 failed 0 ignored 10 over 70 test binaries
+# cargo deny: advisories ok, bans ok, licenses ok, sources ok

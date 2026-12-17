@@ -1,0 +1,5 @@
+desktop,phase,token_in,token_out,start_ms,picker_shown,frame
+gnome-desktopfile,run1,none,MwnkfQTqGY_GuOkXuCYTaQ,3174,1,yes
+gnome-desktopfile,run2-portals,MwnkfQTqGY_GuOkXuCYTaQ,MwnkfQTqGY_GuOkXuCYTaQ,12,0,yes
+gnome-desktopfile,run2-relaunch,MwnkfQTqGY_GuOkXuCYTaQ,MwnkfQTqGY_GuOkXuCYTaQ,12,0,yes
+gnome-desktopfile,run2-full,MwnkfQTqGY_GuOkXuCYTaQ,MwnkfQTqGY_GuOkXuCYTaQ,15,0,yes

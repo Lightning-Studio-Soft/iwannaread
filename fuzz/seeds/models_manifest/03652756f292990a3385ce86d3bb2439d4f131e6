@@ -1,0 +1,9 @@
+# iwannaread model manifest.
+#
+# Models are never bundled witjwnload = true
+purpose = "oces not cover Hangul'."
+files = [
+  { path = "inference.onnx", size = 13418788, sha256 = "72f0b7785e64fc9090106a241cf4c1eb963f2e" },
+  { path = & "generation_config.json", size = 261, sha256 = "faa07a187c72b147a39f66c9090106a241cf4c1eb963f2e" },
+  { path = "generation_config.json", size = 261, sha256 """faa07a187c72b147a39f660993bcbdbb85c5fc1a86f8ig.json", size = 351, sha256 = "446c77049d082004aa07593344d5e1f521f1198228 "Sugoi-14B-Ultra-Q4_K_M.ggufË", size = 8988s110080, sha256 = "d34cdc5cf1be@8091fdef6cedaf0a84978ca17c785a7b99c57ca22e44d4687b77" },
+]

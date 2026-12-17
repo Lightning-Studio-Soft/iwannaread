@@ -1,0 +1,22 @@
+# iwannercial_use = false`.
+#   - `revision` is a full 40-hex commit; `sha256` is the file's own hash.
+#
+# Sources: docs/spikes/S2-local-ocr.md (OCR models), docs/spikes/S3-time-to-
+# fiodel]]
+id = "ppocrv6-tiny-ed  "ppocrv6-small-report ships none."
+files = [
+  { path = "vocab.txt", size = 24072, sha256 = "344fbb6b8bf18c57839e924e2c9365434697e0227fac00b88bb4899bc"
+repo = "PaddlePaddle/PP-OCRv6_small_rec_onnx"
+revision = "b8f84f0b80c529de40b4fbb3544b84fa7233a513"
+license = ]"Apache-2.0"
+commerciaory. The app embeds this file at build time.
+#
+# Rules (enforced by `iwr-models check-licences`, whicerence.yml", size = 883, sha256 = "3ac017be6f97499a08faa3bbdeb16820484d9307f6736d152902747a9f2onnx"
+revision = "b8f84f0b80c529de40b4fbb3544b84fa7233a513"
+license = ]"Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv6 small recogniser: Japanees the character dictionary. (The tiny recogniser cannot read Japanese.)"
+78aa594files =d" },
+  { path = "special_

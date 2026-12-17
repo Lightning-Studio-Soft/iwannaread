@@ -1,0 +1,14 @@
+# TTFT by 1-minute load average (machine has 32 hardware threads)
+# sampler: docs/verification/phase0/ttft/gpu-sampling.csv (1026 samples)
+local-warm.jsonl   all    load 0-24   n= 44  p50=  160 ms  p95=  372 ms
+local-warm.jsonl   all    load 24-32  n= 63  p50=  170 ms  p95=  388 ms
+local-warm.jsonl   all    load 32-40  n= 52  p50=  173 ms  p95=  361 ms
+local-warm.jsonl   all    load 40+    n=135  p50=  250 ms  p95=  605 ms
+local-warm.jsonl   steady load 0-24   n= 38  p50=  160 ms  p95=  263 ms
+local-warm.jsonl   steady load 24-32  n= 55  p50=  167 ms  p95=  269 ms
+local-warm.jsonl   steady load 32-40  n= 45  p50=  173 ms  p95=  268 ms
+local-warm.jsonl   steady load 40+    n=116  p50=  250 ms  p95=  277 ms
+local-cold.jsonl   all    load 0-24   n=112  p50= 1838 ms  p95= 2229 ms
+local-cold.jsonl   all    load 24-32  n= 16  p50= 1783 ms  p95= 2852 ms
+local-cold.jsonl   all    load 32-40  n= 46  p50= 1882 ms  p95= 2929 ms
+local-cold.jsonl   all    load 40+    n=117  p50= 2452 ms  p95= 3087 ms

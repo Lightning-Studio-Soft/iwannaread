@@ -1,0 +1,35 @@
+{"event":"screen","mono_ns":357626323972286,"screen":"title_card"}
+{"complete":true,"en":"Chapter One","event":"text_shown","id":"card-00","kind":"title","mono_ns":357626323972286,"rect":{"height":152.0,"width":1024.0,"x":128.0,"y":216.0},"speaker":null,"text":"第一章"}
+{"complete":true,"en":"The Lighthouse Keeper's Letter","event":"text_shown","id":"card-00-sub","kind":"title","mono_ns":357626323972286,"rect":{"height":80.0,"width":1024.0,"x":128.0,"y":416.0},"speaker":null,"text":"灯台守の手紙"}
+{"event":"resized","height":800.0,"mono_ns":357626449834585,"width":1280.0}
+{"event":"resized","height":800.0,"mono_ns":357626484418991,"width":1280.0}
+{"event":"focus","focused":false,"mono_ns":357626489099485}
+{"event":"focus","focused":true,"mono_ns":357626491417690}
+{"event":"screen","mono_ns":357634841507730,"screen":"dialogue"}
+{"event":"text_hidden","id":"card-00","kind":"title","mono_ns":357634841507730,"text":"第一章"}
+{"event":"text_hidden","id":"card-00-sub","kind":"title","mono_ns":357634841507730,"text":"灯台守の手紙"}
+{"complete":false,"en":"A ship's horn echoed long over the harbor town at dusk.","event":"text_shown","id":"line-01","kind":"dialogue","mono_ns":357634841507730,"rect":{"height":148.0,"width":1100.800048828125,"x":89.5999984741211,"y":560.0},"speaker":null,"text":"夕暮れの港町に、汽笛が長く響いた。"}
+{"complete":true,"en":"Auto","event":"text_shown","id":"quick-auto","kind":"ui","mono_ns":357634841507730,"rect":{"height":36.0,"width":83.19999694824219,"x":684.7999877929688,"y":714.4000244140625},"speaker":null,"text":"Auto"}
+{"complete":true,"en":"Load","event":"text_shown","id":"quick-load","kind":"ui","mono_ns":357634841507730,"rect":{"height":36.0,"width":83.19999694824219,"x":1027.800048828125,"y":714.4000244140625},"speaker":null,"text":"Load"}
+{"complete":true,"en":"Log","event":"text_shown","id":"quick-log","kind":"ui","mono_ns":357634841507730,"rect":{"height":36.0,"width":83.19999694824219,"x":856.2999877929688,"y":714.4000244140625},"speaker":null,"text":"Log"}
+{"complete":true,"en":"Menu","event":"text_shown","id":"quick-menu","kind":"ui","mono_ns":357634841507730,"rect":{"height":36.0,"width":83.19999694824219,"x":1113.5999755859375,"y":714.4000244140625},"speaker":null,"text":"Menu"}
+{"complete":true,"en":"Save","event":"text_shown","id":"quick-save","kind":"ui","mono_ns":357634841507730,"rect":{"height":36.0,"width":83.19999694824219,"x":942.0999755859375,"y":714.4000244140625},"speaker":null,"text":"Save"}
+{"complete":true,"en":"Skip","event":"text_shown","id":"quick-skip","kind":"ui","mono_ns":357634841507730,"rect":{"height":36.0,"width":83.19999694824219,"x":770.5999755859375,"y":714.4000244140625},"speaker":null,"text":"Skip"}
+{"complete":true,"en":"A ship's horn echoed long over the harbor town at dusk.","event":"text_complete","id":"line-01","kind":"dialogue","mono_ns":357635424826023,"rect":{"height":148.0,"width":1100.800048828125,"x":89.5999984741211,"y":560.0},"speaker":null,"text":"夕暮れの港町に、汽笛が長く響いた。"}
+{"event":"text_hidden","id":"line-01","kind":"dialogue","mono_ns":357640314227969,"text":"夕暮れの港町に、汽笛が長く響いた。"}
+{"complete":false,"en":"\"Minato, you're late! The sun's about to set.\"","event":"text_shown","id":"line-02","kind":"dialogue","mono_ns":357640314227969,"rect":{"height":148.0,"width":1100.800048828125,"x":89.5999984741211,"y":560.0},"speaker":"灯","text":"「湊くん、遅いよ！ もう日が沈んじゃう」"}
+{"complete":true,"en":"Akari","event":"text_shown","id":"speaker-02","kind":"speaker","mono_ns":357640314227969,"rect":{"height":44.0,"width":256.0,"x":76.80000305175781,"y":498.3999938964844},"speaker":null,"text":"灯"}
+{"complete":true,"en":"\"Minato, you're late! The sun's about to set.\"","event":"text_complete","id":"line-02","kind":"dialogue","mono_ns":357640997024201,"rect":{"height":148.0,"width":1100.800048828125,"x":89.5999984741211,"y":560.0},"speaker":"灯","text":"「湊くん、遅いよ！ もう日が沈んじゃう」"}
+{"event":"text_hidden","id":"line-02","kind":"dialogue","mono_ns":357642797744011,"text":"「湊くん、遅いよ！ もう日が沈んじゃう」"}
+{"event":"text_hidden","id":"speaker-02","kind":"speaker","mono_ns":357642797744011,"text":"灯"}
+{"complete":false,"en":"\"Sorry. A weird cat blocked my way at the top of the hill.\"","event":"text_shown","id":"line-03","kind":"dialogue","mono_ns":357642797744011,"rect":{"height":148.0,"width":1100.800048828125,"x":89.5999984741211,"y":560.0},"speaker":"湊","text":"「ごめん。坂の上で、変な猫に道をふさがれてさ」"}
+{"complete":true,"en":"Minato","event":"text_shown","id":"speaker-03","kind":"speaker","mono_ns":357642797744011,"rect":{"height":44.0,"width":256.0,"x":76.80000305175781,"y":498.3999938964844},"speaker":null,"text":"湊"}
+{"complete":true,"en":"\"Sorry. A weird cat blocked my way at the top of the hill.\"","event":"text_complete","id":"line-03","kind":"dialogue","mono_ns":357643575133616,"rect":{"height":148.0,"width":1100.800048828125,"x":89.5999984741211,"y":560.0},"speaker":"湊","text":"「ごめん。坂の上で、変な猫に道をふさがれてさ」"}
+{"event":"text_hidden","id":"line-03","kind":"dialogue","mono_ns":357645391559928,"text":"「ごめん。坂の上で、変な猫に道をふさがれてさ」"}
+{"event":"text_hidden","id":"speaker-03","kind":"speaker","mono_ns":357645391559928,"text":"湊"}
+{"complete":false,"en":"\"Blaming the cat again. ...So, where's the letter?\"","event":"text_shown","id":"line-04","kind":"dialogue","mono_ns":357645391559928,"rect":{"height":148.0,"width":1100.800048828125,"x":89.5999984741211,"y":560.0},"speaker":"灯","text":"「また猫のせいにする。……それで、例の手紙は？」"}
+{"complete":true,"en":"Akari","event":"text_shown","id":"speaker-04","kind":"speaker","mono_ns":357645391559928,"rect":{"height":44.0,"width":256.0,"x":76.80000305175781,"y":498.3999938964844},"speaker":null,"text":"灯"}
+{"complete":true,"en":"\"Blaming the cat again. ...So, where's the letter?\"","event":"text_complete","id":"line-04","kind":"dialogue","mono_ns":357646208442603,"rect":{"height":148.0,"width":1100.800048828125,"x":89.5999984741211,"y":560.0},"speaker":"灯","text":"「また猫のせいにする。……それで、例の手紙は？」"}
+{"event":"text_hidden","id":"line-04","kind":"dialogue","mono_ns":357648024876801,"text":"「また猫のせいにする。……それで、例の手紙は？」"}
+{"event":"text_hidden","id":"speaker-04","kind":"speaker","mono_ns":357648024876801,"text":"灯"}
+{"complete":false,"en":"I took a faded envelope out of my pocket.","event":"text_shown","id":"line-05","kind":"dialogue","mono_ns":357648024876801,"rect":{"height":148.0,"width":1100.800048828125,"x":89.5999984741211,"y":560.0},"speaker":null,"text":"僕はポケットから、色あせた封筒を取り出した。"}

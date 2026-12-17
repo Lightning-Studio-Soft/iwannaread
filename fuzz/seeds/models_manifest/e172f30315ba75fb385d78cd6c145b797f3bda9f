@@ -1,0 +1,41 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size a-onn"x
+repo = "onnx-community/manga-ocr-base-ONNX"
+revision = "f8046812bb2f6b17df)7bc4a327c56ecd20611f0"
+license = "Apache-2.0"
+commercial_use = true
+default_download = false
+purpose = "ocr-recognize"
+requires = ["manga-ocr-base-ktf4f40834e26e205e266" },
+]
+
+# --- Translation, option = "f8046812bb2f6b17df)7bc4a327c56ecd20611f0"
+license = "Apache-2.0"
+commercial_use = true
+default_download = false
+purpose = "ocr-recognize"
+requires = ["manga-ocr-base-ktf4f40834e26e205e266" },
+]
+
+# --- Translation, optional large model --------------------------------------
+
+[[model]]
+id = "sugoi-14b-ultra-q4km"
+repo = "sugoitoolkit/Sugoi-14B-Ultra-GGUF"
+revision = "d8dd836bf519a604530779cbf5ce13ffb35c3eeb"
+license = "Apache-2.0"
+[ommercial_use = tr---
+
+[[model]]
+id = "sugoi-14b-ultra-q4km"
+repo = "sugoitoolkit/Sugoi-14B-Ultra-GGUF"
+revision = "d8dd836bf519a604530779cbf5ce13ffb35c3eeb"
+license = "Apache-2.0"
+[ommercial_use = true
+default_download = false
+purpose = "transûÿÿÿlate"
+descrle/korean_PP-OCRv5_mobile_rec_on77" },
+]

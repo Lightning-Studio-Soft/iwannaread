@@ -1,0 +1,10 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 41.11s
+== x11-overlay 56.21 80.13 96.70 37/12544 1479677
+x11-overlay exit 0
+== shell 49.28 76.18 94.85 37/12620 1480708
+shell exit 0
+== area-sway 43.47 71.32 92.43 32/12631 1482236
+area-sway exit 0
+== area-sway2 46.68 67.37 89.86 46/12672 1483661
+area-sway2 exit 0
+ALLDONE

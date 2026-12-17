@@ -1,0 +1,37 @@
+# bus-portal-gnome 2026-12-04T18:48:13-05:00
+commit bac180d2
+gnome-shell GNOME Shell 50.4; provider /nix/store/flhw4n1w3fj5i0y7w3pylck16pkhhsvv-gnome-control-center-50.4/libexec/gnome-control-center-global-shortcuts-provider
+PASS the shortcuts provider owns its name
+session: XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt314 DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/claude-1000/iwr-rt314/bus DBUS_SYSTEM_BUS_ADDRESS=unix:path=/tmp/claude-1000/iwr-rt314/system_bus
+  xdg-desktop-portal: /nix/store/q8dr0mbn9r3kfqi41a4zfmii0cwl8ivw-xdg-desktop-portal-1.22.1
+  backend: /nix/store/n6imvqfr3yxvd3dkz2mwnksdj7xvi8g9-xdg-desktop-portal-gnome-50.0
+  pipewire: /nix/store/dsa4ky2h1m6khl1hf0g1vvl4bvx4hxg8-pipewire-1.6.9
+  wireplumber: /nix/store/nsnzd5br3dw05hgd7861ca44krl72ahz-wireplumber-0.5.18
+  XDG_CURRENT_DESKTOP=GNOME
+  DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/claude-1000/iwr-rt314/bus
+  DBUS_SYSTEM_BUS_ADDRESS=unix:path=/tmp/claude-1000/iwr-rt314/system_bus
+  XDG_DATA_HOME (portal processes)=/home/user/dev/iwannaread-wt/release-qa2/.cache/bus-portal-gnome-314/persist/data
+  portals.conf:
+    [preferred]
+    default=gnome
+    org.freedesktop.impl.portal.ScreenCast=gnome
+PASS detect_provider picks the GlobalShortcuts portal
+  org.freedesktop.portal.GlobalShortcuts version 1 is available
+  gnome-shell show-screen-recording-ui = ['<Ctrl><Shift><Alt>R']
+  dialog at [720,394 480x324]; click Add at 1161,417 (try 1)
+PASS first BindShortcuts opens GNOME's 'Add Keyboard Shortcuts' dialog
+PASS BindShortcuts returns all three with GNOME's trigger text
+PASS re-registering in a fresh session succeeds without a dialog
+PASS no dialog after the re-register
+PASS Ctrl+Alt+Y fires Activated(toggle-arrange)
+PASS Ctrl+Alt+Shift+R does not fire: GNOME Shell's screen-recording shortcut has it
+PASS Ctrl+Alt+Shift+K fires Activated(next-line)
+PASS run 1 exits 0 after two activations
+  cleared show-screen-recording-ui in the scratch settings: @as []
+  second process: GNOME bound silently
+PASS second BindShortcuts returns
+PASS with the Shell binding cleared, Ctrl+Alt+Shift+R fires Activated(reread)
+PASS run 2 exits 0
+PASS trace shows the provider's BindShortcuts, GrabAccelerators and Activated
+PASS no process left in the session
+result: PASS

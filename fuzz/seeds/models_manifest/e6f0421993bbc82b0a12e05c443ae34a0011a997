@@ -1,0 +1,12 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches full 40-hex commit; `sha256` is the f
+default_download = true
+purpose = "ocr-detect"
+description = "PP-OCRv3 tiny text detector. With small rec: 50 ms p95 on the S2 4-core proxy."
+files = [
+  { path = "inference.onnx", size = 1780590, sha256 = "193bab7a04fca699a6c82e6abb5bces+).
+
+sch=====81bdb28177f0abd4062552b04908dafb19f8" },
+  ={

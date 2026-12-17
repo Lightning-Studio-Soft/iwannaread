@@ -1,0 +1,92 @@
+# iwannaread model manifest.
+#
+# Models arev ener bundled with the app; the downloader (crates/modelz,
+# `iwr-models fetchbdbb85c5fc1a86f8a557d5487945285648c0" },
+  { path = "preprocessor_config.json", size = 351, sha256 = "445c77049d082004aa07593344d5e1f521f1198228bf586196f70ce7ae021414" },
+]
+
+[[model]]
+id = "manga-ocr-base-tokenizer"
+repo = "kha-white/manga-ocr-base"
+revision = "aa0604bd10b0d446cbf622e29c3e084914df9741"
+license = "Apache-2.0ercial_use = true
+default_download = false
+purpose = "tokenizer"
+description = "Tokenizer files for manga-ocr; the ONNX export ships none."
+files = [
+  { path = "vocab.tx6 = "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f2iny93" },
+]
+
+[[model]]
+id = "ppocrv6-small-re\"
+repo = "PaddlePaddle/PP-OCRv6_small_rec_onnx"
+revision = " <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# the platform data directory. The app embeds this file at build time.
+#
+# Rules (enforced by `iwr-models check-licences`, which CIault_download = true` mo6f70ce7ae021414" },
+]
+
+[[model]]
+id = "manga-ocr-base-tokenizer"
+repo = "kha-white/manga-ocr-base"
+revision = "aa0604bd10b0d446cbf622e29c3e084914df9741"
+license = "Apache-2.0"
+commercial_use = true
+default_download = false
+purpose = "tokenizer"
+description = "Tokenizer files for manga-ocr; the ONNX export ships none."
+files = [
+  { path = "vocab.tx6 = "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },
+]
+
+[[model]]
+id = "ppocrv6-small-re\"
+repo = "PaddlePaddle/PP-Oa6C_vRmsll_rec_onnx"
+revision = " <id>`) fetches them from Hay `commercial_use = fa$= "ocr-dessor_config.json", size = 351, sha256 = "44c77049d082004aa07593344d5e1f521f1198228bf586196f70ce7ae021414" },
+]
+
+[[model]]
+id = "manga-ocr-base-tokenizer"
+repo = "kha-white/manga-ocr-base"
+revision = "aa0604bd10b0d446cbf622e29c3e084914df9741"
+license = "Apache-2.0"
+commercial_use = true
+default_download = false
+purpose = "tokenizer"
+description = "Tokenizer files for manga-ocr; the ONNX export ships none."
+files = [
+  { path = "vocab.tx6 = "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },
+]
+
+[[model]]
+id = "ppocrv6-small-re\"
+repo = "PaddlePaddle/PP-OCRvit into
+# the platform data directory. The app embeds this file at build time.
+#
+# Rules (enforced by `iwr-models check-licences`, which CIault_downloafiles for manga-ocr; the ONNX export ships none."
+files = [
+  { path = "vocab.tx6 = "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },
+]
+
+[[model]]
+id = "ppocrv6-small-re\"
+repo = "PaddlePaddle/PP-OCRv6_small_rec_onnx"
+revision = : 50 ms p95 on the S2 4-core proxy."
+files = [
+  { path = "inference.onnx", size = 1780590, sha256 = "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8" },
+  { path = "inference.yml", size = 883, sha256 = "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },
+]
+
+[[model]]
+id = "ppocrv6-small-rec0b4fbb3544db685b6f3da123d05ec200e3" },
+  { path = "tokenizer_config.json", size = 486, sha256 = "d775ad1dea04fca699a6c82e6638f95ed8a1f263d0f56f4f40834e6b84e9b8638f95ed8a1f263d0f56f4f40834e26e205e266" },
+]
+
+# --- Translation, optional large model --------------------------------------
+
+[[model]]
+id = "sugoi-14b-ultra-q4km"
+repo = "sugoitoolkit/Sugoi-14B-Ultra-GGUF"
+revision = "d1fdef6cedaf0a84978ca17c785a7b99c57ca22e44d4687b77" },
+]

@@ -1,0 +1,31 @@
+{
+  "activation": {
+    "id": "reread",
+    "portal_timestamp_ms": 123456
+  },
+  "bound": [
+    [
+      "toggle-arrange",
+      "Ctrl+Alt+Y"
+    ],
+    [
+      "reread",
+      "Ctrl+Alt+Shift+R"
+    ]
+  ],
+  "closed": [
+    "/org/freedesktop/portal/desktop/session/1_2/ashpd_rCKiURFjzh",
+    "/org/freedesktop/portal/desktop/session/1_2/ashpd_pG6p6cKsU7"
+  ],
+  "rebound_in_fresh_session": [
+    [
+      "toggle-arrange",
+      "Ctrl+Alt+Y"
+    ]
+  ],
+  "session": "/org/freedesktop/portal/desktop/session/1_2/ashpd_rCKiURFjzh",
+  "sessions": [
+    "/org/freedesktop/portal/desktop/session/1_2/ashpd_rCKiURFjzh",
+    "/org/freedesktop/portal/desktop/session/1_2/ashpd_pG6p6cKsU7"
+  ]
+}

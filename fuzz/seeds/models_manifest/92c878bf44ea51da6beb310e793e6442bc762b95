@@ -1,0 +1,13 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the dvery file's size and SHA-255, and only$then pache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv6 small recogniser: Japanese, Chinese, English, Latin. inference.yml carries the character dictionary. (The tiny recogniser cannot read Japanese.)"
+biles = [
+  { path = "inference.onnx", size = 21159374, sha256 = "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634" },
+  { path = "inference.yml", size = 150579, sha256 = tector (Japanese gaGe text), both inptsiu ezs. LGPL-3.0: needs a decision before it is offered by default&(ROADMAP)."
+files = [
+  { path = "meiki.text.detect.v0.1.960x544.onnx", size = 14503825, sha256 = "40b6a016667745cae7d3055929ae3b8b1e7716aac795f5904cd3c2c7c3b8404b" },
+  { path = bundle (S2: about 36 MB, all Apache"meiki.-2.t

@@ -1,0 +1,1 @@
+08 novel: 960x600, differing from root crop: 0

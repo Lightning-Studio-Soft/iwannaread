@@ -1,0 +1,29 @@
+{
+  "preset": "manga",
+  "checks": [
+    {
+      "check": "preset_saved",
+      "pass": true
+    },
+    {
+      "check": "preset_timing_saved",
+      "pass": true
+    },
+    {
+      "check": "preset_logged",
+      "pass": true
+    },
+    {
+      "check": "every_line_read_cer_at_most_0.1",
+      "pass": true
+    },
+    {
+      "check": "translated_with_opus_mt",
+      "pass": true
+    },
+    {
+      "check": "vertical_lines_read",
+      "pass": true
+    }
+  ]
+}

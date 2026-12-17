@@ -1,0 +1,19 @@
+{
+  "model": "Qwen3-0.6B-Q4_K_M",
+  "on_processor": false,
+  "phase": "ready",
+  "pid": 5064,
+  "reason": null,
+  "retry_helps": null,
+  "speed": {
+    "cold_ms": 9533,
+    "first_text_p50_ms": 974,
+    "line_p50_ms": 1531,
+    "line_p95_ms": 3930,
+    "loadavg": "6.92 2.19 0.77 16/421 5684",
+    "slow": true,
+    "summary": "A line takes 1.5 s on this PC (the first text in 1.0 s). That is slow for reading along."
+  },
+  "url": "http://127.0.0.1:38951/v1",
+  "way": "managed"
+}

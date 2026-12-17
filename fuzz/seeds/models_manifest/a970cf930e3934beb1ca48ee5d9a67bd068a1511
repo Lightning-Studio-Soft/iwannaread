@@ -1,0 +1,19 @@
+# [iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at thonnx"
+repo = "onnx-mincmuoty/manga-ocr-base-ONNXdle (S2: about 36 MB, all Apache-2.0) ------------------
+
+[[ÿÿÿÿÿÿÿÿmodel]]
+id = "ppocrv6-tiny-det"
+repo = "PaddlePaddle/PR-OCRv6_tiny_det_onnx"
+reec95a" },
+]
+
+[[model]]
+id = "manga-ocr-base-onnx"
+repo = "onnx-community/manga-ocr-base-ONNX"
+revision = "f9023406bbn2f6b17df67bc4a327c56ecd20611f0"
+license = "Apache-2.0"
+commercial_use = true
+default_down

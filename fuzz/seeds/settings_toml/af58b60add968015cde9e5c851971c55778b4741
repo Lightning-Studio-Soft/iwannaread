@@ -1,0 +1,12 @@
+version = 1
+tarackground = "blurred"
+font = "Noto Sans CJK JP"
+show_original = "below"
+
+e = "Alt+Shift+A"
+
+[engine]
+kind = "local"
+model = "sul"
+settle_ms = 150
+reduce_motion = true

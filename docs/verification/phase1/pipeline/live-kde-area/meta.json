@@ -1,0 +1,15 @@
+{
+  "compositor": "kde-live",
+  "display": 0,
+  "test": "area",
+  "translator": "opus-mt",
+  "profile": "release",
+  "cpus": "taskset -c 0-3",
+  "loadavg_start": "0.88 0.44 0.21 1/515 5207",
+  "loadavg_end": "0.78 0.46 0.22 3/523 5948",
+  "clicks": 5,
+  "keys_typed": 6,
+  "game_output": "Virtual-1 scale 1",
+  "game_rect": "0 0 1280 800",
+  "dump": "/tmp/iwr-live-state/dump"
+}

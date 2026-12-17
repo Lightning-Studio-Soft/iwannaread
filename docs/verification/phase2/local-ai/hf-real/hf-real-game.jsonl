@@ -1,0 +1,69 @@
+{"event":"screen","mono_ns":594386588554089,"screen":"title_card"}
+{"complete":true,"en":"Chapter One","event":"text_shown","id":"card-00","kind":"title","mono_ns":594386588554089,"rect":{"height":133.0,"width":896.0,"x":112.0,"y":189.0},"speaker":null,"text":"第一章"}
+{"complete":true,"en":"The Lighthouse Keeper's Letter","event":"text_shown","id":"card-00-sub","kind":"title","mono_ns":594386588554089,"rect":{"height":70.0,"width":896.0,"x":112.0,"y":364.0},"speaker":null,"text":"灯台守の手紙"}
+{"event":"resized","height":700.0,"mono_ns":594386589688763,"width":1120.0}
+{"event":"resized","height":700.0,"mono_ns":594386589807567,"width":1120.0}
+{"event":"resized","height":773.0,"mono_ns":594386595844430,"width":1276.0}
+{"event":"text_hidden","id":"card-00","kind":"title","mono_ns":594386595976649,"text":"第一章"}
+{"event":"text_hidden","id":"card-00-sub","kind":"title","mono_ns":594386595976649,"text":"灯台守の手紙"}
+{"complete":true,"en":"Chapter One","event":"text_shown","id":"card-00","kind":"title","mono_ns":594386595976649,"rect":{"height":146.89999389648438,"width":1020.7999877929688,"x":127.5999984741211,"y":208.6999969482422},"speaker":null,"text":"第一章"}
+{"complete":true,"en":"The Lighthouse Keeper's Letter","event":"text_shown","id":"card-00-sub","kind":"title","mono_ns":594386595976649,"rect":{"height":77.30000305175781,"width":1020.7999877929688,"x":127.5999984741211,"y":402.0},"speaker":null,"text":"灯台守の手紙"}
+{"event":"focus","focused":true,"mono_ns":594386597260413}
+{"event":"resized","height":673.0,"mono_ns":594386631272308,"width":1116.0}
+{"event":"text_hidden","id":"card-00","kind":"title","mono_ns":594386633107480,"text":"第一章"}
+{"event":"text_hidden","id":"card-00-sub","kind":"title","mono_ns":594386633107480,"text":"灯台守の手紙"}
+{"complete":true,"en":"Chapter One","event":"text_shown","id":"card-00","kind":"title","mono_ns":594386633107480,"rect":{"height":127.9000015258789,"width":892.7999877929688,"x":111.5999984741211,"y":181.6999969482422},"speaker":null,"text":"第一章"}
+{"complete":true,"en":"The Lighthouse Keeper's Letter","event":"text_shown","id":"card-00-sub","kind":"title","mono_ns":594386633107480,"rect":{"height":67.30000305175781,"width":892.7999877929688,"x":111.5999984741211,"y":350.0},"speaker":null,"text":"灯台守の手紙"}
+{"event":"focus","focused":false,"mono_ns":594388686795906}
+{"event":"focus","focused":true,"mono_ns":594388689067357}
+{"event":"screen","mono_ns":594393116250192,"screen":"dialogue"}
+{"event":"text_hidden","id":"card-00","kind":"title","mono_ns":594393116250192,"text":"第一章"}
+{"event":"text_hidden","id":"card-00-sub","kind":"title","mono_ns":594393116250192,"text":"灯台守の手紙"}
+{"complete":false,"en":"A ship's horn echoed long over the harbor town at dusk.","event":"text_shown","id":"line-01","kind":"dialogue","mono_ns":594393116250192,"rect":{"height":124.5,"width":959.7999877929688,"x":78.0999984741211,"y":471.1000061035156},"speaker":null,"text":"夕暮れの港町に、汽笛が長く響いた。"}
+{"complete":true,"en":"Auto","event":"text_shown","id":"quick-auto","kind":"ui","mono_ns":594393116250192,"rect":{"height":30.299999237060547,"width":72.5,"x":597.0999755859375,"y":601.0},"speaker":null,"text":"Auto"}
+{"complete":true,"en":"Load","event":"text_shown","id":"quick-load","kind":"ui","mono_ns":594393116250192,"rect":{"height":30.299999237060547,"width":72.5,"x":896.0999755859375,"y":601.0},"speaker":null,"text":"Load"}
+{"complete":true,"en":"Log","event":"text_shown","id":"quick-log","kind":"ui","mono_ns":594393116250192,"rect":{"height":30.299999237060547,"width":72.5,"x":746.5999755859375,"y":601.0},"speaker":null,"text":"Log"}
+{"complete":true,"en":"Menu","event":"text_shown","id":"quick-menu","kind":"ui","mono_ns":594393116250192,"rect":{"height":30.299999237060547,"width":72.5,"x":970.9000244140625,"y":601.0},"speaker":null,"text":"Menu"}
+{"complete":true,"en":"Save","event":"text_shown","id":"quick-save","kind":"ui","mono_ns":594393116250192,"rect":{"height":30.299999237060547,"width":72.5,"x":821.4000244140625,"y":601.0},"speaker":null,"text":"Save"}
+{"complete":true,"en":"Skip","event":"text_shown","id":"quick-skip","kind":"ui","mono_ns":594393116250192,"rect":{"height":30.299999237060547,"width":72.5,"x":671.7999877929688,"y":601.0},"speaker":null,"text":"Skip"}
+{"complete":true,"en":"A ship's horn echoed long over the harbor town at dusk.","event":"text_complete","id":"line-01","kind":"dialogue","mono_ns":594393684163159,"rect":{"height":124.5,"width":959.7999877929688,"x":78.0999984741211,"y":471.1000061035156},"speaker":null,"text":"夕暮れの港町に、汽笛が長く響いた。"}
+{"event":"text_hidden","id":"line-01","kind":"dialogue","mono_ns":594396699675069,"text":"夕暮れの港町に、汽笛が長く響いた。"}
+{"complete":false,"en":"\"Minato, you're late! The sun's about to set.\"","event":"text_shown","id":"line-02","kind":"dialogue","mono_ns":594396699675069,"rect":{"height":124.5,"width":959.7999877929688,"x":78.0999984741211,"y":471.1000061035156},"speaker":"灯","text":"「湊くん、遅いよ！ もう日が沈んじゃう」"}
+{"complete":true,"en":"Akari","event":"text_shown","id":"speaker-02","kind":"speaker","mono_ns":594396699675069,"rect":{"height":37.0,"width":223.1999969482422,"x":67.0,"y":419.29998779296875},"speaker":null,"text":"灯"}
+{"complete":true,"en":"\"Minato, you're late! The sun's about to set.\"","event":"text_complete","id":"line-02","kind":"dialogue","mono_ns":594397367414560,"rect":{"height":124.5,"width":959.7999877929688,"x":78.0999984741211,"y":471.1000061035156},"speaker":"灯","text":"「湊くん、遅いよ！ もう日が沈んじゃう」"}
+{"event":"text_hidden","id":"line-02","kind":"dialogue","mono_ns":594400371233922,"text":"「湊くん、遅いよ！ もう日が沈んじゃう」"}
+{"event":"text_hidden","id":"speaker-02","kind":"speaker","mono_ns":594400371233922,"text":"灯"}
+{"complete":false,"en":"\"Sorry. A weird cat blocked my way at the top of the hill.\"","event":"text_shown","id":"line-03","kind":"dialogue","mono_ns":594400371233922,"rect":{"height":124.5,"width":959.7999877929688,"x":78.0999984741211,"y":471.1000061035156},"speaker":"湊","text":"「ごめん。坂の上で、変な猫に道をふさがれてさ」"}
+{"complete":true,"en":"Minato","event":"text_shown","id":"speaker-03","kind":"speaker","mono_ns":594400371233922,"rect":{"height":37.0,"width":223.1999969482422,"x":67.0,"y":419.29998779296875},"speaker":null,"text":"湊"}
+{"complete":true,"en":"\"Sorry. A weird cat blocked my way at the top of the hill.\"","event":"text_complete","id":"line-03","kind":"dialogue","mono_ns":594401149988966,"rect":{"height":124.5,"width":959.7999877929688,"x":78.0999984741211,"y":471.1000061035156},"speaker":"湊","text":"「ごめん。坂の上で、変な猫に道をふさがれてさ」"}
+{"event":"text_hidden","id":"line-03","kind":"dialogue","mono_ns":594404154402098,"text":"「ごめん。坂の上で、変な猫に道をふさがれてさ」"}
+{"event":"text_hidden","id":"speaker-03","kind":"speaker","mono_ns":594404154402098,"text":"湊"}
+{"complete":false,"en":"\"Blaming the cat again. ...So, where's the letter?\"","event":"text_shown","id":"line-04","kind":"dialogue","mono_ns":594404154402098,"rect":{"height":124.5,"width":959.7999877929688,"x":78.0999984741211,"y":471.1000061035156},"speaker":"灯","text":"「また猫のせいにする。……それで、例の手紙は？」"}
+{"complete":true,"en":"Akari","event":"text_shown","id":"speaker-04","kind":"speaker","mono_ns":594404154402098,"rect":{"height":37.0,"width":223.1999969482422,"x":67.0,"y":419.29998779296875},"speaker":null,"text":"灯"}
+{"complete":true,"en":"\"Blaming the cat again. ...So, where's the letter?\"","event":"text_complete","id":"line-04","kind":"dialogue","mono_ns":594404968599068,"rect":{"height":124.5,"width":959.7999877929688,"x":78.0999984741211,"y":471.1000061035156},"speaker":"灯","text":"「また猫のせいにする。……それで、例の手紙は？」"}
+{"event":"text_hidden","id":"line-04","kind":"dialogue","mono_ns":594407986335948,"text":"「また猫のせいにする。……それで、例の手紙は？」"}
+{"event":"text_hidden","id":"speaker-04","kind":"speaker","mono_ns":594407986335948,"text":"灯"}
+{"complete":false,"en":"I took a faded envelope out of my pocket.","event":"text_shown","id":"line-05","kind":"dialogue","mono_ns":594407986335948,"rect":{"height":124.5,"width":959.7999877929688,"x":78.0999984741211,"y":471.1000061035156},"speaker":null,"text":"僕はポケットから、色あせた封筒を取り出した。"}
+{"complete":true,"en":"I took a faded envelope out of my pocket.","event":"text_complete","id":"line-05","kind":"dialogue","mono_ns":594408735104975,"rect":{"height":124.5,"width":959.7999877929688,"x":78.0999984741211,"y":471.1000061035156},"speaker":null,"text":"僕はポケットから、色あせた封筒を取り出した。"}
+{"event":"text_hidden","id":"line-05","kind":"dialogue","mono_ns":594411735123887,"text":"僕はポケットから、色あせた封筒を取り出した。"}
+{"complete":false,"en":"The address said only: \"To the Lighthouse Keeper.\"","event":"text_shown","id":"line-06","kind":"dialogue","mono_ns":594411735123887,"rect":{"height":124.5,"width":959.7999877929688,"x":78.0999984741211,"y":471.1000061035156},"speaker":null,"text":"宛名には「灯台守様」とだけ書いてある。"}
+{"complete":true,"en":"The address said only: \"To the Lighthouse Keeper.\"","event":"text_complete","id":"line-06","kind":"dialogue","mono_ns":594412374893082,"rect":{"height":124.5,"width":959.7999877929688,"x":78.0999984741211,"y":471.1000061035156},"speaker":null,"text":"宛名には「灯台守様」とだけ書いてある。"}
+{"event":"text_hidden","id":"line-06","kind":"dialogue","mono_ns":594415385113683,"text":"宛名には「灯台守様」とだけ書いてある。"}
+{"complete":false,"en":"\"It turned up in your grandpa's desk, right?\"","event":"text_shown","id":"line-07","kind":"dialogue","mono_ns":594415385113683,"rect":{"height":124.5,"width":959.7999877929688,"x":78.0999984741211,"y":471.1000061035156},"speaker":"灯","text":"「おじいちゃんの机から出てきたんでしょ？」"}
+{"complete":true,"en":"Akari","event":"text_shown","id":"speaker-07","kind":"speaker","mono_ns":594415385113683,"rect":{"height":37.0,"width":223.1999969482422,"x":67.0,"y":419.29998779296875},"speaker":null,"text":"灯"}
+{"complete":true,"en":"\"It turned up in your grandpa's desk, right?\"","event":"text_complete","id":"line-07","kind":"dialogue","mono_ns":594416101732666,"rect":{"height":124.5,"width":959.7999877929688,"x":78.0999984741211,"y":471.1000061035156},"speaker":"灯","text":"「おじいちゃんの机から出てきたんでしょ？」"}
+{"event":"text_hidden","id":"line-07","kind":"dialogue","mono_ns":594419103261564,"text":"「おじいちゃんの机から出てきたんでしょ？」"}
+{"event":"text_hidden","id":"speaker-07","kind":"speaker","mono_ns":594419103261564,"text":"灯"}
+{"complete":false,"en":"\"Yeah. The postmark is thirty years old. But it was never opened.\"","event":"text_shown","id":"line-08","kind":"dialogue","mono_ns":594419103261564,"rect":{"height":124.5,"width":959.7999877929688,"x":78.0999984741211,"y":471.1000061035156},"speaker":"湊","text":"「うん。消印は三十年前。でも、まだ封が開いてない」"}
+{"complete":true,"en":"Minato","event":"text_shown","id":"speaker-08","kind":"speaker","mono_ns":594419103261564,"rect":{"height":37.0,"width":223.1999969482422,"x":67.0,"y":419.29998779296875},"speaker":null,"text":"湊"}
+{"complete":true,"en":"\"Yeah. The postmark is thirty years old. But it was never opened.\"","event":"text_complete","id":"line-08","kind":"dialogue","mono_ns":594419952316989,"rect":{"height":124.5,"width":959.7999877929688,"x":78.0999984741211,"y":471.1000061035156},"speaker":"湊","text":"「うん。消印は三十年前。でも、まだ封が開いてない」"}
+{"event":"text_hidden","id":"line-08","kind":"dialogue","mono_ns":594422969485321,"text":"「うん。消印は三十年前。でも、まだ封が開いてない」"}
+{"event":"text_hidden","id":"speaker-08","kind":"speaker","mono_ns":594422969485321,"text":"湊"}
+{"complete":false,"en":"\"...What do we do?\"","event":"text_shown","id":"line-09","kind":"dialogue","mono_ns":594422969485321,"rect":{"height":124.5,"width":959.7999877929688,"x":78.0999984741211,"y":471.1000061035156},"speaker":"灯","text":"「……どうする？」"}
+{"complete":true,"en":"Akari","event":"text_shown","id":"speaker-09","kind":"speaker","mono_ns":594422969485321,"rect":{"height":37.0,"width":223.1999969482422,"x":67.0,"y":419.29998779296875},"speaker":null,"text":"灯"}
+{"complete":true,"en":"\"...What do we do?\"","event":"text_complete","id":"line-09","kind":"dialogue","mono_ns":594423285688567,"rect":{"height":124.5,"width":959.7999877929688,"x":78.0999984741211,"y":471.1000061035156},"speaker":"灯","text":"「……どうする？」"}
+{"event":"screen","mono_ns":594426301825366,"screen":"choice"}
+{"complete":true,"en":"Open the letter","event":"text_shown","id":"choice-10-0","kind":"choice","mono_ns":594426301825366,"rect":{"height":57.20000076293945,"width":558.0,"x":279.0,"y":136.3000030517578},"speaker":null,"text":"手紙を開ける"}
+{"complete":true,"en":"Take it to the lighthouse","event":"text_shown","id":"choice-10-1","kind":"choice","mono_ns":594426301825366,"rect":{"height":57.20000076293945,"width":558.0,"x":279.0,"y":213.6999969482422},"speaker":null,"text":"灯台へ届ける"}
+{"complete":true,"en":"Wait until tomorrow","event":"text_shown","id":"choice-10-2","kind":"choice","mono_ns":594426301825366,"rect":{"height":57.20000076293945,"width":558.0,"x":279.0,"y":291.1000061035156},"speaker":null,"text":"明日まで待つ"}
+{"complete":true,"en":"Make a choice","event":"text_shown","id":"choice-hint","kind":"ui","mono_ns":594426301825366,"rect":{"height":40.400001525878906,"width":334.79998779296875,"x":390.6000061035156,"y":53.79999923706055},"speaker":null,"text":"選んでください"}

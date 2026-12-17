@@ -1,0 +1,19 @@
+{"event":"resized","height":700.0,"mono_ns":375264800884148,"width":1120.0}
+{"event":"screen","mono_ns":375264802869244,"screen":"title_card"}
+{"complete":true,"en":"Chapter One","event":"text_shown","id":"card-00","kind":"title","mono_ns":375264802869244,"rect":{"height":133.0,"width":896.0,"x":112.0,"y":189.0},"speaker":null,"text":"第一章"}
+{"complete":true,"en":"The Lighthouse Keeper's Letter","event":"text_shown","id":"card-00-sub","kind":"title","mono_ns":375264802869244,"rect":{"height":70.0,"width":896.0,"x":112.0,"y":364.0},"speaker":null,"text":"灯台守の手紙"}
+{"event":"resized","height":700.0,"mono_ns":375265677903923,"width":1120.0}
+{"event":"focus","focused":false,"mono_ns":375265678035778}
+{"event":"focus","focused":true,"mono_ns":375265678103238}
+{"event":"input","kind":"click","mono_ns":375266219608895,"x":560.0,"y":350.0}
+{"event":"screen","mono_ns":375266219796407,"screen":"dialogue"}
+{"event":"text_hidden","id":"card-00","kind":"title","mono_ns":375266219796407,"text":"第一章"}
+{"event":"text_hidden","id":"card-00-sub","kind":"title","mono_ns":375266219796407,"text":"灯台守の手紙"}
+{"complete":false,"en":"A ship's horn echoed long over the harbor town at dusk.","event":"text_shown","id":"line-01","kind":"dialogue","mono_ns":375266219796407,"rect":{"height":129.5,"width":963.2000122070312,"x":78.4000015258789,"y":490.0},"speaker":null,"text":"夕暮れの港町に、汽笛が長く響いた。"}
+{"complete":true,"en":"Auto","event":"text_shown","id":"quick-auto","kind":"ui","mono_ns":375266219796407,"rect":{"height":31.5,"width":72.80000305175781,"x":599.2000122070312,"y":625.0999755859375},"speaker":null,"text":"Auto"}
+{"complete":true,"en":"Load","event":"text_shown","id":"quick-load","kind":"ui","mono_ns":375266219796407,"rect":{"height":31.5,"width":72.80000305175781,"x":899.4000244140625,"y":625.0999755859375},"speaker":null,"text":"Load"}
+{"complete":true,"en":"Log","event":"text_shown","id":"quick-log","kind":"ui","mono_ns":375266219796407,"rect":{"height":31.5,"width":72.80000305175781,"x":749.2999877929688,"y":625.0999755859375},"speaker":null,"text":"Log"}
+{"complete":true,"en":"Menu","event":"text_shown","id":"quick-menu","kind":"ui","mono_ns":375266219796407,"rect":{"height":31.5,"width":72.80000305175781,"x":974.4000244140625,"y":625.0999755859375},"speaker":null,"text":"Menu"}
+{"complete":true,"en":"Save","event":"text_shown","id":"quick-save","kind":"ui","mono_ns":375266219796407,"rect":{"height":31.5,"width":72.80000305175781,"x":824.2999877929688,"y":625.0999755859375},"speaker":null,"text":"Save"}
+{"complete":true,"en":"Skip","event":"text_shown","id":"quick-skip","kind":"ui","mono_ns":375266219796407,"rect":{"height":31.5,"width":72.80000305175781,"x":674.2000122070312,"y":625.0999755859375},"speaker":null,"text":"Skip"}
+{"complete":true,"en":"A ship's horn echoed long over the harbor town at dusk.","event":"text_complete","id":"line-01","kind":"dialogue","mono_ns":375266837210738,"rect":{"height":129.5,"width":963.2000122070312,"x":78.4000015258789,"y":490.0},"speaker":null,"text":"夕暮れの港町に、汽笛が長く響いた。"}

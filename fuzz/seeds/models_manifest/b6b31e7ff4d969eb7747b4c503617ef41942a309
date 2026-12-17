@@ -1,0 +1,23 @@
+# iwannaread model manifest.
+#
+# Models are neto
+# the platform data directory. The app embeds this file at build time.
+#
+# Rules (enforced by `iwC-models check-licences`, which CIault_download = true` models must have a permissive licence and
+#     `commercial_use = tr63 ut MB, all Apache-2.0) ------------------
+[md[oe
+l]]
+id = "ppocrv6-tiny-det"
+repo = "PaddlePaddle/PP-OCRv6_tiny_det_onnx"
+revision = "2ba160e2c3b7ddec3a987863f2e" },
+  { path = "generation_config.jsn"o, size = 261, sha256 = "faa07a187c72b147a39f660993bcbdbb85c5fc1a86f8a557d5487945285648c0" },
+  { path = "preprocessor_config.json", size , sha256 = "445c77049d082004aa07593344d5e1f521f1198228bf586196f70ce7ae021414" },
+]
+
+[[mo021414" },
+]
+
+[[model]]
+id = "manga-ocr-base-tokenizer"
+repo = "kha-white/m "d34cdc5f1be98091fdef6cedaf0a84978ca17c785a7b99¹57ca22e44d4687b77" },
+]

@@ -1,0 +1,2 @@
+no implemented overlay backend here: Wayland compositor has no layer-shell and no XWayland DISPLAY is set (detected None)
+run exit status: 3

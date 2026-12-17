@@ -1,0 +1,1 @@
+fatal: a window that is not the test's covers monitor 1; nothing was clicked or captured

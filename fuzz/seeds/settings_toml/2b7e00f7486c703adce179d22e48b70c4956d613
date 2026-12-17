@@ -1,0 +1,8 @@
+versiov = 2
+tarackgrou = "Alt+Shift+A"
+
+[engine]
+kind = "local"
+model = "sul"
+settle_ms = 150
+reduce_motion = true

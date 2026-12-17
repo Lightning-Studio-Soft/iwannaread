@@ -1,0 +1,110 @@
+gnome-shell ready: WAYLAND_DISPLAY=wayland-iwr DISPLAY=:110 XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt110 features=[]
+PASS isolation audit (no real-bus connections, no login session)
+gnome-shell: GNOME Shell 51.0
+mutter: 51.0
+xwayland: xwayland-24.1.14
+xwayland cmdline: /nix/store/y5c3b9j894w7axsiaxxciywcw2lsldri-xwayland-24.1.14/bin/Xwayland :110 -rootless -noreset -accessx -core -auth /tmp/claude-1000/iwr-rt110/.mutter-Xwaylandauth.89H5W3 -listenfd 4 -listenfd 5 -displayfd 6 -listenfd 7 -byteswappedclients -enable-ei-portal 
+experimental-features: []
+gsd-xsettings: flake nixpkgs
+mesa for the compositor: host /run/opengl-driver
+foot: foot version: 1.28.0 +pgo +ime +graphemes +toplevel-tag +blur -assertions
+overlay: /home/user/dev/iwannaread/.cache/target/x11-overlay/debug/x11-overlay
+date: 2026-10-08T19:21:02-04:00
+INFO geometry scale=1 logical=1920x1080 x_root_scale=1 overlay_scale=1 panel_x=760x196@580,824 panel_logical=760x196@580,824
+true
+PASS game is fullscreen and focused before the overlay
+PASS overlay stacks above the fullscreen game (Mutter actor order)
+PASS focus stays on the game after the overlay maps
+true
+PASS game still fullscreen after the overlay maps
+INFO message tray sources before=[\\"System\\"] after=[\\"System\\"]
+PASS no GNOME notification for the overlay (it is SKIP_TASKBAR; Mutter marks it DEMANDS_ATTENTION)
+true
+PASS X: 32-bit visual
+true
+PASS X: _NET_WM_STATE has ABOVE
+true
+PASS X: WM_HINTS input = false
+true
+PASS X: no WM_TAKE_FOCUS
+true
+PASS X: not reparented into a frame (no decorations)
+true
+PASS X: empty XShape input region
+true
+PASS X: overlay is not the active window and has no X input focus
+true
+PASS X: overlay at the requested position
+INFO pixel probe 38x16+884+953: game-only=(143,98,36) with-overlay=(40,32,26) expected~(40,32,26)
+PASS screenshot: panel pixels are the translucent panel over the game (per-pixel alpha)
+PASS click-through: the click on the overlay reached the game
+INFO game press: {"button":1,"event":"button-press","t_ms":3206,"x":960,"y":922} (expected x~960 y~922)
+PASS click-through: the game saw it at the overlay's position
+PASS click-through: the overlay got no button event
+PASS click-through: focus still on the game after the click
+PASS click-through: a key typed after the click reached the game
+PASS control: a click elsewhere reached the game
+true
+PASS [cycle 1] X: interactive input region is the panel rect
+true
+PASS [cycle 1] X: still ABOVE after the switch
+PASS [cycle 1] interactive: overlay above the game after the switch
+PASS [cycle 1] interactive: the overlay got the click
+PASS [cycle 1] interactive: the game did not get the click
+PASS [cycle 1] interactive: Mutter focus still on the game after clicking the overlay
+PASS [cycle 1] interactive: the game saw no focus-out
+PASS [cycle 1] interactive: a key typed after the click reached the game
+true
+PASS [cycle 1] interactive: overlay has no X input focus
+PASS [cycle 1] interactive: overlay never received FocusIn
+true
+PASS [cycle 1] X: back to an empty input region
+PASS [cycle 1] back to click-through: the click reached the game
+PASS [cycle 1] back to click-through: the overlay got no click
+true
+PASS [cycle 2] X: interactive input region is the panel rect
+true
+PASS [cycle 2] X: still ABOVE after the switch
+PASS [cycle 2] interactive: overlay above the game after the switch
+PASS [cycle 2] interactive: the overlay got the click
+PASS [cycle 2] interactive: the game did not get the click
+PASS [cycle 2] interactive: Mutter focus still on the game after clicking the overlay
+PASS [cycle 2] interactive: the game saw no focus-out
+PASS [cycle 2] interactive: a key typed after the click reached the game
+true
+PASS [cycle 2] interactive: overlay has no X input focus
+PASS [cycle 2] interactive: overlay never received FocusIn
+true
+PASS [cycle 2] X: back to an empty input region
+PASS [cycle 2] back to click-through: the click reached the game
+PASS [cycle 2] back to click-through: the overlay got no click
+INFO control without ABOVE: overlay stacked BELOW the fullscreen game (ABOVE is required)
+INFO control WM_HINTS input=True + NORMAL type: clicking it MOVED focus away from the game (input=False is required)
+INFO control IWR_TOGGLE_STRATEGY=shape (XShape change on the mapped window): interactive switch 1=honoured 2=honoured 3=honoured
+INFO geometry scale=1 logical=1920x1080 x_root_scale=1 overlay_scale=1 panel_x=760x196@580,824 panel_logical=760x196@580,824
+true
+PASS [1.00] game still fullscreen and focused
+PASS [1.00] overlay above the fullscreen game
+PASS [1.00] focus on the game
+PASS [1.00] click-through: click on the overlay reached the game
+PASS [1.00] click-through: overlay got no button event
+INFO [1.00] sharpness: PSNR(actual vs ideal)=56.2782 dB, edge energy actual=171.692 ideal=171.58 ratio=1.00065
+INFO geometry scale=1.25 logical=1536x864 x_root_scale=2 overlay_scale=2 panel_x=1520x392@776,1216 panel_logical=760x196@388,608
+true
+PASS [1.25] game still fullscreen and focused
+PASS [1.25] overlay above the fullscreen game
+PASS [1.25] focus on the game
+PASS [1.25] click-through: click on the overlay reached the game
+PASS [1.25] click-through: overlay got no button event
+INFO [1.25] sharpness: PSNR(actual vs ideal)=36.5083 dB, edge energy actual=135.243 ideal=135.002 ratio=1.00179
+INFO geometry scale=1.5 logical=1280x720 x_root_scale=2 overlay_scale=2 panel_x=1520x392@520,928 panel_logical=760x196@260,464
+true
+PASS [1.50] game still fullscreen and focused
+PASS [1.50] overlay above the fullscreen game
+PASS [1.50] focus on the game
+PASS [1.50] click-through: click on the overlay reached the game
+PASS [1.50] click-through: overlay got no button event
+INFO [1.50] sharpness: PSNR(actual vs ideal)=36.2245 dB, edge energy actual=103.016 ideal=111.913 ratio=0.920501
+results: /home/user/dev/iwannaread/docs/verification/phase0/gnome/gnome-51.0-x11game/results.txt
+passed: 62
+failed: 0

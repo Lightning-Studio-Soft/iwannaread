@@ -1,0 +1,1 @@
+ls: cannot access '/home/tester/.var/app/com.lightningstudiosoft.iwannaread': No such file or directory

@@ -1,0 +1,1 @@
+no XWayland or x11-game: X11 phases skipped

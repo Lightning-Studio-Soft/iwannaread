@@ -1,0 +1,12 @@
+ver.ion = 2
+target_language = "en"
+modet =  "below"
+
+[hotkeys]
+toggle-arrange = "Alt+Shift+A"
+
+[engine]
+kind = "local"
+model = "sogu~ovel"
+settle_ms = 150
+reduce_mot = true

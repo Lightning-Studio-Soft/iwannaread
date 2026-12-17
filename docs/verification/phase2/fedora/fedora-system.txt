@@ -1,0 +1,19 @@
+fedora: Fedora release 44 (Forty Four)
+variant: KDE Plasma Desktop Edition
+kernel: 7.2.9-200.fc44.x86_64
+package: plasma-workspace-6.7.5-1.fc44.x86_64
+package: kwin-6.7.5-1.fc44.x86_64
+package: plasma-login-manager-6.7.5-1.fc44.x86_64
+package: flatpak-1.18.4-1.fc44.x86_64
+package: xdg-desktop-portal-kde-6.7.5-1.fc44.x86_64
+package (ksecretd): kf6-kwallet-6.30.0-1.fc44.x86_64
+selinux: Enforcing
+firewalld zone: FedoraWorkstation
+flatpak remotes (system):
+  fedora	oci
+  fedora-testing	disabled,oci
+flatpak remotes (user, after installing the bundle):
+  flathub
+  iwannaread-origin	disabled,no-enumerate,no-gpg-verify
+secret service: Comm=ksecretd
+login: Service=plasmalogin Type=wayland 

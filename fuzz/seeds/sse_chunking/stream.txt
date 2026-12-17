@@ -1,0 +1,9 @@
+event: message_start
+data: {"type":"message_start"}
+
+data: {"delta":"Hello"}
+
+: comment
+data: line1
+data: line2
+

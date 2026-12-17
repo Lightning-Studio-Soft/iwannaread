@@ -1,0 +1,1340 @@
+[
+  {
+    "tag": "00-negative-control-cosmic",
+    "compositor": "cosmic",
+    "source": "negative",
+    "pass": false,
+    "probe_rect": [
+      41,
+      340,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 236,
+    "game_is_fullscreen": null,
+    "window_moved": null,
+    "geometry": {
+      "source": "fullscreen, deliberately shifted 1 px right"
+    }
+  },
+  {
+    "tag": "00-negative-control-kwin",
+    "compositor": "kwin",
+    "source": "negative",
+    "pass": false,
+    "probe_rect": [
+      41,
+      340,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 236,
+    "game_is_fullscreen": null,
+    "window_moved": null,
+    "geometry": {
+      "source": "fullscreen, deliberately shifted 1 px right"
+    }
+  },
+  {
+    "tag": "00-negative-control-niri",
+    "compositor": "niri",
+    "source": "negative",
+    "pass": false,
+    "probe_rect": [
+      41,
+      340,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 236,
+    "game_is_fullscreen": null,
+    "window_moved": null,
+    "geometry": {
+      "source": "fullscreen, deliberately shifted 1 px right"
+    }
+  },
+  {
+    "tag": "00-negative-control-sway",
+    "compositor": "sway",
+    "source": "negative",
+    "pass": false,
+    "probe_rect": [
+      41,
+      340,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 236,
+    "game_is_fullscreen": null,
+    "window_moved": null,
+    "geometry": {
+      "source": "fullscreen, deliberately shifted 1 px right"
+    }
+  },
+  {
+    "tag": "01-fullscreen-wl-cosmic",
+    "compositor": "cosmic",
+    "source": "fullscreen-wl",
+    "pass": true,
+    "probe_rect": [
+      40,
+      340,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": true,
+    "window_moved": null,
+    "geometry": {
+      "source": "fullscreen: window == output at 0,0",
+      "game_is_fullscreen": true,
+      "game_configure": {
+        "event": "configure",
+        "w": 1280,
+        "h": 800,
+        "decoration": "Server",
+        "fullscreen": true,
+        "maximized": false,
+        "tiled": false
+      }
+    }
+  },
+  {
+    "tag": "01-fullscreen-wl-kwin",
+    "compositor": "kwin",
+    "source": "fullscreen-wl",
+    "pass": true,
+    "probe_rect": [
+      40,
+      340,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": true,
+    "window_moved": null,
+    "geometry": {
+      "source": "fullscreen: window == output at 0,0",
+      "game_is_fullscreen": true,
+      "game_configure": {
+        "event": "configure",
+        "w": 1280,
+        "h": 800,
+        "decoration": "Server",
+        "fullscreen": true,
+        "maximized": false,
+        "tiled": false
+      }
+    }
+  },
+  {
+    "tag": "01-fullscreen-wl-niri",
+    "compositor": "niri",
+    "source": "fullscreen-wl",
+    "pass": true,
+    "probe_rect": [
+      40,
+      340,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": true,
+    "window_moved": null,
+    "geometry": {
+      "source": "fullscreen: window == output at 0,0",
+      "game_is_fullscreen": true,
+      "game_configure": {
+        "event": "configure",
+        "w": 1280,
+        "h": 800,
+        "decoration": "Server",
+        "fullscreen": true,
+        "maximized": false,
+        "tiled": true
+      }
+    }
+  },
+  {
+    "tag": "01-fullscreen-wl-sway",
+    "compositor": "sway",
+    "source": "fullscreen-wl",
+    "pass": true,
+    "probe_rect": [
+      40,
+      340,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": true,
+    "window_moved": null,
+    "geometry": {
+      "source": "fullscreen: window == output at 0,0",
+      "game_is_fullscreen": true,
+      "game_configure": {
+        "event": "configure",
+        "w": 1280,
+        "h": 800,
+        "decoration": "Server",
+        "fullscreen": true,
+        "maximized": false,
+        "tiled": true
+      }
+    }
+  },
+  {
+    "tag": "01-fullscreen-x11-cosmic",
+    "compositor": "cosmic",
+    "source": "fullscreen-x11",
+    "pass": true,
+    "probe_rect": [
+      40,
+      340,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": true,
+    "window_moved": null,
+    "geometry": {
+      "source": "fullscreen: window == output at 0,0",
+      "game_is_fullscreen": true,
+      "x11_geom": {
+        "source": "xwayland",
+        "window": "0x600000",
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 800,
+        "root_w": 1280,
+        "root_h": 800,
+        "query_us": 249
+      }
+    }
+  },
+  {
+    "tag": "01-fullscreen-x11-kwin",
+    "compositor": "kwin",
+    "source": "fullscreen-x11",
+    "pass": true,
+    "probe_rect": [
+      40,
+      340,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": true,
+    "window_moved": null,
+    "geometry": {
+      "source": "fullscreen: window == output at 0,0",
+      "game_is_fullscreen": true,
+      "x11_geom": {
+        "source": "xwayland",
+        "window": "0x600000",
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 800,
+        "root_w": 1280,
+        "root_h": 800,
+        "query_us": 342
+      }
+    }
+  },
+  {
+    "tag": "01-fullscreen-x11-niri",
+    "compositor": "niri",
+    "source": "fullscreen-x11",
+    "pass": true,
+    "probe_rect": [
+      40,
+      340,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": true,
+    "window_moved": null,
+    "geometry": {
+      "source": "fullscreen: window == output at 0,0",
+      "game_is_fullscreen": true,
+      "x11_geom": {
+        "source": "xwayland",
+        "window": "0x600000",
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 800,
+        "root_w": 1280,
+        "root_h": 800,
+        "query_us": 70
+      }
+    }
+  },
+  {
+    "tag": "01-fullscreen-x11-sway",
+    "compositor": "sway",
+    "source": "fullscreen-x11",
+    "pass": true,
+    "probe_rect": [
+      40,
+      340,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": true,
+    "window_moved": null,
+    "geometry": {
+      "source": "fullscreen: window == output at 0,0",
+      "game_is_fullscreen": true,
+      "x11_geom": {
+        "source": "xwayland",
+        "window": "0x600000",
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 800,
+        "root_w": 1280,
+        "root_h": 800,
+        "query_us": 96
+      }
+    }
+  },
+  {
+    "tag": "02-xwayland-cosmic",
+    "compositor": "cosmic",
+    "source": "xwayland",
+    "pass": true,
+    "probe_rect": [
+      280,
+      476,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": null,
+    "window_moved": null,
+    "geometry": {
+      "source": "xwayland",
+      "window": "0x600000",
+      "x": 240,
+      "y": 136,
+      "w": 800,
+      "h": 496,
+      "root_w": 1280,
+      "root_h": 800,
+      "query_us": 56
+    }
+  },
+  {
+    "tag": "02-xwayland-kwin",
+    "compositor": "kwin",
+    "source": "xwayland",
+    "pass": true,
+    "probe_rect": [
+      340,
+      576,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": null,
+    "window_moved": null,
+    "geometry": {
+      "source": "xwayland",
+      "window": "0x600000",
+      "x": 300,
+      "y": 236,
+      "w": 800,
+      "h": 500,
+      "root_w": 1280,
+      "root_h": 800,
+      "query_us": 175
+    }
+  },
+  {
+    "tag": "02-xwayland-niri",
+    "compositor": "niri",
+    "source": "xwayland",
+    "pass": false,
+    "probe_rect": [
+      40,
+      340,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 2532,
+    "game_is_fullscreen": null,
+    "window_moved": null,
+    "geometry": {
+      "source": "xwayland",
+      "window": "0x600000",
+      "x": 0,
+      "y": 0,
+      "w": 616,
+      "h": 768,
+      "root_w": 1280,
+      "root_h": 800,
+      "query_us": 139
+    }
+  },
+  {
+    "tag": "02-xwayland-sway",
+    "compositor": "sway",
+    "source": "xwayland",
+    "pass": true,
+    "probe_rect": [
+      42,
+      365,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": null,
+    "window_moved": null,
+    "geometry": {
+      "source": "xwayland",
+      "window": "0x600000",
+      "x": 2,
+      "y": 25,
+      "w": 1276,
+      "h": 773,
+      "root_w": 1280,
+      "root_h": 800,
+      "query_us": 109
+    }
+  },
+  {
+    "tag": "03-ipc-wl-cosmic",
+    "compositor": "cosmic",
+    "source": "ipc-wl",
+    "pass": true,
+    "probe_rect": [
+      280,
+      476,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": null,
+    "window_moved": null,
+    "geometry": {
+      "source": "zcosmic_toplevel_handle_v1.geometry (includes SSD title bar) + content size from ext-image-copy-capture",
+      "event": {
+        "source": "cosmic-toplevel-info",
+        "why": "snapshot",
+        "t_ms": 165,
+        "app_id": "iwr-game",
+        "title": "iwr-game",
+        "output": "WINIT-0",
+        "local": [
+          240,
+          100,
+          800,
+          536
+        ],
+        "x": 240,
+        "y": 100,
+        "w": 800,
+        "h": 536
+      },
+      "capture_size": [
+        800,
+        500
+      ],
+      "ssd_top": 36,
+      "x": 240,
+      "y": 136
+    }
+  },
+  {
+    "tag": "03-ipc-wl-kwin",
+    "compositor": "kwin",
+    "source": "ipc-wl",
+    "pass": true,
+    "probe_rect": [
+      280,
+      508,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": null,
+    "window_moved": null,
+    "geometry": {
+      "source": "KWin script via D-Bus: clientGeometry",
+      "round_trip_ms": 3.1,
+      "caption": "iwr-game",
+      "resourceClass": "iwr-game",
+      "pid": 737510,
+      "client": [
+        240,
+        168,
+        800,
+        500
+      ],
+      "frame": [
+        240,
+        132,
+        800,
+        536
+      ],
+      "buffer": [
+        240,
+        168,
+        800,
+        500
+      ],
+      "output": "X11-0",
+      "fullScreen": false,
+      "noBorder": false,
+      "x": 240,
+      "y": 168
+    }
+  },
+  {
+    "tag": "03-ipc-wl-niri",
+    "compositor": "niri",
+    "source": "ipc-wl",
+    "pass": true,
+    "probe_rect": [
+      170,
+      410,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": null,
+    "window_moved": null,
+    "geometry": {
+      "source": "niri msg windows: tile_pos_in_workspace_view + window_offset_in_tile (floating only)",
+      "query_ms": 205,
+      "first_seen_layout": {
+        "pos_in_scrolling_layout": [
+          1,
+          1
+        ],
+        "tile_size": [
+          800.0,
+          768.0
+        ],
+        "window_size": [
+          800,
+          768
+        ],
+        "tile_pos_in_workspace_view": null,
+        "window_offset_in_tile": [
+          0.0,
+          0.0
+        ]
+      },
+      "layout": {
+        "pos_in_scrolling_layout": null,
+        "tile_size": [
+          800.0,
+          768.0
+        ],
+        "window_size": [
+          800,
+          768
+        ],
+        "tile_pos_in_workspace_view": [
+          130.0,
+          70.0
+        ],
+        "window_offset_in_tile": [
+          0.0,
+          0.0
+        ]
+      },
+      "x": 130,
+      "y": 70
+    }
+  },
+  {
+    "tag": "03-ipc-wl-sway",
+    "compositor": "sway",
+    "source": "ipc-wl",
+    "pass": true,
+    "probe_rect": [
+      42,
+      365,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": null,
+    "window_moved": null,
+    "geometry": {
+      "source": "sway get_tree: rect + window_rect",
+      "query_ms": 3,
+      "name": "iwr-game",
+      "app_id": "iwr-game",
+      "shell": "xdg_shell",
+      "type": "con",
+      "rect": {
+        "x": 0,
+        "y": 25,
+        "width": 1280,
+        "height": 775
+      },
+      "window_rect": {
+        "x": 2,
+        "y": 0,
+        "width": 1276,
+        "height": 773
+      },
+      "deco_rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 25
+      },
+      "x": 2,
+      "y": 25,
+      "w": 1276,
+      "h": 773
+    }
+  },
+  {
+    "tag": "03-ipc-x11-cosmic",
+    "compositor": "cosmic",
+    "source": "ipc-x11",
+    "pass": true,
+    "probe_rect": [
+      280,
+      476,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": null,
+    "window_moved": null,
+    "geometry": {
+      "source": "zcosmic_toplevel_handle_v1.geometry (includes SSD title bar) + content size from ext-image-copy-capture",
+      "event": {
+        "source": "cosmic-toplevel-info",
+        "why": "snapshot",
+        "t_ms": 41,
+        "app_id": "iwr-game",
+        "title": "iwr-game-x11",
+        "output": "WINIT-0",
+        "local": [
+          240,
+          100,
+          800,
+          532
+        ],
+        "x": 240,
+        "y": 100,
+        "w": 800,
+        "h": 532
+      },
+      "capture_size": [
+        800,
+        496
+      ],
+      "ssd_top": 36,
+      "x": 240,
+      "y": 136
+    }
+  },
+  {
+    "tag": "03-ipc-x11-kwin",
+    "compositor": "kwin",
+    "source": "ipc-x11",
+    "pass": true,
+    "probe_rect": [
+      340,
+      576,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": null,
+    "window_moved": null,
+    "geometry": {
+      "source": "KWin script via D-Bus: clientGeometry",
+      "round_trip_ms": 3.8,
+      "caption": "iwr-game-x11",
+      "resourceClass": "iwr-game",
+      "pid": 738056,
+      "client": [
+        300,
+        236,
+        800,
+        500
+      ],
+      "frame": [
+        300,
+        200,
+        800,
+        536
+      ],
+      "buffer": [
+        300,
+        236,
+        800,
+        500
+      ],
+      "output": "X11-0",
+      "fullScreen": false,
+      "noBorder": false,
+      "x": 300,
+      "y": 236
+    }
+  },
+  {
+    "tag": "03-ipc-x11-niri",
+    "compositor": "niri",
+    "source": "ipc-x11",
+    "pass": true,
+    "probe_rect": [
+      170,
+      410,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": null,
+    "window_moved": null,
+    "geometry": {
+      "source": "niri msg windows: tile_pos_in_workspace_view + window_offset_in_tile (floating only)",
+      "query_ms": 384,
+      "first_seen_layout": {
+        "pos_in_scrolling_layout": [
+          1,
+          1
+        ],
+        "tile_size": [
+          616.0,
+          768.0
+        ],
+        "window_size": [
+          616,
+          768
+        ],
+        "tile_pos_in_workspace_view": null,
+        "window_offset_in_tile": [
+          0.0,
+          0.0
+        ]
+      },
+      "layout": {
+        "pos_in_scrolling_layout": null,
+        "tile_size": [
+          616.0,
+          768.0
+        ],
+        "window_size": [
+          616,
+          768
+        ],
+        "tile_pos_in_workspace_view": [
+          130.0,
+          70.0
+        ],
+        "window_offset_in_tile": [
+          0.0,
+          0.0
+        ]
+      },
+      "x": 130,
+      "y": 70
+    }
+  },
+  {
+    "tag": "03-ipc-x11-sway",
+    "compositor": "sway",
+    "source": "ipc-x11",
+    "pass": true,
+    "probe_rect": [
+      42,
+      365,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": null,
+    "window_moved": null,
+    "geometry": {
+      "source": "sway get_tree: rect + window_rect",
+      "query_ms": 3,
+      "name": "iwr-game-x11",
+      "app_id": null,
+      "shell": "xwayland",
+      "type": "con",
+      "rect": {
+        "x": 0,
+        "y": 25,
+        "width": 1280,
+        "height": 775
+      },
+      "window_rect": {
+        "x": 2,
+        "y": 0,
+        "width": 1276,
+        "height": 773
+      },
+      "deco_rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 25
+      },
+      "x": 2,
+      "y": 25,
+      "w": 1276,
+      "h": 773
+    }
+  },
+  {
+    "tag": "04-locate-cosmic",
+    "compositor": "cosmic",
+    "source": "locate",
+    "pass": true,
+    "probe_rect": [
+      280,
+      476,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": null,
+    "window_moved": null,
+    "geometry": {
+      "source": "image-search",
+      "x": 240,
+      "y": 136,
+      "w": 800,
+      "h": 500,
+      "ncc": 0.9963,
+      "ncc_coarse": 0.9998,
+      "screen": [
+        1280,
+        800
+      ],
+      "coarse_factor": 8,
+      "ms_coarse": 8.23,
+      "ms_refine": 12.31,
+      "ms_total": 20.45,
+      "repeats": 15,
+      "threads": 1,
+      "window_frame": "window frame from ext-image-copy-capture (toplevel)",
+      "monitor_frame": "scripts/nested/shot.sh screenshot",
+      "with_magenta_box_over_window": {
+        "x": 240,
+        "y": 136,
+        "ncc": 0.8298
+      }
+    }
+  },
+  {
+    "tag": "04-locate-kwin",
+    "compositor": "kwin",
+    "source": "locate",
+    "pass": true,
+    "probe_rect": [
+      280,
+      508,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": null,
+    "window_moved": null,
+    "geometry": {
+      "source": "image-search",
+      "x": 240,
+      "y": 168,
+      "w": 800,
+      "h": 500,
+      "ncc": 1.0000,
+      "ncc_coarse": 1.0000,
+      "screen": [
+        1280,
+        800
+      ],
+      "coarse_factor": 8,
+      "ms_coarse": 20.62,
+      "ms_refine": 29.12,
+      "ms_total": 48.94,
+      "repeats": 15,
+      "threads": 1,
+      "window_frame": "window frame = the game's own first buffer (stand-in for a portal window stream; no toplevel capture here)",
+      "monitor_frame": "scripts/nested/shot.sh screenshot",
+      "with_magenta_box_over_window": {
+        "x": 240,
+        "y": 168,
+        "ncc": 0.9321
+      }
+    }
+  },
+  {
+    "tag": "04-locate-niri",
+    "compositor": "niri",
+    "source": "locate",
+    "pass": true,
+    "probe_rect": [
+      56,
+      356,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": null,
+    "window_moved": null,
+    "geometry": {
+      "source": "image-search",
+      "x": 16,
+      "y": 16,
+      "w": 800,
+      "h": 768,
+      "ncc": 1.0000,
+      "ncc_coarse": 1.0000,
+      "screen": [
+        1280,
+        800
+      ],
+      "coarse_factor": 8,
+      "ms_coarse": 7.92,
+      "ms_refine": 65.44,
+      "ms_total": 73.29,
+      "repeats": 15,
+      "threads": 1,
+      "window_frame": "window frame = the game's own first buffer (stand-in for a portal window stream; no toplevel capture here)",
+      "monitor_frame": "scripts/nested/shot.sh screenshot",
+      "with_magenta_box_over_window": {
+        "x": 16,
+        "y": 16,
+        "ncc": 0.8814
+      }
+    }
+  },
+  {
+    "tag": "04-locate-sway",
+    "compositor": "sway",
+    "source": "locate",
+    "pass": true,
+    "probe_rect": [
+      42,
+      365,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": null,
+    "window_moved": null,
+    "geometry": {
+      "source": "image-search",
+      "x": 2,
+      "y": 25,
+      "w": 1276,
+      "h": 773,
+      "ncc": 1.0000,
+      "ncc_coarse": 0.9844,
+      "screen": [
+        1280,
+        800
+      ],
+      "coarse_factor": 8,
+      "ms_coarse": 0.87,
+      "ms_refine": 16.49,
+      "ms_total": 17.31,
+      "repeats": 15,
+      "threads": 1,
+      "window_frame": "window frame from ext-image-copy-capture (toplevel)",
+      "monitor_frame": "scripts/nested/shot.sh screenshot",
+      "with_magenta_box_over_window": {
+        "x": 2,
+        "y": 25,
+        "ncc": 0.8991
+      }
+    }
+  },
+  {
+    "tag": "05-follow-wl-cosmic",
+    "compositor": "cosmic",
+    "source": "follow-wl",
+    "pass": true,
+    "probe_rect": [
+      190,
+      416,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": null,
+    "window_moved": true,
+    "geometry": {
+      "source": "zcosmic_toplevel_handle_v1.geometry (includes SSD title bar) + content size from ext-image-copy-capture",
+      "event": {
+        "source": "cosmic-toplevel-info",
+        "why": "snapshot",
+        "t_ms": 103,
+        "app_id": "iwr-game",
+        "title": "iwr-game",
+        "output": "WINIT-0",
+        "local": [
+          150,
+          40,
+          800,
+          536
+        ],
+        "x": 150,
+        "y": 40,
+        "w": 800,
+        "h": 536
+      },
+      "capture_size": [
+        800,
+        500
+      ],
+      "ssd_top": 36,
+      "x": 150,
+      "y": 76,
+      "before_move": {
+        "x": 240,
+        "y": 136
+      },
+      "moved_by": "xdotool drag of the title bar by (-90,-60)",
+      "window_moved": true
+    }
+  },
+  {
+    "tag": "05-follow-wl-kwin",
+    "compositor": "kwin",
+    "source": "follow-wl",
+    "pass": true,
+    "probe_rect": [
+      190,
+      496,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": null,
+    "window_moved": true,
+    "geometry": {
+      "source": "KWin script via D-Bus: clientGeometry",
+      "round_trip_ms": 4.2,
+      "caption": "iwr-game",
+      "resourceClass": "iwr-game",
+      "pid": 738218,
+      "client": [
+        150,
+        156,
+        800,
+        500
+      ],
+      "frame": [
+        150,
+        120,
+        800,
+        536
+      ],
+      "buffer": [
+        150,
+        156,
+        800,
+        500
+      ],
+      "output": "X11-0",
+      "fullScreen": false,
+      "noBorder": false,
+      "x": 150,
+      "y": 156,
+      "before_move": {
+        "x": 240,
+        "y": 168
+      },
+      "moved_by": "KWin script: frameGeometry = {x:150, y:120}",
+      "window_moved": true
+    }
+  },
+  {
+    "tag": "05-follow-wl-niri",
+    "compositor": "niri",
+    "source": "follow-wl",
+    "pass": true,
+    "probe_rect": [
+      340,
+      540,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": null,
+    "window_moved": true,
+    "geometry": {
+      "source": "niri msg windows: tile_pos_in_workspace_view + window_offset_in_tile (floating only)",
+      "query_ms": 322,
+      "first_seen_layout": {
+        "pos_in_scrolling_layout": null,
+        "tile_size": [
+          800.0,
+          768.0
+        ],
+        "window_size": [
+          800,
+          768
+        ],
+        "tile_pos_in_workspace_view": [
+          300.0,
+          200.0
+        ],
+        "window_offset_in_tile": [
+          0.0,
+          0.0
+        ]
+      },
+      "layout": {
+        "pos_in_scrolling_layout": null,
+        "tile_size": [
+          800.0,
+          768.0
+        ],
+        "window_size": [
+          800,
+          768
+        ],
+        "tile_pos_in_workspace_view": [
+          300.0,
+          200.0
+        ],
+        "window_offset_in_tile": [
+          0.0,
+          0.0
+        ]
+      },
+      "x": 300,
+      "y": 200,
+      "before_move": {
+        "x": 130,
+        "y": 70
+      },
+      "moved_by": "niri msg action move-floating-window -x 300 -y 200",
+      "window_moved": true
+    }
+  },
+  {
+    "tag": "05-follow-wl-sway",
+    "compositor": "sway",
+    "source": "follow-wl",
+    "pass": true,
+    "probe_rect": [
+      192,
+      485,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": null,
+    "window_moved": true,
+    "geometry": {
+      "source": "sway get_tree: rect + window_rect",
+      "query_ms": 2,
+      "name": "iwr-game",
+      "app_id": "iwr-game",
+      "shell": "xdg_shell",
+      "type": "floating_con",
+      "rect": {
+        "x": 150,
+        "y": 145,
+        "width": 800,
+        "height": 475
+      },
+      "window_rect": {
+        "x": 2,
+        "y": 0,
+        "width": 796,
+        "height": 473
+      },
+      "deco_rect": {
+        "x": 150,
+        "y": 120,
+        "width": 800,
+        "height": 25
+      },
+      "x": 152,
+      "y": 145,
+      "w": 796,
+      "h": 473,
+      "before_move": {
+        "x": 2,
+        "y": 25
+      },
+      "moved_by": "swaymsg floating enable, move position 150 120",
+      "window_moved": true
+    }
+  },
+  {
+    "tag": "05-follow-x11-cosmic",
+    "compositor": "cosmic",
+    "source": "follow-x11",
+    "pass": true,
+    "probe_rect": [
+      190,
+      416,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": null,
+    "window_moved": true,
+    "geometry": {
+      "source": "xwayland",
+      "window": "0x600000",
+      "x": 150,
+      "y": 76,
+      "w": 800,
+      "h": 496,
+      "root_w": 1280,
+      "root_h": 800,
+      "query_us": 54,
+      "before_move": {
+        "x": 240,
+        "y": 136
+      },
+      "moved_by": "xdotool drag of the title bar by (-90,-60)",
+      "window_moved": true
+    }
+  },
+  {
+    "tag": "05-follow-x11-kwin",
+    "compositor": "kwin",
+    "source": "follow-x11",
+    "pass": true,
+    "probe_rect": [
+      190,
+      496,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": null,
+    "window_moved": true,
+    "geometry": {
+      "source": "xwayland",
+      "window": "0x600000",
+      "x": 150,
+      "y": 156,
+      "w": 800,
+      "h": 500,
+      "root_w": 1280,
+      "root_h": 800,
+      "query_us": 218,
+      "before_move": {
+        "x": 300,
+        "y": 236
+      },
+      "moved_by": "KWin script: frameGeometry = {x:150, y:120}",
+      "window_moved": true
+    }
+  },
+  {
+    "tag": "05-follow-x11-sway",
+    "compositor": "sway",
+    "source": "follow-x11",
+    "pass": true,
+    "probe_rect": [
+      192,
+      485,
+      720,
+      120
+    ],
+    "ring_magenta": 3344,
+    "ring_pixels": 3344,
+    "yellow_pixels": 0,
+    "game_is_fullscreen": null,
+    "window_moved": true,
+    "geometry": {
+      "source": "xwayland",
+      "window": "0x600000",
+      "x": 152,
+      "y": 145,
+      "w": 796,
+      "h": 473,
+      "root_w": 1280,
+      "root_h": 800,
+      "query_us": 221,
+      "before_move": {
+        "x": 2,
+        "y": 25
+      },
+      "moved_by": "swaymsg floating enable, move position 150 120",
+      "window_moved": true
+    }
+  }
+]

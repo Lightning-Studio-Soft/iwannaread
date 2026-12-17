@@ -1,0 +1,13 @@
+{
+  "compositor": "cosmic",
+  "display": 207,
+  "test": "vn",
+  "translator": "openrouter",
+  "profile": "release",
+  "cpus": "taskset -c 0-3",
+  "loadavg_start": "2.86 3.27 4.30 2/5523 3026713",
+  "loadavg_end": "2.30 3.06 4.17 2/5661 3028524",
+  "clicks": 13,
+  "keys_typed": 6,
+  "dump": null
+}

@@ -1,0 +1,7 @@
+{"t":146071522.404,"pid":772,"event":"activateapp","active":true}
+{"t":146071522.450,"pid":772,"event":"ncactivate","active":true}
+{"t":146071522.485,"pid":772,"event":"activate","state":"active","other":null}
+{"t":146071524.038,"pid":772,"event":"setfocus","from":null}
+{"t":146071524.142,"pid":772,"event":"window_created","hwnd":"0x1007a","title":"GAME2","rect":[0,0,1280,800],"fullscreen":true,"ex_style":["TOPMOST"],"dpi_awareness_v2":true,"set_foreground":true,"color":[200,60,40],"monitors":[{"device":"\\\\.\\DISPLAY1","rect":[0,0,1280,800],"work":[0,0,1280,800],"enum_rect":[0,0,1280,800],"primary":true,"dpi":[96,96],"dpi_hr":"0x0"}],"arch":"x86_64"}
+{"t":146071574.390,"pid":772,"event":"foreground","self":true,"fg":{"hwnd":"0x1007a","title":"GAME2","class":"IwrW32Game","pid":772}}
+{"t":146072524.289,"pid":772,"event":"heartbeat","fg_samples":20,"fg_self_samples":20,"clicks":0,"keys":0}

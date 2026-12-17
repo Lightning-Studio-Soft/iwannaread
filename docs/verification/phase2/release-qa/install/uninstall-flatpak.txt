@@ -1,0 +1,78 @@
+== installed before
+iwannaread	<old-app-id>	0.1.0	stable
+dbus-daemon[3145273]: [session uid=1000 pid=3145273 pidfd=5] Activating service name='org.freedesktop.Flatpak' requested by ':1.0' (uid=1000 pid=3145274 comm="flatpak run --user --command=sh <old-app-id>")
+dbus-daemon[3145273]: [session uid=1000 pid=3145273 pidfd=5] Successfully activated service 'org.freedesktop.Flatpak'
+dbus-daemon[3145273]: [session uid=1000 pid=3145273 pidfd=5] Activating service name='org.freedesktop.portal.Documents' requested by ':1.0' (uid=1000 pid=3145274 comm="flatpak run --user --command=sh <old-app-id>")
+dbus-daemon[3145273]: [session uid=1000 pid=3145273 pidfd=5] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.2' (uid=1000 pid=3145290 comm="/nix/store/769lzz8fnpdxcd8q3gvzn9p5dbvz14l3-xdg-de")
+dbus-daemon[3145273]: [session uid=1000 pid=3145273 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'
+dbus-daemon[3145273]: [session uid=1000 pid=3145273 pidfd=5] Successfully activated service 'org.freedesktop.portal.Documents'
+/nix/store/343d9n22ayca19i8xs894gjkpn2cigfl-fuse-3.18.2-bin/bin/fusermount3: mount failed: Operation not permitted
+error: fuse init failed: Can't mount path /tmp/claude-1000/iwr-rt315/doc
+F: Can't get document portal: GDBus.Error:org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying
+dbus-daemon[3145273]: [session uid=1000 pid=3145273 pidfd=5] Activating service name='org.a11y.Bus' requested by ':1.0' (uid=1000 pid=3145274 comm="flatpak run --user --command=sh <old-app-id>")
+dbus-daemon[3145273]: [session uid=1000 pid=3145273 pidfd=5] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[3145273]: [session uid=1000 pid=3145273 pidfd=5] Activating service name='org.freedesktop.systemd1' requested by ':1.5' (uid=1000 pid=3145311 comm="dbus-broker-launch --config-file=/nix/store/4g39ra")
+dbus-daemon[3145273]: [session uid=1000 pid=3145273 pidfd=5] Activated service 'org.freedesktop.systemd1' failed: Process org.freedesktop.systemd1 exited with status 1
+/home/user/dev/iwannaread-wt/release-qa/.cache/qa/uninstall/home/.var/app/<old-app-id>/config
+== data after a run
+~/.var/app/<old-app-id>
+~/.var/app/<old-app-id>/cache
+~/.var/app/<old-app-id>/cache/fontconfig
+~/.var/app/<old-app-id>/cache/tmp
+~/.var/app/<old-app-id>/config
+~/.var/app/<old-app-id>/config/iwannaread
+~/.var/app/<old-app-id>/config/iwannaread/config.toml
+~/.var/app/<old-app-id>/data
+~/.var/app/<old-app-id>/.ld.so
+~/.var/app/<old-app-id>/.ld.so/b23f2a94cc1e615d043860339c480dedc7290510aabea110fa84e5826c8dc2c8
+~/.var/app/<old-app-id>/.ld.so/active
+~/.var/app/<old-app-id>/.local
+~/.var/app/<old-app-id>/.local/state
+== flatpak uninstall --user (data kept)
+
+
+ 1.	   	<old-app-id>	stable	r
+
+
+Uninstalling…
+dbus-daemon[3145326]: [session uid=1000 pid=3145326 pidfd=5] Reloaded configuration
+cp: cannot create regular file '/home/user/dev/iwannaread-wt/release-qa/.cache/packaging/flatpak-test-user/exports/share/icons/hicolor/index.theme': Permission denied
+Uninstall complete.
+== installed after
+== data after uninstall
+~/.var/app/<old-app-id>
+~/.var/app/<old-app-id>/cache
+~/.var/app/<old-app-id>/cache/fontconfig
+~/.var/app/<old-app-id>/cache/tmp
+~/.var/app/<old-app-id>/config
+~/.var/app/<old-app-id>/config/iwannaread
+~/.var/app/<old-app-id>/config/iwannaread/config.toml
+~/.var/app/<old-app-id>/data
+~/.var/app/<old-app-id>/.ld.so
+~/.var/app/<old-app-id>/.ld.so/b23f2a94cc1e615d043860339c480dedc7290510aabea110fa84e5826c8dc2c8
+~/.var/app/<old-app-id>/.ld.so/active
+~/.var/app/<old-app-id>/.local
+~/.var/app/<old-app-id>/.local/state
+== reinstall from the bundle
+Installing app/<old-app-id>/x86_64/stable
+dbus-daemon[3145355]: [session uid=1000 pid=3145355 pidfd=5] Reloaded configuration
+cp: cannot create regular file '/home/user/dev/iwannaread-wt/release-qa/.cache/packaging/flatpak-test-user/exports/share/icons/hicolor/index.theme': Permission denied
+== flatpak uninstall --user --delete-data
+
+
+ 1.	   	<old-app-id>	stable	r
+
+
+Uninstalling…
+dbus-daemon[3145430]: [session uid=1000 pid=3145430 pidfd=5] Reloaded configuration
+cp: cannot create regular file '/home/user/dev/iwannaread-wt/release-qa/.cache/packaging/flatpak-test-user/exports/share/icons/hicolor/index.theme': Permission denied
+Uninstall complete.
+dbus-daemon[3145430]: [session uid=1000 pid=3145430 pidfd=5] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.0' (uid=1000 pid=3145431 comm="flatpak --user uninstall -y --delete-data io.githu")
+dbus-daemon[3145430]: [session uid=1000 pid=3145430 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'
+== data after --delete-data
+ls: cannot access '~/.var/app/<old-app-id>': No such file or directory
+== reinstall for the next runs
+Installing app/<old-app-id>/x86_64/stable
+dbus-daemon[3145476]: [session uid=1000 pid=3145476 pidfd=5] Reloaded configuration
+cp: cannot create regular file '/home/user/dev/iwannaread-wt/release-qa/.cache/packaging/flatpak-test-user/exports/share/icons/hicolor/index.theme': Permission denied
+iwannaread	<old-app-id>	0.1.0	stable

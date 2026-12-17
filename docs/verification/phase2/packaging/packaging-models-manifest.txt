@@ -1,0 +1,27 @@
+# target/release/iwr-models check-remote opus-mt-ja-en (live Hugging Face API, 2026-10-09T18:26:14-04:00)
+ok   opus-mt-ja-en              revision                                         Xenova/opus-mt-ja-en@1a906cfaaf7c -> 1a906cfaaf7c8f4193f67f5885c082aa6dbd9d16
+ok   opus-mt-ja-en              licence                                          manifest Apache-2.0 / base model Helsinki-NLP/opus-mt-ja-en's card apache-2.0
+ok   opus-mt-ja-en              file config.json                                 1376 bytes, not LFS; downloaded sha256 matches
+ok   opus-mt-ja-en              file vocab.json                                  1622775 bytes, not LFS; downloaded sha256 matches
+ok   opus-mt-ja-en              file source.spm                                  781853 bytes, not LFS; downloaded sha256 matches
+ok   opus-mt-ja-en              file onnx/encoder_model_quantized.onnx           50705822 bytes, LFS sha256 matches
+ok   opus-mt-ja-en              file onnx/decoder_model_merged_quantized.onnx    58001744 bytes, LFS sha256 matches
+7 checks against https://huggingface.co: 0 failed
+exit 0
+
+# target/release/iwr-models check-licences
+licence check of built-in models.toml: 9 models
+  ppocrv6-tiny-det             Apache-2.0      commercial_use=true  default_download=true
+  ppocrv6-small-rec            Apache-2.0      commercial_use=true  default_download=true
+  korean-ppocrv5-mobile-rec    Apache-2.0      commercial_use=true  default_download=true
+  opus-mt-ja-en                Apache-2.0      commercial_use=true  default_download=true
+  meikiocr-det                 LGPL-3.0-only   commercial_use=true  default_download=false
+  meikiocr-rec                 LGPL-3.0-only   commercial_use=true  default_download=false
+  manga-ocr-base-onnx          Apache-2.0      commercial_use=true  default_download=false
+  manga-ocr-base-tokenizer     Apache-2.0      commercial_use=true  default_download=false
+  sugoi-14b-ultra-q4km         Apache-2.0      commercial_use=true  default_download=false
+default download set: ppocrv6-tiny-det, ppocrv6-small-rec, korean-ppocrv5-mobile-rec, opus-mt-ja-en
+warning: meikiocr-det: LGPL-3.0-only: optional, copyleft; bundling or a default download needs a decision
+warning: meikiocr-rec: LGPL-3.0-only: optional, copyleft; bundling or a default download needs a decision
+ok: no default download is non-commercial or has commercial_use = false
+exit 0

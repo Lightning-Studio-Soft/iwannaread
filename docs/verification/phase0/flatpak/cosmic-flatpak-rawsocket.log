@@ -1,0 +1,109 @@
+mode: FLATPAK
+tag: cosmic/raw-socket
+env WAYLAND_DISPLAY: /tmp/claude-1000/iwr-rt131/wayland-1
+env XDG_RUNTIME_DIR: /run/user/1000
+env FLATPAK_ID: dev.iwannaread.FlatpakProbe
+flatpak-info | [Application]
+flatpak-info | name=dev.iwannaread.FlatpakProbe
+flatpak-info | runtime=runtime/org.freedesktop.Platform/x86_64/26.08
+flatpak-info | 
+flatpak-info | [Instance]
+flatpak-info | instance-id=4024949882
+flatpak-info | instance-path=/home/user/.var/app/dev.iwannaread.FlatpakProbe
+flatpak-info | app-path=/home/user/.local/share/flatpak/app/dev.iwannaread.FlatpakProbe/x86_64/master/dd7797f2a5b7cc05a8501f42374816200f23c1d220deffb6016520ce133d6854/files
+flatpak-info | app-commit=dd7797f2a5b7cc05a8501f42374816200f23c1d220deffb6016520ce133d6854
+flatpak-info | runtime-path=/home/user/.local/share/flatpak/runtime/org.freedesktop.Platform/x86_64/26.08/92659297ffdb4f9f14dd1562bd919b48160b0dc42c99653dcfc0688096af41df/files
+flatpak-info | runtime-commit=92659297ffdb4f9f14dd1562bd919b48160b0dc42c99653dcfc0688096af41df
+flatpak-info | runtime-extensions=org.freedesktop.Platform.GL.default=badc1097c419e73781cf098413ffa8e7bf7db3528572c11712265b9193921842;org.freedesktop.Platform.Locale=4736bee22b3c3a80319696b201cf19c3d82833f1f6535a3acd5bd6168238d6ac;org.gtk.Gtk3theme.Breeze=77495563abf1b523c653bf0b211c39fda1596cde833768baee4894f91b285c8c;org.freedesktop.Platform.amd.amf=0ddf2508ed7632771eb35bd5c4bc7809c713f19a434cb0621170130f2da9e5c5;org.freedesktop.Platform.codecs-extra=c39642255da41e44561bb095bcfad5ae86b003822c009eb5eb0d1c8d31ebc93e;org.freedesktop.Platform.GL.default=78bffb38496d50460493f1c19382be4e6a53fd7f90c82ea6339c26c33d46f272
+flatpak-info | branch=master
+flatpak-info | arch=x86_64
+flatpak-info | flatpak-version=1.18.4
+flatpak-info | session-bus-proxy=true
+flatpak-info | system-bus-proxy=true
+flatpak-info | extra-args=--nosocket=wayland;--filesystem=/home/user/dev/iwannaread/.cache/flatpak-probe/cosmic;--filesystem=xdg-run/wayland-1;--usb-list=;--usb-list=;
+flatpak-info | 
+flatpak-info | [Context]
+flatpak-info | filesystems=/home/user/dev/iwannaread/.cache/flatpak-probe/cosmic;xdg-run/wayland-1;
+flatpak-info | 
+flatpak-info | [Environment]
+flatpak-info | ALSA_CONFIG_PATH=/usr/share/alsa/alsa-flatpak.conf
+flatpak-info | GI_TYPELIB_PATH=/app/lib/girepository-1.0
+flatpak-info | GST_PLUGIN_SYSTEM_PATH=/app/lib/gstreamer-1.0:/usr/lib/extensions/gstreamer-1.0:/usr/lib/x86_64-linux-gnu/codecs-extra/lib/gstreamer-1.0:/usr/lib/x86_64-linux-gnu/gstreamer-1.0
+flatpak-info | XDG_DATA_DIRS=/app/share:/usr/share:/usr/share/runtime/share:/run/host/user-share:/run/host/share
+flatpak-info | ALSA_CONFIG_DIR=/usr/share/alsa
+flatpak-info | __EGL_EXTERNAL_PLATFORM_CONFIG_DIRS=/etc/egl/egl_external_platform.d:/usr/lib/x86_64-linux-gnu/GL/egl/egl_external_platform.d:/usr/share/egl/egl_external_platform.d
+flatpak-info | PYTHONUSERBASE=/var/data/python
+globals.count: 54
+global: cosmic_a11y_manager_v1 v2 (name 53)
+global: cosmic_corner_radius_manager_v1 v2 (name 3)
+global: cosmic_session_lock_layer_manager_v1 v1 (name 54)
+global: ext_background_effect_manager_v1 v1 (name 38)
+global: ext_data_control_manager_v1 v1 (name 41)
+global: ext_foreign_toplevel_image_capture_source_manager_v1 v1 (name 16)
+global: ext_foreign_toplevel_list_v1 v1 (name 49)
+global: ext_idle_notifier_v1 v2 (name 39)
+global: ext_image_copy_capture_manager_v1 v1 (name 17)
+global: ext_output_image_capture_source_manager_v1 v1 (name 15)
+global: ext_session_lock_manager_v1 v1 (name 23)
+global: ext_workspace_manager_v1 v1 (name 51)
+global: org_kde_kwin_server_decoration_manager v1 (name 21)
+global: wl_compositor v5 (name 1)
+global: wl_data_device_manager v3 (name 4)
+global: wl_fixes v1 (name 36)
+global: wl_output v4 (name 55)
+global: wl_seat v9 (name 56)
+global: wl_shm v2 (name 18)
+global: wl_subcompositor v1 (name 2)
+global: wp_alpha_modifier_v1 v1 (name 34)
+global: wp_cursor_shape_manager_v1 v2 (name 19)
+global: wp_fractional_scale_manager_v1 v1 (name 5)
+global: wp_pointer_warp_v1 v1 (name 27)
+global: wp_presentation v2 (name 12)
+global: wp_security_context_manager_v1 v1 (name 30)
+global: wp_single_pixel_buffer_manager_v1 v1 (name 35)
+global: wp_viewporter v1 (name 20)
+global: xdg_activation_v1 v1 (name 45)
+global: xdg_wm_base v7 (name 44)
+global: zcosmic_keyboard_layout_manager_v1 v1 (name 37)
+global: zcosmic_output_manager_v1 v3 (name 9)
+global: zcosmic_overlap_notify_v1 v1 (name 11)
+global: zcosmic_toplevel_info_v1 v3 (name 48)
+global: zcosmic_toplevel_manager_v1 v4 (name 50)
+global: zcosmic_workspace_image_capture_source_manager_v1 v1 (name 14)
+global: zcosmic_workspace_manager_v2 v2 (name 52)
+global: zwlr_data_control_manager_v1 v2 (name 42)
+global: zwlr_layer_shell_v1 v5 (name 43)
+global: zwlr_output_manager_v1 v4 (name 8)
+global: zwlr_output_power_manager_v1 v1 (name 10)
+global: zwp_idle_inhibit_manager_v1 v1 (name 40)
+global: zwp_input_method_manager_v2 v1 (name 31)
+global: zwp_keyboard_shortcuts_inhibit_manager_v1 v1 (name 6)
+global: zwp_pointer_constraints_v1 v1 (name 26)
+global: zwp_pointer_gestures_v1 v3 (name 28)
+global: zwp_primary_selection_device_manager_v1 v1 (name 13)
+global: zwp_tablet_manager_v2 v1 (name 29)
+global: zwp_text_input_manager_v3 v1 (name 32)
+global: zwp_virtual_keyboard_manager_v1 v1 (name 33)
+global: zxdg_decoration_manager_v1 v1 (name 22)
+global: zxdg_exporter_v2 v1 (name 46)
+global: zxdg_importer_v2 v1 (name 47)
+global: zxdg_output_manager_v1 v3 (name 7)
+watch: zwlr_layer_shell_v1 = yes v5
+watch: ext_image_copy_capture_manager_v1 = yes v1
+watch: ext_output_image_capture_source_manager_v1 = yes v1
+watch: ext_foreign_toplevel_image_capture_source_manager_v1 = yes v1
+watch: ext_foreign_toplevel_list_v1 = yes v1
+watch: zwlr_screencopy_manager_v1 = no
+watch: zwlr_foreign_toplevel_manager_v1 = no
+watch: wp_security_context_manager_v1 = yes v1
+watch: zxdg_output_manager_v1 = yes v3
+watch: xdg_wm_base = yes v7
+output: name=Some("WINIT-0") mode=Some((1280, 800)) scale=1
+toplevels.count: 1
+toplevel: app_id="foot" title="iwr-s4-foot"
+surface.kind: zwlr_layer_shell_v1 overlay
+surface.drawn: yes configured=960x260
+capture.output: ready 1280x800 format=Xbgr8888 non_black=96.8% magenta_px=0 cyan_px=216327 saved=/home/user/dev/iwannaread/.cache/flatpak-probe/cosmic/flatpak-cosmic-raw-socket-output.png
+capture.toplevel[foot]: ready 696x494 format=Xbgr8888 non_black=100.0% magenta_px=0 cyan_px=0 saved=/home/user/dev/iwannaread/.cache/flatpak-probe/cosmic/flatpak-cosmic-raw-socket-toplevel.png
+holding for 8s
+result: ok

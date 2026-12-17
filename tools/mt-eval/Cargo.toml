@@ -1,0 +1,17 @@
+[package]
+name = "mt-eval"
+version = "0.1.0"
+edition = "2024"
+description = "chrF / chrF++ scorer for the iwannaread MT eval set (sacreBLEU-compatible)"
+publish = false
+license = "GPL-3.0-or-later"
+
+# Standalone workspace: tools never share a Cargo.lock with the product or the spikes.
+[workspace]
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+

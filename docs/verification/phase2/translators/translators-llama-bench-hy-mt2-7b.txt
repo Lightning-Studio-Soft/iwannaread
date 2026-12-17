@@ -1,0 +1,9 @@
+# 2026-10-18T15:03:09-04:00 load: 9.77 30.32 36.31
+| model                          |       size |     params | backend    | ngl |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --: | --------------: | -------------------: |
+| hunyuan-dense 7B Q4_K - Medium |   4.30 GiB |     7.50 B | Vulkan     | 999 |   1 |           pp512 |      1198.98 ± 92.09 |
+| hunyuan-dense 7B Q4_K - Medium |   4.30 GiB |     7.50 B | Vulkan     | 999 |   1 |            pp64 |        963.74 ± 6.22 |
+| hunyuan-dense 7B Q4_K - Medium |   4.30 GiB |     7.50 B | Vulkan     | 999 |   1 |            pp32 |        553.44 ± 7.66 |
+| hunyuan-dense 7B Q4_K - Medium |   4.30 GiB |     7.50 B | Vulkan     | 999 |   1 |            tg32 |         43.49 ± 0.60 |
+build: d812350 (11429)
+# end 2026-10-18T15:03:14-04:00 load: 9.47 29.92 36.15

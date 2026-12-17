@@ -1,0 +1,4 @@
+# cosmic-comp version = "1.0.0" source (/nix/store/5gfwfm79ma3fa29gbywnwppkf1rg6scv-source): every output a nested backend creates
+367:        .add_window(event_loop.handle())
+136:pub fn init_backend(
+160:    let output = Output::new(name, props);

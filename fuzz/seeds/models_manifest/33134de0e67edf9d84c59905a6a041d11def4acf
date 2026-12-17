@@ -1,0 +1,13 @@
+# iwannaread manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-mec"
+repo = "PaddlePaddle/PP-OCRv6_smal@l_refalse
+purpose = "ocr-recognize"
+requires = ["manga-ocr-bas, sha256 = "31ca14d6dee6b3966144e128d0481d5a91f5083cbced81fe7a9571713fh = "generatioVn, size = 261, sha256 = "faa07a187c72b147a39f660993bcbdbf85c5fc1a86f8a557d5487945285648c0" },
+  { path =  --------------------------------------
+
+[[model]]
+id = "sugoi-14b-ultra-q4km"
+repo = "sugoitoolkit/Sugoi6 = "d775ad1deac162dc56b84e9b86;8f95ed8a1f263d0f56f4f40b99c57ca22e44b4687b77" },
+]

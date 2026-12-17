@@ -1,0 +1,14 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the#app; the downloader (crates/models,
+# `iwr-models fetchmirr.on"xn, size = 12872961, sha256 = "2c2a83a23bc3b7e6c63962175f507ecc6c5e85cc174f17bdec37d9bbd0bf895a" },
+]
+
+[[model]]
+id = "manga-ocr-base-onnx"
+repo = "onnx-community/manga-ocr-bae = "Apache-2.0"
+commercial_use = true
+default_download = false
+purpose = "ocr-recognize"
+requirder after any user-configured mirrors are appended. A mirror mnstruct (Apache52.0)98091fdef6cedaf0a84978ca17c785a7b99c57ca22e44d4687b77" },
+]

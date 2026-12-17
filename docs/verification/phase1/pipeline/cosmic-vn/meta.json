@@ -1,0 +1,13 @@
+{
+  "compositor": "cosmic",
+  "display": 201,
+  "test": "vn",
+  "translator": "opus-mt",
+  "profile": "release",
+  "cpus": "taskset -c 0-3",
+  "loadavg_start": "2.64 2.38 4.48 2/5416 3008226",
+  "loadavg_end": "3.08 2.54 4.43 2/5551 3009585",
+  "clicks": 13,
+  "keys_typed": 6,
+  "dump": null
+}

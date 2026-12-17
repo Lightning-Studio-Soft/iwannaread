@@ -1,0 +1,43 @@
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"select-title","kind":"ui","read":"楽曲選択","truth":"楽曲選択"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"song-stardust","kind":"song_title","read":"星屑ランナウェイ","truth":"星屑ランナウェイ"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"song-neon","kind":"song_title","read":"放課後ネオン","truth":"放課後ネオン"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"song-hidamari","kind":"song_title","read":"ひだまりの歌","truth":"ひだまりの歌"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"diff-0","kind":"menu","read":"かんたん Lv.3","truth":"かんたん　Lv.3"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"diff-1","kind":"menu","read":"ふつう Lv.6","truth":"ふつう　Lv.6"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"diff-2","kind":"menu","read":"むずかしい Lv.9","truth":"むずかしい　Lv.9"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"lyric-stardust-04","kind":"lyric","read":"走れ走れ星屑の道","truth":"走れ 走れ 星屑の道"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"next-stardust-05","kind":"lyric_next","read":"夜明けまでに君に会いたい","truth":"夜明けまでに 君に会いたい"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"judgement","kind":"judgement","read":"パーフェクト","truth":"パーフェクト"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"score","kind":"counter","read":"スコア 36,836","truth":"スコア　36,836"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"combo","kind":"counter","read":"コンボ　35","truth":"コンボ　35"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"title-stardust","kind":"song_title","read":"星屑ランナウェイ","truth":"星屑ランナウェイ"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"lyric-neon-13","kind":"lyric","read":"ボリュームを上げてもっと","truth":"ボリュームを上げて もっと"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"next-neon-14","kind":"lyric_next","read":"宿題なんてあとでいい","truth":"宿題なんて あとでいい"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"judgement","kind":"judgement","read":"パーフェクト","truth":"パーフェクト"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"score","kind":"counter","read":"スコア124,135","truth":"スコア　124,135"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"combo","kind":"counter","read":"コンボ　104","truth":"コンボ　104"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"title-neon","kind":"song_title","read":"放課後ネオン","truth":"放課後ネオン"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"lyric-hidamari-09","kind":"lyric","read":"なんでもない日の宝物","truth":"なんでもない日の 宝物"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"next-hidamari-10","kind":"lyric_next","read":"ひだまりの中で歌おう","truth":"ひだまりの中で 歌おう"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"judgement","kind":"judgement","read":"グレート","truth":"グレート"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"score","kind":"counter","read":"スコア 72,694","truth":"スコア　72,694"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"combo","kind":"counter","read":"コンボ　9","truth":"コンボ　9"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"title-hidamari","kind":"song_title","read":"ひだまりの歌","truth":"ひだまりの歌"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"stat-0","kind":"stat_label","read":"パーフェクト","truth":"パーフェクト"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"stat-1","kind":"stat_label","read":"グレート","truth":"グレート"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"stat-2","kind":"stat_label","read":"グッド","truth":"グッド"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"stat-3","kind":"stat_label","read":"ミス","truth":"ミス"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"stat-4","kind":"stat_label","read":"最大コンボ","truth":"最大コンボ"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"stat-5","kind":"stat_label","read":"達成率","truth":"達成率"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"stat-6","kind":"stat_label","read":"スコア","truth":"スコア"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"rank-label","kind":"stat_label","read":"ランク","truth":"ランク"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"stat-0-value","kind":"stat_value","read":"72","truth":"72"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"stat-1-value","kind":"stat_value","read":"6","truth":"6"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"stat-2-value","kind":"stat_value","read":"4","truth":"4"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"stat-3-value","kind":"stat_value","read":"2","truth":"2"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"stat-4-value","kind":"stat_value","read":"59","truth":"59"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"stat-5-value","kind":"stat_value","read":"92.1%","truth":"92.1%"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"stat-6-value","kind":"stat_value","read":"87,100","truth":"87,100"}
+{"bound":0.0,"cer":0.0,"furigana_dropped":"[]","id":"result-title","kind":"ui","read":"リザルト","truth":"リザルト"}
+{"bound":0.05,"cer":0.0,"furigana_dropped":"[]","id":"clear","kind":"ui","read":"クリア！","truth":"クリア！"}
+{"bound":0.01,"chars":244,"edits":0,"reads":42,"summary":true,"total_cer":0.0,"worst_cer":0.0}

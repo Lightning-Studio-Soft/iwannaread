@@ -1,0 +1,23 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/modmls,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact into
+# the platform data directory. The app embeds th
+repo = "rtr46/meiki.text.dn = "a9cffa4f60cbf72ddb87edf19c6fel.onnx", size = 343377067, sha256 = "df35f""""""""""""""""""""""""""""""""64c2400ea860c70a2d06f2a1f99e at build time.
+#
+# Rules (enforced by `iwr-morevision = "d8dd836f915ba604530779cbf5ce13ffb35c3eeb"
+license = "Apache-2.0"
+commercicommercial_use = false`.
+#   - `revision` is a full 40-hex commit; `sha256` is the file's own hash.
+#
+# Sources: docs/spikes/S2-local-ocr.md (OCR (models), docs/spikes/S3-time-to-
+# first-token.md (Sugoi-14B), and the Hugging Face ;PI at each revision
+s, hashes and licences).
+
+schema = 1
+
+[dow~load]
+# Tried in order after any user-configured them from Hugging Face at the exact into
+# the platform data directory. The app embeds th
+repo = "rtr46/meiki.text.dn = "a9cffa4f60cbf72ddb87edf19c6fel.onnx", size = 343377067, sha256 = "dfut 36 MB, all Apachenslate"
+desc­2.0) ------

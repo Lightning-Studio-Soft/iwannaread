@@ -1,0 +1,646 @@
+{
+  "checks": [
+    {
+      "check": "the late joiner shows the current line from the snapshot",
+      "detail": "",
+      "ok": true,
+      "scenario": "01-midnight-dark-phone"
+    },
+    {
+      "check": "the scrollback has every earlier line",
+      "detail": "4",
+      "ok": true,
+      "scenario": "01-midnight-dark-phone"
+    },
+    {
+      "check": "oldest first, newest at the bottom",
+      "detail": "",
+      "ok": true,
+      "scenario": "01-midnight-dark-phone"
+    },
+    {
+      "check": "page background is the dark palette's #0f1117",
+      "detail": "rgb(15, 17, 23)",
+      "ok": true,
+      "scenario": "01-midnight-dark-phone"
+    },
+    {
+      "check": "speaker name in the palette's speaker colour #ffd98c",
+      "detail": "rgb(255, 217, 140)",
+      "ok": true,
+      "scenario": "01-midnight-dark-phone"
+    },
+    {
+      "check": "the original is marked lang=ja",
+      "detail": "ja",
+      "ok": true,
+      "scenario": "01-midnight-dark-phone"
+    },
+    {
+      "check": "scrolled to the newest line",
+      "detail": "",
+      "ok": true,
+      "scenario": "01-midnight-dark-phone"
+    },
+    {
+      "check": "WCAG AA contrast of every visible text (4.5:1) and the status dot (3:1)",
+      "detail": "status 6.8, log text 16.0, log speaker 14.0, log source 7.4, current text 14.5, current speaker 12.7, current source 6.8, button 12.4, pressed button 7.6, ui: status dot 8.6",
+      "ok": true,
+      "scenario": "01-midnight-dark-phone"
+    },
+    {
+      "check": "no CSP violations",
+      "detail": "[]",
+      "ok": true,
+      "scenario": "01-midnight-dark-phone"
+    },
+    {
+      "check": "no console errors, exceptions or dialogs",
+      "detail": "",
+      "ok": true,
+      "scenario": "01-midnight-dark-phone"
+    },
+    {
+      "check": "every button has an accessible name",
+      "detail": "原文 Show the original text | Smaller text | Larger text | Colours: automatic",
+      "ok": true,
+      "scenario": "01-midnight-dark-phone"
+    },
+    {
+      "check": "a page heading, a polite live region, landmarks",
+      "detail": "headings [\"iwannaread: live translations\"]",
+      "ok": true,
+      "scenario": "01-midnight-dark-phone"
+    },
+    {
+      "check": "the late joiner shows the current line from the snapshot",
+      "detail": "",
+      "ok": true,
+      "scenario": "02-midnight-light-phone"
+    },
+    {
+      "check": "the scrollback has every earlier line",
+      "detail": "4",
+      "ok": true,
+      "scenario": "02-midnight-light-phone"
+    },
+    {
+      "check": "oldest first, newest at the bottom",
+      "detail": "",
+      "ok": true,
+      "scenario": "02-midnight-light-phone"
+    },
+    {
+      "check": "page background is the light palette's #f7fbff",
+      "detail": "rgb(247, 251, 255)",
+      "ok": true,
+      "scenario": "02-midnight-light-phone"
+    },
+    {
+      "check": "speaker name in the palette's speaker colour #4076b3",
+      "detail": "rgb(64, 118, 179)",
+      "ok": true,
+      "scenario": "02-midnight-light-phone"
+    },
+    {
+      "check": "the original is marked lang=ja",
+      "detail": "ja",
+      "ok": true,
+      "scenario": "02-midnight-light-phone"
+    },
+    {
+      "check": "scrolled to the newest line",
+      "detail": "",
+      "ok": true,
+      "scenario": "02-midnight-light-phone"
+    },
+    {
+      "check": "WCAG AA contrast of every visible text (4.5:1) and the status dot (3:1)",
+      "detail": "status 5.1, log text 18.1, log speaker 4.5, log source 4.9, current text 18.9, current speaker 4.7, current source 5.1, button 17.1, pressed button 5.9, ui: status dot 5.0",
+      "ok": true,
+      "scenario": "02-midnight-light-phone"
+    },
+    {
+      "check": "no CSP violations",
+      "detail": "[]",
+      "ok": true,
+      "scenario": "02-midnight-light-phone"
+    },
+    {
+      "check": "no console errors, exceptions or dialogs",
+      "detail": "",
+      "ok": true,
+      "scenario": "02-midnight-light-phone"
+    },
+    {
+      "check": "connected",
+      "detail": "",
+      "ok": true,
+      "scenario": "03-sakura-light-streaming-phone"
+    },
+    {
+      "check": "a new line shows 'Translating…' before any text",
+      "detail": "",
+      "ok": true,
+      "scenario": "03-sakura-light-streaming-phone"
+    },
+    {
+      "check": "delta 1 appears live",
+      "detail": "",
+      "ok": true,
+      "scenario": "03-sakura-light-streaming-phone"
+    },
+    {
+      "check": "delta 2 appears live",
+      "detail": "",
+      "ok": true,
+      "scenario": "03-sakura-light-streaming-phone"
+    },
+    {
+      "check": "a caret marks the line as still streaming",
+      "detail": "",
+      "ok": true,
+      "scenario": "03-sakura-light-streaming-phone"
+    },
+    {
+      "check": "WCAG AA contrast of every visible text (4.5:1) and the status dot (3:1)",
+      "detail": "status 5.3, log text 12.0, log speaker 4.6, log source 5.0, current text 12.8, current speaker 4.9, current source 5.3, button 10.9, pressed button 4.9, ui: status dot 5.0",
+      "ok": true,
+      "scenario": "03-sakura-light-streaming-phone"
+    },
+    {
+      "check": "delta 3 appears live",
+      "detail": "",
+      "ok": true,
+      "scenario": "03-sakura-light-streaming-phone"
+    },
+    {
+      "check": "delta 4 appears live",
+      "detail": "",
+      "ok": true,
+      "scenario": "03-sakura-light-streaming-phone"
+    },
+    {
+      "check": "when done, the polite live region announces the whole line once",
+      "detail": "",
+      "ok": true,
+      "scenario": "03-sakura-light-streaming-phone"
+    },
+    {
+      "check": "a new line while reading back shows 'Newest ↓' and keeps the position",
+      "detail": "",
+      "ok": true,
+      "scenario": "14-scrolled-back-phone"
+    },
+    {
+      "check": "WCAG AA contrast of every visible text (4.5:1) and the status dot (3:1)",
+      "detail": "status 5.3, log text 12.0, log speaker 4.6, log source 5.0, current text 12.8, current speaker 4.9, current source 5.3, button 10.9, pressed button 4.9, newest button 4.9, ui: status dot 5.0",
+      "ok": true,
+      "scenario": "14-scrolled-back-phone"
+    },
+    {
+      "check": "'Newest' scrolls to the newest line and hides itself",
+      "detail": "",
+      "ok": true,
+      "scenario": "14-scrolled-back-phone"
+    },
+    {
+      "check": "set_theme restyles the open page in place (Sakura → Midnight, light)",
+      "detail": "",
+      "ok": true,
+      "scenario": "15-theme-switch"
+    },
+    {
+      "check": "no CSP violations",
+      "detail": "[]",
+      "ok": true,
+      "scenario": "03-sakura-light-streaming-phone"
+    },
+    {
+      "check": "no console errors, exceptions or dialogs",
+      "detail": "",
+      "ok": true,
+      "scenario": "03-sakura-light-streaming-phone"
+    },
+    {
+      "check": "the late joiner shows the current line from the snapshot",
+      "detail": "",
+      "ok": true,
+      "scenario": "04-sakura-dark-phone"
+    },
+    {
+      "check": "the scrollback has every earlier line",
+      "detail": "4",
+      "ok": true,
+      "scenario": "04-sakura-dark-phone"
+    },
+    {
+      "check": "oldest first, newest at the bottom",
+      "detail": "",
+      "ok": true,
+      "scenario": "04-sakura-dark-phone"
+    },
+    {
+      "check": "page background is the dark palette's #2a0f1c",
+      "detail": "rgb(42, 15, 28)",
+      "ok": true,
+      "scenario": "04-sakura-dark-phone"
+    },
+    {
+      "check": "speaker name in the palette's speaker colour #ffb7cb",
+      "detail": "rgb(255, 183, 203)",
+      "ok": true,
+      "scenario": "04-sakura-dark-phone"
+    },
+    {
+      "check": "the original is marked lang=ja",
+      "detail": "ja",
+      "ok": true,
+      "scenario": "04-sakura-dark-phone"
+    },
+    {
+      "check": "scrolled to the newest line",
+      "detail": "",
+      "ok": true,
+      "scenario": "04-sakura-dark-phone"
+    },
+    {
+      "check": "WCAG AA contrast of every visible text (4.5:1) and the status dot (3:1)",
+      "detail": "status 6.2, log text 16.7, log speaker 10.9, log source 7.0, current text 14.9, current speaker 9.7, current source 6.2, button 12.6, pressed button 4.9, ui: status dot 7.9",
+      "ok": true,
+      "scenario": "04-sakura-dark-phone"
+    },
+    {
+      "check": "no CSP violations",
+      "detail": "[]",
+      "ok": true,
+      "scenario": "04-sakura-dark-phone"
+    },
+    {
+      "check": "no console errors, exceptions or dialogs",
+      "detail": "",
+      "ok": true,
+      "scenario": "04-sakura-dark-phone"
+    },
+    {
+      "check": "the badge shows and the last good text stays, dimmed",
+      "detail": "",
+      "ok": true,
+      "scenario": "05-error-badge-phone"
+    },
+    {
+      "check": "WCAG AA contrast of every visible text (4.5:1) and the status dot (3:1)",
+      "detail": "status 6.8, log text 16.0, log speaker 14.0, log source 7.4, current text 7.7, current speaker 12.7, current source 6.8, badge 6.5, button 12.4, pressed button 7.6, ui: status dot 8.6",
+      "ok": true,
+      "scenario": "05-error-badge-phone"
+    },
+    {
+      "check": "the next line clears the badge",
+      "detail": "",
+      "ok": true,
+      "scenario": "05-error-badge-phone"
+    },
+    {
+      "check": "pausing on the PC shows in the status",
+      "detail": "",
+      "ok": true,
+      "scenario": "05-error-badge-phone"
+    },
+    {
+      "check": "no CSP violations",
+      "detail": "[]",
+      "ok": true,
+      "scenario": "05-error-badge-phone"
+    },
+    {
+      "check": "no console errors, exceptions or dialogs",
+      "detail": "",
+      "ok": true,
+      "scenario": "05-error-badge-phone"
+    },
+    {
+      "check": "the late joiner shows the current line from the snapshot",
+      "detail": "",
+      "ok": true,
+      "scenario": "06-midnight-dark-tablet"
+    },
+    {
+      "check": "the scrollback has every earlier line",
+      "detail": "7",
+      "ok": true,
+      "scenario": "06-midnight-dark-tablet"
+    },
+    {
+      "check": "oldest first, newest at the bottom",
+      "detail": "",
+      "ok": true,
+      "scenario": "06-midnight-dark-tablet"
+    },
+    {
+      "check": "page background is the dark palette's #0f1117",
+      "detail": "rgb(15, 17, 23)",
+      "ok": true,
+      "scenario": "06-midnight-dark-tablet"
+    },
+    {
+      "check": "speaker name in the palette's speaker colour #ffd98c",
+      "detail": "rgb(255, 217, 140)",
+      "ok": true,
+      "scenario": "06-midnight-dark-tablet"
+    },
+    {
+      "check": "the original is marked lang=ja",
+      "detail": "ja",
+      "ok": true,
+      "scenario": "06-midnight-dark-tablet"
+    },
+    {
+      "check": "scrolled to the newest line",
+      "detail": "",
+      "ok": true,
+      "scenario": "06-midnight-dark-tablet"
+    },
+    {
+      "check": "WCAG AA contrast of every visible text (4.5:1) and the status dot (3:1)",
+      "detail": "status 6.8, log text 16.0, log speaker 14.0, log source 7.4, current text 14.5, current speaker 12.7, current source 6.8, button 12.4, pressed button 7.6, ui: status dot 8.6",
+      "ok": true,
+      "scenario": "06-midnight-dark-tablet"
+    },
+    {
+      "check": "no CSP violations",
+      "detail": "[]",
+      "ok": true,
+      "scenario": "06-midnight-dark-tablet"
+    },
+    {
+      "check": "no console errors, exceptions or dialogs",
+      "detail": "",
+      "ok": true,
+      "scenario": "06-midnight-dark-tablet"
+    },
+    {
+      "check": "connected",
+      "detail": "",
+      "ok": true,
+      "scenario": "07-area-mode-phone"
+    },
+    {
+      "check": "blocks appear as 'Translating…' first",
+      "detail": "",
+      "ok": true,
+      "scenario": "07-area-mode-phone"
+    },
+    {
+      "check": "translations stream into the blocks, listed in reading order",
+      "detail": "",
+      "ok": true,
+      "scenario": "07-area-mode-phone"
+    },
+    {
+      "check": "the map numbers each block where it is on screen",
+      "detail": "[[\"1\",3.125,4.16667],[\"2\",4.6875,22.2222],[\"3\",64.0625,22.2222],[\"4\",4.6875,31.9444],[\"5\",64.0625,31.9444],[\"6\",4.6875,41.6667],[\"7\",76.5625,88.8889]]",
+      "ok": true,
+      "scenario": "07-area-mode-phone"
+    },
+    {
+      "check": "a block list taller than the screen is shown from its title and map, not its end",
+      "detail": "",
+      "ok": true,
+      "scenario": "07-area-mode-phone"
+    },
+    {
+      "check": "the last subtitle line is shown as history in area mode",
+      "detail": "",
+      "ok": true,
+      "scenario": "07-area-mode-phone"
+    },
+    {
+      "check": "WCAG AA contrast of every visible text (4.5:1) and the status dot (3:1)",
+      "detail": "status 6.8, log text 16.0, log speaker 14.0, log source 7.4, current text 14.5, current speaker 12.7, current source 6.8, button 12.4, pressed button 7.6, area title 6.8, area text 14.5, area source 6.8, block number 7.6, ui: status dot 8.6",
+      "ok": true,
+      "scenario": "07-area-mode-phone"
+    },
+    {
+      "check": "clearing the area hides the blocks",
+      "detail": "",
+      "ok": true,
+      "scenario": "07-area-mode-phone"
+    },
+    {
+      "check": "no CSP violations",
+      "detail": "[]",
+      "ok": true,
+      "scenario": "07-area-mode-phone"
+    },
+    {
+      "check": "no console errors, exceptions or dialogs",
+      "detail": "",
+      "ok": true,
+      "scenario": "07-area-mode-phone"
+    },
+    {
+      "check": "connected",
+      "detail": "",
+      "ok": true,
+      "scenario": "08-disconnected-phone"
+    },
+    {
+      "check": "when the app stops, the page says so, keeps the text and counts down to a retry",
+      "detail": "",
+      "ok": true,
+      "scenario": "08-disconnected-phone"
+    },
+    {
+      "check": "WCAG AA contrast of every visible text (4.5:1) and the status dot (3:1)",
+      "detail": "status 6.8, log text 16.0, log speaker 14.0, log source 7.4, current text 14.5, current speaker 12.7, current source 6.8, button 12.4, pressed button 7.6, toast 14.5, toast countdown 6.8, ui: status dot 6.2",
+      "ok": true,
+      "scenario": "08-disconnected-phone"
+    },
+    {
+      "check": "the page reconnects on its own and shows the new state",
+      "detail": "",
+      "ok": true,
+      "scenario": "08b-reconnected"
+    },
+    {
+      "check": "a page with an old token learns its link expired",
+      "detail": "",
+      "ok": true,
+      "scenario": "09-expired-link-phone"
+    },
+    {
+      "check": "WCAG AA contrast of every visible text (4.5:1) and the status dot (3:1)",
+      "detail": "status 6.8, log text 16.0, log speaker 14.0, log source 7.4, current text 14.5, current source 6.8, button 12.4, pressed button 7.6, toast 14.5, toast countdown 6.8, ui: status dot 6.2",
+      "ok": true,
+      "scenario": "09-expired-link-phone"
+    },
+    {
+      "check": "no CSP violations",
+      "detail": "[]",
+      "ok": true,
+      "scenario": "08-disconnected-phone"
+    },
+    {
+      "check": "no console errors, exceptions or dialogs",
+      "detail": "expected while the server is down or has a new token: \"network\": \"WebSocket connection to 'ws://127.0.0.1:39011/ws?t=PhoneViewDemoToken0001' failed: Error during WebSocket handshake: Unexpected response code: 403\" | \"network\": \"WebSocket connection to 'ws://127.0.0.1:39011/ws?t=PhoneViewDemoToken0001' failed: Error during WebSocket handshake: Unexpected response code: 403\" | \"network\": \"Failed to load resource: the server responded with a status of 403 (Forbidden)\"",
+      "ok": true,
+      "scenario": "08-disconnected-phone"
+    },
+    {
+      "check": "markup in OCR or translated text is shown as text",
+      "detail": "",
+      "ok": true,
+      "scenario": "10-untrusted-text-phone"
+    },
+    {
+      "check": "no element was created from the text",
+      "detail": "0",
+      "ok": true,
+      "scenario": "10-untrusted-text-phone"
+    },
+    {
+      "check": "no script ran (title unchanged)",
+      "detail": "iwannaread",
+      "ok": true,
+      "scenario": "10-untrusted-text-phone"
+    },
+    {
+      "check": "Trusted Types (CSP) refuse HTML from strings",
+      "detail": "\"TypeError\"",
+      "ok": true,
+      "scenario": "10-untrusted-text-phone"
+    },
+    {
+      "check": "the only CSP violation is the deliberate innerHTML probe",
+      "detail": "[\"require-trusted-types-for trusted-types-sink\"]",
+      "ok": true,
+      "scenario": "10-untrusted-text-phone"
+    },
+    {
+      "check": "without the Wake Lock API the page says the screen may turn off, and why",
+      "detail": "",
+      "ok": true,
+      "scenario": "11-no-wake-lock-notice-phone"
+    },
+    {
+      "check": "WCAG AA contrast of every visible text (4.5:1) and the status dot (3:1)",
+      "detail": "status 6.8, log text 16.0, log speaker 14.0, log source 7.4, current text 14.5, current source 6.8, button 12.4, pressed button 7.6, notice 6.8, ui: status dot 8.6",
+      "ok": true,
+      "scenario": "11-no-wake-lock-notice-phone"
+    },
+    {
+      "check": "'Got it' hides the notice",
+      "detail": "",
+      "ok": true,
+      "scenario": "11-no-wake-lock-notice-phone"
+    },
+    {
+      "check": "no CSP violations",
+      "detail": "[]",
+      "ok": true,
+      "scenario": "11-no-wake-lock-notice-phone"
+    },
+    {
+      "check": "no console errors, exceptions or dialogs",
+      "detail": "",
+      "ok": true,
+      "scenario": "11-no-wake-lock-notice-phone"
+    },
+    {
+      "check": "connected",
+      "detail": "",
+      "ok": true,
+      "scenario": "12-original-hidden-larger-text-phone"
+    },
+    {
+      "check": "the 原文 button hides the original and says so (aria-pressed=false)",
+      "detail": "",
+      "ok": true,
+      "scenario": "12-original-hidden-larger-text-phone"
+    },
+    {
+      "check": "A+ twice makes the text 1.2×",
+      "detail": "1.2",
+      "ok": true,
+      "scenario": "12-original-hidden-larger-text-phone"
+    },
+    {
+      "check": "WCAG AA contrast of every visible text (4.5:1) and the status dot (3:1)",
+      "detail": "status 6.8, log text 16.0, log speaker 14.0, current text 14.5, current speaker 12.7, button 12.4, ui: status dot 8.6",
+      "ok": true,
+      "scenario": "12-original-hidden-larger-text-phone"
+    },
+    {
+      "check": "the colours button forces the light palette",
+      "detail": "rgb(247, 251, 255)",
+      "ok": true,
+      "scenario": "12-original-hidden-larger-text-phone"
+    },
+    {
+      "check": "preferences survive a reload",
+      "detail": "",
+      "ok": true,
+      "scenario": "12-original-hidden-larger-text-phone"
+    },
+    {
+      "check": "no CSP violations",
+      "detail": "[]",
+      "ok": true,
+      "scenario": "12-original-hidden-larger-text-phone"
+    },
+    {
+      "check": "no console errors, exceptions or dialogs",
+      "detail": "",
+      "ok": true,
+      "scenario": "12-original-hidden-larger-text-phone"
+    },
+    {
+      "check": "the page without ?t= is 403 Forbidden",
+      "detail": "status 403, body \"403 Forbidden\\n\"",
+      "ok": true,
+      "scenario": "403-without-token"
+    },
+    {
+      "check": "the QR code PNG decodes to the page URL",
+      "detail": "http://192.168.1.20:47615/?t=PhoneViewDemoToken0001",
+      "ok": true,
+      "scenario": "13-qr"
+    }
+  ],
+  "facts": {
+    "browser": "Chrome/155.0.8059.39",
+    "document_response_headers": {
+      "Cache-Control": "no-store",
+      "Connection": "close",
+      "Content-Length": "3340",
+      "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' ws://127.0.0.1:35249; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'",
+      "Content-Type": "text/html; charset=utf-8",
+      "Cross-Origin-Opener-Policy": "same-origin",
+      "Cross-Origin-Resource-Policy": "same-origin",
+      "Permissions-Policy": "camera=(), microphone=(), geolocation=(), screen-wake-lock=(self)",
+      "Referrer-Policy": "no-referrer",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY"
+    },
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.0.0 Safari/537.36",
+    "wake_lock_in_headless_chromium_on_127.0.0.1": "on"
+  },
+  "failed": 0,
+  "passed": 101,
+  "screenshots": [
+    "phone-view-01-midnight-dark-phone.png",
+    "phone-view-02-midnight-light-phone.png",
+    "phone-view-03-sakura-light-streaming-phone.png",
+    "phone-view-14-scrolled-back-phone.png",
+    "phone-view-04-sakura-dark-phone.png",
+    "phone-view-05-error-badge-phone.png",
+    "phone-view-06-midnight-dark-tablet.png",
+    "phone-view-07-area-mode-phone.png",
+    "phone-view-08-disconnected-phone.png",
+    "phone-view-09-expired-link-phone.png",
+    "phone-view-10-untrusted-text-phone.png",
+    "phone-view-11-no-wake-lock-notice-phone.png",
+    "phone-view-12-original-hidden-larger-text-phone.png",
+    "phone-view-13-qr.png"
+  ]
+}

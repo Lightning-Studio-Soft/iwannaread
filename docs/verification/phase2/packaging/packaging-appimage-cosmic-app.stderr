@@ -1,0 +1,25 @@
+/home/user/dev/iwannaread/.claude/worktrees/agent-a5cbd589f998bf7e9/.cache/sessions/e2e-packaging-cosmic-244/cache/appimage-run/9a0921416e33254546f3b2ed340b52554bf6e09f96b35d8dd7f184bde2ec543e/AppRun: stat /lib32: No such file or directory
+[2m2026-10-09T22:34:35.699305Z[0m [32m INFO[0m [2miwannaread::shell[0m[2m:[0m no tray on this desktop [3me[0m[2m=[0mtray item could not start: failed to register to the StatusNotifierWatcher: org.freedesktop.DBus.Error.ServiceUnknown: The name org.kde.StatusNotifierWatcher was not provided by any .service files
+[2m2026-10-09T22:34:35.699757Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/tmp/claude-1000/iwr-rt244/iwannaread.sock
+[2m2026-10-09T22:34:35.830520Z[0m [32m INFO[0m [2miced_wgpu::window::compositor[0m[2m:[0m Settings {
+    present_mode: AutoVsync,
+    backends: Backends(
+        NOOP | VULKAN | GL | METAL | DX12 | BROWSER_WEBGPU,
+    ),
+    default_font: Font {
+        family: Name(
+            "Noto Sans CJK JP",
+        ),
+        weight: Normal,
+        stretch: Normal,
+        style: Normal,
+    },
+    default_text_size: Pixels(
+        16.0,
+    ),
+    antialiasing: None,
+}
+[2m2026-10-09T22:34:35.830570Z[0m [32m INFO[0m [2miced_wgpu::window::compositor[0m[2m:[0m Available adapters: []
+[2m2026-10-09T22:34:35.840491Z[0m [33m WARN[0m [2mfontdb[0m[2m:[0m Fallback to loading from known font dir paths.
+[2m2026-10-09T22:34:35.843120Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-10-09T22:34:35.925499Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur

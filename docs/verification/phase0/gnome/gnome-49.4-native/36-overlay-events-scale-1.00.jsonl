@@ -1,0 +1,9 @@
+{"above":true,"event":"ready","font":"Noto Sans CJK JP","font_weight":700.0,"mode":"click-through","panel_rect":[0,0,760,196],"pid":839461,"root":[1920,1080],"scale":1.0,"scale_source":"Xft.dpi","surface":"panel","t_ms":40,"take_focus":false,"type":"utility","unix_ms":1791500868749,"visual":"0x70","window":"0x800001","window_rect":[580,824,760,196],"wm_hints_input":false}
+{"event":"net-wm-state","state":["_NET_WM_STATE_ABOVE","_NET_WM_STATE_STICKY","_NET_WM_STATE_SKIP_TASKBAR","_NET_WM_STATE_SKIP_PAGER"],"t_ms":41,"unix_ms":1791500868750}
+{"event":"net-wm-state","state":["_NET_WM_STATE_SKIP_PAGER","_NET_WM_STATE_SKIP_TASKBAR","_NET_WM_STATE_ABOVE","_NET_WM_STATE_STICKY"],"t_ms":41,"unix_ms":1791500868751}
+{"above_sibling":"0x0","event":"configure","height":196,"t_ms":42,"unix_ms":1791500868751,"width":760,"x":580,"y":824}
+{"event":"net-wm-state","state":["_NET_WM_STATE_SKIP_PAGER","_NET_WM_STATE_SKIP_TASKBAR","_NET_WM_STATE_ABOVE","_NET_WM_STATE_STICKY"],"t_ms":43,"unix_ms":1791500868753}
+{"event":"map-notify","t_ms":45,"unix_ms":1791500868755}
+{"event":"expose","t_ms":48,"unix_ms":1791500868758,"uploaded":[760,196]}
+{"event":"net-wm-state","state":["_NET_WM_STATE_SKIP_PAGER","_NET_WM_STATE_SKIP_TASKBAR","_NET_WM_STATE_ABOVE","_NET_WM_STATE_DEMANDS_ATTENTION","_NET_WM_STATE_STICKY"],"t_ms":51,"unix_ms":1791500868760}
+{"event":"net-wm-state","state":["_NET_WM_STATE_SKIP_PAGER","_NET_WM_STATE_SKIP_TASKBAR","_NET_WM_STATE_ABOVE","_NET_WM_STATE_DEMANDS_ATTENTION","_NET_WM_STATE_STICKY"],"t_ms":65,"unix_ms":1791500868775}

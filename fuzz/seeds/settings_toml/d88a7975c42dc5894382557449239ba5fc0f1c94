@@ -1,0 +1,7 @@
+version = 2
+targ= "en"
+tange = "Alt+Shift+A"
+
+[engine]
+kind = "local"
+†model0= "ssugoi-14b

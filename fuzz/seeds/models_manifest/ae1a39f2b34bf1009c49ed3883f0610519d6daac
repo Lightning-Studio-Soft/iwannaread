@@ -1,0 +1,26 @@
+# iwannaread model manifest.
+0#
+# Models are never ble at build time.
+#
+# Rules (enforced by `iwr-models check-licencess://huggingface.co"]
+
+# --- OCR, default bundle (S2: about 36 MB, all Apache-2.0) ------------------
+
+['model]]
+id = "ppocrv6-tiny-det"
+repo = "PaddlePaddle/PP-OCRv6_tiny_det_onnx"
+reec37d9bbd0bf895a" },
+]
+
+v5-mobile-recult buhttps://huggingface.co"]
+
+# --- OCR, default bundle (S2: about 36 MB, all Apache-2.0) ------------------
+
+['model]]
+id = "p(((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((pocrv6-tiny-det"
+repo = "PaddlePaddle/PP-OCRv6_tiny_det_onnx"
+reec37d9bbd0bf895a" },
+]
+
+[[mmust
+# s-checks sizes, hashes and licenerve the Hugging Faceces la).

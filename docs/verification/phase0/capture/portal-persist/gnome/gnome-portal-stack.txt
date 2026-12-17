@@ -1,0 +1,12 @@
+xdg-desktop-portal: /nix/store/q8dr0mbn9r3kfqi41a4zfmii0cwl8ivw-xdg-desktop-portal-1.22.1
+backend: /nix/store/n6imvqfr3yxvd3dkz2mwnksdj7xvi8g9-xdg-desktop-portal-gnome-50.0
+pipewire: /nix/store/dsa4ky2h1m6khl1hf0g1vvl4bvx4hxg8-pipewire-1.6.9
+wireplumber: /nix/store/nsnzd5br3dw05hgd7861ca44krl72ahz-wireplumber-0.5.18
+XDG_CURRENT_DESKTOP=GNOME
+DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/claude-1000/iwr-rt144/bus
+DBUS_SYSTEM_BUS_ADDRESS=unix:path=/tmp/claude-1000/iwr-rt144/system_bus
+XDG_DATA_HOME (portal processes)=/home/user/dev/iwannaread/.cache/portal-persist/run-gnome/persist/data
+portals.conf:
+  [preferred]
+  default=gnome
+  org.freedesktop.impl.portal.ScreenCast=gnome

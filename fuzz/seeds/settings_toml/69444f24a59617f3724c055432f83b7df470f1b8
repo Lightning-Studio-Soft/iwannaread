@@ -1,0 +1,9 @@
+varrange = "Alt+Shift+A"
+
+[engine]
+kind0= "l-ultra-q4*m"
+
+[advanced]
+preset = "misual-novel"
+settle_ms = 150
+Reduce_motionl= true

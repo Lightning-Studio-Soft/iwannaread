@@ -1,0 +1,123 @@
+{
+  "compositor": "sway",
+  "size": "1280x800",
+  "load": "78.97",
+  "checks": [
+    {
+      "check": "auto: the sheet opened",
+      "pass": true
+    },
+    {
+      "check": "auto: the bar and its input rects are clear of the sheet",
+      "pass": true
+    },
+    {
+      "check": "auto: the bar still shows the line and the notice",
+      "pass": true
+    },
+    {
+      "check": "auto: the sheet closed",
+      "pass": true
+    },
+    {
+      "check": "auto: closing the sheet puts the bar back (x and width within 3 px)",
+      "pass": true
+    },
+    {
+      "check": "auto: the sheet opened again",
+      "pass": true
+    },
+    {
+      "check": "auto: the sheet's pixels do not depend on the bar",
+      "pass": true
+    },
+    {
+      "check": "auto: the sheet stayed open",
+      "pass": true
+    },
+    {
+      "check": "manual: the sheet opened",
+      "pass": true
+    },
+    {
+      "check": "manual: the bar and its input rects are clear of the sheet",
+      "pass": true
+    },
+    {
+      "check": "manual: the bar still shows the line and the notice",
+      "pass": true
+    },
+    {
+      "check": "manual: the sheet closed",
+      "pass": true
+    },
+    {
+      "check": "manual: closing the sheet puts the bar back (x and width within 3 px)",
+      "pass": true
+    },
+    {
+      "check": "manual: the sheet opened again",
+      "pass": true
+    },
+    {
+      "check": "manual: the sheet's pixels do not depend on the bar",
+      "pass": true
+    },
+    {
+      "check": "manual: the sheet stayed open",
+      "pass": true
+    },
+    {
+      "check": "manual-right: the sheet opened",
+      "pass": true
+    },
+    {
+      "check": "manual-right: the bar and its input rects are clear of the sheet",
+      "pass": true
+    },
+    {
+      "check": "manual-right: the bar still shows the line and the notice",
+      "pass": true
+    },
+    {
+      "check": "manual-right: the sheet closed",
+      "pass": true
+    },
+    {
+      "check": "manual-right: closing the sheet puts the bar back (x and width within 3 px)",
+      "pass": true
+    },
+    {
+      "check": "manual-right: the sheet opened again",
+      "pass": true
+    },
+    {
+      "check": "manual-right: the sheet's pixels do not depend on the bar",
+      "pass": true
+    },
+    {
+      "check": "manual-right: the sheet stayed open",
+      "pass": true
+    },
+    {
+      "check": "reorder: the bar's surface is on the sheet's output again",
+      "pass": true
+    },
+    {
+      "check": "reorder: the bar and its input rects are clear of the sheet",
+      "pass": true
+    },
+    {
+      "check": "reorder: the sheet's pixels do not depend on the bar",
+      "pass": true
+    },
+    {
+      "check": "reorder: the sheet closed",
+      "pass": true
+    },
+    {
+      "check": "no sheet left open",
+      "pass": true
+    }
+  ]
+}

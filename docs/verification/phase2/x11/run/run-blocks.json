@@ -1,0 +1,40 @@
+{
+  "panel": {
+    "x": 128.0,
+    "y": 112.0,
+    "width": 1024.0,
+    "height": 576.0
+  },
+  "blocks": [
+    {
+      "text": "陽斗",
+      "rect": {
+        "x": 197.90933,
+        "y": 518.2094,
+        "width": 56.700516,
+        "height": 40.04127
+      },
+      "original": {
+        "x": 197.90933,
+        "y": 525.37604,
+        "width": 40.448,
+        "height": 27.11465
+      }
+    },
+    {
+      "text": "Nice, but I want to stop at the bookstore in front of the station before that.",
+      "rect": {
+        "x": 197.61066,
+        "y": 558.2507,
+        "width": 903.4454,
+        "height": 49.625
+      },
+      "original": {
+        "x": 197.61067,
+        "y": 564.01074,
+        "width": 486.37866,
+        "height": 35.711983
+      }
+    }
+  ]
+}

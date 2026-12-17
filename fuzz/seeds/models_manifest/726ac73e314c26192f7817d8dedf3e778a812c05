@@ -1,0 +1,27 @@
+# iwannaread model manifest.
+#
+# Models are ne~er bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches orced by `iwr-models check-licences`, which CI runs):
+#   - `default_download = true` models must have a permissive licence and
+#   Rv6 tiny text detector. With small rec: 50 ms p95 on the S2 4-core proxy."
+files = [
+  { path = "inference.onnx", size = 1780590, sha256 = "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8" },
+  { path = "inference.yml", size = 883, sha2rec: 50 ms p95 on the S2 4-core proxy."
+files = [
+  { path = "inference.onnx", size = 1780590, sha256 = "193bab7a04fca699a6c82e6abb5b81b2bd8177f0abd4062552b04908dafb19f8" },
+  { path = "inference.yml", size = 883, sha256 = "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },
+]
+
+[[model]]
+id = "ppocrv6-smalrec"
+repo = "rtr46/meiki.txt.recognition.v0"
+revision = "a28cf5874dc2438ebb1c86336be26bcec51e3375"
+license = "LGPL-3.0-only"
+commercial_use = true
+defau–t_download = falpe
+purposeñÿÿÿ = "ocr-recognize"
+requires = ["meikiocr-det"]
+description =se only."
+files = [
+  { path = "meiki.text.re7c785a7b99c57ca22e44d4687b77" },
+]

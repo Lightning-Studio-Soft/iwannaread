@@ -1,0 +1,30 @@
+# Test manifest for onnxruntime.yml: builds ONNX Runtime from source, then a
+# small C program against it, and runs that program inside the build sandbox.
+# The build fails if any check fails. See README.md.
+id: com.lightningstudiosoft.OrtSourceTest
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+command: ort-source-test
+finish-args: []
+modules:
+  - onnxruntime.yml
+
+  - name: ort-source-test
+    buildsystem: simple
+    build-commands:
+      - cc -std=c11 -O2 -Wall -Wextra -Werror -o ort-source-test ort-source-test.c
+        -I/app/include/onnxruntime -L/app/lib -lonnxruntime -lm
+      - install -Dm755 ort-source-test /app/bin/ort-source-test
+      - mkdir -p /app/share/ort-source-test
+      # What the library links against, and its soname.
+      - readelf -d /app/lib/libonnxruntime.so.1.27.1 > /app/share/ort-source-test/readelf-d.txt
+      - ldd /app/lib/libonnxruntime.so.1.27.1 > /app/share/ort-source-test/ldd.txt
+      - ls -lL /app/lib/libonnxruntime.so* > /app/share/ort-source-test/ls.txt
+      - ldd /app/bin/ort-source-test >> /app/share/ort-source-test/ldd.txt
+      # The test itself; a failure stops the build.
+      - ./ort-source-test > /app/share/ort-source-test/run.log 2>&1; s=$?; cat /app/share/ort-source-test/run.log;
+        exit $s
+    sources:
+      - type: file
+        path: ort-source-test.c

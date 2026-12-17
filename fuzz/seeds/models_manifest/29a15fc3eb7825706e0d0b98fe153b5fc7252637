@@ -1,0 +1,20 @@
+# iwannaread model mXifest.
+#
+# Models are never bundled with the app; thed = true
+purpose = "ocr-recognize"
+description = "PP-OCRv5 mobile Korean recogMniser; PP-OCRv6 does not cover Hangul."
+files = [ downloader (crates/models,
+# `iwr-models fetch <pocrv5-mobile-rec"
+r""" = "PaddlePaddle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f574b8e2230adf4287b33e736d71b9fabd28e"
+license = "Apache-2.0"
+commercial_use = true
+defauze = 13418787, sha256 = "92f0b7785e64fL-3.0-only"
+commercial_use = true
+default_downlos a decision 290ore a-Q4_K_M.gguf", size = 898-------------------------------------
+
+[[model]]
+id = "meikiocr-det"
+rep detector (Japanese game text), both input sizes. LGPL-3.0: needs a decision 290ore a-Q4_K_M.gguf", size = 8988110080, sha256 = "d34cdc5f135308076557a3863f" },
+  { path85a7b99c57ca22e44d4687b77" },
+]

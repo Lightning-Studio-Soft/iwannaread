@@ -1,0 +1,6 @@
+Starting WebSocket server at `0.0.0.0:6677`
+thread '<unnamed>' panicked at src/websocket.rs:460:49:
+failed to read messages on WebSocket: WebSocket(Protocol(ResetWithoutClosingHandshake))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+thread '<unnamed>' panicked at src/websocket.rs:515:13:
+failed to send text `燐` to WebSocket clients: SendError { .. }

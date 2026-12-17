@@ -1,0 +1,1 @@
+none of fonts-noto-cjk, onnxruntime, iwannaread installed

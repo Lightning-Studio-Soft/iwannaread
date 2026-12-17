@@ -1,0 +1,43 @@
+{
+ "tag": "kde-game-maximized",
+ "frame": [
+  0,
+  0,
+  1280,
+  754
+ ],
+ "client": [
+  0,
+  28,
+  1280,
+  726
+ ],
+ "box": {
+  "selection": {
+   "x": 0.0,
+   "y": 0.0,
+   "width": 1280.0,
+   "height": 754.0
+  },
+  "on_game_frame": true,
+  "blue_frame_at_left_edge": true,
+  "blue_frame_at_top_edge": true,
+  "blue_frame_at_screen_left": true,
+  "pass": true
+ },
+ "blocks": {
+  "blocks": [
+   {
+    "rect": {
+     "x": 61.795868,
+     "y": 550.44,
+     "width": 553.40826,
+     "height": 114.799995
+    },
+    "on_game_frame": true,
+    "mean_abs_diff": 36.7
+   }
+  ],
+  "pass": true
+ }
+}

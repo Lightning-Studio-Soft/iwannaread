@@ -1,0 +1,19 @@
+mode: FLATPAK
+portal.version: 4
+portal.AvailableSourceTypes: 3
+portal.AvailableCursorModes: 3
+CreateSession: response=0 keys=['session_handle']
+session: /org/freedesktop/portal/desktop/session/1_15/iwrs
+SelectSources: response=0 keys=[]
+Start: response=0 keys=['restore_token', 'streams']
+streams: [(42, {'position': (0, 0), 'size': (1280, 800), 'source_type': 1})]
+restore_token: N7mvrl1qMaDQh5t2NSMrbA
+pipewire_remote_fd: 5
+gst: gst-launch-1.0 -q pipewiresrc fd=5 path=42 always-copy=true num-buffers=5 ! videoconvert ! video/x-raw,format=RGB ! pngenc ! multifilesink location=/home/user/dev/iwannaread/.cache/flatpak-probe/portal/flatpak-portal-frame-buf%02d.png
+gst.exit: 0 
+buffer: flatpak-portal-frame-buf00.png 29575 bytes
+buffer: flatpak-portal-frame-buf01.png 30452 bytes
+buffer: flatpak-portal-frame-buf02.png 31421 bytes
+buffer: flatpak-portal-frame-buf03.png 32394 bytes
+buffer: flatpak-portal-frame-buf04.png 33120 bytes
+frame: /home/user/dev/iwannaread/.cache/flatpak-probe/portal/flatpak-portal-frame.png 33120 bytes (last buffer)

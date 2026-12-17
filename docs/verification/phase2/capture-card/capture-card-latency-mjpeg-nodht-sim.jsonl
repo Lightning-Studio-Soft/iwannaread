@@ -1,0 +1,10 @@
+{"colorimetry":"explicit","device":"/dev/video20","event":"start","format":"MJPG","fps":60,"interval_ms":2000,"kr_kb":[0.2125999927520752,0.0722000002861023],"mono_ns":1343567996194,"noise":2,"output":{"bytesperline":0,"caps":["video-output","readwrite","streaming"],"card":"iwr HDMI sim","colorspace":7,"driver":"v4l2 loopback","format":"MJPG","height":1080,"interval":[1,60],"quantization":0,"sizeimage":8294400,"width":1920,"ycbcr_enc":0},"quality":85,"quality_jitter":6,"range":"limited","rows":11,"scene":"Vn","script":"/repo/scripts/e2e/pipeline-vn.txt","static":false,"stdin":false,"strip_dht":true,"ticks":true,"workers":6}
+{"event":"line_shown","frame":0,"mono_ns":1343871569891,"n":0,"row":0,"speaker":"葵","text":"雨がやっと止んだね。川沿いを歩いて帰ろうか？"}
+{"event":"line_shown","frame":120,"mono_ns":1345868893439,"n":1,"row":1,"speaker":"陽斗","text":"いいね。でも、その前に駅前の本屋に寄りたい。"}
+{"event":"line_shown","frame":240,"mono_ns":1347869199628,"n":2,"row":2,"speaker":"葵","text":"また漫画を買うの？もう棚に入らないでしょう。"}
+{"event":"line_shown","frame":360,"mono_ns":1349868911896,"n":3,"row":3,"speaker":"陽斗","text":"今日は参考書だよ。来週から試験なんだ。"}
+{"event":"line_shown","frame":480,"mono_ns":1351868954141,"n":4,"row":4,"speaker":null,"text":"遠くで電車の音が聞こえた。"}
+{"event":"line_shown","frame":600,"mono_ns":1353868914092,"n":5,"row":5,"speaker":"葵","text":"ねえ、明日の朝も一緒に学校へ行かない？"}
+{"event":"line_shown","frame":720,"mono_ns":1355868870797,"n":6,"row":6,"speaker":"陽斗","text":"もちろん。七時半に家の前で待ってるよ。"}
+{"event":"line_shown","frame":840,"mono_ns":1357868877977,"n":7,"row":7,"speaker":"美緒","text":"二人とも、こんなところで何をしているの？"}
+{"event":"stop","fps":60.07,"frames":841,"late_frames":0,"lines_shown":8,"loadavg":"1.87 0.81 0.67 6/489 2130","make_frame_ms":{"max":201.384,"p50":41.539,"p95":82.156},"max_late_ms":0.0,"mean_frame_bytes":117882,"mono_ns":1357869017107,"seconds":14.0,"short_writes":0}

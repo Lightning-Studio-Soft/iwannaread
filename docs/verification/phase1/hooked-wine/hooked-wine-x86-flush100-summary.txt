@@ -1,0 +1,41 @@
+# hooked-wine-x86-flush100 2026-10-09T01:20:29-04:00
+commit 68ab161
+host Linux 7.2.9, loadavg 3.89 3.22 3.41
+wine /nix/store/azv5nm0l452lk3az0mjg13hsyx90j5gy-wine-wow64-11.0, hook mode builtin, flush delay 100 ms, auto-advance 1500 ms
+Textractor 5.2.0 3efdcf390261fcfb6a44220113c68b06eba22a3ef441ac618208238b52ee7974 Textractor-5.2.0-Zip-Version-English-Only.zip
+textractor_websocket 0.2.0 (tag commit 7bbf74e) 4e28ae0661433caa5d31904430650be1a81c47c80d63f5ddb0ba93470c150875 textractor_websocket_x86.zip
+  d4292ee508d9852da8903b629ee5492cee9d384e7ddd97fc4dde004efcd62208  Textractor.exe
+  8fde589a24ef861c581b61829626d35d6b0fcc958aaaeca620dff630f1ed465b  texthook.dll
+  cf92057111cb777abe02fe1fa30bec42d6006aa33cff39ae228e9a208f88c06a  textractor_websocket_x86.dll
+game 54ba36291de681fe… (i686-pc-windows-gnu, 11 script lines incl. title)
+sandbox exit 0
+PASS inner script completed
+PASS Wine runs the i686-pc-windows-gnu game
+PASS Textractor.exe listens on 0.0.0.0:6677 (the extension's server)
+PASS Textractor's texthook.dll is mapped in the game process
+PASS textractor_websocket_x86.dll is mapped in Textractor
+PASS TextractorSource::new() connected to ws://127.0.0.1:6677
+PASS the game showed every script line
+PASS every shown line received exactly, in order (title + 10 lines)
+PASS no missing, duplicated or unexpected line after FilterChain
+PASS latency measured for every dialogue line (0 < l < 5 s)
+PASS receiver exited 0
+PASS CLOCK_REALTIME - CLOCK_MONOTONIC stable within 1 ms over the run
+PASS receiver closed its connections with a handshake
+PASS after that close, Textractor still runs and the extension did not panic
+PASS a new TextractorSource then receives the repainted last line
+PASS known textractor_websocket 0.2.0 issue reproduced: a client killed without a close kills the extension's server
+after the abrupt disconnect: textractor_running=no extension_panics=1 textractor_running_2s_after_kill_before_next_sentence=no listening_6677=0
+PASS screenshot not blank: hooked-wine-x86-flush100-01-game-title.png
+PASS screenshot not blank: hooked-wine-x86-flush100-02-textractor-attached.png
+PASS screenshot not blank: hooked-wine-x86-flush100-03-thread-list.png
+PASS screenshot not blank: hooked-wine-x86-flush100-04-thread-selected.png
+PASS screenshot not blank: hooked-wine-x86-flush100-05-game-line-6.png
+PASS screenshot not blank: hooked-wine-x86-flush100-06-final.png
+PASS screenshot not blank: hooked-wine-x86-flush100-07-extensions.png
+PASS screenshot not blank: hooked-wine-x86-flush100-08-after-abrupt-disconnect.png
+raw frames 14 (title 4), filtered lines 11, raw text outside the script: []
+latency ms (shown -> TextractorSource): {"max_ms":119.997081,"mean_ms":119.38170199999999,"median_ms":119.486581,"min_ms":118.836269,"n":10,"p90_ms":119.81352}
+latency ms (shown -> raw tap): {"max_ms":119.837732,"mean_ms":119.24833919999999,"median_ms":119.387886,"min_ms":118.671751,"n":10,"p90_ms":119.705113}
+clock: {"qpc_minus_monotonic_raw_us_maxabs":1238020.548,"qpc_minus_monotonic_us_maxabs":0.84,"realtime_minus_monotonic_spread_ns":161,"samples":32}
+result: PASS

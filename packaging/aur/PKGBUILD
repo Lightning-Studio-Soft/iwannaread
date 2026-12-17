@@ -1,0 +1,73 @@
+# Maintainer: Lightning Studio LLC <support@lightningstudiosoft.com>
+#
+# iwannaread from source for the AUR. Tested with makepkg and namcap in an
+# Arch Linux VM (scripts/packaging/aur.sh, docs/phase2/packaging.md "AUR").
+# ONNX Runtime is Microsoft's 1.27.0 build with the WebGPU provider (MIT; the
+# C library from the onnxruntime-webgpu wheel, as in the Flatpak), kept private
+# in /usr/lib/iwannaread/lib: the app needs the 1.27 C API (api-27).
+#
+# The local AI engine behind "Run by iwannaread" is Arch's own llama-server
+# (llama-cpp, MIT) with its Vulkan backend (ggml-vulkan); the app finds
+# /usr/bin/llama-server on PATH (crates/local-ai/src/server.rs). Arch ships
+# llama.cpp 1.0.0 as of 2026-12-05, not the release named in
+# packaging/llama-cpp.toml; docs/phase2/local-ai.md "Part 3" has the run.
+pkgname=iwannaread
+pkgver=0.1.0
+pkgrel=1
+_ortver=1.27.0
+pkgdesc='Translate games, visual novels and manga on your screen'
+arch=('x86_64')
+url='https://github.com/Lightning-Studio-Soft/iwannaread'
+# The app is GPL-3.0-or-later (docs/decisions/0003); ONNX Runtime is MIT.
+license=('GPL-3.0-or-later' 'MIT')
+# libxkbcommon, wayland and vulkan-icd-loader are loaded with dlopen, and
+# the launcher points the overlay at noto-fonts-cjk's files, so namcap cannot
+# see them used ("may not be needed"); the app needs all four. llama-cpp and
+# ggml-vulkan are run as a program, not linked.
+depends=('bash' 'glibc' 'libgcc' 'libstdc++' 'libpipewire' 'libxkbcommon' 'wayland'
+         'vulkan-icd-loader' 'noto-fonts-cjk' 'hicolor-icon-theme' 'llama-cpp' 'ggml-vulkan')
+makedepends=('cargo' 'clang' 'git' 'patchelf')
+optdepends=('xdg-desktop-portal: screen capture where the compositor offers no capture protocol'
+            'polkit: the fix for capture cards stopped by USB power saving')
+# No -debug package: its .build-id links point into this package, which namcap
+# reports as errors, and ONNX Runtime has no symbols to split.
+options=('!lto' '!debug')
+source=("$pkgname::git+$url.git#tag=v$pkgver"
+        "onnxruntime-webgpu-$_ortver.zip::https://files.pythonhosted.org/packages/24/11/6cd5f840be97819cbd172bacc1868726ab5fa54ceaaa79508c5a64e61233/onnxruntime_webgpu-$_ortver-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl")
+sha256sums=('SKIP'
+            'fe5e49e00ad71bc667316d57670bfbf525438783d4a3468e0d337314ec985cbe')
+
+prepare() {
+  # ort links libonnxruntime.so from ORT_LIB_LOCATION.
+  mkdir -p "$srcdir/ort"
+  ln -sf "$srcdir/onnxruntime/capi/libonnxruntime.so.$_ortver" "$srcdir/ort/libonnxruntime.so"
+  cd "$pkgname"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+  cd "$pkgname"
+  # Absolute: ort-sys links the library into the target directory from its
+  # build script, which runs in its own directory.
+  export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR="$srcdir/$pkgname/target"
+  export ORT_LIB_LOCATION="$srcdir/ort" ORT_PREFER_DYNAMIC_LINK=1
+  cargo build --frozen --release -p iwannaread
+}
+
+package() {
+  cd "$pkgname"
+  local app=com.lightningstudiosoft.iwannaread lib="$pkgdir/usr/lib/$pkgname"
+  install -Dm755 target/release/iwannaread "$lib/bin/iwannaread"
+  patchelf --set-rpath '$ORIGIN/../lib' "$lib/bin/iwannaread"
+  install -Dm755 "$srcdir/onnxruntime/capi/libonnxruntime.so.$_ortver" "$lib/lib/libonnxruntime.so.$_ortver"
+  ln -s "libonnxruntime.so.$_ortver" "$lib/lib/libonnxruntime.so.1"
+  install -Dm755 packaging/iwannaread-usb-power-fix "$lib/libexec/iwannaread-usb-power-fix"
+  install -Dm755 packaging/linux/iwannaread "$pkgdir/usr/bin/iwannaread"
+  install -Dm644 "packaging/$app.desktop" "$pkgdir/usr/share/applications/$app.desktop"
+  install -Dm644 "packaging/$app.metainfo.xml" "$pkgdir/usr/share/metainfo/$app.metainfo.xml"
+  install -Dm644 "packaging/icons/$app.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/$app.svg"
+  install -Dm644 "$srcdir/onnxruntime/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/onnxruntime-LICENSE"
+  install -Dm644 "$srcdir/onnxruntime/ThirdPartyNotices.txt" "$pkgdir/usr/share/licenses/$pkgname/onnxruntime-ThirdPartyNotices.txt"
+  install -Dm644 THIRD-PARTY-NOTICES "$pkgdir/usr/share/licenses/$pkgname/THIRD-PARTY-NOTICES"
+}

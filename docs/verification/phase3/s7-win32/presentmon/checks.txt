@@ -1,0 +1,32 @@
+INFO Windows: Microsoft Windows 11 Home 10.0.26300 build 26300; GPUs: AMD Radeon(TM) Graphics (3840x2160 at 60 Hz); NVIDIA GeForce RTX 4080 SUPER (2560x1440 at 143 Hz)
+INFO monitor 0: \\.\DISPLAY1 rect [3840,0,2560,1440] dpi 96
+PASS the solid game is the foreground window (after a click on it if it could not take it)
+INFO the novel opens at logical 2560,206 (primary monitor DPI 168), to fill monitor 0
+PASS the novel fills the test monitor and is the window under its centre
+PASS the novel is the foreground window (after a click on it if it could not take it)
+INFO PresentMon alone: exit 0, 618 rows, novel 618: Hardware Composed: Independent Flip x618; foreground before/after: GAME-novel / GAME-novel; covered before/after: True / True
+PASS PresentMon recorded the novel alone
+INFO overlay: window [3840,0,2560,1440], panel [4420,1154,1400,170], affinity 17, mode Reading
+PASS the novel kept the foreground when the overlay started
+INFO PresentMon reading: exit 0, 600 rows, novel 600: Hardware Composed: Independent Flip x600; foreground before/after: GAME-novel / GAME-novel; covered before/after: True / True
+PASS PresentMon recorded the novel under the Reading-mode overlay
+INFO PresentMon arrange: exit 0, 600 rows, novel 600: Hardware Composed: Independent Flip x600; foreground before/after: GAME-novel / GAME-novel; covered before/after: True / True
+PASS PresentMon recorded the novel under the Arrange-mode overlay
+INFO PresentMon hidden: exit 0, 600 rows, novel 600: Hardware Composed: Independent Flip x600; foreground before/after: GAME-novel / GAME-novel; covered before/after: True / True
+INFO PresentMon reading-affinity-none: exit 0, 599 rows, novel 599: Hardware Composed: Independent Flip x599; foreground before/after: GAME-novel / GAME-novel; covered before/after: True / True
+PASS the novel kept the foreground through the PresentMon cases
+INFO overlay counters after the PresentMon cases: Counts { lbutton: 0, mouseactivate: 0, activate: 0, ncactivate: 0, setfocus: 0, keydown: 0, drag_moves: 0, renders: 3, render_errors: 0, dpichanged: 0, hides: 1, shows: 1, mode_changes: 2 }
+INFO affinity none (reads 0): GDI transparent [40,120,200] panel [24,54,92] grip [234,138,20] block [244,246,243]; expected panel [24,54,92]
+INFO affinity none: wgc transparent [40,120,200] panel [24,54,92] grip [234,138,20] block [244,246,243] (11.2 ms to the first frame)
+INFO affinity none: dxgi transparent [40,120,200] panel [24,54,92] grip [234,138,20] block [244,246,243] (14.9 ms to the first frame)
+PASS affinity none: gdi sees the overlay (game exact through alpha 0, grip 234,138,20 +-1, panel blend +-3)
+PASS affinity none: wgc sees the overlay (game exact through alpha 0, grip 234,138,20 +-1, panel blend +-3)
+PASS affinity none: dxgi sees the overlay (game exact through alpha 0, grip 234,138,20 +-1, panel blend +-3)
+INFO affinity exclude (reads 17): GDI transparent [40,120,200] panel [40,120,200] grip [40,120,200] block [40,120,200]; expected panel [24,54,92]
+INFO affinity exclude: wgc transparent [40,120,200] panel [40,120,200] grip [40,120,200] block [40,120,200] (10.7 ms to the first frame)
+INFO affinity exclude: dxgi transparent [40,120,200] panel [40,120,200] grip [40,120,200] block [40,120,200] (12.2 ms to the first frame)
+PASS WDA_EXCLUDEFROMCAPTURE: gdi shows only the game at the panel, the grip and the block (40,120,200 exactly)
+PASS WDA_EXCLUDEFROMCAPTURE: wgc shows only the game at the panel, the grip and the block (40,120,200 exactly)
+PASS WDA_EXCLUDEFROMCAPTURE: dxgi shows only the game at the panel, the grip and the block (40,120,200 exactly)
+PASS the game kept the foreground through the captures
+PASS the overlay process exited after quit

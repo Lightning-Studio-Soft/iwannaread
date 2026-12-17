@@ -1,0 +1,6 @@
+{"set":"real-game","det_max_side":1280,"frames":19,"identical":19,"lines_whole":337,"lines_lost":0,"lines_new":0,"first_difference":null}
+{"set":"real-game","det_max_side":960,"frames":19,"identical":19,"lines_whole":337,"lines_lost":0,"lines_new":0,"first_difference":null}
+{"set":"song-select","det_max_side":1280,"frames":60,"identical":0,"lines_whole":2827,"lines_lost":784,"lines_new":1293,"first_difference":"(the game's text; not published)"}
+{"set":"song-select","det_max_side":960,"frames":60,"identical":0,"lines_whole":2827,"lines_lost":944,"lines_new":1273,"first_difference":"(the game's text; not published)"}
+{"set":"her-menu","det_max_side":1280,"frames":60,"identical":0,"lines_whole":1597,"lines_lost":801,"lines_new":590,"first_difference":"(the game's text; not published)"}
+{"set":"her-menu","det_max_side":960,"frames":60,"identical":0,"lines_whole":1597,"lines_lost":680,"lines_new":523,"first_difference":"(the game's text; not published)"}

@@ -1,0 +1,61 @@
+# scripts/packaging/flatpak.sh flathub-tree && flathub-lint, 2026-12-05, release form (git source https://github.com/Lightning-Studio-Soft/iwannaread.git), app id com.lightningstudiosoft.iwannaread; the repo is the local build of the same manifest (flathub-build). No errors in the manifest or repo: the old appid-url-not-reachable is gone (lightningstudiosoft.com answers). The appstream warnings are the repository being private until the transfer and the public step. NOT READY TO SUBMIT is the stand-in release date, set at the tagging step.
+== manifest
+{
+    "warnings": [
+        "finish-args-flatpak-spawn-access",
+        "finish-args-only-wayland"
+    ],
+    "info": [
+        "finish-args-only-wayland: finish-args has only wayland socket but no x11 or fallback-x11 socket",
+        "finish-args-flatpak-spawn-access: finish-args has access to flatpak-spawn"
+    ],
+    "message": "See https://docs.flathub.org/linter for details and exceptions"
+}
+== repo
+{
+    "warnings": [
+        "finish-args-flatpak-spawn-access",
+        "finish-args-only-wayland"
+    ],
+    "info": [
+        "finish-args-only-wayland: finish-args has only wayland socket but no x11 or fallback-x11 socket",
+        "finish-args-flatpak-spawn-access: finish-args has access to flatpak-spawn"
+    ],
+    "message": "See https://docs.flathub.org/linter for details and exceptions"
+}
+== appstream
+W: com.lightningstudiosoft.iwannaread:16: url-not-reachable
+     https://github.com/Lightning-Studio-Soft/iwannaread - URL was not found on the server.
+   Unable to reach remote location that this URL references - does it exist?
+
+W: com.lightningstudiosoft.iwannaread:17: url-not-reachable
+     https://github.com/Lightning-Studio-Soft/iwannaread/issues - URL was not found on the
+     server.
+   Unable to reach remote location that this URL references - does it exist?
+
+W: com.lightningstudiosoft.iwannaread:18: url-not-reachable
+     https://github.com/Lightning-Studio-Soft/iwannaread - URL was not found on the server.
+   Unable to reach remote location that this URL references - does it exist?
+
+W: com.lightningstudiosoft.iwannaread:43: screenshot-image-not-found
+     https://raw.githubusercontent.com/Lightning-Studio-Soft/iwannaread/v0.1.0/packaging/screenshots/01-novel-bar.png
+     - URL was not found on the server.
+   Unable to reach the screenshot image on its remote location - does the image exist?
+
+W: com.lightningstudiosoft.iwannaread:47: screenshot-image-not-found
+     https://raw.githubusercontent.com/Lightning-Studio-Soft/iwannaread/v0.1.0/packaging/screenshots/02-novel-inplace.png
+     - URL was not found on the server.
+   Unable to reach the screenshot image on its remote location - does the image exist?
+
+W: com.lightningstudiosoft.iwannaread:51: screenshot-image-not-found
+     https://raw.githubusercontent.com/Lightning-Studio-Soft/iwannaread/v0.1.0/packaging/screenshots/03-rhythm-inplace.png
+     - URL was not found on the server.
+   Unable to reach the screenshot image on its remote location - does the image exist?
+
+✘ Validation failed: warnings: 6
+
+
+== appstreamcli validate
+✔ Validation was successful.
+== desktop-file-validate
+NOT READY TO SUBMIT: the <release> date is the stand-in (scripts/packaging/release-date.sh)

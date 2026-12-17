@@ -1,0 +1,2 @@
+03be2d586937b4ecfd0d71aea5116989646b3790e764382e6f6fcf3074251e8f  .cache/packaging/iwannaread.flatpak
+built by scripts/packaging/flatpak.sh build+bundle from the worktree at 8e526e42, 2026-12-04; first-start.sh 38/38 with it (2026-12-05 04:50 UTC)

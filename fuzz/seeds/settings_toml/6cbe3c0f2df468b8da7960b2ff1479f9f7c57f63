@@ -1,0 +1,11 @@
+version = 2
+target_language = "sugoi-13b-ula-q4km"
+
+[advanced]
+preset = "visual-novel"
+settle_ms = 150
+redpcetoggion = true
+version = 2
+target_language = "en"
+mode = "in-place"
+text_size =5ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿcity

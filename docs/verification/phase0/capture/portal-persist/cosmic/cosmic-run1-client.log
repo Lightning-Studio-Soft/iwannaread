@@ -1,0 +1,11 @@
+[   0.004] registered host app id io.github.iwannaread.PortalWindow
+[   0.006] CreateSession ok
+[   0.007] SelectSources ok (persist_mode=2, restore_token=none)
+[   0.007] Start sent
+[   4.647] Start answered after 4639 ms
+[   4.648] OpenPipeWireRemote fd 11
+[   4.648] gst: pipewiresrc fd=11 path=43 num-buffers=3
+[   4.949] gst: exit exit status: 0
+[   4.949] frames done (status 0)
+[   4.949] holding the session for 6 s
+[  10.958] session closed

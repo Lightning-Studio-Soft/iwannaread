@@ -1,0 +1,65 @@
+   Compiling iwr-capture v0.1.0 (/home/user/dev/iwannaread-wt/followups/crates/capture)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.12s
+     Running unittests src/lib.rs (target/debug/deps/iwr_capture-8da99fa58171ea7b)
+
+running 57 tests
+test frame::tests::geometry_maps_frame_pixels_to_global_logical ... ok
+test geometry::chain_tests::chain_compositor_state_outranks_xwaylands_guess_for_a_game_windowed_at_desktop_resolution ... ok
+test geometry::chain_tests::chain_fullscreen_on_a_portrait_output_matches_the_rotated_mode ... ok
+test geometry::fullscreen::tests::a_fullscreen_window_on_another_output_than_the_match_keeps_its_own ... ok
+test geometry::fullscreen::tests::a_buffer_the_size_of_another_outputs_logical_size_is_not_fullscreen ... ok
+test geometry::chain_tests::chain_a_picked_window_stays_unplaced_unless_exactly_one_output_fits ... ok
+test geometry::fullscreen::tests::a_game_windowed_at_desktop_resolution_stays_under_its_title_bar ... ok
+test geometry::fullscreen::tests::a_mode_match_on_another_output_than_the_compositors_does_not_count ... ok
+test geometry::chain_tests::chain_kwin_outranks_xwayland_pixel_coordinates_for_a_fullscreen_x11_game_at_200 ... ok
+test geometry::fullscreen::tests::a_logical_match_needs_the_compositors_fullscreen_state ... ok
+test geometry::chain_tests::chain_a_picked_window_with_one_outputs_pixels_is_placed_on_it_when_nothing_answers ... ok
+test geometry::fullscreen::tests::a_unique_mode_match_is_fullscreen_when_nothing_else_knows ... ok
+test geometry::fullscreen::tests::equal_outputs_need_the_compositor_to_say_which ... ok
+test geometry::resolver::tests::a_reset_drops_the_old_answer_and_none_stops ... ok
+test geometry::tests::chain_fullscreen_game_on_one_scaled_output_is_in_logical_units ... ok
+test geometry::tests::chain_fullscreen_game_on_the_scaled_one_of_two_outputs ... ok
+test geometry::tests::chain_game_windowed_at_desktop_resolution_keeps_its_title_bar_offset ... ok
+test geometry::tests::chain_takes_the_first_answer ... ok
+test geometry::tests::chain_window_whose_buffer_is_another_outputs_logical_size_stays_put ... ok
+test geometry::tests::chain_drains_the_events_of_the_providers_it_did_not_ask ... ok
+test geometry::resolver::tests::no_provider_means_no_geometry_and_no_thread ... ok
+test linux::geometry::kwin::tests::a_picked_window_at_200_percent_fits_its_frame_times_the_scale ... ok
+test linux::geometry::kwin::tests::a_picked_window_is_never_guessed ... ok
+test geometry::tests::query_matching ... ok
+test linux::geometry::outputs::tests::removed_and_undescribed_outputs_are_not_listed ... ok
+test geometry::resolver::tests::the_setup_path_waits_for_the_first_answer_and_frames_read_it ... ok
+test linux::geometry::tests::rects_parse_from_objects_and_arrays ... ok
+test linux::geometry::xwayland::tests::a_desktop_sized_window_under_a_title_bar_is_not_fullscreen ... ok
+test linux::geometry::outputs::tests::poll_never_waits_for_the_compositor ... ok
+test linux::geometry::xwayland::tests::x11_apps_that_scale_themselves_are_converted_from_pixels ... ok
+test linux::geometry::xwayland::tests::x11_apps_scaled_by_the_compositor_are_in_logical_units_already ... ok
+test linux::geometry::xwayland::tests::the_xft_scale_is_dpi_over_96 ... ok
+test geometry::tests::chain_windowed_game_on_two_outputs_keeps_the_ipc_answer ... ok
+test linux::geometry::xwayland::tests::x11_session_coordinates_are_root_pixels_over_the_xft_scale ... ok
+test linux::geometry::kwin::tests::a_window_picked_in_the_portal_is_found_by_its_node_name_and_frame_size ... ok
+test linux::geometry::tests::run_works_from_inside_another_runtime ... ok
+test linux::geometry::xwayland::tests::without_xft_dpi_each_monitor_has_its_own_randr_dpi ... ok
+test linux::geometry::cosmic::tests::a_window_across_two_outputs_is_on_the_one_holding_most_of_it ... ok
+test linux::geometry::cosmic::tests::a_windowed_game_on_a_scaled_output_is_sized_in_logical_units ... ok
+test linux::geometry::outputs::tests::poll_fails_once_the_compositor_is_gone ... ok
+test linux::geometry::cosmic::tests::scale_one_is_unchanged ... ok
+test linux::geometry::cosmic::tests::fractional_and_rotated_outputs_scale_by_mode_over_logical_size ... ok
+test linux::geometry::hyprland::tests::a_monitor_turned_90_degrees_is_as_wide_as_its_mode_is_tall ... ok
+test linux::geometry::xwayland::tests::x11_handles_name_x_windows_and_nothing_else ... ok
+test linux::geometry::kwin::tests::a_named_window_keeps_its_client_area_unless_the_frame_shows_more ... ok
+test linux::geometry::hyprland::tests::every_odd_transform_swaps_and_scale_divides ... ok
+test linux::geometry::hyprland::tests::a_fullscreen_window_on_a_rotated_monitor_fills_its_logical_rectangle ... ok
+test linux::geometry::fullscreen::tests::the_chains_output_list_never_waits_for_the_compositor ... ok
+test geometry::tests::image_search_finds_a_crop ... ok
+test geometry::resolver::tests::a_plain_resize_is_still_bridged_at_the_old_origin ... ok
+test geometry::resolver::tests::entering_fullscreen_never_carries_the_windows_place_to_it ... ok
+test geometry::resolver::tests::leaving_fullscreen_never_carries_the_fullscreen_place_to_the_window ... ok
+test geometry::resolver::tests::a_resize_is_measured_again_and_bridged_meanwhile ... ok
+test linux::geometry::sway::tests::a_window_event_wakes_the_thread_well_before_the_cadence ... ok
+test geometry::resolver::tests::the_cadence_measures_again_while_nothing_changes ... ok
+test geometry::chain_tests::tracker_frame_path_never_waits_for_a_slow_provider ... ok
+test geometry::resolver::tests::a_readable_provider_socket_never_makes_the_thread_spin ... ok
+
+test result: ok. 57 passed; 0 failed; 0 ignored; 0 measured; 81 filtered out; finished in 0.90s
+

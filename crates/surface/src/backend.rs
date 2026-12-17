@@ -1,0 +1,450 @@
+//! The backend trait: what each platform promises, checks and reports.
+//!
+//! Every backend is hosted by iced_layershell's daemon (ADR 0001, 0002): the
+//! app is one iced program, and a backend turns the daemon's surface
+//! requests into windows on its platform. This trait is the part the app can
+//! ask before and after it opens a surface:
+//! - [`SurfaceBackend::capabilities`]: what the platform can promise;
+//! - [`SurfaceBackend::check`]: whether it can honour a spec, refusing what
+//!   it cannot ([`SurfaceError::Unsupported`]) instead of degrading silently;
+//! - [`SurfaceBackend::capture_exclusion`]: what `exclude_from_capture`
+//!   achieved, which the self-OCR guard reads ([`overlay_in_capture`]).
+//!
+//! The requests themselves go through the host (`crate::layershell` on
+//! Linux), built only from [`OverlaySurfaceSpec`]s that passed `check`.
+
+use serde::Serialize;
+
+use crate::{Backend, KeyboardInteractivity, OverlaySurfaceSpec, SurfaceKind};
+
+/// Why a backend refused a spec.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+pub enum SurfaceError {
+    /// The platform cannot honour this field's value (`keyboard: exclusive`
+    /// on AppKit, `keyboard: on-demand` on a Win32 overlay surface).
+    #[error("the {} surface backend cannot honour `{field}`", .backend.id())]
+    Unsupported {
+        backend: Backend,
+        field: &'static str,
+    },
+    /// The spec breaks the contract every backend relies on.
+    #[error("invalid surface spec: `{field}`: {reason}")]
+    Invalid { field: &'static str, reason: String },
+    /// The platform needs a permission the user has not given ("Screen
+    /// Recording", "Accessibility" on macOS).
+    #[error("the {} surface backend needs the {permission} permission", .backend.id())]
+    MissingPermission {
+        backend: Backend,
+        permission: &'static str,
+    },
+    /// This build has no such backend yet.
+    #[error("the {} surface backend is not built yet ({phase})", .backend.id())]
+    NotAvailable {
+        backend: Backend,
+        phase: &'static str,
+    },
+}
+
+/// How sure "above everything" is.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Stacking {
+    /// The platform keeps the overlay layer above fullscreen windows.
+    Guaranteed,
+    /// The backend re-raises the overlay when others restack; a window that
+    /// raises itself later (a topmost game on Win32) can still cover it, so
+    /// the UI may say exclusive fullscreen is unsupported.
+    BestEffort,
+}
+
+/// How an [`crate::InputRegion::Rects`] is realised.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum InputRegionSupport {
+    /// The platform hit-tests exactly the rectangles: a `wl_region`, an
+    /// XShape input shape, Win32 input windows, AppKit proxy panels.
+    Exact,
+    /// Toggled from the pointer position (a hook or a poll): the first click
+    /// after the pointer jumps onto a rectangle may go to the window below.
+    Emulated,
+}
+
+/// How a [`SurfaceKind::Sheet`] is realised.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum SheetSupport {
+    /// A surface on the overlay layer that takes the keyboard when clicked,
+    /// while the game stays the active window.
+    OnOverlayLayer,
+    /// A separate topmost window that activates when clicked (Win32: nothing
+    /// keeps the game active while the overlay takes keys, S6).
+    TopmostWindow,
+}
+
+/// Whether the backend can keep a surface out of panels and docks, or out
+/// of them only.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum ReservedAreas {
+    /// `avoid_reserved_areas: false` reaches over panels.
+    Reachable,
+    /// The window manager may keep surfaces out of reserved areas anyway
+    /// (Mutter keeps managed windows inside the work area); the size the
+    /// surface opens with says what it got.
+    MayBeAvoided,
+}
+
+/// What `exclude_from_capture` achieved.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum CaptureExclusion {
+    /// Captures do not contain the surface.
+    Excluded,
+    /// Captures show a black rectangle where the surface is.
+    BlackedOut,
+    /// Captures contain the surface as drawn.
+    NotExcluded,
+}
+
+/// What a backend can promise, before any surface exists.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+pub struct Capabilities {
+    /// Whether this build has the backend. The rest describes it as built,
+    /// or for a stub, as planned from the S6 and S7 prototypes.
+    pub available: bool,
+    pub stacking: Stacking,
+    pub input_region: InputRegionSupport,
+    pub sheet: SheetSupport,
+    pub reserved_areas: ReservedAreas,
+    /// What `exclude_from_capture: true` achieves.
+    pub capture_exclusion: CaptureExclusion,
+    /// Per-pixel alpha needs a compositing manager the platform may not run
+    /// (X11; Wine without one draws 1-bit alpha). Wayland, DWM and the macOS
+    /// window server always composite.
+    pub needs_compositing_manager: bool,
+}
+
+/// One platform's surface backend.
+pub trait SurfaceBackend: Send + Sync {
+    /// Which backend this is.
+    fn backend(&self) -> Backend;
+
+    /// What it can promise. Constant for a backend.
+    fn capabilities(&self) -> Capabilities;
+
+    /// Whether `spec` can be honoured as asked. The contract
+    /// ([`OverlaySurfaceSpec::validate`]) comes first; then the backend
+    /// refuses each field it cannot honour with
+    /// [`SurfaceError::Unsupported`], and an unbuilt backend refuses
+    /// everything with [`SurfaceError::NotAvailable`].
+    fn check(&self, spec: &OverlaySurfaceSpec) -> Result<(), SurfaceError>;
+
+    /// What `spec.exclude_from_capture` achieves on this backend:
+    /// [`CaptureExclusion::NotExcluded`] when the spec does not ask.
+    fn capture_exclusion(&self, spec: &OverlaySurfaceSpec) -> CaptureExclusion {
+        if spec.exclude_from_capture {
+            self.capabilities().capture_exclusion
+        } else {
+            CaptureExclusion::NotExcluded
+        }
+    }
+}
+
+/// Whether OCR on a capture can read the overlay's own drawing: unless the
+/// capture source keeps our surfaces out (window capture of the game, a
+/// capture card) or the surface backend achieved [`CaptureExclusion::Excluded`],
+/// treat the capture as containing the overlay. `BlackedOut` still hides the
+/// game text under it.
+pub fn overlay_in_capture(source_excludes_overlays: bool, exclusion: CaptureExclusion) -> bool {
+    !source_excludes_overlays && exclusion != CaptureExclusion::Excluded
+}
+
+/// Wayland layer-shell (`zwlr_layer_shell_v1`) through iced_layershell.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct LayerShell;
+
+impl SurfaceBackend for LayerShell {
+    fn backend(&self) -> Backend {
+        Backend::WaylandLayerShell
+    }
+
+    fn capabilities(&self) -> Capabilities {
+        Capabilities {
+            available: true,
+            // The overlay layer is above fullscreen toplevels.
+            stacking: Stacking::Guaranteed,
+            input_region: InputRegionSupport::Exact,
+            sheet: SheetSupport::OnOverlayLayer,
+            reserved_areas: ReservedAreas::Reachable,
+            // No protocol hides a layer surface from screencopy; window
+            // capture of the game never contains it.
+            capture_exclusion: CaptureExclusion::NotExcluded,
+            needs_compositing_manager: false,
+        }
+    }
+
+    fn check(&self, spec: &OverlaySurfaceSpec) -> Result<(), SurfaceError> {
+        spec.validate()
+    }
+}
+
+/// X11, also GNOME through XWayland: the vendored iced_layershell's `x11`
+/// module (ADR 0001).
+#[derive(Debug, Clone, Copy, Default)]
+pub struct X11;
+
+impl SurfaceBackend for X11 {
+    fn backend(&self) -> Backend {
+        Backend::X11
+    }
+
+    fn capabilities(&self) -> Capabilities {
+        Capabilities {
+            available: true,
+            // Guaranteed on Mutter (managed, ABOVE); elsewhere the
+            // override-redirect overlay re-raises itself on map, restack and
+            // activation, and nothing proves every window manager sends
+            // those in time.
+            stacking: Stacking::BestEffort,
+            input_region: InputRegionSupport::Exact,
+            // `WM_HINTS` input = True, focused on click, focus handed back on
+            // close (docs/phase2/x11-settings.md).
+            sheet: SheetSupport::OnOverlayLayer,
+            // Mutter keeps managed windows inside the work area.
+            reserved_areas: ReservedAreas::MayBeAvoided,
+            // Window capture (XComposite) never contains the overlay; root
+            // capture masks our windows itself (`excludes_overlays` false).
+            capture_exclusion: CaptureExclusion::NotExcluded,
+            needs_compositing_manager: true,
+        }
+    }
+
+    fn check(&self, spec: &OverlaySurfaceSpec) -> Result<(), SurfaceError> {
+        spec.validate()
+    }
+}
+
+/// Win32 (Phase 3): not built. Its capabilities are the plan the S6 and S7
+/// prototypes measured; `check` refuses everything.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct Win32;
+
+impl SurfaceBackend for Win32 {
+    fn backend(&self) -> Backend {
+        Backend::Win32
+    }
+
+    fn capabilities(&self) -> Capabilities {
+        Capabilities {
+            available: false,
+            // WS_EX_TOPMOST, re-raised on foreground changes and checked
+            // with a z-order query; a topmost game started later covers it.
+            stacking: Stacking::BestEffort,
+            // One no-redirection input window per rectangle (S7).
+            input_region: InputRegionSupport::Exact,
+            sheet: SheetSupport::TopmostWindow,
+            // The window rect comes from rcMonitor, not the work area.
+            reserved_areas: ReservedAreas::Reachable,
+            // WDA_EXCLUDEFROMCAPTURE (Windows 10 2004 and later, with DWM).
+            capture_exclusion: CaptureExclusion::Excluded,
+            needs_compositing_manager: false,
+        }
+    }
+
+    fn check(&self, spec: &OverlaySurfaceSpec) -> Result<(), SurfaceError> {
+        spec.validate()?;
+        // What the built backend will refuse: no on-demand keyboard on an
+        // overlay surface while the game stays focused (S6).
+        if spec.kind == SurfaceKind::Overlay && spec.keyboard == KeyboardInteractivity::OnDemand {
+            return Err(SurfaceError::Unsupported {
+                backend: Backend::Win32,
+                field: "keyboard",
+            });
+        }
+        Err(SurfaceError::NotAvailable {
+            backend: Backend::Win32,
+            phase: "Phase 3",
+        })
+    }
+}
+
+/// AppKit (Phase 4): not built. Its capabilities are the plan the S6
+/// prototype measured; `check` refuses everything.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct AppKit;
+
+impl SurfaceBackend for AppKit {
+    fn backend(&self) -> Backend {
+        Backend::AppKit
+    }
+
+    fn capabilities(&self) -> Capabilities {
+        Capabilities {
+            available: false,
+            // NSPanel at .screenSaver level plus the full-screen-auxiliary
+            // collection behaviour joins the full-screen app's Space (S6).
+            stacking: Stacking::Guaranteed,
+            // One non-activating proxy panel per rectangle (S6).
+            input_region: InputRegionSupport::Exact,
+            // canBecomeKey on the same non-activating panel (S6).
+            sheet: SheetSupport::OnOverlayLayer,
+            reserved_areas: ReservedAreas::Reachable,
+            // sharingType = .none, and SCContentFilter excluding ourselves.
+            capture_exclusion: CaptureExclusion::Excluded,
+            needs_compositing_manager: false,
+        }
+    }
+
+    fn check(&self, spec: &OverlaySurfaceSpec) -> Result<(), SurfaceError> {
+        spec.validate()?;
+        // A non-activating panel never takes the keyboard by itself.
+        if spec.keyboard == KeyboardInteractivity::Exclusive {
+            return Err(SurfaceError::Unsupported {
+                backend: Backend::AppKit,
+                field: "keyboard",
+            });
+        }
+        Err(SurfaceError::NotAvailable {
+            backend: Backend::AppKit,
+            phase: "Phase 4",
+        })
+    }
+}
+
+/// The backend implementation for `backend`.
+pub fn for_backend(backend: Backend) -> &'static dyn SurfaceBackend {
+    match backend {
+        Backend::WaylandLayerShell => &LayerShell,
+        Backend::X11 => &X11,
+        Backend::Win32 => &Win32,
+        Backend::AppKit => &AppKit,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{InputRegion, OutputSelector, Side};
+    use iwr_core::Rect;
+
+    const ALL: [Backend; 4] = [
+        Backend::WaylandLayerShell,
+        Backend::X11,
+        Backend::Win32,
+        Backend::AppKit,
+    ];
+
+    fn specs() -> Vec<OverlaySurfaceSpec> {
+        let out = OutputSelector::Active;
+        vec![
+            OverlaySurfaceSpec::translator_overlay(out.clone()),
+            OverlaySurfaceSpec::picker(out.clone(), KeyboardInteractivity::None),
+            OverlaySurfaceSpec::picker(out.clone(), KeyboardInteractivity::Exclusive),
+            OverlaySurfaceSpec::settings_sheet(out, Side::Right, 420.0),
+        ]
+    }
+
+    #[test]
+    fn the_linux_backends_honour_every_surface_the_app_opens() {
+        for b in [Backend::WaylandLayerShell, Backend::X11] {
+            for s in specs() {
+                assert_eq!(for_backend(b).check(&s), Ok(()), "{b:?} {}", s.namespace);
+            }
+        }
+    }
+
+    #[test]
+    fn unbuilt_backends_refuse_everything_and_say_why() {
+        for b in [Backend::Win32, Backend::AppKit] {
+            let be = for_backend(b);
+            assert!(!be.capabilities().available);
+            let err = be
+                .check(&OverlaySurfaceSpec::translator_overlay(
+                    OutputSelector::Active,
+                ))
+                .unwrap_err();
+            assert!(matches!(err, SurfaceError::NotAvailable { .. }), "{err}");
+            assert!(err.to_string().contains("not built yet"), "{err}");
+        }
+    }
+
+    #[test]
+    fn unsupported_names_the_field() {
+        let mut s = OverlaySurfaceSpec::translator_overlay(OutputSelector::Active);
+        s.keyboard = KeyboardInteractivity::OnDemand;
+        assert_eq!(
+            Win32.check(&s),
+            Err(SurfaceError::Unsupported {
+                backend: Backend::Win32,
+                field: "keyboard"
+            })
+        );
+        // The same on-demand keyboard is fine on a sheet: a topmost window.
+        let sheet = OverlaySurfaceSpec::settings_sheet(OutputSelector::Active, Side::Left, 400.0);
+        assert!(matches!(
+            Win32.check(&sheet),
+            Err(SurfaceError::NotAvailable { .. })
+        ));
+        let p =
+            OverlaySurfaceSpec::picker(OutputSelector::Active, KeyboardInteractivity::Exclusive);
+        let err = AppKit.check(&p).unwrap_err();
+        assert_eq!(
+            err.to_string(),
+            "the appkit surface backend cannot honour `keyboard`"
+        );
+    }
+
+    #[test]
+    fn the_contract_comes_before_the_backend() {
+        let mut s = OverlaySurfaceSpec::translator_overlay(OutputSelector::Active);
+        s.input_region = InputRegion::Rects(vec![Rect::new(0.0, 0.0, 1.0, 1.0); 9]);
+        for b in ALL {
+            assert!(
+                matches!(
+                    for_backend(b).check(&s),
+                    Err(SurfaceError::Invalid {
+                        field: "input_region",
+                        ..
+                    })
+                ),
+                "{b:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn availability_matches_the_backend_list() {
+        for b in ALL {
+            assert_eq!(for_backend(b).capabilities().available, b.implemented());
+            assert_eq!(for_backend(b).backend(), b);
+        }
+    }
+
+    #[test]
+    fn the_self_ocr_guard_trusts_only_excluded() {
+        let mut s = OverlaySurfaceSpec::translator_overlay(OutputSelector::Active);
+        for b in [Backend::WaylandLayerShell, Backend::X11] {
+            let e = for_backend(b).capture_exclusion(&s);
+            assert_eq!(e, CaptureExclusion::NotExcluded);
+            // An output capture contains the overlay; a window capture not.
+            assert!(overlay_in_capture(false, e));
+            assert!(!overlay_in_capture(true, e));
+        }
+        assert!(!overlay_in_capture(false, Win32.capture_exclusion(&s)));
+        assert!(overlay_in_capture(false, CaptureExclusion::BlackedOut));
+        s.exclude_from_capture = false;
+        assert_eq!(Win32.capture_exclusion(&s), CaptureExclusion::NotExcluded);
+    }
+
+    #[test]
+    fn only_win32_realises_the_sheet_as_a_window() {
+        for b in ALL {
+            let want = if b == Backend::Win32 {
+                SheetSupport::TopmostWindow
+            } else {
+                SheetSupport::OnOverlayLayer
+            };
+            assert_eq!(for_backend(b).capabilities().sheet, want, "{b:?}");
+        }
+    }
+}

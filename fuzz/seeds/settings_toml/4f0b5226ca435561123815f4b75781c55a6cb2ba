@@ -1,0 +1,10 @@
+version = 2
+target_langu = 46.0
+background_opacity = 0.55
+background = "blurrEd"
+font = "Noto Sans CJK JP"
+_original = "below"
+
+[hotkeys]
+gle-asrasettle_ms = 150
+reduce_motion = true

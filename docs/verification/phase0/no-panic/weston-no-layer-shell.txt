@@ -1,0 +1,21 @@
+## wayland-info: layer-shell global present?
+no (expected on Weston)
+
+## iwannaread probe
+{
+  "backend": null,
+  "wayland_display": "wayland-weston",
+  "x11_display": null,
+  "layer_shell_version": null,
+  "reason": "Wayland compositor has no layer-shell and no XWayland DISPLAY is set"
+}
+exit=1
+
+## iwannaread overlay (normal detection)
+no implemented overlay backend here: Wayland compositor has no layer-shell and no XWayland DISPLAY is set (detected None)
+exit=3
+
+## iwannaread overlay with IWR_FORCE_LAYER_SHELL=1 (iced_layershell meets the missing global)
+[2m2026-10-08T23:54:32.843972Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/tmp/claude-1000/iwr-rt109/iwannaread.sock
+overlay failed: the application window could not be created
+exit=1

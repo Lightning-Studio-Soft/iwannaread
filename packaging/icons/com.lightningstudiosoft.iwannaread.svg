@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- The tray icon's design (crates/bus/src/tray.rs `icon`): a rounded blue
+       tile with three white "text lines". -->
+  <rect width="128" height="128" rx="28.16" fill="#2563eb"/>
+  <g fill="#ffffff">
+    <rect x="28.16" y="38.4" width="71.68" height="11.52" rx="2"/>
+    <rect x="28.16" y="60.16" width="71.68" height="11.52" rx="2"/>
+    <rect x="28.16" y="81.92" width="46.08" height="11.52" rx="2"/>
+  </g>
+</svg>

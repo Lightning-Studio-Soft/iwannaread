@@ -1,0 +1,4 @@
+method return time=1791548781.912152 sender=:1.2 -> destination=:1.8 serial=58 reply_serial=2
+   variant       array [
+         string "org.kde.StatusNotifierItem-3559642-1/StatusNotifierItem"
+      ]

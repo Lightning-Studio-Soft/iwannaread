@@ -1,0 +1,19 @@
+{
+  "model": "Hy-MT3-1.8B-Q4_K_M",
+  "on_processor": true,
+  "phase": "ready",
+  "pid": 3203,
+  "reason": null,
+  "retry_helps": null,
+  "speed": {
+    "cold_ms": 15059,
+    "first_text_p50_ms": 430,
+    "line_p50_ms": 1427,
+    "line_p95_ms": 3013,
+    "loadavg": "5.32 1.40 0.47 12/418 4065",
+    "slow": false,
+    "summary": "A line takes 1.4 s on this PC (the first text in 0.4 s)."
+  },
+  "url": "http://127.0.0.1:37659/v1",
+  "way": "managed"
+}

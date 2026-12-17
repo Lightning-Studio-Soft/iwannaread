@@ -1,0 +1,19 @@
+{
+    "json-output-version": 2,
+    "supported-data": {
+        "title": true,
+        "app-id": true,
+        "identifier": true,
+        "fullscreen": false,
+        "activated": false,
+        "minimized": false,
+        "maximized": false
+    },
+    "toplevels": [
+        {
+            "identifier": "480f38a0e2028af2266bcf157f870429",
+            "title": "iwr-portal-game",
+            "app-id": "foot"
+        }
+    ]
+}

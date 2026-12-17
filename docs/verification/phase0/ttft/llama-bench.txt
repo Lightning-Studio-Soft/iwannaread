@@ -1,0 +1,15 @@
+# 2026-10-08T18:39:08-04:00 load: 9.56 20.83 25.78
+# nix shell github:NixOS/nixpkgs/e7439b6b14ad3cc35d05608ebca9bce01a25f5f8#llama-cpp-vulkan -c llama-bench -m <Sugoi-14B-Ultra-Q4_K_M.gguf> -ngl 999 -fa 1 -p 512,64,32 -n 32 -r 3
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon 8060S Graphics (RADV STRIX_HALO) (radv) | uma: 1 | fp16: dot2 | bf16: 0 | fp4: 0 | warp size: 64 | shared memory: 65536 | int dot: 1 | matrix cores: KHR_coopmat
+load_backend: loaded Vulkan backend from /nix/store/v2jp1z7f11hawmjym41knmrqm09gfdrz-llama-cpp-0.6.0/bin/libggml-vulkan.so
+load_backend: loaded CPU backend from /nix/store/v2jp1z7f11hawmjym41knmrqm09gfdrz-llama-cpp-0.6.0/bin/libggml-cpu-zen4.so
+| model                          |       size |     params | backend    | ngl |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --: | --------------: | -------------------: |
+| qwen2 14B Q4_K - Medium        |   8.37 GiB |    14.77 B | Vulkan     | 999 |   1 |           pp512 |        677.08 ± 7.63 |
+| qwen2 14B Q4_K - Medium        |   8.37 GiB |    14.77 B | Vulkan     | 999 |   1 |            pp64 |        471.73 ± 3.84 |
+| qwen2 14B Q4_K - Medium        |   8.37 GiB |    14.77 B | Vulkan     | 999 |   1 |            pp32 |        256.23 ± 1.08 |
+| qwen2 14B Q4_K - Medium        |   8.37 GiB |    14.77 B | Vulkan     | 999 |   1 |            tg32 |         23.69 ± 0.19 |
+
+build: d812350 (11429)
+# end 2026-10-08T18:39:20-04:00 load: 8.70 20.27 25.54

@@ -1,0 +1,14 @@
+2026-12-02T21:46:13.974602Z  INFO iced_layershell::x11: x11 backend compositing=true visual="0x40" scale=1.0 wm="Openbox" outputs=[Output { name: "screen", px: Rect { x: 0.0, y: 0.0, width: 1280.0, height: 800.0 }, primary: false }] override_redirect=true
+2026-12-02T21:46:13.980208Z  INFO iwannaread::shell: hotkeys provider="x11-xgrabkey" reason=X11 session, no GlobalShortcuts portal (hotkey provider unavailable: no org.freedesktop.portal.Desktop: The name org.freedesktop.portal.Desktop was not provided by any .service files; bind `iwannaread ctl <verb>` in the compositor instead)
+2026-12-02T21:46:13.981860Z  INFO iwannaread::shell: hotkey id=snapshot how=Alt+Shift+S
+2026-12-02T21:46:13.981933Z  INFO iwannaread::shell: hotkey id=toggle-arrange how=Alt+Shift+A
+2026-12-02T21:46:14.110494Z  INFO iced_wgpu::window::compositor: Available alpha modes: [
+2026-12-02T21:46:14.110559Z  INFO iced_wgpu::window::compositor: Selected format: Bgra8Unorm with alpha mode: PreMultiplied
+2026-12-02T21:46:14.280973Z  INFO iced_layershell::x11: x11 window opened xid="0x1000001" namespace="iwannaread-overlay" x=0 y=0 width=1280 height=800 override_redirect=true takes_keys=false
+2026-12-02T21:46:14.954576Z  INFO iced_layershell::x11: x11 input region xid="0x1000001" rects=1 remap=false
+2026-12-02T21:46:15.075673Z  INFO iced_layershell::x11: x11 input region xid="0x1000001" rects=1 remap=false
+2026-12-02T21:46:15.091091Z  INFO iced_layershell::x11: x11 input region xid="0x1000001" rects=1 remap=false
+2026-12-02T21:46:18.358561Z  INFO iced_layershell::x11: x11 input region xid="0x1000001" rects=1 remap=false
+2026-12-02T21:46:20.351789Z  INFO iced_layershell::x11: x11 input region xid="0x1000001" rects=1 remap=false
+2026-12-02T21:46:20.515151Z  INFO iced_layershell::x11: x11 input region xid="0x1000001" rects=1 remap=false
+2026-12-02T21:46:38.165996Z  INFO iced_layershell::x11: x11 window closed xid="0x1000001"

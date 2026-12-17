@@ -1,0 +1,8 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc a39685ea7e89af52b69371327381b0b6eef7682e953811e200c62b1fb2be85e9 # shrinks to steps = [Same(0), Same(75)]
+cc 3279aa1cea9e25037b44e3afd26f90dfe8ce2cb69f5002f38140a5ed166702f6 # shrinks to lines = [OcrLine { text: "", confidence: 1.0, bbox: Rect { x: 0.0, y: 37.0, width: 4.0, height: 54.0 }, vertical: false }, OcrLine { text: "", confidence: 1.0, bbox: Rect { x: 1.0, y: 41.0, width: 4.0, height: 45.0 }, vertical: false }, OcrLine { text: "", confidence: 1.0, bbox: Rect { x: 2.0, y: 17.0, width: 4.0, height: 36.0 }, vertical: false }, OcrLine { text: "", confidence: 1.0, bbox: Rect { x: 3.0, y: 4.0, width: 22.0, height: 4.0 }, vertical: false }, OcrLine { text: "", confidence: 1.0, bbox: Rect { x: 4.0, y: 46.0, width: 4.0, height: 35.0 }, vertical: false }, OcrLine { text: "", confidence: 1.0, bbox: Rect { x: 5.0, y: 28.0, width: 107.0, height: 71.0 }, vertical: false }, OcrLine { text: "", confidence: 1.0, bbox: Rect { x: 6.0, y: 0.0, width: 35.0, height: 4.0 }, vertical: false }, OcrLine { text: "", confidence: 1.0, bbox: Rect { x: 7.0, y: 1.0, width: 11.0, height: 4.0 }, vertical: false }], seed = 10910548564029885463

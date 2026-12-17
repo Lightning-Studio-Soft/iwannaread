@@ -1,0 +1,25 @@
+warning: Git tree '/home/user/dev/iwannaread-wt/setup-presets' is dirty
+X11 session :301 up (wm openbox, 1280x800, Xft.dpi 96); source /home/user/dev/iwannaread-wt/setup-presets/.cache/sessions/e2e-first-run-x11-301/env
+game at 81,68 1120x700
+PASS game_window_found
+on screen: {"text":"夕暮れの港町に、汽笛が長く響いた。","en":"A ship's horn echoed long over the harbor town at dusk.","speaker":null}
+setup open after 0.6 s
+PASS setup_opens_on_first_run
+PASS preset_step_second
+PASS permission_preview_on_the_pc_path
+PASS nothing_captured_during_the_sheet
+PASS window_click_step_after_start
+PASS nothing_captured_before_the_click
+true
+PASS capture_started_on_the_clicked_window
+true
+PASS area_step_opens_with_a_suggested_box
+PASS suggested_box_kept_as_the_area
+PASS display_is_the_presets
+PASS setup_steps_over
+first translation after 46.1 s (sheet done at 36.2 s): {"text":"A whistle sounded long in the harbor town at dusk.","translator":"opus-mt","raw":"A whistle sounded long in the harbor town at dusk."}
+PASS first_translation_under_60_s
+true
+PASS translated_with_the_built_in_engine
+PASS saved_preset
+results: /home/user/dev/iwannaread-wt/setup-presets/.cache/e2e/first-run/x11-visual-novel-results.json (fail=0)

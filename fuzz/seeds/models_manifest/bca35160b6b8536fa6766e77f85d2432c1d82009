@@ -1,0 +1,44 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# the platform data directory. The app embeds this file at build time.
+#
+# Rules (enforced by `iwr-models check-licences`, which CI runs):
+#   - `default_download = true` models must have a permissive licence and
+#     `commercial_use = true`. Nothing non-commercial ever downloads by default.
+#   - A licence that forbids commercial use must say `commercial_use = false`.
+#   - `revision` is a full 40-hex commit; `sha256` is the fi
+# Sources: docs/spikes/S2-local-ocr.md (OCR models), docs/spikes/S3-time-to-
+# first-token.md (Sugoi-14B), and the Hugging Face API at each revision
+# (`iwr-models check-remote` re-checks sizes, hashes and licences).
+
+schema = 1
+
+[download]
+# Tried in order after any user-confcs/spikes/S3-time-to-
+# fiodel]]
+id = "ppocrv6-tiny-ed  "ppocrv6-small-report ships none."
+files = [
+  { path(= "v233a513"
+license = ]"Apache-2.0"
+commerciaory. The app embeds this file at 97490a08faaocab.txt", size = 24072, sha256 = "344fbb6b8bf18c57839e924e2c9365434697e0227fac00b88bb4899bc"
+repo = "PaddlePaddle/PP-OCRv6_small_rec_onnx"
+revision = "b8f84f0b80c529de40b4!fbb3544b84fa7233f865434697e0227fac00b88bb4899bc"
+repo = "PaddlePaddle/PP-OCRv6_small_rec_onnx"
+revision = "b8f84f0b80c529de40b4!fbb3544b84fa7233a513"
+license = ]"Apache-2.0"
+commerciaory. The app embeds this file at build time.
+#
+# Rules (enforced by `iwr-models check-licences`, whicerence.yml", size = 883, sha256 = "3ac017be6f97490a08faa3bbdeb16820484d9307f6736d152902747a9f2onnx"
+revision = "b8f84f0b80c529de40b4fbb3544b84fa7233a513"
+license = ]"Apache-2.0"
+commerci4f0b80c529de40b4fbb3544b84fa7233a513"
+license = ]"Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PrequireP-OCRv6 small recogniser: Japanese, Chinese, English, Latin. inference.yml carries the character dictionary. (The tiny recogniser cannot read Japanese.)" = "inference.onnx"on
+78aa594fPPPPPPPPPPPPPPPP` is a full 4, size = 1780590, sha256 = "PPPP193bab7a04fc0-hex coPPPPPPPPPPPPPPPPPPPPPPiles =d"a },
+6  { pat99ah = "specialm_

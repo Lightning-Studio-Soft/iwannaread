@@ -1,0 +1,106 @@
+xdp-kde: Desktop portal registered successfully
+xdp-kde-inhibit: Error getting initial screen lock state:  "The name org.freedesktop.ScreenSaver was not provided by any .service files"
+qt.qpa.services: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.ServiceUnknown", "The name org.freedesktop.portal.Desktop was not provided by any .service files")
+xdp-kde-wayland-integration: Registry initialized
+qt.qpa.services: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.freedesktop.impl.portal.desktop.kde'")
+=== run1 2026-10-08T20:56:57-04:00 ===
+xdp-kde-screencast: CreateSession called with parameters:
+xdp-kde-screencast:     handle:  "/org/freedesktop/portal/desktop/request/1_31/ashpd_wiMp6alIbD"
+xdp-kde-screencast:     session_handle:  "/org/freedesktop/portal/desktop/session/1_31/ashpd_EWozScWzU2"
+xdp-kde-screencast:     app_id:  "io.github.iwannaread.PortalWindow"
+xdp-kde-screencast:     options:  QMap()
+kf.statusnotifieritem: KDE platform plugin is loaded but SNI unavailable
+xdp-kde-screencast: SelectSource called with parameters:
+xdp-kde-screencast:     handle:  "/org/freedesktop/portal/desktop/request/1_31/ashpd_lHrurDJS8Y"
+xdp-kde-screencast:     session_handle:  "/org/freedesktop/portal/desktop/session/1_31/ashpd_EWozScWzU2"
+xdp-kde-screencast:     app_id:  "io.github.iwannaread.PortalWindow"
+xdp-kde-screencast:     options:  QMap(("cursor_mode", QVariant(uint, 1))("multiple", QVariant(bool, false))("persist_mode", QVariant(uint, 2))("types", QVariant(uint, 2)))
+xdp-kde-screencast: Start called with parameters:
+xdp-kde-screencast:     handle:  "/org/freedesktop/portal/desktop/request/1_31/ashpd_JuAVFkRJAB"
+xdp-kde-screencast:     session_handle:  "/org/freedesktop/portal/desktop/session/1_31/ashpd_EWozScWzU2"
+xdp-kde-screencast:     app_id:  "io.github.iwannaread.PortalWindow"
+xdp-kde-screencast:     parent_window:  ""
+xdp-kde-screencast:     options:  QMap()
+qt.core.qabstractitemmodel.checkindex: Index QModelIndex(-1,-1,0x0,QObject(0x0)) is not valid (expected valid)
+xdp-kde-settings: ReadAll called with parameters:
+xdp-kde-settings:     groups:  QList("org.kde.TabletMode")
+xdp-kde-screencast: Screencast started successfully
+xdp-kde-notificationinhibition: Failed to inhibit:  "The name org.freedesktop.Notifications was not provided by any .service files"
+xdp-kde-background: GetAppState called: no parameters
+xdp-kde-background: GetAppState called: no parameters
+xdp-kde-background: GetAppState called: no parameters
+xdp-kde: Desktop portal registered successfully
+xdp-kde-inhibit: Error getting initial screen lock state:  "The name org.freedesktop.ScreenSaver was not provided by any .service files"
+qt.qpa.services: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.ServiceUnknown", "The name org.freedesktop.portal.Desktop was not provided by any .service files")
+xdp-kde-wayland-integration: Registry initialized
+qt.qpa.services: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.freedesktop.impl.portal.desktop.kde'")
+=== run2-portals 2026-10-08T20:57:17-04:00 ===
+xdp-kde-screencast: CreateSession called with parameters:
+xdp-kde-screencast:     handle:  "/org/freedesktop/portal/desktop/request/1_71/ashpd_h7Z9QuIGRn"
+xdp-kde-screencast:     session_handle:  "/org/freedesktop/portal/desktop/session/1_71/ashpd_Shwy2UZNkh"
+xdp-kde-screencast:     app_id:  "io.github.iwannaread.PortalWindow"
+xdp-kde-screencast:     options:  QMap()
+kf.statusnotifieritem: KDE platform plugin is loaded but SNI unavailable
+xdp-kde-screencast: SelectSource called with parameters:
+xdp-kde-screencast:     handle:  "/org/freedesktop/portal/desktop/request/1_71/ashpd_d2zDDDhNhD"
+xdp-kde-screencast:     session_handle:  "/org/freedesktop/portal/desktop/session/1_71/ashpd_Shwy2UZNkh"
+xdp-kde-screencast:     app_id:  "io.github.iwannaread.PortalWindow"
+xdp-kde-screencast:     options:  QMap(("cursor_mode", QVariant(uint, 1))("multiple", QVariant(bool, false))("persist_mode", QVariant(uint, 2))("restore_data", QVariant(QDBusArgument, ))("types", QVariant(uint, 2)))
+xdp-kde-screencast: Start called with parameters:
+xdp-kde-screencast:     handle:  "/org/freedesktop/portal/desktop/request/1_71/ashpd_NbBZfrV9Yt"
+xdp-kde-screencast:     session_handle:  "/org/freedesktop/portal/desktop/session/1_71/ashpd_Shwy2UZNkh"
+xdp-kde-screencast:     app_id:  "io.github.iwannaread.PortalWindow"
+xdp-kde-screencast:     parent_window:  ""
+xdp-kde-screencast:     options:  QMap()
+xdp-kde-screencast: Screencast started successfully
+xdp-kde-notificationinhibition: Failed to inhibit:  "The name org.freedesktop.Notifications was not provided by any .service files"
+xdp-kde: Desktop portal registered successfully
+xdp-kde-inhibit: Error getting initial screen lock state:  "The name org.freedesktop.ScreenSaver was not provided by any .service files"
+qt.qpa.services: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.ServiceUnknown", "The name org.freedesktop.portal.Desktop was not provided by any .service files")
+xdp-kde-wayland-integration: Registry initialized
+qt.qpa.services: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.freedesktop.impl.portal.desktop.kde'")
+=== run2-relaunch 2026-10-08T20:57:37-04:00 ===
+xdp-kde-screencast: CreateSession called with parameters:
+xdp-kde-screencast:     handle:  "/org/freedesktop/portal/desktop/request/1_111/ashpd_CJEEXgfshR"
+xdp-kde-screencast:     session_handle:  "/org/freedesktop/portal/desktop/session/1_111/ashpd_BgBcxOEECt"
+xdp-kde-screencast:     app_id:  "io.github.iwannaread.PortalWindow"
+xdp-kde-screencast:     options:  QMap()
+kf.statusnotifieritem: KDE platform plugin is loaded but SNI unavailable
+xdp-kde-screencast: SelectSource called with parameters:
+xdp-kde-screencast:     handle:  "/org/freedesktop/portal/desktop/request/1_111/ashpd_8WHWxKnBtT"
+xdp-kde-screencast:     session_handle:  "/org/freedesktop/portal/desktop/session/1_111/ashpd_BgBcxOEECt"
+xdp-kde-screencast:     app_id:  "io.github.iwannaread.PortalWindow"
+xdp-kde-screencast:     options:  QMap(("cursor_mode", QVariant(uint, 1))("multiple", QVariant(bool, false))("persist_mode", QVariant(uint, 2))("restore_data", QVariant(QDBusArgument, ))("types", QVariant(uint, 2)))
+xdp-kde-screencast: Start called with parameters:
+xdp-kde-screencast:     handle:  "/org/freedesktop/portal/desktop/request/1_111/ashpd_AHxM02vNpt"
+xdp-kde-screencast:     session_handle:  "/org/freedesktop/portal/desktop/session/1_111/ashpd_BgBcxOEECt"
+xdp-kde-screencast:     app_id:  "io.github.iwannaread.PortalWindow"
+xdp-kde-screencast:     parent_window:  ""
+xdp-kde-screencast:     options:  QMap()
+xdp-kde-screencast: Screencast started successfully
+xdp-kde-notificationinhibition: Failed to inhibit:  "The name org.freedesktop.Notifications was not provided by any .service files"
+xdp-kde: Desktop portal registered successfully
+xdp-kde-inhibit: Error getting initial screen lock state:  "The name org.freedesktop.ScreenSaver was not provided by any .service files"
+xdp-kde-wayland-integration: Registry initialized
+qt.qpa.services: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.ServiceUnknown", "The name org.freedesktop.portal.Desktop was not provided by any .service files")
+qt.qpa.services: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.freedesktop.impl.portal.desktop.kde'")
+=== run2-full 2026-10-08T20:57:59-04:00 ===
+xdp-kde-screencast: CreateSession called with parameters:
+xdp-kde-screencast:     handle:  "/org/freedesktop/portal/desktop/request/1_31/ashpd_ecMwoSptSP"
+xdp-kde-screencast:     session_handle:  "/org/freedesktop/portal/desktop/session/1_31/ashpd_Y5QUOh84W8"
+xdp-kde-screencast:     app_id:  "io.github.iwannaread.PortalWindow"
+xdp-kde-screencast:     options:  QMap()
+kf.statusnotifieritem: KDE platform plugin is loaded but SNI unavailable
+xdp-kde-screencast: SelectSource called with parameters:
+xdp-kde-screencast:     handle:  "/org/freedesktop/portal/desktop/request/1_31/ashpd_qgWcslhfoM"
+xdp-kde-screencast:     session_handle:  "/org/freedesktop/portal/desktop/session/1_31/ashpd_Y5QUOh84W8"
+xdp-kde-screencast:     app_id:  "io.github.iwannaread.PortalWindow"
+xdp-kde-screencast:     options:  QMap(("cursor_mode", QVariant(uint, 1))("multiple", QVariant(bool, false))("persist_mode", QVariant(uint, 2))("restore_data", QVariant(QDBusArgument, ))("types", QVariant(uint, 2)))
+xdp-kde-screencast: Start called with parameters:
+xdp-kde-screencast:     handle:  "/org/freedesktop/portal/desktop/request/1_31/ashpd_h7P6F1jirL"
+xdp-kde-screencast:     session_handle:  "/org/freedesktop/portal/desktop/session/1_31/ashpd_Y5QUOh84W8"
+xdp-kde-screencast:     app_id:  "io.github.iwannaread.PortalWindow"
+xdp-kde-screencast:     parent_window:  ""
+xdp-kde-screencast:     options:  QMap()
+xdp-kde-screencast: Screencast started successfully
+xdp-kde-notificationinhibition: Failed to inhibit:  "The name org.freedesktop.Notifications was not provided by any .service files"

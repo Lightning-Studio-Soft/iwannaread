@@ -1,0 +1,57 @@
+{
+  "run": "lm-local-rikai-jp-eng-1.4b-product",
+  "model": "rikai-jp-eng-1.4b",
+  "lines": 300,
+  "errors": 0,
+  "error_examples": [],
+  "speaker_echo_raw": 46,
+  "speaker_echo_left": 0,
+  "wrapping_quotes_raw": 0,
+  "multi_line": 0,
+  "meta_commentary": 4,
+  "japanese_left": 109,
+  "empty": 0,
+  "too_long": 8,
+  "examples": {
+    "speaker_echo_raw": [
+      "s01-02",
+      "s01-03",
+      "s02-01",
+      "s03-02",
+      "s03-04",
+      "s03-08",
+      "s03-11",
+      "s03-13"
+    ],
+    "speaker_echo_left": [],
+    "wrapping_quotes_raw": [],
+    "multi_line": [],
+    "meta_commentary": [
+      "s01-08",
+      "s01-13",
+      "s18-07",
+      "s18-13"
+    ],
+    "japanese_left": [
+      "s01-12",
+      "s01-14",
+      "s02-04",
+      "s02-05",
+      "s02-06",
+      "s02-07",
+      "s02-08",
+      "s02-09"
+    ],
+    "empty": [],
+    "too_long": [
+      "s01-08",
+      "s01-13",
+      "s02-11",
+      "s07-15",
+      "s18-07",
+      "s18-08",
+      "s19-07",
+      "s20-13"
+    ]
+  }
+}

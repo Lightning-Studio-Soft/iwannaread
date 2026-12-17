@@ -1,0 +1,1 @@
+{"id":"chatcmpl-369","object":"chat.completion","created":1796495664,"model":"gemma4:e4b-it-qat","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"Good morning, the weather is nice today."},"finish_reason":"stop"}],"usage":{"prompt_tokens":34,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens":10,"total_tokens":44}}

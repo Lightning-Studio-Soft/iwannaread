@@ -1,0 +1,13 @@
+openbox start 16:47:42 load=[39.95 48.73 72.33 31/12912 1136328]
+openbox exit=0 pass=29 fail=0 end 16:48:12 load=[37.52 47.31 71.11 36/12919 1137581]
+openbox-run start 16:48:12 load=[37.52 47.31 71.11 30/12919 1137583]
+openbox-run exit=0 pass=6 fail=0 end 16:49:26 load=[54.28 49.61 70.02 38/13058 1139111]
+gnome-foot start 16:49:26 load=[54.28 49.61 70.02 37/13058 1139113]
+gnome-foot exit=0 pass=47 fail=0 end 16:50:04 load=[46.79 48.28 68.82 29/13052 1142620]
+gnome-stimulus start 16:50:04 load=[46.79 48.28 68.82 34/13052 1142622]
+gnome-stimulus exit=0 pass=47 fail=0 end 16:50:42 load=[40.45 46.57 67.38 26/12879 1145505]
+shell start 16:50:42 load=[40.45 46.57 67.38 28/12879 1145507]
+shell exit=0 pass=29 fail=0 end 16:51:20 load=[34.63 44.37 65.77 26/12855 1146355]
+area-sway start 16:51:20 load=[34.63 44.37 65.77 13/12856 1146357]
+area-sway exit=0 pass=55 fail=0 end 16:52:11 load=[25.36 40.44 63.31 29/12835 1149169]
+ALLDONE

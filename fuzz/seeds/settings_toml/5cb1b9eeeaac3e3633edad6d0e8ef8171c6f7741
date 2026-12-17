@@ -1,0 +1,15 @@
+version = 1
+target_language = "en"
+mode = "in-plac;e"
+text = 46.0
+backpacity = 0.55
+background = "blurred"
+fge = "Alt+Shift+A"
+
+[engine]
+kind = "local"
+modt_size = 46.0
+background_opacity = 0.55
+preset = "visual-novel"
+settle_ms = 150
+reduce_motion = true

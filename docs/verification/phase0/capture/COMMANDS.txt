@@ -1,0 +1,19 @@
+Capture without dialogs: evidence in this directory (2026-10-08)
+Report: docs/spikes/capture-without-dialogs.md
+
+Part 1, ext-image-copy-capture of one toplevel (no portal):
+  nix develop -c bash -c 'cargo build --release --manifest-path spikes/geometry/Cargo.toml &&
+    cargo build --release --manifest-path spikes/capture/Cargo.toml'
+  nix develop -c spikes/capture/scripts/run-toplevel.sh cosmic 124
+  nix develop -c spikes/capture/scripts/run-toplevel.sh sway 125
+  nix develop -c spikes/capture/scripts/run-toplevel.sh niri 126
+  nix develop -c spikes/capture/scripts/run-toplevel.sh kwin 127
+Files: globals-<comp>.txt (capture-related globals), toplevel-<comp>-frame0.png (window
+capture, overlay must be absent), output-<comp>-frame0.png (output capture, overlay present),
+toplevel-<comp>-frames-{30hz,unthrottled}.jsonl (per-frame damage, timing, magenta count,
+true changed-pixel box), *-summary-*.json, toplevel-<comp>-result.json (assertions),
+output-<comp>-frames.jsonl (output frame transform).
+
+Part 2, portal ScreenCast persistence (headless sway, xdg-desktop-portal-wlr):
+  nix develop -c spikes/capture/portal/scripts/run.sh docs/verification/phase0/capture/portal
+See portal/README.txt.

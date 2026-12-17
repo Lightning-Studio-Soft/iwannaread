@@ -1,0 +1,43 @@
+{
+  "kind": "rate-limit",
+  "pass": true,
+  "loadavg": "11.36 9.96 8.81",
+  "checks": [
+    {
+      "check": "wait_notice_says_the_server_is_busy",
+      "pass": true
+    },
+    {
+      "check": "wait_notice_counts_the_seconds",
+      "pass": true
+    },
+    {
+      "check": "wait_download_finished",
+      "pass": true
+    },
+    {
+      "check": "wait_honoured_retry_after",
+      "pass": true
+    },
+    {
+      "check": "wait_gap_at_least_15_s",
+      "pass": true
+    },
+    {
+      "check": "wait_models_verify",
+      "pass": true
+    },
+    {
+      "check": "giveup_notice_says_try_later",
+      "pass": true
+    },
+    {
+      "check": "giveup_download_exit_75",
+      "pass": true
+    },
+    {
+      "check": "giveup_server_asked_once",
+      "pass": true
+    }
+  ]
+}

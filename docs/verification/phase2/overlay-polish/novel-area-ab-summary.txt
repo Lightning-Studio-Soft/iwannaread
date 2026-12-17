@@ -1,0 +1,14 @@
+# minigames.sh novel-area 305, alternating base 64b29a47 (worktree op-base) and lane 2854f5aa, debug builds, nested sway. load0/load1: /proc/loadavg before/after. Ticks: CPU of the app's main (overlay) thread, capture thread, and the game, 1/100 s.
+base1 exit 1 load0 28.08 33.40 40.25 24/11954 3364482 load1 42.93 36.22 40.76 41/12262 3397741 1 partial | ticks 
+lane1 exit 0 load0 42.93 36.22 40.76 38/12263 3397745 load1 41.65 37.10 40.67 40/12283 3416080 0 partial | ticks iwannaread=150 iwr-capture=991 iwr-novel=819 
+lane2 exit 1 load0 41.65 37.10 40.67 42/12283 3416083 load1 64.47 44.41 42.92 32/12475 3446797 3 partial | ticks iwannaread=117 iwr-capture=768 iwr-novel=604 
+base2 exit 1 load0 64.47 44.41 42.92 34/12475 3446800 load1 68.90 51.42 45.55 5/12297 3451024 0 partial | ticks iwannaread=84 iwr-capture=897 iwr-novel=366 
+base3 exit 0 load0 68.90 51.42 45.55 10/12297 3451027 load1 46.57 48.23 44.82 37/12296 3458576 0 partial | ticks iwannaread=75 iwr-capture=757 iwr-novel=547 
+lane3 exit 0 load0 46.57 48.23 44.82 38/12296 3458579 load1 41.76 46.44 44.41 38/12155 3464601 0 partial | ticks iwannaread=150 iwr-capture=998 iwr-novel=805 
+lane4 exit 1 load0 41.76 46.44 44.41 32/12156 3464604 load1 45.54 46.52 44.57 35/12218 3468845 1 partial | ticks iwannaread=136 iwr-capture=974 iwr-novel=726 
+base4 exit 0 load0 45.54 46.52 44.57 35/12220 3468849 load1 42.11 45.30 44.27 38/12249 3472558 0 partial | ticks iwannaread=98 iwr-capture=954 iwr-novel=724 
+base5 exit 0 load0 42.11 45.30 44.27 38/12229 3472561 load1 37.72 43.49 43.71 41/12164 3477679 0 partial | ticks iwannaread=104 iwr-capture=989 iwr-novel=771 
+lane5 exit 0 load0 37.72 43.49 43.71 37/12164 3477682 load1 40.20 43.21 43.61 36/12171 3482474 0 partial | ticks iwannaread=137 iwr-capture=992 iwr-novel=745 
+lane6 exit 0 load0 40.20 43.21 43.61 31/12172 3482477 load1 42.16 43.25 43.60 33/12174 3486252 0 partial | ticks iwannaread=138 iwr-capture=991 iwr-novel=746 
+base6 exit 1 load0 42.16 43.25 43.60 30/12174 3486255 load1 44.19 43.61 43.70 33/12209 3490317 2 partial | ticks iwannaread=99 iwr-capture=984 iwr-novel=741 
+base1 ran with a sampler that forked readlink for every process every 200 ms (heavy extra load); base2 failed before reading (area_set_in_place: the harness's area never reached the app).

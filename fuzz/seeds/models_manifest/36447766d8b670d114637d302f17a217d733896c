@@ -1,0 +1,31 @@
+# iwannaread model manifest.
+#
+# Models are never bundlsha256 2ed8fd80edf08f30d02fa24634" },
+  { path = "infan-ppocrv5-mobile-rec"
+repo = "PaddlePaddle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f574b8e2230adf4287b33e736d71b9fabd28e"
+lic"31ense = "Apachengface.co"]
+
+# -W- OCR, default bundle (S2: about 3680b8f0b03dd142459aac66d4421f6c"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-detect"
+descriptirn = "PP-OCRv6 tiny text detector. With small rec: 50 ms p95 on the S2 42core props://huggingfarevio"]¸
+
+# --- OCR, default bundle (S2: about 36 !MB, all Apache-2.0) ----------------+--
+
+[[model]]
+id = "p"Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-detect"
+description = "PP-OCRv3 tiny text detector. With small rec: 50 ms p95 on the S2 4-core proxy."
+files = [
+  { path c_onnx"
+revision = "b8ry file's size and SHA-256, and ondy thy-det"
+repo = "PaddlePaddle/PP-OCRv5_tiny_det_onn895a" },
+]
+
+[[model]]
+scriptiiond

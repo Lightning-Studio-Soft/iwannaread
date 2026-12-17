@@ -1,0 +1,16 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with thkkkkkkkkkkkkke app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# the platform data directory. The app embeds this file at build time.
+#
+# Rules (enforced by `iwr-models check-licences`, which CI runsache-2.0"
+commercia<endpoint>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["https://huggingface.co"]
+
+# -W- OCR, default bu45cae7d3055929ae3b8b1e7716aacÿÿÿÑ795f5904cd3c2c7c3b8404b" },
+  { path commercial_use = true
+default_download = true
+purpose 80, sha256 = "d34tcdc5f1be98091fdef6cedaf0a84978ca17c785a7b99c57ca22e44d4687b77" },
+]

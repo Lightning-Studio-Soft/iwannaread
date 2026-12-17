@@ -1,0 +1,22 @@
+# s7-win32-iced presentmon 2026-12-02T22:06:31-05:00
+commit 2dd7435d+dirty
+free memory: Available Physical Memory: 24,035 MB
+presentmon PresentMon-2.6.0-x64.exe sha256 b2a706bc6ad475749e3b7e3409263aa1e6906d45bdcf993f6dbc0f660188f1af (pinned) at tools\presentmon
+built --manifest-path spikes/win32-overlay/Cargo.toml:     Finished `dev` profile [unoptimized] target(s) in 0.31s
+built --manifest-path spikes/s7-win32-iced/Cargo.toml:     Finished `dev` profile [unoptimized] target(s) in 6.96s
+built -p iwr-minigames --bin iwr-novel:     Finished `dev` profile [unoptimized + debuginfo] target(s) in 28.46s
+  2c8691411c3446b45892e7ec7adfab5ed714d54ee8b67782696bd55d6bd559b2  iwr-novel.exe
+  0917e8b20d369962090e10355020bfa1fa2d9ccc10200a453b3e72dcf8c72dbb  iwr-s7-capture.exe
+  e7ef2149f915b8e56de66416a724c0d2f260210d0f8b6c3b81ff195db6f13425  iwr-s7-overlay.exe
+  6bbe6e51054b29e2c8ec0270e91829b802b2572afdbaa0919777cece4b516bcc  iwr-w32-game.exe
+  393303e5ffa664ac15d31d62e324259b67f65f09df0c51d714cbadda0386c83a  iwr-w32-probe.exe
+session: done
+
+# results fetched and processed again with PMW_FETCH_ONLY=1 (the first pass dropped the CSV rows: PresentMon writes a UTF-8 BOM before the header)
+case                   application    frames  present_modes                             runtime  sync_interval  ms_between_presents_median  p95    ms_between_display_change_median  ms_until_displayed_median  dropped
+alone                  iwr-novel.exe  618     Hardware Composed: Independent Flip x618  DXGI     1              16.60                       17.48  13.91                             6.09                       0
+arrange                iwr-novel.exe  600     Hardware Composed: Independent Flip x600  DXGI     1              16.63                       17.67  13.91                             5.35                       0
+hidden                 iwr-novel.exe  600     Hardware Composed: Independent Flip x600  DXGI     1              16.62                       17.42  13.91                             5.41                       0
+reading-affinity-none  iwr-novel.exe  599     Hardware Composed: Independent Flip x599  DXGI     1              16.62                       17.41  13.92                             5.88                       0
+reading                iwr-novel.exe  600     Hardware Composed: Independent Flip x600  DXGI     1              16.63                       17.44  13.92                             4.91                       0
+checks: 16 passed, 0 failed

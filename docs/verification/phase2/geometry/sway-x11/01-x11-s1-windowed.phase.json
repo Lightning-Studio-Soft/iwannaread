@@ -1,0 +1,153 @@
+{
+  "n": 1,
+  "tag": "x11-s1-windowed",
+  "long": false,
+  "output": "HEADLESS-1",
+  "output_rect": {
+    "x": 0,
+    "y": 0,
+    "width": 1280,
+    "height": 800
+  },
+  "output_scale": 1.0,
+  "output_transform": "normal",
+  "output_mode": {
+    "width": 1280,
+    "height": 800,
+    "refresh": 0
+  },
+  "sway_content": [
+    102,
+    105,
+    800,
+    500
+  ],
+  "sway_fullscreen": false,
+  "frame_size": [
+    800,
+    500
+  ],
+  "ncc": {
+    "h": 500,
+    "ms": {
+      "n": 5,
+      "p50": 722.721
+    },
+    "ncc": 0.9999999403953552,
+    "ncc_coarse": 0.9764937162399292,
+    "w": 800,
+    "x": 102,
+    "y": 105
+  },
+  "ncc_logical": [
+    102,
+    105
+  ],
+  "geometry": {
+    "age_ms": 54.966,
+    "content": [
+      102.0,
+      105.0,
+      800.0,
+      500.0
+    ],
+    "fullscreen": false,
+    "logical": [
+      102.0,
+      105.0,
+      800.0,
+      500.0
+    ],
+    "measured_wall_ms": 1796230518248.376,
+    "output": "HEADLESS-1",
+    "provider": "sway-ipc",
+    "scale": [
+      1.0,
+      1.0
+    ]
+  },
+  "map_box": [
+    50,
+    250,
+    700,
+    248
+  ],
+  "map_box_logical": [
+    152.0,
+    355.0,
+    700.0,
+    248.0
+  ],
+  "xwayland_alone": {
+    "chain_errors": [],
+    "extra": {
+      "root": [
+        1280,
+        800
+      ],
+      "satellite": false,
+      "wm_name": "wlroots wm"
+    },
+    "found": true,
+    "geometry": {
+      "decorated": null,
+      "fullscreen": false,
+      "global": [
+        102.0,
+        105.0,
+        800.0,
+        500.0
+      ],
+      "output": "HEADLESS-1",
+      "output_rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "rect": [
+        102.0,
+        105.0,
+        800.0,
+        500.0
+      ],
+      "source": "xwayland"
+    },
+    "provider": "xwayland",
+    "query": {
+      "app_id": null,
+      "frame_size": null,
+      "handle": null,
+      "pid": null,
+      "title": "iwr-game-x11"
+    },
+    "query_ms": {
+      "max": 0.382,
+      "n": 1,
+      "p50": 0.382
+    },
+    "setup_ms": 4.421,
+    "x": 102.0,
+    "y": 105.0
+  },
+  "loadavg": "71.17 56.94 40.58 80/12189 31092",
+  "ncc_logical_match": {
+    "score": 0.9999999403953552,
+    "crop": "800x500+0+0",
+    "origin": [
+      102,
+      105
+    ]
+  },
+  "map_match": {
+    "score": 1.0,
+    "found": [
+      152,
+      355
+    ],
+    "expected": [
+      152.0,
+      355.0
+    ]
+  }
+}

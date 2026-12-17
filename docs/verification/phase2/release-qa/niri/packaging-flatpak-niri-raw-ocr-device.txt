@@ -1,0 +1,1 @@
+[2m2026-12-04T23:17:59.997676Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m OCR device [3mreport[0m[2m=[0m{"adapter":"AMD Radeon 8060S Graphics (RADV STRIX_HALO) (radv)","gpu":true}

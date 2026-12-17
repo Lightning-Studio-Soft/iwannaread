@@ -1,0 +1,21 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# the platfo#
+# Sources: docs/spikes/S2-local-ocr.md (OCt say `commercial_use = false`.
+#   - `revision` is a full 40-hex commit; `sha256` is the ds a decision before it is offered by default (ROADMAP)."
+files = [
+  { path = "meiki.text.detect.v0.1.960x544.onnx", size = 14503825, sha256 =_onnx"
+revision = "5c6f574b8e2230adf4287b33e736d71b9fabdngul."
+files = [
+  { path = "inference.onnx", size = 13418787, sha256 = "92f0b7785e64fc9090106a241cf4c1eb97472824558272751b88a2a4476d3a08" },
+  {a987863ze = 14503825, sha256 =_onnx"
+revision = "5c6f574b8e2230adf4287b33e736d7revision8e"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"# iwannaread model manifest.
+#
+# Models ar 6 does not cover Hang(u

@@ -1,0 +1,11 @@
+2026-12-02T21:08:27.943083Z  INFO iced_layershell::x11: x11 backend compositing=true visual="0x70" scale=1.0 wm="GNOME Shell" outputs=[Output { name: "Meta-0", px: Rect { x: 0.0, y: 32.0, width: 1920.0, height: 1048.0 }, primary: true }] override_redirect=false
+2026-12-02T21:08:29.604488Z  INFO iced_wgpu::window::compositor: Available alpha modes: [
+2026-12-02T21:08:29.604906Z  INFO iced_wgpu::window::compositor: Selected format: Bgra8Unorm with alpha mode: PreMultiplied
+2026-12-02T21:08:34.094661Z  INFO iced_layershell::x11: x11 window opened xid="0x800001" namespace="iwannaread-overlay" x=0 y=32 width=1920 height=1048 override_redirect=false takes_keys=false
+2026-12-02T21:08:34.239091Z  INFO iced_layershell::x11: x11 input region xid="0x800001" rects=1 remap=true
+2026-12-02T21:08:34.434118Z  INFO iced_layershell::x11: x11 input region xid="0x800001" rects=1 remap=false
+2026-12-02T21:08:34.651815Z  INFO iced_layershell::x11: x11 input region xid="0x800001" rects=1 remap=true
+2026-12-02T21:08:47.898369Z  INFO iced_layershell::x11: x11 input region xid="0x800001" rects=1 remap=true
+2026-12-02T21:08:58.455214Z  INFO iced_layershell::x11: x11 input region xid="0x800001" rects=1 remap=false
+2026-12-02T21:09:01.366195Z  INFO iced_layershell::x11: x11 input region xid="0x800001" rects=1 remap=true
+2026-12-02T21:09:05.816741Z  INFO iced_layershell::x11: x11 input region xid="0x800001" rects=1 remap=false

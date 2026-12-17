@@ -1,0 +1,17 @@
+[2m2026-12-05T18:27:08.871785Z[0m [32m INFO[0m [2miwannaread[0m[2m:[0m graphics [3mgpu[0m[2m=[0m{"nvidia":false,"overlay_backend":"default","user_backend":null}
+[2m2026-12-05T18:27:09.022357Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m compositor blur capability [3mblurs[0m[2m=[0mfalse
+[2m2026-12-05T18:27:09.023565Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/tmp/claude-1000/iwr-rt330/iwannaread.sock
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+MESA-EGL: warning: failed to get driver name for fd -1
+[2m2026-12-05T18:27:09.359021Z[0m [33m WARN[0m [2mwgpu_hal::gles::egl[0m[2m:[0m Re-initializing Gles context due to Wayland window
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+MESA-EGL: warning: failed to get driver name for fd -1
+[2m2026-12-05T18:27:09.428257Z[0m [31mERROR[0m [2mwgpu_hal::vulkan::swapchain::native[0m[2m:[0m get_physical_device_surface_capabilities: ERROR_SURFACE_LOST_KHR
+[2m2026-12-05T18:27:21.308206Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m mouse hasn't entered.
+[2m2026-12-05T18:27:32.818111Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m mouse hasn't entered.
+[2m2026-12-05T18:27:43.621488Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m mouse hasn't entered.
+[2m2026-12-05T18:27:52.982657Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m mouse hasn't entered.
+[2m2026-12-05T18:28:01.147478Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m mouse hasn't entered.
+[2m2026-12-05T18:28:10.490966Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m mouse hasn't entered.

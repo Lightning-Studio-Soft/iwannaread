@@ -1,0 +1,9 @@
+scored 30 of 300 reference lines (270 missing, policy: skipped)
+chrF2    =  61.81  nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|impl:mt-eval-0.1.0 (sacreBLEU-2.6.0-compatible)
+chrF2++  =  60.80  nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|impl:mt-eval-0.1.0 (sacreBLEU-2.6.0-compatible)
+bucket            n   chrF2  chrF2++
+casual           16   58.27    57.22
+narration         1   40.54    36.10
+polite           13   67.74    67.05
+honorific         5   79.32    78.77
+no-honorific     25   58.11    57.04

@@ -1,0 +1,12 @@
+# iwannaread model manifets.
+#
+#kenizer"
+repo = "kha-white/manga-ocr-base"
+revision = "aa6065bd10b0d446cbf624e29c3e084914df9741"
+license = "Apache-2.0"
+commercial_use = true
+default_townload = falses, hashes and licen
+#ces).
+
+schema = ls ay text detector.''' Wi
+# Models are never bundled with the app’; the downloader<id>`) 

@@ -1,0 +1,8 @@
+{
+  "kind": "nix-cosmic-default-engine",
+  "display": 245,
+  "models": "seed",
+  "loadavg_start": "1.98 7.85 13.26 2/8043 1340298",
+  "loadavg_end": "4.39 8.06 13.24 2/8218 1341190",
+  "seconds_to_overlay": 0.136672
+}

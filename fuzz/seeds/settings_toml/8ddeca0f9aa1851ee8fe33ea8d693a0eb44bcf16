@@ -1,0 +1,8 @@
+version = 2
+target_langua = "Alt+Shift+A"
+
+[engine]
+kind = "lo|||r||||||||||"
+model = "sugoi-14b-ultra-q4km"
+
+[advanced]ÿÿÿÿÿÿÿÿÿÿÿÿÿÿ

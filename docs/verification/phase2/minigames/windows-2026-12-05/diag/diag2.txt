@@ -1,0 +1,33 @@
+idle ok 668344 ms
+monitor \\.\DISPLAY2 rect 3840,0,2560,1440 work 3840,0,2560,1392 dpi 96 primary False
+monitor \\.\DISPLAY1 rect 0,0,3840,2160 work 0,0,3840,2076 dpi 168 primary True
+plain at 1 s: game rect 3840,0,2560,1440 z 11 ex_style [] ; monitor rect 3840,0,2560,1440 work 3840,0,2560,1392
+  covered(work): points 3520 foreign 3520 covered False
+  foreign points per quadrant (TL,TR,BL,BR): 880/880 880/880 880/880 880/880
+  windows above the game overlapping monitor 0: 0
+  foreground is ours: False
+plain at 3 s: game rect 3840,0,2560,1440 z 11 ex_style [] ; monitor rect 3840,0,2560,1440 work 3840,0,2560,1392
+  covered(work): points 3520 foreign 3520 covered False
+  foreign points per quadrant (TL,TR,BL,BR): 880/880 880/880 880/880 880/880
+  windows above the game overlapping monitor 0: 0
+  foreground is ours: False
+plain at 6 s: game rect 3840,0,2560,1440 z 11 ex_style [] ; monitor rect 3840,0,2560,1440 work 3840,0,2560,1392
+  covered(work): points 3520 foreign 3520 covered False
+  foreign points per quadrant (TL,TR,BL,BR): 880/880 880/880 880/880 880/880
+  windows above the game overlapping monitor 0: 0
+  foreground is ours: False
+topmost at 1 s: game rect 3840,0,2560,1440 z 2 ex_style [TOPMOST] ; monitor rect 3840,0,2560,1440 work 3840,0,2560,1392
+  covered(work): points 3520 foreign 3520 covered False
+  foreign points per quadrant (TL,TR,BL,BR): 880/880 880/880 880/880 880/880
+  windows above the game overlapping monitor 0: 0
+  foreground is ours: False
+topmost at 3 s: game rect 3840,0,2560,1440 z 2 ex_style [TOPMOST] ; monitor rect 3840,0,2560,1440 work 3840,0,2560,1392
+  covered(work): points 3520 foreign 3520 covered False
+  foreign points per quadrant (TL,TR,BL,BR): 880/880 880/880 880/880 880/880
+  windows above the game overlapping monitor 0: 0
+  foreground is ours: False
+topmost at 6 s: game rect 3840,0,2560,1440 z 2 ex_style [TOPMOST] ; monitor rect 3840,0,2560,1440 work 3840,0,2560,1392
+  covered(work): points 3520 foreign 3520 covered False
+  foreign points per quadrant (TL,TR,BL,BR): 880/880 880/880 880/880 880/880
+  windows above the game overlapping monitor 0: 0
+  foreground is ours: False

@@ -1,0 +1,27 @@
+{"ev":"ignores","px":615.0,"py":733.0,"set_ms":0.014892578125,"source":"start","t":1796521662846.2988,"tag":"metal","tm":0.109041,"value":true}
+{"ev":"ready","frontmost_before_show":47327,"panel_defaults":{"becomes_key_only_if_needed":false,"collection":0,"floating_panel":false,"has_shadow":true,"hides_on_deactivate":false,"ignores_mouse_events":false,"level":0,"opaque":true,"sharing_type":1},"screens":[{"backing_scale":2.0,"display_id":1,"frame":[0.0,0.0,1710.0,1107.0],"frame_appkit":[0.0,0.0,1710.0,1107.0],"index":0,"max_fps":60,"name":"Built-in Retina Display","pixels":[3420.0,2214.0],"safe_area_insets":{"bottom":0.0,"left":0.0,"right":0.0,"top":33.0},"visible_frame":[0.0,34.0,1710.0,986.0]}],"state":{"ack":0,"activation_policy":1,"app_active":false,"can_become_key":false,"can_become_main":false,"collection":262481,"content":"Metal","counts":{"key_down":0,"mouse_down_main":0,"mouse_down_proxy":0,"toggles":1,"window_mouse_down":0},"frame":[0.0,0.0,1710.0,1107.0],"frontmost_pid":47327,"grip":[823.0,699.0,64.0,16.0],"has_shadow":false,"hides_on_deactivate":false,"ignoring":true,"is_key":false,"is_main":false,"is_visible":true,"key_on_demand":false,"level":1000,"mode":"Reading","occlusion_visible":false,"on_active_space":true,"opaque":false,"panel":[495.0,693.0,720.0,120.0],"pid":51937,"proxy":null,"region":[],"region_kind":"Empty","screen":[0.0,0.0,1710.0,1107.0],"screen_scale":2.0,"sharing_type":1,"strategy":"toggle-poll","style_mask":128,"tag":"metal","window_number":31321,"window_scale":2.0},"t":1796521662854.5151,"tag":"metal","tm":8.324375}
+{"ev":"cmd","line":"id 20","t":1796521663965.262,"tag":"metal","tm":1119.076583}
+{"ev":"cmd","line":"strategy alpha","t":1796521663965.2751,"tag":"metal","tm":1119.089291}
+{"ev":"cmd","line":"region grip","t":1796521663967.601,"tag":"metal","tm":1121.415666}
+{"ev":"ignores","px":615.0,"py":733.0,"set_ms":0.10107421875,"source":"cmd","t":1796521663967.719,"tag":"metal","tm":1121.533208,"value":false}
+{"ev":"window_mouse_down","role":0,"t":1796521664368.795,"tag":"metal","tm":1522.6120409999999,"x":855.0,"y":707.0}
+{"ev":"mouse_down","in_grip":true,"in_panel":true,"mode":"Reading","strategy":"alpha","t":1796521664370.636,"tag":"metal","tm":1524.452625,"window":"main","x":855.0,"y":707.0}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1796521664399.348,"tag":"metal","tm":1553.1657910000001,"window":"main","x":855.0,"y":707.0}
+{"ev":"window_mouse_down","role":0,"t":1796521664857.1938,"tag":"metal","tm":2011.0125,"x":1185.0,"y":753.0}
+{"ev":"mouse_down","in_grip":false,"in_panel":true,"mode":"Reading","strategy":"alpha","t":1796521664857.825,"tag":"metal","tm":2011.6429999999998,"window":"main","x":1185.0,"y":753.0}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1796521664890.248,"tag":"metal","tm":2044.067541,"window":"main","x":1185.0,"y":753.0}
+{"ev":"window_mouse_down","role":0,"t":1796521665349.525,"tag":"metal","tm":2503.345875,"x":855.0,"y":633.0}
+{"ev":"mouse_down","in_grip":false,"in_panel":false,"mode":"Reading","strategy":"alpha","t":1796521665350.156,"tag":"metal","tm":2503.9768750000003,"window":"main","x":855.0,"y":633.0}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1796521665384.764,"tag":"metal","tm":2538.585125,"window":"main","x":855.0,"y":633.0}
+{"ev":"cmd","line":"id 21","t":1796521665735.9011,"tag":"metal","tm":2889.723875}
+{"ev":"cmd","line":"strategy toggle-poll","t":1796521665735.915,"tag":"metal","tm":2889.736875}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.1298828125,"source":"cmd","t":1796521665736.054,"tag":"metal","tm":2889.875708,"value":true}
+{"ev":"cmd","line":"region grip","t":1796521665737.5232,"tag":"metal","tm":2891.3446249999997}
+{"ev":"ignores","px":855.0,"py":633.0,"set_ms":0.01220703125,"source":"cmd","t":1796521665737.5432,"tag":"metal","tm":2891.365291,"value":true}
+{"ev":"ignores","px":854.0,"py":707.0,"set_ms":0.0791015625,"source":"poll","t":1796521666032.113,"tag":"metal","tm":3185.936458,"value":false}
+{"ev":"window_mouse_down","role":0,"t":1796521666138.361,"tag":"metal","tm":3292.1860829999996,"x":855.0,"y":707.0}
+{"ev":"mouse_down","in_grip":true,"in_panel":true,"mode":"Reading","strategy":"toggle-poll","t":1796521666139.885,"tag":"metal","tm":3293.709958,"window":"main","x":855.0,"y":707.0}
+{"drag_ended":false,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1796521666172.978,"tag":"metal","tm":3326.8032500000004,"window":"main","x":855.0,"y":707.0}
+{"ev":"ignores","px":1184.0,"py":753.0,"set_ms":0.0869140625,"source":"poll","t":1796521666543.874,"tag":"metal","tm":3697.700458,"value":true}
+{"ev":"cmd","line":"quit","t":1796521667505.116,"tag":"metal","tm":4658.946207999999}
+{"ev":"quit","t":1796521667505.125,"tag":"metal","tm":4658.955125,"why":"cmd"}

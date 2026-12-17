@@ -1,0 +1,14 @@
+{"event":"heartbeat","filled":false,"input_region":[],"live_frames":0,"mode":"reading","mono_ns":536163926739181,"outputs":[],"panel":{"height":120.0,"width":896.0,"x":0.0,"y":0.0},"presses":0,"surface":null}
+{"event":"layout","mono_ns":536163976820704,"outputs":[{"id":"WAYLAND-1","name":"WAYLAND-1","rect":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"safe_area":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"scale":null,"work_area":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0}}]}
+{"event":"surface_requested","mono_ns":536163977244270,"output":"WAYLAND-1"}
+{"event":"surface","mono_ns":536164224196652,"output":"WAYLAND-1","size":{"height":800.0,"width":1280.0}}
+{"event":"blur_region","mono_ns":536164403033085,"rects":9}
+{"event":"blur_region","mono_ns":536164412905695,"rects":9}
+{"event":"frame","height":800,"mono_ns":536164413011965,"rect":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"width":1280}
+{"event":"blur_region","mono_ns":536164413236076,"rects":0}
+{"event":"frame","height":800,"mono_ns":536167234123780,"rect":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"width":1280}
+{"event":"frame","height":800,"mono_ns":536169338654293,"rect":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"width":1280}
+{"event":"frame","height":800,"mono_ns":536171444686908,"rect":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"width":1280}
+{"event":"pause","mono_ns":536173039620521,"paused":true}
+{"event":"pause","mono_ns":536173230987369,"paused":false}
+{"event":"frame","height":800,"mono_ns":536173656615923,"rect":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"width":1280}

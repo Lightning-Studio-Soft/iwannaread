@@ -1,0 +1,703 @@
+# Hugging Face API survey, 2026-12-05: every repository created since 2026-10-18 that matched a search term (translat, ja-en, japanese, vntl, sugoi, shisa, hy-mt, qwen4, gemma-4, lfm3, ...) or came from a model-maker's organisation page (3,217 repositories); filtered by name for translation/Japanese/VN/manga/anime. Columns: created, repository, downloads, license/base_model tags
+2026-10-18 japanese-data-analyze/JMicro-10M-chat-research-20261018 0 
+2026-10-18 mangaba-ai/Mangaba-Base-91M 523 gguf license:apache-2.0
+2026-10-18 ryugyosoft/llm-jp-4.1-8b-thinking-nf4-onw 31 base_model:llm-jp/llm-jp-4.1-8b-thinking base_model:finetune:llm-jp/llm-jp-4.1-8b-thinking license:apache-2.0
+2026-10-18 mangaba-ai/brier-v5 19 base_model:mlx-community/Qwen3-4B-Instruct-2507-4bit base_model:adapter:mlx-community/Qwen3-4B-Instruct-2507-4
+2026-10-18 serggiu/opus-mt-ja-en-coreml 0 base_model:Helsinki-NLP/opus-mt-ja-en base_model:quantized:Helsinki-NLP/opus-mt-ja-en license:apache-2.0
+2026-10-18 muscgab/manga-ocr-charspot-nano 89 license:cc-by-nc-sa-4.0
+2026-10-18 mangaba-ai/brier-zero 17 base_model:mlx-community/Qwen3-4B-Instruct-2507-4bit base_model:adapter:mlx-community/Qwen3-4B-Instruct-2507-4
+2026-10-19 shisa-ai/shisa-de-2.1 258 base_model:google/gemma-4-26B-A4B-it base_model:finetune:google/gemma-4-26B-A4B-it license:apache-2.0
+2026-10-19 Yaspas/japanese-stablelm-3b-4e1t-instruct 89 license:apache-2.0
+2026-10-20 ameraino11/vibe-manga-models 35 license:other
+2026-10-20 mangaba-ai/Mangaba-Tributario-8B 70 base_model:Qwen/Qwen3-8B base_model:adapter:Qwen/Qwen3-8B license:apache-2.0
+2026-10-20 mangaba-ai/Mangaba-Telecom-8B 69 base_model:Qwen/Qwen3-8B base_model:adapter:Qwen/Qwen3-8B license:apache-2.0
+2026-10-20 mangaba-ai/Mangaba-Saude-Suplementar-8B 65 base_model:Qwen/Qwen3-8B base_model:adapter:Qwen/Qwen3-8B license:apache-2.0
+2026-10-20 mangaba-ai/Mangaba-Juridico-8B 67 base_model:Qwen/Qwen3-8B base_model:adapter:Qwen/Qwen3-8B license:apache-2.0
+2026-10-20 mangaba-ai/Mangaba-Trabalhista-8B 64 base_model:Qwen/Qwen3-8B base_model:adapter:Qwen/Qwen3-8B license:apache-2.0
+2026-10-20 mangaba-ai/Mangaba-Financeiro-8B 70 base_model:Qwen/Qwen3-8B base_model:adapter:Qwen/Qwen3-8B license:apache-2.0
+2026-10-20 mradermacher/shisa-de-2.1-GGUF 249 gguf base_model:shisa-ai/shisa-de-2.1 base_model:quantized:shisa-ai/shisa-de-2.1 license:apache-2.0
+2026-10-20 ciddwd/manga-ocr-2025-decoder-int8-pc 0 base_model:jzhang533/manga-ocr-base-2025 base_model:quantized:jzhang533/manga-ocr-base-2025 license:apache-2.0
+2026-10-20 mangaba-ai/Mangaba-Licitacoes-8B 68 base_model:Qwen/Qwen3-8B base_model:adapter:Qwen/Qwen3-8B license:apache-2.0
+2026-10-20 mangaba-ai/Mangaba-Agro-8B 65 base_model:Qwen/Qwen3-8B base_model:adapter:Qwen/Qwen3-8B license:apache-2.0
+2026-10-20 summerAIO/LoopedQwen-GraphEngram-ja-en 50 base_model:summerAIO/Looped-Qwen-pre base_model:finetune:summerAIO/Looped-Qwen-pre license:apache-2.0
+2026-10-20 eole-nlp/Hy-MT2-7B-eole 14 base_model:tencent/Hy-MT2-7B base_model:finetune:tencent/Hy-MT2-7B license:apache-2.0
+2026-10-21 tomo-o/elyza-thinking-1.0-llm-jp-4-33b-p300x2 0 base_model:elyza/ELYZA-Thinking-1.0-llm-jp-4-33b base_model:finetune:elyza/ELYZA-Thinking-1.0-llm-jp-4-33b lic
+2026-10-21 muscgab/manga-ocr-charspot-small 1024 license:cc-by-nc-sa-4.0
+2026-10-21 qualcomm/OpusMT-Ja-En 0 license:apache-2.0
+2026-10-21 kaptionai/hy-mt2-ane 0 base_model:tencent/Hy-MT2-1.8B base_model:quantized:tencent/Hy-MT2-1.8B license:apache-2.0
+2026-10-22 tencent/Hy-SimulMT-30B-A3B 700 license:apache-2.0
+2026-10-22 tencent/Hy-SimulMT-30B-A3B-GGUF 6128 gguf
+2026-10-22 tencent/Hy-SimulMT-30B-A3B-Interleave 420 license:apache-2.0
+2026-10-22 tencent/Hy-SimulMT-30B-A3B-Interleave-GGUF 3176 gguf
+2026-10-22 ikedachin/llm-jp-4-8b-thinking_imabari_qa_v4_reasoning_effort_v8 49 base_model:llm-jp/llm-jp-4-8b-thinking base_model:finetune:llm-jp/llm-jp-4-8b-thinking license:other
+2026-10-22 Aratako/Drama-3-Japanese 1562 base_model:fishaudio/drama-3 base_model:quantized:fishaudio/drama-3 license:other
+2026-10-22 nihongo-stream/speech 0 license:other
+2026-10-22 athomeow/gemma4-26b-a4b-vn-translate-test-GGUF 37 gguf
+2026-10-22 0x3/deberta-v2-base-japanese-char-wwm 147 license:cc-by-sa-4.0
+2026-10-23 a1cd/shears-translate-en-ja-GGUF 110 gguf base_model:google/gemma-4-26B-A4B-it base_model:finetune:google/gemma-4-26B-A4B-it license:apache-2.0
+2026-10-23 ikedachin/llm-jp-4-8b-thinking_imabari_qa_v4_reasoning_effort_v9_difficult 54 base_model:llm-jp/llm-jp-4-8b-thinking base_model:finetune:llm-jp/llm-jp-4-8b-thinking license:other
+2026-10-23 Sahatahagag/Manga 0 
+2026-10-23 long2711/lab22-dpo-vn-long-2A202602471 11 base_model:unsloth/Qwen3-4B-Instruct-2507-unsloth-bnb-4bit base_model:adapter:unsloth/Qwen3-4B-Instruct-2507-u
+2026-10-24 mradermacher/TranslatePsy-AfriSLM-4B-i1-GGUF 6998 gguf base_model:qvac/TranslatePsy-AfriSLM-4B base_model:quantized:qvac/TranslatePsy-AfriSLM-4B license:apache-
+2026-10-24 Chinasky71/translategemma-12b-it-subtitles-gguf 1581 gguf base_model:google/translategemma-12b-it base_model:quantized:google/translategemma-12b-it license:gemma
+2026-10-24 Langzaigg/moss-image-anime-turbo 22944 base_model:OpenMOSS-Team/MOSS-Image-SFT base_model:finetune:OpenMOSS-Team/MOSS-Image-SFT license:apache-2.0
+2026-10-24 mradermacher/TranslatePsy-AfriSLM-2B-GGUF 962 gguf base_model:qvac/TranslatePsy-AfriSLM-2B base_model:quantized:qvac/TranslatePsy-AfriSLM-2B license:apache-
+2026-10-24 mradermacher/TranslatePsy-AfriSLM-2B-i1-GGUF 1286 gguf base_model:qvac/TranslatePsy-AfriSLM-2B base_model:quantized:qvac/TranslatePsy-AfriSLM-2B license:apache-
+2026-10-24 mradermacher/TranslatePsy-AfriSLM-0.8B-i1-GGUF 999 gguf base_model:qvac/TranslatePsy-AfriSLM-0.8B base_model:quantized:qvac/TranslatePsy-AfriSLM-0.8B license:apa
+2026-10-25 geocketa/MangaPageStudio 0 
+2026-10-25 christian-steinert/mitra-qwen35-translate-GGUF 3037 gguf base_model:buddhist-nlp/mitra-qwen35-translate base_model:quantized:buddhist-nlp/mitra-qwen35-translate l
+2026-10-25 NickB0ss/sam3-mangalens 13 license:other
+2026-10-25 masterofaudio2077/sana-manga-coloring-v2 50 base_model:Efficient-Large-Model/Sana_600M_1024px_diffusers base_model:finetune:Efficient-Large-Model/Sana_600
+2026-10-26 value-productions/quickmt-ja-en-int8 188 base_model:quickmt/quickmt-ja-en base_model:finetune:quickmt/quickmt-ja-en license:cc-by-4.0
+2026-10-26 pfnet/plamo-3-translate-31b 1147 license:other
+2026-10-26 Langzaigg/moss_anime_turbo_merged 3571 base_model:OpenMOSS-Team/MOSS-Image-SFT base_model:finetune:OpenMOSS-Team/MOSS-Image-SFT license:apache-2.0
+2026-10-26 Helives/Soft-light-3D-Anime-style-For-MOSS 1177 base_model:OpenMOSS-Team/MOSS-Image-Base base_model:adapter:OpenMOSS-Team/MOSS-Image-Base license:mit
+2026-10-26 Helives/Flat-Color-Anime-Lineart-Style-for-MOSS 1775 base_model:OpenMOSS-Team/MOSS-Image-Base base_model:adapter:OpenMOSS-Team/MOSS-Image-Base license:mit
+2026-10-26 RunningHubAI/rh-krea-2-sweet-anime-dq-unet 0 
+2026-10-27 pfnet/plamo-3-translate-31b-GGUF 21191 gguf base_model:pfnet/plamo-3-translate-31b base_model:quantized:pfnet/plamo-3-translate-31b license:other
+2026-10-27 pfnet/plamo-3-translate-8b 2146 license:other
+2026-10-27 pfnet/plamo-3-translate-8b-GGUF 76970 gguf base_model:pfnet/plamo-3-translate-8b base_model:quantized:pfnet/plamo-3-translate-8b license:other
+2026-10-27 pfnet/plamo-3-translate-2b 6167 license:other
+2026-10-27 pfnet/plamo-3-translate-2b-GGUF 95356 gguf base_model:pfnet/plamo-3-translate-2b base_model:quantized:pfnet/plamo-3-translate-2b license:other
+2026-10-27 pfnet/plamo-3-translate-0.8b 4475 license:other
+2026-10-27 pfnet/plamo-3-translate-0.8b-GGUF 119783 gguf base_model:pfnet/plamo-3-translate-0.8b base_model:quantized:pfnet/plamo-3-translate-0.8b license:other
+2026-10-27 shisa-ai/Nanbeige4.3-33B-DMS-2x 0 base_model:Nanbeige/Nanbeige4.3-33B base_model:finetune:Nanbeige/Nanbeige4.3-33B license:apache-2.0
+2026-10-27 huangdffs/vqgan-f16-anime 0 license:apache-2.0
+2026-10-27 norrskain/Drama-3-Japanese-ComfyUI 0 base_model:Aratako/Drama-3-Japanese base_model:quantized:Aratako/Drama-3-Japanese license:other
+2026-10-27 petersunde/anima-manga-text-removal-flow 20 base_model:circlestone-labs/Anima base_model:finetune:circlestone-labs/Anima license:other
+2026-10-27 Jhonmer72727/Anime 0 
+2026-10-28 mangaba-ai/jepa-fraude-ulb 0 license:other
+2026-10-28 APLUX-Pandora/Hy-MT2-1.8B 0 base_model:tencent/Hy-MT2-1.8B base_model:finetune:tencent/Hy-MT2-1.8B license:apache-2.0
+2026-10-28 keizodev/nihongolm-100m 0 
+2026-10-28 Menterium/translategemma-4b-it-GGUF 14208 gguf base_model:google/translategemma-4b-it base_model:quantized:google/translategemma-4b-it license:gemma
+2026-10-28 mangaba-ai/jepa-fraude-ulb-weights 0 license:other
+2026-10-28 viporg/Hy-MT2-1.8B-GGUF 120 gguf base_model:tencent/Hy-MT2-1.8B-GGUF base_model:quantized:tencent/Hy-MT2-1.8B-GGUF license:apache-2.0
+2026-10-28 Menterium/translategemma-12b-it-GGUF 2378 gguf base_model:google/translategemma-12b-it base_model:quantized:google/translategemma-12b-it license:gemma
+2026-10-29 manga-cleaner-dev/manga-cleaner-models 0 license:mit
+2026-10-29 BattleGhost/anime-quartet-preference-ranker 39 license:apache-2.0
+2026-10-29 tomo-o/llm-jp-4.1-8b-thinking-p150 0 base_model:llm-jp/llm-jp-4.1-8b-thinking base_model:finetune:llm-jp/llm-jp-4.1-8b-thinking license:apache-2.0
+2026-10-29 software-mansion/Hy-MT2-1.8B-ExecuTorch 1343 base_model:tencent/Hy-MT2-1.8B base_model:quantized:tencent/Hy-MT2-1.8B license:apache-2.0
+2026-10-29 j-llm/JA-Engram-117M-Experiment 0 license:other
+2026-10-29 dully3865/Minimax_H3_seamless_anime_VAE 0 base_model:MiniMaxAI/MiniMax-H3 base_model:quantized:MiniMaxAI/MiniMax-H3 license:other
+2026-10-29 huggingface-mic/Hy-MT2-30B-A3B-mic 3627 base_model:tencent/Hy-MT2-30B-A3B base_model:finetune:tencent/Hy-MT2-30B-A3B
+2026-10-29 kanguyen-vn/PRIMA 33 base_model:MBZUAI/GLaMM-FullScope base_model:finetune:MBZUAI/GLaMM-FullScope license:other
+2026-10-29 fumetodev/fumetotranslate-manga-ja-translator 211 base_model:sbintuitions/modernbert-ja-310m base_model:quantized:sbintuitions/modernbert-ja-310m
+2026-10-30 huangdffs/eqvaedreamliteclip-anime 7 license:apache-2.0
+2026-10-30 Bonenk/indic-translate-GGUF 1953 gguf base_model:bodhan-ai/indic-translate base_model:quantized:bodhan-ai/indic-translate license:other
+2026-10-30 muscgab/manga-ocr-ar-experimental 3155 license:cc-by-nc-sa-4.0
+2026-10-30 hoanglovellm/paddleocr-vl-1.6-manga 41 base_model:PaddlePaddle/PaddleOCR-VL-1.6 base_model:finetune:PaddlePaddle/PaddleOCR-VL-1.6
+2026-10-30 nikitastheo/v6-mixed-25k-lower-shared-ewc5-seed43-jpn-ell-sequential 42 
+2026-10-30 amd/Hy-MT2-1.8B_rai_1.9.0_m_1.0.1_npu 1 license:apache-2.0
+2026-10-30 Stax124/anime-face-detection-safetensors 0 license:mit
+2026-10-30 rikai-translate/rikai-jp-eng-Bench-265-0.8B 910 gguf base_model:cyberagent/CAT-Translate-0.8b base_model:finetune:cyberagent/CAT-Translate-0.8b license:mit
+2026-10-31 GHOSTYYY-x/Manga 0 
+2026-10-31 ikedachin/llm-jp-4-8b-thinking-imabari-chikamiyama-v14 748 base_model:llm-jp/llm-jp-4-8b-thinking base_model:finetune:llm-jp/llm-jp-4-8b-thinking license:cc-by-sa-4.0
+2026-10-31 rustholm/qwen-image-edit-2509-photo-to-anime 0 
+2026-10-31 dremokk/qwen-image-edit-2509-photo-to-anime 0 
+2026-10-31 tilnex/qwen-image-edit-2509-photo-to-anime 0 
+2026-10-31 lerobis/qwen-image-edit-2509-photo-to-anime 0 
+2026-10-31 nikhilr01/animefaces-distil-0.03b 0 license:mit
+2026-10-31 mydubber-org/translategemma-4b-text-GGUF 1156 gguf base_model:google/translategemma-4b-it base_model:quantized:google/translategemma-4b-it license:gemma
+2026-10-31 petersunde/manga-zits-research-archive 0 
+2026-10-31 MT296/skydream-lm1 0 base_model:AoranSun/qwen35-4b-gsm8k-r16 base_model:finetune:AoranSun/qwen35-4b-gsm8k-r16 license:apache-2.0
+2026-10-31 MT296/SKYDREAM.vido 0 license:apache-2.0
+2026-10-31 AIxFuneStudio/Golden_Manga_Illustrious 0 license:other
+2026-10-31 nikitastheo/v6-mixed-25k-lower-shared-ewc5-seed44-jpn-ell-sequential 49 
+2026-11-01 llm-jp/llm-jp-4.1-33b-thinking-eagle3 332 base_model:llm-jp/llm-jp-4.1-33b-thinking base_model:finetune:llm-jp/llm-jp-4.1-33b-thinking license:apache-2.
+2026-11-01 llm-jp/llm-jp-4.1-8b-thinking-eagle3 324 base_model:llm-jp/llm-jp-4.1-8b-thinking base_model:finetune:llm-jp/llm-jp-4.1-8b-thinking license:apache-2.0
+2026-11-01 llm-jp/llm-jp-4.1-32b-a3b-thinking-eagle3 326 base_model:llm-jp/llm-jp-4.1-32b-a3b-thinking base_model:finetune:llm-jp/llm-jp-4.1-32b-a3b-thinking license:a
+2026-11-01 forkger/manga-panel-rfdetr 67 license:apache-2.0
+2026-11-01 sanaon/Qwen3-ASR-1.7B-JA-Anime-Galgame-hf 40 base_model:Qwen/Qwen3-ASR-1.7B-hf base_model:finetune:Qwen/Qwen3-ASR-1.7B-hf license:apache-2.0
+2026-11-01 Haroiil/Krea2-anime 0 
+2026-11-01 masterofaudio2077/sensevoice-small-anime-ja 13 base_model:FunAudioLLM/SenseVoiceSmall base_model:finetune:FunAudioLLM/SenseVoiceSmall license:apache-2.0
+2026-11-02 mangaba-ai/jepa-sigreg-ulb 0 license:other
+2026-11-02 hmkz-1981/ministral-3-3b-translate-ja-en-v2 22 base_model:mistralai/Ministral-3-3B-Base-2512 base_model:adapter:mistralai/Ministral-3-3B-Base-2512 license:ap
+2026-11-02 Stax124/anime-pose-detection-safetensors 0 license:apache-2.0
+2026-11-02 amd/Hy-MT2-1.8B_rai_1.9.0_npu 86 license:apache-2.0
+2026-11-03 Duck63677/Noct-Q-Anime-Uncensored-Qwen-Image-2.1 410 base_model:Qwen/Qwen-Image-2.1 base_model:merge:Qwen/Qwen-Image-2.1 license:other
+2026-11-03 anime-song/Tsumugi-Chords 1519 license:cc-by-nc-4.0
+2026-11-03 tomo-o/elyza-thinking-1.0-llm-jp-4-33b-p300x2-fast 0 base_model:elyza/ELYZA-Thinking-1.0-llm-jp-4-33b base_model:finetune:elyza/ELYZA-Thinking-1.0-llm-jp-4-33b lic
+2026-11-03 ikedachin/llm-jp-4-8b-base_cpt_v3 100 base_model:llm-jp/llm-jp-4-8b-base base_model:finetune:llm-jp/llm-jp-4-8b-base license:cc-by-sa-4.0
+2026-11-04 rikai-translate/rikai-jp-eng-Bench-265-1.4B 991 gguf base_model:cyberagent/CAT-Translate-1.4b base_model:finetune:cyberagent/CAT-Translate-1.4b license:mit
+2026-11-04 shumittws/japanese-female-nsfw 0 license:pddl
+2026-11-05 mradermacher/plamo-3-translate-2b-GGUF 821 gguf base_model:pfnet/plamo-3-translate-2b base_model:quantized:pfnet/plamo-3-translate-2b license:other
+2026-11-05 mradermacher/plamo-3-translate-0.8b-GGUF 1123 gguf base_model:pfnet/plamo-3-translate-0.8b base_model:quantized:pfnet/plamo-3-translate-0.8b license:other
+2026-11-05 RunningHubAI/rh-anime-wai-2d-illustrious-xl-checkpoint 0 
+2026-11-05 mangaba-ai/Mangaba-mini-Ferramentas-4B 31 base_model:Qwen/Qwen3.5-4B base_model:adapter:Qwen/Qwen3.5-4B license:apache-2.0
+2026-11-05 mangaba-ai/Mangaba-Agente-Rapido-Ferramentas-8B 36 base_model:inclusionAI/Ling-3.0-tiny base_model:adapter:inclusionAI/Ling-3.0-tiny license:mit
+2026-11-05 IndexTeam/Index-Translate-omni-2B-GGUF 2549 gguf license:apache-2.0
+2026-11-05 mradermacher/plamo-3-translate-8b-GGUF 2411 gguf base_model:pfnet/plamo-3-translate-8b base_model:quantized:pfnet/plamo-3-translate-8b license:other
+2026-11-05 huggingface-mic/manga-ocr-base-mic 3146 base_model:kha-white/manga-ocr-base base_model:finetune:kha-white/manga-ocr-base
+2026-11-05 ChiTako/llm-jp-4.1-8b-thinking-lsa 673 base_model:llm-jp/llm-jp-4.1-8b-thinking base_model:finetune:llm-jp/llm-jp-4.1-8b-thinking license:apache-2.0
+2026-11-05 HungAI966/manga-flux-embeds 0 
+2026-11-05 OutgleamStudio/Hy-MT2-1.8B-Q4_K_M-GGUF 195 gguf license:apache-2.0
+2026-11-05 OutgleamStudio/Hy-MT2-7B-Q4_K_M-GGUF 143 gguf license:apache-2.0
+2026-11-05 fragappstore/nihongo-toolkit-speech 31 
+2026-11-05 IndexTeam/Index-Translate-omni-9B-GGUF 3578 gguf license:apache-2.0
+2026-11-06 mangaba-ai/Mangaba-Leve-Ferramentas-1.7B 22 base_model:Qwen/Qwen3-1.7B base_model:adapter:Qwen/Qwen3-1.7B license:apache-2.0
+2026-11-06 mangaba-ai/Mangaba-Bolt-Ferramentas-4B 22 base_model:nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16 base_model:adapter:nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF1
+2026-11-06 IndexTeam/Index-Translate-omni-35B-GGUF 6791 gguf license:apache-2.0
+2026-11-06 mradermacher/plamo-3-translate-31b-GGUF 1126 gguf base_model:pfnet/plamo-3-translate-31b base_model:quantized:pfnet/plamo-3-translate-31b license:other
+2026-11-06 mradermacher/plamo-3-translate-8b-i1-GGUF 4167 gguf base_model:pfnet/plamo-3-translate-8b base_model:quantized:pfnet/plamo-3-translate-8b license:other
+2026-11-06 mradermacher/plamo-3-translate-31b-i1-GGUF 4330 gguf base_model:pfnet/plamo-3-translate-31b base_model:quantized:pfnet/plamo-3-translate-31b license:other
+2026-11-06 mangaba-ai/Mangaba-Zero-Ferramentas-14B 26 base_model:Qwen/Qwen3-14B base_model:adapter:Qwen/Qwen3-14B license:apache-2.0
+2026-11-06 mangaba-ai/Mangaba-Agente-Ferramentas-30B 36 base_model:Qwen/Qwen3-30B-A3B-Instruct-2507 base_model:adapter:Qwen/Qwen3-30B-A3B-Instruct-2507 license:apache
+2026-11-06 mangaba-ai/Mangaba-Zero-Ferramentas-32B 21 base_model:Qwen/Qwen3-32B base_model:adapter:Qwen/Qwen3-32B license:apache-2.0
+2026-11-06 toyoshimax/plamo-3-translate-0.8b-diorama-patches 0 base_model:pfnet/plamo-3-translate-0.8b-GGUF base_model:finetune:pfnet/plamo-3-translate-0.8b-GGUF license:oth
+2026-11-06 mradermacher/lugbara-english-translator-GGUF 693 gguf base_model:ckuma/lugbara-english-translator base_model:quantized:ckuma/lugbara-english-translator license
+2026-11-06 SeeSee21/Chroma-Semi-Anime 214 base_model:lodestones/Chroma base_model:adapter:lodestones/Chroma license:apache-2.0
+2026-11-06 SeeSee21/Chroma-Anime-AIO 1573 base_model:lodestones/Chroma base_model:finetune:lodestones/Chroma license:apache-2.0
+2026-11-06 SeeSee21/Illustrious-Anime-Collection 0 base_model:Qwen/Qwen-Image base_model:adapter:Qwen/Qwen-Image license:apache-2.0
+2026-11-06 SeeSee21/QWEN-Anime 1349 gguf base_model:Qwen/Qwen-Image-Edit-2509 base_model:finetune:Qwen/Qwen-Image-Edit-2509 license:apache-2.0
+2026-11-07 Haroiil/Krea-2-Anime-v1.4 0 
+2026-11-07 messykenty/ralomi-ja-enhanced 0 base_model:ayousanz/ralomi base_model:quantized:ayousanz/ralomi license:apache-2.0
+2026-11-07 ricecake/Krea-2-Anime-tuned-Raw 10925 base_model:krea/Krea-2-Raw base_model:finetune:krea/Krea-2-Raw license:other
+2026-11-07 ricecake/Krea-2-Anime-tuned-Turbo 27063 base_model:krea/Krea-2-Turbo base_model:merge:krea/Krea-2-Turbo base_model:ricecake/Krea-2-Anime-tuned-Raw bas
+2026-11-07 votepurchase/plamo-3-translate-0.8b 75 license:other
+2026-11-07 ftnext/PLaMo-3-Translate-0.8B-Imouto-EN-JA-GGUF 194 gguf base_model:pfnet/plamo-3-translate-0.8b base_model:quantized:pfnet/plamo-3-translate-0.8b license:other
+2026-11-07 mradermacher/lugbara-english-translator-local-GGUF 784 gguf base_model:ckuma/lugbara-english-translator-local base_model:quantized:ckuma/lugbara-english-translator-l
+2026-11-07 ricecake/krea2-anime-capgen 0 license:mit
+2026-11-07 oumaerin/AnimeVoiceTutor-Azusa-v5turbo 0 
+2026-11-07 ricecake/anime-aesthetic-nafcsd 0 license:mit
+2026-11-07 Pjiwm/manga-ocr-base-gguf 104 gguf license:apache-2.0
+2026-11-07 tiffena/plamo-2-translate-Q4_K_4 0 base_model:pfnet/plamo-2-translate base_model:finetune:pfnet/plamo-2-translate
+2026-11-07 tiffena/plamo-2-translate-Q8R16 0 base_model:pfnet/plamo-2-translate base_model:finetune:pfnet/plamo-2-translate
+2026-11-08 basyauma-tech/japanese-asr-streaming-tiny-v0.1 128 license:mit
+2026-11-08 ikedachin/llm-jp-4-8b-thinking-imabari-karakoyama-v20 108 base_model:ikedachin/llm-jp-4-8b-base_cpt_v3 base_model:finetune:ikedachin/llm-jp-4-8b-base_cpt_v3 license:cc-
+2026-11-08 asahi-jp/plamo-3-translate-0.8b-int8-ov 43 base_model:pfnet/plamo-3-translate-0.8b base_model:quantized:pfnet/plamo-3-translate-0.8b license:other
+2026-11-08 asahi-jp/plamo-3-translate-0.8b-int4-ov 45 base_model:pfnet/plamo-3-translate-0.8b base_model:quantized:pfnet/plamo-3-translate-0.8b license:other
+2026-11-08 asahi-jp/plamo-3-translate-0.8b-int4-cw-ov 83 base_model:pfnet/plamo-3-translate-0.8b base_model:quantized:pfnet/plamo-3-translate-0.8b license:other
+2026-11-08 asahi-jp/plamo-3-translate-0.8b-nf4-cw-ov 45 base_model:pfnet/plamo-3-translate-0.8b base_model:quantized:pfnet/plamo-3-translate-0.8b license:other
+2026-11-08 SU-IKA/plamo-3-translate-0.8b-GGUF 330 gguf base_model:pfnet/plamo-3-translate-0.8b base_model:quantized:pfnet/plamo-3-translate-0.8b license:other
+2026-11-09 mradermacher/Drama-3-Japanese-GGUF 6400 gguf base_model:Aratako/Drama-3-Japanese base_model:quantized:Aratako/Drama-3-Japanese license:other
+2026-11-09 APLUX-Agora/Hy-MT2-1.8B 0 license:other
+2026-11-09 melodyleonard/Hy-MT2-1.8B-kronos 0 base_model:tencent/Hy-MT2-1.8B base_model:finetune:tencent/Hy-MT2-1.8B license:apache-2.0
+2026-11-09 minhtandangtt/wav2vec2-large-xlsr-53-japanese 63 license:apache-2.0
+2026-11-09 melodyleonard/Hy-MT2-1.8B-2bit-kronos 0 base_model:tencent/Hy-MT2-1.8B-2Bit-GGUF base_model:finetune:tencent/Hy-MT2-1.8B-2Bit-GGUF license:apache-2.0
+2026-11-09 OptimaMT/ja-en 236 base_model:Xenova/opus-mt-ja-en base_model:quantized:Xenova/opus-mt-ja-en license:cc-by-4.0
+2026-11-09 HDiffusion/micro-manga-translator 0 license:other
+2026-11-09 ikedachin/llm-jp-4-8b-thinking-imabari-tragahana-v21 511 base_model:llm-jp/llm-jp-4-8b-base base_model:finetune:llm-jp/llm-jp-4-8b-base license:cc-by-sa-4.0
+2026-11-10 FieldMouse-AI/llm-jp-4.1-32b-a3b-Sakura-Sovereign-Series 2432 gguf
+2026-11-10 FieldMouse-AI/llm-jp-4.1-33b-Sakura-Sovereign-Series 2006 gguf
+2026-11-10 FieldMouse-AI/llm-jp-4.1-8b-Sakura-Sovereign-Series 2018 gguf
+2026-11-10 LoyalAI/Underdog-Woof-Japanese 0 license:other
+2026-11-10 sizumita/plamo-3-translate-0.8b-tidar 41 base_model:pfnet/plamo-3-translate-0.8b base_model:finetune:pfnet/plamo-3-translate-0.8b license:other
+2026-11-10 0x3/Underdog-Woof-Japanese 0 license:other
+2026-11-10 thinhdeeptry123/vn-fin-ner-roberta 79 base_model:FacebookAI/roberta-base base_model:finetune:FacebookAI/roberta-base license:mit
+2026-11-10 drtuch/Noct-Q-Anime-Uncensored-Qwen-Image-2.1 248 base_model:Qwen/Qwen-Image-2.1 base_model:merge:Qwen/Qwen-Image-2.1 license:other
+2026-11-10 anaaaaaa13421312/gemma-4-31B-it-abliterated-Japanese-RP 1432 base_model:wangzhang/gemma-4-31B-it-abliterated base_model:finetune:wangzhang/gemma-4-31B-it-abliterated licen
+2026-11-10 anaaaaaa13421312/gemma-4-31B-it-abliterated-Japanese-RP-GGUF 2743 gguf base_model:anaaaaaa13421312/gemma-4-31B-it-abliterated-Japanese-RP base_model:quantized:anaaaaaa13421312/
+2026-11-11 sigma6196/e4b-ko-en-novel-translator-sft3 780 gguf base_model:HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive base_model:quantized:HauhauCS/Gemma-4-E4B-
+2026-11-11 S3ckn11g0r/CROWN-MOSS-Image-Edit-Anime2Real-1to1 0 base_model:OpenMOSS-Team/MOSS-Image-SFT base_model:adapter:OpenMOSS-Team/MOSS-Image-SFT license:other
+2026-11-11 S3ckn11g0r/CROWN-Krea2-Edit-Anime2Real-1to1 0 base_model:krea/Krea-2-Turbo base_model:adapter:krea/Krea-2-Turbo license:other
+2026-11-11 TomorrowDay/Detect-bubble-on-manga-v3.3 0 license:mit
+2026-11-11 TomorrowDay/anime-manga-big-lama 0 license:mit
+2026-11-11 mell06767/SuperDuperPuperMegaUltraPromax-Agent-Coder-Govnoed-Vozduhan-UnichtozhitelLinux-AnimeChan-Huinia 137 gguf license:apache-2.0
+2026-11-12 RunningHubAI/rh-krea2-anime-cute-dq-unet 0 
+2026-11-12 mradermacher/gemma-4-31B-it-abliterated-Japanese-RP-GGUF 3058 gguf base_model:anaaaaaa13421312/gemma-4-31B-it-abliterated-Japanese-RP base_model:adapter:anaaaaaa13421312/ge
+2026-11-12 mradermacher/gemma-4-31B-it-abliterated-Japanese-RP-i1-GGUF 13810 gguf base_model:anaaaaaa13421312/gemma-4-31B-it-abliterated-Japanese-RP base_model:adapter:anaaaaaa13421312/ge
+2026-11-13 melodyleonard/Hy-MT2-1.8B-2bit-kronos-v2 0 base_model:tencent/Hy-MT2-1.8B base_model:finetune:tencent/Hy-MT2-1.8B license:apache-2.0
+2026-11-13 j-llm/Novel-v4.1-150m-jp 0 base_model:eightman999/v3v4-novel-150m-ja base_model:finetune:eightman999/v3v4-novel-150m-ja license:cc-by-4.0
+2026-11-13 Vantuk/HY-MT2-1.8-edge 52 gguf license:apache-2.0
+2026-11-13 WX957/Hy-MT2-1.8B 52 license:apache-2.0
+2026-11-13 moonrailgun/MOSS-MangaColorist-v1 0 base_model:OpenMOSS-Team/MOSS-Image-Base base_model:adapter:OpenMOSS-Team/MOSS-Image-Base license:apache-2.0
+2026-11-14 hellohazime/plamo-3-translate-0.8b-judge-multihead-v2 0 base_model:pfnet/plamo-3-translate-0.8b base_model:adapter:pfnet/plamo-3-translate-0.8b license:other
+2026-11-14 tranbateo/qwen3-8b-ai-tutor-vn 384 gguf
+2026-11-14 jpnmnb/NCM-Sume-Portuguese-Instruct 247 license:mit
+2026-11-14 AXERA-TECH/Hy-MT2-1.8B-AX8860-llama.cpp 606 gguf base_model:tencent/Hy-MT2-1.8B base_model:quantized:tencent/Hy-MT2-1.8B
+2026-11-14 AXERA-TECH/Hy-MT2-30B-A3B-AX8860-llama.cpp 231 gguf base_model:tencent/Hy-MT2-30B-A3B base_model:quantized:tencent/Hy-MT2-30B-A3B
+2026-11-15 DJack/Qwen3.5-4B-UD-Q4_K_XL-Japanese-imatrix-template-fixed 285 gguf base_model:dahara1/Qwen3.5-4B-UD-japanese-imatrix base_model:quantized:dahara1/Qwen3.5-4B-UD-japanese-ima
+2026-11-15 42ailab/Hy-MT2-30B-A3B-GGUF 180 gguf base_model:tencent/Hy-MT2-30B-A3B base_model:quantized:tencent/Hy-MT2-30B-A3B license:apache-2.0
+2026-11-15 nagohachi/tiny-lm-v3-japanese-1.5b-a500m-base 610 
+2026-11-15 nagohachi/tiny-lm-v3-japanese-1.5b-a500m-sft 623 base_model:nagohachi/tiny-lm-v3-japanese-1.5b-a500m-base base_model:finetune:nagohachi/tiny-lm-v3-japanese-1.5
+2026-11-15 yuanwu2023/dsh-anime-pet 0 license:other
+2026-11-15 anaaaaaa13421312/gemma-4-31B-it-abliterated-Japanese-RP-INT8-W8A8 125 base_model:anaaaaaa13421312/gemma-4-31B-it-abliterated-Japanese-RP base_model:quantized:anaaaaaa13421312/gemma
+2026-11-15 catsaiagency/Noir-0.8B-ja-en 59 base_model:Qwen/Qwen3.5-0.8B base_model:finetune:Qwen/Qwen3.5-0.8B license:other
+2026-11-15 Se1emine/plamo-3-translate-0.8b-GGUF 188 gguf base_model:pfnet/plamo-3-translate-0.8b base_model:quantized:pfnet/plamo-3-translate-0.8b license:other
+2026-11-15 catsaiagency/Noir-0.8B-ja-en-GGUF 201 gguf base_model:catsaiagency/Noir-0.8B-ja-en base_model:quantized:catsaiagency/Noir-0.8B-ja-en license:other
+2026-11-15 fastforks/lineart-anime 0 license:other
+2026-11-16 Eiki-AI/plamo-3-translate-2b-af-q4_k_m 331 gguf base_model:pfnet/plamo-3-translate-2b base_model:finetune:pfnet/plamo-3-translate-2b license:other
+2026-11-16 tencent/TiMiHOKGameTranslator 0 
+2026-11-16 Aksh10/llama-3.2-3b-corporate-bs-translator 841 gguf base_model:unsloth/Llama-3.2-3B-Instruct-bnb-4bit base_model:quantized:unsloth/Llama-3.2-3B-Instruct-bnb-
+2026-11-16 Muhammadaziz3101/translategemma-4b-uzbek-gguf 964 gguf base_model:google/translategemma-4b-it base_model:quantized:google/translategemma-4b-it license:gemma
+2026-11-16 neavo/PP-OCRv6-Manga 43 license:apache-2.0
+2026-11-16 mradermacher/Noir-0.8B-ja-en-GGUF 989 gguf base_model:catsaiagency/Noir-0.8B-ja-en base_model:quantized:catsaiagency/Noir-0.8B-ja-en license:other
+2026-11-17 tencent/Hy-MT3-30B-A3B 8138 license:apache-2.0
+2026-11-17 tencent/Hy-MT3-30B-A3B-GGUF 100567 gguf base_model:tencent/Hy-MT3-30B-A3B base_model:quantized:tencent/Hy-MT3-30B-A3B license:apache-2.0
+2026-11-17 tencent/Hy-MT3-7B 2351 license:apache-2.0
+2026-11-17 tencent/Hy-MT3-7B-GGUF 112669 gguf base_model:tencent/Hy-MT3-7B base_model:quantized:tencent/Hy-MT3-7B license:apache-2.0
+2026-11-17 tencent/Hy-MT3-1.8B 3170 license:apache-2.0
+2026-11-17 tencent/Hy-MT3-1.8B-GGUF 77995 gguf base_model:tencent/Hy-MT3-1.8B base_model:quantized:tencent/Hy-MT3-1.8B license:apache-2.0
+2026-11-17 Jordine/rlport-hkl_d162_mt2_20261117_062020 0 
+2026-11-17 hjmr/llm-jp-4.1-32b-a3b-thinking-oQ4e 158 
+2026-11-17 SOL4R1S/Hy-MT2-1.8B-GGUF 404 gguf base_model:tencent/Hy-MT2-1.8B base_model:quantized:tencent/Hy-MT2-1.8B license:apache-2.0
+2026-11-17 RunningHubAI/rh-krea2-anime-dq-unet 0 
+2026-11-18 vikhanglam625/vn-land-counsel-adapters 152 gguf base_model:Qwen/Qwen3-4B base_model:adapter:Qwen/Qwen3-4B
+2026-11-18 Eiki-AI/plamo-3-translate-2b-af-no-preview 14 base_model:pfnet/plamo-3-translate-2b base_model:finetune:pfnet/plamo-3-translate-2b license:other
+2026-11-18 pranjutgogoi/eu-news-translator-nllb-1.3b 28 base_model:facebook/nllb-200-distilled-1.3B base_model:finetune:facebook/nllb-200-distilled-1.3B license:cc-by
+2026-11-18 SkyGazerZ/PaddleOCR-VL-1.6-manga-v6-GGUF 539 gguf base_model:PaddlePaddle/PaddleOCR-VL-1.6 base_model:merge:PaddlePaddle/PaddleOCR-VL-1.6 base_model:sorryh
+2026-11-19 Eiki-AI/plamo-3-translate-2b-af-no-preview-GGUF 378 gguf base_model:pfnet/plamo-3-translate-2b base_model:finetune:pfnet/plamo-3-translate-2b license:other
+2026-11-19 anime-song/Tsumugi-Genres 58 license:cc-by-nc-4.0
+2026-11-19 Jomify/MangaTrans-Diffusion-v3 60 license:mit
+2026-11-19 Disya/HDM-xut-340M-anime-Duplicate 89 license:cc
+2026-11-20 ElToluene/japanese-punctuation-restoration 74 base_model:tohoku-nlp/bert-base-japanese-v3 base_model:quantized:tohoku-nlp/bert-base-japanese-v3 license:apac
+2026-11-20 funkyboiii123/Nova-Anime-AM 0 base_model:circlestone-labs/Anima base_model:finetune:circlestone-labs/Anima license:cc-by-nc-sa-4.0
+2026-11-20 shengroufei/KiokuYomi-MangaColorizationV2-CoreML 0 
+2026-11-20 misterantibully/manabu-manga-ocr-int8 0 base_model:kha-white/manga-ocr-base base_model:quantized:kha-white/manga-ocr-base license:apache-2.0
+2026-11-20 misterantibully/manabu-opus-mt-ja-en 0 base_model:Helsinki-NLP/opus-mt-ja-en base_model:quantized:Helsinki-NLP/opus-mt-ja-en license:apache-2.0
+2026-11-20 trangthanhdai/Zenith-VN-0.5B 268 gguf
+2026-11-21 Yeghishee/anime_generate_diffT_50M 0 
+2026-11-21 hiehdrb/plamo-3-translate-2b-webgpu 51 base_model:pfnet/plamo-3-translate-2b base_model:quantized:pfnet/plamo-3-translate-2b license:other
+2026-11-22 huangdffs/fsqbigf16-16k-anime 0 license:apache-2.0
+2026-11-22 Sirinne/ragshield-vn-xlmr-base 48 
+2026-11-22 Birju778/sdxl-ip2p-animestyle 0 
+2026-11-22 Khd08/Manga_calre6h 0 
+2026-11-22 Abu-Dju/Index-Translate-omni-2B-GGUF 694 gguf license:apache-2.0
+2026-11-22 Abu-Dju/plamo-3-translate-31b-GGUF 768 gguf base_model:pfnet/plamo-3-translate-31b base_model:quantized:pfnet/plamo-3-translate-31b license:other
+2026-11-22 Abu-Dju/plamo-3-translate-8b-GGUF 531 gguf base_model:pfnet/plamo-3-translate-8b base_model:quantized:pfnet/plamo-3-translate-8b license:other
+2026-11-22 Abu-Dju/plamo-3-translate-2b-GGUF 559 gguf base_model:pfnet/plamo-3-translate-2b base_model:quantized:pfnet/plamo-3-translate-2b license:other
+2026-11-22 danny2507/vn-vehicle-yolo11n 194 license:apache-2.0
+2026-11-22 Eiki-AI/eiki-plamo-translate-2b 24 base_model:pfnet/plamo-3-translate-2b base_model:finetune:pfnet/plamo-3-translate-2b license:other
+2026-11-22 Eiki-AI/eiki-plamo-translate-2b-GGUF 478 gguf base_model:pfnet/plamo-3-translate-2b base_model:finetune:pfnet/plamo-3-translate-2b license:other
+2026-11-22 loom-ai-org/plamo-3-translate-0.8b-loom 130 gguf base_model:pfnet/plamo-3-translate-0.8b base_model:quantized:pfnet/plamo-3-translate-0.8b license:other
+2026-11-22 oonas/manga-hachi-motores 0 license:other
+2026-11-23 mokolabs/moko-japanese-prompt-injection-detector 81 license:apache-2.0
+2026-11-23 StudioYebisu-ship-it/Drama-3-Japanese-speech-cpp-gguf 99192 gguf base_model:Aratako/Drama-3-Japanese base_model:quantized:Aratako/Drama-3-Japanese license:other
+2026-11-23 nagohachi/tiny-lm-v3.1-japanese-1.5b-a500m-sft 65 
+2026-11-23 Aboda7m/Hy-MT2-Skyrim 28 gguf
+2026-11-23 pthanh635/qwen2.5-7b-legal-vn-gguf 99 gguf license:apache-2.0
+2026-11-23 mmbellu/qwen3-4b-vn-finnews-merged 30 
+2026-11-23 mangaba-ai/Mangaba-Ling-Ferramentas-8B 32 base_model:inclusionAI/Ling-3.0-tiny base_model:adapter:inclusionAI/Ling-3.0-tiny license:mit
+2026-11-23 chadouming/Hy-MT2-1.8B-int8-ov 30 base_model:tencent/Hy-MT2-1.8B base_model:quantized:tencent/Hy-MT2-1.8B license:apache-2.0
+2026-11-23 chadouming/Hy-MT2-1.8B-int4-ov 32 base_model:tencent/Hy-MT2-1.8B base_model:quantized:tencent/Hy-MT2-1.8B license:apache-2.0
+2026-11-24 orz99/Drama-3-Japanese-speech-cpp-gguf 1254 gguf base_model:Aratako/Drama-3-Japanese base_model:quantized:Aratako/Drama-3-Japanese license:other
+2026-11-24 Langzaigg/moss_anime_turbo_aio 237 base_model:OpenMOSS-Team/MOSS-Image-SFT base_model:finetune:OpenMOSS-Team/MOSS-Image-SFT license:apache-2.0
+2026-11-24 CheezOne/pii-detector-chinese-japanese-korean-english-small 175 base_model:jhu-clsp/mmBERT-small base_model:quantized:jhu-clsp/mmBERT-small license:apache-2.0
+2026-11-24 shoutmon/Hy-MT3-1.8B-Q6_K-GGUF 311 gguf gguf-my-repo base_model:tencent/Hy-MT3-1.8B base_model:quantized:tencent/Hy-MT3-1.8B license:apache-2.0
+2026-11-24 shoutmon/Hy-MT3-1.8B-IQ4_XS-GGUF 452 gguf gguf-my-repo base_model:tencent/Hy-MT3-1.8B base_model:quantized:tencent/Hy-MT3-1.8B license:apache-2.0
+2026-11-24 shoutmon/Hy-MT3-7B-Q6_K-GGUF 400 gguf gguf-my-repo base_model:tencent/Hy-MT3-7B base_model:quantized:tencent/Hy-MT3-7B license:apache-2.0
+2026-11-24 shoutmon/Hy-MT3-7B-IQ4_XS-GGUF 587 gguf gguf-my-repo base_model:tencent/Hy-MT3-7B base_model:quantized:tencent/Hy-MT3-7B license:apache-2.0
+2026-11-24 muscgab/manga-layout-experiments 54 base_model:facebook/dinov3-vitb16-pretrain-lvd1689m base_model:finetune:facebook/dinov3-vitb16-pretrain-lvd168
+2026-11-24 chuvash-ai/LFM3-1.7B-chv-translator-v1 72 base_model:LiquidAI/LFM3-1.7B-Base base_model:finetune:LiquidAI/LFM3-1.7B-Base license:other
+2026-11-24 chuvash-ai/LFM3-1.7B-chv-translator-v1-GGUF 1810 gguf base_model:chuvash-ai/LFM3-1.7B-chv-translator-v1 base_model:quantized:chuvash-ai/LFM3-1.7B-chv-translato
+2026-11-24 ampixa/nepa-newa-translator 3 gguf license:other
+2026-11-24 mradermacher/Hy-MT3-1.8B-GGUF 879 gguf base_model:tencent/Hy-MT3-1.8B base_model:quantized:tencent/Hy-MT3-1.8B license:apache-2.0
+2026-11-24 PianoNic/ColorUNet-Manga-61M 124 base_model:timm/convnext_tiny.fb_in1k base_model:quantized:timm/convnext_tiny.fb_in1k license:mit
+2026-11-25 chtai/Hy-MT3-1.8B-oQ4e-fp16 61 
+2026-11-25 zerostratos/qwen-asr-translation 52 
+2026-11-25 mradermacher/Hy-MT3-1.8B-i1-GGUF 3907 gguf base_model:tencent/Hy-MT3-1.8B base_model:quantized:tencent/Hy-MT3-1.8B license:apache-2.0
+2026-11-25 dodo09/inkling2-mini-looped-lens-translators 0 
+2026-11-25 mradermacher/Hy-MT3-7B-GGUF 1285 gguf base_model:tencent/Hy-MT3-7B base_model:quantized:tencent/Hy-MT3-7B license:apache-2.0
+2026-11-25 mradermacher/Hy-MT3-7B-i1-GGUF 10873 gguf base_model:tencent/Hy-MT3-7B base_model:quantized:tencent/Hy-MT3-7B license:apache-2.0
+2026-11-25 unslothai/Hy-MT3-1.8B-GGUF 1255 gguf base_model:tencent/Hy-MT3-1.8B base_model:quantized:tencent/Hy-MT3-1.8B license:apache-2.0
+2026-11-25 unslothai/Hy-MT3-7B-GGUF 2497 gguf base_model:tencent/Hy-MT3-7B base_model:quantized:tencent/Hy-MT3-7B license:apache-2.0
+2026-11-25 mradermacher/Hy-MT3-30B-A3B-GGUF 16054 gguf base_model:tencent/Hy-MT3-30B-A3B base_model:quantized:tencent/Hy-MT3-30B-A3B license:apache-2.0
+2026-11-25 unslothai/Hy-MT3-30B-A3B-GGUF 1420 gguf base_model:tencent/Hy-MT3-30B-A3B base_model:quantized:tencent/Hy-MT3-30B-A3B license:apache-2.0
+2026-11-25 CheezOne/prompt-injection-guard-chinese-japanese-korean-english-small 87 base_model:jhu-clsp/mmBERT-small base_model:quantized:jhu-clsp/mmBERT-small license:apache-2.0
+2026-11-25 llm-jp/llm-jp-4.1-8b-thinking-interleaved-sft 97 license:apache-2.0
+2026-11-25 llm-jp/llm-jp-4.1-8b-thinking-sft 23 license:apache-2.0
+2026-11-25 dluch7351/anireal-or-anime-realism-for-moss-image 189 base_model:OpenMOSS-Team/MOSS-Image-Base base_model:adapter:OpenMOSS-Team/MOSS-Image-Base license:apache-2.0
+2026-11-25 WariHima/Model-Release-Audit-for-llm-jp 0 base_model:llm-jp/llm-jp-4-32b-a3b-base base_model:finetune:llm-jp/llm-jp-4-32b-a3b-base license:cc0-1.0
+2026-11-25 mradermacher/Hy-MT3-30B-A3B-i1-GGUF 6340 gguf base_model:tencent/Hy-MT3-30B-A3B base_model:quantized:tencent/Hy-MT3-30B-A3B license:apache-2.0
+2026-11-25 luis177/ddtank-vn 0 
+2026-11-25 Ranjit/gemma-4-12b-it-speech-translation-int4 0 license:apache-2.0
+2026-11-25 CheezOne/reranker-chinese-japanese-korean-small 109 base_model:jhu-clsp/mmBERT-small base_model:quantized:jhu-clsp/mmBERT-small license:apache-2.0
+2026-11-25 mlyang721/inkling2-gated-translator-lens 0 license:mit
+2026-11-25 BeardedMonster/gemma-3-270m-translate-Q8 215 gguf license:gemma
+2026-11-26 Tachyeon/looped-lens-translators 0 license:mit
+2026-11-26 Woleworks/lexicorder-mt-ja-en 66 base_model:Mitsua/elan-mt-bt-ja-en base_model:quantized:Mitsua/elan-mt-bt-ja-en license:cc-by-sa-4.0
+2026-11-26 jenchef/Hy-MT3-1.8B-Q4_K_M-EN-JA-auto-translator.gguf 0 gguf base_model:tencent/Hy-MT3-1.8B base_model:finetune:tencent/Hy-MT3-1.8B license:apache-2.0
+2026-11-26 SabaPivot/inkling2-mini-lens-translator 0 license:mit
+2026-11-26 orcarouter/Hy-MT3-30B-A3B-abliterated 35 base_model:tencent/Hy-MT3-30B-A3B base_model:finetune:tencent/Hy-MT3-30B-A3B license:apache-2.0
+2026-11-26 Xylolabs/Hy-MT3-1.8B-GGUF 2984 gguf base_model:tencent/Hy-MT3-1.8B base_model:quantized:tencent/Hy-MT3-1.8B license:apache-2.0
+2026-11-26 nilpe0555/PLaMo-3-Translate-0.8B-DSpark-drafter-GPU 22 base_model:pfnet/plamo-3-translate-0.8b base_model:finetune:pfnet/plamo-3-translate-0.8b license:other
+2026-11-26 nilpe0555/PLaMo-3-Translate-0.8B-MTP-drafter-GPU 0 base_model:pfnet/plamo-3-translate-0.8b base_model:finetune:pfnet/plamo-3-translate-0.8b license:other
+2026-11-26 orcarouter/Hy-MT3-30B-A3B-abliterated-GGUF 1215 gguf base_model:tencent/Hy-MT3-30B-A3B base_model:quantized:tencent/Hy-MT3-30B-A3B license:apache-2.0
+2026-11-26 Xylolabs/Hy-MT3-7B-GGUF 7970 gguf base_model:tencent/Hy-MT3-7B base_model:quantized:tencent/Hy-MT3-7B license:apache-2.0
+2026-11-26 nilpe0555/PLaMo-3-Translate-0.8B-XDNA1-NPU-runtime 0 base_model:pfnet/plamo-3-translate-0.8b base_model:quantized:pfnet/plamo-3-translate-0.8b license:other
+2026-11-26 xiyihan/AnimeFace-Unified-PE-Core-S16 72 license:apache-2.0
+2026-11-26 rodinaahmed30/qwen2.5-1.5b-masri-translation 100 
+2026-11-26 zelusmeetai/Hy-MT2-1.8B-Q4_0-GGUF 324 gguf base_model:tencent/Hy-MT2-1.8B base_model:quantized:tencent/Hy-MT2-1.8B license:apache-2.0
+2026-11-26 divingclone/Hy-MT3-1.8B-INT4-vLLM 29 base_model:tencent/Hy-MT3-1.8B base_model:quantized:tencent/Hy-MT3-1.8B license:apache-2.0
+2026-11-26 manateelazycat/Hy-MT3-Runtime 0 
+2026-11-26 loom-draft/LiquidAI-LFM2.5-1.2B-JP-202606-loom 0 gguf base_model:LiquidAI/LFM2.5-1.2B-JP-202606-GGUF base_model:finetune:LiquidAI/LFM2.5-1.2B-JP-202606-GGUF li
+2026-11-26 loom-draft/LiquidAI-LFM2.5-1.2B-JP-loom 0 gguf base_model:LiquidAI/LFM2.5-1.2B-JP-GGUF base_model:finetune:LiquidAI/LFM2.5-1.2B-JP-GGUF license:mit
+2026-11-26 kataguru/Vipunen-35B-A4B-Translator-APA7-GGUF 3903 gguf base_model:kataguru/Vipunen-35B-A4B-NVFP4 base_model:quantized:kataguru/Vipunen-35B-A4B-NVFP4 license:apa
+2026-11-26 alphaZimuth/Hy-MT3-30B-A3B-APEX-GGUF 1745 gguf base_model:tencent/Hy-MT3-30B-A3B base_model:quantized:tencent/Hy-MT3-30B-A3B license:apache-2.0
+2026-11-26 chadouming/Hy-MT3-1.8B-int4-ov 35 base_model:tencent/Hy-MT3-1.8B base_model:quantized:tencent/Hy-MT3-1.8B license:apache-2.0
+2026-11-26 chadouming/Hy-MT3-1.8B-int8-ov 34 base_model:tencent/Hy-MT3-1.8B base_model:quantized:tencent/Hy-MT3-1.8B license:apache-2.0
+2026-11-26 chadouming/Hy-MT3-7B-int4-ov 31 base_model:tencent/Hy-MT3-7B base_model:quantized:tencent/Hy-MT3-7B license:apache-2.0
+2026-11-26 chadouming/Hy-MT3-7B-int8-ov 33 base_model:tencent/Hy-MT3-7B base_model:quantized:tencent/Hy-MT3-7B license:apache-2.0
+2026-11-26 Bleepest/looped-lens-translators 0 base_model:thinkingmachines/Inkling-2-Mini base_model:finetune:thinkingmachines/Inkling-2-Mini license:mit
+2026-11-26 loom-draft/llm-jp-llm-jp-4-33b-thinking-loom 0 gguf license:mit
+2026-11-26 rikai-translate/rikai-jp-eng-Bench-265-3.3B-alpha 585 gguf base_model:cyberagent/CAT-Translate-3.3b base_model:finetune:cyberagent/CAT-Translate-3.3b license:mit
+2026-11-26 AdwolfCzar/animeka-style-flux3-klein 0 
+2026-11-26 Xylolabs/Hy-MT3-30B-A3B-GGUF 4079 gguf base_model:tencent/Hy-MT3-30B-A3B base_model:quantized:tencent/Hy-MT3-30B-A3B license:apache-2.0
+2026-11-27 AdwolfCzar/animeka-style-rush-flux3-klein 0 
+2026-11-27 askdkc/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-JA-EN-GGUF 1551 gguf base_model:SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF base_model:quantized:SC117/Qwen3.8-Flash-Nex
+2026-11-27 Udrewthis/MMH3_AnimeStyle 0 license:apache-2.0
+2026-11-27 tobygodat/looped-lens-translators 0 license:mit
+2026-11-27 DGC-AI/Hy-MT3-1.8B-khmer-tokext 0 gguf base_model:tencent/Hy-MT3-1.8B base_model:quantized:tencent/Hy-MT3-1.8B license:apache-2.0
+2026-11-27 Udrewthis/Krea_Anime_Ex 0 license:apache-2.0
+2026-11-27 tuyentx/inkling2-mini-translator-lens 0 license:mit
+2026-11-27 skrishna/looped-lens-translator 0 base_model:thinkingmachines/Inkling-2-Mini base_model:finetune:thinkingmachines/Inkling-2-Mini license:mit
+2026-11-27 Ahmadmardini/Hy-MT3-1.8B-Q4_0-GGUF 405 gguf base_model:tencent/Hy-MT3-1.8B base_model:quantized:tencent/Hy-MT3-1.8B license:apache-2.0
+2026-11-27 kongtong/lingshu-manga-ocr 0 
+2026-11-27 kongtong/lingshu-hy-mt2-1.8b-4bit 5 
+2026-11-27 kongtong/lingshu-hy-mt2-1.8b-abliterated-4bit 61 
+2026-11-27 MinkPhc/visobert-scam-vn 39 
+2026-11-27 kongtong/lingshu-hy-mt2-1.8b-abliterated-8bit 50 
+2026-11-27 kongtong/lingshu-translategemma-4b-it-4bit 45 
+2026-11-27 sappho192/ironworks-translator-1b-v0.1 412 gguf base_model:xiaomi-research/MiLMMT-46-1B-v1.0 base_model:quantized:xiaomi-research/MiLMMT-46-1B-v1.0 licen
+2026-11-27 Jeremy939494/Hy-MT3-7B 38 license:apache-2.0
+2026-11-27 sappho192/ironworks-translator-4b-v0.1 522 gguf base_model:xiaomi-research/MiLMMT-46-4B-v1.0 base_model:quantized:xiaomi-research/MiLMMT-46-4B-v1.0 licen
+2026-11-27 DGC-AI/Hy-MT3-30B-A3B-khmer-tokext 8 gguf base_model:tencent/Hy-MT3-30B-A3B base_model:quantized:tencent/Hy-MT3-30B-A3B license:apache-2.0
+2026-11-27 P363/EuroLLM-1.7B-Slovak-English-Translator-GGUF 500 gguf base_model:utter-project/EuroLLM-1.7B-Instruct base_model:quantized:utter-project/EuroLLM-1.7B-Instruct l
+2026-11-27 matsuxr/plamo-3-translate-0.8b-x86-s4tile-v7 0 base_model:pfnet/plamo-3-translate-0.8b base_model:quantized:pfnet/plamo-3-translate-0.8b license:other
+2026-11-27 Takenoko12345678/Qwen3.5-0.8B-Japanese-SFT-v3-GGUF 1856 gguf base_model:Qwen/Qwen3.5-0.8B base_model:quantized:Qwen/Qwen3.5-0.8B license:apache-2.0
+2026-11-27 Vu74269/vietocr-animesub-finetune-v2 0 license:apache-2.0
+2026-11-27 sappho192/ironworks-translator-4b-v0.2 416 gguf base_model:xiaomi-research/MiLMMT-46-4B-v1.0 base_model:quantized:xiaomi-research/MiLMMT-46-4B-v1.0 licen
+2026-11-28 sappho192/ironworks-translator-1b-v0.2 381 gguf base_model:xiaomi-research/MiLMMT-46-1B-v1.0 base_model:quantized:xiaomi-research/MiLMMT-46-1B-v1.0 licen
+2026-11-28 dadv12/nkap-translate-fr-ewo 20 base_model:facebook/nllb-200-distilled-600M base_model:adapter:facebook/nllb-200-distilled-600M license:cc-by-
+2026-11-28 slickwarren/translategemma-27b-it-Q8_0-GGUF 229 gguf gguf-my-repo base_model:google/translategemma-27b-it base_model:quantized:google/translategemma-27b-it li
+2026-11-28 trucddx/envit5-translation-gguf 135 gguf base_model:VietAI/envit5-translation base_model:quantized:VietAI/envit5-translation license:openrail
+2026-11-28 buiminhphuong/JapaneseChatAI 21 base_model:adapter:Qwen/Qwen2.5-3B-Instruct base_model:Qwen/Qwen2.5-3B-Instruct
+2026-11-28 animeshpthk/dsyphr-indictrans2-mobile 0 
+2026-11-28 Paleos/globasa-translator-stanza-en 0 base_model:stanfordnlp/stanza-en base_model:quantized:stanfordnlp/stanza-en license:cc-by-sa-4.0
+2026-11-28 lethithuyduong62/arknights-endfield-jp-rvc 0 
+2026-11-28 Paleos/globasa-translator-litbank-coref 0 base_model:compnet-renard/bert-base-cased-literary-coref-v2 base_model:quantized:compnet-renard/bert-base-case
+2026-11-28 OpenMOSE/RWKV-7-llm-jp-4.1-8b-thinking 265 base_model:llm-jp/llm-jp-4.1-8b-thinking base_model:finetune:llm-jp/llm-jp-4.1-8b-thinking license:apache-2.0
+2026-11-28 silicondali/doodle-magic-translation 18 license:other
+2026-11-28 DXTO/HY-MT2-1.8B-Manga-JaZh 223 gguf base_model:tencent/Hy-MT2-1.8B base_model:adapter:tencent/Hy-MT2-1.8B license:other
+2026-11-28 kalle07/Hy-MT3-7B-heresy-ara-GGUF 4082 gguf base_model:tencent/Hy-MT3-7B base_model:quantized:tencent/Hy-MT3-7B license:apache-2.0
+2026-11-28 sanjayamaharjan/meeting-translator-models 0 license:other
+2026-11-28 mangaba-ai/Mangaba-Carros-BR 43 base_model:openai/clip-vit-large-patch14-336 base_model:finetune:openai/clip-vit-large-patch14-336 license:mit
+2026-11-28 mangaba-ai/Mangaba-RaioX-Torax 44 base_model:microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224 base_model:finetune:microsoft/BiomedCLIP-P
+2026-11-28 mangaba-ai/Mangaba-Previsao 42 base_model:amazon/chronos-bolt-small base_model:finetune:amazon/chronos-bolt-small license:apache-2.0
+2026-11-28 Tdhdcd/Hy-MT3-1.8B-Q4_K_M-GGUF 222 gguf base_model:tencent/Hy-MT3-1.8B-GGUF base_model:quantized:tencent/Hy-MT3-1.8B-GGUF license:apache-2.0
+2026-11-28 mangaba-ai/Mangaba-Embed 39 base_model:intfloat/multilingual-e5-base base_model:finetune:intfloat/multilingual-e5-base license:mit
+2026-11-28 mangaba-ai/Mangaba-Entidades-Juridicas 54 base_model:sagui-nlp/debertinha-ptbr-xsmall-lenerbr base_model:finetune:sagui-nlp/debertinha-ptbr-xsmall-lener
+2026-11-28 mangaba-ai/Mangaba-Embed-Edge 60 base_model:intfloat/multilingual-e5-small base_model:quantized:intfloat/multilingual-e5-small license:mit
+2026-11-29 Sakaoto23/Hy-MT2-30B-A3B 38 license:apache-2.0
+2026-11-29 JustInEchoes/Senko-san-NAI-V5-Curated-ORIGINAL-ANIME-ULTRA-MOSS-Image-SFT-V1 0 base_model:OpenMOSS-Team/MOSS-Image-SFT base_model:adapter:OpenMOSS-Team/MOSS-Image-SFT
+2026-11-29 david-vodopija/inkling2-translator-lens 0 license:mit
+2026-11-29 sappho192/ironworks-translator-1b-v0.3 167 gguf base_model:xiaomi-research/MiLMMT-46-1B-v1.0 base_model:quantized:xiaomi-research/MiLMMT-46-1B-v1.0 licen
+2026-11-29 sappho192/ironworks-translator-4b-v0.3 225 gguf base_model:xiaomi-research/MiLMMT-46-4B-v1.0 base_model:quantized:xiaomi-research/MiLMMT-46-4B-v1.0 licen
+2026-11-29 mradermacher/Qwen3.5-0.8B-Japanese-SFT-v3-GGUF 1033 gguf base_model:Takenoko12345678/Qwen3.5-0.8B-Japanese-SFT-v3 base_model:quantized:Takenoko12345678/Qwen3.5-0.
+2026-11-29 mradermacher/HY-MT2-1.8B-Manga-JaZh-GGUF 789 gguf base_model:DXTO/HY-MT2-1.8B-Manga-JaZh base_model:adapter:DXTO/HY-MT2-1.8B-Manga-JaZh license:other
+2026-11-29 jaykwok/MOSS-Transcribe-Diarize-JA-Anime 201 base_model:OpenMOSS-Team/MOSS-Transcribe-Diarize base_model:finetune:OpenMOSS-Team/MOSS-Transcribe-Diarize lic
+2026-11-29 jaykwok/MOSS-Transcribe-Diarize-JA-Anime-GGUF 10324 gguf base_model:jaykwok/MOSS-Transcribe-Diarize-JA-Anime base_model:quantized:jaykwok/MOSS-Transcribe-Diarize-
+2026-11-29 rassmos/translategemma-4b-it-all2ar-GGUF 1009 gguf base_model:google/translategemma-4b-it base_model:quantized:google/translategemma-4b-it license:gemma
+2026-11-29 Kta-jpn/llm2026-rr-c016-v1g 43 base_model:cl-nagoya/ruri-v3-reranker-310m base_model:finetune:cl-nagoya/ruri-v3-reranker-310m license:cc-by-s
+2026-11-29 Piolodiusz/translator-en-pl-235m-v2 38 license:gpl-2.0
+2026-11-29 Kta-jpn/llm2026-rr-c019-v1 29 base_model:cl-nagoya/ruri-v3-reranker-310m base_model:finetune:cl-nagoya/ruri-v3-reranker-310m license:cc-by-s
+2026-11-29 Kta-jpn/llm2026-c049-rr 27 base_model:cl-nagoya/ruri-v3-reranker-310m base_model:finetune:cl-nagoya/ruri-v3-reranker-310m license:cc-by-s
+2026-11-29 Kta-jpn/llm2026-c080-rr 31 base_model:cl-nagoya/ruri-v3-reranker-310m base_model:finetune:cl-nagoya/ruri-v3-reranker-310m license:cc-by-s
+2026-11-29 Kta-jpn/llm2026-rr-c098-cross5 30 base_model:cl-nagoya/ruri-v3-reranker-310m base_model:finetune:cl-nagoya/ruri-v3-reranker-310m license:cc-by-s
+2026-11-29 Kta-jpn/llm2026-ruri-c161-fullhit-cross5 32 base_model:cl-nagoya/ruri-v3-reranker-310m base_model:finetune:cl-nagoya/ruri-v3-reranker-310m license:cc-by-s
+2026-11-29 Kta-jpn/llm2026-bge-c103-cross5 29 base_model:BAAI/bge-reranker-v2-m3 base_model:finetune:BAAI/bge-reranker-v2-m3 license:cc-by-sa-4.0
+2026-11-29 Kta-jpn/llm2026-bge-c153-clean-cross5 30 base_model:BAAI/bge-reranker-v2-m3 base_model:finetune:BAAI/bge-reranker-v2-m3 license:cc-by-sa-4.0
+2026-11-29 Kta-jpn/llm2026-qwen3-c153-clean-cross5 41 base_model:Qwen/Qwen3-Reranker-0.6B base_model:finetune:Qwen/Qwen3-Reranker-0.6B license:cc-by-sa-4.0
+2026-11-29 Kta-jpn/llm2026-qenc-ruri-c154 35 base_model:cl-nagoya/ruri-v3-310m base_model:finetune:cl-nagoya/ruri-v3-310m license:cc-by-sa-4.0
+2026-11-29 Kta-jpn/llm2026-qenc-bge-c154 36 base_model:BAAI/bge-m3 base_model:finetune:BAAI/bge-m3 license:cc-by-sa-4.0
+2026-11-29 Kta-jpn/llm2026-reader-c178-best 31 base_model:Qwen/Qwen3.5-0.8B base_model:finetune:Qwen/Qwen3.5-0.8B license:cc-by-sa-4.0
+2026-11-29 Kta-jpn/llm2026-reader-c181-fmerge-q92-a35 30 base_model:Qwen/Qwen3.5-0.8B base_model:finetune:Qwen/Qwen3.5-0.8B license:cc-by-sa-4.0
+2026-11-29 masahiroid/llm-jp-4.1-32b-a3b-thinking-Pyrite-GGUF 2196 gguf base_model:llm-jp/llm-jp-4.1-32b-a3b-thinking base_model:quantized:llm-jp/llm-jp-4.1-32b-a3b-thinking lic
+2026-11-29 tarantila/voicework-translators 0 license:cc-by-4.0
+2026-11-29 saltpi/iplay-translation-models 104 gguf license:apache-2.0
+2026-11-29 muscgab/manga-text-mask-birefnet 85 base_model:facebook/dinov3-vitb16-pretrain-lvd1689m base_model:finetune:facebook/dinov3-vitb16-pretrain-lvd168
+2026-11-29 Udrewthis/Mature_Anime_MiniMax 0 license:apache-2.0
+2026-11-29 llmfan46/gemma-4-31B-it-uncensored-heretic-Japanese-to-English-Translator-GGUF 8295 gguf base_model:llmfan46/gemma-4-31B-it-uncensored-heretic-Japanese-to-English-Translator base_model:quantized
+2026-11-30 dqkirby/qwen2.5-0.5b-en-es-translator 209 
+2026-11-30 strangelab/manga-ocr-base-fp16-safetensors 75 base_model:kha-white/manga-ocr-base base_model:quantized:kha-white/manga-ocr-base license:apache-2.0
+2026-11-30 llmfan46/gemma-4-31B-it-uncensored-heretic-Japanese-to-English-Translator 106 base_model:llmfan46/gemma-4-31B-it-uncensored-heretic-v1 base_model:finetune:llmfan46/gemma-4-31B-it-uncensore
+2026-11-30 gideongeorge/tangale-to-english-translations 26 base_model:facebook/nllb-200-distilled-600M base_model:adapter:facebook/nllb-200-distilled-600M license:cc-by-
+2026-11-30 gideongeorge/english-to-tangale-translations 30 base_model:facebook/nllb-200-distilled-600M base_model:adapter:facebook/nllb-200-distilled-600M license:cc-by-
+2026-11-30 kikiwise/kv-translators 0 
+2026-11-30 SkyGazerZ/PaddleOCR-VL-1.6-manga-yomiframe-GGUF 417 gguf base_model:PaddlePaddle/PaddleOCR-VL-1.6 base_model:finetune:PaddlePaddle/PaddleOCR-VL-1.6 license:apache
+2026-11-30 mradermacher/gemma-4-31B-it-uncensored-heretic-Japanese-to-English-Translator-GGUF 3224 gguf base_model:llmfan46/gemma-4-31B-it-uncensored-heretic-Japanese-to-English-Translator base_model:quantized
+2026-11-30 mradermacher/gemma-4-31B-it-uncensored-heretic-Japanese-to-English-Translator-i1-GGUF 7447 gguf base_model:llmfan46/gemma-4-31B-it-uncensored-heretic-Japanese-to-English-Translator base_model:quantized
+2026-11-30 nagohachi/tiny-lm-v3.1-japanese-1b-base 226 
+2026-11-30 nagohachi/tiny-lm-v3.1-japanese-1b-sft 224 base_model:nagohachi/tiny-lm-v3.1-japanese-1b-base base_model:finetune:nagohachi/tiny-lm-v3.1-japanese-1b-base
+2026-11-30 shalomlijo/bublr-translation-models 0 license:mpl-2.0
+2026-11-30 wew571/vinai-translate-en2vi-v2 46 base_model:vinai/vinai-translate-en2vi-v2 base_model:finetune:vinai/vinai-translate-en2vi-v2 license:agpl-3.0
+2026-11-30 wew571/elan-mt-bt-ja-en 45 base_model:Mitsua/elan-mt-bt-ja-en base_model:finetune:Mitsua/elan-mt-bt-ja-en license:cc-by-sa-4.0
+2026-11-30 paincupid/Hy-MT3-7B-GGUF 108 gguf base_model:tencent/Hy-MT3-7B base_model:quantized:tencent/Hy-MT3-7B license:apache-2.0
+2026-11-30 paincupid/Hy-MT3-30B-A3B-GGUF 85 gguf base_model:tencent/Hy-MT3-30B-A3B base_model:quantized:tencent/Hy-MT3-30B-A3B license:apache-2.0
+2026-11-30 ryderwishart/chantless-icl-translation-gguf 1117 gguf base_model:Qwen/Qwen3-4B base_model:quantized:Qwen/Qwen3-4B license:apache-2.0
+2026-11-30 InYourDreamz/HY-MT1.5-1.8B-Q4_0-GGUF 248 gguf base_model:tencent/HY-MT1.5-1.8B-GGUF base_model:quantized:tencent/HY-MT1.5-1.8B-GGUF license:other
+2026-11-30 Serkan007/TranslateGemma-4B 29 license:mit
+2026-11-30 Serkan007/TranslateGemma-27B 81 license:gemma
+2026-11-30 Serkan007/TranslateGemma-12B 81 license:gemma
+2026-11-30 Udrewthis/Anime_Hen_1 0 license:apache-2.0
+2026-11-30 pinaltech/envoy-translate 0 license:other
+2026-11-30 llmfan46/Qwen3.8-27B-Ultra-Uncensored-Heretic-Japanese-to-English-Translator-GGUF 4818 gguf base_model:llmfan46/Qwen3.8-27B-Ultra-Uncensored-Heretic-Japanese-to-English-Translator base_model:quanti
+2026-11-30 llmfan46/Qwen3.8-27B-Ultra-Uncensored-Heretic-Japanese-to-English-Translator 141 base_model:Qwen/Qwen3.8-27B base_model:finetune:Qwen/Qwen3.8-27B license:apache-2.0
+2026-11-30 aoiandroid/hy-mt2-1.8b-gguf-q4k 143 gguf
+2026-12-01 EdonFetaji/translategemma-mk-sq 0 base_model:google/translategemma-12b-it base_model:finetune:google/translategemma-12b-it license:gemma
+2026-12-01 mangaba-ai/Mangaba-Reforma-Tributaria-1.7B 0 base_model:mlx-community/Qwen3-1.7B-4bit base_model:adapter:mlx-community/Qwen3-1.7B-4bit license:apache-2.0
+2026-12-01 mradermacher/Qwen3.8-27B-Ultra-Uncensored-Heretic-Japanese-to-English-Translator-GGUF 4579 gguf base_model:llmfan46/Qwen3.8-27B-Ultra-Uncensored-Heretic-Japanese-to-English-Translator base_model:quanti
+2026-12-01 NilEneb/ukde-translator-models 0 license:cc-by-4.0
+2026-12-01 mradermacher/Qwen3.8-27B-Ultra-Uncensored-Heretic-Japanese-to-English-Translator-i1-GGUF 10677 gguf base_model:llmfan46/Qwen3.8-27B-Ultra-Uncensored-Heretic-Japanese-to-English-Translator base_model:quanti
+2026-12-01 Birju778/sdxl-ip2p-animestyle-version2 0 
+2026-12-01 mangaba-ai/Mangaba-Flash-Ferramentas-1B 22 base_model:ibm-granite/granite-4.0-1b base_model:adapter:ibm-granite/granite-4.0-1b license:apache-2.0
+2026-12-01 janantos/translategemma-12b-it-loom 0 gguf base_model:mradermacher/translategemma-12b-it-GGUF base_model:finetune:mradermacher/translategemma-12b-it
+2026-12-01 sebekblessing/holo-manga-translate 111 license:apache-2.0
+2026-12-01 bclownin/ancient-translator-granite-3b 18 base_model:ibm-granite/granite-4.2-3b base_model:adapter:ibm-granite/granite-4.2-3b license:apache-2.0
+2026-12-01 bclownin/ancient-translator-granite-8b 22 base_model:ibm-granite/granite-4.2-8b base_model:adapter:ibm-granite/granite-4.2-8b license:apache-2.0
+2026-12-01 bclownin/ancient-translator-gemma-12b 18 license:apache-2.0
+2026-12-01 AARecords/AAR-AnimeReID 0 base_model:facebook/dinov2-with-registers-large base_model:quantized:facebook/dinov2-with-registers-large lice
+2026-12-01 greg-gajda/Riva-Translate-4B-Instruct-v2-GGUF 333 gguf base_model:nvidia/Riva-Translate-4B-Instruct-v2 base_model:quantized:nvidia/Riva-Translate-4B-Instruct-v2
+2026-12-02 cheahour/khmer-translation-v2.3 55 
+2026-12-02 anime-shh/osu-beatmap-generator-v3 25 license:cc-by-nc-4.0
+2026-12-02 xxnuo/mtran-hy-mt3 0 license:other
+2026-12-02 ELEJOAI/Wren-Translate-270M-6L 44 base_model:google/t5gemma-2-270m-270m base_model:finetune:google/t5gemma-2-270m-270m license:other
+2026-12-02 jackhan-amd/Hy-MT2-7B-MXFP4 43 base_model:tencent/Hy-MT2-7B base_model:quantized:tencent/Hy-MT2-7B license:apache-2.0
+2026-12-02 BH-Language-AI/bh-translate-1-9b 45 base_model:Qwen/Qwen3.5-9B base_model:adapter:Qwen/Qwen3.5-9B license:apache-2.0
+2026-12-02 jackhan-amd/Index-Translate-2B-MXFP4 45 base_model:IndexTeam/Index-Translate-2B base_model:quantized:IndexTeam/Index-Translate-2B license:apache-2.0
+2026-12-02 jackhan-amd/Index-Translate-9B-MXFP4 45 base_model:IndexTeam/Index-Translate-9B base_model:quantized:IndexTeam/Index-Translate-9B license:apache-2.0
+2026-12-02 dhivyamadhavan/english_translation 0 
+2026-12-02 dhivyamadhavan/english_thanglish_translation 44 
+2026-12-02 cinderella233/manga-text-glyph-counter 28 license:cc-by-nc-sa-4.0
+2026-12-02 yosef-samy019/translategemma-4b-it-4bit 23 base_model:google/translategemma-4b-it base_model:quantized:google/translategemma-4b-it
+2026-12-02 AWSL688/noob-sdxl-controlnet-lineart_anime 553 base_model:Laxhar/noobai-xl-EarlyAccess base_model:adapter:Laxhar/noobai-xl-EarlyAccess license:other
+2026-12-02 SandLogicTechnologies/Hy-MT3-7B-GGUF 1058 gguf base_model:tencent/Hy-MT3-7B base_model:quantized:tencent/Hy-MT3-7B license:apache-2.0
+2026-12-02 tinylens/tiny-manga-ocr-small 36 base_model:timm/convnext_atto.d2_in1k base_model:quantized:timm/convnext_atto.d2_in1k license:apache-2.0
+2026-12-02 tinylens/tiny-manga-ocr-base 34 base_model:timm/convnext_nano.in12k_ft_in1k base_model:quantized:timm/convnext_nano.in12k_ft_in1k license:apac
+2026-12-02 nde-dilan/basaa-translation-opus 34 license:apache-2.0
+2026-12-02 davidguzmanr/VITS-JSUT-Japanese 25 license:other
+2026-12-02 sandeepramgolam/isometric-anime-map-flux2-klein-4b 37 base_model:black-forest-labs/FLUX.2-klein-base-4B base_model:adapter:black-forest-labs/FLUX.2-klein-base-4B li
+2026-12-02 gradients-io-tournaments/Qwen2.5-3B-Japanese-4bit 24 base_model:gradients-io-tournaments/organic_bc3b0174-3f58-49e3-9284-20102e25acdf base_model:quantized:gradient
+2026-12-02 SOTAagi2030/Lumen-3B-Translator 0 license:mit
+2026-12-03 arcrek/pii-masking-vn-19 0 
+2026-12-03 Xylolabs/Hy-MT3-7B-Tenstorrent-Tensix 0 base_model:tencent/Hy-MT3-7B base_model:quantized:tencent/Hy-MT3-7B license:apache-2.0
+2026-12-03 Xylolabs/Hy-MT3-1.8B-Tenstorrent-Tensix 0 base_model:tencent/Hy-MT3-1.8B base_model:quantized:tencent/Hy-MT3-1.8B license:apache-2.0
+2026-12-03 davidguzmanr/EveryVoice-JSUT-Japanese 0 license:other
+2026-12-03 thangkt/prism-vn-sweep-1203 0 
+2026-12-03 sorryhyun/paddleocr-vl-1.8-manga-ft 0 base_model:PaddlePaddle/PaddleOCR-VL-1.8 base_model:finetune:PaddlePaddle/PaddleOCR-VL-1.8 license:apache-2.0
+2026-12-03 zelusmeetai/Hy-MT3-1.8B-Q4_0-GGUF 278 gguf base_model:tencent/Hy-MT3-1.8B base_model:quantized:tencent/Hy-MT3-1.8B license:apache-2.0
+2026-12-03 zelusmeetai/Hy-MT3-7B-Q4_0-GGUF 192 gguf base_model:tencent/Hy-MT3-7B base_model:quantized:tencent/Hy-MT3-7B license:apache-2.0
+2026-12-03 Xylolabs/Hy-MT3-30B-A3B-Tenstorrent-Tensix 0 base_model:tencent/Hy-MT3-30B-A3B base_model:quantized:tencent/Hy-MT3-30B-A3B license:apache-2.0
+2026-12-04 nzgnzg73/Urdu_Devanagari_Translation 0 license:mit
+2026-12-04 alice32/qwen3-0.6b-translate-research 3 gguf gguf-compatible base_model:Qwen/Qwen3-0.6B base_model:adapter:Qwen/Qwen3-0.6B license:other
+2026-12-04 BaireDon/plamo-3-translate-31b-QB-Mix-GGUF 508 gguf base_model:pfnet/plamo-3-translate-31b base_model:quantized:pfnet/plamo-3-translate-31b license:other
+2026-12-04 flowops-vn/seal-pii 38 base_model:urchade/gliner_multi-v2.1 base_model:quantized:urchade/gliner_multi-v2.1 license:apache-2.0
+2026-12-04 22ppw/manga-reader-coreml-models 0 license:other
+2026-12-04 leafmoone/LatentDragon-F32C128-Anime 148 base_model:KBlueLeaf/LatentDragon-F32C128 base_model:finetune:KBlueLeaf/LatentDragon-F32C128 license:apache-2.
+2026-12-04 mradermacher/qwen2.5-1.5b-masri-translation-GGUF 284 gguf base_model:rodinaahmed30/qwen2.5-1.5b-masri-translation base_model:quantized:rodinaahmed30/qwen2.5-1.5b-m
+2026-12-04 zerostratos/qwen-asr-hymt2-converged 11 base_model:Qwen/Qwen3-ASR-0.6B base_model:finetune:Qwen/Qwen3-ASR-0.6B
+2026-12-04 ianguiller/small-translator-en-pt-54M 0 
+2026-12-04 jordimas/translategemma-4b-it-ct2 14 base_model:google/translategemma-4b-it base_model:quantized:google/translategemma-4b-it license:gemma
+2026-12-04 Boylt/da-lan-video-translator 0 
+2026-12-04 jordimas/translategemma-12b-it-ct2 12 base_model:google/translategemma-12b-it base_model:quantized:google/translategemma-12b-it license:gemma
+2026-12-04 VectorPrivacy/Hy-MT3-1.8B-GGUF 227 gguf base_model:tencent/Hy-MT3-1.8B base_model:quantized:tencent/Hy-MT3-1.8B license:apache-2.0
+2026-12-05 Omnico/Hy-MT3-7B-oQ4e 0 
+2026-12-05 xkJhoan/translationAPI-models 0 
+2026-12-05 enjay27/Hy-MT3-Blue-Protocol-Translator-JA-KO 13 gguf
+2026-12-05 tatsumiil0911/bert-base-japanese-v3-marc_ja 0 
+2026-12-05 NyawirA12/yoruba-menyo-translator 1 
+2026-12-05 thianngunsang/byt5-tapong-translator 0 
+2026-12-05 aivora-ai/aivora-translate-nemo 0 license:cc-by-nc-4.0
+2026-12-05 prcr98/suvereign-ru-anime-dit-0.4b 0 license:apache-2.0
+2026-12-05 ligxt/flipbook-studio-anime-lcm-int8 0 base_model:SimianLuo/LCM_Dreamshaper_v7 base_model:quantized:SimianLuo/LCM_Dreamshaper_v7 license:mit
+# official organisations (f1)
+2026-10-19 shisa-ai/shisa-de-2.1 258
+2026-10-19 tencent/Hy-Memory-30B-A3B-GGUF 11855
+2026-10-19 inclusionAI/Ling-3.0-flash-Sante 1775
+2026-10-19 LiquidAI/LFM3-VL-2B 29588
+2026-10-19 LiquidAI/LFM3-VL-2B-GGUF 161084
+2026-10-19 LiquidAI/LFM2.5-24B-A2B-DSpark 1290
+2026-10-20 LiquidAI/LFM2.5-24B-A2B-DSpark-GGUF 3732
+2026-10-21 tencent/Hy-Nomas 25436
+2026-10-21 baidu/ERNIE-5.5-Flash-Base 7897
+2026-10-21 inclusionAI/Ling-3.0-tiny-UBTree 962
+2026-10-21 LiquidAI/LFM3-Omni-2B 25122
+2026-10-22 tencent/Hy-SimulMT-30B-A3B 700
+2026-10-22 tencent/Hy-SimulMT-30B-A3B-GGUF 6128
+2026-10-22 tencent/Hy-SimulMT-30B-A3B-Interleave 420
+2026-10-22 tencent/Hy-SimulMT-30B-A3B-Interleave-GGUF 3176
+2026-10-22 tencent/WeVisOne-VL-2B 10287
+2026-10-22 tencent/WeVisOne-VL-4B 32579
+2026-10-22 ibm-granite/granite-switch-4.1-8b-GGUF 10573
+2026-10-22 ibm-granite/granite-switch-4.1-30b-GGUF 6407
+2026-10-23 internlm/Sage-S2.1 2767
+2026-10-23 allenai/OlmoEarth-v1_2-FT-LFMC-Base 0
+2026-10-23 LiquidAI/LFM3-1.7B 140064
+2026-10-24 LiquidAI/LFM3-1.7B-ONNX 1608
+2026-10-24 LiquidAI/LFM3-1.7B-GGUF 372483
+2026-10-24 tencent/Hy-Nomas-Diffusers 80
+2026-10-24 LiquidAI/d1-2B 18239
+2026-10-24 LiquidAI/d1-Omni-2B 7645
+2026-10-25 inclusionAI/Ling-3.1-flash-base 848
+2026-10-26 baidu/Unlimited-OCR-2 457545
+2026-10-26 inclusionAI/LBS-27B 1741
+2026-10-26 pfnet/plamo-3-translate-31b 1147
+2026-10-26 LiquidAI/LFM3-1.7B-Base 14598
+2026-10-26 LiquidAI/LFM3-VL-2B-ONNX 578
+2026-10-27 LiquidAI/LFM3-Omni-2B-GGUF 392546
+2026-10-27 LiquidAI/LFM3-Audio-2B-ONNX 1184
+2026-10-27 LiquidAI/d1-2B-ONNX 778
+2026-10-27 inclusionAI/Ling-3.0-flash-Sante-fp8 650
+2026-10-27 inclusionAI/Qwen3.8-Flash-Next-singprobe 587
+2026-10-27 inclusionAI/GLM-5.3-Flash-singprobe 482
+2026-10-27 inclusionAI/Ling-3.1-flash-1019 4078
+2026-10-27 pfnet/plamo-3-translate-31b-W4A16 599
+2026-10-27 pfnet/plamo-3-translate-31b-W4AFP8 193
+2026-10-27 pfnet/plamo-3-translate-31b-GGUF 21191
+2026-10-27 pfnet/plamo-3-translate-8b 2146
+2026-10-27 pfnet/plamo-3-translate-8b-W4A16 410
+2026-10-27 pfnet/plamo-3-translate-8b-W4AFP8 209
+2026-10-27 pfnet/plamo-3-translate-8b-GGUF 76970
+2026-10-27 pfnet/plamo-3-translate-2b 6167
+2026-10-27 pfnet/plamo-3-translate-2b-W4A16 292
+2026-10-27 pfnet/plamo-3-translate-2b-W4AFP8 188
+2026-10-27 pfnet/plamo-3-translate-2b-GGUF 95356
+2026-10-27 pfnet/plamo-3-translate-0.8b 4475
+2026-10-27 pfnet/plamo-3-translate-0.8b-W4A16 261
+2026-10-27 pfnet/plamo-3-translate-0.8b-W4AFP8 199
+2026-10-27 pfnet/plamo-3-translate-0.8b-GGUF 119783
+2026-10-27 shisa-ai/Nanbeige4.3-33B-DMS-2x 0
+2026-10-27 LiquidAI/LFM3-Omni-2B-ONNX 1117
+2026-10-27 LiquidAI/d1-Omni-2B-ONNX 325
+2026-10-27 LiquidAI/LFM3-Audio-2B-GGUF 390707
+2026-10-27 LiquidAI/d1-2B-GGUF 44083
+2026-10-27 LiquidAI/d1-Omni-2B-GGUF 186420
+2026-10-28 ibm-granite/granite-speech-5.0-2b-ONNX 2958
+2026-10-29 ByteDance-Seed/GenFirst 0
+2026-10-29 tencent/Hy4 7876
+2026-10-30 inclusionAI/ZwZ2-4B-GGUF 3775
+2026-10-30 inclusionAI/ZwZ2-9B-GGUF 4884
+2026-10-30 inclusionAI/ZwZ2-27B-GGUF 3138
+2026-10-30 ibm-granite/granite-embedding-748m-vision-r2 654
+2026-11-02 moonshotai/Kimi-K3.1-Pro 137075
+2026-11-05 allenai/maniflow-tb 118
+2026-11-05 allenai/Molmo2-4B-tb 108
+2026-11-05 ByteDance-Seed/Cross-Layer-TopK-CLT 654
+2026-11-05 ByteDance-Seed/Qwen3-30B-A3B-MoE-SAE 0
+2026-11-06 ByteDance-Seed/Cola2 3665
+2026-11-06 internlm/Sage-SciPerception 2480
+2026-11-06 NousResearch/Arete-27B 24516
+2026-11-07 tencent/Qwen3.8-27B-DSpine-b16 14710
+2026-11-08 pfnet/plamo-3-8b-fin-instruct 1264
+2026-11-10 inclusionAI/ZoomGain-4B 1149
+2026-11-10 inclusionAI/ZoomGain-9B 2467
+2026-11-11 inclusionAI/ZoomGain-4B-GGUF 2230
+2026-11-11 inclusionAI/ZoomGain-9B-GGUF 16906
+2026-11-11 inclusionAI/SingVL_S1_4B 3420
+2026-11-12 sbintuitions/ja-typo-detector-modernbert-ja-base-310m 73
+2026-11-12 inclusionAI/SingVL_S1_4B_GGUF 1882
+2026-11-12 sbintuitions/ja-typo-detector-modernbert-ja-base-30m 51
+2026-11-12 sbintuitions/ja-typo-detector-modernbert-ja-base-70m 34
+2026-11-12 sbintuitions/ja-typo-detector-modernbert-ja-base-130m 49
+2026-11-12 inclusionAI/Duo-1.2-causal-base 24364
+2026-11-12 inclusionAI/Duo-1.0-distill 14551
+2026-11-12 inclusionAI/Duo-1.0-causal-base 13956
+2026-11-13 inclusionAI/Duo-1.0-distill-quant 17649
+2026-11-14 tencent/WeVisForensics 185
+2026-11-15 internlm/Sage-S2.1-Flash 2872
+2026-11-15 allenai/olmicro-275m-base 15553
+2026-11-15 allenai/olmicro-450m-base 9280
+2026-11-15 allenai/olmicro-810m-base 13576
+2026-11-15 allenai/olmicro-1.4b-base 17127
+2026-11-15 allenai/olmicro-2.7b-base 25283
+2026-11-16 inclusionAI/invoker-render-1.0 106694
+2026-11-16 tencent/TiMiHOKGameTranslator 0
+2026-11-16 tencent/WePocketModel1.0-2B 715
+2026-11-17 tencent/Hy-MT3-30B-A3B 8138
+2026-11-17 tencent/Hy-MT3-30B-A3B-GGUF 100567
+2026-11-17 tencent/Hy-MT3-7B 2351
+2026-11-17 tencent/Hy-MT3-7B-GGUF 112669
+2026-11-17 tencent/Hy-MT3-1.8B 3170
+2026-11-17 tencent/Hy-MT3-1.8B-GGUF 77995
+2026-11-17 tencent/Hy4-flash 21105
+2026-11-17 tencent/Hy4-flash-base 1849
+2026-11-17 tencent/WePocketModel1.0-4B 1501
+2026-11-17 tencent/WePocketModel1.0-2B-GGUF 5322
+2026-11-17 tencent/WePocketModel1.0-4B-GGUF 9298
+2026-11-17 tencent/WeMM-Video-35BA3B 3639
+2026-11-17 tencent/WeMM-Video-35BA3B-GGUF 30249
+2026-11-17 tencent/WeMM-Video-9B 2278
+2026-11-17 tencent/WeMM-Video-9B-GGUF 24110
+2026-11-17 tencent/WeMM-Video-4B 1609
+2026-11-17 tencent/WeMM-Video-4B-GGUF 17186
+2026-11-17 tencent/WeMM-Video-2B 3111
+2026-11-17 tencent/WeMM-Video-2B-GGUF 23642
+2026-11-17 swiss-ai/tiny-processor-apertus1p5 362
+2026-11-17 allenai/RoboTracker 0
+2026-11-18 allenai/RoboTracker-Warp 0
+2026-11-18 tencent/Hy4-base 1713
+2026-11-18 inclusionAI/LingSante-3.1-air-VL-MXFP4 1507
+2026-11-18 tencent/WeMM-Ecom-0.8B 3265
+2026-11-18 tencent/WeMM-Ecom-2B 2244
+2026-11-18 tencent/WeMM-Ecom-4B 2775
+2026-11-18 tencent/WeMM-Ecom-9B 2889
+2026-11-18 tencent/WeMM-Ecom-35B-A3B 4050
+2026-11-18 mistralai/Mistral-Multimodal-Embed-1B 6779
+2026-11-19 inclusionAI/LingSante-3.1-flash 4614
+2026-11-19 inclusionAI/LingSante-3.1-air-VL 7108
+2026-11-19 inclusionAI/DeepSeek-V4.1-Flash-1017-singprobe 1041
+2026-11-19 inclusionAI/Ling-3.1-flash-1019-singprobe 1052
+2026-11-19 allenai/ACE2.5-ERA5 447
+2026-11-20 inclusionAI/LingSante-Pulse-1.0 1248
+2026-11-20 allenai/LitAgent-Joint-SFT-9B-lg7eae-2n 33
+2026-11-22 inclusionAI/LingSante-3.1-flash-MXFP4 1888
+2026-11-23 tencent/WeMM-Ecom-0.8B-GGUF 3833
+2026-11-23 tencent/WeMM-Ecom-2B-GGUF 7850
+2026-11-23 tencent/WeMM-Ecom-4B-GGUF 5628
+2026-11-23 tencent/WeMM-Ecom-9B-GGUF 9042
+2026-11-23 tencent/WeMM-Ecom-35B-A3B-GGUF 19289
+2026-11-23 inclusionAI/Ling-3.2-air 5387
+2026-11-23 internlm/Sage-Interaction 1916
+2026-11-23 baidu/ERNIE-5.5-Flash-Preview 12838
+2026-11-23 baidu/ERNIE-5.5-Flash-Preview-BF16 2688
+2026-11-23 ibm-granite/granite-docling-v2-2b 10472
+2026-11-24 tencent/OmniEVIE-4B 2227
+2026-11-24 allenai/Molmo3-4B 1931
+2026-11-25 baidu/Unlimited-SVG 24016
+2026-11-25 inclusionAI/Ming-Image-0.2-Design 3060
+2026-11-25 inclusionAI/Ming-Image-0.2-Design-Layer 649
+2026-11-26 inclusionAI/Skill-Venus-Embedding-0.6B 2704
+2026-11-26 allenai/molmoweb2_27B 376
+2026-11-26 allenai/molmoweb2_27B_stage1 206
+2026-11-26 allenai/molmoweb2_27B_stage2 202
+2026-11-26 allenai/molmoweb2_4B_stage1 257
+2026-11-26 allenai/molmoweb2_4B_stage2 269
+2026-11-27 internlm/Sage-Med-Preview 1715
+2026-11-27 tokyotech-llm/SwaFlow-150M 83
+2026-11-27 tencent/Hy-Embodied-Apexio-1.0 0
+2026-11-27 tencent/Hy-Embodied-Apexio-1.0-nano-umt5 0
+2026-11-27 tencent/Hy-Embodied-Apexio-1.0-s-umt5 0
+2026-11-27 tencent/Hy-Embodied-Apexio-1.0-m-umt5 0
+2026-11-27 tencent/Hy-Embodied-Apexio-1.0-nano-hy05 0
+2026-11-27 tencent/Hy-Embodied-Apexio-1.0-s-hy05 0
+2026-11-27 tencent/Hy-Embodied-Apexio-1.0-m-hy05 0
+2026-11-27 tencent/Hy-Embodied-Apexio-1.0-s-rynn1.1 0
+2026-11-27 tencent/Hy-Embodied-Apexio-1.0-m-hy05-RoboTwin 24
+2026-11-27 tokyotech-llm/SwaFlow-AR-150M 94
+2026-11-27 tokyotech-llm/SwaFlow-3B-EMA 38
+2026-11-27 tokyotech-llm/SwaFlow-3B-Instruct 35
+2026-11-27 tokyotech-llm/SwaFlow-3B-EMA-Instruct 33
+2026-11-27 tokyotech-llm/SwaFlow-AR-500M 86
+2026-11-27 tokyotech-llm/SwaFlow-500M 82
+2026-11-28 tokyotech-llm/SwaFlow-1B 119
+2026-11-28 tokyotech-llm/SwaFlow-AR-1B 126
+2026-11-28 tokyotech-llm/SwaFlow-3B 392
+2026-11-30 tencent/Tencent-Yuanbao-Reranker-v1.5-2B 522
+2026-11-30 tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B 477
+2026-11-30 inclusionAI/ZwZ2-27B-Qwen3.8-GGUF 4743
+2026-11-30 inclusionAI/ZwZ2-27B-Qwen3.8 625
+2026-11-30 allenai/DR-Tulu2-4B 2792
+2026-11-30 allenai/molmoweb2_9B_stage1 279
+2026-11-30 allenai/molmoweb2_9B_stage2 266
+2026-11-30 allenai/molmoweb2_9B 436
+2026-11-30 allenai/molmoweb2_4B 550
+2026-12-01 inclusionAI/SingVL_S1_27B 1058
+2026-12-01 google/medgemma-2-E4B-it 3193
+2026-12-01 google/medgemma-2-26B-A4B-it 3509
+2026-12-01 inclusionAI/Qwen3.8-27B-UBTree 1725
+2026-12-01 ibm-granite/granite-vision-5.0-4b-GGUF 5571
+2026-12-02 allenai/vernier 0
+2026-12-02 allenai/Molmo3-8B 1831
+2026-12-03 Qwen/Qwen4-35B-A3B 63617
+2026-12-03 inclusionAI/LemonDecider-4B-preview 296
+2026-12-04 inclusionAI/SingVL_S1_27B_GGUF 463

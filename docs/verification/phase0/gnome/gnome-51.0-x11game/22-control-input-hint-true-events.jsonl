@@ -1,0 +1,17 @@
+{"above":true,"event":"ready","font":"Noto Sans CJK JP","font_weight":700.0,"mode":"interactive","panel_rect":[0,0,760,196],"pid":877867,"root":[1920,1080],"scale":1.0,"scale_source":"Xft.dpi","surface":"panel","t_ms":14,"take_focus":false,"type":"normal","unix_ms":1791501676984,"visual":"0x70","window":"0xa00001","window_rect":[580,824,760,196],"wm_hints_input":true}
+{"event":"net-wm-state","state":["_NET_WM_STATE_ABOVE","_NET_WM_STATE_STICKY","_NET_WM_STATE_SKIP_TASKBAR","_NET_WM_STATE_SKIP_PAGER"],"t_ms":14,"unix_ms":1791501676984}
+{"event":"net-wm-state","state":["_NET_WM_STATE_SKIP_PAGER","_NET_WM_STATE_SKIP_TASKBAR","_NET_WM_STATE_ABOVE","_NET_WM_STATE_STICKY"],"t_ms":15,"unix_ms":1791501676985}
+{"event":"map-notify","t_ms":27,"unix_ms":1791501676996}
+{"event":"expose","t_ms":29,"unix_ms":1791501676998,"uploaded":[760,196]}
+{"event":"enter","t_ms":29,"unix_ms":1791501676998,"x":380,"y":98}
+{"event":"net-wm-state","state":["_NET_WM_STATE_SKIP_PAGER","_NET_WM_STATE_SKIP_TASKBAR","_NET_WM_STATE_ABOVE","_NET_WM_STATE_DEMANDS_ATTENTION","_NET_WM_STATE_STICKY"],"t_ms":29,"unix_ms":1791501676998}
+{"event":"net-wm-state","state":["_NET_WM_STATE_SKIP_PAGER","_NET_WM_STATE_SKIP_TASKBAR","_NET_WM_STATE_ABOVE","_NET_WM_STATE_DEMANDS_ATTENTION","_NET_WM_STATE_STICKY"],"t_ms":44,"unix_ms":1791501677014}
+{"event":"leave","t_ms":61,"unix_ms":1791501677030,"x":380,"y":98}
+{"event":"enter","t_ms":61,"unix_ms":1791501677030,"x":380,"y":98}
+{"event":"motion","t_ms":61,"unix_ms":1791501677030,"x":380,"y":98}
+{"event":"motion","t_ms":924,"unix_ms":1791501677893,"x":380,"y":98}
+{"detail":"NONLINEAR","event":"focus-in","mode":"NORMAL","t_ms":955,"unix_ms":1791501677924}
+{"event":"net-wm-state","state":["_NET_WM_STATE_SKIP_PAGER","_NET_WM_STATE_SKIP_TASKBAR","_NET_WM_STATE_ABOVE","_NET_WM_STATE_STICKY","_NET_WM_STATE_FOCUSED"],"t_ms":955,"unix_ms":1791501677925}
+{"event":"net-wm-state","state":["_NET_WM_STATE_SKIP_PAGER","_NET_WM_STATE_SKIP_TASKBAR","_NET_WM_STATE_ABOVE","_NET_WM_STATE_STICKY","_NET_WM_STATE_FOCUSED"],"t_ms":955,"unix_ms":1791501677925}
+{"button":1,"event":"button-press","mode":"interactive","root_x":960,"root_y":922,"t_ms":955,"unix_ms":1791501677925,"x":380,"y":98}
+{"button":1,"event":"button-release","root_x":960,"root_y":922,"t_ms":1005,"unix_ms":1791501677975,"x":380,"y":98}

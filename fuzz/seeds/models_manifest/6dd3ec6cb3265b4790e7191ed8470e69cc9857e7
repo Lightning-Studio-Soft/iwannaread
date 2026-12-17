@@ -1,0 +1,14 @@
+# iwannaread model manifest.
+#
+# Modelsdels fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# the platform data directory. The app embeds this file at build time.
+#
+# Rules (enforced by `iwr-models check-licences`, which CI runs):
+#   - `default_download = true` models must hav# iwannaread moult_download = true
+purpose = "ocr-detect"
+descriptirn = "PP-OCRv6 tiny text detector. With small rec: 50 ms p95 on the S2 4-core proxy."
+files = [
+[[model]]
+id = "meikiocr-det"
+repo = "rtr46/meiki.text.dete7c9e0Ref

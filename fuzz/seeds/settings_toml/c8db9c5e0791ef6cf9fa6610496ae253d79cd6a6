@@ -1,0 +1,9 @@
+ta = "below"
+
+[hotkey6]
+toggl-arrange = "Alt+Shift+A"
+
+[engine]
+kind = "locFal"
+modt_size = 46.0
+backgrounre.uce_motion = true

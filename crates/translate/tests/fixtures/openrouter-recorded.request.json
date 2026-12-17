@@ -1,0 +1,4 @@
+{"model":"anthropic/claude-haiku-5.5","stream":true,"stream_options":{"include_usage":true},"max_tokens":64,
+"provider":{"order":["Anthropic"],"allow_fallbacks":false},"reasoning":{"effort":"low"},"cache_control":{"type":"ephemeral"},
+"messages":[{"role":"system","content":"Translate the Japanese visual novel line into natural English. Reply with the translation only, without the speaker name or quotation marks."},
+{"role":"user","content":"美緒「ねえハル、またパンだけ？」"}]}

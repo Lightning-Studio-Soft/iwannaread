@@ -1,0 +1,10 @@
+phase	case	point	expected	got	WindowFromPoint	result
+reading	panel-body	1920,1913	game	game	GAME	ok
+reading	transparent	1920,1251	game	game	GAME	ok
+reading	block	950,407	game	game	GAME	ok
+reading	grip	740,1734	overlay	overlay	iwannaread-overlay-input	ok
+arrange	panel-body	1920,1913	overlay	overlay	iwannaread-overlay-input	ok
+arrange	transparent	1920,1251	game	game	GAME	ok
+arrange	block	950,407	game	game	GAME	ok
+toggles	grip-after-reshow	740,1734	overlay	overlay	iwannaread-overlay-input	ok
+toggles	panel-body-after-reshow	1920,1913	game	game	GAME	ok

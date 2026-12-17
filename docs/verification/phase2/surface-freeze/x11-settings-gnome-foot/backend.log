@@ -1,0 +1,6 @@
+2026-12-03T00:10:42.333954Z  INFO iced_layershell::x11: x11 backend compositing=true visual="0x70" xft_dpi=96.0 wm="GNOME Shell" outputs=[Output { name: "Meta-0", px: Rect { x: 0.0, y: 32.0, width: 1920.0, height: 1048.0 }, mm: 508, primary: true, scale: 1.0, logical: Rect { x: 0.0, y: 32.0, width: 1920.0, height: 1048.0 } }] override_redirect=false
+2026-12-03T00:10:44.046201Z  INFO iced_layershell::x11: x11 window opened xid="0x800001" namespace="iwannaread-overlay" x=0 y=32 width=1920 height=1048 output="Meta-0" scale=1.0 override_redirect=false takes_keys=false
+2026-12-03T00:10:45.308744Z  INFO iced_layershell::x11: x11 window opened xid="0x800024" namespace="iwannaread-settings" x=1400 y=32 width=520 height=1048 output="Meta-0" scale=1.0 override_redirect=false takes_keys=true
+2026-12-03T00:10:48.700015Z  INFO iced_layershell::x11: x11 keyboard focus taken on click xid="0x800024" from=None
+2026-12-03T00:10:50.904732Z  INFO iced_layershell::x11: x11 keyboard focus taken on click xid="0x800024" from=None
+2026-12-03T00:10:53.964383Z  INFO iced_layershell::x11: x11 window closed xid="0x800024"

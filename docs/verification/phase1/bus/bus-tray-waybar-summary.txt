@@ -1,0 +1,27 @@
+# bus-tray-waybar 2026-10-08T22:52:58-04:00
+commit cd1fbc7
+waybar: Waybar v0.15.0 (/nix/store/iqfd66ydkkrmjgxpl181cngqz2kdyzva-waybar-0.15.0/bin/waybar)
+session: XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt192 WAYLAND_DISPLAY=wayland-1 DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-ClZtOQ6Gyr,guid=5da3831e68baa721a3e5dbb46ac8570b DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus
+PASS waybar owns org.kde.StatusNotifierWatcher
+PASS the bar has no icon before the item exists
+PASS the tray item started
+PASS waybar's watcher lists the item
+  icon-blue pixels in the bar: 433
+PASS the icon is drawn in the bar
+  icon box: 24x24 at 1248,4
+PASS a left click on the icon delivers Activate
+  pixels changed by the right click: 8239
+PASS a right click opens the menu
+  menu box: 113x110 at 1148,16
+PASS the menu box is plausible for four items
+PASS menu: Arrange is delivered
+PASS menu: Settings is delivered
+PASS menu: Pause is delivered as paused=true
+  paused icon: grey pixels 433, blue pixels 0
+PASS the icon turns grey while paused (NewIcon reached the host)
+PASS menu: Quit is delivered
+PASS the app exits 0 after Quit
+PASS the icon left the bar with the app
+PASS trace shows RegisterStatusNotifierItem, Activate and dbusmenu Event
+PASS no process left in the session
+result: PASS

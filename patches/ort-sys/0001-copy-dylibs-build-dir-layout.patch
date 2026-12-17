@@ -1,0 +1,33 @@
+--- a/build/dynamic_link.rs
++++ b/build/dynamic_link.rs
+@@ -15,7 +15,18 @@
+ 	use std::fs;
+ 
+ 	// get the target directory - we need to place the dlls next to the executable so they can be properly loaded by windows
+-	let out_dir = out_dir.ancestors().nth(3).unwrap();
++	// iwannaread patch (patches/ort-sys/0001-copy-dylibs-build-dir-layout.patch),
++	// backported from ort-sys 2.0.0-rc.15's `vars::target_dir`: Cargo 1.100's
++	// build-dir layout is `target/<profile>/build/ort-sys/<hash>/out`, where the
++	// old `nth(3)` named `target/<profile>/build` and the symlinks panicked.
++	// Earlier Cargo used `target/<profile>/build/ort-sys-<hash>/out`.
++	let mut ancestors = out_dir.ancestors().skip(2);
++	let out_dir = if ancestors.next().is_some_and(|x| x.ends_with("ort-sys")) {
++		ancestors.nth(1)
++	} else {
++		ancestors.next()
++	}
++	.unwrap();
+ 	for out_dir in [out_dir.to_path_buf(), out_dir.join("examples"), out_dir.join("deps")] {
+ 		#[cfg(windows)]
+ 		let mut copy_fallback = false;
+@@ -35,7 +46,9 @@
+ 			if out_path.is_symlink() {
+ 				fs::remove_file(&out_path).unwrap();
+ 			}
+-			if !out_path.exists() {
++			// iwannaread patch, also from rc.15: Cargo 1.100 no longer makes
++			// `deps/` there, nor `examples/` until an example is built.
++			if out_dir.exists() && !out_path.exists() {
+ 				#[cfg(windows)]
+ 				if std::os::windows::fs::symlink_file(&lib_path, &out_path).is_err() {
+ 					copy_fallback = true;

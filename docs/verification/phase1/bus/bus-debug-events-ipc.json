@@ -1,0 +1,100 @@
+{
+  "IWR_DEBUG_EVENTS": "unix:/tmp/nix-shell.dS1A6x/iwr-dbg-ipc-2142164/events.sock,file:/tmp/nix-shell.dS1A6x/iwr-dbg-ipc-2142164/events.jsonl",
+  "clock": "CLOCK_MONOTONIC",
+  "events_over_socket": 18,
+  "file_sink_identical": true,
+  "parent_after_ns": 110336595064052,
+  "parent_before_ns": 110336561881558,
+  "timeline": [
+    {
+      "gate_settled_to_overlay_presented_ns": 10164595,
+      "generation": 1,
+      "stages": [
+        {
+          "stage": "frame_captured",
+          "t_ns": 110336563594552
+        },
+        {
+          "stage": "gate_settled",
+          "t_ns": 110336563600293
+        },
+        {
+          "stage": "ocr_done",
+          "t_ns": 110336568674826
+        },
+        {
+          "stage": "translation_first_token",
+          "t_ns": 110336573760149
+        },
+        {
+          "stage": "translation_done",
+          "t_ns": 110336573763595
+        },
+        {
+          "stage": "overlay_presented",
+          "t_ns": 110336573764888
+        }
+      ]
+    },
+    {
+      "gate_settled_to_overlay_presented_ns": 10151500,
+      "generation": 2,
+      "stages": [
+        {
+          "stage": "frame_captured",
+          "t_ns": 110336573765228
+        },
+        {
+          "stage": "gate_settled",
+          "t_ns": 110336573765529
+        },
+        {
+          "stage": "ocr_done",
+          "t_ns": 110336578837136
+        },
+        {
+          "stage": "translation_first_token",
+          "t_ns": 110336583912010
+        },
+        {
+          "stage": "translation_done",
+          "t_ns": 110336583916017
+        },
+        {
+          "stage": "overlay_presented",
+          "t_ns": 110336583917029
+        }
+      ]
+    },
+    {
+      "gate_settled_to_overlay_presented_ns": 10237321,
+      "generation": 3,
+      "stages": [
+        {
+          "stage": "frame_captured",
+          "t_ns": 110336583917250
+        },
+        {
+          "stage": "gate_settled",
+          "t_ns": 110336583917540
+        },
+        {
+          "stage": "ocr_done",
+          "t_ns": 110336588988456
+        },
+        {
+          "stage": "translation_first_token",
+          "t_ns": 110336594112823
+        },
+        {
+          "stage": "translation_done",
+          "t_ns": 110336594146315
+        },
+        {
+          "stage": "overlay_presented",
+          "t_ns": 110336594154861
+        }
+      ]
+    }
+  ]
+}

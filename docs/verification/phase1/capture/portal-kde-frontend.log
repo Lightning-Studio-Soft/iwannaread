@@ -1,0 +1,13 @@
+XDP: portal implementation supports org.freedesktop.impl.portal.ScreenCast
+XDP: Preferred portals for interface 'org.freedesktop.impl.portal.ScreenCast': kde
+XDP: Found 'kde' in configuration for org.freedesktop.impl.portal.ScreenCast
+XDP: Using kde.portal for org.freedesktop.impl.portal.ScreenCast (interface specific config)
+XDP: Providing portal org.freedesktop.portal.ScreenCast
+XDP: Replacing restore data received from portal impl with a token
+XDP: portal implementation supports org.freedesktop.impl.portal.ScreenCast
+XDP: Preferred portals for interface 'org.freedesktop.impl.portal.ScreenCast': kde
+XDP: Found 'kde' in configuration for org.freedesktop.impl.portal.ScreenCast
+XDP: Using kde.portal for org.freedesktop.impl.portal.ScreenCast (interface specific config)
+XDP: Providing portal org.freedesktop.portal.ScreenCast
+XDP: Replacing 'restore_token' with portal-specific data
+XDP: Replacing restore data received from portal impl with a token

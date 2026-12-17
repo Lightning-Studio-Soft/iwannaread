@@ -1,0 +1,14 @@
+{
+  "kind": "flatpak-hyprland-raw",
+  "display": 304,
+  "models": "seed",
+  "loadavg_start": "2.69 3.31 7.07 2/12136 3139190",
+  "loadavg_end": "2.60 3.22 6.90 3/12171 3140259",
+  "seconds_to_overlay": 0.551337,
+  "ocr_total_ms": {
+    "max": 89.14,
+    "n": 5,
+    "p50": 29.11,
+    "p95": 89.14
+  }
+}

@@ -1,0 +1,4 @@
+29c29
+< source=("$pkgname::git+$url.git#tag=v$pkgver"
+---
+> source=("$pkgname::git+file:///home/tester/iwannaread.git#tag=v$pkgver"

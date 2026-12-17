@@ -1,0 +1,16 @@
+gpu probe exit done
+== settings-openbox 70.95 102.71 106.37 56/12520 1467241
+settings-openbox exit 0
+== x11-overlay 68.10 99.43 105.18 49/12447 1468182
+x11-overlay exit 2
+== x11-run 68.10 99.43 105.18 51/12453 1468217
+x11-run exit 0
+== x11-gnome 67.36 93.49 102.79 42/12263 1470167
+x11-gnome exit 0
+== shell 61.79 88.38 100.63 57/12527 1473256
+shell exit 141
+== area-sway 60.25 87.17 100.10 49/12565 1473487
+area-sway exit 141
+== area-sway2 59.51 86.57 99.84 51/12239 1473699
+area-sway2 exit 141
+ALLDONE

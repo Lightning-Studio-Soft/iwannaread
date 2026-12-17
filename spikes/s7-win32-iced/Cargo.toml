@@ -1,0 +1,72 @@
+# S7 (ROADMAP Phase 3): iced rendering into a raw Win32 overlay with per-pixel
+# alpha through DirectComposition. See docs/spikes/S7-win32-iced.md.
+#
+#   iwr-s7-capture  what Windows.Graphics.Capture and DXGI desktop duplication
+#                   see of a monitor (pixels and a crop), for the
+#                   WDA_EXCLUDEFROMCAPTURE checks beyond GDI.
+#   iwr-s7-overlay  a WS_POPUP per monitor with WS_EX_NOACTIVATE|TOOLWINDOW|
+#                   TOPMOST|NOREDIRECTIONBITMAP (plus LAYERED|TRANSPARENT for
+#                   click-through), MA_NOACTIVATE, Per-Monitor V2 DPI and
+#                   WDA_EXCLUDEFROMCAPTURE. iced (iced_wgpu + iced_runtime's
+#                   UserInterface, no winit) draws a subtitle panel and an
+#                   in-place translation block into a DXGI composition swap
+#                   chain (wgpu DX12, Dx12SwapchainKind::DxgiFromVisual) with
+#                   premultiplied alpha. Reading/Arrange input regions are
+#                   S6's `split` input windows. `iwr-s7-overlay ctl VERB`
+#                   drives a running one (WM_COPYDATA).
+#
+# The S6 spike (../win32-overlay) supplies the shared Win32 helpers, the test
+# game (iwr-w32-game) and the guarded probe (iwr-w32-probe).
+#
+# Build on Windows (MSVC):  scripts/windows/sync.sh run "build -j 8 --manifest-path spikes/s7-win32-iced/Cargo.toml"
+# Cross-check from Linux:   nix develop .#windows -c cargo clippy --manifest-path spikes/s7-win32-iced/Cargo.toml --target x86_64-pc-windows-gnu --all-targets -- -D warnings
+[package]
+name = "iwr-s7-overlay"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "S7 spike: iced in a DirectComposition Win32 overlay"
+
+[workspace]
+resolver = "3"
+
+[dependencies]
+# The same fork commits as the product's Cargo.lock (iced 00fd4d4, which pins
+# wgpu 28 at playtron-os/wgpu 1b9a82c3).
+iced_wgpu = { git = "https://github.com/playtron-os/iced.git", rev = "00fd4d44ae7fea7da48c6df6db35e21933d2498b" }
+iced_widget = { git = "https://github.com/playtron-os/iced.git", rev = "00fd4d44ae7fea7da48c6df6db35e21933d2498b", features = ["wgpu"] }
+iced_runtime = { git = "https://github.com/playtron-os/iced.git", rev = "00fd4d44ae7fea7da48c6df6db35e21933d2498b" }
+
+[target.'cfg(windows)'.dependencies]
+iwr-w32-overlay = { path = "../win32-overlay" }
+pollster = "0.4"
+raw-window-handle = "0.6"
+# iwr-s7-capture: Windows.Graphics.Capture and DXGI desktop duplication (the
+# same windows-rs as wgpu-hal's, from the lock file).
+windows = { version = "0.62", features = [
+  "Foundation",
+  "Graphics_Capture",
+  "Graphics_DirectX_Direct3D11",
+  "Win32_Graphics_Direct3D",
+  "Win32_Graphics_Direct3D11",
+  "Win32_Graphics_Dxgi_Common",
+  "Win32_Graphics_Gdi",
+  "Win32_System_WinRT_Direct3D11",
+  "Win32_System_WinRT_Graphics_Capture",
+] }
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Gdi",
+  "Win32_System_DataExchange",
+  "Win32_System_LibraryLoader",
+  "Win32_UI_HiDpi",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.dev]
+debug = false
+
+# wgpu, naga and cosmic-text are painfully slow unoptimised.
+[profile.dev.package."*"]
+opt-level = 2

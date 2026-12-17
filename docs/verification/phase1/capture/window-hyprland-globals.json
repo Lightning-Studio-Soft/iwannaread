@@ -1,0 +1,1 @@
+{"compositor":"hyprland","ext_capture":{"foreign_toplevel_list":true,"image_copy_capture_manager":true,"output_source_manager":true,"toplevel_source_manager":true},"ext_window_capture_available":true,"geometry_order":["fullscreen","hyprctl","image-search"],"outputs":[{"logical":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"mode":[1280,800],"name":"WAYLAND-1","scale":1}]}

@@ -1,0 +1,118 @@
+[2m2026-12-03T00:09:14.014828Z[0m [32m INFO[0m [2miwannaread[0m[2m:[0m graphics [3mgpu[0m[2m=[0m{"nvidia":false,"overlay_backend":"default","user_backend":null}
+[2m2026-12-03T00:09:14.047300Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 backend [3mcompositing[0m[2m=[0mtrue [3mvisual[0m[2m=[0m"0x40" [3mwm[0m[2m=[0m"Openbox" [3moutputs[0m[2m=[0m[Output { name: "left", px: Rect { x: 0.0, y: 0.0, width: 1280.0, height: 800.0 }, mm: 338, primary: false, scale: 1.0, logical: Rect { x: 0.0, y: 0.0, width: 1280.0, height: 800.0 } }, Output { name: "right", px: Rect { x: 1280.0, y: 0.0, width: 1920.0, height: 1080.0 }, mm: 339, primary: false, scale: 1.5, logical: Rect { x: 1280.0, y: 0.0, width: 1280.0, height: 720.0 } }] [3moverride_redirect[0m[2m=[0mtrue
+[2m2026-12-03T00:09:14.047371Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/tmp/claude-1000/iwr-rt271/iwannaread.sock
+MESA-EGL: warning: DRI3 error: Could not get DRI3 device
+MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
+[2m2026-12-03T00:09:14.264761Z[0m [32m INFO[0m [2miced_wgpu::window::compositor[0m[2m:[0m Settings {
+    present_mode: AutoVsync,
+    backends: Backends(
+        NOOP | VULKAN | GL | METAL | DX12 | BROWSER_WEBGPU,
+    ),
+    default_font: Font {
+        family: Name(
+            "Noto Sans CJK JP",
+        ),
+        weight: Normal,
+        stretch: Normal,
+        style: Normal,
+    },
+    default_text_size: Pixels(
+        16.0,
+    ),
+    antialiasing: None,
+}
+[2m2026-12-03T00:09:14.341450Z[0m [32m INFO[0m [2miced_wgpu::window::compositor[0m[2m:[0m Available adapters: [
+    AdapterInfo {
+        name: "AMD Radeon 8060S Graphics (RADV STRIX_HALO)",
+        vendor: 4098,
+        device: 5510,
+        device_type: IntegratedGpu,
+        device_pci_bus_id: "0000:c3:00.0",
+        driver: "radv",
+        driver_info: "Mesa 26.2.4",
+        backend: Vulkan,
+        subgroup_min_size: 32,
+        subgroup_max_size: 64,
+        transient_saves_memory: false,
+    },
+    AdapterInfo {
+        name: "llvmpipe (LLVM 21.1.8, 256 bits)",
+        vendor: 65541,
+        device: 0,
+        device_type: Cpu,
+        device_pci_bus_id: "",
+        driver: "llvmpipe",
+        driver_info: "Mesa 26.2.4 (LLVM 21.1.8)",
+        backend: Vulkan,
+        subgroup_min_size: 8,
+        subgroup_max_size: 8,
+        transient_saves_memory: false,
+    },
+    AdapterInfo {
+        name: "llvmpipe (LLVM 21.1.8, 256 bits)",
+        vendor: 65541,
+        device: 0,
+        device_type: Cpu,
+        device_pci_bus_id: "",
+        driver: "",
+        driver_info: "4.6 (Core Profile) Mesa 26.2.4",
+        backend: Gl,
+        subgroup_min_size: 4,
+        subgroup_max_size: 128,
+        transient_saves_memory: false,
+    },
+]
+MESA: info: vulkan: No DRI3 support detected - required for presentation
+Note: you can probably enable DRI3 in your Xorg config
+[2m2026-12-03T00:09:14.345179Z[0m [32m INFO[0m [2miced_wgpu::window::compositor[0m[2m:[0m Selected: AdapterInfo {
+    name: "llvmpipe (LLVM 21.1.8, 256 bits)",
+    vendor: 65541,
+    device: 0,
+    device_type: Cpu,
+    device_pci_bus_id: "",
+    driver: "llvmpipe",
+    driver_info: "Mesa 26.2.4 (LLVM 21.1.8)",
+    backend: Vulkan,
+    subgroup_min_size: 8,
+    subgroup_max_size: 8,
+    transient_saves_memory: false,
+}
+[2m2026-12-03T00:09:14.345826Z[0m [32m INFO[0m [2miced_wgpu::window::compositor[0m[2m:[0m Available formats: Copied {
+    it: Iter(
+        [
+            Bgra8UnormSrgb,
+            Bgra8Unorm,
+        ],
+    ),
+}
+[2m2026-12-03T00:09:14.346320Z[0m [32m INFO[0m [2miced_wgpu::window::compositor[0m[2m:[0m Filtered formats (no special features): [
+    Bgra8UnormSrgb,
+    Bgra8Unorm,
+]
+[2m2026-12-03T00:09:14.346818Z[0m [32m INFO[0m [2miced_wgpu::window::compositor[0m[2m:[0m Available alpha modes: [
+    PreMultiplied,
+    Inherit,
+]
+[2m2026-12-03T00:09:14.347239Z[0m [32m INFO[0m [2miced_wgpu::window::compositor[0m[2m:[0m Selected format: Bgra8Unorm with alpha mode: PreMultiplied
+[2m2026-12-03T00:09:14.656725Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 window opened [3mxid[0m[2m=[0m"0xc00001" [3mnamespace[0m[2m=[0m"iwannaread-overlay" [3mx[0m[2m=[0m0 [3my[0m[2m=[0m0 [3mwidth[0m[2m=[0m1280 [3mheight[0m[2m=[0m800 [3moutput[0m[2m=[0m"left" [3mscale[0m[2m=[0m1.0 [3moverride_redirect[0m[2m=[0mtrue [3mtakes_keys[0m[2m=[0mfalse
+[2m2026-12-03T00:09:14.701733Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 input region [3mxid[0m[2m=[0m"0xc00001" [3mrects[0m[2m=[0m1 [3mremap[0m[2m=[0mfalse
+[2m2026-12-03T00:09:17.533875Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 re-raised [3mwindows[0m[2m=[0m1
+[2m2026-12-03T00:09:18.634894Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 input region [3mxid[0m[2m=[0m"0xc00001" [3mrects[0m[2m=[0m1 [3mremap[0m[2m=[0mfalse
+[2m2026-12-03T00:09:18.654603Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 window opened [3mxid[0m[2m=[0m"0xc00006" [3mnamespace[0m[2m=[0m"iwannaread-overlay" [3mx[0m[2m=[0m1280 [3my[0m[2m=[0m0 [3mwidth[0m[2m=[0m1920 [3mheight[0m[2m=[0m1080 [3moutput[0m[2m=[0m"right" [3mscale[0m[2m=[0m1.5 [3moverride_redirect[0m[2m=[0mtrue [3mtakes_keys[0m[2m=[0mfalse
+[2m2026-12-03T00:09:18.674978Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 input region [3mxid[0m[2m=[0m"0xc00006" [3mrects[0m[2m=[0m1 [3mremap[0m[2m=[0mfalse
+[2m2026-12-03T00:09:18.688780Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 window closed [3mxid[0m[2m=[0m"0xc00001"
+[2m2026-12-03T00:09:18.708085Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 input region [3mxid[0m[2m=[0m"0xc00006" [3mrects[0m[2m=[0m1 [3mremap[0m[2m=[0mfalse
+[2m2026-12-03T00:09:21.557300Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 input region [3mxid[0m[2m=[0m"0xc00006" [3mrects[0m[2m=[0m2 [3mremap[0m[2m=[0mfalse
+[2m2026-12-03T00:09:21.574546Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 window opened [3mxid[0m[2m=[0m"0xc0000b" [3mnamespace[0m[2m=[0m"iwannaread-overlay" [3mx[0m[2m=[0m0 [3my[0m[2m=[0m0 [3mwidth[0m[2m=[0m1280 [3mheight[0m[2m=[0m800 [3moutput[0m[2m=[0m"left" [3mscale[0m[2m=[0m1.0 [3moverride_redirect[0m[2m=[0mtrue [3mtakes_keys[0m[2m=[0mfalse
+[2m2026-12-03T00:09:21.631465Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 input region [3mxid[0m[2m=[0m"0xc0000b" [3mrects[0m[2m=[0m2 [3mremap[0m[2m=[0mfalse
+[2m2026-12-03T00:09:21.645720Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 window closed [3mxid[0m[2m=[0m"0xc00006"
+[2m2026-12-03T00:09:22.838920Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 input region [3mxid[0m[2m=[0m"0xc0000b" [3mrects[0m[2m=[0m1 [3mremap[0m[2m=[0mfalse
+[2m2026-12-03T00:09:22.846989Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 window opened [3mxid[0m[2m=[0m"0xc00010" [3mnamespace[0m[2m=[0m"iwannaread-overlay" [3mx[0m[2m=[0m1280 [3my[0m[2m=[0m0 [3mwidth[0m[2m=[0m1920 [3mheight[0m[2m=[0m1080 [3moutput[0m[2m=[0m"right" [3mscale[0m[2m=[0m1.5 [3moverride_redirect[0m[2m=[0mtrue [3mtakes_keys[0m[2m=[0mfalse
+[2m2026-12-03T00:09:22.875813Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 input region [3mxid[0m[2m=[0m"0xc00010" [3mrects[0m[2m=[0m1 [3mremap[0m[2m=[0mfalse
+[2m2026-12-03T00:09:22.894132Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 window closed [3mxid[0m[2m=[0m"0xc0000b"
+[2m2026-12-03T00:09:22.910439Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 input region [3mxid[0m[2m=[0m"0xc00010" [3mrects[0m[2m=[0m1 [3mremap[0m[2m=[0mfalse
+[2m2026-12-03T00:09:22.978806Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 Xft.dpi changed [3mfrom[0m[2m=[0mNone [3mto[0m[2m=[0mSome(192.0)
+[2m2026-12-03T00:09:22.978976Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 outputs [3moutputs[0m[2m=[0m[Output { name: "left", px: Rect { x: 0.0, y: 0.0, width: 1280.0, height: 800.0 }, mm: 338, primary: false, scale: 2.0, logical: Rect { x: 0.0, y: 0.0, width: 640.0, height: 400.0 } }, Output { name: "right", px: Rect { x: 1280.0, y: 0.0, width: 1920.0, height: 1080.0 }, mm: 339, primary: false, scale: 2.0, logical: Rect { x: 640.0, y: 0.0, width: 960.0, height: 540.0 } }]
+[2m2026-12-03T00:09:22.979114Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 window rescaled [3mxid[0m[2m=[0m"0xc00010" [3mscale[0m[2m=[0m2.0
+[2m2026-12-03T00:09:22.984325Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 input region [3mxid[0m[2m=[0m"0xc00010" [3mrects[0m[2m=[0m1 [3mremap[0m[2m=[0mfalse
+[2m2026-12-03T00:09:23.162306Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 window closed [3mxid[0m[2m=[0m"0xc00010"

@@ -1,0 +1,14 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (cra9b8c37dd75998" },
+]
+
+# --O -CR, optiona
+  { path = "inference.onnx", size = 13418787, sha256 = "92f0b7785e64fc9090106a241cf4c1eb97472824558272751b88a2a4476d3a08" },
+  { path = "infepence.yml", size = 96039, sha256 = "f757fa1c40e99edcf27e9cce879b93eb2a51fa46f5ef39095689b8c37dd75998" },
+]
+
+# --O -CR, optional ---------------------6336be26bcec51e3375"
+license = "LGPL-3.0-only"
+commxt.ercial_use = true
+default_downlodetect.v0.1.ad = 960x544.falsone

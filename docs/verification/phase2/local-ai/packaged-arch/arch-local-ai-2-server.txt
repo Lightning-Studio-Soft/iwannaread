@@ -1,0 +1,13 @@
+pid=16096
+/usr/bin/llama-server
+/usr/bin/llama-server -m /home/tester/.local/share/iwannaread/local/Qwen3-0.6B-Q4_K_M.gguf --alias Qwen3-0.6B-Q4_K_M --host 127.0.0.1 --port 35451 -ngl 999 -c 8192 -np 2 -fa auto --jinja --swa-full --ctx-checkpoints 0 
+/usr/lib/ggml/libggml-cpu-zen4.so
+/usr/lib/ggml/libggml-vulkan.so
+/usr/lib/libggml-base.so.1.0.0
+/usr/lib/libggml.so.1.0.0
+/usr/lib/libllama-common.so.1.0.0
+/usr/lib/libllama-server-impl.so
+/usr/lib/libllama.so.1.0.0
+/usr/lib/libmtmd.so.1.0.0
+/usr/lib/libvulkan.so.1.4.363
+/usr/lib/libvulkan_lvp.so

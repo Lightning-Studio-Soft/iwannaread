@@ -1,0 +1,49 @@
+date 2026-10-09T18:05:09-04:00
+cpu  AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+taskset -c 0-3, intra-op threads 4, spinning off
+== det-small (28fe5895c24fd108c19eb3e8479f4ab385fbfc62/inference.onnx, x=1,3,640,640)
+loadavg 39.37 33.82 27.41 3/8069 1205260
+-- round 1 source:   version 1.27.1 | load 25.6 ms | first run 30.6 ms | 20 runs: min 25.67 ms, median 26.85 ms
+-- round 1 upstream: version 1.27.1 | load 21.4 ms | first run 44.8 ms | 20 runs: min 29.32 ms, median 34.36 ms
+-- round 2 source:   version 1.27.1 | load 21.1 ms | first run 44.1 ms | 20 runs: min 24.68 ms, median 29.18 ms
+-- round 2 upstream: version 1.27.1 | load 20.8 ms | first run 34.9 ms | 20 runs: min 25.05 ms, median 26.97 ms
+output 0: 409600 floats, 409600 bit-identical, max |a-b| 0, max rel 0, max |value| 0.946
+
+== det-medium (61323801669c338b7891481ec7bac61ce31b576a/inference.onnx, x=1,3,640,640)
+loadavg 39.37 33.82 27.41 9/8060 1205356
+-- round 1 source:   version 1.27.1 | load 99.1 ms | first run 108.1 ms | 10 runs: min 102.12 ms, median 105.92 ms
+-- round 1 upstream: version 1.27.1 | load 79.4 ms | first run 108.5 ms | 10 runs: min 97.73 ms, median 99.11 ms
+-- round 2 source:   version 1.27.1 | load 83.1 ms | first run 107.5 ms | 10 runs: min 97.28 ms, median 98.18 ms
+-- round 2 upstream: version 1.27.1 | load 78.1 ms | first run 107.0 ms | 10 runs: min 96.55 ms, median 98.84 ms
+output 0: 409600 floats, 409600 bit-identical, max |a-b| 0, max rel 0, max |value| 0.733
+
+== rec-small (b8f84f0b80c529de40b4fbb3544b84fa7233a513/inference.onnx, x=1,3,48,320)
+loadavg 36.70 33.36 27.30 5/8077 1205924
+-- round 1 source:   version 1.27.1 | load 38.0 ms | first run 4.3 ms | 50 runs: min 3.34 ms, median 3.44 ms
+-- round 1 upstream: version 1.27.1 | load 39.1 ms | first run 4.1 ms | 50 runs: min 3.28 ms, median 3.39 ms
+-- round 2 source:   version 1.27.1 | load 41.2 ms | first run 4.1 ms | 50 runs: min 3.33 ms, median 3.43 ms
+-- round 2 upstream: version 1.27.1 | load 40.1 ms | first run 4.8 ms | 50 runs: min 3.23 ms, median 3.38 ms
+output 0: 748400 floats, 748400 bit-identical, max |a-b| 0, max rel 0, max |value| 1
+
+== opus-enc-int8 (onnx/encoder_model_quantized.onnx, input_ids=1,32 attention_mask=1,32)
+loadavg 34.32 32.92 27.19 4/8075 1206106
+-- round 1 source:   version 1.27.1 | load 57.9 ms | first run 2.2 ms | 50 runs: min 1.13 ms, median 1.18 ms
+-- round 1 upstream: version 1.27.1 | load 56.6 ms | first run 2.4 ms | 50 runs: min 1.13 ms, median 1.16 ms
+-- round 2 source:   version 1.27.1 | load 57.9 ms | first run 2.3 ms | 50 runs: min 1.14 ms, median 1.20 ms
+-- round 2 upstream: version 1.27.1 | load 58.9 ms | first run 2.4 ms | 50 runs: min 1.18 ms, median 1.23 ms
+output 0: 16384 floats, 16384 bit-identical, max |a-b| 0, max rel 0, max |value| 1.44
+
+== opus-enc-fp32 (onnx/encoder_model.onnx, input_ids=1,32 attention_mask=1,32)
+loadavg 34.32 32.92 27.19 3/8067 1206151
+-- round 1 source:   version 1.27.1 | load 265.6 ms | first run 5.3 ms | 50 runs: min 2.75 ms, median 2.89 ms
+-- round 1 upstream: version 1.27.1 | load 190.3 ms | first run 4.1 ms | 50 runs: min 2.69 ms, median 2.83 ms
+-- round 2 source:   version 1.27.1 | load 191.6 ms | first run 4.0 ms | 50 runs: min 2.75 ms, median 2.84 ms
+-- round 2 upstream: version 1.27.1 | load 190.1 ms | first run 4.0 ms | 50 runs: min 2.68 ms, median 2.79 ms
+output 0: 16384 floats, 16384 bit-identical, max |a-b| 0, max rel 0, max |value| 1.5
+
+== --library-path /home/user/dev/iwannaread/.claude/worktrees/agent-a5cbd589f998bf7e9/.cache/ort-source/build-dir/files/lib
+	libonnxruntime.so.1 => /home/user/dev/iwannaread/.claude/worktrees/agent-a5cbd589f998bf7e9/.cache/ort-source/build-dir/files/lib/libonnxruntime.so.1 (0x0000754c12000000)
+ 0x0000000000000001 (NEEDED)             Shared library: [libonnxruntime.so.1]  0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]  0x0000000000000001 (NEEDED)             Shared library: [libc.so.6] 
+== --library-path /home/user/dev/iwannaread/.claude/worktrees/agent-a5cbd589f998bf7e9/.cache/ort-source/upstream/onnxruntime-linux-x64-1.27.1/lib
+	libonnxruntime.so.1 => /home/user/dev/iwannaread/.claude/worktrees/agent-a5cbd589f998bf7e9/.cache/ort-source/upstream/onnxruntime-linux-x64-1.27.1/lib/libonnxruntime.so.1 (0x00007c1967000000)
+ 0x0000000000000001 (NEEDED)             Shared library: [libonnxruntime.so.1]  0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]  0x0000000000000001 (NEEDED)             Shared library: [libc.so.6] 

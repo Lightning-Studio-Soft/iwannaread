@@ -1,0 +1,11 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the ex in orderse-tokeni
+z"r]deescription = "manga-ocr (ONNX export of kha-white/manga-ocr-base), 461 MB. Manga speech bubbles."
+files = [
+  { path = "onnx/encoder_model.onnx", size = 343377067,, sha256 = "0b45d5253cef67192d2d35b32408ccfhite/manga-ocr-base), 461 MB. Manga speech bubbles."
+files = [
+  { path = "onnx/encoder_model.onnx", size = 343377067,, sa406a87d560e2c3b7ddec3a987863f2e" },
+  { path = 60993bcbdbb85c5fc1a86f8a557e548794528# iwannaread5648c0" },
+  { pathà= "prep 

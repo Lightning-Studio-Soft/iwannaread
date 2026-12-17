@@ -1,0 +1,14 @@
+[2m2026-12-04T22:50:35.799276Z[0m [32m INFO[0m [2miwannaread[0m[2m:[0m graphics [3mgpu[0m[2m=[0m{"nvidia":false,"overlay_backend":"gl","user_backend":"gl"}
+[2m2026-12-04T22:50:35.800215Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m OCR device [3mreport[0m[2m=[0m{"gpu":false,"why":"this ONNX Runtime has no WebGPU provider"}
+[2m2026-12-04T22:50:35.801971Z[0m [33m WARN[0m [2mzbus::proxy[0m[2m:[0m Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.portal.Desktop was not provided by any .service files. Property change streams will not produce values.
+[2m2026-12-04T22:50:35.802392Z[0m [33m WARN[0m [2mzbus::proxy[0m[2m:[0m Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.portal.Desktop was not provided by any .service files. Property change streams will not produce values.
+[2m2026-12-04T22:50:35.802518Z[0m [33m WARN[0m [2mzbus::proxy[0m[2m:[0m Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.portal.Desktop was not provided by any .service files. Property change streams will not produce values.
+[2m2026-12-04T22:50:35.802735Z[0m [33m WARN[0m [2miwr_pipeline[0m[2m:[0m pipeline error [3mstage[0m[2m=[0m"capture" capture failed: capture backend failed: portal: Portal request failed: org.freedesktop.zbus.Error: The name org.freedesktop.portal.Desktop was not provided by any .service files
+[2m2026-12-04T22:50:35.813883Z[0m [32m INFO[0m [2miwannaread::shell[0m[2m:[0m no tray on this desktop [3me[0m[2m=[0mtray item could not start: failed to register to the StatusNotifierWatcher: org.freedesktop.DBus.Error.ServiceUnknown: The name org.kde.StatusNotifierWatcher was not provided by any .service files
+[2m2026-12-04T22:50:35.814314Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/tmp/claude-1000/iwr-rt303/iwannaread.sock
+[2m2026-12-04T22:50:35.955814Z[0m [33m WARN[0m [2mwgpu_hal::gles::egl[0m[2m:[0m Re-initializing Gles context due to Wayland window
+[2m2026-12-04T22:50:36.014357Z[0m [33m WARN[0m [2miced_wgpu::window::compositor[0m[2m:[0m Surface does not support COPY_SRC; backdrop blur will be unavailable
+[2m2026-12-04T22:50:36.024212Z[0m [33m WARN[0m [2miced_wgpu::window::compositor[0m[2m:[0m Surface does not support COPY_SRC; backdrop blur will be unavailable
+[2m2026-12-04T22:50:36.054920Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-12-04T22:54:14.338856Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur
+[2m2026-12-04T22:54:14.379661Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m No blur protocol available - compositor may not support blur

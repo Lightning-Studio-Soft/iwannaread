@@ -1,0 +1,10 @@
+# Arrange click -> drag press (s), from overlay.jsonl pointer_press times; Arrange idle exit is 6 s (ARRANGE_IDLE)
+load140-fail (31833208, load 138): click->idle exit 7.17 s, no drag press (arrange_idle_exit, then mode reading)
+1-new 3.53 idle_exits=0
+1-old 4.13 idle_exits=0
+2-new 3.45 idle_exits=0
+2-old 4.21 idle_exits=0
+3-new 3.86 idle_exits=0
+3-old 3.93 idle_exits=0
+4-new 4.09 idle_exits=0
+4-old 5.43 idle_exits=0

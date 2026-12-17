@@ -1,0 +1,41 @@
+{
+  "about": "chrF floors for the replayed cassettes (scripts/eval/mt-replay.sh, tools/mt-eval score --gates). The replay is deterministic: corpus floors are 0.3 below the 2026-12-02 scores, register and honorific buckets of 27+ lines 1.5 below. Re-recorded cassettes need new floors (eval/mt/cassettes/README.md).",
+  "openrouter-haiku55": {
+    "measured": "2026-12-02",
+    "corpus": {
+      "chrf": 64.17,
+      "chrf_pp": 63.02
+    },
+    "floors": {
+      "chrf": 63.87,
+      "chrf_pp": 62.72,
+      "register:archaic": 56.62,
+      "register:casual": 61.65,
+      "register:keigo": 67.82,
+      "register:narration": 65.6,
+      "register:polite": 64.25,
+      "register:rough": 61.77,
+      "honorific:honorific": 65.85,
+      "honorific:no-honorific": 61.99
+    }
+  },
+  "llama-sugoi14b": {
+    "measured": "2026-12-02",
+    "corpus": {
+      "chrf": 56.78,
+      "chrf_pp": 55.66
+    },
+    "floors": {
+      "chrf": 56.48,
+      "chrf_pp": 55.36,
+      "register:archaic": 52.16,
+      "register:casual": 55.94,
+      "register:keigo": 55.4,
+      "register:narration": 54.93,
+      "register:polite": 61.01,
+      "register:rough": 47.9,
+      "honorific:honorific": 56.4,
+      "honorific:no-honorific": 55.04
+    }
+  }
+}

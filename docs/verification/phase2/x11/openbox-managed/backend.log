@@ -1,0 +1,6 @@
+2026-12-02T19:56:56.607760Z  INFO iced_layershell::x11: x11 backend visual="0x40" scale=1.0 wm="Openbox" outputs=[Output { name: "screen", px: Rect { x: 0.0, y: 0.0, width: 1280.0, height: 800.0 }, primary: false }] override_redirect=false
+2026-12-02T19:56:56.872630Z  INFO iced_layershell::x11: x11 window opened xid="0xc00001" namespace="iwannaread-overlay" x=0 y=0 width=1280 height=800 override_redirect=false takes_keys=false
+2026-12-02T19:56:56.896851Z  INFO iced_layershell::x11: x11 input region xid="0xc00001" rects=1 remap=false
+2026-12-02T19:57:02.220891Z  INFO iced_layershell::x11: x11 input region xid="0xc00001" rects=1 remap=false
+2026-12-02T19:57:08.223387Z  INFO iced_layershell::x11: x11 input region xid="0xc00001" rects=1 remap=false
+2026-12-02T19:57:19.169153Z  INFO iced_layershell::x11: x11 window closed xid="0xc00001"

@@ -1,0 +1,7 @@
+# 2026-12-02: SwayProvider::event_fds made to return no descriptors (the cadence alone), then
+# nix develop -c cargo test -p iwr-capture --lib -- sway::tests
+test linux::geometry::sway::tests::a_window_event_wakes_the_thread_well_before_the_cadence ... FAILED
+moved with an event: seen after None
+thread 'linux::geometry::sway::tests::a_window_event_wakes_the_thread_well_before_the_cadence' (77976) panicked at crates/capture/src/linux/geometry/sway.rs:369:9:
+None
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 111 filtered out; finished in 2.31s

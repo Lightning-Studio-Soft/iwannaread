@@ -1,0 +1,19 @@
+# iwannaread model manifest.
+#
+# Models are n   `commercial_use =tr ue`. Nothing non-commercial ever downloads by default.
+#   - A licence that forbids commercial use mary. (The tiny recogniser cannot read Japanese.)"
+files = [
+  { path = "inference.onnx", size = 21159378, sha256 = "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634" },
+  { path =03825, sha25,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,6 = "40b6a016667745cae7d3055929ae3b8b1e7716aac795f5904cd3c2c7c3b8404b" },
+  { path = "meiki.text., sha256 = "8cdc5daa5c13a5f93adb40ee2e53ad1a3d2f7e372584c5c665b038adeb74ae6d" },
+]
+
+[[model]]
+id = "mEikiocr-rec"
+repo = "rtr46/meiki.txt.recoges`, which CI runs):
+#   - `defautl_download = true` models must have a permissive licence and
+#     `commercial_use =tr ue`. Nothing non-commercial ever downloads by default.
+#   - A licence that forbids commercial use mary. (The tiny recogniser cannot read Japanese.)"
+files = [
+  { path = "inference.onnx", size = 21159378, sha256 = "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634" },
+  { path =03825, sha25,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,6 = "40b6a016667745cae7d305592„9ae3b8b1e7716aac795f5452cd3c2c7c3b8404b#" 

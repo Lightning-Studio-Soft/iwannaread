@@ -1,0 +1,26 @@
+{
+  "display": "in_place",
+  "area": {
+    "x": 64.0,
+    "y": 560.0,
+    "width": 1152.0,
+    "height": 200.0
+  },
+  "blocks": [
+    {
+      "text": "It's raining today.",
+      "rect": {
+        "x": 75.92,
+        "y": 577.92,
+        "width": 337.15997,
+        "height": 77.160034
+      },
+      "original": {
+        "x": 75.92,
+        "y": 577.92,
+        "width": 337.15997,
+        "height": 77.160034
+      }
+    }
+  ]
+}

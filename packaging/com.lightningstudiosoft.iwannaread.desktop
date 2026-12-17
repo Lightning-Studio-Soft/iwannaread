@@ -1,0 +1,25 @@
+[Desktop Entry]
+Type=Application
+Name=iwannaread
+GenericName=Screen Translator
+Comment=Translate the text of games, visual novels and manga on your screen as you play
+Exec=iwannaread run
+Icon=com.lightningstudiosoft.iwannaread
+X-Flatpak-RenamedFrom=io.github.ericky14.iwannaread.desktop;
+Terminal=false
+StartupNotify=false
+Categories=Utility;
+Keywords=translate;translation;translator;OCR;Japanese;visual novel;game;manga;subtitles;
+Actions=arrange;settings;quit;
+
+[Desktop Action arrange]
+Name=Move or Resize the Translation
+Exec=iwannaread ctl toggle
+
+[Desktop Action settings]
+Name=Settings
+Exec=iwannaread ctl settings
+
+[Desktop Action quit]
+Name=Quit
+Exec=iwannaread ctl quit

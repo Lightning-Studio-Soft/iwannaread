@@ -1,0 +1,7 @@
+{"event":"layout","outputs":[{"name":"WINIT-0","rect":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0}}]}
+{"event":"surface_requested","output":"WINIT-0"}
+{"event":"frame","height":800,"rect":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"width":1280}
+{"event":"surface","output":"WINIT-0","size":{"height":800.0,"width":1280.0}}
+{"event":"frame","height":800,"rect":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"width":1280}
+{"event":"frame","height":800,"rect":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"width":1280}
+{"event":"frame","height":800,"rect":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"width":1280}

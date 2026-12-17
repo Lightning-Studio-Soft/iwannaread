@@ -1,0 +1,28 @@
+{
+  "part": "rhythm-area",
+  "compositor": "sway",
+  "loadavg": "28.09 33.33 46.09 32/12084 3060934",
+  "pass": true,
+  "checks": [
+    {
+      "check": "game_window_found",
+      "pass": true
+    },
+    {
+      "check": "capture_started",
+      "pass": true
+    },
+    {
+      "check": "blocks_measured",
+      "pass": true
+    },
+    {
+      "check": "every_block_at_least_4_5",
+      "pass": true
+    },
+    {
+      "check": "overlay_never_got_a_key",
+      "pass": true
+    }
+  ]
+}

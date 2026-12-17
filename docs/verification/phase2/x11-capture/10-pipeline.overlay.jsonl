@@ -1,0 +1,9 @@
+{"command":{"cmd":"game_rect","height":500.0,"width":800.0,"x":799.0,"y":20.0},"t_ms":25.740998}
+{"command":{"cmd":"source_rect","height":190.0,"width":800.0,"x":799.0,"y":330.0},"t_ms":27.312662000000003}
+{"command":{"cmd":"line","generation":1,"source":"今日は雨が降っています","speaker":"葵"},"t_ms":301.87759}
+{"command":{"cmd":"delta","generation":1,"text":"["},"t_ms":302.12703899999997}
+{"command":{"cmd":"delta","generation":1,"text":"今日は雨が降っています"},"t_ms":302.135154}
+{"command":{"cmd":"delta","generation":1,"text":"]"},"t_ms":302.140223}
+{"command":{"cmd":"done","generation":1},"t_ms":302.19153}
+{"frame":{"height":500,"rect":{"height":500.0,"width":800.0,"x":799.0,"y":20.0},"width":800},"t_ms":308.634869}
+{"command":{"cmd":"candidates","rects":[{"height":23.0,"width":236.0,"x":809.0,"y":33.0},{"height":69.0,"width":329.0,"x":855.0,"y":391.0}]},"t_ms":3458.634446}

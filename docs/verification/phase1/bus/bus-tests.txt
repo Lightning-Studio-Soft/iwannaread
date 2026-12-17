@@ -1,0 +1,91 @@
+$ IWR_EVIDENCE_DIR=/home/user/dev/iwannaread/.claude/worktrees/agent-a7ea37e763b19341f/docs/verification/phase1/bus cargo test -p iwr-bus -- --nocapture
+# 2026-10-08T22:52:16-04:00 commit cd1fbc7
+   Compiling iwr-bus v0.1.0 (/home/user/dev/iwannaread/.claude/worktrees/agent-a7ea37e763b19341f/crates/bus)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.98s
+     Running unittests src/lib.rs (target/debug/deps/iwr_bus-a3f5b684185119a3)
+
+running 29 tests
+test control::tests::commands_have_stable_json ... ok
+test debug_events::tests::stage_kind_names_match_the_wire ... ok
+test debug_events::tests::disabled_global_emit_is_a_no_op ... ok
+test clock::tests::never_goes_backwards ... ok
+test debug_events::tests::parses_sink_lists ... ok
+test debug_events::tests::timeline_computes_latencies_per_generation ... ok
+test debug_events::tests::wire_format_is_flat_json ... ok
+test hooked::filters::tests::clean_text_passes_every_filter_unchanged ... ok
+test hooked::filters::tests::huge_lines_are_left_alone ... ok
+test hooked::filters::tests::chain_config_round_trips_through_json ... ok
+test hooked::filters::tests::doubled_glyph_inside_tripled_text ... ok
+test hooked::filters::tests::luna_example_repeated_line ... ok
+test hooked::filters::tests::luna_default_chain ... ok
+test hooked::filters::tests::luna_example_repeated_sentences ... ok
+test hooked::filters::tests::luna_example_growing_prefixes ... ok
+test hooked::tests::backoff_grows_and_caps ... ok
+test hooked::filters::tests::prefixes_work_per_line ... ok
+test hooked::tests::default_urls ... ok
+test hooked::filters::tests::luna_example_repeated_characters ... ok
+test hooked::filters::tests::luna_example_shrinking_suffixes ... ok
+test hooked::tests::frames_are_filtered_and_repeats_dropped ... ok
+test hotkey::tests::bad_triggers_are_rejected ... ok
+test hotkey::tests::cli_verbs_map_to_ctl_commands ... ok
+test control::tests::round_trip_over_a_real_socket ... ok
+test hotkey::tests::triggers_convert_to_the_xdg_syntax ... ok
+test debug_events::tests::file_sink_round_trip_and_tail ... ok
+test tray::tests::icon_is_argb32_with_a_transparent_corner_and_opaque_centre ... ok
+test clock::tests::advances_with_real_time ... ok
+test debug_events::tests::unix_sink_reaches_listener_and_survives_reader_restart ... ok
+
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+
+     Running tests/debug_events_ipc.rs (target/debug/deps/debug_events_ipc-b8f175d0ba5d94c1)
+
+running 2 tests
+
+running 1 test
+test child_process_events_share_the_clock ... disabled emit: 6.81 ns per call
+test disabled_emit_costs_next_to_nothing ... ok
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.03s
+
+test child_process_events_share_the_clock ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/hooked_ws.rs (target/debug/deps/hooked_ws-125210fad0f953b6)
+
+running 5 tests
+test answers_server_pings ... ok
+test luna_origin_endpoint_path_and_no_double_filtering ... ok
+test textractor_frames_are_filtered_like_luna ... ok
+test wrong_path_is_a_failed_handshake_then_retry ... ok
+test reconnects_with_backoff_after_the_server_goes_away ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.76s
+
+     Running tests/portal_private_bus.rs (target/debug/deps/portal_private_bus-2a979b912fdc7dec)
+
+running 5 tests
+dbus-daemon[2142290]: [session uid=1000 pid=2142290 pidfd=4] Connection :1.0 (uid=1000 pid=2142296 comm="dbus-monitor --address unix:path=/tmp/dbus-byv67O9") became a monitor.
+test no_portal_falls_back_to_cli_verbs ... ok
+test portal_without_global_shortcuts_falls_back_to_cli_verbs ... ok
+test bad_trigger_fails_before_any_dialog ... ok
+test cancelled_dialog_is_reported ... ok
+test full_flow_against_a_mock_portal ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
+
+     Running tests/tray_private_bus.rs (target/debug/deps/tray_private_bus-c3c18d64ebb1d6df)
+
+running 1 test
+dbus-daemon[2142467]: [session uid=1000 pid=2142467 pidfd=4] Connection :1.0 (uid=1000 pid=2142468 comm="dbus-monitor --address unix:path=/tmp/dbus-4F2rGCY") became a monitor.
+test tray_registers_and_delivers_activate_and_menu_clicks ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+
+   Doc-tests iwr_bus
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

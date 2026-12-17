@@ -1,0 +1,29 @@
+{
+  "compositor": "sway",
+  "checks": [
+    {
+      "check": "press_watch_refused_on_wayland",
+      "pass": true
+    },
+    {
+      "check": "falls_back_to_changes",
+      "pass": true
+    },
+    {
+      "check": "game_advanced_on_enter",
+      "pass": true
+    },
+    {
+      "check": "enter_not_read_on_wayland",
+      "pass": true
+    },
+    {
+      "check": "read_now_reads_the_new_line",
+      "pass": true
+    },
+    {
+      "check": "no_key_contents_logged",
+      "pass": true
+    }
+  ]
+}

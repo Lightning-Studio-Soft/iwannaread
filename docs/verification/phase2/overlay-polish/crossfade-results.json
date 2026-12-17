@@ -1,0 +1,44 @@
+{
+  "part": "crossfade",
+  "compositor": "sway",
+  "loadavg": "86.50 65.04 51.65 73/12487 2487804",
+  "pass": true,
+  "checks": [
+    {
+      "check": "game_window_found",
+      "pass": true
+    },
+    {
+      "check": "capture_started",
+      "pass": true
+    },
+    {
+      "check": "several_shots_mid_fade",
+      "pass": true
+    },
+    {
+      "check": "alpha_rises_monotonically",
+      "pass": true
+    },
+    {
+      "check": "old_block_fades_out_meanwhile",
+      "pass": true
+    },
+    {
+      "check": "settled_alpha_full",
+      "pass": true
+    },
+    {
+      "check": "settled_nothing_fading",
+      "pass": true
+    },
+    {
+      "check": "pixels_converge_on_the_settled_block",
+      "pass": true
+    },
+    {
+      "check": "overlay_never_got_a_key",
+      "pass": true
+    }
+  ]
+}

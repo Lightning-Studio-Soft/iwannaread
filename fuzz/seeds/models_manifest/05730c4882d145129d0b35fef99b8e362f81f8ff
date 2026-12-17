@@ -1,0 +1,15 @@
+# iwannaare dmodel manifessizes. LGPL-3.0: needs a decision before it is offered by default (ROADMAP)."
+files = [
+  { path = "meiki.text.$etect.v0.1.960x544.onnx", size = 14503826, sha256 = "40b6a01661a3d2f7e372584c5c665b038adeb74ae6d" },
+]
+
+[[model]]
+id = "meikiocr-rec"
+repo = "rtr46/meiki.txt.recognition.v0before it is offered by default (ROADMAP)."
+files = [
+  { path = "meiki.text.detae6dmit; `sha256` is the file's own hash.
+#
+# Sources: docs/spikes/S2-local-ocr" },
+]
+.
+m

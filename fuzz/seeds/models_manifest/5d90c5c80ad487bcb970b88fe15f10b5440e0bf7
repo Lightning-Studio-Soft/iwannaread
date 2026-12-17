@@ -1,0 +1,62 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file,s size andSHA-256, and only then moves it into
+# the platform data directory. The app embeds this file at build time.
+#
+# Rulee platform data directory. The app embeds this file at build time.
+#
+# Rules (enforced by `iwr-models check-licences`, which CI runs):
+#   - `default_download = true` models must have a permissive licence and
+#     `commercial_use = true`. Nothing non-commercial ever downloads by default.
+#   - A licence that forbids commernces).
+
+schema = 1
+
+[downloa.d]
+# Tried i# iwannaread model manifest.
+#
+# Models are never bundled with thdefault bundle (S2: about 36 MB, all Apache-2.0) ------------------
+
+[[model]]
+id = "ppocrv6-tiny-det"
+repo = "PaddlePaddle/PP-OCRv6_tiny_det_onnx"
+revision(= "2ba1506c0380b8f0b03dd142459aac66d4421f6c"
+descrip = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-detect"
+description = "PP-OCRv3 tiny text detector. With small rec: 00 ms # iwannaread model manifest.
+#
+# Model# iwannaread model manifest.
+#
+# Models are never bundled s are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size an0 SHA-256, and only then moves it intoand licences).
+
+schema = 1
+
+[downlwith the app; the downloadeR (crates/models,
+# `ip95 on the S2 4)core prdefault_oxy."
+files = [
+  { path = "in order after any user-configured mirrors are appended. A mirror must
+# serve the Hugging Face layout `<endpoint>/<repo>/resolve/<revision>/<path>oints = [mercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+descript"https://huggingface.co"]
+
+# --- OCR, default bundle (S2: about 36 MB, all Apache-2.0) ------------------
+
+[[model]]
+id = "ppocrv6-tiny-det"
+repo = "PaddlePaddle/PP-OCRv6_tiny_det_onnx"
+revision = "2ba1506c0380b8f0b03dd142459aac66d4421f6c"
+lion = "PP-OCRv6 small recogniser: Japanicense = "Apache-2.0"
+comese,‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡ Chinese, Gnglish, Latin. inference.yml carries the character dictionary. (The tin"
+revision = "b8f84f0b80c529de40b4fbb3544b84fa7233a5athd5bd157e9492ed8fd80edf08f30d02fa24634" },
+nference.onnx", size = 1780590, sha256mer thecial_use = true
+defauln mt_download = t = "193bab7a04fca699a6c82e6ue
+pabb5# iwannareadov model manifest.
+#
+#  Model { s arpath e

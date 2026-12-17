@@ -1,0 +1,24 @@
+== Phase A: chooser_type=simple (recording chooser), XDPW_PERSIST_MODE=permanent
+A1 (no token): {"portal_version":4,"available_source_types":"BitFlags<SourceType>(0b11, Monitor | Window)","used_restore_token":null,"start_ms":124,"streams":[{"node_id":42,"size":[1280,800],"position":[0,0],"source_type":"Monitor","id":""}],"new_restore_token":"YRSyZG4cG9sx4LEJVr_CDQ"}
+A1 chooser invocations so far: 1
+A: stopped sway, D-Bus, PipeWire, WirePlumber, permission store, xdpw and frontend; kept /home/user/dev/iwannaread/.cache/portal/run/A/data
+A2 (token from A1, after full restart): {"portal_version":4,"available_source_types":"BitFlags<SourceType>(0b11, Monitor | Window)","used_restore_token":"YRSyZG4cG9sx4LEJVr_CDQ","start_ms":75,"streams":[{"node_id":42,"size":[1280,800],"position":[0,0],"source_type":"Monitor","id":""}],"new_restore_token":"YRSyZG4cG9sx4LEJVr_CDQ"}
+A2 chooser invocations since restart: 0
+A2 xdpw restore lines: 2026/10/08 18:32:34 [INFO] - dbus: restore data available|2026/10/08 18:32:34 [INFO] - dbus: option restore_data.output_name: HEADLESS-1|
+A2 frame: PNG 1280x800 1280x800+0+0 -> /home/user/dev/iwannaread/docs/verification/phase0/capture/portal/A2-frame.png (downscaled)
+A3 (token from A2, same stack): {"portal_version":4,"available_source_types":"BitFlags<SourceType>(0b11, Monitor | Window)","used_restore_token":"YRSyZG4cG9sx4LEJVr_CDQ","start_ms":27,"streams":[{"node_id":42,"size":[1280,800],"position":[0,0],"source_type":"Monitor","id":""}],"new_restore_token":"YRSyZG4cG9sx4LEJVr_CDQ"}
+A3 chooser invocations since restart: 0
+== Phase B: chooser_type=none, XDPW_PERSIST_MODE=permanent
+B1 (no token): {"portal_version":4,"available_source_types":"BitFlags<SourceType>(0b11, Monitor | Window)","used_restore_token":null,"start_ms":54,"streams":[{"node_id":42,"size":[1280,800],"position":[0,0],"source_type":"Monitor","id":""}],"new_restore_token":"9YwxrLciPfh6xomvSUmuZw"}
+B2 (token from B1, after full restart): {"portal_version":4,"available_source_types":"BitFlags<SourceType>(0b11, Monitor | Window)","used_restore_token":"9YwxrLciPfh6xomvSUmuZw","start_ms":111,"streams":[{"node_id":42,"size":[1280,800],"position":[0,0],"source_type":"Monitor","id":""}],"new_restore_token":"9YwxrLciPfh6xomvSUmuZw"}
+B2 xdpw restore lines: 2026/10/08 18:33:07 [INFO] - dbus: restore data available|2026/10/08 18:33:07 [INFO] - dbus: option restore_data.output_name: HEADLESS-1|
+== Phase C: chooser_type=simple, XDPW_PERSIST_MODE unset (xdpw should then refuse to persist)
+C1 (no token): {"portal_version":4,"available_source_types":"BitFlags<SourceType>(0b11, Monitor | Window)","used_restore_token":null,"start_ms":69,"streams":[{"node_id":42,"size":[1280,800],"position":[0,0],"source_type":"Monitor","id":""}],"new_restore_token":"Tr9BKIRLNvDt7xwZy0Qj5g"}
+C1 chooser invocations: 1
+C1 persist_mode values on the bus (client request, frontend->xdpw, xdpw reply): uint32 2 uint32 2 uint32 21845 
+C1 XDPW_* variables in xdpw's environment: []
+== Phase D: chooser_type=simple picking a window (foot), XDPW_PERSIST_MODE=permanent
+D1 (window source, no token): {"portal_version":4,"available_source_types":"BitFlags<SourceType>(0b11, Monitor | Window)","used_restore_token":null,"start_ms":59,"streams":[{"node_id":42,"size":null,"position":null,"source_type":"Window","id":""}],"new_restore_token":null}
+D1 chooser log: 1791498820.550866818 chooser invoked pid=642401 selection="Window: 480f38a0e2028af2266bcf157f870429"|
+D1 frame: PNG 1276x773 1276x773+0+0 -> /home/user/dev/iwannaread/docs/verification/phase0/capture/portal/D1-frame.png
+all stacks stopped

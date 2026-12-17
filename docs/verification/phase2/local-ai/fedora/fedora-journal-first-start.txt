@@ -1,0 +1,274 @@
+Received disconnect from 10.0.2.2 port 37134:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 37134
+Received disconnect from 10.0.2.2 port 37142:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 37142
+Input method is trying to show itself but without a context. Aborting.
+No default firefox profile found
+Started app-<old-app-id>@3a58f472d8b04742a625bafad36ad380.service - iwannaread - Screen Translator.
+Started app-flatpak-<old-app-id>-277443585.scope.
+2026-12-05T17:20:06.589794Z  INFO iwannaread: graphics gpu={"nvidia":false,"overlay_backend":"default","user_backend":null}
+2026-12-05T17:20:06.594499Z  INFO iwannaread: graphics gpu={"nvidia":false,"overlay_backend":"default","user_backend":null}
+iwannaread: downloading ppocrv6-tiny-det, ppocrv6-small-rec, opus-mt-ja-en (134.2 MB) into /home/tester/.var/app/<old-app-id>/data/iwannaread/models
+2026-12-05T17:20:06.630903Z  INFO iwannaread::overlay: control socket listening path=/run/user/1000/app/<old-app-id>/iwannaread.sock
+2026-12-05T17:20:06.632030Z  INFO iwannaread::overlay: compositor blur capability blurs=false
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: error: ZINK: failed to choose pdev
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+iwannaread: [ppocrv6-tiny-det 1/2] inference.onnx: 1.8 MB of 1.8 MB (100%)
+2026-12-05T17:20:07.061924Z  WARN wgpu_hal::gles::egl: Re-initializing Gles context due to Wayland window
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: error: ZINK: failed to choose pdev
+MESA-EGL: warning: egl: failed to create dri2 screen
+iwannaread: [ppocrv6-tiny-det 1/2] inference.onnx: verified and installed
+iwannaread: [ppocrv6-tiny-det 2/2] inference.yml: 0.0 MB of 0.0 MB (100%)
+iwannaread: [ppocrv6-tiny-det 2/2] inference.yml: verified and installed
+Received disconnect from 10.0.2.2 port 59694:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 59694
+iwannaread: [ppocrv6-small-rec 1/2] inference.onnx: 21.2 MB of 21.2 MB (100%)
+iwannaread: [ppocrv6-small-rec 1/2] inference.onnx: verified and installed
+iwannaread: [ppocrv6-small-rec 2/2] inference.yml: 0.2 MB of 0.2 MB (100%)
+iwannaread: [ppocrv6-small-rec 2/2] inference.yml: verified and installed
+iwannaread: [opus-mt-ja-en 1/5] config.json: 0.0 MB of 0.0 MB (100%)
+iwannaread: [opus-mt-ja-en 1/5] config.json: verified and installed
+iwannaread: [opus-mt-ja-en 2/5] vocab.json: 1.6 MB of 1.6 MB (100%)
+iwannaread: [opus-mt-ja-en 2/5] vocab.json: verified and installed
+iwannaread: [opus-mt-ja-en 3/5] source.spm: 0.8 MB of 0.8 MB (100%)
+iwannaread: [opus-mt-ja-en 3/5] source.spm: verified and installed
+iwannaread: [opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: 21.1 MB of 50.7 MB (41%)
+iwannaread: [opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: 38.9 MB of 50.7 MB (76%)
+iwannaread: [opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: 50.7 MB of 50.7 MB (100%)
+iwannaread: [opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: verified and installed
+Received disconnect from 10.0.2.2 port 59698:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 59698
+iwannaread: [opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: 12.8 MB of 58.0 MB (22%)
+iwannaread: [opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: 44.7 MB of 58.0 MB (77%)
+iwannaread: [opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: 58.0 MB of 58.0 MB (100%)
+iwannaread: [opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: verified and installed
+iwannaread: 3 model(s) installed in 9.4 s
+2026-12-05T17:20:16.173907Z  WARN iwannaread::run: saved engine unavailable; using the built-in one error=Local AI is starting… Translating with the built-in engine until then.
+2026-12-05T17:20:16.184791Z  WARN iwr_local_ai::manager: local AI: nothing usable answers at http://127.0.0.1:18473/v1 detail=Connection refused (os error 111)
+2026-12-05T17:20:16.184828Z  WARN iwr_local_ai::manager: local AI cannot run why=nothing usable answers at http://127.0.0.1:18473/v1
+2026-12-05T17:20:16.240351Z  INFO iwannaread::shell: tray item registered
+2026-12-05T17:20:16.275717Z  INFO iwannaread::overlay: compositor blur capability blurs=false
+2026-12-05T17:20:16.276660Z  INFO iwannaread::overlay: control socket listening path=/run/user/1000/app/<old-app-id>/iwannaread.sock
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: error: ZINK: failed to choose pdev
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+2026-12-05T17:20:16.622205Z  WARN wgpu_hal::gles::egl: Re-initializing Gles context due to Wayland window
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: error: ZINK: failed to choose pdev
+MESA-EGL: warning: egl: failed to create dri2 screen
+Received disconnect from 10.0.2.2 port 42902:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 42902
+Received disconnect from 10.0.2.2 port 42904:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 42904
+Received disconnect from 10.0.2.2 port 42906:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 42906
+Received disconnect from 10.0.2.2 port 42914:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 42914
+Received disconnect from 10.0.2.2 port 54096:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 54096
+Received disconnect from 10.0.2.2 port 54112:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 54112
+Received disconnect from 10.0.2.2 port 54128:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 54128
+Received disconnect from 10.0.2.2 port 54142:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 54142
+Received disconnect from 10.0.2.2 port 54152:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 54152
+Received disconnect from 10.0.2.2 port 54156:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 54156
+2026-12-05T17:20:32.591268Z  INFO iwannaread::run: switching capture card=Some("/dev/video20")
+Received disconnect from 10.0.2.2 port 54166:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 54166
+Received disconnect from 10.0.2.2 port 54176:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 54176
+Received disconnect from 10.0.2.2 port 54178:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 54178
+Received disconnect from 10.0.2.2 port 42506:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 42506
+Received disconnect from 10.0.2.2 port 58150:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 58150
+Received disconnect from 10.0.2.2 port 58166:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 58166
+Received disconnect from 10.0.2.2 port 58172:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 58172
+Received disconnect from 10.0.2.2 port 58178:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 58178
+2026-12-05T17:20:58.366668Z  INFO iwannaread::run: switching glossary id=Some("real-game") terms=75
+Received disconnect from 10.0.2.2 port 58188:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 58188
+Received disconnect from 10.0.2.2 port 58196:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 58196
+Received disconnect from 10.0.2.2 port 58210:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 58210
+Received disconnect from 10.0.2.2 port 58226:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 58226
+Received disconnect from 10.0.2.2 port 58238:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 58238
+Received disconnect from 10.0.2.2 port 58252:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 58252
+2026-12-05T17:21:05.136831Z  WARN layershellev: mouse hasn't entered.
+2026-12-05T17:21:05.137562Z  INFO iwannaread::shell: hotkeys provider="portal-global-shortcuts" reason=org.freedesktop.portal.GlobalShortcuts version 2 is available
+2026-12-05T17:21:05.138324Z  WARN zbus::proxy: Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/request/1_237/ashpd_M3VXA0sBPo”. Property change streams will not produce values.
+2026-12-05T17:21:05.138449Z  WARN zbus::proxy: Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/session/1_237/ashpd_XzGIMvY4Ba”. Property change streams will not produce values.
+2026-12-05T17:21:05.142501Z  WARN zbus::proxy: Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/portal/desktop/request/1_237/ashpd_schpcoAGxH”. Property change streams will not produce values.
+Received disconnect from 10.0.2.2 port 58254:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 58254
+Received disconnect from 10.0.2.2 port 58268:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 58268
+Received disconnect from 10.0.2.2 port 33832:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 33832
+2026-12-05T17:21:09.470210Z  INFO iwannaread::shell: hotkey id=toggle-arrange how=Alt+Shift+A
+2026-12-05T17:21:09.470488Z  INFO iwannaread::shell: hotkey id=snapshot how=Alt+Shift+S
+2026-12-05T17:21:09.470496Z  INFO iwannaread::shell: hotkey id=retranslate how=Alt+Shift+R
+2026-12-05T17:21:09.470499Z  INFO iwannaread::shell: hotkey id=hold-peek how=Alt+Shift+P
+2026-12-05T17:21:09.480329Z  INFO iwannaread::run: setup done capture=Card translator="openrouter"
+2026-12-05T17:21:09.496602Z  INFO iwannaread::run: translating target_language=en
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+2026-12-05T17:21:09.519094Z  INFO iwannaread::run: OCR device report={"gpu":false,"why":"Vulkan lists no GPU, only llvmpipe (LLVM 22.1.8, 256 bits), llvmpipe (LLVM 22.1.8, 256 bits)"}
+Received disconnect from 10.0.2.2 port 33836:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 33836
+Received disconnect from 10.0.2.2 port 33838:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 33838
+Received disconnect from 10.0.2.2 port 33846:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 33846
+Received disconnect from 10.0.2.2 port 33854:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 33854
+Received disconnect from 10.0.2.2 port 51518:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 51518
+Received disconnect from 10.0.2.2 port 51534:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 51534
+Received disconnect from 10.0.2.2 port 51550:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 51550
+Received disconnect from 10.0.2.2 port 51562:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 51562
+Received disconnect from 10.0.2.2 port 51564:11: disconnected by user
+Disconnected from user tester 10.0.2.2 port 51564

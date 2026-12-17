@@ -1,0 +1,19 @@
+[package]
+name = "iwr-ui"
+description = "iced views shared by every surface backend: the translation panel and settings"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+iced = { workspace = true, features = ["advanced", "image-without-codecs"] }
+iwr-core.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+# Headless rendering for snapshot tests: same fork, no window or compositor.
+iced_test = { git = "https://github.com/playtron-os/iced.git" }

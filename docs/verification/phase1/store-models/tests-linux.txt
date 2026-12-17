@@ -1,0 +1,580 @@
+# iwr-store and iwr-models tests with output (Linux)
+# date: 2026-10-08T23:01:54-04:00  commit: c01e52f
+# host: Linux 7.2.9 x86_64  loadavg: 6.44 8.14 9.42
+
+$ nix develop -c cargo test -p iwr-store -p iwr-models -- --nocapture --test-threads=1
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s
+     Running unittests src/lib.rs (target/debug/deps/iwr_models-7942aa7c6abeddc8)
+
+running 9 tests
+test download::tests::content_range_parsing ... ok
+test licence::tests::builtin_manifest_passes_with_lgpl_warnings ... ok
+test licence::tests::contradictory_flags_fail_even_for_optional_models ... ok
+test licence::tests::dependencies_of_default_models_are_gated_too ... ok
+test licence::tests::spdx_classification ... ok
+test manifest::tests::builtin_manifest_is_valid_and_has_the_phase0_models ... ok
+test manifest::tests::resolve_puts_dependencies_first_once ... ok
+test manifest::tests::unknown_fields_are_rejected ... ok
+test manifest::tests::validation_collects_every_problem ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/iwr_models-94dd878409ffb7d1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (target/debug/deps/cli-d7af93e61a97893e)
+
+running 7 tests
+test check_licences_fails_on_nc_or_non_commercial_defaults ... $ iwr-models --manifest /home/user/dev/iwannaread/.claude/worktrees/agent-acb28e28e9f42d47d/crates/models/tests/fixtures/nc-default.toml check-licences
+licence check of /home/user/dev/iwannaread/.claude/worktrees/agent-acb28e28e9f42d47d/crates/models/tests/fixtures/nc-default.toml: 3 models
+  ok-default                   Apache-2.0      commercial_use=true  default_download=true
+  nllb-200-distilled-600m      CC-BY-NC-4.0    commercial_use=false default_download=true
+  flag-says-no                 MIT             commercial_use=false default_download=true
+default download set: ok-default, nllb-200-distilled-600m, flag-says-no
+FAIL: nllb-200-distilled-600m: default_download, but commercial_use = false
+FAIL: nllb-200-distilled-600m: default_download, but licence CC-BY-NC-4.0 is non-commercial
+FAIL: flag-says-no: default_download, but commercial_use = false
+licence check FAILED: 3 problem(s)
+[iwr-models exited with 1]
+ok
+test check_licences_passes_on_the_repo_manifest ... $ iwr-models check-licences
+licence check of built-in models.toml: 8 models
+  ppocrv6-tiny-det             Apache-2.0      commercial_use=true  default_download=true
+  ppocrv6-small-rec            Apache-2.0      commercial_use=true  default_download=true
+  korean-ppocrv5-mobile-rec    Apache-2.0      commercial_use=true  default_download=true
+  meikiocr-det                 LGPL-3.0-only   commercial_use=true  default_download=false
+  meikiocr-rec                 LGPL-3.0-only   commercial_use=true  default_download=false
+  manga-ocr-base-onnx          Apache-2.0      commercial_use=true  default_download=false
+  manga-ocr-base-tokenizer     Apache-2.0      commercial_use=true  default_download=false
+  sugoi-14b-ultra-q4km         Apache-2.0      commercial_use=true  default_download=false
+default download set: ppocrv6-tiny-det, ppocrv6-small-rec, korean-ppocrv5-mobile-rec
+warning: meikiocr-det: LGPL-3.0-only: optional, copyleft; bundling or a default download needs a decision
+warning: meikiocr-rec: LGPL-3.0-only: optional, copyleft; bundling or a default download needs a decision
+ok: no default download is non-commercial or has commercial_use = false
+[iwr-models exited with 0]
+$ iwr-models --manifest /home/user/dev/iwannaread/.claude/worktrees/agent-acb28e28e9f42d47d/crates/models/../../models.toml check-licences
+licence check of /home/user/dev/iwannaread/.claude/worktrees/agent-acb28e28e9f42d47d/crates/models/../../models.toml: 8 models
+  ppocrv6-tiny-det             Apache-2.0      commercial_use=true  default_download=true
+  ppocrv6-small-rec            Apache-2.0      commercial_use=true  default_download=true
+  korean-ppocrv5-mobile-rec    Apache-2.0      commercial_use=true  default_download=true
+  meikiocr-det                 LGPL-3.0-only   commercial_use=true  default_download=false
+  meikiocr-rec                 LGPL-3.0-only   commercial_use=true  default_download=false
+  manga-ocr-base-onnx          Apache-2.0      commercial_use=true  default_download=false
+  manga-ocr-base-tokenizer     Apache-2.0      commercial_use=true  default_download=false
+  sugoi-14b-ultra-q4km         Apache-2.0      commercial_use=true  default_download=false
+default download set: ppocrv6-tiny-det, ppocrv6-small-rec, korean-ppocrv5-mobile-rec
+warning: meikiocr-det: LGPL-3.0-only: optional, copyleft; bundling or a default download needs a decision
+warning: meikiocr-rec: LGPL-3.0-only: optional, copyleft; bundling or a default download needs a decision
+ok: no default download is non-commercial or has commercial_use = false
+[iwr-models exited with 0]
+ok
+test fetch_offline_fails_with_a_clear_message ... $ iwr-models fetch ppocrv6-tiny-det --dir /tmp/nix-shell.8IuG7t/.tmpfpLnAh --endpoint http://127.0.0.1:40567
+models dir: /tmp/nix-shell.8IuG7t/.tmpfpLnAh
+endpoints: http://127.0.0.1:40567
+[ppocrv6-tiny-det 1/2] inference.onnx: GET http://127.0.0.1:40567 (attempt 1)
+[ppocrv6-tiny-det 1/2] inference.onnx: http://127.0.0.1:40567: could not connect: error sending request for url (http://127.0.0.1:40567/PaddlePaddle/PP-OCRv6_tiny_det_onnx/resolve/2ba1506c0380b8f0b03dd142459aac66d4421f6c/inference.onnx): client error (Connect): tcp connect error: Connection refused (os error 111)
+[ppocrv6-tiny-det 1/2] inference.onnx: GET http://127.0.0.1:40567 (attempt 2)
+[ppocrv6-tiny-det 1/2] inference.onnx: http://127.0.0.1:40567: could not connect: error sending request for url (http://127.0.0.1:40567/PaddlePaddle/PP-OCRv6_tiny_det_onnx/resolve/2ba1506c0380b8f0b03dd142459aac66d4421f6c/inference.onnx): client error (Connect): tcp connect error: Connection refused (os error 111)
+[ppocrv6-tiny-det 1/2] inference.onnx: GET http://127.0.0.1:40567 (attempt 3)
+[ppocrv6-tiny-det 1/2] inference.onnx: http://127.0.0.1:40567: could not connect: error sending request for url (http://127.0.0.1:40567/PaddlePaddle/PP-OCRv6_tiny_det_onnx/resolve/2ba1506c0380b8f0b03dd142459aac66d4421f6c/inference.onnx): client error (Connect): tcp connect error: Connection refused (os error 111)
+iwr-models: ppocrv6-tiny-det/inference.onnx: could not connect to any download source; are you offline?
+  - http://127.0.0.1:40567: could not connect: error sending request for url (http://127.0.0.1:40567/PaddlePaddle/PP-OCRv6_tiny_det_onnx/resolve/2ba1506c0380b8f0b03dd142459aac66d4421f6c/inference.onnx): client error (Connect): tcp connect error: Connection refused (os error 111)
+  - http://127.0.0.1:40567: could not connect: error sending request for url (http://127.0.0.1:40567/PaddlePaddle/PP-OCRv6_tiny_det_onnx/resolve/2ba1506c0380b8f0b03dd142459aac66d4421f6c/inference.onnx): client error (Connect): tcp connect error: Connection refused (os error 111)
+  - http://127.0.0.1:40567: could not connect: error sending request for url (http://127.0.0.1:40567/PaddlePaddle/PP-OCRv6_tiny_det_onnx/resolve/2ba1506c0380b8f0b03dd142459aac66d4421f6c/inference.onnx): client error (Connect): tcp connect error: Connection refused (os error 111)
+[iwr-models exited with 1]
+ok
+test fetch_then_verify_then_corrupt ... $ iwr-models --manifest /tmp/nix-shell.8IuG7t/.tmp8t3yr9/models.toml fetch cli-model --dir /tmp/nix-shell.8IuG7t/.tmp8t3yr9/models --endpoint http://127.0.0.1:41423
+models dir: /tmp/nix-shell.8IuG7t/.tmp8t3yr9/models
+endpoints: http://127.0.0.1:41423
+[cli-dep 1/1] b.yml: GET http://127.0.0.1:41423 (attempt 1)
+[cli-dep 1/1] b.yml: 9.0 KB / 9.0 KB (100%)
+[cli-dep 1/1] b.yml: verifying SHA-256
+[cli-dep 1/1] b.yml: installed /tmp/nix-shell.8IuG7t/.tmp8t3yr9/models/cli-dep/0123456789abcdef0123456789abcdef01234567/b.yml
+[cli-model 1/1] a.onnx: GET http://127.0.0.1:41423 (attempt 1)
+[cli-model 1/1] a.onnx: 250.0 KB / 250.0 KB (100%)
+[cli-model 1/1] a.onnx: verifying SHA-256
+[cli-model 1/1] a.onnx: installed /tmp/nix-shell.8IuG7t/.tmp8t3yr9/models/cli-model/0123456789abcdef0123456789abcdef01234567/a.onnx
+ok: cli-dep: 1 file(s)
+ok: cli-model: 1 file(s)
+done in 0.0 s
+[iwr-models exited with 0]
+$ iwr-models --manifest /tmp/nix-shell.8IuG7t/.tmp8t3yr9/models.toml verify --dir /tmp/nix-shell.8IuG7t/.tmp8t3yr9/models
+models dir: /tmp/nix-shell.8IuG7t/.tmp8t3yr9/models
+  cli-model/a.onnx: ok (250000 bytes, sha256 dd6a19c0611faf3e)
+cli-model: installed
+  cli-dep/b.yml: ok (9000 bytes, sha256 480056b34065a3f3)
+cli-dep: installed
+[iwr-models exited with 0]
+$ iwr-models --manifest /tmp/nix-shell.8IuG7t/.tmp8t3yr9/models.toml verify --dir /tmp/nix-shell.8IuG7t/.tmp8t3yr9/models
+models dir: /tmp/nix-shell.8IuG7t/.tmp8t3yr9/models
+  cli-model/a.onnx: HASH MISMATCH 3aa6cbce489afcccd5e1dc9b5ce690c72493bd1af974112711a4a63d0ace48f8, expected dd6a19c0611faf3e969c3c3608c1c751c9fdff3339cc62366b27bc7ce2291dbb
+cli-model: corrupt
+  cli-dep/b.yml: ok (9000 bytes, sha256 480056b34065a3f3)
+cli-dep: installed
+[iwr-models exited with 1]
+$ iwr-models --manifest /tmp/nix-shell.8IuG7t/.tmp8t3yr9/models.toml fetch cli-model --dir /tmp/nix-shell.8IuG7t/.tmp8t3yr9/models --endpoint http://127.0.0.1:41423
+models dir: /tmp/nix-shell.8IuG7t/.tmp8t3yr9/models
+endpoints: http://127.0.0.1:41423
+[cli-dep 1/1] b.yml: already installed and verified
+[cli-model 1/1] a.onnx: restarting: installed file failed verification (HashMismatch { actual: "3aa6cbce489afcccd5e1dc9b5ce690c72493bd1af974112711a4a63d0ace48f8" }); downloading again
+[cli-model 1/1] a.onnx: GET http://127.0.0.1:41423 (attempt 1)
+[cli-model 1/1] a.onnx: 250.0 KB / 250.0 KB (100%)
+[cli-model 1/1] a.onnx: verifying SHA-256
+[cli-model 1/1] a.onnx: installed /tmp/nix-shell.8IuG7t/.tmp8t3yr9/models/cli-model/0123456789abcdef0123456789abcdef01234567/a.onnx
+ok: cli-dep: 1 file(s)
+ok: cli-model: 1 file(s)
+done in 0.0 s
+[iwr-models exited with 0]
+$ iwr-models --manifest /tmp/nix-shell.8IuG7t/.tmp8t3yr9/models.toml verify --dir /tmp/nix-shell.8IuG7t/.tmp8t3yr9/models
+models dir: /tmp/nix-shell.8IuG7t/.tmp8t3yr9/models
+  cli-model/a.onnx: ok (250000 bytes, sha256 dd6a19c0611faf3e)
+cli-model: installed
+  cli-dep/b.yml: ok (9000 bytes, sha256 480056b34065a3f3)
+cli-dep: installed
+[iwr-models exited with 0]
+ok
+test list_and_path ... $ iwr-models list --dir /tmp/nix-shell.8IuG7t/.tmpoqf0o8
+models dir: /tmp/nix-shell.8IuG7t/.tmpoqf0o8
+id                           purpose    licence             size  default state
+ppocrv6-tiny-det             ocrdetect  Apache-2.0        1.8 MB  yes     not installed
+ppocrv6-small-rec            ocrrecognize Apache-2.0       21.3 MB  yes     not installed
+korean-ppocrv5-mobile-rec    ocrrecognize Apache-2.0       13.5 MB  yes     not installed
+meikiocr-det                 ocrdetect  LGPL-3.0-only    28.6 MB  no      not installed
+meikiocr-rec                 ocrrecognize LGPL-3.0-only    31.5 MB  no      not installed
+manga-ocr-base-onnx          ocrrecognize Apache-2.0      460.9 MB  no      not installed
+manga-ocr-base-tokenizer     tokenizer  Apache-2.0       24.7 KB  no      not installed
+sugoi-14b-ultra-q4km         translate  Apache-2.0        9.0 GB  no      not installed
+[iwr-models exited with 0]
+$ iwr-models path ppocrv6-tiny-det inference.onnx --dir /tmp/nix-shell.8IuG7t/.tmpoqf0o8
+/tmp/nix-shell.8IuG7t/.tmpoqf0o8/ppocrv6-tiny-det/2ba1506c0380b8f0b03dd142459aac66d4421f6c/inference.onnx
+[iwr-models exited with 0]
+$ iwr-models path nope --dir /tmp/nix-shell.8IuG7t/.tmpoqf0o8
+iwr-models: unknown model "nope"
+[iwr-models exited with 1]
+ok
+test usage_errors_exit_2 ... $ iwr-models 
+iwr-models: no command
+usage: iwr-models [--manifest FILE] <command>
+commands:
+  list                         every model, its licence, size and install state
+  check-licences               fail if a default download is NC or commercial_use = false
+  check-remote [ID...]         compare the manifest with the Hugging Face API [--endpoint URL]
+  fetch ID...                  download, verify and install [--dir DIR] [--mirror URL]... [--endpoint URL]...
+  verify [ID...]               re-hash installed files [--dir DIR]
+  path ID [FILE]               print where a model or file is installed [--dir DIR]
+[iwr-models exited with 2]
+$ iwr-models frobnicate
+iwr-models: unknown command frobnicate
+usage: iwr-models [--manifest FILE] <command>
+commands:
+  list                         every model, its licence, size and install state
+  check-licences               fail if a default download is NC or commercial_use = false
+  check-remote [ID...]         compare the manifest with the Hugging Face API [--endpoint URL]
+  fetch ID...                  download, verify and install [--dir DIR] [--mirror URL]... [--endpoint URL]...
+  verify [ID...]               re-hash installed files [--dir DIR]
+  path ID [FILE]               print where a model or file is installed [--dir DIR]
+[iwr-models exited with 2]
+$ iwr-models --bogus list
+iwr-models: unknown option --bogus
+usage: iwr-models [--manifest FILE] <command>
+commands:
+  list                         every model, its licence, size and install state
+  check-licences               fail if a default download is NC or commercial_use = false
+  check-remote [ID...]         compare the manifest with the Hugging Face API [--endpoint URL]
+  fetch ID...                  download, verify and install [--dir DIR] [--mirror URL]... [--endpoint URL]...
+  verify [ID...]               re-hash installed files [--dir DIR]
+  path ID [FILE]               print where a model or file is installed [--dir DIR]
+[iwr-models exited with 2]
+ok
+test verify_with_nothing_installed ... $ iwr-models verify --dir /tmp/nix-shell.8IuG7t/.tmpYlxtsp
+models dir: /tmp/nix-shell.8IuG7t/.tmpYlxtsp
+no models installed
+[iwr-models exited with 0]
+$ iwr-models verify ppocrv6-tiny-det --dir /tmp/nix-shell.8IuG7t/.tmpYlxtsp
+models dir: /tmp/nix-shell.8IuG7t/.tmpYlxtsp
+  ppocrv6-tiny-det/inference.onnx: missing
+  ppocrv6-tiny-det/inference.yml: missing
+ppocrv6-tiny-det: notinstalled
+[iwr-models exited with 1]
+ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.04s
+
+     Running tests/fault_injection.rs (target/debug/deps/fault_injection-35b895b1adf0ecc7)
+
+running 18 tests
+test a_second_process_cannot_download_the_same_model ... 
+== the per-model lock refuses a concurrent download
+    error: m is already being downloaded by another process (lock /tmp/nix-shell.8IuG7t/.tmp7f1geS/m/0123456789abcdef0123456789abcdef01234567/.lock)
+ok
+test corrupted_byte_is_rejected_and_removed ... 
+== one corrupted byte: hash mismatch, file removed, error
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 200 body 200000/200000 bytes
+    event f.onnx: Request { endpoint: "http://127.0.0.1:34305", attempt: 1, range_from: None }
+    event f.onnx: Verifying
+    event f.onnx: Rejected { reason: "SHA-256 mismatch: expected d429f09dd06a27bc3648927a1fe7ea36c7cd4f3a3f2459b9fa575b43915ee8ec, got 196745ba3271ce9b8160260bcbedc93dcef92d5f4b12589deed2f0d5ceca1e6b; deleted the download" }
+    (6 byte-progress events, monotonic per request: true)
+    error: m/f.onnx: every download source failed:
+  - http://127.0.0.1:34305: SHA-256 mismatch: expected d429f09dd06a27bc3648927a1fe7ea36c7cd4f3a3f2459b9fa575b43915ee8ec, got 196745ba3271ce9b8160260bcbedc93dcef92d5f4b12589deed2f0d5ceca1e6b
+ok
+test corrupted_installed_file_is_downloaded_again ... 
+== an installed file was damaged on disk: verify, delete, re-download
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 200 body 70000/70000 bytes
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 200 body 70000/70000 bytes
+    event f.onnx: Restarted { reason: "installed file failed verification (HashMismatch { actual: \"862fdcd53b4619e1e1dc6794ec260de169cf8872f2c6bdc41e4d2ddbd4b228fd\" }); downloading again" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:42959", attempt: 1, range_from: None }
+    event f.onnx: Verifying
+    event f.onnx: Installed { path: "/tmp/nix-shell.8IuG7t/.tmpw1f84L/m/0123456789abcdef0123456789abcdef01234567/f.onnx" }
+    (4 byte-progress events, monotonic per request: true)
+ok
+test corrupted_source_falls_back_to_a_good_mirror ... 
+== corrupt primary, good mirror
+    primary <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 200 body 150000/150000 bytes
+    mirror  <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 200 body 150000/150000 bytes
+    event f.onnx: Request { endpoint: "http://127.0.0.1:37439", attempt: 1, range_from: None }
+    event f.onnx: Verifying
+    event f.onnx: Rejected { reason: "SHA-256 mismatch: expected 6a75cb0715608fd3e6632a9808ac1cef8f9463c3fcc76848ab16be1a25083e36, got 86f22512bdaee2d7654eabc6558a0fb78a1994c7287e1eebe650bacfd6685072; deleted the download" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:37547", attempt: 1, range_from: None }
+    event f.onnx: Verifying
+    event f.onnx: Installed { path: "/tmp/nix-shell.8IuG7t/.tmpEkA1oX/m/0123456789abcdef0123456789abcdef01234567/f.onnx" }
+    (12 byte-progress events, monotonic per request: true)
+ok
+test dependencies_are_fetched_first ... 
+== requires: fetching a model fetches its dependency first
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/b.bin range=- -> 200 body 6000/6000 bytes
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/a.bin range=- -> 200 body 5000/5000 bytes
+ok
+test happy_path_installs_and_skips_verified_files ... 
+== happy path: two files, then a second fetch that downloads nothing
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/a.onnx range=- -> 200 body 300000/300000 bytes
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/sub/b.yml range=- -> 200 body 50000/50000 bytes
+    event a.onnx: Request { endpoint: "http://127.0.0.1:37035", attempt: 1, range_from: None }
+    event a.onnx: Verifying
+    event a.onnx: Installed { path: "/tmp/nix-shell.8IuG7t/.tmptfvVXX/m/0123456789abcdef0123456789abcdef01234567/a.onnx" }
+    event sub/b.yml: Request { endpoint: "http://127.0.0.1:37035", attempt: 1, range_from: None }
+    event sub/b.yml: Verifying
+    event sub/b.yml: Installed { path: "/tmp/nix-shell.8IuG7t/.tmptfvVXX/m/0123456789abcdef0123456789abcdef01234567/sub/b.yml" }
+    (10 byte-progress events, monotonic per request: true)
+    event a.onnx: AlreadyInstalled
+    event sub/b.yml: AlreadyInstalled
+    (0 byte-progress events, monotonic per request: true)
+    result: installed, verified, second fetch made 0 requests
+ok
+test not_found_moves_to_the_mirror_at_once ... 
+== 404 on the primary: no retries there, straight to the mirror
+    primary <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 404 body 11/11 bytes
+    mirror  <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 200 body 10000/10000 bytes
+    event f.onnx: Request { endpoint: "http://127.0.0.1:45111", attempt: 1, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:45111", error: "HTTP 404" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:33547", attempt: 1, range_from: None }
+    event f.onnx: Verifying
+    event f.onnx: Installed { path: "/tmp/nix-shell.8IuG7t/.tmpiDZxP5/m/0123456789abcdef0123456789abcdef01234567/f.onnx" }
+    (2 byte-progress events, monotonic per request: true)
+ok
+test offline_is_reported_as_offline ... 
+== offline: a refused port and an unresolvable host
+    event f.onnx: Request { endpoint: "http://127.0.0.1:38807", attempt: 1, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:38807", error: "could not connect: error sending request for url (http://127.0.0.1:38807/test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx): client error (Connect): tcp connect error: Connection refused (os error 111)" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:38807", attempt: 2, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:38807", error: "could not connect: error sending request for url (http://127.0.0.1:38807/test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx): client error (Connect): tcp connect error: Connection refused (os error 111)" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:38807", attempt: 3, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:38807", error: "could not connect: error sending request for url (http://127.0.0.1:38807/test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx): client error (Connect): tcp connect error: Connection refused (os error 111)" }
+    event f.onnx: Request { endpoint: "http://iwr-download-test.invalid", attempt: 1, range_from: None }
+    event f.onnx: Retry { endpoint: "http://iwr-download-test.invalid", error: "could not connect: error sending request for url (http://iwr-download-test.invalid/test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx): client error (Connect): dns error: error resolving DNS: failed to lookup address information: Name or service not known" }
+    event f.onnx: Request { endpoint: "http://iwr-download-test.invalid", attempt: 2, range_from: None }
+    event f.onnx: Retry { endpoint: "http://iwr-download-test.invalid", error: "could not connect: error sending request for url (http://iwr-download-test.invalid/test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx): client error (Connect): dns error: error resolving DNS: failed to lookup address information: Name or service not known" }
+    event f.onnx: Request { endpoint: "http://iwr-download-test.invalid", attempt: 3, range_from: None }
+    event f.onnx: Retry { endpoint: "http://iwr-download-test.invalid", error: "could not connect: error sending request for url (http://iwr-download-test.invalid/test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx): client error (Connect): dns error: error resolving DNS: failed to lookup address information: Name or service not known" }
+    (0 byte-progress events, monotonic per request: true)
+    error after 74.089709ms: m/f.onnx: could not connect to any download source; are you offline?
+  - http://127.0.0.1:38807: could not connect: error sending request for url (http://127.0.0.1:38807/test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx): client error (Connect): tcp connect error: Connection refused (os error 111)
+  - http://127.0.0.1:38807: could not connect: error sending request for url (http://127.0.0.1:38807/test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx): client error (Connect): tcp connect error: Connection refused (os error 111)
+  - http://127.0.0.1:38807: could not connect: error sending request for url (http://127.0.0.1:38807/test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx): client error (Connect): tcp connect error: Connection refused (os error 111)
+  - http://iwr-download-test.invalid: could not connect: error sending request for url (http://iwr-download-test.invalid/test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx): client error (Connect): dns error: error resolving DNS: failed to lookup address information: Name or service not known
+  - http://iwr-download-test.invalid: could not connect: error sending request for url (http://iwr-download-test.invalid/test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx): client error (Connect): dns error: error resolving DNS: failed to lookup address information: Name or service not known
+  - http://iwr-download-test.invalid: could not connect: error sending request for url (http://iwr-download-test.invalid/test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx): client error (Connect): dns error: error resolving DNS: failed to lookup address information: Name or service not known
+ok
+test partial_from_an_earlier_run_resumes ... 
+== a .partial left by a killed process resumes with Range
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.bin range=bytes=123456- -> 206 Content-Range: bytes 123456-499999/500000; body 376544/376544 bytes
+    event f.bin: Request { endpoint: "http://127.0.0.1:38287", attempt: 1, range_from: Some(123456) }
+    event f.bin: Verifying
+    event f.bin: Installed { path: "/tmp/nix-shell.8IuG7t/.tmp5Eg36e/m/0123456789abcdef0123456789abcdef01234567/f.bin" }
+    (7 byte-progress events, monotonic per request: true)
+    result: fetched only the missing 376544 bytes
+ok
+test server_500_fails_over_to_mirror ... 
+== primary answers 500 every time: 3 attempts, then the mirror
+    primary <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 500 body 11/11 bytes
+    primary <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 500 body 11/11 bytes
+    primary <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 500 body 11/11 bytes
+    mirror  <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 200 body 80000/80000 bytes
+    event f.onnx: Request { endpoint: "http://127.0.0.1:38809", attempt: 1, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:38809", error: "HTTP 500" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:38809", attempt: 2, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:38809", error: "HTTP 500" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:38809", attempt: 3, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:38809", error: "HTTP 500" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:46561", attempt: 1, range_from: None }
+    event f.onnx: Verifying
+    event f.onnx: Installed { path: "/tmp/nix-shell.8IuG7t/.tmpw5AdK6/m/0123456789abcdef0123456789abcdef01234567/f.onnx" }
+    (4 byte-progress events, monotonic per request: true)
+ok
+test server_that_always_truncates_without_range_gives_up ... 
+== no Range support and every transfer is cut at the same point: bounded retries
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 200 body 50000/100000 bytes
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=bytes=50000- -> 200 body 50000/100000 bytes
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=bytes=50000- -> 200 body 50000/100000 bytes
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=bytes=50000- -> 200 body 50000/100000 bytes
+    event f.onnx: Request { endpoint: "http://127.0.0.1:45059", attempt: 1, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:45059", error: "transfer stopped at 50000 of 100000 bytes (error decoding response body: request or response body error: error reading a body from connection: end of file before message length reached)" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:45059", attempt: 2, range_from: Some(50000) }
+    event f.onnx: Restarted { reason: "server ignored Range (200 instead of 206); discarded 50000 bytes" }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:45059", error: "transfer stopped at 50000 of 100000 bytes (error decoding response body: request or response body error: error reading a body from connection: end of file before message length reached)" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:45059", attempt: 3, range_from: Some(50000) }
+    event f.onnx: Restarted { reason: "server ignored Range (200 instead of 206); discarded 50000 bytes" }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:45059", error: "transfer stopped at 50000 of 100000 bytes (error decoding response body: request or response body error: error reading a body from connection: end of file before message length reached)" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:45059", attempt: 4, range_from: Some(50000) }
+    event f.onnx: Restarted { reason: "server ignored Range (200 instead of 206); discarded 50000 bytes" }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:45059", error: "transfer stopped at 50000 of 100000 bytes (error decoding response body: request or response body error: error reading a body from connection: end of file before message length reached)" }
+    (12 byte-progress events, monotonic per request: true)
+    error: m/f.onnx: every download source failed:
+  - http://127.0.0.1:45059: transfer stopped at 50000 of 100000 bytes (error decoding response body: request or response body error: error reading a body from connection: end of file before message length reached)
+  - http://127.0.0.1:45059: transfer stopped at 50000 of 100000 bytes (error decoding response body: request or response body error: error reading a body from connection: end of file before message length reached)
+  - http://127.0.0.1:45059: transfer stopped at 50000 of 100000 bytes (error decoding response body: request or response body error: error reading a body from connection: end of file before message length reached)
+  - http://127.0.0.1:45059: transfer stopped at 50000 of 100000 bytes (error decoding response body: request or response body error: error reading a body from connection: end of file before message length reached)
+ok
+test server_without_range_support_restarts_cleanly ... 
+== server ignores Range (200 with the whole file) while a .partial exists
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=bytes=200000- -> 200 body 400000/400000 bytes
+    event f.onnx: Request { endpoint: "http://127.0.0.1:33929", attempt: 1, range_from: Some(200000) }
+    event f.onnx: Restarted { reason: "server ignored Range (200 instead of 206); discarded 200000 bytes" }
+    event f.onnx: Verifying
+    event f.onnx: Installed { path: "/tmp/nix-shell.8IuG7t/.tmpjFwkj3/m/0123456789abcdef0123456789abcdef01234567/f.onnx" }
+    (8 byte-progress events, monotonic per request: true)
+ok
+test server_without_range_support_survives_a_truncated_transfer ... 
+== no Range support and the first transfer is cut: start over, succeed
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 200 body 300000/400000 bytes
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=bytes=300000- -> 200 body 400000/400000 bytes
+    event f.onnx: Request { endpoint: "http://127.0.0.1:45809", attempt: 1, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:45809", error: "transfer stopped at 300000 of 400000 bytes (error decoding response body: request or response body error: error reading a body from connection: end of file before message length reached)" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:45809", attempt: 2, range_from: Some(300000) }
+    event f.onnx: Restarted { reason: "server ignored Range (200 instead of 206); discarded 300000 bytes" }
+    event f.onnx: Verifying
+    event f.onnx: Installed { path: "/tmp/nix-shell.8IuG7t/.tmppZjt0r/m/0123456789abcdef0123456789abcdef01234567/f.onnx" }
+    (15 byte-progress events, monotonic per request: true)
+ok
+test transient_500_recovers_on_the_same_endpoint ... 
+== one 503, then success from the same endpoint
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 503 body 11/11 bytes
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 200 body 60000/60000 bytes
+    event f.onnx: Request { endpoint: "http://127.0.0.1:46563", attempt: 1, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:46563", error: "HTTP 503" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:46563", attempt: 2, range_from: None }
+    event f.onnx: Verifying
+    event f.onnx: Installed { path: "/tmp/nix-shell.8IuG7t/.tmpFnmMC6/m/0123456789abcdef0123456789abcdef01234567/f.onnx" }
+    (4 byte-progress events, monotonic per request: true)
+ok
+test truncated_response_resumes_with_range ... 
+== truncated response, then resume with Range on the same endpoint
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/big.onnx range=- -> 200 body 400000/1000000 bytes
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/big.onnx range=bytes=400000- -> 206 Content-Range: bytes 400000-999999/1000000; body 600000/600000 bytes
+    event big.onnx: Request { endpoint: "http://127.0.0.1:40523", attempt: 1, range_from: None }
+    event big.onnx: Retry { endpoint: "http://127.0.0.1:40523", error: "transfer stopped at 400000 of 1000000 bytes (error decoding response body: request or response body error: error reading a body from connection: end of file before message length reached)" }
+    event big.onnx: Request { endpoint: "http://127.0.0.1:40523", attempt: 2, range_from: Some(400000) }
+    event big.onnx: Verifying
+    event big.onnx: Installed { path: "/tmp/nix-shell.8IuG7t/.tmpTkAA44/m/0123456789abcdef0123456789abcdef01234567/big.onnx" }
+    (17 byte-progress events, monotonic per request: true)
+    result: resumed at byte 400000, hash verified
+ok
+test verify_reports_each_kind_of_damage ... 
+== verify: ok, wrong size, hash mismatch, missing, partial
+    [Ok, WrongSize { actual: 10 }, HashMismatch { actual: "9960766e6214e492ccc200dcfac7ac8cd3d52a376edf16810eebbb9aea4a1c3a" }, Missing, Partial { bytes: 1004 }]
+ok
+test wrong_content_range_starts_over ... 
+== 206 with a Content-Range that does not start where we asked
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=bytes=100000- -> 206 Content-Range: bytes 0-299999/300000; body 300000/300000 bytes
+    server <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 200 body 300000/300000 bytes
+    event f.onnx: Request { endpoint: "http://127.0.0.1:34857", attempt: 1, range_from: Some(100000) }
+    event f.onnx: Restarted { reason: "server answered Range bytes=100000- with Content-Range \"bytes 0-299999/300000\"" }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:34857", error: "unexpected Content-Range bytes 0-299999/300000" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:34857", attempt: 2, range_from: None }
+    event f.onnx: Verifying
+    event f.onnx: Installed { path: "/tmp/nix-shell.8IuG7t/.tmp5x0N6E/m/0123456789abcdef0123456789abcdef01234567/f.onnx" }
+    (7 byte-progress events, monotonic per request: true)
+ok
+test wrong_size_and_oversized_bodies_are_rejected ... 
+== Content-Length disagrees with the manifest; body longer than the manifest size
+    content-length <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 200 body 50016/50016 bytes
+    no-length      <- GET /test-org/test-model/resolve/0123456789abcdef0123456789abcdef01234567/f.onnx range=- -> 200 body 50016/50016 bytes
+    event f.onnx: Request { endpoint: "http://127.0.0.1:38761", attempt: 1, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:38761", error: "server announced 50016 bytes, manifest says 50000" }
+    event f.onnx: Request { endpoint: "http://127.0.0.1:43653", attempt: 1, range_from: None }
+    event f.onnx: Retry { endpoint: "http://127.0.0.1:43653", error: "server sent more than the expected 50000 bytes" }
+    (6 byte-progress events, monotonic per request: true)
+    error: m/f.onnx: every download source failed:
+  - http://127.0.0.1:38761: server announced 50016 bytes, manifest says 50000
+  - http://127.0.0.1:43653: server sent more than the expected 50000 bytes
+ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests/live_hf.rs (target/debug/deps/live_hf-1e0c044491cb2ca7)
+
+running 1 test
+test fetch_pp_ocrv6_tiny_det_from_hugging_face ... ignored, downloads from huggingface.co; set IWR_LIVE_NET=1
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/remote.rs (target/debug/deps/remote-adc9006ed82cfc11)
+
+running 2 tests
+test an_unknown_revision_is_a_failure ... ok
+test flags_every_kind_of_mismatch ... ok   revision               test-org/test-model@0123456789ab -> 0123456789abcdef0123456789abcdef01234567
+FAIL licence                manifest MIT / model card cc-by-nc-4.0
+ok   file lfs-ok.onnx       1000 bytes, LFS sha256 matches
+FAIL file lfs-bad.onnx      1000 bytes, LFS sha256 0000000000000000000000000000000000000000000000000000000000000000
+ok   file small-ok.yml      100 bytes, not LFS; downloaded sha256 matches
+FAIL file small-bad.yml     100 bytes, not LFS; downloaded sha256 cf13235a420799fb90e315dc7c474d6da5cc973a7d51e23d55855535d3b98a96
+FAIL file wrong-size.bin    size 999, manifest 1000
+FAIL file missing.bin       not in the repository at this revision
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/iwr_store-d143589c682f6869)
+
+running 24 tests
+test atomic::tests::replaces_contents_and_leaves_no_temp_files ... ok
+test normalize::tests::canonical_forms_are_never_folded_again ... ok
+test normalize::tests::detached_voicing_mark_composes ... ok
+test normalize::tests::different_lines_stay_different ... ok
+test normalize::tests::folds_the_pairs_named_in_the_design ... ok
+test normalize::tests::table_entries_are_nfkc_stable ... ok
+test normalize::tests::table_has_no_duplicate_sources ... ok
+test normalize::tests::width_variants_and_spaces_collapse ... ok
+test profiles::tests::game_id_prefers_executable_file_name ... ok
+test profiles::tests::monitor_layout_ignores_output_order_and_float_noise ... ok
+test secrets::tests::debug_never_shows_secrets ... ok
+test secrets::tests::every_settings_provider_is_a_valid_id ... ok
+test secrets::tests::in_memory_get_set_delete ... ok
+test secrets::tests::rejects_bad_provider_ids ... ok
+test settings::tests::defaults_round_trip ... ok
+test settings::tests::eight_top_level_settings_plus_version_and_advanced ... ok
+test settings::tests::engine_serialises_as_a_tagged_table ... ok
+test tm::tests::file_database_uses_wal_and_survives_reopen ... ok
+test tm::tests::put_then_get_counts_hits ... ok
+test tm::tests::refuses_a_newer_schema ... ok
+test tm::tests::remove_and_clear_game ... ok
+test tm::tests::replacing_keeps_hits_and_created_at ... ok
+test tm::tests::speaker_game_and_language_separate_entries ... ok
+test tm::tests::variants_of_the_same_line_hit_the_same_entry ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/key_props.rs (target/debug/deps/key_props-11771f1ddc79a42b)
+
+running 9 tests
+test confusable_folding_is_idempotent ... proptest: FileFailurePersistence::SourceParallel set, but failed to find lib.rs or main.rs
+ok
+test confusable_folding_is_idempotent_for_any_unicode ... proptest: FileFailurePersistence::SourceParallel set, but failed to find lib.rs or main.rs
+ok
+test confusable_swaps_share_a_key ... proptest: FileFailurePersistence::SourceParallel set, but failed to find lib.rs or main.rs
+ok
+test key_ignores_whitespace_layout ... proptest: FileFailurePersistence::SourceParallel set, but failed to find lib.rs or main.rs
+ok
+test key_is_idempotent ... proptest: FileFailurePersistence::SourceParallel set, but failed to find lib.rs or main.rs
+ok
+test key_is_idempotent_for_any_unicode ... proptest: FileFailurePersistence::SourceParallel set, but failed to find lib.rs or main.rs
+ok
+test key_is_stable_under_every_normal_form ... proptest: FileFailurePersistence::SourceParallel set, but failed to find lib.rs or main.rs
+ok
+test tm_key_is_stable_under_variants ... proptest: FileFailurePersistence::SourceParallel set, but failed to find lib.rs or main.rs
+ok
+test whitespace_collapse_is_idempotent ... proptest: FileFailurePersistence::SourceParallel set, but failed to find lib.rs or main.rs
+ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.01s
+
+     Running tests/keyring_isolated.rs (target/debug/deps/keyring_isolated-f1d89b43aa44fac7)
+
+running 4 tests
+test isolated_cleanup ... ignored, needs the isolated Secret Service from scripts/secrets/isolated-keyring.sh
+test isolated_no_secret_service ... ignored, needs the isolated session from scripts/secrets/isolated-keyring.sh
+test isolated_reads_secret_tool_item ... ignored, needs the isolated Secret Service from scripts/secrets/isolated-keyring.sh
+test isolated_round_trip ... ignored, needs the isolated Secret Service from scripts/secrets/isolated-keyring.sh
+
+test result: ok. 0 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/profiles.rs (target/debug/deps/profiles-02d3f4ed660721b9)
+
+running 6 tests
+test failed_write_leaves_memory_unchanged ... ok
+test find_falls_back_to_the_latest_layout_for_the_game ... ok
+test put_get_list_and_reopen ... ok
+test refuses_a_newer_file ... ok
+test rejects_bad_geometry_and_empty_ids_without_touching_the_file ... ok
+test replace_and_remove ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/settings.rs (target/debug/deps/settings-1d14d44eac2bd2d0)
+
+running 12 tests
+test any_settings_round_trip ... proptest: FileFailurePersistence::SourceParallel set, but failed to find lib.rs or main.rs
+ok
+test corrupt_file_is_an_error_and_is_left_alone ... ok
+test documented_defaults ... ok
+test migrated_file_saves_as_current_version_and_reloads_unchanged ... ok
+test migrates_v1_engine_variants ... ok
+test migrates_v1_file ... ok
+test missing_file_gives_defaults_without_creating_it ... ok
+test missing_hotkeys_are_restored_but_disabled_ones_stay_disabled ... ok
+test out_of_range_values_are_clamped_with_warnings ... ok
+test partial_file_fills_in_defaults ... ok
+test refuses_newer_and_invalid_versions ... ok
+test save_then_load_round_trips_and_is_atomic ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/tm_concurrency.rs (target/debug/deps/tm_concurrency-842280f0c9d85665)
+
+running 5 tests
+test child_process_role ... ignored, child process entry point for processes_one_writer_many_readers
+test concurrent_writers_queue_instead_of_failing ... ok
+test processes_one_writer_many_readers ... CHILD reader pid=2257007 lookups=300 hits=206
+CHILD reader pid=2257008 lookups=300 hits=275
+CHILD reader pid=2257009 lookups=300 hits=299
+CHILD writer pid=2257010 puts=301
+processes: 1 writer + 3 readers, 780 hits stored, all children exited 0
+ok
+test threads_one_writer_many_readers_with_own_handles ... threads: 6 readers did 3867 lookups, 1229 counted hits, 400 writes, 0 errors
+ok
+test threads_sharing_one_handle_count_every_hit ... ok
+
+test result: ok. 4 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests/xdg_paths.rs (target/debug/deps/xdg_paths-bb76d86d7d5dfc03)
+
+running 1 test
+test files_follow_xdg_config_and_data_home ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_models
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+(exit 0)

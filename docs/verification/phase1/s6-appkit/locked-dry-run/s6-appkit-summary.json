@@ -1,0 +1,13 @@
+{
+  "checks": 21,
+  "passed": 14,
+  "failed": [
+    "target_frontmost_at_start",
+    "focus_unchanged_after_overlay_show",
+    "overlay_visible_on_active_space",
+    "arrange_focus_unchanged",
+    "fullscreen_app_frontmost",
+    "fullscreen_overlay_on_active_space",
+    "fullscreen_focus_unchanged"
+  ]
+}

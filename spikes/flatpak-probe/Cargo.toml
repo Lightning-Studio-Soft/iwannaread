@@ -1,0 +1,24 @@
+# S4 spike: what a sandboxed (Flatpak) Wayland client can see and do.
+# Its own workspace so it never shares a Cargo.lock with other spikes.
+[workspace]
+
+[package]
+name = "flatpak-probe"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+# No default features: no calloop, no xkbcommon (which would link the host's
+# libxkbcommon). wayland-client uses its pure-Rust backend, so the binary links
+# only libc: glibc from Nix natively, glibc from the runtime in the Flatpak.
+smithay-client-toolkit = { version = "0.21", default-features = false }
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client", "staging"] }
+font8x8 = "0.3"
+libc = "0.2"
+png = "0.18"
+
+[profile.release]
+debug = false

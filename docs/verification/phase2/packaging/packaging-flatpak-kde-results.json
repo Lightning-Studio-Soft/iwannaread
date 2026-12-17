@@ -1,0 +1,91 @@
+{
+  "kind": "flatpak-kde",
+  "models": "download",
+  "pass": true,
+  "checks": [
+    {
+      "check": "download_notice_shown",
+      "pass": true
+    },
+    {
+      "check": "ctl_status_answers",
+      "pass": true
+    },
+    {
+      "check": "app_has_a_cjk_font",
+      "pass": true
+    },
+    {
+      "check": "app_font_is_the_packages_own",
+      "pass": true
+    },
+    {
+      "check": "portal_picker_shown",
+      "pass": true
+    },
+    {
+      "check": "capture_started",
+      "pass": true
+    },
+    {
+      "check": "window_capture_through_portal",
+      "pass": true
+    },
+    {
+      "check": "first_line_translated",
+      "pass": true
+    },
+    {
+      "check": "overlay_is_layer_shell",
+      "pass": true
+    },
+    {
+      "check": "overlay_shows_english",
+      "pass": true
+    },
+    {
+      "check": "host_ctl_reaches_the_same_overlay",
+      "pass": true
+    },
+    {
+      "check": "game_visible_beside_the_first_line",
+      "pass": true
+    },
+    {
+      "check": "game_visible_beside_line_1",
+      "pass": true
+    },
+    {
+      "check": "game_visible_beside_line_2",
+      "pass": true
+    },
+    {
+      "check": "game_visible_beside_line_3",
+      "pass": true
+    },
+    {
+      "check": "every_line_translated",
+      "pass": true
+    },
+    {
+      "check": "overlay_never_got_a_click",
+      "pass": true
+    },
+    {
+      "check": "models_from_the_apps_own_directory",
+      "pass": true
+    },
+    {
+      "check": "opus_mt_loaded",
+      "pass": true
+    },
+    {
+      "check": "first_run_downloaded_the_models",
+      "pass": true
+    },
+    {
+      "check": "downloaded_models_verify",
+      "pass": true
+    }
+  ]
+}

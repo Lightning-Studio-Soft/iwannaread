@@ -1,0 +1,26 @@
+{
+ "tag": "kde-visual-novel-twins",
+ "frame": [
+  80,
+  50,
+  1120,
+  728
+ ],
+ "client": [
+  80,
+  78,
+  1120,
+  700
+ ],
+ "unplaced": {
+  "status": {
+   "unplaced": "Your desktop does not say where the game's window is, so translations show in this bar instead of over the game.",
+   "badge": "Your desktop does not say where the game's window is, so translations show in this bar instead of over the game.",
+   "area": null,
+   "picking": false,
+   "display": "subtitle"
+  },
+  "blue_frame_pixels": 0,
+  "pass": true
+ }
+}

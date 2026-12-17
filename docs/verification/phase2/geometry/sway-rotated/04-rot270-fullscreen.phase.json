@@ -1,0 +1,102 @@
+{
+  "n": 4,
+  "tag": "rot270-fullscreen",
+  "long": false,
+  "output": "HEADLESS-1",
+  "output_rect": {
+    "x": 0,
+    "y": 0,
+    "width": 800,
+    "height": 1280
+  },
+  "output_scale": 1.0,
+  "output_transform": "270",
+  "output_mode": {
+    "width": 1280,
+    "height": 800,
+    "refresh": 0
+  },
+  "sway_content": [
+    0,
+    0,
+    800,
+    1280
+  ],
+  "sway_fullscreen": true,
+  "frame_size": [
+    800,
+    1280
+  ],
+  "ncc": {
+    "h": 1280,
+    "ms": {
+      "n": 5,
+      "p50": 218.266
+    },
+    "ncc": 0.9950014352798462,
+    "ncc_coarse": 0.9961482882499695,
+    "w": 800,
+    "x": 0,
+    "y": 0
+  },
+  "ncc_logical": [
+    0,
+    0
+  ],
+  "geometry": {
+    "age_ms": 18.221,
+    "content": [
+      0.0,
+      0.0,
+      800.0,
+      1280.0
+    ],
+    "fullscreen": true,
+    "logical": [
+      0.0,
+      0.0,
+      800.0,
+      1280.0
+    ],
+    "measured_wall_ms": 1796230583850.803,
+    "output": "HEADLESS-1",
+    "provider": "fullscreen",
+    "scale": [
+      1.0,
+      1.0
+    ]
+  },
+  "map_box": [
+    50,
+    640,
+    700,
+    638
+  ],
+  "map_box_logical": [
+    50.0,
+    640.0,
+    700.0,
+    638.0
+  ],
+  "xwayland_alone": null,
+  "loadavg": "72.68 59.95 42.64 75/12136 38101",
+  "ncc_logical_match": {
+    "score": 0.9950014352798462,
+    "crop": "800x1280+0+0",
+    "origin": [
+      0,
+      0
+    ]
+  },
+  "map_match": {
+    "score": 1.0,
+    "found": [
+      50,
+      640
+    ],
+    "expected": [
+      50.0,
+      640.0
+    ]
+  }
+}

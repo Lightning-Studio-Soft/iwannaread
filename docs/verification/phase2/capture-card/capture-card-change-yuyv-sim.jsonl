@@ -1,0 +1,15 @@
+{"colorimetry":"explicit","device":"/dev/video20","event":"start","format":"YUYV","fps":60,"interval_ms":2000,"kr_kb":[0.2125999927520752,0.0722000002861023],"mono_ns":1201650919776,"noise":0,"output":{"bytesperline":3840,"caps":["video-output","readwrite","streaming"],"card":"iwr HDMI sim","colorspace":3,"driver":"v4l2 loopback","format":"YUYV","height":1080,"interval":[1,60],"quantization":0,"sizeimage":4147200,"width":1920,"ycbcr_enc":0},"quality":85,"quality_jitter":0,"range":"limited","rows":11,"scene":"Vn","script":"/repo/scripts/e2e/pipeline-vn.txt","static":false,"stdin":false,"strip_dht":false,"ticks":false,"workers":2}
+{"event":"line_shown","frame":0,"mono_ns":1201951651215,"n":0,"row":0,"speaker":"葵","text":"雨がやっと止んだね。川沿いを歩いて帰ろうか？"}
+{"event":"line_shown","frame":120,"mono_ns":1203951575490,"n":1,"row":1,"speaker":"陽斗","text":"いいね。でも、その前に駅前の本屋に寄りたい。"}
+{"event":"line_shown","frame":240,"mono_ns":1205951620249,"n":2,"row":2,"speaker":"葵","text":"また漫画を買うの？もう棚に入らないでしょう。"}
+{"event":"line_shown","frame":360,"mono_ns":1207951633831,"n":3,"row":3,"speaker":"陽斗","text":"今日は参考書だよ。来週から試験なんだ。"}
+{"event":"line_shown","frame":480,"mono_ns":1209951685163,"n":4,"row":4,"speaker":null,"text":"遠くで電車の音が聞こえた。"}
+{"event":"line_shown","frame":600,"mono_ns":1211951720866,"n":5,"row":5,"speaker":"葵","text":"ねえ、明日の朝も一緒に学校へ行かない？"}
+{"event":"line_shown","frame":720,"mono_ns":1213951629521,"n":6,"row":6,"speaker":"陽斗","text":"もちろん。七時半に家の前で待ってるよ。"}
+{"event":"line_shown","frame":840,"mono_ns":1215951761665,"n":7,"row":7,"speaker":"美緒","text":"二人とも、こんなところで何をしているの？"}
+{"event":"line_shown","frame":960,"mono_ns":1217951660902,"n":8,"row":8,"speaker":"葵","text":"美緒ちゃん！驚かさないでよ。"}
+{"event":"line_shown","frame":1080,"mono_ns":1219951589134,"n":9,"row":9,"speaker":"陽斗","text":"ちょうど帰るところだったんだ。"}
+{"event":"line_shown","frame":1200,"mono_ns":1221951609288,"n":10,"row":10,"speaker":"美緒","text":"じゃあ、私も途中まで一緒に行くね。"}
+{"event":"line_shown","frame":1320,"mono_ns":1223951920386,"n":11,"row":0,"speaker":"葵","text":"雨がやっと止んだね。川沿いを歩いて帰ろうか？"}
+{"event":"line_shown","frame":1440,"mono_ns":1225951685934,"n":12,"row":1,"speaker":"陽斗","text":"いいね。でも、その前に駅前の本屋に寄りたい。"}
+{"event":"stop","fps":60.04,"frames":1501,"late_frames":0,"lines_shown":13,"loadavg":"0.27 0.41 0.55 1/486 2050","make_frame_ms":{"max":39.659,"p50":0.275,"p95":0.489},"max_late_ms":0.0,"mean_frame_bytes":4147200,"mono_ns":1226953184982,"seconds":25.002,"short_writes":0}

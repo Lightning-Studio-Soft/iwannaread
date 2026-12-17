@@ -1,0 +1,27 @@
+# cpu-only hy-mt3-1.8b load 20.88 54.68 62.36
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon 8060S Graphics (RADV STRIX_HALO) (radv) | uma: 1 | rebar: 1 | fp16: dot2 | bf16: 0 | fp4: 0 | warp size: 64 | shared memory: 65536 | int dot: 1 | matrix cores: KHR_coopmat
+| model                          |       size |     params | backend    | ngl | threads | dev          |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | ------------ | --------------: | -------------------: |
+| hunyuan-dense 1.8B Q4_K - Medium |   1.25 GiB |     1.79 B | Vulkan     |   0 |       4 | none         |           pp512 |        274.41 ± 3.33 |
+| hunyuan-dense 1.8B Q4_K - Medium |   1.25 GiB |     1.79 B | Vulkan     |   0 |       4 | none         |            pp32 |        251.23 ± 2.90 |
+| hunyuan-dense 1.8B Q4_K - Medium |   1.25 GiB |     1.79 B | Vulkan     |   0 |       4 | none         |            tg16 |         33.67 ± 1.52 |
+build: 8f50b1db9 (13007)
+# cpu-only gemma4-e4b-qat load 19.22 49.57 60.27
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon 8060S Graphics (RADV STRIX_HALO) (radv) | uma: 1 | rebar: 1 | fp16: dot2 | bf16: 0 | fp4: 0 | warp size: 64 | shared memory: 65536 | int dot: 1 | matrix cores: KHR_coopmat
+| model                          |       size |     params | backend    | ngl | threads | dev          |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | ------------ | --------------: | -------------------: |
+| gemma4 E4B Q4_0                |   4.79 GiB |     7.46 B | Vulkan     |   0 |       4 | none         |           pp512 |        205.28 ± 3.54 |
+| gemma4 E4B Q4_0                |   4.79 GiB |     7.46 B | Vulkan     |   0 |       4 | none         |            pp32 |        163.59 ± 0.54 |
+| gemma4 E4B Q4_0                |   4.79 GiB |     7.46 B | Vulkan     |   0 |       4 | none         |            tg16 |         15.80 ± 0.13 |
+build: 8f50b1db9 (13007)
+# cpu-only hy-mt3-7b load 44.40 48.42 57.77
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon 8060S Graphics (RADV STRIX_HALO) (radv) | uma: 1 | rebar: 1 | fp16: dot2 | bf16: 0 | fp4: 0 | warp size: 64 | shared memory: 65536 | int dot: 1 | matrix cores: KHR_coopmat
+| model                          |       size |     params | backend    | ngl | threads | dev          |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | ------------ | --------------: | -------------------: |
+| hunyuan-dense 7B Q4_K - Medium |   4.79 GiB |     7.50 B | Vulkan     |   0 |       4 | none         |           pp512 |         50.37 ± 5.77 |
+| hunyuan-dense 7B Q4_K - Medium |   4.79 GiB |     7.50 B | Vulkan     |   0 |       4 | none         |            pp32 |         43.19 ± 3.23 |
+| hunyuan-dense 7B Q4_K - Medium |   4.79 GiB |     7.50 B | Vulkan     |   0 |       4 | none         |            tg16 |          6.06 ± 0.22 |
+build: 8f50b1db9 (13007)

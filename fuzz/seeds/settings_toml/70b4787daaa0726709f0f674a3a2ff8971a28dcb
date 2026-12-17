@@ -1,0 +1,13 @@
+rt_size = 4
+show_original = "below"
+
+[hotkeys]
+2tsize = 4
+show_original = "below"
+
+oggle-arrange = "Alt+Shift+A"
+
+[ennced]
+preset = "misual-novel"
+settle_ms = 150
+r_duce_motion = true

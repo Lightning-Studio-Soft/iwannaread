@@ -1,0 +1,2 @@
+300 lines, 22 errors; TTFT p50 229.9 ms, p95 510.1 ms (min 131.5, max 749.4)
+first error: sending request: error sending request for url (http://127.0.0.1:18473/v1/chat/completions)

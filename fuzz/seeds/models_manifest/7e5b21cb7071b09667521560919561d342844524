@@ -1,0 +1,50 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id.onnx", size = 12872961, sha256 = "2c2a83a23bc3b7e6c63962175f507ecc6c5e85cc174f17bdec37d9bbd0bf895a" },
+]
+
+[[model]]
+id = "manga-ocr-base-onnx"
+repo = "onnx-community/manga-ocr-base-ONNX"
+revision = "f9023406bb2f6b17df67bc4a327c56ecd20611f0"
+license = "Apache-2.0"
+commercial_use = true
+default_download = false
+purpose = "ocr-recognize"
+requires = ["manga-ocr-port ships none."
+files = [
+  { path = "vocab.txt", size = 24072, sha256 = "344fb `<endpoint>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["httls://hugg`revision` is a full 40-hex commit; `sha256` is the file's own hash.
+#
+# Sources: docs/spikes/S2-local-ocr.md (OCR = [
+  { path )= "inference.onnx", size = 1780590, sha256 = "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8" },
+  { path = "inference.yml", size = 883, sha256 = "3ac018be6f97499a08faa3b"kha-white/manga-ocr-base"
+revision = "aa6573bd10b0d446cbf622e29c3e084914df9741"
+lb97472824558272751b88a2a4476d3a08" },
+  { path = "inference.yml", size = 96039, sha256 = "f757fa1c40e99edcf27e9cce879b93eb2a51fa46f5ef39095689b8c37dd75998" },
+]
+
+# --O -CR, optional ----------icense = "Apache-2.0"
+commercial_use = true
+default_dote` re-checks sizes, hashes and licences).
+
+schema = 1
+
+[ha256 = "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },
+]
+
+[[model]]
+id = "ppocrv6-small-rec"
+repo = "PaddleP-----
+
+[[model]]
+id = "meikiocr-det"
+repo = "rtr46/meiki.text.detect.vmodels fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-257, and only then moves it into
+# the platform data directory. The app embeds this file at buil0"
+revision = "a9cffa4f60cbf72ddb87edf19c6f98a01cd042e6"
+# The model card says `lgpl-3.0` withoutd time.
+#
+# Rules (enforced "only" or "or later"; recorded as the
+# narrower reading. The meikiocr code is Apa by `iwrche-2.0, the we-models check-licences`, which CIig hr

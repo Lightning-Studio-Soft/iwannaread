@@ -1,0 +1,21 @@
+{"event":"resized","height":700.0,"mono_ns":368670115718,"width":1120.0}
+{"event":"screen","mono_ns":368670179087,"screen":"song_select"}
+{"complete":true,"en":"Vocals: Harukaze","event":"text_shown","id":"artist-hidamari","kind":"ui","mono_ns":368670179087,"rect":{"height":42.0,"width":336.0,"x":100.80000305175781,"y":525.0},"speaker":null,"text":"うた：ハルカゼ"}
+{"complete":true,"en":"Vocals: Sorano","event":"text_shown","id":"artist-neon","kind":"ui","mono_ns":368670179087,"rect":{"height":42.0,"width":336.0,"x":100.80000305175781,"y":360.5},"speaker":null,"text":"うた：ソラノ"}
+{"complete":true,"en":"Vocals: Mitsuba","event":"text_shown","id":"artist-stardust","kind":"ui","mono_ns":368670179087,"rect":{"height":42.0,"width":336.0,"x":100.80000305175781,"y":196.0},"speaker":null,"text":"うた：ミツバ"}
+{"complete":true,"en":"BPM 96","event":"text_shown","id":"bpm-hidamari","kind":"ui","mono_ns":368670179087,"rect":{"height":42.0,"width":201.60000610351562,"x":470.3999938964844,"y":525.0},"speaker":null,"text":"BPM 96"}
+{"complete":true,"en":"BPM 160","event":"text_shown","id":"bpm-neon","kind":"ui","mono_ns":368670179087,"rect":{"height":42.0,"width":201.60000610351562,"x":470.3999938964844,"y":360.5},"speaker":null,"text":"BPM 160"}
+{"complete":true,"en":"BPM 128","event":"text_shown","id":"bpm-stardust","kind":"ui","mono_ns":368670179087,"rect":{"height":42.0,"width":201.60000610351562,"x":470.3999938964844,"y":196.0},"speaker":null,"text":"BPM 128"}
+{"complete":true,"en":"Easy Lv.3","event":"text_shown","id":"diff-0","kind":"menu","mono_ns":368670179087,"rect":{"height":77.0,"width":302.3999938964844,"x":761.5999755859375,"y":168.0},"speaker":null,"text":"かんたん　Lv.3"}
+{"complete":true,"en":"Normal Lv.6","event":"text_shown","id":"diff-1","kind":"menu","mono_ns":368670179087,"rect":{"height":77.0,"width":302.3999938964844,"x":761.5999755859375,"y":273.0},"speaker":null,"text":"ふつう　Lv.6"}
+{"complete":true,"en":"Hard Lv.9","event":"text_shown","id":"diff-2","kind":"menu","mono_ns":368670179087,"rect":{"height":77.0,"width":302.3999938964844,"x":761.5999755859375,"y":378.0},"speaker":null,"text":"むずかしい　Lv.9"}
+{"complete":true,"en":"Difficulty","event":"text_shown","id":"diff-head","kind":"ui","mono_ns":368670179087,"rect":{"height":42.0,"width":302.3999938964844,"x":761.5999755859375,"y":105.0},"speaker":null,"text":"難易度"}
+{"complete":true,"en":"Up/Down: choose a song   Left/Right: difficulty   Enter: start","event":"text_shown","id":"select-hint","kind":"ui","mono_ns":368670179087,"rect":{"height":35.0,"width":1008.0,"x":56.0,"y":630.0},"speaker":null,"text":"↑↓：曲を選ぶ　←→：難易度　Enter：スタート"}
+{"complete":true,"en":"Song Select","event":"text_shown","id":"select-title","kind":"ui","mono_ns":368670179087,"rect":{"height":56.0,"width":560.0,"x":56.0,"y":28.0},"speaker":null,"text":"楽曲選択"}
+{"complete":true,"en":"Song of the Sunny Spot","event":"text_shown","id":"song-hidamari","kind":"song_title","mono_ns":368670179087,"rect":{"height":63.0,"width":582.4000244140625,"x":100.80000305175781,"y":451.5},"speaker":null,"text":"ひだまりの歌"}
+{"complete":true,"en":"After-School Neon","event":"text_shown","id":"song-neon","kind":"song_title","mono_ns":368670179087,"rect":{"height":63.0,"width":582.4000244140625,"x":100.80000305175781,"y":287.0},"speaker":null,"text":"放課後ネオン"}
+{"complete":true,"en":"Stardust Runaway","event":"text_shown","id":"song-stardust","kind":"song_title","mono_ns":368670179087,"rect":{"height":63.0,"width":582.4000244140625,"x":100.80000305175781,"y":122.5},"speaker":null,"text":"星屑ランナウェイ"}
+{"event":"resized","height":700.0,"mono_ns":368670557962,"width":1120.0}
+{"event":"focus","focused":true,"mono_ns":368681153906}
+{"event":"focus","focused":false,"mono_ns":371448848057}
+{"event":"focus","focused":true,"mono_ns":374407826149}

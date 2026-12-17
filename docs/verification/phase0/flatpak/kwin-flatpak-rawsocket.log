@@ -1,0 +1,115 @@
+mode: FLATPAK
+tag: kwin/raw-socket
+env WAYLAND_DISPLAY: /tmp/claude-1000/iwr-rt132/wayland-kwin
+env XDG_RUNTIME_DIR: /run/user/1000
+env FLATPAK_ID: dev.iwannaread.FlatpakProbe
+flatpak-info | [Application]
+flatpak-info | name=dev.iwannaread.FlatpakProbe
+flatpak-info | runtime=runtime/org.freedesktop.Platform/x86_64/26.08
+flatpak-info | 
+flatpak-info | [Instance]
+flatpak-info | instance-id=3191677030
+flatpak-info | instance-path=/home/user/.var/app/dev.iwannaread.FlatpakProbe
+flatpak-info | app-path=/home/user/.local/share/flatpak/app/dev.iwannaread.FlatpakProbe/x86_64/master/dd7797f2a5b7cc05a8501f42374816200f23c1d220deffb6016520ce133d6854/files
+flatpak-info | app-commit=dd7797f2a5b7cc05a8501f42374816200f23c1d220deffb6016520ce133d6854
+flatpak-info | runtime-path=/home/user/.local/share/flatpak/runtime/org.freedesktop.Platform/x86_64/26.08/92659297ffdb4f9f14dd1562bd919b48160b0dc42c99653dcfc0688096af41df/files
+flatpak-info | runtime-commit=92659297ffdb4f9f14dd1562bd919b48160b0dc42c99653dcfc0688096af41df
+flatpak-info | runtime-extensions=org.freedesktop.Platform.GL.default=badc1097c419e73781cf098413ffa8e7bf7db3528572c11712265b9193921842;org.freedesktop.Platform.Locale=4736bee22b3c3a80319696b201cf19c3d82833f1f6535a3acd5bd6168238d6ac;org.gtk.Gtk3theme.Breeze=77495563abf1b523c653bf0b211c39fda1596cde833768baee4894f91b285c8c;org.freedesktop.Platform.amd.amf=0ddf2508ed7632771eb35bd5c4bc7809c713f19a434cb0621170130f2da9e5c5;org.freedesktop.Platform.codecs-extra=c39642255da41e44561bb095bcfad5ae86b003822c009eb5eb0d1c8d31ebc93e;org.freedesktop.Platform.GL.default=78bffb38496d50460493f1c19382be4e6a53fd7f90c82ea6339c26c33d46f272
+flatpak-info | branch=master
+flatpak-info | arch=x86_64
+flatpak-info | flatpak-version=1.18.4
+flatpak-info | session-bus-proxy=true
+flatpak-info | system-bus-proxy=true
+flatpak-info | extra-args=--nosocket=wayland;--filesystem=/home/user/dev/iwannaread/.cache/flatpak-probe/kwin;--filesystem=xdg-run/wayland-kwin;--usb-list=;--usb-list=;
+flatpak-info | 
+flatpak-info | [Context]
+flatpak-info | filesystems=/home/user/dev/iwannaread/.cache/flatpak-probe/kwin;xdg-run/wayland-kwin;
+flatpak-info | 
+flatpak-info | [Environment]
+flatpak-info | ALSA_CONFIG_PATH=/usr/share/alsa/alsa-flatpak.conf
+flatpak-info | GI_TYPELIB_PATH=/app/lib/girepository-1.0
+flatpak-info | GST_PLUGIN_SYSTEM_PATH=/app/lib/gstreamer-1.0:/usr/lib/extensions/gstreamer-1.0:/usr/lib/x86_64-linux-gnu/codecs-extra/lib/gstreamer-1.0:/usr/lib/x86_64-linux-gnu/gstreamer-1.0
+flatpak-info | XDG_DATA_DIRS=/app/share:/usr/share:/usr/share/runtime/share:/run/host/user-share:/run/host/share
+flatpak-info | ALSA_CONFIG_DIR=/usr/share/alsa
+flatpak-info | __EGL_EXTERNAL_PLATFORM_CONFIG_DIRS=/etc/egl/egl_external_platform.d:/usr/lib/x86_64-linux-gnu/GL/egl/egl_external_platform.d:/usr/share/egl/egl_external_platform.d
+flatpak-info | PYTHONUSERBASE=/var/data/python
+globals.count: 61
+global: ext_background_effect_manager_v1 v1 (name 58)
+global: ext_data_control_manager_v1 v1 (name 16)
+global: ext_idle_notifier_v1 v2 (name 21)
+global: frog_color_management_factory_v1 v1 (name 46)
+global: kde_external_brightness_v1 v3 (name 50)
+global: kde_output_device_registry_v2 v23 (name 32)
+global: kde_output_management_v2 v21 (name 31)
+global: kde_output_order_v1 v1 (name 65)
+global: kde_screen_edge_manager_v1 v1 (name 45)
+global: org_kde_kwin_appmenu_manager v2 (name 23)
+global: org_kde_kwin_dpms_manager v1 (name 29)
+global: org_kde_kwin_idle v1 (name 19)
+global: org_kde_kwin_keystate v5 (name 63)
+global: org_kde_kwin_server_decoration_manager v1 (name 30)
+global: org_kde_kwin_server_decoration_palette_manager v1 (name 24)
+global: org_kde_kwin_shadow_manager v2 (name 28)
+global: org_kde_plasma_shell v8 (name 22)
+global: org_kde_plasma_virtual_desktop_management v4 (name 26)
+global: wl_compositor v6 (name 1)
+global: wl_data_device_manager v3 (name 15)
+global: wl_fixes v1 (name 52)
+global: wl_output v4 (name 64)
+global: wl_seat v10 (name 11)
+global: wl_shm v2 (name 10)
+global: wl_subcompositor v1 (name 34)
+global: wp_alpha_modifier_v1 v1 (name 51)
+global: wp_color_manager_v1 v2 (name 48)
+global: wp_color_representation_manager_v1 v1 (name 56)
+global: wp_content_type_manager_v1 v1 (name 41)
+global: wp_cursor_shape_manager_v1 v2 (name 17)
+global: wp_fifo_manager_v1 v1 (name 53)
+global: wp_fractional_scale_manager_v1 v1 (name 9)
+global: wp_pointer_warp_v1 v1 (name 57)
+global: wp_presentation v2 (name 47)
+global: wp_security_context_manager_v1 v1 (name 8)
+global: wp_single_pixel_buffer_manager_v1 v1 (name 54)
+global: wp_tearing_control_manager_v1 v1 (name 42)
+global: wp_viewporter v1 (name 7)
+global: xdg_activation_v1 v1 (name 39)
+global: xdg_session_manager_v1 v1 (name 5)
+global: xdg_toplevel_drag_manager_v1 v1 (name 43)
+global: xdg_toplevel_icon_manager_v1 v1 (name 44)
+global: xdg_toplevel_tag_manager_v1 v1 (name 55)
+global: xdg_wm_base v6 (name 61)
+global: xdg_wm_dialog_v1 v1 (name 49)
+global: zwlr_layer_shell_v1 v5 (name 62)
+global: zwp_idle_inhibit_manager_v1 v1 (name 20)
+global: zwp_input_method_v1 v1 (name 37)
+global: zwp_input_panel_v1 v1 (name 60)
+global: zwp_keyboard_shortcuts_inhibit_manager_v1 v1 (name 4)
+global: zwp_pointer_constraints_v1 v1 (name 13)
+global: zwp_pointer_gestures_v1 v3 (name 12)
+global: zwp_primary_selection_device_manager_v1 v1 (name 18)
+global: zwp_relative_pointer_manager_v1 v1 (name 14)
+global: zwp_tablet_manager_v2 v2 (name 3)
+global: zwp_text_input_manager_v2 v1 (name 66)
+global: zwp_text_input_manager_v3 v2 (name 67)
+global: zxdg_decoration_manager_v1 v2 (name 6)
+global: zxdg_exporter_v2 v1 (name 35)
+global: zxdg_importer_v2 v1 (name 36)
+global: zxdg_output_manager_v1 v3 (name 33)
+watch: zwlr_layer_shell_v1 = yes v5
+watch: ext_image_copy_capture_manager_v1 = no
+watch: ext_output_image_capture_source_manager_v1 = no
+watch: ext_foreign_toplevel_image_capture_source_manager_v1 = no
+watch: ext_foreign_toplevel_list_v1 = no
+watch: zwlr_screencopy_manager_v1 = no
+watch: zwlr_foreign_toplevel_manager_v1 = no
+watch: wp_security_context_manager_v1 = yes v1
+watch: zxdg_output_manager_v1 = yes v3
+watch: xdg_wm_base = yes v6
+output: name=Some("X11-0") mode=Some((1280, 800)) scale=1
+toplevels.count: 0
+surface.kind: zwlr_layer_shell_v1 overlay
+surface.drawn: yes configured=960x260
+capture.output: unavailable (manager or output source hidden)
+capture.toplevel: unavailable (manager or toplevel source hidden)
+holding for 8s
+result: ok

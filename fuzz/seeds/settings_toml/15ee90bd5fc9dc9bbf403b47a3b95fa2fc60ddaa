@@ -1,0 +1,4 @@
+vd = "local"
+model = "sugoi-14b-ult"
+settle_ms = 150
+reduce_motion = true

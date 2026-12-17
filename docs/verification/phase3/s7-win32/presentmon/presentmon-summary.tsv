@@ -1,0 +1,6 @@
+case	application	frames	present_modes	runtime	sync_interval	ms_between_presents_median	p95	ms_between_display_change_median	ms_until_displayed_median	dropped
+alone	iwr-novel.exe	618	Hardware Composed: Independent Flip x618	DXGI	1	16.60	17.48	13.91	6.09	0
+arrange	iwr-novel.exe	600	Hardware Composed: Independent Flip x600	DXGI	1	16.63	17.67	13.91	5.35	0
+hidden	iwr-novel.exe	600	Hardware Composed: Independent Flip x600	DXGI	1	16.62	17.42	13.91	5.41	0
+reading-affinity-none	iwr-novel.exe	599	Hardware Composed: Independent Flip x599	DXGI	1	16.62	17.41	13.92	5.88	0
+reading	iwr-novel.exe	600	Hardware Composed: Independent Flip x600	DXGI	1	16.63	17.44	13.92	4.91	0

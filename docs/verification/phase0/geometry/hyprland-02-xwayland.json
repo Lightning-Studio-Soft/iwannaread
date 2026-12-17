@@ -1,0 +1,51 @@
+{
+  "tag": "hyprland-02-xwayland",
+  "compositor": "hyprland",
+  "source": "xwayland",
+  "note": "",
+  "geometry": {
+    "source": "xwayland",
+    "window": "0x600000",
+    "x": 300,
+    "y": 200,
+    "w": 800,
+    "h": 500,
+    "root_w": 1280,
+    "root_h": 800,
+    "wm_name": "Hyprland :D",
+    "query_us": 114
+  },
+  "probe_rect": [
+    340,
+    540,
+    720,
+    120
+  ],
+  "check": {
+    "image": "/home/user/dev/iwannaread/.cache/s5-hyprland/s5-xwayland/hyprland-02-xwayland.png",
+    "rect": [
+      340,
+      540,
+      720,
+      120
+    ],
+    "ring_pixels": 3344,
+    "ring_magenta": 3344,
+    "yellow_pixels": 0,
+    "first_yellow": null,
+    "inside": [
+      26,
+      42,
+      108
+    ],
+    "inside_is_navy": true,
+    "outside": [
+      34,
+      110,
+      84
+    ],
+    "outside_ok": true,
+    "pass": true
+  },
+  "pass": true
+}

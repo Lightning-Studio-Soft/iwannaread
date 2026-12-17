@@ -1,0 +1,15 @@
+{"event":"heartbeat","filled":false,"input_region":[],"live_frames":0,"mode":"reading","mono_ns":591830350696010,"outputs":[],"panel":{"height":120.0,"width":896.0,"x":192.0,"y":616.0},"presses":0,"surface":null}
+{"event":"layout","mono_ns":591830400737372,"outputs":[{"id":"HEADLESS-1","name":"HEADLESS-1","rect":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"safe_area":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"scale":null,"work_area":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0}}]}
+{"event":"surface_requested","mono_ns":591830401263751,"output":"HEADLESS-1"}
+{"event":"settings_saved","mono_ns":591830681636003,"path":"/home/user/dev/iwannaread-wt/target-lang/.cache/sessions/e2e-live-langs-sway-322/config/iwannaread/config.toml"}
+{"event":"language","language":"Français","mono_ns":591830681766548}
+{"event":"frame","height":673,"mono_ns":591830682187118,"rect":{"height":673.0,"width":1116.0,"x":82.0,"y":75.0},"width":1116}
+{"event":"surface","mono_ns":591830682461694,"output":"HEADLESS-1","size":{"height":800.0,"width":1280.0}}
+{"event":"frame","height":673,"mono_ns":591831409052415,"rect":{"height":673.0,"width":1116.0,"x":82.0,"y":75.0},"width":1116}
+{"event":"frame","height":673,"mono_ns":591858408596898,"rect":{"height":673.0,"width":1116.0,"x":82.0,"y":75.0},"width":1116}
+{"event":"frame","height":673,"mono_ns":591863868113902,"rect":{"height":673.0,"width":1116.0,"x":82.0,"y":75.0},"width":1116}
+{"event":"frame","height":673,"mono_ns":591870858297699,"rect":{"height":673.0,"width":1116.0,"x":82.0,"y":75.0},"width":1116}
+{"event":"frame","height":673,"mono_ns":591876038418010,"rect":{"height":673.0,"width":1116.0,"x":82.0,"y":75.0},"width":1116}
+{"event":"frame","height":673,"mono_ns":591881236997065,"rect":{"height":673.0,"width":1116.0,"x":82.0,"y":75.0},"width":1116}
+{"event":"frame","height":673,"mono_ns":591886861117385,"rect":{"height":673.0,"width":1116.0,"x":82.0,"y":75.0},"width":1116}
+{"event":"heartbeat","filled":false,"input_region":[{"height":24.0,"width":24.0,"x":628.0,"y":365.6000061035156}],"live_frames":0,"mode":"reading","mono_ns":591890345354348,"outputs":[["HEADLESS-1",{"height":800.0,"width":1280.0,"x":0.0,"y":0.0}]],"panel":{"height":110.39999389648438,"width":890.630126953125,"x":194.6849365234375,"y":365.6000061035156},"presses":0,"surface":["HEADLESS-1",{"height":800.0,"width":1280.0}]}

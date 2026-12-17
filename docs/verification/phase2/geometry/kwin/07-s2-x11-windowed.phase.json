@@ -1,0 +1,136 @@
+{
+  "n": 7,
+  "tag": "s2-x11-windowed",
+  "kind": "x11",
+  "scale": 2,
+  "frame_size": "1000x600",
+  "kwin": {
+    "caption": "iwr-game-x11",
+    "client": [
+      40,
+      68,
+      500,
+      300
+    ],
+    "frame": [
+      40,
+      40,
+      500,
+      328
+    ],
+    "fullScreen": false,
+    "output": "Virtual-1",
+    "outputGeometry": [
+      0,
+      0,
+      640,
+      400
+    ]
+  },
+  "chain": {
+    "decorated": [
+      40.0,
+      40.0,
+      500.0,
+      328.0
+    ],
+    "fullscreen": false,
+    "global": [
+      40.0,
+      68.0,
+      500.0,
+      300.0
+    ],
+    "output": "Virtual-1",
+    "output_rect": [
+      0.0,
+      0.0,
+      640.0,
+      400.0
+    ],
+    "rect": [
+      40.0,
+      68.0,
+      500.0,
+      300.0
+    ],
+    "source": "kwin-script"
+  },
+  "chain_provider": "kwin-script",
+  "kwin_alone": {
+    "decorated": [
+      40.0,
+      40.0,
+      500.0,
+      328.0
+    ],
+    "fullscreen": false,
+    "global": [
+      40.0,
+      68.0,
+      500.0,
+      300.0
+    ],
+    "output": "Virtual-1",
+    "output_rect": [
+      0.0,
+      0.0,
+      640.0,
+      400.0
+    ],
+    "rect": [
+      40.0,
+      68.0,
+      500.0,
+      300.0
+    ],
+    "source": "kwin-script"
+  },
+  "xwayland_alone": {
+    "decorated": null,
+    "fullscreen": false,
+    "global": [
+      40.0,
+      68.0,
+      500.0,
+      300.0
+    ],
+    "output": "Virtual-1",
+    "output_rect": [
+      0.0,
+      0.0,
+      640.0,
+      400.0
+    ],
+    "rect": [
+      40.0,
+      68.0,
+      500.0,
+      300.0
+    ],
+    "source": "xwayland"
+  },
+  "marker_inside_rgb": [
+    30,
+    51,
+    80
+  ],
+  "marker_outside_rgb": [
+    165,
+    96,
+    83
+  ],
+  "ncc": {
+    "h": 600,
+    "ms": {
+      "n": 5,
+      "p50": 1246.203
+    },
+    "ncc": 0.5054144263267517,
+    "ncc_coarse": 0.5055782198905945,
+    "w": 1000,
+    "x": 80,
+    "y": 136
+  },
+  "loadavg": "4.90 2.97 2.21 1/554 25063"
+}

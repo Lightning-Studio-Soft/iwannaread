@@ -1,0 +1,70 @@
+INFO Windows: Microsoft Windows 11 Home 10.0.26300 build 26300; GPUs: Meta Virtual Monitor; AMD Radeon(TM) Graphics; NVIDIA GeForce RTX 4080 SUPER
+INFO monitor 0: \\.\DISPLAY2 rect [3840,0,2560,1440] dpi 96 primary False
+INFO monitor 1: \\.\DISPLAY1 rect [0,0,3840,2160] dpi 168 primary True
+INFO main suite on monitor 1 (\\.\DISPLAY1, 168 DPI); second monitor 0
+PASS the game is the foreground window (after a click on it if it could not take it)
+INFO GPU: {"backend":"Dx12","adapter":"NVIDIA GeForce RTX 4080 SUPER","device_type":"DiscreteGpu","driver":"","swapchain":"DxgiFromVisual","format":"Bgra8UnormSrgb","alpha_mode":"PreMultiplied","present_mode":"Fifo","offered_alpha_modes":"[Auto, Inherit, Opaque, PostMultiplied, PreMultiplied]","power":"none"}; init 4105.3 ms; SetLayeredWindowAttributes ok True
+PASS wgpu runs on DX12 with a DirectComposition swap chain (DxgiFromVisual) and premultiplied alpha
+PASS overlay extended styles: NOACTIVATE TOOLWINDOW TOPMOST NOREDIRECTIONBITMAP, plus LAYERED TRANSPARENT for click-through
+PASS overlay style is WS_POPUP|WS_VISIBLE|WS_CLIPSIBLINGS (0x94000000)
+PASS SetLayeredWindowAttributes(255, LWA_ALPHA) succeeds on the no-redirection-bitmap window
+PASS the overlay covers its monitor (one surface per output)
+PASS the overlay runs Per-Monitor V2 DPI aware (thread awareness 2)
+PASS iced lays the panel out at the monitor's DPI (168): height round(170 x scale)
+PASS iced rendered a frame the size of the monitor, without errors
+INFO first render: {"why":"start","ms":2984.29,"size":[3840,2160],"scale":1.75}
+PASS the Reading-mode input window covers only the grip and has no redirection bitmap
+PASS starting the overlay did not move the foreground, activation or focus
+INFO DWM-composed pixels (affinity none): transparent [40,120,200], panel background [24,54,92] (linear-light blend [24,54,92], sRGB-space blend [23,52,87]), grip [234,138,20], block background [244,246,243] (linear [244,247,242], sRGB-space [234,236,232])
+PASS per-pixel alpha: where iced drew nothing (alpha 0) the game shows exactly (40,120,200)
+PASS per-pixel alpha: the opaque grip is exactly its colour (234,138,20 +-1)
+PASS per-pixel alpha: the panel background (alpha 180) is the premultiplied blend over the game (+-3)
+PASS per-pixel alpha: the in-place block (alpha 235) is the premultiplied blend over the game (+-3)
+INFO blend model that matches: panel linear-light (sRGB view)
+PASS SetWindowDisplayAffinity(WDA_EXCLUDEFROMCAPTURE) succeeds on the DirectComposition window and reads back 0x11
+PASS the input window takes the same affinity (0x11)
+INFO GDI capture with exclusion: panel bg 40,120,200 / CAPTUREBLT 40,120,200; grip 40,120,200; block 40,120,200
+PASS with WDA_EXCLUDEFROMCAPTURE a GDI capture (BitBlt, with and without CAPTUREBLT) shows only the game at the panel, the grip and the block
+PASS with affinity back to none the capture shows the panel again
+PASS Reading mode: a click on the panel-body reaches the game
+PASS Reading mode: a click on the transparent reaches the game
+PASS Reading mode: a click on the block reaches the game
+PASS Reading mode: a click on the grip reaches the overlay
+PASS Reading mode: WindowFromPoint is the game at the panel body and the input window at the grip
+PASS Arrange mode: the input window covers the panel
+INFO Arrange mode, the input window without a redirection bitmap over the panel: panel background [24,54,92] (Reading mode: [24,54,92])
+PASS Arrange mode: the input window (no redirection bitmap, no content) is invisible: the panel background is unchanged
+INFO the same with S6's layered alpha-1/255 input window: panel background [24,54,92]
+PASS Arrange mode: a click on the panel-body reaches the overlay
+PASS Arrange mode: a click on the transparent reaches the game
+PASS Arrange mode: a click on the block reaches the game
+PASS Arrange mode: a drag moved the panel 200 logical px up, redrawn by iced as it moved
+PASS a re-show in Arrange mode brings back the panel-sized input window
+PASS the game stayed the foreground window after each of 19 toggles, hides and shows
+PASS hide removes the overlay from the screen (the game shows at the grip, 3 of 3)
+PASS show brings it back without a redraw (the grip is drawn again, 3 of 3)
+PASS after the re-shows Reading mode still takes the grip and lets the panel body through
+PASS keys typed with the pointer over the overlay reach the game
+PASS the game never lost foreground, activation or focus during the toggles, re-shows, clicks and keys
+INFO overlay counters: Counts { lbutton: 4, mouseactivate: 4, activate: 0, ncactivate: 0, setfocus: 0, keydown: 0, drag_moves: 7, renders: 25, render_errors: 0, dpichanged: 0, hides: 4, shows: 4, mode_changes: 16 }
+PASS the overlay was never activated, focused or sent a key (activate, setfocus, keydown = 0)
+PASS WM_MOUSEACTIVATE was answered MA_NOACTIVATE on the overlay's clicks
+PASS every game click and key logged GetForegroundWindow() == the game
+INFO GAME-M1 did not start, or a window that is not the test's covers monitor 0: second-monitor checks skipped (nothing clicked there)
+INFO novel: WindowFromPoint at the panel body: GAME-novel; novel clicks logged 0 -> 1; overlay clicks 4 (was 4)
+PASS a Reading-mode click on the panel body reaches the novel mini game below (its log has the click; the overlay has none)
+PASS the novel stayed the foreground window
+PASS finally excluded from capture again (reads 0x11; a capture at the grip shows the game)
+PASS over the whole run the overlay was never activated, focused or sent a key
+PASS no render errors over the whole run
+INFO final counters: Counts { lbutton: 4, mouseactivate: 4, activate: 0, ncactivate: 0, setfocus: 0, keydown: 0, drag_moves: 7, renders: 25, render_errors: 0, dpichanged: 0, hides: 4, shows: 4, mode_changes: 16 }
+PASS after the overlay quits the game is the foreground window
+PASS the overlay process exited after quit
+PASS screen capture 01-reading is not blank (more than one colour)
+PASS screen capture 02-block is not blank (more than one colour)
+PASS the capture taken with WDA_EXCLUDEFROMCAPTURE holds only the game (one colour, 40,120,200)
+PASS screen capture 04-arrange is not blank (more than one colour)
+PASS screen capture 05-arrange-dragged is not blank (more than one colour)
+PASS screen capture 08-over-novel is not blank (more than one colour)
+PASS iced drew the translation (white pixels in the panel, 01-reading)
+PASS iced drew the in-place block's text (dark pixels in the block, 02-block)

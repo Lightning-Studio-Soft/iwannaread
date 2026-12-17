@@ -1,0 +1,5 @@
+# 2026-12-05T10:42:52-05:00 load: 63.48 55.09 58.20 model: gemma4-12b-qat gguf: /home/user/dev/iwannaread-wt/model-survey/.cache/models/google__gemma-4-12B-it-qat-q4_0-gguf/gemma-4-12b-it-qat-q4_0.gguf server args: --swa-full --ctx-checkpoints 0
+# gtt_used before load: 33860808704, after load: 43861544960 (delta 9537 MiB)
+# sampling: temperature 0.1 + {"top_k":40,"top_p":0.95,"min_p":0.05,"repeat_penalty":1.1,"seed":42,"chat_template_kwargs":{"enable_thinking":false}}; prompt: docs/verification/phase2/local-models-2026-12/lm-system-prompt-es.txt; clean: strict
+30 lines, 0 errors; TTFT p50 251.9 ms, p95 448.8 ms (min 154.0, max 563.9)
+# end 2026-12-05T10:43:52-05:00 load: 69.25 58.41 59.16

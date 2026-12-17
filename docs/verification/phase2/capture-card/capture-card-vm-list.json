@@ -1,0 +1,1 @@
+[{"bus":"virtual","by_id":[],"dev":"81:0","driver":"v4l2loopback","index":0,"loopback":true,"name":"iwr HDMI sim","node":"video20","path":"/dev/video20","usb":null}]

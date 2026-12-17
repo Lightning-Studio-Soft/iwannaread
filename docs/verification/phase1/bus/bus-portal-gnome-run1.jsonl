@@ -1,0 +1,6 @@
+{"event":"detected","provider":"portal-global-shortcuts","reason":"org.freedesktop.portal.GlobalShortcuts version 1 is available","rung":"Portal","t_ns":110419123634727}
+{"event":"bound","ms":1418,"shortcuts":[["toggle-arrange","Press <Control><Alt>y"],["reread","Press <Shift><Control><Alt>r"],["next-line","Press <Shift><Control><Alt>k"]],"since_start_ms":1420,"t_ns":110420542317276}
+{"event":"rebound","ms":7,"shortcuts":[["toggle-arrange","Press <Control><Alt>y"],["reread","Press <Shift><Control><Alt>r"],["next-line","Press <Shift><Control><Alt>k"]],"since_start_ms":1428,"t_ns":110420550009452}
+{"event":"activated","id":"toggle-arrange","t_ns":110420751170830}
+{"event":"activated","id":"next-line","t_ns":110423248800422}
+{"activations":2,"event":"done"}

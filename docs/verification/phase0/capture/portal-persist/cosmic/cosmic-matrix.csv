@@ -1,0 +1,5 @@
+desktop,phase,token_in,token_out,start_ms,picker_shown,frame
+cosmic,run1,none,PiKW0tlPqWL6QO6_4oE4Jg,4639,1,yes
+cosmic,run2-portals,PiKW0tlPqWL6QO6_4oE4Jg,PiKW0tlPqWL6QO6_4oE4Jg,10,0,yes
+cosmic,run2-relaunch,PiKW0tlPqWL6QO6_4oE4Jg,PiKW0tlPqWL6QO6_4oE4Jg,4567,1,yes
+cosmic,run2-full,PiKW0tlPqWL6QO6_4oE4Jg,PiKW0tlPqWL6QO6_4oE4Jg,4637,1,yes

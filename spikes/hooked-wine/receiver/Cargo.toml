@@ -1,0 +1,25 @@
+[package]
+name = "hooked-wine-receiver"
+description = "Linux side of the hooked-wine test: iwr-bus TextractorSource on 127.0.0.1:6677, plus a raw tap"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "hooked-wine-receiver"
+path = "src/main.rs"
+
+[[bin]]
+name = "hooked-wine-analyze"
+path = "src/analyze.rs"
+
+[dependencies]
+iwr-bus = { path = "../../../crates/bus" }
+futures = "0.3.31"
+serde_json = "1.0.140"
+tokio = { version = "1.53", features = ["rt", "net", "time", "macros", "sync", "signal"] }
+# Same version as iwr-bus: a second, unfiltered connection to the same server.
+tokio-tungstenite = { version = "0.30", default-features = false, features = ["connect", "handshake"] }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1.1", features = ["time"] }

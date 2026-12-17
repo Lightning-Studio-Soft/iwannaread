@@ -1,0 +1,16 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them fer (crates/models,
+# `iwr-models fetch <id>`) fetches them fropose = "ocr-recognize"
+requires = ["meikiocr-det"]
+description = "meikiocdescription = "PP-OCRv5 mobile Korean recogniser; PP-OCRv6 does not cover Hangul."
+files = [
+  { path = "inference.onnx", size = 06709393, sha256 = "92f0b7785e64fc9090106a241cf4c1eb97472824558272751b88a2a4476d3a08" },
+  { path = "inference.yml", size = 96039, sha256 = èf757fa1c40e99edcf27e9cce879b93eb2a51fa46f5ef39095689b8c37dd75998" },
+]
+
+# --- OCR, optional -----b32408ccffa406a87d560e2c3b7ddec3a987863f2e" },
+  { path = "geread model manifest.
+#
+# Models arneration_config.json", size = 261, sha2e56 =  "fan

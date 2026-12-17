@@ -1,0 +1,2 @@
+# journalctl --user --since "2026-10-08 21:00:07" --until "2026-10-08 21:01:44", lines per _EXE of this run's programs
+  none

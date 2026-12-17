@@ -1,0 +1,15 @@
+== novel-subtitle start 02:41:16 load 10.50 17.77 30.57
+== novel-subtitle exit 0 02:43:25 load 9.44 14.60 27.77
+== novel-area start 02:43:25 load 9.44 14.60 27.77
+== novel-area exit 0 02:44:29 load 8.12 13.34 26.45
+== rhythm-area start 02:44:29 load 8.12 13.34 26.45
+== rhythm-area exit 0 02:45:52 load 6.33 11.46 24.64
+== novel-default start 02:45:52 load 6.33 11.46 24.64
+== novel-default exit 0 02:48:01 load 6.50 9.79 22.35
+== area start 02:48:01 load 6.50 9.79 22.35
+== area exit 0 02:48:48 load 6.21 9.20 21.49
+== shell start 02:48:48 load 6.21 9.20 21.49
+== shell exit 0 02:49:20 load 4.90 8.59 20.90
+== first-run start 02:49:20 load 4.90 8.59 20.90
+== first-run exit 0 02:50:05 load 4.37 7.93 20.09
+DONE

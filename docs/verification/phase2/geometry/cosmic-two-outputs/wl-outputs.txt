@@ -1,0 +1,4 @@
+interface: 'wl_output',                                  version:  4, name: 55
+	name: WINIT-0
+	description: COSMIC - WINIT-0 - WINIT-0
+	x: 0, y: 0, scale: 1,

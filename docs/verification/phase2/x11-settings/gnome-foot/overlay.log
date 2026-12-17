@@ -1,0 +1,110 @@
+2026-12-02T22:48:33.158415Z  INFO iwannaread: graphics gpu={"nvidia":false,"overlay_backend":"default","user_backend":null}
+2026-12-02T22:48:33.160653Z  WARN iwannaread::overlay: IWR_FONT_REGULAR is not set or unreadable; falling back to system fonts
+2026-12-02T22:48:33.160771Z  WARN iwannaread::overlay: IWR_FONT_BOLD is not set or unreadable; falling back to system fonts
+2026-12-02T22:48:33.169271Z  INFO iwannaread::shell: no tray on this desktop e=tray item could not start: failed to register to the StatusNotifierWatcher: org.freedesktop.DBus.Error.ServiceUnknown: The name org.kde.StatusNotifierWatcher was not provided by any .service files
+2026-12-02T22:48:33.171275Z  INFO iced_layershell::x11: x11 backend compositing=true visual="0x70" xft_dpi=96.0 wm="GNOME Shell" outputs=[Output { name: "Meta-0", px: Rect { x: 0.0, y: 32.0, width: 1920.0, height: 1048.0 }, mm: 508, primary: true, scale: 1.0, logical: Rect { x: 0.0, y: 32.0, width: 1920.0, height: 1048.0 } }] override_redirect=false
+2026-12-02T22:48:33.173311Z  INFO iwannaread::overlay: control socket listening path=/tmp/claude-1000/iwr-rt272/iwannaread.sock
+2026-12-02T22:48:33.446192Z  INFO iced_wgpu::window::compositor: Settings {
+    present_mode: AutoVsync,
+    backends: Backends(
+        NOOP | VULKAN | GL | METAL | DX12 | BROWSER_WEBGPU,
+    ),
+    default_font: Font {
+        family: Name(
+            "Noto Sans CJK JP",
+        ),
+        weight: Normal,
+        stretch: Normal,
+        style: Normal,
+    },
+    default_text_size: Pixels(
+        16.0,
+    ),
+    antialiasing: None,
+}
+2026-12-02T22:48:33.518641Z  INFO iced_wgpu::window::compositor: Available adapters: [
+    AdapterInfo {
+        name: "AMD Radeon 8060S Graphics (RADV STRIX_HALO)",
+        vendor: 4098,
+        device: 5510,
+        device_type: IntegratedGpu,
+        device_pci_bus_id: "0000:c3:00.0",
+        driver: "radv",
+        driver_info: "Mesa 26.2.4",
+        backend: Vulkan,
+        subgroup_min_size: 32,
+        subgroup_max_size: 64,
+        transient_saves_memory: false,
+    },
+    AdapterInfo {
+        name: "llvmpipe (LLVM 21.1.8, 256 bits)",
+        vendor: 65541,
+        device: 0,
+        device_type: Cpu,
+        device_pci_bus_id: "",
+        driver: "llvmpipe",
+        driver_info: "Mesa 26.2.4 (LLVM 21.1.8)",
+        backend: Vulkan,
+        subgroup_min_size: 8,
+        subgroup_max_size: 8,
+        transient_saves_memory: false,
+    },
+    AdapterInfo {
+        name: "AMD Radeon 8060S Graphics (radeonsi, strix_halo, ACO, DRM 3.64, 7.2.9)",
+        vendor: 4098,
+        device: 0,
+        device_type: Other,
+        device_pci_bus_id: "",
+        driver: "",
+        driver_info: "4.6 (Core Profile) Mesa 26.2.4",
+        backend: Gl,
+        subgroup_min_size: 4,
+        subgroup_max_size: 128,
+        transient_saves_memory: false,
+    },
+]
+2026-12-02T22:48:33.528970Z  INFO iced_wgpu::window::compositor: Selected: AdapterInfo {
+    name: "AMD Radeon 8060S Graphics (RADV STRIX_HALO)",
+    vendor: 4098,
+    device: 5510,
+    device_type: IntegratedGpu,
+    device_pci_bus_id: "0000:c3:00.0",
+    driver: "radv",
+    driver_info: "Mesa 26.2.4",
+    backend: Vulkan,
+    subgroup_min_size: 32,
+    subgroup_max_size: 64,
+    transient_saves_memory: false,
+}
+2026-12-02T22:48:33.530470Z  INFO iced_wgpu::window::compositor: Available formats: Copied {
+    it: Iter(
+        [
+            Bgra8UnormSrgb,
+            Bgra8Unorm,
+        ],
+    ),
+}
+2026-12-02T22:48:33.530919Z  INFO iced_wgpu::window::compositor: Filtered formats (no special features): [
+    Bgra8UnormSrgb,
+    Bgra8Unorm,
+]
+2026-12-02T22:48:33.531267Z  INFO iced_wgpu::window::compositor: Available alpha modes: [
+    PreMultiplied,
+    Inherit,
+]
+2026-12-02T22:48:33.531570Z  INFO iced_wgpu::window::compositor: Selected format: Bgra8Unorm with alpha mode: PreMultiplied
+2026-12-02T22:48:33.957099Z  INFO iced_layershell::x11: x11 window opened xid="0x600001" namespace="iwannaread-overlay" x=0 y=32 width=1920 height=1048 override_redirect=false takes_keys=false
+2026-12-02T22:48:33.995381Z  INFO iced_layershell::x11: x11 input region xid="0x600001" rects=1 remap=true
+2026-12-02T22:48:33.999797Z DEBUG iced_layershell::x11: x11 withdrawn ms=4
+2026-12-02T22:48:34.021399Z  INFO iced_layershell::x11: x11 input region xid="0x600001" rects=1 remap=false
+2026-12-02T22:48:35.165427Z  INFO iced_layershell::x11: x11 window opened xid="0x600024" namespace="iwannaread-settings" x=1400 y=32 width=520 height=1048 override_redirect=false takes_keys=true
+2026-12-02T22:48:37.367608Z DEBUG iced_layershell::x11: x11 cursor interaction=Pointer cursor=6291530
+2026-12-02T22:48:37.401685Z DEBUG iced_layershell::x11: x11 cursor interaction=Grab cursor=6291534
+2026-12-02T22:48:37.443290Z DEBUG iced_layershell::x11: x11 cursor interaction=None cursor=6291538
+2026-12-02T22:48:38.161109Z DEBUG iced_layershell::x11: x11 cursor interaction=Text cursor=6291542
+2026-12-02T22:48:38.197335Z  INFO iced_layershell::x11: x11 keyboard focus taken on click xid="0x600024" from=None
+2026-12-02T22:48:40.146195Z DEBUG iced_layershell::x11: x11 clipboard read ok=true
+2026-12-02T22:48:40.392288Z  INFO iced_layershell::x11: x11 keyboard focus taken on click xid="0x600024" from=None
+2026-12-02T22:48:42.803489Z DEBUG iced_layershell::x11: x11 cursor interaction=None cursor=6291538
+2026-12-02T22:48:43.466171Z  INFO iced_layershell::x11: x11 window closed xid="0x600024"
+2026-12-02T22:48:44.757463Z  INFO iced_layershell::x11: x11 window closed xid="0x600001"

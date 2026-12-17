@@ -1,0 +1,52 @@
+(xdg-desktop-portal-gnome:1082151): GLib-DEBUG: 21:00:17.550: setenv()/putenv() are not thread-safe and should not be used after threads are created
+(xdg-desktop-portal-gnome:1082151): GLib-DEBUG: 21:00:17.551: setenv()/putenv() are not thread-safe and should not be used after threads are created
+(xdg-desktop-portal-gnome:1082151): GLib-GIO-DEBUG: 21:00:17.555: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+(xdg-desktop-portal-gnome:1082151): GLib-GIO-DEBUG: 21:00:17.565: _g_io_module_get_default: Found default implementation keyfile (GKeyfileSettingsBackend) for ‘gsettings-backend’
+XDP: org.gnome.settings-daemon.plugins.xsettings schema not found
+=== run1 2026-10-08T21:00:17-04:00 ===
+
+** (xdg-desktop-portal-gnome:1082151): WARNING **: 21:00:18.813: Failed to associate portal window with parent window 
+q51k-noto-fonts-color-emoji-2.051/share/fonts
+XDP: providing org.freedesktop.impl.portal.Settings
+XDP: providing org.freedesktop.impl.portal.FileChooser
+XDP: providing org.freedesktop.impl.portal.Access
+XDP: providing org.freedesktop.impl.portal.Account
+XDP: providing org.freedesktop.impl.portal.AppChooser
+XDP: providing org.freedesktop.impl.portal.Background
+XDP: providing org.freedesktop.impl.portal.Lockdown
+XDP: providing org.freedesktop.impl.portal.Print
+XDP: providing org.freedesktop.impl.portal.Screenshot
+XDP: providing org.freedesktop.impl.portal.Wallpaper
+XDP: providing org.freedesktop.impl.portal.DynamicLauncher
+XDP: providing org.freedesktop.impl.portal.Notification
+XDP: providing org.freedesktop.impl.portal.Usb
+XDP: providing org.freedesktop.impl.portal.GlobalShortcuts
+XDP: org.freedesktop.impl.portal.desktop.gnome acquired
+XDP: providing org.freedesktop.impl.portal.ScreenCast
+XDP: providing org.freedesktop.impl.portal.Clipboard
+XDP: providing org.freedesktop.impl.portal.RemoteDesktop
+XDP: providing org.freedesktop.impl.portal.InputCapture
+XDP: Received running-applications-changed from gnome-shell
+XDP: Emitting RunningApplicationsChanged
+XDP: Received running-applications-changed from gnome-shell
+XDP: Received running-applications-changed from gnome-shell
+XDP: Received running-applications-changed from gnome-shell
+(xdg-desktop-portal-gnome:1082151): Gtk-DEBUG: 21:00:20.668: snapshot symbolic icon as recolored node
+(xdg-desktop-portal-gnome:1083609): GLib-DEBUG: 21:00:37.614: setenv()/putenv() are not thread-safe and should not be used after threads are created
+(xdg-desktop-portal-gnome:1083609): GLib-DEBUG: 21:00:37.615: setenv()/putenv() are not thread-safe and should not be used after threads are created
+(xdg-desktop-portal-gnome:1083609): GLib-GIO-DEBUG: 21:00:37.619: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+(xdg-desktop-portal-gnome:1083609): GLib-GIO-DEBUG: 21:00:37.626: _g_io_module_get_default: Found default implementation keyfile (GKeyfileSettingsBackend) for ‘gsettings-backend’
+XDP: org.gnome.settings-daemon.plugins.xsettings schema not found
+=== run2-portals 2026-10-08T21:00:37-04:00 ===
+(xdg-desktop-portal-gnome:1085066): GLib-DEBUG: 21:00:57.739: setenv()/putenv() are not thread-safe and should not be used after threads are created
+(xdg-desktop-portal-gnome:1085066): GLib-DEBUG: 21:00:57.740: setenv()/putenv() are not thread-safe and should not be used after threads are created
+(xdg-desktop-portal-gnome:1085066): GLib-GIO-DEBUG: 21:00:57.743: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+(xdg-desktop-portal-gnome:1085066): GLib-GIO-DEBUG: 21:00:57.751: _g_io_module_get_default: Found default implementation keyfile (GKeyfileSettingsBackend) for ‘gsettings-backend’
+XDP: org.gnome.settings-daemon.plugins.xsettings schema not found
+=== run2-relaunch 2026-10-08T21:00:57-04:00 ===
+(xdg-desktop-portal-gnome:1087764): GLib-DEBUG: 21:01:26.892: setenv()/putenv() are not thread-safe and should not be used after threads are created
+(xdg-desktop-portal-gnome:1087764): GLib-DEBUG: 21:01:26.892: setenv()/putenv() are not thread-safe and should not be used after threads are created
+(xdg-desktop-portal-gnome:1087764): GLib-GIO-DEBUG: 21:01:26.897: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+(xdg-desktop-portal-gnome:1087764): GLib-GIO-DEBUG: 21:01:26.905: _g_io_module_get_default: Found default implementation keyfile (GKeyfileSettingsBackend) for ‘gsettings-backend’
+XDP: org.gnome.settings-daemon.plugins.xsettings schema not found
+=== run2-full 2026-10-08T21:01:27-04:00 ===

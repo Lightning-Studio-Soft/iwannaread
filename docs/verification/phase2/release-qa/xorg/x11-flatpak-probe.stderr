@@ -1,0 +1,13 @@
+dbus-daemon[3084427]: [session uid=1000 pid=3084427 pidfd=5] Activating service name='org.freedesktop.Flatpak' requested by ':1.0' (uid=1000 pid=3084429 comm="flatpak run --user --command=iwannaread io.github.")
+dbus-daemon[3084427]: [session uid=1000 pid=3084427 pidfd=5] Successfully activated service 'org.freedesktop.Flatpak'
+dbus-daemon[3084427]: [session uid=1000 pid=3084427 pidfd=5] Activating service name='org.freedesktop.portal.Documents' requested by ':1.0' (uid=1000 pid=3084429 comm="flatpak run --user --command=iwannaread io.github.")
+dbus-daemon[3084427]: [session uid=1000 pid=3084427 pidfd=5] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.2' (uid=1000 pid=3084442 comm="/nix/store/769lzz8fnpdxcd8q3gvzn9p5dbvz14l3-xdg-de")
+dbus-daemon[3084427]: [session uid=1000 pid=3084427 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'
+dbus-daemon[3084427]: [session uid=1000 pid=3084427 pidfd=5] Successfully activated service 'org.freedesktop.portal.Documents'
+/nix/store/343d9n22ayca19i8xs894gjkpn2cigfl-fuse-3.18.2-bin/bin/fusermount3: mount failed: Operation not permitted
+error: fuse init failed: Can't mount path /tmp/claude-1000/iwr-rt312/doc
+F: Can't get document portal: GDBus.Error:org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying
+dbus-daemon[3084427]: [session uid=1000 pid=3084427 pidfd=5] Activating service name='org.a11y.Bus' requested by ':1.0' (uid=1000 pid=3084429 comm="flatpak run --user --command=iwannaread io.github.")
+dbus-daemon[3084427]: [session uid=1000 pid=3084427 pidfd=5] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[3084427]: [session uid=1000 pid=3084427 pidfd=5] Activating service name='org.freedesktop.systemd1' requested by ':1.5' (uid=1000 pid=3084465 comm="dbus-broker-launch --config-file=/nix/store/4g39ra")
+dbus-daemon[3084427]: [session uid=1000 pid=3084427 pidfd=5] Activated service 'org.freedesktop.systemd1' failed: Process org.freedesktop.systemd1 exited with status 1

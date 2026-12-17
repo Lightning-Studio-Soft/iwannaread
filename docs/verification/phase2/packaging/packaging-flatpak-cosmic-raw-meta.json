@@ -1,0 +1,8 @@
+{
+  "kind": "flatpak-cosmic-raw",
+  "display": 242,
+  "models": "seed",
+  "loadavg_start": "6.14 11.39 15.19 2/8177 1335054",
+  "loadavg_end": "5.15 10.91 14.97 2/8340 1336147",
+  "seconds_to_overlay": 0.718877
+}

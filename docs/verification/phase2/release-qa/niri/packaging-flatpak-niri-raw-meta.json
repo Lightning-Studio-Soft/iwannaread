@@ -1,0 +1,11 @@
+{
+  "kind": "flatpak-niri-raw",
+  "display": 303,
+  "models": "seed",
+  "loadavg_start": "3.05 4.17 8.47 2/12203 3131031",
+  "loadavg_end": "2.75 3.34 7.10 2/12252 3138850",
+  "seconds_to_overlay": 0.824465,
+  "ocr_total_ms": {
+    "n": 0
+  }
+}

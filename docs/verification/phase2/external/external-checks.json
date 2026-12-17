@@ -1,0 +1,61 @@
+{
+  "compositor": "sway",
+  "checks": [
+    {
+      "check": "external_mode_reported",
+      "pass": true
+    },
+    {
+      "check": "external_in_place_is_the_mirror",
+      "pass": true
+    },
+    {
+      "check": "mirror_fits_its_monitor",
+      "pass": true
+    },
+    {
+      "check": "mirror_blocks_inside_the_mirror",
+      "pass": true
+    },
+    {
+      "check": "game_rect_ignored_for_an_external_source",
+      "pass": true
+    },
+    {
+      "check": "phone_view_runs_on_this_pc_only",
+      "pass": true
+    },
+    {
+      "check": "phone_page_needs_the_token",
+      "pass": true
+    },
+    {
+      "check": "phone_page_opens_with_the_token",
+      "pass": true
+    },
+    {
+      "check": "phone_shows_the_mirror_translations",
+      "pass": true
+    },
+    {
+      "check": "mirror_picker_opens",
+      "pass": true
+    },
+    {
+      "check": "mirror_pick_sets_the_frame_area",
+      "pass": true
+    },
+    {
+      "check": "mirror_pick_keeps_external_and_the_mirror",
+      "pass": true
+    },
+    {
+      "check": "external_off_returns_to_the_subtitle_bar",
+      "pass": true
+    },
+    {
+      "check": "phone_view_off_stops_serving",
+      "pass": true
+    }
+  ]
+}

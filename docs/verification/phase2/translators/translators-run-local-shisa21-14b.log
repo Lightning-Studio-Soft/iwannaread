@@ -1,0 +1,5 @@
+# 2026-10-18T15:14:02-04:00 load: 19.08 30.08 33.07 model: shisa21-14b gguf: .cache/models/mradermacher__shisa-v2.1-unphi4-14b-GGUF/shisa-v2.1-unphi4-14b.Q4_K_M.gguf
+# gtt_used before load: 13863825408, after load: 24640954368 (delta 10277 MiB)
+# sampling: temperature 0.1 + {"top_k":40,"top_p":0.95,"min_p":0.05,"repeat_penalty":1.1,"seed":42}; prompt: S3 built-in
+300 lines, 0 errors; TTFT p50 161.5 ms, p95 557.4 ms (min 120.9, max 1111.1)
+# end 2026-10-18T15:22:47-04:00 load: 19.27 17.67 24.92

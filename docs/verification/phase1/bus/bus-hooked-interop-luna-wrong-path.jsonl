@@ -1,0 +1,5 @@
+{"event":"disconnected","reason":"HTTP error: 404 Not Found","retry_in_ms":250}
+{"event":"disconnected","reason":"HTTP error: 404 Not Found","retry_in_ms":500}
+{"event":"disconnected","reason":"HTTP error: 404 Not Found","retry_in_ms":1000}
+{"event":"disconnected","reason":"HTTP error: 404 Not Found","retry_in_ms":2000}
+{"event":"timeout"}

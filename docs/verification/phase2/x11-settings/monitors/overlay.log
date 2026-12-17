@@ -1,0 +1,118 @@
+2026-12-02T23:00:15.282736Z  INFO iwannaread: graphics gpu={"nvidia":false,"overlay_backend":"default","user_backend":null}
+2026-12-02T23:00:15.327107Z  INFO iwannaread::overlay: control socket listening path=/tmp/claude-1000/iwr-rt271/iwannaread.sock
+2026-12-02T23:00:15.328662Z  INFO iced_layershell::x11: x11 backend compositing=true visual="0x40" wm="Openbox" outputs=[Output { name: "left", px: Rect { x: 0.0, y: 0.0, width: 1280.0, height: 800.0 }, mm: 338, primary: false, scale: 1.0, logical: Rect { x: 0.0, y: 0.0, width: 1280.0, height: 800.0 } }, Output { name: "right", px: Rect { x: 1280.0, y: 0.0, width: 1920.0, height: 1080.0 }, mm: 339, primary: false, scale: 1.5, logical: Rect { x: 1280.0, y: 0.0, width: 1280.0, height: 720.0 } }] override_redirect=true
+MESA-EGL: warning: DRI3 error: Could not get DRI3 device
+MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
+2026-12-02T23:00:15.586614Z  INFO iced_wgpu::window::compositor: Settings {
+    present_mode: AutoVsync,
+    backends: Backends(
+        NOOP | VULKAN | GL | METAL | DX12 | BROWSER_WEBGPU,
+    ),
+    default_font: Font {
+        family: Name(
+            "Noto Sans CJK JP",
+        ),
+        weight: Normal,
+        stretch: Normal,
+        style: Normal,
+    },
+    default_text_size: Pixels(
+        16.0,
+    ),
+    antialiasing: None,
+}
+2026-12-02T23:00:15.657810Z  INFO iced_wgpu::window::compositor: Available adapters: [
+    AdapterInfo {
+        name: "AMD Radeon 8060S Graphics (RADV STRIX_HALO)",
+        vendor: 4098,
+        device: 5510,
+        device_type: IntegratedGpu,
+        device_pci_bus_id: "0000:c3:00.0",
+        driver: "radv",
+        driver_info: "Mesa 26.2.4",
+        backend: Vulkan,
+        subgroup_min_size: 32,
+        subgroup_max_size: 64,
+        transient_saves_memory: false,
+    },
+    AdapterInfo {
+        name: "llvmpipe (LLVM 21.1.8, 256 bits)",
+        vendor: 65541,
+        device: 0,
+        device_type: Cpu,
+        device_pci_bus_id: "",
+        driver: "llvmpipe",
+        driver_info: "Mesa 26.2.4 (LLVM 21.1.8)",
+        backend: Vulkan,
+        subgroup_min_size: 8,
+        subgroup_max_size: 8,
+        transient_saves_memory: false,
+    },
+    AdapterInfo {
+        name: "llvmpipe (LLVM 21.1.8, 256 bits)",
+        vendor: 65541,
+        device: 0,
+        device_type: Cpu,
+        device_pci_bus_id: "",
+        driver: "",
+        driver_info: "4.6 (Core Profile) Mesa 26.2.4",
+        backend: Gl,
+        subgroup_min_size: 4,
+        subgroup_max_size: 128,
+        transient_saves_memory: false,
+    },
+]
+MESA: info: vulkan: No DRI3 support detected - required for presentation
+Note: you can probably enable DRI3 in your Xorg config
+2026-12-02T23:00:15.664731Z  INFO iced_wgpu::window::compositor: Selected: AdapterInfo {
+    name: "llvmpipe (LLVM 21.1.8, 256 bits)",
+    vendor: 65541,
+    device: 0,
+    device_type: Cpu,
+    device_pci_bus_id: "",
+    driver: "llvmpipe",
+    driver_info: "Mesa 26.2.4 (LLVM 21.1.8)",
+    backend: Vulkan,
+    subgroup_min_size: 8,
+    subgroup_max_size: 8,
+    transient_saves_memory: false,
+}
+2026-12-02T23:00:15.665116Z  INFO iced_wgpu::window::compositor: Available formats: Copied {
+    it: Iter(
+        [
+            Bgra8UnormSrgb,
+            Bgra8Unorm,
+        ],
+    ),
+}
+2026-12-02T23:00:15.668227Z  INFO iced_wgpu::window::compositor: Filtered formats (no special features): [
+    Bgra8UnormSrgb,
+    Bgra8Unorm,
+]
+2026-12-02T23:00:15.668541Z  INFO iced_wgpu::window::compositor: Available alpha modes: [
+    PreMultiplied,
+    Inherit,
+]
+2026-12-02T23:00:15.668684Z  INFO iced_wgpu::window::compositor: Selected format: Bgra8Unorm with alpha mode: PreMultiplied
+2026-12-02T23:00:16.003607Z  INFO iced_layershell::x11: x11 window opened xid="0xc00001" namespace="iwannaread-overlay" x=0 y=0 width=1280 height=800 output="left" scale=1.0 override_redirect=true takes_keys=false
+2026-12-02T23:00:16.052153Z  INFO iced_layershell::x11: x11 input region xid="0xc00001" rects=1 remap=false
+2026-12-02T23:00:18.051338Z  INFO iced_layershell::x11: x11 re-raised windows=1
+2026-12-02T23:00:19.138549Z  INFO iced_layershell::x11: x11 input region xid="0xc00001" rects=1 remap=false
+2026-12-02T23:00:19.158246Z  INFO iced_layershell::x11: x11 window opened xid="0xc00006" namespace="iwannaread-overlay" x=1280 y=0 width=1920 height=1080 output="right" scale=1.5 override_redirect=true takes_keys=false
+2026-12-02T23:00:19.197312Z  INFO iced_layershell::x11: x11 input region xid="0xc00006" rects=1 remap=false
+2026-12-02T23:00:19.201472Z  INFO iced_layershell::x11: x11 window closed xid="0xc00001"
+2026-12-02T23:00:19.227733Z  INFO iced_layershell::x11: x11 input region xid="0xc00006" rects=1 remap=false
+2026-12-02T23:00:21.088486Z  INFO iced_layershell::x11: x11 input region xid="0xc00006" rects=2 remap=false
+2026-12-02T23:00:21.101868Z  INFO iced_layershell::x11: x11 window opened xid="0xc0000b" namespace="iwannaread-overlay" x=0 y=0 width=1280 height=800 output="left" scale=1.0 override_redirect=true takes_keys=false
+2026-12-02T23:00:21.121776Z  INFO iced_layershell::x11: x11 input region xid="0xc0000b" rects=2 remap=false
+2026-12-02T23:00:21.133876Z  INFO iced_layershell::x11: x11 window closed xid="0xc00006"
+2026-12-02T23:00:22.738883Z  INFO iced_layershell::x11: x11 input region xid="0xc0000b" rects=1 remap=false
+2026-12-02T23:00:22.753203Z  INFO iced_layershell::x11: x11 window opened xid="0xc00010" namespace="iwannaread-overlay" x=1280 y=0 width=1920 height=1080 output="right" scale=1.5 override_redirect=true takes_keys=false
+2026-12-02T23:00:22.797361Z  INFO iced_layershell::x11: x11 input region xid="0xc00010" rects=1 remap=false
+2026-12-02T23:00:22.801823Z  INFO iced_layershell::x11: x11 window closed xid="0xc0000b"
+2026-12-02T23:00:22.820739Z  INFO iced_layershell::x11: x11 input region xid="0xc00010" rects=1 remap=false
+2026-12-02T23:00:22.894891Z  INFO iced_layershell::x11: x11 Xft.dpi changed from=None to=Some(192.0)
+2026-12-02T23:00:22.895817Z  INFO iced_layershell::x11: x11 outputs outputs=[Output { name: "left", px: Rect { x: 0.0, y: 0.0, width: 1280.0, height: 800.0 }, mm: 338, primary: false, scale: 2.0, logical: Rect { x: 0.0, y: 0.0, width: 640.0, height: 400.0 } }, Output { name: "right", px: Rect { x: 1280.0, y: 0.0, width: 1920.0, height: 1080.0 }, mm: 339, primary: false, scale: 2.0, logical: Rect { x: 640.0, y: 0.0, width: 960.0, height: 540.0 } }]
+2026-12-02T23:00:22.896308Z  INFO iced_layershell::x11: x11 window rescaled xid="0xc00010" scale=2.0
+2026-12-02T23:00:22.907241Z  INFO iced_layershell::x11: x11 input region xid="0xc00010" rects=1 remap=false
+2026-12-02T23:00:23.101805Z  INFO iced_layershell::x11: x11 window closed xid="0xc00010"

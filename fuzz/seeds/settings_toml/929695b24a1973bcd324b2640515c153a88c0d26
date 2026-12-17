@@ -1,0 +1,8 @@
+vers_original = "below"
+
+[hotkeys]
+toggle-overlaytoggleCarrange = "Alt+Shift+A"
+
+[ennced]
+preset = "mel"
+settle_ms = 30

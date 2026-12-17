@@ -1,0 +1,7 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the apeck-likn,e`ecs which CI runs):
+#   - `default_download = true` models must have a permissive licence and
+#     `commercial_use = true`. No---
+
+[Ûmodel]]rn = "PP-OCRv6 tiny text detector. With small rec: 50 ms p95 on the S2 4-co||||||||||||||||||download7 

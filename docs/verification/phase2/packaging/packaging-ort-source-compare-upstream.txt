@@ -1,0 +1,74 @@
+== upstream tgz sha256
+25b1ef1fea1acd210d63f8f24dc870ad6e077795ce1f54876252c6d3803c15af  /home/user/dev/iwannaread/.claude/worktrees/agent-a5cbd589f998bf7e9/.cache/packaging/dl/onnxruntime-linux-x64-1.27.1.tgz
+== upstream tgz contents
+drwxrwxr-x cloudtest/cloudtest 0 2026-07-09 13:49 onnxruntime-linux-x64-1.27.1/
+-rw-rw-r-- cloudtest/cloudtest 3112 2026-07-09 13:49 onnxruntime-linux-x64-1.27.1/README.md
+drwxrwxr-x cloudtest/cloudtest    0 2026-07-09 13:49 onnxruntime-linux-x64-1.27.1/include/
+-rw-r--r-- cloudtest/cloudtest  397 2026-07-09 13:35 onnxruntime-linux-x64-1.27.1/include/cpu_provider_factory.h
+-rw-r--r-- cloudtest/cloudtest 17991 2026-07-09 13:35 onnxruntime-linux-x64-1.27.1/include/onnxruntime_float16.h
+-rw-r--r-- cloudtest/cloudtest   480 2026-07-09 13:35 onnxruntime-linux-x64-1.27.1/include/provider_options.h
+-rw-r--r-- cloudtest/cloudtest 168888 2026-07-09 13:35 onnxruntime-linux-x64-1.27.1/include/onnxruntime_cxx_api.h
+drwxrwxr-x cloudtest/cloudtest      0 2026-07-09 13:48 onnxruntime-linux-x64-1.27.1/include/core/
+drwxrwxr-x cloudtest/cloudtest      0 2026-07-09 13:48 onnxruntime-linux-x64-1.27.1/include/core/providers/
+-rw-r--r-- cloudtest/cloudtest    365 2026-07-09 13:35 onnxruntime-linux-x64-1.27.1/include/core/providers/resource.h
+-rw-r--r-- cloudtest/cloudtest    296 2026-07-09 13:35 onnxruntime-linux-x64-1.27.1/include/core/providers/custom_op_context.h
+-rw-r--r-- cloudtest/cloudtest   1315 2026-07-09 13:35 onnxruntime-linux-x64-1.27.1/include/onnxruntime_env_config_keys.h
+-rw-r--r-- cloudtest/cloudtest 392401 2026-07-09 13:35 onnxruntime-linux-x64-1.27.1/include/onnxruntime_c_api.h
+-rw-r--r-- cloudtest/cloudtest  61254 2026-07-09 13:35 onnxruntime-linux-x64-1.27.1/include/onnxruntime_lite_custom_op.h
+-rw-r--r-- cloudtest/cloudtest  36903 2026-07-09 13:35 onnxruntime-linux-x64-1.27.1/include/onnxruntime_session_options_config_keys.h
+-rw-r--r-- cloudtest/cloudtest   2952 2026-07-09 13:35 onnxruntime-linux-x64-1.27.1/include/onnxruntime_run_options_config_keys.h
+-rw-r--r-- cloudtest/cloudtest   1875 2026-07-09 13:35 onnxruntime-linux-x64-1.27.1/include/onnxruntime_ep_device_ep_metadata_keys.h
+-rw-r--r-- cloudtest/cloudtest 157429 2026-07-09 13:35 onnxruntime-linux-x64-1.27.1/include/onnxruntime_cxx_inline.h
+-rw-r--r-- cloudtest/cloudtest 149810 2026-07-09 13:35 onnxruntime-linux-x64-1.27.1/include/onnxruntime_ep_c_api.h
+-rw-rw-r-- cloudtest/cloudtest   1073 2026-07-09 13:49 onnxruntime-linux-x64-1.27.1/LICENSE
+-rw-rw-r-- cloudtest/cloudtest     41 2026-07-09 13:49 onnxruntime-linux-x64-1.27.1/GIT_COMMIT_ID
+drwxrwxr-x cloudtest/cloudtest      0 2026-07-09 13:48 onnxruntime-linux-x64-1.27.1/lib/
+lrwxrwxrwx cloudtest/cloudtest      0 2026-07-09 13:48 onnxruntime-linux-x64-1.27.1/lib/libonnxruntime.so -> libonnxruntime.so.1
+drwxrwxr-x cloudtest/cloudtest      0 2026-07-09 13:48 onnxruntime-linux-x64-1.27.1/lib/pkgconfig/
+-rw-r--r-- cloudtest/cloudtest    332 2026-07-09 13:39 onnxruntime-linux-x64-1.27.1/lib/pkgconfig/libonnxruntime.pc
+lrwxrwxrwx cloudtest/cloudtest      0 2026-07-09 13:48 onnxruntime-linux-x64-1.27.1/lib/libonnxruntime.so.1 -> libonnxruntime.so.1.27.1
+-rwxr-xr-x cloudtest/cloudtest 23658512 2026-07-09 13:43 onnxruntime-linux-x64-1.27.1/lib/libonnxruntime.so.1.27.1
+-rwxr-xr-x cloudtest/cloudtest    14632 2026-07-09 13:39 onnxruntime-linux-x64-1.27.1/lib/libonnxruntime_providers_shared.so
+drwxrwxr-x cloudtest/cloudtest        0 2026-07-09 13:48 onnxruntime-linux-x64-1.27.1/lib/cmake/
+drwxrwxr-x cloudtest/cloudtest        0 2026-07-09 13:48 onnxruntime-linux-x64-1.27.1/lib/cmake/onnxruntime/
+-rw-r--r-- cloudtest/cloudtest      921 2026-07-09 13:39 onnxruntime-linux-x64-1.27.1/lib/cmake/onnxruntime/onnxruntimeTargets-release.cmake
+-rw-r--r-- cloudtest/cloudtest      939 2026-07-09 13:39 onnxruntime-linux-x64-1.27.1/lib/cmake/onnxruntime/onnxruntimeConfig.cmake
+-rw-r--r-- cloudtest/cloudtest     4173 2026-07-09 13:39 onnxruntime-linux-x64-1.27.1/lib/cmake/onnxruntime/onnxruntimeTargets.cmake
+-rw-r--r-- cloudtest/cloudtest     2765 2026-07-09 13:39 onnxruntime-linux-x64-1.27.1/lib/cmake/onnxruntime/onnxruntimeConfigVersion.cmake
+-rw-rw-r-- cloudtest/cloudtest     2469 2026-07-09 13:49 onnxruntime-linux-x64-1.27.1/Privacy.md
+-rw-rw-r-- cloudtest/cloudtest        7 2026-07-09 13:49 onnxruntime-linux-x64-1.27.1/VERSION_NUMBER
+-rw-rw-r-- cloudtest/cloudtest   325054 2026-07-09 13:49 onnxruntime-linux-x64-1.27.1/ThirdPartyNotices.txt
+== sizes
+23658512 /home/user/dev/iwannaread/.claude/worktrees/agent-a5cbd589f998bf7e9/.cache/ort-source/upstream/onnxruntime-linux-x64-1.27.1/lib/libonnxruntime.so.1.27.1
+26187024 /home/user/dev/iwannaread/.claude/worktrees/agent-a5cbd589f998bf7e9/.cache/ort-source/build-dir/files/lib/libonnxruntime.so.1.27.1
+== upstream readelf -d
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so.2]
+ 0x0000000000000001 (NEEDED)             Shared library: [librt.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libpthread.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]
+ 0x000000000000000e (SONAME)             Library soname: [libonnxruntime.so.1]
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW
+== source readelf -d
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]
+ 0x000000000000000e (SONAME)             Library soname: [libonnxruntime.so.1]
+ 0x000000000000000f (RPATH)              Library rpath: [$ORIGIN]
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW
+== upstream max GLIBC/GLIBCXX
+GLIBC_2.17 GLIBC_2.26 GLIBC_2.27 
+== exported dynamic symbols (defined), upstream vs source
+  3 /home/user/dev/iwannaread/.claude/worktrees/agent-a5cbd589f998bf7e9/.cache/ort-source/upstream.syms
+  3 /home/user/dev/iwannaread/.claude/worktrees/agent-a5cbd589f998bf7e9/.cache/ort-source/source.syms
+  6 total
+identical exported symbol lists
+== upstream headers vs source-tree headers (c api)
+onnxruntime_c_api.h identical

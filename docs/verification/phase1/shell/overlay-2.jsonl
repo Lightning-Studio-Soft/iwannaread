@@ -1,0 +1,5 @@
+{"event":"layout","outputs":[{"name":"HEADLESS-1","rect":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0}}]}
+{"event":"surface_requested","output":"HEADLESS-1"}
+{"event":"surface","output":"HEADLESS-1","size":{"height":800.0,"width":1280.0}}
+{"display":"in_place","event":"profile","found":true,"game":"app:iwr-stimulus"}
+{"event":"profile_saved","game":"app:iwr-stimulus"}

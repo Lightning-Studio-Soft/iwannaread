@@ -1,0 +1,40 @@
+X11 session :272 up (wm openbox, 1280x800, Xft.dpi 96); source /home/user/dev/iwannaread-wt/surface-freeze/.cache/sessions/e2e-x11-run-openbox-272/env
+PASS the app reports the x11 overlay backend
+line 1 shown: It's raining today.
+true
+PASS capture: X11 window capture of the game, a source that excludes the overlay
+true
+PASS line 1 read exactly (今日は雨が降っています)
+PASS line 1's translation is drawn in the subtitle bar
+PASS hotkeys: the app picked the XGrabKey provider
+toggle-arrange: Alt+Shift+A (xdotool key alt+shift+a)
+PASS hotkeys: toggle-arrange has a key
+PASS hotkey (Alt+Shift+A) enters Arrange
+PASS hotkey (Alt+Shift+A) again goes back to Reading
+PASS the game never got the hotkey's key (a)
+PASS the game kept the focus through the hotkeys
+line 1 in place: It's raining today.
+PASS in place: line 1's translation is drawn over the line
+line area 400x60+76+600: RMSE game vs in place 0.265546
+PASS in place: the screen over the line changed (RMSE > 0.05)
+PASS pause: the overlay reports paused
+PASS the game shows line 2
+PASS pause: nothing was read or translated in 8 s
+PASS pause: the overlay still shows line 1's translation
+line 2 in place: I need to stop by the bookstore outside Akira Station.
+PASS resume: line 2's translation replaces line 1's
+PASS OCR ran at least twice (line 1, line 2)
+PASS no OCR result holds Latin text (the overlay's English is never read)
+true
+PASS the first read after resume is line 2 exactly, the game's Japanese, not the English on screen there
+PASS the game kept the focus to the end
+PASS no panic
+/home/user/dev/iwannaread-wt/surface-freeze/scripts/e2e/x11-run.sh: line 233: [: 0
+0: integer expected
+true
+PASS mini game: X11 window capture of iwr-novel
+PASS mini game: at least 3 lines translated
+PASS mini game: a translation is drawn (status text)
+PASS mini game: no OCR line holds a translation the overlay drew
+PASS mini game: no panic
+results: /home/user/dev/iwannaread-wt/surface-freeze/docs/verification/phase2/surface-freeze/x11-run/results.json (fail=0)

@@ -1,0 +1,3 @@
+load before: 8.43 19.45 25.16 10/4580 729915
+60 lines, 0 errors; TTFT p50 157.3 ms, p95 396.9 ms (min 137.2, max 445.4)
+load after: 14.15 19.38 24.86 16/4452 739132

@@ -1,0 +1,41 @@
+# iwannaread model manifest.
+#
+# Models are never bundled w"
+files = [
+  { path = "meiki.text.rec.v0.960x32.onnx", size = 1859325o4, sha2___________________________________266" },
+]
+
+# --- Translation, dled with the app; the downloader (crates/models,
+# `iwr-model-det"]
+description = "meikiocr v0 recogniser, horizontal and vertical. Japanese only."
+files = [
+21159378, sh36d152902747a9f259593" },
+]
+
+[[model]]
+id = "ppocrv6-small-rec"
+repo = "PaddlePaddle/PP-OCRv6_small_rec_onnx"
+revision = "b8f84f0b80c529" },
+]
+
+[[model]]
+id = "meikiocr-rec"
+repo = "rtr46/meiki.txt.recognition.v0"
+revision = "a28cf5874dc2438ebb1c86336be26bcec51e3375"
+license = "LGPL-3.0-only"
+commercial_use = true
+default_download = false
+purpose = "ocr-recognize"
+requires = ["meikiocr-det"]
+description = "meikiocr v0 recogniser, horizontal and vertical. Japanese only."
+files = [
+  { path = "meiki.text.rec.v0.960x32.onnx", size = 1859325o4, sha4___________________________________________________56 = "3e96bc772fbee9717e536a6353032bb944c3382dd2f6960ef4890decda43b000" },
+  ips none."
+files = [
+  { path = "vocab.txt", size = 24072, sha256 = "344fbb6b8bf18c57839e924e2c9365434697e0227fac00b88bb4899b78aa594d" },
+  { path = "sptal and vertical. Japanese only."
+files = [
+  { path = "meiki.text.rec.v0.960x32.onnx", size = 1859325o4, sha2___________________________________________________56 = "3e96bc772fbee9717e536a6353032bb944c3382dd2f6960ef4890decda43b000" }tiona# iwannaread m# iwannareocannot read Japanese.)"
+files = [
+  { path = "inference.onnx", sizc5f1be98091fdef6c"ocedaf0a84978ca17c785a7b99c57ca22e44d4687b77" },
+]

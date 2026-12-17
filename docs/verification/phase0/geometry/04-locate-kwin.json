@@ -1,0 +1,65 @@
+{
+  "tag": "04-locate-kwin",
+  "compositor": "kwin",
+  "source": "locate",
+  "note": "",
+  "geometry": {
+    "source": "image-search",
+    "x": 240,
+    "y": 168,
+    "w": 800,
+    "h": 500,
+    "ncc": 1.0000,
+    "ncc_coarse": 1.0000,
+    "screen": [
+      1280,
+      800
+    ],
+    "coarse_factor": 8,
+    "ms_coarse": 20.62,
+    "ms_refine": 29.12,
+    "ms_total": 48.94,
+    "repeats": 15,
+    "threads": 1,
+    "window_frame": "window frame = the game's own first buffer (stand-in for a portal window stream; no toplevel capture here)",
+    "monitor_frame": "scripts/nested/shot.sh screenshot",
+    "with_magenta_box_over_window": {
+      "x": 240,
+      "y": 168,
+      "ncc": 0.9321
+    }
+  },
+  "probe_rect": [
+    280,
+    508,
+    720,
+    120
+  ],
+  "check": {
+    "image": "/home/user/dev/iwannaread/.cache/s5-all/kwin/s5-locate/04-locate-kwin.png",
+    "rect": [
+      280,
+      508,
+      720,
+      120
+    ],
+    "ring_pixels": 3344,
+    "ring_magenta": 3344,
+    "yellow_pixels": 0,
+    "first_yellow": null,
+    "inside": [
+      26,
+      42,
+      108
+    ],
+    "inside_is_navy": true,
+    "outside": [
+      34,
+      110,
+      84
+    ],
+    "outside_ok": true,
+    "pass": true
+  },
+  "pass": true
+}

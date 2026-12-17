@@ -1,0 +1,65 @@
+# Vendored from playtron-os/exwlshelleventloop at rev
+# 04047ad77f3035c58c78da390f6da01189931ae0 (iced_layershell 0.15.0-rc1), with
+# patches/exwlshelleventloop/0001-return-error-without-layer-shell.patch
+# applied. Workspace-inherited fields are expanded to the fork's values.
+# Remove this copy once the patch lands in the fork; see ../layershellev/README.iwannaread.md.
+[package]
+name = "iced_layershell"
+authors = [
+  "Decodertalkers <aakari@tutanota.com>",
+  "Aakash Sen Sharma <aakashsensharma@gmail.com>",
+]
+version = "0.15.0-rc1"
+edition = "2024"
+license = "MIT"
+keywords = ["wayland", "wlroots"]
+repository = "https://github.com/waycrate/exwlshelleventloop"
+readme = "README.md"
+description = "layershell binding for iced"
+
+[features]
+default = ["linux-theme-detection"]
+
+debug = ["iced_debug/enable"]
+time-travel = ["iced_exdevtools/time-travel", "debug"]
+unconditional-rendering = []
+linux-theme-detection = ["dep:mundy"]
+foreign-toplevel = ["layershellev/foreign-toplevel"]
+cosmic-toplevel = ["foreign-toplevel", "layershellev/cosmic-toplevel"]
+screencopy = ["foreign-toplevel", "layershellev/screencopy"]
+workspaces = ["layershellev/workspaces"]
+# Lets a test driver on the device read and press widgets, once an admin
+# switches it on (see `iced_automation`); without the switch it does nothing.
+# Off by default: QA builds turn it on, e.g. with
+# `cargo build --features iced_layershell/automation` (or icetron's
+# `automation` feature, which forwards here). Linux only.
+automation = ["dep:iced_automation"]
+
+[dependencies]
+iced_automation = { git = "https://github.com/playtron-os/iced.git", optional = true }
+iced_renderer = { git = "https://github.com/playtron-os/iced.git" }
+iced_runtime = { git = "https://github.com/playtron-os/iced.git" }
+iced_core = { git = "https://github.com/playtron-os/iced.git" }
+iced_futures = { git = "https://github.com/playtron-os/iced.git" }
+iced_graphics = { git = "https://github.com/playtron-os/iced.git" }
+iced_program = { git = "https://github.com/playtron-os/iced.git" }
+iced_debug = { git = "https://github.com/playtron-os/iced.git" }
+iced_devtools = { git = "https://github.com/playtron-os/iced.git" }
+iced_layershell_macros = { git = "https://github.com/playtron-os/exwlshelleventloop.git" }
+iced_exdevtools = { git = "https://github.com/playtron-os/exwlshelleventloop.git" }
+layershellev = { git = "https://github.com/playtron-os/exwlshelleventloop.git" }
+wayland-client = { version = "0.31.7" }
+wayland-backend = { version = "0.3.7", features = ["client_system"] }
+wayland-scanner = "0.31.5"
+tracing = "0.1.40"
+thiserror = "2.0.12"
+window_clipboard = "0.5.0"
+log = "0.4.22"
+futures = "0.3.32"
+enumflags2 = "0.7.11"
+mundy = { version = "0.2.0", optional = true }
+# iwannaread patch 0004 (X11 backend, patches/exwlshelleventloop/0004-x11-backend.patch):
+# see ../layershellev/README.iwannaread.md.
+waycrate_xkbkeycode = { git = "https://github.com/playtron-os/exwlshelleventloop.git" }
+raw-window-handle = "0.6"
+x11rb = { version = "0.14", features = ["allow-unsafe-code", "dl-libxcb", "randr", "shape", "resource_manager", "cursor", "render"] }

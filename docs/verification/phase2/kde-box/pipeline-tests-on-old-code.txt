@@ -1,0 +1,13 @@
+test nothing_is_placed_before_the_window_geometry_and_the_area_lands_on_the_window ... FAILED
+test a_stand_in_is_replaced_once_the_primary_answers ... ok
+test a_lesser_engine_s_translation_is_asked_again_and_replaced ... ok
+test a_window_that_cannot_be_placed_draws_nothing_over_the_screen_and_says_so has been running for over 60 seconds
+test a_window_that_cannot_be_placed_draws_nothing_over_the_screen_and_says_so ... FAILED
+thread 'nothing_is_placed_before_the_window_geometry_and_the_area_lands_on_the_window' (3693219) panicked at crates/pipeline/tests/fake_capture.rs:941:5:
+  left: [(0.0, 0.0), (200.0, 100.0)]
+ right: [(200.0, 100.0)]
+thread 'a_window_that_cannot_be_placed_draws_nothing_over_the_screen_and_says_so' (3693218) panicked at crates/pipeline/tests/fake_capture.rs:356:5:
+test result: FAILED. 2 passed; 2 failed; 0 ignored; 0 measured; 28 filtered out; finished in 60.11s
+ crates/pipeline/src/capture.rs | 88 ++++++++++++++++++++++++++++++++++++++----
+ crates/pipeline/src/ocr.rs     |  5 +++
+ 2 files changed, 85 insertions(+), 8 deletions(-)

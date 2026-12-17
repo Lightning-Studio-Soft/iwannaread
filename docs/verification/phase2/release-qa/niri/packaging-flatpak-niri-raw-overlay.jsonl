@@ -1,0 +1,13 @@
+{"event":"heartbeat","filled":false,"input_region":[],"live_frames":0,"mode":"reading","mono_ns":535907276561466,"outputs":[],"panel":{"height":120.0,"width":896.0,"x":0.0,"y":0.0},"presses":0,"surface":null}
+{"event":"layout","mono_ns":535907326679266,"outputs":[{"id":"winit","name":"winit","rect":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"safe_area":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"scale":null,"work_area":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0}}]}
+{"event":"surface_requested","mono_ns":535907327410009,"output":"winit"}
+{"event":"surface","mono_ns":535907885337315,"output":"winit","size":{"height":800.0,"width":1280.0}}
+{"event":"blur_region","mono_ns":535907885477308,"rects":9}
+{"event":"heartbeat","filled":false,"input_region":[{"height":24.0,"width":24.0,"x":628.0,"y":632.0}],"live_frames":0,"mode":"reading","mono_ns":535967271697761,"outputs":[["winit",{"height":800.0,"width":1280.0,"x":0.0,"y":0.0}]],"panel":{"height":104.0,"width":879.637939453125,"x":200.1810302734375,"y":632.0},"presses":0,"surface":["winit",{"height":800.0,"width":1280.0}]}
+{"event":"heartbeat","filled":false,"input_region":[{"height":24.0,"width":24.0,"x":628.0,"y":632.0}],"live_frames":0,"mode":"reading","mono_ns":536027271764745,"outputs":[["winit",{"height":800.0,"width":1280.0,"x":0.0,"y":0.0}]],"panel":{"height":104.0,"width":879.637939453125,"x":200.1810302734375,"y":632.0},"presses":0,"surface":["winit",{"height":800.0,"width":1280.0}]}
+{"event":"heartbeat","filled":false,"input_region":[{"height":24.0,"width":24.0,"x":628.0,"y":632.0}],"live_frames":0,"mode":"reading","mono_ns":536087271864727,"outputs":[["winit",{"height":800.0,"width":1280.0,"x":0.0,"y":0.0}]],"panel":{"height":104.0,"width":879.637939453125,"x":200.1810302734375,"y":632.0},"presses":0,"surface":["winit",{"height":800.0,"width":1280.0}]}
+{"event":"pause","mono_ns":536128723510152,"paused":true}
+{"event":"blur_region","mono_ns":536128728243546,"rects":9}
+{"event":"pause","mono_ns":536128905968269,"paused":false}
+{"event":"blur_region","mono_ns":536128906066894,"rects":0}
+{"event":"heartbeat","filled":false,"input_region":[],"live_frames":0,"mode":"reading","mono_ns":536147271968866,"outputs":[["winit",{"height":800.0,"width":1280.0,"x":0.0,"y":0.0}]],"panel":{"height":87.0999984741211,"width":90.78500366210938,"x":594.6074829101562,"y":648.9000244140625},"presses":0,"surface":["winit",{"height":800.0,"width":1280.0}]}

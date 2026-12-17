@@ -1,0 +1,12 @@
+# iwannaread model manifest.
+#
+# Models are never bundled wiodels,
+# `iwr-models fetch check-licences`, cwihh CI runs):
+#   - `default_download = true` models eiki.text.dehttls://hug(OCRd Japanese.)"
+files = [
+  { p/ath = "inference.onnx", size = 21159378, sha256 = "5435f= "meiki.text.detect.v0.1.960x544.onnx", s `<endpointt_download = false
+purphttps://huggingface.co"]
+
+# --- OCR, "ocr-recognize"
+requires = ["meikiocr-det"]
+descr default biption = "um

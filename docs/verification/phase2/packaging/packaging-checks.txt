@@ -1,0 +1,84 @@
+# nix develop -c bash -c 'cargo fmt --all -- --check && cargo clippy --workspace --all-targets -- -D warnings && cargo test -p iwr-models && cargo test -p iwannaread && cargo deny check'
+# exit status 0 (every step ran; && chain), 2026-10-09T18:26:23-04:00
+
+## clippy
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 11.59s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.14s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.37s
+
+## tests (iwr-models, then iwannaread)
+     Running unittests src/lib.rs (/home/user/dev/iwannaread/target-agents/debug/deps/iwr_models-6a1458e55dba156f)
+test download::tests::content_range_parsing ... ok
+test licence::tests::spdx_classification ... ok
+test manifest::tests::builtin_manifest_is_valid_and_has_the_phase0_models ... ok
+test manifest::tests::resolve_puts_dependencies_first_once ... ok
+test manifest::tests::validation_collects_every_problem ... ok
+test manifest::tests::unknown_fields_are_rejected ... ok
+test licence::tests::contradictory_flags_fail_even_for_optional_models ... ok
+test licence::tests::builtin_manifest_passes_with_lgpl_warnings ... ok
+test licence::tests::dependencies_of_default_models_are_gated_too ... ok
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/main.rs (/home/user/dev/iwannaread/target-agents/debug/deps/iwr_models-24631a53a21a6e9e)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/cli.rs (/home/user/dev/iwannaread/target-agents/debug/deps/cli-f317400dfd9a059e)
+test check_licences_fails_on_nc_or_non_commercial_defaults ... ok
+test check_licences_passes_on_the_repo_manifest ... ok
+test verify_with_nothing_installed ... ok
+test list_and_path ... ok
+test usage_errors_exit_2 ... ok
+test fetch_then_verify_then_corrupt ... ok
+test fetch_offline_fails_with_a_clear_message ... ok
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.01s
+     Running tests/fault_injection.rs (/home/user/dev/iwannaread/target-agents/debug/deps/fault_injection-ac5b6a540fe7089b)
+test verify_reports_each_kind_of_damage ... ok
+test a_second_process_cannot_download_the_same_model ... ok
+test wrong_size_and_oversized_bodies_are_rejected ... ok
+test not_found_moves_to_the_mirror_at_once ... ok
+test corrupted_byte_is_rejected_and_removed ... ok
+test transient_500_recovers_on_the_same_endpoint ... ok
+test server_without_range_support_restarts_cleanly ... ok
+test dependencies_are_fetched_first ... ok
+test server_500_fails_over_to_mirror ... ok
+test wrong_content_range_starts_over ... ok
+test partial_from_an_earlier_run_resumes ... ok
+test truncated_response_resumes_with_range ... ok
+test corrupted_source_falls_back_to_a_good_mirror ... ok
+test server_without_range_support_survives_a_truncated_transfer ... ok
+test corrupted_installed_file_is_downloaded_again ... ok
+test happy_path_installs_and_skips_verified_files ... ok
+test server_that_always_truncates_without_range_gives_up ... ok
+test offline_is_reported_as_offline ... ok
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+     Running tests/live_hf.rs (/home/user/dev/iwannaread/target-agents/debug/deps/live_hf-95ca6858e78c4b23)
+test fetch_pp_ocrv6_tiny_det_from_hugging_face ... ignored, downloads from huggingface.co; set IWR_LIVE_NET=1
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/remote.rs (/home/user/dev/iwannaread/target-agents/debug/deps/remote-71e9a270f7f472d3)
+test an_unknown_revision_is_a_failure ... ok
+test flags_every_kind_of_mismatch ... ok
+test a_card_without_a_licence_answers_to_its_base_model ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/main.rs (/home/user/dev/iwannaread/target-agents/debug/deps/iwannaread-8f2f8eba1274b91e)
+test overlay::tests::handles_are_found_at_corners_only ... ok
+test first_run::tests::models_flag_is_found_anywhere_and_the_last_wins ... ok
+test overlay::tests::parses_panel_option ... ok
+test phone::tests::overlay_commands_map_onto_phone_updates ... ok
+test settings::tests::ctl_settings_parse ... ok
+test run::tests::a_capture_card_is_named_and_mirrored_whole_by_default ... ok
+test run::tests::the_console_chosen_in_settings_is_read_unless_the_command_line_says_otherwise ... ok
+test settings::tests::learning_preset_survives_an_unrelated_change ... ok
+test settings::tests::store_round_trip_keeps_every_form_value ... ok
+test first_run::tests::the_run_models_are_in_the_manifest ... ok
+test shell::tests::tray_and_hotkeys_map_to_overlay_commands ... ok
+test themes::tests::bad_files_say_why ... ok
+test themes::tests::a_file_overrides_its_base ... ok
+test run::tests::options_and_defaults ... ok
+test settings::tests::the_console_choice_is_stored_and_the_card_kept_for_later ... ok
+test themes::tests::load_skips_bad_files_and_keeps_builtins_first ... ok
+test first_run::tests::installed_needs_every_file_at_its_size ... ok
+test settings::snapshots::sheet_in_every_theme ... ok
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+## cargo deny
+   │    ━━━━━━━ unmatched license allowance
+advisories ok, bans ok, licenses ok, sources ok

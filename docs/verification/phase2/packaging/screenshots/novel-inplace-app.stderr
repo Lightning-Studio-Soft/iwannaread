@@ -1,0 +1,4 @@
+2026-12-03T01:51:48.253712Z  INFO iwannaread: graphics gpu={"nvidia":false,"overlay_backend":"default","user_backend":null}
+2026-12-03T01:51:48.255830Z  INFO iwannaread::run: OCR device report={"gpu":false,"why":"this ONNX Runtime has no WebGPU provider"}
+2026-12-03T01:51:48.326099Z  INFO iwannaread::overlay: control socket listening path=/tmp/claude-1000/iwr-rt313/iwannaread.sock
+2026-12-03T01:51:48.711126Z  WARN wgpu_hal::gles::egl: Re-initializing Gles context due to Wayland window

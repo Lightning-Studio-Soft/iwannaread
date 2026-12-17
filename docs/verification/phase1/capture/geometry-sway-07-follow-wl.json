@@ -1,0 +1,95 @@
+{
+  "tag": "07-follow-wl",
+  "compositor": "sway",
+  "pass": true,
+  "source": "sway-ipc",
+  "content_origin": [
+    152.0,
+    145.0
+  ],
+  "known_position": [
+    152,
+    145
+  ],
+  "matches_known_position": true,
+  "check": {
+    "image": "/home/user/dev/iwannaread/.claude/worktrees/agent-ad82da74eb950be64/.cache/sessions/geometry-sway-185/geo/07-follow-wl.png",
+    "rect": [
+      192,
+      485,
+      720,
+      120
+    ],
+    "ring_pixels": 3344,
+    "ring_magenta": 3344,
+    "yellow_pixels": 0,
+    "first_yellow": null,
+    "inside": [
+      26,
+      42,
+      108
+    ],
+    "inside_is_navy": true,
+    "outside": [
+      34,
+      114,
+      84
+    ],
+    "outside_ok": true,
+    "pass": true
+  },
+  "geometry": {
+    "chain_errors": [],
+    "extra": {},
+    "found": true,
+    "geometry": {
+      "decorated": [
+        150.0,
+        145.0,
+        800.0,
+        475.0
+      ],
+      "fullscreen": false,
+      "global": [
+        152.0,
+        145.0,
+        796.0,
+        473.0
+      ],
+      "output": "HEADLESS-1",
+      "output_rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "rect": [
+        152.0,
+        145.0,
+        796.0,
+        473.0
+      ],
+      "source": "sway-ipc"
+    },
+    "provider": "sway",
+    "query": {
+      "app_id": "iwr-game",
+      "frame_size": null,
+      "handle": null,
+      "pid": null,
+      "title": null
+    },
+    "query_ms": {
+      "max": 0.421,
+      "n": 1,
+      "p50": 0.421
+    },
+    "setup_ms": 0.008,
+    "x": 152.0,
+    "y": 145.0,
+    "before_move": [
+      2,
+      25
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from ue
+default_download = false
+purpose = "ocr-recognize"
+requires = ["manga-ocr-base-tokenizer"]
+description = "manga-ocr (ONNX export of kha-white/manga-ocr-base), 461 MB. Manga speech bubbles."
+files = [
+  { path = "onnx/encoder_model.onnx",les = [
+  { pathHugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moe/manga-ocr-base), 461 MB. Manga speech bubbles."
+files = [
+  { path = "onnx/encoder_moeel.onnx",les = [
+  { path = "inference.onnx", size = 1
+default_download = false
+purpose = "ocr-recognizriu"
+qeeres = ["manga-ocr-base-tokenizer"]
+description = "mangales."
+files = [
+  { path = "onnx/encoder_model.onnx",les = [
+  { path = "inference.onnx", size = 13418787, sha256 = "92f0b7785e64fc9090106a241cf4c1eb74972824558272751b8},
+  { path = "inference.yml", size = 3518787, sha256 = "92f0b7785e64fc9090er_model.onnx", size = 3H4

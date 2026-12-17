@@ -1,0 +1,8 @@
+{
+  "kind": "flatpak-kde",
+  "display": 240,
+  "models": "download",
+  "loadavg_start": "10.06 12.66 15.73 1/8127 1333622",
+  "loadavg_end": "6.81 11.69 15.33 2/8175 1334685",
+  "seconds_to_overlay": 8.95019
+}

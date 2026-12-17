@@ -1,0 +1,411 @@
+signal time=1791514339.011582 sender=org.freedesktop.DBus -> destination=:1.0 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+   string ":1.0"
+signal time=1791514339.011641 sender=org.freedesktop.DBus -> destination=:1.0 serial=4 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+   string ":1.0"
+method call time=1791514339.311873 sender=:1.1 -> destination=org.freedesktop.DBus serial=85 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=Hello
+method return time=1791514339.311920 sender=org.freedesktop.DBus -> destination=:1.1 serial=1 reply_serial=85
+   string ":1.1"
+signal time=1791514339.311928 sender=org.freedesktop.DBus -> destination=(null destination) serial=5 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameOwnerChanged
+   string ":1.1"
+   string ""
+   string ":1.1"
+signal time=1791514339.311935 sender=org.freedesktop.DBus -> destination=:1.1 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+   string ":1.1"
+method call time=1791514339.312299 sender=:1.1 -> destination=org.freedesktop.DBus serial=86 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+   string "type='signal',sender='org.freedesktop.DBus',interface='org.freedesktop.DBus',member='NameAcquired',arg0='org.freedesktop.portal.Desktop'"
+method return time=1791514339.312305 sender=org.freedesktop.DBus -> destination=:1.1 serial=3 reply_serial=86
+method call time=1791514339.312486 sender=:1.1 -> destination=org.freedesktop.DBus serial=87 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+   string "type='signal',sender='org.freedesktop.DBus',interface='org.freedesktop.DBus',member='NameLost',arg0='org.freedesktop.portal.Desktop'"
+method return time=1791514339.312491 sender=org.freedesktop.DBus -> destination=:1.1 serial=4 reply_serial=87
+method call time=1791514339.312657 sender=:1.1 -> destination=org.freedesktop.DBus serial=88 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=RequestName
+   string "org.freedesktop.portal.Desktop"
+   uint32 7
+signal time=1791514339.312663 sender=org.freedesktop.DBus -> destination=(null destination) serial=6 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameOwnerChanged
+   string "org.freedesktop.portal.Desktop"
+   string ""
+   string ":1.1"
+signal time=1791514339.312670 sender=org.freedesktop.DBus -> destination=:1.1 serial=5 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+   string "org.freedesktop.portal.Desktop"
+method return time=1791514339.312677 sender=org.freedesktop.DBus -> destination=:1.1 serial=6 reply_serial=88
+   uint32 1
+method call time=1791514339.313605 sender=:1.2 -> destination=org.freedesktop.DBus serial=89 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=Hello
+method return time=1791514339.313659 sender=org.freedesktop.DBus -> destination=:1.2 serial=1 reply_serial=89
+   string ":1.2"
+signal time=1791514339.313676 sender=org.freedesktop.DBus -> destination=(null destination) serial=7 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameOwnerChanged
+   string ":1.2"
+   string ""
+   string ":1.2"
+signal time=1791514339.313702 sender=org.freedesktop.DBus -> destination=:1.2 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+   string ":1.2"
+method call time=1791514339.313883 sender=:1.2 -> destination=org.freedesktop.portal.Desktop serial=90 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.DBus.Properties; member=Get
+   string "org.freedesktop.portal.GlobalShortcuts"
+   string "version"
+method return time=1791514339.314035 sender=:1.1 -> destination=:1.2 serial=91 reply_serial=90
+   variant       uint32 2
+method call time=1791514339.314227 sender=:1.2 -> destination=org.freedesktop.DBus serial=92 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+   string "type='signal',sender='org.freedesktop.DBus',interface='org.freedesktop.DBus',member='NameOwnerChanged',path='/org/freedesktop/DBus',arg0='org.freedesktop.portal.Desktop'"
+method return time=1791514339.314265 sender=org.freedesktop.DBus -> destination=:1.2 serial=3 reply_serial=92
+method call time=1791514339.314286 sender=:1.2 -> destination=org.freedesktop.DBus serial=93 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+   string "org.freedesktop.portal.Desktop"
+method return time=1791514339.314298 sender=org.freedesktop.DBus -> destination=:1.2 serial=4 reply_serial=93
+   string ":1.1"
+method call time=1791514339.314381 sender=:1.2 -> destination=org.freedesktop.DBus serial=94 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+   string "type='signal',sender='org.freedesktop.portal.Desktop',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged',path='/org/freedesktop/portal/desktop'"
+method return time=1791514339.314400 sender=org.freedesktop.DBus -> destination=:1.2 serial=5 reply_serial=94
+method call time=1791514339.314415 sender=:1.2 -> destination=org.freedesktop.portal.Desktop serial=95 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.DBus.Properties; member=GetAll
+   string "org.freedesktop.host.portal.Registry"
+method return time=1791514339.314502 sender=:1.1 -> destination=:1.2 serial=96 reply_serial=95
+   array [
+   ]
+method call time=1791514339.314609 sender=:1.2 -> destination=org.freedesktop.portal.Desktop serial=97 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.DBus.Properties; member=Get
+   string "org.freedesktop.host.portal.Registry"
+   string "version"
+error time=1791514339.314644 sender=:1.1 -> destination=:1.2 error_name=org.freedesktop.DBus.Error.UnknownProperty reply_serial=97
+   string "Unknown property 'version'"
+method call time=1791514339.314734 sender=:1.2 -> destination=org.freedesktop.portal.Desktop serial=99 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.host.portal.Registry; member=Register
+   string "io.github.iwannaread.Test"
+   array [
+   ]
+method return time=1791514339.314817 sender=:1.1 -> destination=:1.2 serial=100 reply_serial=99
+method call time=1791514339.314920 sender=:1.2 -> destination=org.freedesktop.DBus serial=101 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+   string "org.freedesktop.portal.Desktop"
+method return time=1791514339.314939 sender=org.freedesktop.DBus -> destination=:1.2 serial=6 reply_serial=101
+   string ":1.1"
+method call time=1791514339.314952 sender=:1.2 -> destination=org.freedesktop.DBus serial=102 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=RemoveMatch
+   string "type='signal',sender='org.freedesktop.portal.Desktop',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged',path='/org/freedesktop/portal/desktop'"
+method return time=1791514339.314964 sender=org.freedesktop.DBus -> destination=:1.2 serial=7 reply_serial=102
+method call time=1791514339.314981 sender=:1.2 -> destination=org.freedesktop.DBus serial=103 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+   string "type='signal',sender='org.freedesktop.portal.Desktop',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged',path='/org/freedesktop/portal/desktop'"
+method return time=1791514339.314992 sender=org.freedesktop.DBus -> destination=:1.2 serial=8 reply_serial=103
+method call time=1791514339.315007 sender=:1.2 -> destination=org.freedesktop.portal.Desktop serial=104 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.DBus.Properties; member=GetAll
+   string "org.freedesktop.portal.GlobalShortcuts"
+method return time=1791514339.315052 sender=:1.1 -> destination=:1.2 serial=105 reply_serial=104
+   array [
+      dict entry(
+         string "version"
+         variant             uint32 2
+      )
+   ]
+method call time=1791514339.315192 sender=:1.2 -> destination=org.freedesktop.DBus serial=106 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+   string "org.freedesktop.portal.Desktop"
+method return time=1791514339.315212 sender=org.freedesktop.DBus -> destination=:1.2 serial=9 reply_serial=106
+   string ":1.1"
+method call time=1791514339.315415 sender=:1.2 -> destination=org.freedesktop.DBus serial=107 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+   string "type='signal',sender='org.freedesktop.portal.Desktop',interface='org.freedesktop.portal.GlobalShortcuts',member='Activated',path='/org/freedesktop/portal/desktop'"
+method return time=1791514339.315457 sender=org.freedesktop.DBus -> destination=:1.2 serial=10 reply_serial=107
+method call time=1791514339.315614 sender=:1.2 -> destination=org.freedesktop.DBus serial=108 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+   string "org.freedesktop.portal.Desktop"
+method return time=1791514339.315633 sender=org.freedesktop.DBus -> destination=:1.2 serial=11 reply_serial=108
+   string ":1.1"
+method call time=1791514339.315644 sender=:1.2 -> destination=org.freedesktop.DBus serial=109 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+   string "org.freedesktop.portal.Desktop"
+method return time=1791514339.315655 sender=org.freedesktop.DBus -> destination=:1.2 serial=12 reply_serial=109
+   string ":1.1"
+method call time=1791514339.315665 sender=:1.2 -> destination=org.freedesktop.DBus serial=110 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+   string "type='signal',sender='org.freedesktop.portal.Desktop',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged',path='/org/freedesktop/portal/desktop/request/1_2/ashpd_FAfzciM40H'"
+method return time=1791514339.315676 sender=org.freedesktop.DBus -> destination=:1.2 serial=13 reply_serial=110
+method call time=1791514339.315747 sender=:1.2 -> destination=org.freedesktop.portal.Desktop serial=111 path=/org/freedesktop/portal/desktop/request/1_2/ashpd_FAfzciM40H; interface=org.freedesktop.DBus.Properties; member=GetAll
+   string "org.freedesktop.portal.Request"
+method call time=1791514339.315758 sender=:1.2 -> destination=org.freedesktop.DBus serial=112 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+   string "type='signal',sender='org.freedesktop.portal.Desktop',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged',path='/org/freedesktop/portal/desktop/session/1_2/ashpd_rCKiURFjzh'"
+method return time=1791514339.315770 sender=org.freedesktop.DBus -> destination=:1.2 serial=14 reply_serial=112
+method call time=1791514339.315776 sender=:1.2 -> destination=org.freedesktop.portal.Desktop serial=114 path=/org/freedesktop/portal/desktop/session/1_2/ashpd_rCKiURFjzh; interface=org.freedesktop.DBus.Properties; member=GetAll
+   string "org.freedesktop.portal.Session"
+error time=1791514339.315787 sender=:1.1 -> destination=:1.2 error_name=org.freedesktop.DBus.Error.UnknownObject reply_serial=111
+   string "Unknown object '/org/freedesktop/portal/desktop/request/1_2/ashpd_FAfzciM40H'"
+error time=1791514339.315798 sender=:1.1 -> destination=:1.2 error_name=org.freedesktop.DBus.Error.UnknownObject reply_serial=114
+   string "Unknown object '/org/freedesktop/portal/desktop/session/1_2/ashpd_rCKiURFjzh'"
+method call time=1791514339.315809 sender=:1.2 -> destination=org.freedesktop.DBus serial=116 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=RemoveMatch
+   string "type='signal',sender='org.freedesktop.portal.Desktop',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged',path='/org/freedesktop/portal/desktop/request/1_2/ashpd_FAfzciM40H'"
+method return time=1791514339.315820 sender=org.freedesktop.DBus -> destination=:1.2 serial=15 reply_serial=116
+method call time=1791514339.315836 sender=:1.2 -> destination=org.freedesktop.DBus serial=117 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=RemoveMatch
+   string "type='signal',sender='org.freedesktop.portal.Desktop',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged',path='/org/freedesktop/portal/desktop/session/1_2/ashpd_rCKiURFjzh'"
+method return time=1791514339.315847 sender=org.freedesktop.DBus -> destination=:1.2 serial=16 reply_serial=117
+method call time=1791514339.315873 sender=:1.2 -> destination=org.freedesktop.DBus serial=118 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+   string "org.freedesktop.portal.Desktop"
+method return time=1791514339.315884 sender=org.freedesktop.DBus -> destination=:1.2 serial=17 reply_serial=118
+   string ":1.1"
+method call time=1791514339.315934 sender=:1.2 -> destination=org.freedesktop.DBus serial=119 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+   string "type='signal',sender='org.freedesktop.portal.Desktop',interface='org.freedesktop.portal.Request',member='Response',path='/org/freedesktop/portal/desktop/request/1_2/ashpd_FAfzciM40H'"
+method return time=1791514339.315946 sender=org.freedesktop.DBus -> destination=:1.2 serial=18 reply_serial=119
+method call time=1791514339.315977 sender=:1.2 -> destination=org.freedesktop.portal.Desktop serial=120 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.GlobalShortcuts; member=CreateSession
+   array [
+      dict entry(
+         string "handle_token"
+         variant             string "ashpd_FAfzciM40H"
+      )
+      dict entry(
+         string "session_handle_token"
+         variant             string "ashpd_rCKiURFjzh"
+      )
+   ]
+method return time=1791514339.316110 sender=:1.1 -> destination=:1.2 serial=121 reply_serial=120
+   object path "/org/freedesktop/portal/desktop/request/1_2/ashpd_FAfzciM40H"
+signal time=1791514339.337404 sender=:1.1 -> destination=:1.2 serial=122 path=/org/freedesktop/portal/desktop/request/1_2/ashpd_FAfzciM40H; interface=org.freedesktop.portal.Request; member=Response
+   uint32 0
+   array [
+      dict entry(
+         string "session_handle"
+         variant             string "/org/freedesktop/portal/desktop/session/1_2/ashpd_rCKiURFjzh"
+      )
+   ]
+method call time=1791514339.337646 sender=:1.2 -> destination=org.freedesktop.DBus serial=123 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=RemoveMatch
+   string "type='signal',sender='org.freedesktop.portal.Desktop',interface='org.freedesktop.portal.Request',member='Response',path='/org/freedesktop/portal/desktop/request/1_2/ashpd_FAfzciM40H'"
+method return time=1791514339.337665 sender=org.freedesktop.DBus -> destination=:1.2 serial=19 reply_serial=123
+method call time=1791514339.337785 sender=:1.2 -> destination=org.freedesktop.DBus serial=124 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+   string "org.freedesktop.portal.Desktop"
+method return time=1791514339.337803 sender=org.freedesktop.DBus -> destination=:1.2 serial=20 reply_serial=124
+   string ":1.1"
+method call time=1791514339.337916 sender=:1.2 -> destination=org.freedesktop.DBus serial=125 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+   string "type='signal',sender='org.freedesktop.portal.Desktop',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged',path='/org/freedesktop/portal/desktop/request/1_2/ashpd_lpgsxiZipB'"
+method return time=1791514339.337935 sender=org.freedesktop.DBus -> destination=:1.2 serial=21 reply_serial=125
+method call time=1791514339.337957 sender=:1.2 -> destination=org.freedesktop.portal.Desktop serial=126 path=/org/freedesktop/portal/desktop/request/1_2/ashpd_lpgsxiZipB; interface=org.freedesktop.DBus.Properties; member=GetAll
+   string "org.freedesktop.portal.Request"
+error time=1791514339.338069 sender=:1.1 -> destination=:1.2 error_name=org.freedesktop.DBus.Error.UnknownObject reply_serial=126
+   string "Unknown object '/org/freedesktop/portal/desktop/request/1_2/ashpd_lpgsxiZipB'"
+method call time=1791514339.338216 sender=:1.2 -> destination=org.freedesktop.DBus serial=128 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=RemoveMatch
+   string "type='signal',sender='org.freedesktop.portal.Desktop',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged',path='/org/freedesktop/portal/desktop/request/1_2/ashpd_lpgsxiZipB'"
+method return time=1791514339.338242 sender=org.freedesktop.DBus -> destination=:1.2 serial=22 reply_serial=128
+method call time=1791514339.338371 sender=:1.2 -> destination=org.freedesktop.DBus serial=129 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+   string "org.freedesktop.portal.Desktop"
+method return time=1791514339.338390 sender=org.freedesktop.DBus -> destination=:1.2 serial=23 reply_serial=129
+   string ":1.1"
+method call time=1791514339.338463 sender=:1.2 -> destination=org.freedesktop.DBus serial=130 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+   string "type='signal',sender='org.freedesktop.portal.Desktop',interface='org.freedesktop.portal.Request',member='Response',path='/org/freedesktop/portal/desktop/request/1_2/ashpd_lpgsxiZipB'"
+method return time=1791514339.338480 sender=org.freedesktop.DBus -> destination=:1.2 serial=24 reply_serial=130
+method call time=1791514339.338579 sender=:1.2 -> destination=org.freedesktop.portal.Desktop serial=131 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.GlobalShortcuts; member=BindShortcuts
+   object path "/org/freedesktop/portal/desktop/session/1_2/ashpd_rCKiURFjzh"
+   array [
+      struct {
+         string "toggle-arrange"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Enter or leave Arrange"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+y"
+            )
+         ]
+      }
+      struct {
+         string "reread"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Read the text again"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+SHIFT+r"
+            )
+         ]
+      }
+   ]
+   string ""
+   array [
+      dict entry(
+         string "handle_token"
+         variant             string "ashpd_lpgsxiZipB"
+      )
+   ]
+method return time=1791514339.338783 sender=:1.1 -> destination=:1.2 serial=132 reply_serial=131
+   object path "/org/freedesktop/portal/desktop/request/1_2/ashpd_lpgsxiZipB"
+signal time=1791514339.359117 sender=:1.1 -> destination=:1.2 serial=133 path=/org/freedesktop/portal/desktop/request/1_2/ashpd_lpgsxiZipB; interface=org.freedesktop.portal.Request; member=Response
+   uint32 0
+   array [
+      dict entry(
+         string "shortcuts"
+         variant             array [
+               struct {
+                  string "toggle-arrange"
+                  array [
+                     dict entry(
+                        string "description"
+                        variant                            string "Enter or leave Arrange"
+                     )
+                     dict entry(
+                        string "trigger_description"
+                        variant                            string "Ctrl+Alt+Y"
+                     )
+                  ]
+               }
+               struct {
+                  string "reread"
+                  array [
+                     dict entry(
+                        string "description"
+                        variant                            string "Read the text again"
+                     )
+                     dict entry(
+                        string "trigger_description"
+                        variant                            string "Ctrl+Alt+Shift+R"
+                     )
+                  ]
+               }
+            ]
+      )
+   ]
+method call time=1791514339.359423 sender=:1.2 -> destination=org.freedesktop.DBus serial=134 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=RemoveMatch
+   string "type='signal',sender='org.freedesktop.portal.Desktop',interface='org.freedesktop.portal.Request',member='Response',path='/org/freedesktop/portal/desktop/request/1_2/ashpd_lpgsxiZipB'"
+method return time=1791514339.359444 sender=org.freedesktop.DBus -> destination=:1.2 serial=25 reply_serial=134
+signal time=1791514339.359696 sender=:1.1 -> destination=(null destination) serial=135 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.GlobalShortcuts; member=Activated
+   object path "/org/freedesktop/portal/desktop/session/1_2/ashpd_rCKiURFjzh"
+   string "reread"
+   uint64 123456
+   array [
+   ]
+method call time=1791514339.360122 sender=:1.2 -> destination=org.freedesktop.portal.Desktop serial=136 path=/org/freedesktop/portal/desktop/session/1_2/ashpd_rCKiURFjzh; interface=org.freedesktop.portal.Session; member=Close
+method return time=1791514339.360274 sender=:1.1 -> destination=:1.2 serial=137 reply_serial=136
+method call time=1791514339.360493 sender=:1.2 -> destination=org.freedesktop.DBus serial=138 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+   string "org.freedesktop.portal.Desktop"
+method return time=1791514339.360498 sender=org.freedesktop.DBus -> destination=:1.2 serial=26 reply_serial=138
+   string ":1.1"
+method call time=1791514339.360532 sender=:1.2 -> destination=org.freedesktop.DBus serial=139 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+   string "org.freedesktop.portal.Desktop"
+method return time=1791514339.360537 sender=org.freedesktop.DBus -> destination=:1.2 serial=27 reply_serial=139
+   string ":1.1"
+method call time=1791514339.360579 sender=:1.2 -> destination=org.freedesktop.DBus serial=140 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+   string "type='signal',sender='org.freedesktop.portal.Desktop',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged',path='/org/freedesktop/portal/desktop/request/1_2/ashpd_P64I0ykugc'"
+method return time=1791514339.360584 sender=org.freedesktop.DBus -> destination=:1.2 serial=28 reply_serial=140
+method call time=1791514339.360616 sender=:1.2 -> destination=org.freedesktop.portal.Desktop serial=141 path=/org/freedesktop/portal/desktop/request/1_2/ashpd_P64I0ykugc; interface=org.freedesktop.DBus.Properties; member=GetAll
+   string "org.freedesktop.portal.Request"
+method call time=1791514339.360658 sender=:1.2 -> destination=org.freedesktop.DBus serial=142 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+   string "type='signal',sender='org.freedesktop.portal.Desktop',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged',path='/org/freedesktop/portal/desktop/session/1_2/ashpd_pG6p6cKsU7'"
+method return time=1791514339.360663 sender=org.freedesktop.DBus -> destination=:1.2 serial=29 reply_serial=142
+error time=1791514339.360678 sender=:1.1 -> destination=:1.2 error_name=org.freedesktop.DBus.Error.UnknownObject reply_serial=141
+   string "Unknown object '/org/freedesktop/portal/desktop/request/1_2/ashpd_P64I0ykugc'"
+method call time=1791514339.360795 sender=:1.2 -> destination=org.freedesktop.portal.Desktop serial=144 path=/org/freedesktop/portal/desktop/session/1_2/ashpd_pG6p6cKsU7; interface=org.freedesktop.DBus.Properties; member=GetAll
+   string "org.freedesktop.portal.Session"
+error time=1791514339.360822 sender=:1.1 -> destination=:1.2 error_name=org.freedesktop.DBus.Error.UnknownObject reply_serial=144
+   string "Unknown object '/org/freedesktop/portal/desktop/session/1_2/ashpd_pG6p6cKsU7'"
+method call time=1791514339.360882 sender=:1.2 -> destination=org.freedesktop.DBus serial=146 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=RemoveMatch
+   string "type='signal',sender='org.freedesktop.portal.Desktop',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged',path='/org/freedesktop/portal/desktop/request/1_2/ashpd_P64I0ykugc'"
+method return time=1791514339.360886 sender=org.freedesktop.DBus -> destination=:1.2 serial=30 reply_serial=146
+method call time=1791514339.361049 sender=:1.2 -> destination=org.freedesktop.DBus serial=147 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=RemoveMatch
+   string "type='signal',sender='org.freedesktop.portal.Desktop',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged',path='/org/freedesktop/portal/desktop/session/1_2/ashpd_pG6p6cKsU7'"
+method return time=1791514339.361065 sender=org.freedesktop.DBus -> destination=:1.2 serial=31 reply_serial=147
+method call time=1791514339.361222 sender=:1.2 -> destination=org.freedesktop.DBus serial=148 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+   string "org.freedesktop.portal.Desktop"
+method return time=1791514339.361231 sender=org.freedesktop.DBus -> destination=:1.2 serial=32 reply_serial=148
+   string ":1.1"
+method call time=1791514339.361477 sender=:1.2 -> destination=org.freedesktop.DBus serial=149 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+   string "type='signal',sender='org.freedesktop.portal.Desktop',interface='org.freedesktop.portal.Request',member='Response',path='/org/freedesktop/portal/desktop/request/1_2/ashpd_P64I0ykugc'"
+method return time=1791514339.361481 sender=org.freedesktop.DBus -> destination=:1.2 serial=33 reply_serial=149
+method call time=1791514339.361571 sender=:1.2 -> destination=org.freedesktop.portal.Desktop serial=150 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.GlobalShortcuts; member=CreateSession
+   array [
+      dict entry(
+         string "handle_token"
+         variant             string "ashpd_P64I0ykugc"
+      )
+      dict entry(
+         string "session_handle_token"
+         variant             string "ashpd_pG6p6cKsU7"
+      )
+   ]
+method return time=1791514339.361703 sender=:1.1 -> destination=:1.2 serial=151 reply_serial=150
+   object path "/org/freedesktop/portal/desktop/request/1_2/ashpd_P64I0ykugc"
+signal time=1791514339.382992 sender=:1.1 -> destination=:1.2 serial=152 path=/org/freedesktop/portal/desktop/request/1_2/ashpd_P64I0ykugc; interface=org.freedesktop.portal.Request; member=Response
+   uint32 0
+   array [
+      dict entry(
+         string "session_handle"
+         variant             string "/org/freedesktop/portal/desktop/session/1_2/ashpd_pG6p6cKsU7"
+      )
+   ]
+method call time=1791514339.383239 sender=:1.2 -> destination=org.freedesktop.DBus serial=153 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=RemoveMatch
+   string "type='signal',sender='org.freedesktop.portal.Desktop',interface='org.freedesktop.portal.Request',member='Response',path='/org/freedesktop/portal/desktop/request/1_2/ashpd_P64I0ykugc'"
+method return time=1791514339.383262 sender=org.freedesktop.DBus -> destination=:1.2 serial=34 reply_serial=153
+method call time=1791514339.383285 sender=:1.2 -> destination=org.freedesktop.DBus serial=154 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+   string "org.freedesktop.portal.Desktop"
+method return time=1791514339.383297 sender=org.freedesktop.DBus -> destination=:1.2 serial=35 reply_serial=154
+   string ":1.1"
+method call time=1791514339.383342 sender=:1.2 -> destination=org.freedesktop.DBus serial=155 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+   string "type='signal',sender='org.freedesktop.portal.Desktop',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged',path='/org/freedesktop/portal/desktop/request/1_2/ashpd_7Rrtus29iL'"
+method return time=1791514339.383353 sender=org.freedesktop.DBus -> destination=:1.2 serial=36 reply_serial=155
+method call time=1791514339.383372 sender=:1.2 -> destination=org.freedesktop.portal.Desktop serial=156 path=/org/freedesktop/portal/desktop/request/1_2/ashpd_7Rrtus29iL; interface=org.freedesktop.DBus.Properties; member=GetAll
+   string "org.freedesktop.portal.Request"
+error time=1791514339.383412 sender=:1.1 -> destination=:1.2 error_name=org.freedesktop.DBus.Error.UnknownObject reply_serial=156
+   string "Unknown object '/org/freedesktop/portal/desktop/request/1_2/ashpd_7Rrtus29iL'"
+method call time=1791514339.383459 sender=:1.2 -> destination=org.freedesktop.DBus serial=158 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=RemoveMatch
+   string "type='signal',sender='org.freedesktop.portal.Desktop',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged',path='/org/freedesktop/portal/desktop/request/1_2/ashpd_7Rrtus29iL'"
+method return time=1791514339.383484 sender=org.freedesktop.DBus -> destination=:1.2 serial=37 reply_serial=158
+method call time=1791514339.383531 sender=:1.2 -> destination=org.freedesktop.DBus serial=159 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+   string "org.freedesktop.portal.Desktop"
+method return time=1791514339.383545 sender=org.freedesktop.DBus -> destination=:1.2 serial=38 reply_serial=159
+   string ":1.1"
+method call time=1791514339.383576 sender=:1.2 -> destination=org.freedesktop.DBus serial=160 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+   string "type='signal',sender='org.freedesktop.portal.Desktop',interface='org.freedesktop.portal.Request',member='Response',path='/org/freedesktop/portal/desktop/request/1_2/ashpd_7Rrtus29iL'"
+method return time=1791514339.383581 sender=org.freedesktop.DBus -> destination=:1.2 serial=39 reply_serial=160
+method call time=1791514339.383640 sender=:1.2 -> destination=org.freedesktop.portal.Desktop serial=161 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.GlobalShortcuts; member=BindShortcuts
+   object path "/org/freedesktop/portal/desktop/session/1_2/ashpd_pG6p6cKsU7"
+   array [
+      struct {
+         string "toggle-arrange"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Enter or leave Arrange"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+y"
+            )
+         ]
+      }
+   ]
+   string ""
+   array [
+      dict entry(
+         string "handle_token"
+         variant             string "ashpd_7Rrtus29iL"
+      )
+   ]
+method return time=1791514339.383748 sender=:1.1 -> destination=:1.2 serial=162 reply_serial=161
+   object path "/org/freedesktop/portal/desktop/request/1_2/ashpd_7Rrtus29iL"
+signal time=1791514339.405076 sender=:1.1 -> destination=:1.2 serial=163 path=/org/freedesktop/portal/desktop/request/1_2/ashpd_7Rrtus29iL; interface=org.freedesktop.portal.Request; member=Response
+   uint32 0
+   array [
+      dict entry(
+         string "shortcuts"
+         variant             array [
+               struct {
+                  string "toggle-arrange"
+                  array [
+                     dict entry(
+                        string "description"
+                        variant                            string "Enter or leave Arrange"
+                     )
+                     dict entry(
+                        string "trigger_description"
+                        variant                            string "Ctrl+Alt+Y"
+                     )
+                  ]
+               }
+            ]
+      )
+   ]
+method call time=1791514339.405500 sender=:1.2 -> destination=org.freedesktop.DBus serial=164 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=RemoveMatch
+   string "type='signal',sender='org.freedesktop.portal.Desktop',interface='org.freedesktop.portal.Request',member='Response',path='/org/freedesktop/portal/desktop/request/1_2/ashpd_7Rrtus29iL'"
+method return time=1791514339.405524 sender=org.freedesktop.DBus -> destination=:1.2 serial=40 reply_serial=164
+method call time=1791514339.405540 sender=:1.2 -> destination=org.freedesktop.portal.Desktop serial=165 path=/org/freedesktop/portal/desktop/session/1_2/ashpd_pG6p6cKsU7; interface=org.freedesktop.portal.Session; member=Close
+method return time=1791514339.405655 sender=:1.1 -> destination=:1.2 serial=166 reply_serial=165
+signal time=1791514339.405874 sender=org.freedesktop.DBus -> destination=:1.2 serial=41 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+   string ":1.2"
+signal time=1791514339.405897 sender=org.freedesktop.DBus -> destination=(null destination) serial=8 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameOwnerChanged
+   string ":1.2"
+   string ":1.2"
+   string ""
+signal time=1791514339.406470 sender=org.freedesktop.DBus -> destination=:1.1 serial=7 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+   string "org.freedesktop.portal.Desktop"
+signal time=1791514339.406491 sender=org.freedesktop.DBus -> destination=(null destination) serial=9 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameOwnerChanged
+   string "org.freedesktop.portal.Desktop"
+   string ":1.1"
+   string ""
+signal time=1791514339.406513 sender=org.freedesktop.DBus -> destination=:1.1 serial=8 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+   string ":1.1"
+signal time=1791514339.406526 sender=org.freedesktop.DBus -> destination=(null destination) serial=10 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameOwnerChanged
+   string ":1.1"
+   string ":1.1"
+   string ""

@@ -1,0 +1,3 @@
+# 2026-10-18T14:37:56-04:00 load: 29.50 48.30 45.60 model: tencent/hy-mt2-7b extra: {"provider":{"order":["Tencent"],"allow_fallbacks":false}} scenes: s01 limit: 10 prompt: S3 built-in
+10 lines, 0 errors; TTFT p50 868.5 ms, p95 975.3 ms (min 756.0, max 1000.8)
+# end 2026-10-18T14:38:08-04:00 load: 30.38 47.86 45.49

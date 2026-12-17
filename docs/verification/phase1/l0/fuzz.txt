@@ -1,0 +1,8 @@
+# cargo fuzz, 90s per target, ASan on, 2026-10-09T00:02:24-04:00, rustc 1.101.0-nightly (1d81eb4ad 2026-10-07), load 5.74 6.71 7.93
+control_command: exit 0, 10641436 runs, cov: 2766, new crashes: none
+hooked_filters: exit 0, 5465377 runs, cov: 203, new crashes: none
+models_manifest: exit 0, 1098539 runs, cov: 3618, new crashes: none
+placement: exit 0, 18574250 runs, cov: 441, new crashes: none
+settings_toml: exit 0, 2314654 runs, cov: 5100, new crashes: none
+sse_chunking: exit 0, 2588152 runs, cov: 281, new crashes: none
+stream_cleaner: exit 0, 4561096 runs, cov: 1011, new crashes: none

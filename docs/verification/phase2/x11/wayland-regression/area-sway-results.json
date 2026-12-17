@@ -1,0 +1,226 @@
+{
+  "compositor": "sway",
+  "outputs": 1,
+  "checks": [
+    {
+      "check": "picker_opens_on_every_output",
+      "pass": true
+    },
+    {
+      "check": "status_says_picking",
+      "pass": true
+    },
+    {
+      "check": "keys_reach_game_while_picking",
+      "pass": true
+    },
+    {
+      "check": "picker_gets_no_keys",
+      "pass": true
+    },
+    {
+      "check": "click_selects_detected_box",
+      "pass": true
+    },
+    {
+      "check": "drag_selects_rectangle",
+      "pass": true
+    },
+    {
+      "check": "corner_handle_resizes_selection",
+      "pass": true
+    },
+    {
+      "check": "translate_here_shows_in_place",
+      "pass": true
+    },
+    {
+      "check": "picker_closed",
+      "pass": true
+    },
+    {
+      "check": "area_is_the_selection",
+      "pass": true
+    },
+    {
+      "check": "keys_reach_game_after_picking",
+      "pass": true
+    },
+    {
+      "check": "two_blocks_drawn",
+      "pass": true
+    },
+    {
+      "check": "blocks_keep_original_rects",
+      "pass": true
+    },
+    {
+      "check": "translations_fit_their_boxes",
+      "pass": true
+    },
+    {
+      "check": "block_pixels_replaced",
+      "pass": true
+    },
+    {
+      "check": "pixels_outside_blocks_unchanged",
+      "pass": true
+    },
+    {
+      "check": "frame_blur_under_each_block",
+      "pass": true
+    },
+    {
+      "check": "in_place_click_reaches_game",
+      "pass": true
+    },
+    {
+      "check": "in_place_click_not_seen_by_overlay",
+      "pass": true
+    },
+    {
+      "check": "keys_reach_game_in_place",
+      "pass": true
+    },
+    {
+      "check": "grip_enters_arrange_in_place",
+      "pass": true
+    },
+    {
+      "check": "select_again_reopens_picker",
+      "pass": true
+    },
+    {
+      "check": "right_click_cancels_picker",
+      "pass": true
+    },
+    {
+      "check": "cancel_keeps_area",
+      "pass": true
+    },
+    {
+      "check": "picker_reports_its_hint",
+      "pass": true
+    },
+    {
+      "check": "hint_stays_while_the_pointer_comes",
+      "pass": true
+    },
+    {
+      "check": "hint_cancel_closes_the_picker",
+      "pass": true
+    },
+    {
+      "check": "copy_display",
+      "pass": true
+    },
+    {
+      "check": "copy_keeps_area_aspect",
+      "pass": true
+    },
+    {
+      "check": "copy_never_covers_area",
+      "pass": true
+    },
+    {
+      "check": "copy_has_area_picture",
+      "pass": true
+    },
+    {
+      "check": "copy_draws_both_blocks",
+      "pass": true
+    },
+    {
+      "check": "copy_blocks_inside_panel",
+      "pass": true
+    },
+    {
+      "check": "copy_opens_inside_the_monitor",
+      "pass": true
+    },
+    {
+      "check": "grip_enters_arrange_on_copy",
+      "pass": true
+    },
+    {
+      "check": "copy_drag_moves_panel",
+      "pass": true
+    },
+    {
+      "check": "subtitle_display",
+      "pass": true
+    },
+    {
+      "check": "external_mode_reported",
+      "pass": true
+    },
+    {
+      "check": "external_in_place_is_the_mirror",
+      "pass": true
+    },
+    {
+      "check": "mirror_fits_its_monitor",
+      "pass": true
+    },
+    {
+      "check": "mirror_blocks_inside_the_mirror",
+      "pass": true
+    },
+    {
+      "check": "game_rect_ignored_for_an_external_source",
+      "pass": true
+    },
+    {
+      "check": "phone_view_runs_on_this_pc_only",
+      "pass": true
+    },
+    {
+      "check": "phone_page_needs_the_token",
+      "pass": true
+    },
+    {
+      "check": "phone_page_opens_with_the_token",
+      "pass": true
+    },
+    {
+      "check": "phone_shows_the_mirror_translations",
+      "pass": true
+    },
+    {
+      "check": "mirror_picker_opens",
+      "pass": true
+    },
+    {
+      "check": "mirror_pick_sets_the_frame_area",
+      "pass": true
+    },
+    {
+      "check": "mirror_pick_keeps_external_and_the_mirror",
+      "pass": true
+    },
+    {
+      "check": "mirror_picker_reopens",
+      "pass": true
+    },
+    {
+      "check": "escape_cancels_the_mirror_picker",
+      "pass": true
+    },
+    {
+      "check": "escape_is_logged",
+      "pass": true
+    },
+    {
+      "check": "keys_return_to_the_game_after_escape",
+      "pass": true
+    },
+    {
+      "check": "external_off_returns_to_the_subtitle_bar",
+      "pass": true
+    },
+    {
+      "check": "phone_view_off_stops_serving",
+      "pass": true
+    }
+  ]
+}

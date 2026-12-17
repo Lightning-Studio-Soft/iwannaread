@@ -1,0 +1,1 @@
+{"chain_errors":[],"extra":{"compositor":"hyprland","order":["fullscreen","xwayland","hyprctl","image-search"]},"found":false,"geometry":null,"provider":"auto","query":{"app_id":null,"frame_size":null,"handle":null,"pid":null,"title":null},"query_ms":{"max":0.09,"n":1,"p50":0.09},"setup_ms":1.026,"x":null,"y":null}

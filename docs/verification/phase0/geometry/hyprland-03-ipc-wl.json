@@ -1,0 +1,61 @@
+{
+  "tag": "hyprland-03-ipc-wl",
+  "compositor": "hyprland",
+  "source": "ipc-wl",
+  "note": "",
+  "geometry": {
+    "source": "hyprctl clients -j: at",
+    "query_ms": 11,
+    "address": "0x55555680a0d0",
+    "class": "iwr-game",
+    "title": "iwr-game",
+    "xwayland": false,
+    "floating": true,
+    "fullscreen": 0,
+    "at": [
+      240,
+      150
+    ],
+    "size": [
+      800,
+      500
+    ],
+    "x": 240,
+    "y": 150,
+    "w": 800,
+    "h": 500
+  },
+  "probe_rect": [
+    280,
+    490,
+    720,
+    120
+  ],
+  "check": {
+    "image": "/home/user/dev/iwannaread/.cache/s5-hyprland/s5-ipc-wl/hyprland-03-ipc-wl.png",
+    "rect": [
+      280,
+      490,
+      720,
+      120
+    ],
+    "ring_pixels": 3344,
+    "ring_magenta": 3344,
+    "yellow_pixels": 0,
+    "first_yellow": null,
+    "inside": [
+      26,
+      42,
+      108
+    ],
+    "inside_is_navy": true,
+    "outside": [
+      34,
+      110,
+      84
+    ],
+    "outside_ok": true,
+    "pass": true
+  },
+  "pass": true
+}

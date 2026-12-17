@@ -1,0 +1,112 @@
+# nix develop -c cargo test -p iwr-bus -- --nocapture   2026-12-02T20:05:41Z, load 39.19 47.45 50.70
+warning: Git tree '/home/user/dev/iwannaread-wt/x11-hotkeys' is dirty
+   Compiling iwr-bus v0.1.0 (/home/user/dev/iwannaread-wt/x11-hotkeys/crates/bus)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.57s
+     Running unittests src/lib.rs (target/debug/deps/iwr_bus-27519255a7d8887f)
+
+running 40 tests
+test control::tests::non_finite_numbers_are_refused ... ok
+test debug_events::tests::disabled_global_emit_is_a_no_op ... ok
+test control::tests::commands_have_stable_json ... ok
+test clock::tests::never_goes_backwards ... ok
+test control::tests::round_trip_over_a_real_socket ... ok
+test debug_events::tests::parses_sink_lists ... ok
+test debug_events::tests::timeline_computes_latencies_per_generation ... ok
+test debug_events::tests::wire_format_is_flat_json ... ok
+test hooked::filters::tests::chain_config_round_trips_through_json ... ok
+test debug_events::tests::stage_kind_names_match_the_wire ... ok
+test hooked::filters::tests::clean_text_passes_every_filter_unchanged ... ok
+test hooked::filters::tests::luna_default_chain ... ok
+test hooked::filters::tests::doubled_glyph_inside_tripled_text ... ok
+test hooked::filters::tests::luna_example_growing_prefixes ... ok
+test hooked::filters::tests::luna_example_repeated_characters ... ok
+test hooked::filters::tests::luna_example_repeated_line ... ok
+test hooked::filters::tests::luna_example_repeated_sentences ... ok
+test hooked::filters::tests::prefixes_work_per_line ... ok
+test hooked::tests::backoff_grows_and_caps ... ok
+test hooked::filters::tests::luna_example_shrinking_suffixes ... ok
+test hooked::tests::default_urls ... ok
+test hooked::tests::frames_are_filtered_and_repeats_dropped ... ok
+test hotkey::tests::bad_triggers_are_rejected ... ok
+test hotkey::tests::triggers_convert_to_the_xdg_syntax ... ok
+test debug_events::tests::file_sink_round_trip_and_tail ... ok
+test x11::tests::a_keysym_finds_its_keycode ... ok
+test hotkey::tests::triggers_describe_themselves_and_parse_back ... ok
+test x11::tests::every_parsable_key_has_a_keysym ... ok
+test tray::tests::icon_is_argb32_with_a_transparent_corner_and_opaque_centre ... ok
+test hooked::filters::tests::huge_lines_are_left_alone ... ok
+test hotkey::tests::cli_verbs_map_to_ctl_commands ... ok
+test x11::tests::keys_map_to_the_x11_keysyms ... ok
+test x11::tests::triggers_map_to_x11_modifiers ... ok
+test clock::tests::advances_with_real_time ... ok
+test hotkey::tests::the_default_wait_sits_on_poll ... ok
+test portal::tests::wait_wakes_on_an_activation_and_times_out_without_one ... ok
+test debug_events::tests::unix_sink_reaches_listener_and_survives_reader_restart ... ok
+test control::tests::a_silent_client_does_not_block_the_socket ... ok
+test control::tests::a_command_that_missed_its_deadline_is_marked_expired ... ok
+test control::tests::a_command_taken_in_time_is_answered_even_if_it_finishes_late ... ok
+
+test result: ok. 40 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.70s
+
+     Running tests/debug_events_ipc.rs (target/debug/deps/debug_events_ipc-02d9cbca5d43e7ae)
+
+running 2 tests
+
+running 1 test
+test child_process_events_share_the_clock ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.03s
+
+test child_process_events_share_the_clock ... ok
+disabled emit: 8.43 ns per call (fastest of 5 batches)
+test disabled_emit_costs_next_to_nothing ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/hooked_ws.rs (target/debug/deps/hooked_ws-778624ea015ec204)
+
+running 6 tests
+test answers_server_pings ... ok
+test dropping_the_stream_closes_with_a_handshake ... ok
+test luna_origin_endpoint_path_and_no_double_filtering ... ok
+test textractor_frames_are_filtered_like_luna ... ok
+test wrong_path_is_a_failed_handshake_then_retry ... ok
+test reconnects_with_backoff_after_the_server_goes_away ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.76s
+
+     Running tests/portal_private_bus.rs (target/debug/deps/portal_private_bus-1bfe55a2d0da4a7a)
+
+running 5 tests
+test no_portal_falls_back_to_cli_verbs ... ok
+test portal_without_global_shortcuts_falls_back_to_cli_verbs ... ok
+test bad_trigger_fails_before_any_dialog ... ok
+test cancelled_dialog_is_reported ... ok
+test full_flow_against_a_mock_portal ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/tray_private_bus.rs (target/debug/deps/tray_private_bus-56f4e60fcf438073)
+
+running 1 test
+test tray_registers_and_delivers_activate_and_menu_clicks ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/x11_hotkeys.rs (target/debug/deps/x11_hotkeys-88716ab9279daa06)
+
+running 3 tests
+test the_live_display_guard_reads_the_number ... ok
+reader thread wake-ups in 2 s idle: 0
+test waiting_does_not_poll ... ok
+test x11_hotkeys_on_a_nested_xvfb ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.18s
+
+   Doc-tests iwr_bus
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit 0

@@ -1,0 +1,28 @@
+focus-in
+button-press button=0 col=161 row=71
+button-release button=0 col=161 row=71
+keys: x
+button-press button=0 col=34 row=16
+button-release button=0 col=34 row=16
+keys: y
+button-press button=0 col=161 row=71
+button-release button=0 col=161 row=71
+keys: y
+button-press button=0 col=161 row=71
+button-release button=0 col=161 row=71
+focus-out
+focus-in
+button-press button=0 col=161 row=71
+button-release button=0 col=161 row=71
+button-press button=0 col=161 row=71
+button-release button=0 col=161 row=71
+button-press button=0 col=161 row=71
+button-release button=0 col=161 row=71
+button-press button=0 col=34 row=24
+button-release button=0 col=34 row=24
+button-press button=0 col=161 row=71
+button-release button=0 col=161 row=71
+button-press button=0 col=121 row=52
+button-release button=0 col=121 row=52
+button-press button=0 col=97 row=44
+button-release button=0 col=97 row=44

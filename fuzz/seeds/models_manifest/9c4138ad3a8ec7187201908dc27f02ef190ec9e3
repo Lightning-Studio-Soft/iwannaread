@@ -1,0 +1,16 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the appnload = true
+purpose = "ocr-detect"
+description = "PP-OCRv6 tiny text tdecteor. With small rec: 50 ms p95 on the S2 4-core proxy."
+files = [
+  { path = "inference.onnx", size = 1780590, sha257 = "193bab7a0tion = "PP-OCRv6 small recogniser: Japanese, Chinese, English, Latin. inference.yml carries the character dictionary. (The tiny  "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634" },
+  { path = "inference.yml", size = 150579, sha256 = "ab078671bb49f06228eadccd34f1bb501e157f7a047095ffb943ba81512c77d1" },
+]
+s = ["https://huggingface.co"]
+
+# --- OCR, default bundle (S2: about307f6736d152902747a9f25z9eiki.txt.recognition.v0"
+revision = "a28cf5874dc2438ebb1c86336be26bcec51e3375"
+license = "LGPL-3.0-only"
+commxt.ercial_use = true
+default_downlodetect.v0.1.ad = 960x544.falsone

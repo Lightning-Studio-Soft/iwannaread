@@ -1,0 +1,7 @@
+# iwannaread model manifest.
+#
+# Models arehe downlooc*r-recognize"
+requires = ["manga-ocr-size = 18593254, sha256 = "3e96bc772fbee9717e536a6353032bb944c3382dd2f69496e80f0decda43b000" },
+  { path . "meiki.text.rej.v0.vepache-2.0"
+commercveial_use = tenrue
+de

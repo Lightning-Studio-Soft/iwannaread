@@ -1,0 +1,1152 @@
+signal time=1791514420.136583 sender=org.freedesktop.DBus -> destination=:1.32 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+   string ":1.32"
+signal time=1791514420.136600 sender=org.freedesktop.DBus -> destination=:1.32 serial=4 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+   string ":1.32"
+method call time=1791514420.642402 sender=:1.33 -> destination=org.freedesktop.portal.Desktop serial=7 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.host.portal.Registry; member=Register
+   string "io.github.iwannaread.HotkeyTest"
+   array [
+   ]
+method call time=1791514420.770206 sender=:1.39 -> destination=org.freedesktop.portal.Desktop serial=7 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.host.portal.Registry; member=Register
+   string "io.github.iwannaread.HotkeyTest"
+   array [
+   ]
+method call time=1791514420.771245 sender=:1.39 -> destination=org.freedesktop.portal.Desktop serial=24 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.GlobalShortcuts; member=CreateSession
+   array [
+      dict entry(
+         string "handle_token"
+         variant             string "ashpd_UTahMt4qsJ"
+      )
+      dict entry(
+         string "session_handle_token"
+         variant             string "ashpd_8t2fJByWmG"
+      )
+   ]
+method call time=1791514420.771805 sender=:1.29 -> destination=:1.26 serial=138 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.impl.portal.GlobalShortcuts; member=CreateSession
+   object path "/org/freedesktop/portal/desktop/request/1_39/ashpd_UTahMt4qsJ"
+   object path "/org/freedesktop/portal/desktop/session/1_39/ashpd_8t2fJByWmG"
+   string "io.github.iwannaread.HotkeyTest"
+   array [
+      dict entry(
+         string "handle_token"
+         variant             string "ashpd_UTahMt4qsJ"
+      )
+      dict entry(
+         string "session_handle_token"
+         variant             string "ashpd_8t2fJByWmG"
+      )
+   ]
+signal time=1791514420.772190 sender=:1.29 -> destination=:1.39 serial=140 path=/org/freedesktop/portal/desktop/request/1_39/ashpd_UTahMt4qsJ; interface=org.freedesktop.portal.Request; member=Response
+   uint32 0
+   array [
+      dict entry(
+         string "session_handle"
+         variant             string "/org/freedesktop/portal/desktop/session/1_39/ashpd_8t2fJByWmG"
+      )
+   ]
+method call time=1791514420.772617 sender=:1.39 -> destination=org.freedesktop.portal.Desktop serial=32 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.GlobalShortcuts; member=BindShortcuts
+   object path "/org/freedesktop/portal/desktop/session/1_39/ashpd_8t2fJByWmG"
+   array [
+      struct {
+         string "toggle-arrange"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Enter or leave Arrange"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+y"
+            )
+         ]
+      }
+      struct {
+         string "reread"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Read the text again"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+SHIFT+r"
+            )
+         ]
+      }
+      struct {
+         string "next-line"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Skip to the next line"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+SHIFT+k"
+            )
+         ]
+      }
+   ]
+   string ""
+   array [
+      dict entry(
+         string "handle_token"
+         variant             string "ashpd_8YLEFGCWZc"
+      )
+   ]
+method call time=1791514420.772836 sender=:1.29 -> destination=:1.26 serial=146 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.impl.portal.GlobalShortcuts; member=BindShortcuts
+   object path "/org/freedesktop/portal/desktop/request/1_39/ashpd_8YLEFGCWZc"
+   object path "/org/freedesktop/portal/desktop/session/1_39/ashpd_8t2fJByWmG"
+   array [
+      struct {
+         string "toggle-arrange"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Enter or leave Arrange"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+y"
+            )
+         ]
+      }
+      struct {
+         string "reread"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Read the text again"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+SHIFT+r"
+            )
+         ]
+      }
+      struct {
+         string "next-line"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Skip to the next line"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+SHIFT+k"
+            )
+         ]
+      }
+   ]
+   string ""
+   array [
+      dict entry(
+         string "handle_token"
+         variant             string "ashpd_8YLEFGCWZc"
+      )
+   ]
+method call time=1791514420.773048 sender=:1.26 -> destination=:1.37 serial=105 path=/org/gnome/Settings/GlobalShortcutsProvider; interface=org.gnome.Settings.GlobalShortcutsProvider; member=BindShortcuts
+   string "io.github.iwannaread.HotkeyTest"
+   string ""
+   array [
+      struct {
+         string "toggle-arrange"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Enter or leave Arrange"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "<ctrl><alt>y"
+            )
+         ]
+      }
+      struct {
+         string "reread"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Read the text again"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "<ctrl><alt><shift>r"
+            )
+         ]
+      }
+      struct {
+         string "next-line"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Skip to the next line"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "<ctrl><alt><shift>k"
+            )
+         ]
+      }
+   ]
+method call time=1791514422.185720 sender=:1.26 -> destination=:1.0 serial=113 path=/org/gnome/Shell; interface=org.gnome.Shell; member=GrabAccelerators
+   array [
+      struct {
+         string "<Control><Alt>y"
+         uint32 1
+         uint32 128
+      }
+      struct {
+         string "<Shift><Control><Alt>r"
+         uint32 1
+         uint32 128
+      }
+      struct {
+         string "<Shift><Control><Alt>k"
+         uint32 1
+         uint32 128
+      }
+   ]
+signal time=1791514422.188903 sender=:1.26 -> destination=(null destination) serial=116 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.impl.portal.GlobalShortcuts; member=ShortcutsChanged
+   object path "/org/freedesktop/portal/desktop/session/1_39/ashpd_8t2fJByWmG"
+   array [
+      struct {
+         string "toggle-arrange"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Enter or leave Arrange"
+            )
+            dict entry(
+               string "trigger_description"
+               variant                   string "Press <Control><Alt>y"
+            )
+         ]
+      }
+      struct {
+         string "reread"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Read the text again"
+            )
+            dict entry(
+               string "trigger_description"
+               variant                   string "Press <Shift><Control><Alt>r"
+            )
+         ]
+      }
+      struct {
+         string "next-line"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Skip to the next line"
+            )
+            dict entry(
+               string "trigger_description"
+               variant                   string "Press <Shift><Control><Alt>k"
+            )
+         ]
+      }
+   ]
+signal time=1791514422.189226 sender=:1.29 -> destination=:1.39 serial=148 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.GlobalShortcuts; member=ShortcutsChanged
+   object path "/org/freedesktop/portal/desktop/session/1_39/ashpd_8t2fJByWmG"
+   array [
+      struct {
+         string "toggle-arrange"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Enter or leave Arrange"
+            )
+            dict entry(
+               string "trigger_description"
+               variant                   string "Press <Control><Alt>y"
+            )
+         ]
+      }
+      struct {
+         string "reread"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Read the text again"
+            )
+            dict entry(
+               string "trigger_description"
+               variant                   string "Press <Shift><Control><Alt>r"
+            )
+         ]
+      }
+      struct {
+         string "next-line"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Skip to the next line"
+            )
+            dict entry(
+               string "trigger_description"
+               variant                   string "Press <Shift><Control><Alt>k"
+            )
+         ]
+      }
+   ]
+signal time=1791514422.189331 sender=:1.29 -> destination=:1.39 serial=149 path=/org/freedesktop/portal/desktop/request/1_39/ashpd_8YLEFGCWZc; interface=org.freedesktop.portal.Request; member=Response
+   uint32 0
+   array [
+      dict entry(
+         string "shortcuts"
+         variant             array [
+               struct {
+                  string "toggle-arrange"
+                  array [
+                     dict entry(
+                        string "description"
+                        variant                            string "Enter or leave Arrange"
+                     )
+                     dict entry(
+                        string "trigger_description"
+                        variant                            string "Press <Control><Alt>y"
+                     )
+                  ]
+               }
+               struct {
+                  string "reread"
+                  array [
+                     dict entry(
+                        string "description"
+                        variant                            string "Read the text again"
+                     )
+                     dict entry(
+                        string "trigger_description"
+                        variant                            string "Press <Shift><Control><Alt>r"
+                     )
+                  ]
+               }
+               struct {
+                  string "next-line"
+                  array [
+                     dict entry(
+                        string "description"
+                        variant                            string "Skip to the next line"
+                     )
+                     dict entry(
+                        string "trigger_description"
+                        variant                            string "Press <Shift><Control><Alt>k"
+                     )
+                  ]
+               }
+            ]
+      )
+   ]
+method call time=1791514422.189949 sender=:1.26 -> destination=:1.0 serial=118 path=/org/gnome/Shell; interface=org.gnome.Shell; member=UngrabAccelerators
+   array [
+      uint32 129
+      uint32 0
+      uint32 130
+   ]
+method call time=1791514422.190501 sender=:1.39 -> destination=org.freedesktop.portal.Desktop serial=45 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.GlobalShortcuts; member=CreateSession
+   array [
+      dict entry(
+         string "handle_token"
+         variant             string "ashpd_XtYkYGAIRV"
+      )
+      dict entry(
+         string "session_handle_token"
+         variant             string "ashpd_PTrz7b6JBd"
+      )
+   ]
+method call time=1791514422.191015 sender=:1.29 -> destination=:1.26 serial=165 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.impl.portal.GlobalShortcuts; member=CreateSession
+   object path "/org/freedesktop/portal/desktop/request/1_39/ashpd_XtYkYGAIRV"
+   object path "/org/freedesktop/portal/desktop/session/1_39/ashpd_PTrz7b6JBd"
+   string "io.github.iwannaread.HotkeyTest"
+   array [
+      dict entry(
+         string "handle_token"
+         variant             string "ashpd_XtYkYGAIRV"
+      )
+      dict entry(
+         string "session_handle_token"
+         variant             string "ashpd_PTrz7b6JBd"
+      )
+   ]
+signal time=1791514422.191146 sender=:1.29 -> destination=:1.39 serial=167 path=/org/freedesktop/portal/desktop/request/1_39/ashpd_XtYkYGAIRV; interface=org.freedesktop.portal.Request; member=Response
+   uint32 0
+   array [
+      dict entry(
+         string "session_handle"
+         variant             string "/org/freedesktop/portal/desktop/session/1_39/ashpd_PTrz7b6JBd"
+      )
+   ]
+method call time=1791514422.191488 sender=:1.39 -> destination=org.freedesktop.portal.Desktop serial=53 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.GlobalShortcuts; member=BindShortcuts
+   object path "/org/freedesktop/portal/desktop/session/1_39/ashpd_PTrz7b6JBd"
+   array [
+      struct {
+         string "toggle-arrange"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Enter or leave Arrange"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+y"
+            )
+         ]
+      }
+      struct {
+         string "reread"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Read the text again"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+SHIFT+r"
+            )
+         ]
+      }
+      struct {
+         string "next-line"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Skip to the next line"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+SHIFT+k"
+            )
+         ]
+      }
+   ]
+   string ""
+   array [
+      dict entry(
+         string "handle_token"
+         variant             string "ashpd_FCkAvv69aj"
+      )
+   ]
+method call time=1791514422.191729 sender=:1.29 -> destination=:1.26 serial=173 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.impl.portal.GlobalShortcuts; member=BindShortcuts
+   object path "/org/freedesktop/portal/desktop/request/1_39/ashpd_FCkAvv69aj"
+   object path "/org/freedesktop/portal/desktop/session/1_39/ashpd_PTrz7b6JBd"
+   array [
+      struct {
+         string "toggle-arrange"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Enter or leave Arrange"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+y"
+            )
+         ]
+      }
+      struct {
+         string "reread"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Read the text again"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+SHIFT+r"
+            )
+         ]
+      }
+      struct {
+         string "next-line"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Skip to the next line"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+SHIFT+k"
+            )
+         ]
+      }
+   ]
+   string ""
+   array [
+      dict entry(
+         string "handle_token"
+         variant             string "ashpd_FCkAvv69aj"
+      )
+   ]
+method call time=1791514422.191852 sender=:1.26 -> destination=:1.37 serial=122 path=/org/gnome/Settings/GlobalShortcutsProvider; interface=org.gnome.Settings.GlobalShortcutsProvider; member=BindShortcuts
+   string "io.github.iwannaread.HotkeyTest"
+   string ""
+   array [
+      struct {
+         string "toggle-arrange"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Enter or leave Arrange"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "<ctrl><alt>y"
+            )
+         ]
+      }
+      struct {
+         string "reread"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Read the text again"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "<ctrl><alt><shift>r"
+            )
+         ]
+      }
+      struct {
+         string "next-line"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Skip to the next line"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "<ctrl><alt><shift>k"
+            )
+         ]
+      }
+   ]
+method call time=1791514422.196718 sender=:1.26 -> destination=:1.0 serial=123 path=/org/gnome/Shell; interface=org.gnome.Shell; member=GrabAccelerators
+   array [
+      struct {
+         string "<Control><Alt>y"
+         uint32 1
+         uint32 128
+      }
+      struct {
+         string "<Shift><Control><Alt>r"
+         uint32 1
+         uint32 128
+      }
+      struct {
+         string "<Shift><Control><Alt>k"
+         uint32 1
+         uint32 128
+      }
+   ]
+signal time=1791514422.197012 sender=:1.26 -> destination=(null destination) serial=124 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.impl.portal.GlobalShortcuts; member=ShortcutsChanged
+   object path "/org/freedesktop/portal/desktop/session/1_39/ashpd_PTrz7b6JBd"
+   array [
+      struct {
+         string "toggle-arrange"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Enter or leave Arrange"
+            )
+            dict entry(
+               string "trigger_description"
+               variant                   string "Press <Control><Alt>y"
+            )
+         ]
+      }
+      struct {
+         string "reread"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Read the text again"
+            )
+            dict entry(
+               string "trigger_description"
+               variant                   string "Press <Shift><Control><Alt>r"
+            )
+         ]
+      }
+      struct {
+         string "next-line"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Skip to the next line"
+            )
+            dict entry(
+               string "trigger_description"
+               variant                   string "Press <Shift><Control><Alt>k"
+            )
+         ]
+      }
+   ]
+signal time=1791514422.197132 sender=:1.29 -> destination=:1.39 serial=175 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.GlobalShortcuts; member=ShortcutsChanged
+   object path "/org/freedesktop/portal/desktop/session/1_39/ashpd_PTrz7b6JBd"
+   array [
+      struct {
+         string "toggle-arrange"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Enter or leave Arrange"
+            )
+            dict entry(
+               string "trigger_description"
+               variant                   string "Press <Control><Alt>y"
+            )
+         ]
+      }
+      struct {
+         string "reread"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Read the text again"
+            )
+            dict entry(
+               string "trigger_description"
+               variant                   string "Press <Shift><Control><Alt>r"
+            )
+         ]
+      }
+      struct {
+         string "next-line"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Skip to the next line"
+            )
+            dict entry(
+               string "trigger_description"
+               variant                   string "Press <Shift><Control><Alt>k"
+            )
+         ]
+      }
+   ]
+signal time=1791514422.197233 sender=:1.29 -> destination=:1.39 serial=176 path=/org/freedesktop/portal/desktop/request/1_39/ashpd_FCkAvv69aj; interface=org.freedesktop.portal.Request; member=Response
+   uint32 0
+   array [
+      dict entry(
+         string "shortcuts"
+         variant             array [
+               struct {
+                  string "toggle-arrange"
+                  array [
+                     dict entry(
+                        string "description"
+                        variant                            string "Enter or leave Arrange"
+                     )
+                     dict entry(
+                        string "trigger_description"
+                        variant                            string "Press <Control><Alt>y"
+                     )
+                  ]
+               }
+               struct {
+                  string "reread"
+                  array [
+                     dict entry(
+                        string "description"
+                        variant                            string "Read the text again"
+                     )
+                     dict entry(
+                        string "trigger_description"
+                        variant                            string "Press <Shift><Control><Alt>r"
+                     )
+                  ]
+               }
+               struct {
+                  string "next-line"
+                  array [
+                     dict entry(
+                        string "description"
+                        variant                            string "Skip to the next line"
+                     )
+                     dict entry(
+                        string "trigger_description"
+                        variant                            string "Press <Shift><Control><Alt>k"
+                     )
+                  ]
+               }
+            ]
+      )
+   ]
+signal time=1791514422.391968 sender=:1.0 -> destination=:1.26 serial=256 path=/org/gnome/Shell; interface=org.gnome.Shell; member=AcceleratorActivated
+   uint32 131
+   array [
+      dict entry(
+         string "timestamp"
+         variant             uint32 110420743
+      )
+      dict entry(
+         string "action-mode"
+         variant             uint32 1
+      )
+      dict entry(
+         string "activation-token"
+         variant             string "gnome-shell//2161374-0-nixos_TIME110420743"
+      )
+   ]
+signal time=1791514422.392332 sender=:1.26 -> destination=(null destination) serial=126 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.impl.portal.GlobalShortcuts; member=Activated
+   object path "/org/freedesktop/portal/desktop/session/1_39/ashpd_PTrz7b6JBd"
+   string "toggle-arrange"
+   uint64 110420743
+   array [
+      dict entry(
+         string "activation_token"
+         variant             string "gnome-shell//2161374-0-nixos_TIME110420743"
+      )
+   ]
+signal time=1791514422.392643 sender=:1.29 -> destination=:1.39 serial=178 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.GlobalShortcuts; member=Activated
+   object path "/org/freedesktop/portal/desktop/session/1_39/ashpd_PTrz7b6JBd"
+   string "toggle-arrange"
+   uint64 110420743
+   array [
+      dict entry(
+         string "activation_token"
+         variant             string "gnome-shell//2161374-0-nixos_TIME110420743"
+      )
+   ]
+signal time=1791514422.421915 sender=:1.26 -> destination=(null destination) serial=127 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.impl.portal.GlobalShortcuts; member=Deactivated
+   object path "/org/freedesktop/portal/desktop/session/1_39/ashpd_PTrz7b6JBd"
+   string "toggle-arrange"
+   uint64 110420773
+   array [
+      dict entry(
+         string "activation_token"
+         variant             string "gnome-shell//2161374-1-nixos_TIME110420773"
+      )
+   ]
+signal time=1791514422.422101 sender=:1.29 -> destination=:1.39 serial=179 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.GlobalShortcuts; member=Deactivated
+   object path "/org/freedesktop/portal/desktop/session/1_39/ashpd_PTrz7b6JBd"
+   string "toggle-arrange"
+   uint64 110420773
+   array [
+      dict entry(
+         string "activation_token"
+         variant             string "gnome-shell//2161374-1-nixos_TIME110420773"
+      )
+   ]
+signal time=1791514424.892599 sender=:1.0 -> destination=:1.26 serial=262 path=/org/gnome/Shell; interface=org.gnome.Shell; member=AcceleratorActivated
+   uint32 132
+   array [
+      dict entry(
+         string "timestamp"
+         variant             uint32 110423244
+      )
+      dict entry(
+         string "action-mode"
+         variant             uint32 1
+      )
+      dict entry(
+         string "activation-token"
+         variant             string "gnome-shell//2161374-2-nixos_TIME110423244"
+      )
+   ]
+signal time=1791514424.892845 sender=:1.26 -> destination=(null destination) serial=128 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.impl.portal.GlobalShortcuts; member=Activated
+   object path "/org/freedesktop/portal/desktop/session/1_39/ashpd_PTrz7b6JBd"
+   string "next-line"
+   uint64 110423244
+   array [
+      dict entry(
+         string "activation_token"
+         variant             string "gnome-shell//2161374-2-nixos_TIME110423244"
+      )
+   ]
+signal time=1791514424.893070 sender=:1.29 -> destination=:1.39 serial=180 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.GlobalShortcuts; member=Activated
+   object path "/org/freedesktop/portal/desktop/session/1_39/ashpd_PTrz7b6JBd"
+   string "next-line"
+   uint64 110423244
+   array [
+      dict entry(
+         string "activation_token"
+         variant             string "gnome-shell//2161374-2-nixos_TIME110423244"
+      )
+   ]
+method call time=1791514424.896484 sender=:1.26 -> destination=:1.0 serial=129 path=/org/gnome/Shell; interface=org.gnome.Shell; member=UngrabAccelerators
+   array [
+      uint32 131
+      uint32 0
+      uint32 132
+   ]
+method call time=1791514426.284209 sender=:1.57 -> destination=org.freedesktop.portal.Desktop serial=7 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.host.portal.Registry; member=Register
+   string "io.github.iwannaread.HotkeyTest"
+   array [
+   ]
+method call time=1791514426.286254 sender=:1.57 -> destination=org.freedesktop.portal.Desktop serial=24 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.GlobalShortcuts; member=CreateSession
+   array [
+      dict entry(
+         string "handle_token"
+         variant             string "ashpd_ggrTfXmWSi"
+      )
+      dict entry(
+         string "session_handle_token"
+         variant             string "ashpd_s9Nvqh4VyY"
+      )
+   ]
+method call time=1791514426.287677 sender=:1.29 -> destination=:1.26 serial=203 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.impl.portal.GlobalShortcuts; member=CreateSession
+   object path "/org/freedesktop/portal/desktop/request/1_57/ashpd_ggrTfXmWSi"
+   object path "/org/freedesktop/portal/desktop/session/1_57/ashpd_s9Nvqh4VyY"
+   string "io.github.iwannaread.HotkeyTest"
+   array [
+      dict entry(
+         string "handle_token"
+         variant             string "ashpd_ggrTfXmWSi"
+      )
+      dict entry(
+         string "session_handle_token"
+         variant             string "ashpd_s9Nvqh4VyY"
+      )
+   ]
+signal time=1791514426.288003 sender=:1.29 -> destination=:1.57 serial=205 path=/org/freedesktop/portal/desktop/request/1_57/ashpd_ggrTfXmWSi; interface=org.freedesktop.portal.Request; member=Response
+   uint32 0
+   array [
+      dict entry(
+         string "session_handle"
+         variant             string "/org/freedesktop/portal/desktop/session/1_57/ashpd_s9Nvqh4VyY"
+      )
+   ]
+method call time=1791514426.288665 sender=:1.57 -> destination=org.freedesktop.portal.Desktop serial=32 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.GlobalShortcuts; member=BindShortcuts
+   object path "/org/freedesktop/portal/desktop/session/1_57/ashpd_s9Nvqh4VyY"
+   array [
+      struct {
+         string "toggle-arrange"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Enter or leave Arrange"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+y"
+            )
+         ]
+      }
+      struct {
+         string "reread"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Read the text again"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+SHIFT+r"
+            )
+         ]
+      }
+      struct {
+         string "next-line"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Skip to the next line"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+SHIFT+k"
+            )
+         ]
+      }
+   ]
+   string ""
+   array [
+      dict entry(
+         string "handle_token"
+         variant             string "ashpd_Bnf3C2UF2N"
+      )
+   ]
+method call time=1791514426.288971 sender=:1.29 -> destination=:1.26 serial=211 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.impl.portal.GlobalShortcuts; member=BindShortcuts
+   object path "/org/freedesktop/portal/desktop/request/1_57/ashpd_Bnf3C2UF2N"
+   object path "/org/freedesktop/portal/desktop/session/1_57/ashpd_s9Nvqh4VyY"
+   array [
+      struct {
+         string "toggle-arrange"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Enter or leave Arrange"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+y"
+            )
+         ]
+      }
+      struct {
+         string "reread"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Read the text again"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+SHIFT+r"
+            )
+         ]
+      }
+      struct {
+         string "next-line"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Skip to the next line"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "CTRL+ALT+SHIFT+k"
+            )
+         ]
+      }
+   ]
+   string ""
+   array [
+      dict entry(
+         string "handle_token"
+         variant             string "ashpd_Bnf3C2UF2N"
+      )
+   ]
+method call time=1791514426.289124 sender=:1.26 -> destination=:1.55 serial=135 path=/org/gnome/Settings/GlobalShortcutsProvider; interface=org.gnome.Settings.GlobalShortcutsProvider; member=BindShortcuts
+   string "io.github.iwannaread.HotkeyTest"
+   string ""
+   array [
+      struct {
+         string "toggle-arrange"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Enter or leave Arrange"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "<ctrl><alt>y"
+            )
+         ]
+      }
+      struct {
+         string "reread"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Read the text again"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "<ctrl><alt><shift>r"
+            )
+         ]
+      }
+      struct {
+         string "next-line"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Skip to the next line"
+            )
+            dict entry(
+               string "preferred_trigger"
+               variant                   string "<ctrl><alt><shift>k"
+            )
+         ]
+      }
+   ]
+method call time=1791514426.297869 sender=:1.26 -> destination=:1.0 serial=136 path=/org/gnome/Shell; interface=org.gnome.Shell; member=GrabAccelerators
+   array [
+      struct {
+         string "<Control><Alt>y"
+         uint32 1
+         uint32 128
+      }
+      struct {
+         string "<Shift><Control><Alt>r"
+         uint32 1
+         uint32 128
+      }
+      struct {
+         string "<Shift><Control><Alt>k"
+         uint32 1
+         uint32 128
+      }
+   ]
+signal time=1791514426.298551 sender=:1.26 -> destination=(null destination) serial=137 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.impl.portal.GlobalShortcuts; member=ShortcutsChanged
+   object path "/org/freedesktop/portal/desktop/session/1_57/ashpd_s9Nvqh4VyY"
+   array [
+      struct {
+         string "toggle-arrange"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Enter or leave Arrange"
+            )
+            dict entry(
+               string "trigger_description"
+               variant                   string "Press <Control><Alt>y"
+            )
+         ]
+      }
+      struct {
+         string "reread"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Read the text again"
+            )
+            dict entry(
+               string "trigger_description"
+               variant                   string "Press <Shift><Control><Alt>r"
+            )
+         ]
+      }
+      struct {
+         string "next-line"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Skip to the next line"
+            )
+            dict entry(
+               string "trigger_description"
+               variant                   string "Press <Shift><Control><Alt>k"
+            )
+         ]
+      }
+   ]
+signal time=1791514426.298738 sender=:1.29 -> destination=:1.57 serial=213 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.GlobalShortcuts; member=ShortcutsChanged
+   object path "/org/freedesktop/portal/desktop/session/1_57/ashpd_s9Nvqh4VyY"
+   array [
+      struct {
+         string "toggle-arrange"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Enter or leave Arrange"
+            )
+            dict entry(
+               string "trigger_description"
+               variant                   string "Press <Control><Alt>y"
+            )
+         ]
+      }
+      struct {
+         string "reread"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Read the text again"
+            )
+            dict entry(
+               string "trigger_description"
+               variant                   string "Press <Shift><Control><Alt>r"
+            )
+         ]
+      }
+      struct {
+         string "next-line"
+         array [
+            dict entry(
+               string "description"
+               variant                   string "Skip to the next line"
+            )
+            dict entry(
+               string "trigger_description"
+               variant                   string "Press <Shift><Control><Alt>k"
+            )
+         ]
+      }
+   ]
+signal time=1791514426.298827 sender=:1.29 -> destination=:1.57 serial=214 path=/org/freedesktop/portal/desktop/request/1_57/ashpd_Bnf3C2UF2N; interface=org.freedesktop.portal.Request; member=Response
+   uint32 0
+   array [
+      dict entry(
+         string "shortcuts"
+         variant             array [
+               struct {
+                  string "toggle-arrange"
+                  array [
+                     dict entry(
+                        string "description"
+                        variant                            string "Enter or leave Arrange"
+                     )
+                     dict entry(
+                        string "trigger_description"
+                        variant                            string "Press <Control><Alt>y"
+                     )
+                  ]
+               }
+               struct {
+                  string "reread"
+                  array [
+                     dict entry(
+                        string "description"
+                        variant                            string "Read the text again"
+                     )
+                     dict entry(
+                        string "trigger_description"
+                        variant                            string "Press <Shift><Control><Alt>r"
+                     )
+                  ]
+               }
+               struct {
+                  string "next-line"
+                  array [
+                     dict entry(
+                        string "description"
+                        variant                            string "Skip to the next line"
+                     )
+                     dict entry(
+                        string "trigger_description"
+                        variant                            string "Press <Shift><Control><Alt>k"
+                     )
+                  ]
+               }
+            ]
+      )
+   ]
+signal time=1791514426.613924 sender=:1.0 -> destination=:1.26 serial=271 path=/org/gnome/Shell; interface=org.gnome.Shell; member=AcceleratorActivated
+   uint32 134
+   array [
+      dict entry(
+         string "timestamp"
+         variant             uint32 110424965
+      )
+      dict entry(
+         string "action-mode"
+         variant             uint32 1
+      )
+      dict entry(
+         string "activation-token"
+         variant             string "gnome-shell//2161374-3-nixos_TIME110424965"
+      )
+   ]
+signal time=1791514426.614167 sender=:1.26 -> destination=(null destination) serial=139 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.impl.portal.GlobalShortcuts; member=Activated
+   object path "/org/freedesktop/portal/desktop/session/1_57/ashpd_s9Nvqh4VyY"
+   string "reread"
+   uint64 110424965
+   array [
+      dict entry(
+         string "activation_token"
+         variant             string "gnome-shell//2161374-3-nixos_TIME110424965"
+      )
+   ]
+signal time=1791514426.614683 sender=:1.29 -> destination=:1.57 serial=216 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.GlobalShortcuts; member=Activated
+   object path "/org/freedesktop/portal/desktop/session/1_57/ashpd_s9Nvqh4VyY"
+   string "reread"
+   uint64 110424965
+   array [
+      dict entry(
+         string "activation_token"
+         variant             string "gnome-shell//2161374-3-nixos_TIME110424965"
+      )
+   ]
+method call time=1791514426.621975 sender=:1.26 -> destination=:1.0 serial=140 path=/org/gnome/Shell; interface=org.gnome.Shell; member=UngrabAccelerators
+   array [
+      uint32 133
+      uint32 134
+      uint32 135
+   ]

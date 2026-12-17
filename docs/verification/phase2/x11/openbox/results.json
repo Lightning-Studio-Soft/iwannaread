@@ -1,0 +1,125 @@
+{
+  "compositor": "openbox",
+  "display": 271,
+  "override_redirect": true,
+  "dpi": 96,
+  "picom": true,
+  "checks": [
+    {
+      "check": "detection picks the X11 backend (no WAYLAND_DISPLAY)",
+      "pass": true
+    },
+    {
+      "check": "probe calls it implemented",
+      "pass": true
+    },
+    {
+      "check": "the overlay reports the x11 backend",
+      "pass": true
+    },
+    {
+      "check": "the overlay window has a 32-bit TrueColor (ARGB) visual",
+      "pass": true
+    },
+    {
+      "check": "_NET_WM_STATE has ABOVE, SKIP_TASKBAR and SKIP_PAGER",
+      "pass": true
+    },
+    {
+      "check": "_NET_WM_WINDOW_TYPE is UTILITY",
+      "pass": true
+    },
+    {
+      "check": "WM_HINTS input = False",
+      "pass": true
+    },
+    {
+      "check": "override-redirect is true",
+      "pass": true
+    },
+    {
+      "check": "the window covers the output (1280x800 at 0,0)",
+      "pass": true
+    },
+    {
+      "check": "Reading: the input shape is the app's region (at most 2 rects, the first covering the grip in whole pixels)",
+      "pass": true
+    },
+    {
+      "check": "the game has the input focus, not the overlay",
+      "pass": true
+    },
+    {
+      "check": "the game is the active window",
+      "pass": true
+    },
+    {
+      "check": "the overlay is the topmost window, above the fullscreen game",
+      "pass": true
+    },
+    {
+      "check": "transparent: the game shows unchanged away from the panel (4 probes)",
+      "pass": true
+    },
+    {
+      "check": "blended: the panel's backplate changes the game pixel without hiding it",
+      "pass": true
+    },
+    {
+      "check": "Reading: a click on the panel body reaches the game",
+      "pass": true
+    },
+    {
+      "check": "Reading: the overlay did not get that click",
+      "pass": true
+    },
+    {
+      "check": "keys typed with the pointer over the panel reach the game",
+      "pass": true
+    },
+    {
+      "check": "Arrange: the input shape is the whole window",
+      "pass": true
+    },
+    {
+      "check": "Arrange: the panel takes the click",
+      "pass": true
+    },
+    {
+      "check": "Arrange: the game did not get it",
+      "pass": true
+    },
+    {
+      "check": "Arrange: a drag moves the panel up (y 600 -> 300)",
+      "pass": true
+    },
+    {
+      "check": "the game kept the focus through Arrange and the drag",
+      "pass": true
+    },
+    {
+      "check": "back in Reading: the input shape shrinks to the grip again",
+      "pass": true
+    },
+    {
+      "check": "after the game is activated and raised, the overlay is still topmost",
+      "pass": true
+    },
+    {
+      "check": "the panel is still drawn over the game after the raise",
+      "pass": true
+    },
+    {
+      "check": "the game never lost focus while the overlay ran (no focus=false in its log)",
+      "pass": true
+    },
+    {
+      "check": "a fullscreen window mapped after the overlay does not cover it",
+      "pass": true
+    },
+    {
+      "check": "the override-redirect overlay re-raised itself (x11 re-raised in its log)",
+      "pass": true
+    }
+  ]
+}

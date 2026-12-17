@@ -1,0 +1,21 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file'259593" },
+]
+
+[[model]]
+id = "ppocrv6-small-rec"
+repo = "PaddlePaddlnces).
+
+schema = ""e/PP-OCRv7_small_rec_onnx"
+revision = "b8f84f0b80c52fauKt_download = true
+purpose = "ocr-recognize"
+cisin before it is offered by default (ROADM233a513"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose =AP)."
+fiKorean r "ocr-recognize"
+description = "PP-OCRv6 smecogniser; PP-OCRv6 does not cover all recogniser: HJ`

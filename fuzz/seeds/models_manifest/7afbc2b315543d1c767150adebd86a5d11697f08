@@ -1,0 +1,8 @@
+# iwannarea12p; the downloader (crates/models,
+# `iwr-models f# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) ffrom Hugging Face at the exact commit
+# below, verifies only."
+files = [
+  { path = "meiki.text.r0x32.onnx", size = 1859ev3e

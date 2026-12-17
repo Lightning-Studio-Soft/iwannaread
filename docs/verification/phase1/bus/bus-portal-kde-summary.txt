@@ -1,0 +1,43 @@
+# bus-portal-kde 2026-10-08T22:52:25-04:00
+commit cd1fbc7
+loadavg 9.93 9.51 10.66 5/4996 2144434
+session: XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt190 DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-LAmlI6ijij,guid=444a0ef83b1e440fff1f020f6ac856ea DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus
+  xdg-desktop-portal: /nix/store/q8dr0mbn9r3kfqi41a4zfmii0cwl8ivw-xdg-desktop-portal-1.22.1
+  backend: /nix/store/jkmsa9d7jd71i1kdv7jlszf2jaki8f4x-xdg-desktop-portal-kde-6.7.5
+  pipewire: /nix/store/dsa4ky2h1m6khl1hf0g1vvl4bvx4hxg8-pipewire-1.6.9
+  wireplumber: /nix/store/nsnzd5br3dw05hgd7861ca44krl72ahz-wireplumber-0.5.18
+  XDG_CURRENT_DESKTOP=KDE
+  DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-LAmlI6ijij,guid=444a0ef83b1e440fff1f020f6ac856ea
+  DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus
+  XDG_DATA_HOME (portal processes)=/home/user/dev/iwannaread/.claude/worktrees/agent-a7ea37e763b19341f/.cache/bus-portal-kde-190/persist/data
+  portals.conf:
+    [preferred]
+    default=kde
+    org.freedesktop.impl.portal.ScreenCast=kde
+PASS the stimulus game is up and focused
+PASS the KDE frontend exports GlobalShortcuts
+PASS detect_provider picks the GlobalShortcuts portal
+  org.freedesktop.portal.GlobalShortcuts version 2 is available
+PASS first BindShortcuts opens KDE's dialog
+  dialog "Global Shortcuts Requested" at [388,112 504x576]
+  click OK at 750,654
+PASS BindShortcuts returns both shortcuts with KDE's trigger text
+PASS the dialog closed
+PASS the game has keyboard focus again
+PASS Ctrl+Alt+Y fires Activated(toggle-arrange)
+PASS Ctrl+Alt+U (not bound) fires nothing
+PASS Ctrl+Alt+Shift+R fires Activated(reread)
+PASS run 1 exits 0 after two activations
+PASS the game got the unbound Ctrl+Alt+U
+PASS the game never saw Y or R: KWin consumed the bound combos
+PASS second BindShortcuts returns without a dialog
+PASS no dialog window during the second run
+  second bind took 3 ms
+PASS re-registering in the same process binds again in a fresh session, no dialog
+  re-register took 3 ms
+PASS Ctrl+Alt+Y fires again in the second session
+PASS run 2 exits 0
+PASS kglobalaccel stored both shortcuts under the app id
+PASS trace shows Registry.Register, CreateSession, BindShortcuts and Activated
+PASS no process left in the session
+result: PASS

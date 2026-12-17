@@ -1,0 +1,2 @@
+ii  fonts-noto-cjk                    1:20230817+repack1-3                             all          "No Tofu" font families with large Unicode coverage (CJK regular and bold)
+ii  iwannaread                        0.1.0-1                                          amd64        translate games, visual novels and manga on your screen

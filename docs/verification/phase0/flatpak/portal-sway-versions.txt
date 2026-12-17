@@ -1,0 +1,9 @@
+# portal stack on nested sway, 2026-10-08T18:44:10-04:00
+sway: sway version 1.12
+xdg-desktop-portal: /nix/store/q8dr0mbn9r3kfqi41a4zfmii0cwl8ivw-xdg-desktop-portal-1.22.1
+xdg-desktop-portal-wlr: /nix/store/q7g300fs2zfj5gjjf2dfvf281gq410r8-xdg-desktop-portal-wlr-0.8.4
+pipewire: /nix/store/dsa4ky2h1m6khl1hf0g1vvl4bvx4hxg8-pipewire-1.6.9
+wireplumber: /nix/store/nsnzd5br3dw05hgd7861ca44krl72ahz-wireplumber-0.5.18
+flatpak: Flatpak 1.18.4
+app: Commit: dd7797f2a5b7cc05a8501f42374816200f23c1d220deffb6016520ce133d6854
+order: flatpak-first

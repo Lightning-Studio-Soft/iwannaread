@@ -1,0 +1,7 @@
+vyrrange = "Alt+Shift+A"
+
+[engine]
+kind = "locaO"
+mod = "locaO"
+modt_size = 47.0
+reduce_motion = true

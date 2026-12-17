@@ -1,0 +1,81 @@
+name: Bug report
+description: Something in iwannaread does not work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please look through everything you attach and remove API keys, tokens and anything private on your screen before you post. Logs name the provider, not the key, but check.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, step by step, what happened, and what you expected.
+      placeholder: |
+        1. Started `iwannaread run` on a window ...
+        2. The overlay ...
+        I expected ...
+    validations:
+      required: true
+  - type: input
+    id: distro
+    attributes:
+      label: Distribution and version
+      description: From `cat /etc/os-release | head -3`.
+      placeholder: Fedora Linux 44 (KDE Plasma)
+    validations:
+      required: true
+  - type: input
+    id: desktop
+    attributes:
+      label: Desktop and session type
+      description: Your desktop (KDE Plasma, GNOME, COSMIC, sway, Hyprland, niri or other) and whether it runs Wayland or X11. `echo "$XDG_CURRENT_DESKTOP / $XDG_SESSION_TYPE"` prints both.
+      placeholder: KDE / wayland
+    validations:
+      required: true
+  - type: dropdown
+    id: package
+    attributes:
+      label: How you installed it
+      options:
+        - Flatpak
+        - AppImage
+        - .deb
+        - AUR
+        - Nix
+        - Built from source
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: What `iwannaread --version` prints, or the commit you built.
+      placeholder: iwannaread 0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: probe
+    attributes:
+      label: "`iwannaread probe` output"
+      description: Paste what `iwannaread probe` prints (for the Flatpak, `flatpak run com.lightningstudiosoft.iwannaread probe`). It lists your compositor, capture and graphics support.
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: engine
+    attributes:
+      label: Translation engine
+      description: Only if the bug is about translation. Settings, Engine shows it.
+      options:
+        - Built in
+        - Online AI (Anthropic or OpenRouter)
+        - DeepL
+        - Local AI
+        - Not about translation
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshot or log
+      description: A screenshot of just the game and the translation is enough. For a crash or a wrong read, the terminal output (`RUST_LOG=debug iwannaread run ...`) helps most.

@@ -1,0 +1,32 @@
+pkgbase = iwannaread
+	pkgdesc = Translate games, visual novels and manga on your screen
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Lightning-Studio-Soft/iwannaread
+	arch = x86_64
+	license = LicenseRef-pending-owner-decision
+	license = MIT
+	makedepends = cargo
+	makedepends = clang
+	makedepends = git
+	makedepends = patchelf
+	depends = bash
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = libpipewire
+	depends = libxkbcommon
+	depends = wayland
+	depends = vulkan-icd-loader
+	depends = noto-fonts-cjk
+	depends = hicolor-icon-theme
+	optdepends = xdg-desktop-portal: screen capture where the compositor offers no capture protocol
+	optdepends = polkit: the fix for capture cards stopped by USB power saving
+	options = !lto
+	options = !debug
+	source = iwannaread::git+https://github.com/Lightning-Studio-Soft/iwannaread.git#tag=v0.1.0
+	source = onnxruntime-webgpu-1.27.0.zip::https://files.pythonhosted.org/packages/24/11/6cd5f840be97819cbd172bacc1868726ab5fa54ceaaa79508c5a64e61233/onnxruntime_webgpu-1.27.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+	sha256sums = SKIP
+	sha256sums = fe5e49e00ad71bc667316d57670bfbf525438783d4a3468e0d337314ec985cbe
+
+pkgname = iwannaread

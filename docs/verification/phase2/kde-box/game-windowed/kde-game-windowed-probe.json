@@ -1,0 +1,43 @@
+{
+ "tag": "kde-game-windowed",
+ "frame": [
+  80,
+  50,
+  1120,
+  728
+ ],
+ "client": [
+  80,
+  78,
+  1120,
+  700
+ ],
+ "box": {
+  "selection": {
+   "x": 80.0,
+   "y": 50.0,
+   "width": 1120.0,
+   "height": 728.0
+  },
+  "on_game_frame": true,
+  "blue_frame_at_left_edge": true,
+  "blue_frame_at_top_edge": true,
+  "blue_frame_at_screen_left": false,
+  "pass": true
+ },
+ "blocks": {
+  "blocks": [
+   {
+    "rect": {
+     "x": 153.56,
+     "y": 557.04004,
+     "width": 525.2289,
+     "height": 109.6
+    },
+    "on_game_frame": true,
+    "mean_abs_diff": 35.9
+   }
+  ],
+  "pass": true
+ }
+}

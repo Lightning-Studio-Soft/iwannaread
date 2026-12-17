@@ -1,0 +1,3 @@
+[2m2026-10-09T01:10:22.721214Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/tmp/claude-1000/iwr-rt105/iwannaread.sock
+[2m2026-10-09T01:10:22.771574Z[0m [33m WARN[0m [2mwgpu_hal::gles::egl[0m[2m:[0m Re-initializing Gles context due to Wayland window
+[2m2026-10-09T01:10:31.796787Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m mouse hasn't entered.

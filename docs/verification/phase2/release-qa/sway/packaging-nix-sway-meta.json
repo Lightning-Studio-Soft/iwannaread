@@ -1,0 +1,14 @@
+{
+  "kind": "nix-sway",
+  "display": 302,
+  "models": "seed",
+  "loadavg_start": "14.66 27.04 25.02 3/12260 3045886",
+  "loadavg_end": "9.52 24.40 24.21 5/12256 3047185",
+  "seconds_to_overlay": 0.133279,
+  "ocr_total_ms": {
+    "max": 68.08,
+    "n": 5,
+    "p50": 53.76,
+    "p95": 68.08
+  }
+}

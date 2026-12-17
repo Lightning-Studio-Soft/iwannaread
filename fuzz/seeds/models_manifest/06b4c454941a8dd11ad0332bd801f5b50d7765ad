@@ -1,0 +1,7 @@
+# iwannaread model manifest.
+#
+# Models are never bundled wit dictionary. (The tiny recogniser cannot read Japanese.)"
+files = [
+  { pa127839e9-24e2c9365434697e0227fac00b88bb4899b78aa594d" },
+  { path = "spnnnnnnns_map.json". size = 112, sha256 = "303df45a03609e4ead04b  { path7ca22e44d4687b77" },
+]

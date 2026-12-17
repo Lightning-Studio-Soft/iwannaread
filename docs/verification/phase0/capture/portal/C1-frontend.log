@@ -1,0 +1,62 @@
+XDP: load portals from /home/user/dev/iwannaread/.cache/portal/run/C/portals
+XDP: loading /home/user/dev/iwannaread/.cache/portal/run/C/portals/wlr.portal
+XDP: portal implementation supports org.freedesktop.impl.portal.Screenshot
+XDP: portal implementation supports org.freedesktop.impl.portal.ScreenCast
+XDP: Looking for portals configuration in '/home/user/dev/iwannaread/.cache/portal/run/C/portals/sway-portals.conf'
+XDP: Preferred portals for interface 'default': wlr
+XDP: Preferred portals for interface 'org.freedesktop.impl.portal.ScreenCast': wlr
+XDP: Preferred portals for interface 'org.freedesktop.impl.portal.Screenshot': wlr
+XDP: Using portal configuration file '/home/user/dev/iwannaread/.cache/portal/run/C/portals/sway-portals.conf' for desktop 'sway'
+
+(/nix/store/q8dr0mbn9r3kfqi41a4zfmii0cwl8ivw-xdg-desktop-portal-1.22.1/libexec/xdg-desktop-portal:635188): xdg-desktop-portal-WARNING **: 18:33:23.628: Document portal fuse mount point unknown: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.portal.Documents was not provided by any .service files
+XDP: Found 'wlr' in configuration for org.freedesktop.impl.portal.Lockdown
+XDP: Found 'wlr' in configuration for org.freedesktop.impl.portal.Access
+XDP: Providing portal org.freedesktop.portal.MemoryMonitor
+XDP: Providing portal org.freedesktop.portal.PowerProfileMonitor
+XDP: Providing portal org.freedesktop.portal.NetworkMonitor
+XDP: Providing portal org.freedesktop.portal.ProxyResolver
+XDP: Providing portal org.freedesktop.portal.Trash
+XDP: Providing portal org.freedesktop.portal.GameMode
+
+(/nix/store/q8dr0mbn9r3kfqi41a4zfmii0cwl8ivw-xdg-desktop-portal-1.22.1/libexec/xdg-desktop-portal:635188): xdg-desktop-portal-WARNING **: 18:33:23.640: Failed to create RealtimeKit proxy: Could not connect: No such file or directory
+XDP: Providing portal org.freedesktop.portal.Realtime
+XDP: Found 'wlr' in configuration for default
+XDP: Found 'wlr' in configuration for org.freedesktop.impl.portal.FileChooser
+XDP: Found 'wlr' in configuration for org.freedesktop.impl.portal.AppChooser
+XDP: Found 'wlr' in configuration for org.freedesktop.impl.portal.Print
+XDP: Found 'wlr' in configuration for org.freedesktop.impl.portal.Notification
+XDP: Found 'wlr' in configuration for org.freedesktop.impl.portal.Inhibit
+
+(/nix/store/q8dr0mbn9r3kfqi41a4zfmii0cwl8ivw-xdg-desktop-portal-1.22.1/libexec/xdg-desktop-portal:635188): xdg-desktop-portal-WARNING **: 18:33:23.640: The location portal requires an access impl
+
+(/nix/store/q8dr0mbn9r3kfqi41a4zfmii0cwl8ivw-xdg-desktop-portal-1.22.1/libexec/xdg-desktop-portal:635188): xdg-desktop-portal-WARNING **: 18:33:23.640: The camera portal requires an access impl
+XDP: Found 'wlr' in configuration for org.freedesktop.impl.portal.Screenshot
+XDP: Using wlr.portal for org.freedesktop.impl.portal.Screenshot (interface specific config)
+
+(/nix/store/q8dr0mbn9r3kfqi41a4zfmii0cwl8ivw-xdg-desktop-portal-1.22.1/libexec/xdg-desktop-portal:635188): xdg-desktop-portal-WARNING **: 18:33:23.640: The screenshot portal requires an access impl
+XDP: Found 'wlr' in configuration for org.freedesktop.impl.portal.Background
+XDP: Found 'wlr' in configuration for org.freedesktop.impl.portal.Wallpaper
+XDP: Found 'wlr' in configuration for org.freedesktop.impl.portal.Account
+XDP: Found 'wlr' in configuration for org.freedesktop.impl.portal.Email
+XDP: Found 'wlr' in configuration for org.freedesktop.impl.portal.Secret
+XDP: Found 'wlr' in configuration for org.freedesktop.impl.portal.GlobalShortcuts
+XDP: Found 'wlr' in configuration for org.freedesktop.impl.portal.DynamicLauncher
+XDP: Found 'wlr' in configuration for org.freedesktop.impl.portal.ScreenCast
+XDP: Using wlr.portal for org.freedesktop.impl.portal.ScreenCast (interface specific config)
+XDP: Providing portal org.freedesktop.portal.ScreenCast
+XDP: Found 'wlr' in configuration for org.freedesktop.impl.portal.RemoteDesktop
+XDP: Found 'wlr' in configuration for org.freedesktop.impl.portal.Clipboard
+XDP: Found 'wlr' in configuration for org.freedesktop.impl.portal.InputCapture
+XDP: Found 'wlr' in configuration for org.freedesktop.impl.portal.Usb
+XDP: Providing portal org.freedesktop.host.portal.Registry
+XDP: org.freedesktop.portal.Desktop acquired
+XDP: Adding registered host app 'io.github.iwannaread.Spike'
+XDP: Adding XdpAppInfo: XdpAppInfoHost app 'io.github.iwannaread.Spike' for :1.13
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.Spike' for :1.13
+XDP: screen cast session owned by ':1.13' created
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.Spike' for :1.13
+XDP: Found XdpAppInfo in cache: XdpAppInfoHost app 'io.github.iwannaread.Spike' for :1.13
+XDP: Replacing restore data received from portal impl with a token
+XDP: screen cast session owned by ':1.13' started
+XDP: screen cast session owned by ':1.13' closed
+XDP: Deleting XdpAppInfo: XdpAppInfoHost app 'io.github.iwannaread.Spike' for :1.13

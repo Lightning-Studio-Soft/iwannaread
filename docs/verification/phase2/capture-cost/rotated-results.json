@@ -1,0 +1,135 @@
+{
+  "compositor": "sway",
+  "display": 266,
+  "pass": true,
+  "checks": [
+    {
+      "check": "normal_frame_delivered_at_1280x800",
+      "pass": true
+    },
+    {
+      "check": "normal_transform_reported",
+      "pass": true
+    },
+    {
+      "check": "normal_frame_equals_grim",
+      "pass": true
+    },
+    {
+      "check": "90_frame_delivered_at_800x1280",
+      "pass": true
+    },
+    {
+      "check": "90_transform_reported",
+      "pass": true
+    },
+    {
+      "check": "90_frame_equals_grim",
+      "pass": true
+    },
+    {
+      "check": "180_frame_delivered_at_1280x800",
+      "pass": true
+    },
+    {
+      "check": "180_transform_reported",
+      "pass": true
+    },
+    {
+      "check": "180_frame_equals_grim",
+      "pass": true
+    },
+    {
+      "check": "180_frame_equals_normal_frame",
+      "pass": true
+    },
+    {
+      "check": "270_frame_delivered_at_800x1280",
+      "pass": true
+    },
+    {
+      "check": "270_transform_reported",
+      "pass": true
+    },
+    {
+      "check": "270_frame_equals_grim",
+      "pass": true
+    },
+    {
+      "check": "270_frame_equals_90_frame",
+      "pass": true
+    },
+    {
+      "check": "flipped_frame_delivered_at_1280x800",
+      "pass": true
+    },
+    {
+      "check": "flipped_transform_reported",
+      "pass": true
+    },
+    {
+      "check": "flipped_frame_equals_grim",
+      "pass": true
+    },
+    {
+      "check": "flipped_frame_equals_normal_frame",
+      "pass": true
+    },
+    {
+      "check": "flipped-90_frame_delivered_at_800x1280",
+      "pass": true
+    },
+    {
+      "check": "flipped-90_transform_reported",
+      "pass": true
+    },
+    {
+      "check": "flipped-90_frame_equals_grim",
+      "pass": true
+    },
+    {
+      "check": "flipped-90_frame_equals_90_frame",
+      "pass": true
+    },
+    {
+      "check": "flipped-180_frame_delivered_at_1280x800",
+      "pass": true
+    },
+    {
+      "check": "flipped-180_transform_reported",
+      "pass": true
+    },
+    {
+      "check": "flipped-180_frame_equals_grim",
+      "pass": true
+    },
+    {
+      "check": "flipped-180_frame_equals_normal_frame",
+      "pass": true
+    },
+    {
+      "check": "flipped-270_frame_delivered_at_800x1280",
+      "pass": true
+    },
+    {
+      "check": "flipped-270_transform_reported",
+      "pass": true
+    },
+    {
+      "check": "flipped-270_frame_equals_grim",
+      "pass": true
+    },
+    {
+      "check": "flipped-270_frame_equals_90_frame",
+      "pass": true
+    },
+    {
+      "check": "window_region_size",
+      "pass": true
+    },
+    {
+      "check": "window_region_equals_cut_of_whole",
+      "pass": true
+    }
+  ]
+}

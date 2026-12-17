@@ -1,0 +1,1 @@
+CLIPBOARD after Ctrl+A Ctrl+C in the model field: my-org/model-1

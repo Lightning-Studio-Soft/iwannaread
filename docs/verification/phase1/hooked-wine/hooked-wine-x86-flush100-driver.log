@@ -1,0 +1,31 @@
+01:20:29.565 sandbox: pid 2, net lo UNKNOWN 127.0.0.1/8 ::1/128 , DISPLAY=:221
+01:20:29.773 ok: Xvfb :221
+01:20:42.026 prefix ready: wine-11.0, 1 syswow64 dir
+01:20:42.645 ok: game window
+01:20:42.652 game: {"event":"window_created","lines":10,"face_requested":"Noto Sans CJK JP","face_selected":"Noto Sans CJK JP","px":30,"arch":"x86","draw_row_rva":"10CF0"}
+01:20:43.775 screenshot 01-game-title
+01:20:44.205 ok: the extension listens on :6677
+01:20:45.846 ok: TextractorSource connected
+01:20:45.872 ok: texthook.dll mapped in the game (pid 249)
+01:20:49.015 screenshot 02-textractor-attached
+01:20:50.770 screenshot 03-thread-list
+01:21:06.420 thread selected after 6 Down presses
+01:21:07.582 screenshot 04-thread-selected
+01:21:07.751 clicked: line 1
+01:21:15.331 ok: line 6 shown
+01:21:15.751 screenshot 05-game-line-6
+01:21:21.288 ok: script done
+01:21:26.378 client exited with 0
+01:21:26.525 screenshot 06-final
+01:21:27.563 after the graceful close: textractor_running=yes extension_panics=0
+01:21:29.784 screenshot 07-extensions
+01:21:29.788 ok: a second client connected
+01:21:30.913 second client exited with 0
+01:21:31.189 ok: a third client connected
+01:21:31.191 third client killed
+01:21:33.335 clicked the game; Textractor running before the click: no
+01:21:33.384 Textractor running: no
+01:21:33.419 after the abrupt disconnect: textractor_running=no extension_panics=1
+01:21:33.526 screenshot 08-after-abrupt-disconnect
+01:21:33.528 selected after steps=6
+01:21:33.582 done

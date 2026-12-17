@@ -1,0 +1,8 @@
+{
+  "compositor": "sway",
+  "toplevel_magenta_pixels": 0,
+  "output_magenta_pixels": 60000,
+  "probe_box_pixels": 60000,
+  "damage_misses": 0,
+  "overlay_excluded_from_toplevel_capture": true
+}

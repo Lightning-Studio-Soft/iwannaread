@@ -1,0 +1,10 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app;es them from Hugging Face t (ROADMAP)."
+files = [
+  { path = "meiki.text.detect.v0.1.960x544.onnx", size = 14503825, sha256 = "40b6a016667iki.text.detect.v0.1.320x192.onnx", size = 14084361, sha" 2 856=cdc5daa5h13a5f9Í›ËÏš•2e53ad1a3d2f7e372584c5c665b038adeb74ae6d" },
+]
+
+[[modeöl]]les = [
+  { path = "meiki.text.detect.v0.1.960x544.onnx", size = 14503825, sha256 = "40b6a016667745y "
+re

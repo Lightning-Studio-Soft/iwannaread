@@ -1,0 +1,58 @@
+# captured 2026-10-18T14:48:46-04:00
+## kernel
+Linux 7.2.9 #1-NixOS SMP PREEMPT_DYNAMIC Sat Oct  3 10:43:16 UTC 2026 x86_64
+## cpu
+CPU(s):                                  32
+Model name:                              AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+Thread(s) per core:                      2
+Core(s) per socket:                      16
+CPU(s) scaling MHz:                      80%
+## memory
+               total        used        free      shared  buff/cache   available
+Mem:           125Gi        47Gi        60Gi       247Mi        24Gi        77Gi
+Swap:          153Gi        36Gi       116Gi
+## nixpkgs
+github:NixOS/nixpkgs/e7439b6b14ad3cc35d05608ebca9bce01a25f5f8
+## llama.cpp
+version: 0.6.0 (build 11429, commit d812350)
+built with GNU 16.2.0 for Linux x86_64
+## llama.cpp devices
+Available devices:
+  Vulkan0: AMD Radeon 8060S Graphics (RADV STRIX_HALO) (64556 MiB, 51594 MiB free)
+## vulkaninfo --summary (GPU section)
+Devices:
+========
+GPU0:
+	apiVersion         = 1.4.354
+	driverVersion      = 26.2.4
+	vendorID           = 0x1002
+	deviceID           = 0x1586
+	deviceType         = PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU
+	deviceName         = AMD Radeon 8060S Graphics (RADV STRIX_HALO)
+	driverID           = DRIVER_ID_MESA_RADV
+	driverName         = radv
+	driverInfo         = Mesa 26.2.4
+	conformanceVersion = 1.4.5.3
+	deviceUUID         = 00000000-c200-0000-0000-000000000000
+	driverUUID         = 414d442d-4d45-5341-2d44-525600000000
+GPU1:
+	apiVersion         = 1.4.354
+	driverVersion      = 26.2.4
+	vendorID           = 0x10005
+	deviceID           = 0x0000
+	deviceType         = PHYSICAL_DEVICE_TYPE_CPU
+	deviceName         = llvmpipe (LLVM 21.1.8, 256 bits)
+	driverID           = DRIVER_ID_MESA_LLVMPIPE
+	driverName         = llvmpipe
+	driverInfo         = Mesa 26.2.4 (LLVM 21.1.8)
+	conformanceVersion = 1.3.1.1
+	deviceUUID         = 6d657361-3236-2e32-2e34-000000000000
+	driverUUID         = 6c6c766d-7069-7065-5555-494400000000
+## amdgpu sysfs
+vram_total=536870912 gtt_total=67155501056 gtt_used=13095694336
+## network: DNS lookup, TCP connect (after DNS) and TLS done, seconds, to openrouter.ai (5 tries)
+0.097698 0.113292 0.136006
+0.098233 0.115706 0.141335
+0.095329 0.113207 0.137311
+0.098567 0.115838 0.142508
+0.095026 0.113357 0.136328

@@ -1,0 +1,5 @@
+# 2026-12-05T10:30:43-05:00 load: 35.44 68.81 67.35 model: rikai-jp-eng-1.4b gguf: /home/user/dev/iwannaread-wt/model-survey/.cache/models/rikai-translate__rikai-jp-eng-Bench-265-1.4B/gguf/rikai-jp-eng-Bench-265-1.4B-Q4_K_M.gguf server args: none
+# gtt_used before load: 33241362432, after load: 35324612608 (delta 1986 MiB)
+# sampling: temperature 0.1 + {"top_k":40,"top_p":0.95,"min_p":0.05,"repeat_penalty":1.1,"seed":42}; prompt: docs/verification/phase2/translators/translators-product-system-prompt.txt; clean: strict
+20 lines, 0 errors; TTFT p50 76.7 ms, p95 675.4 ms (min 25.4, max 783.0)
+# end 2026-12-05T10:31:01-05:00 load: 35.96 67.30 66.87

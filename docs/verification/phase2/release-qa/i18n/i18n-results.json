@@ -1,0 +1,38 @@
+{
+  "kind": "i18n",
+  "pass": true,
+  "checks": [
+    {
+      "check": "overlay_up",
+      "pass": true
+    },
+    {
+      "check": "original_shown_below",
+      "pass": true
+    },
+    {
+      "check": "en_text_drawn",
+      "pass": true
+    },
+    {
+      "check": "es_text_drawn",
+      "pass": true
+    },
+    {
+      "check": "pt_text_drawn",
+      "pass": true
+    },
+    {
+      "check": "fr_text_drawn",
+      "pass": true
+    },
+    {
+      "check": "de_text_drawn",
+      "pass": true
+    },
+    {
+      "check": "ru_text_drawn",
+      "pass": true
+    }
+  ]
+}

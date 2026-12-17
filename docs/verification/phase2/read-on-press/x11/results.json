@@ -1,0 +1,61 @@
+{
+  "compositor": "x11",
+  "checks": [
+    {
+      "check": "press_watch_on_x11",
+      "pass": true
+    },
+    {
+      "check": "line_on_screen_read_at_start",
+      "pass": true
+    },
+    {
+      "check": "every_press_read_its_line",
+      "pass": true
+    },
+    {
+      "check": "triggers_name_only_key_or_click",
+      "pass": true
+    },
+    {
+      "check": "game_went_on_by_itself",
+      "pass": true
+    },
+    {
+      "check": "nothing_read_without_a_press",
+      "pass": true
+    },
+    {
+      "check": "its_changes_were_seen_not_read",
+      "pass": true
+    },
+    {
+      "check": "other_window_got_the_keys",
+      "pass": true
+    },
+    {
+      "check": "presses_elsewhere_not_read",
+      "pass": true
+    },
+    {
+      "check": "no_trigger_from_other_window",
+      "pass": true
+    },
+    {
+      "check": "enter_in_the_game_read_again",
+      "pass": true
+    },
+    {
+      "check": "read_now_reads",
+      "pass": true
+    },
+    {
+      "check": "read_now_logged",
+      "pass": true
+    },
+    {
+      "check": "no_key_contents_logged",
+      "pass": true
+    }
+  ]
+}

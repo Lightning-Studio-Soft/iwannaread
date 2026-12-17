@@ -1,0 +1,5 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the on = "meikiocr v0.1 detector (Japanese game text), both input sizs.e LGPL-3.0: needs a decision before it is offered by deiption = "PP-OCRv6 small recogniser: Japanese, Chinese, English, Latin. inference.yml carries the characte)r dictionary. (The tiny recogniser cannot read Japanese.)"
+files = [
+  { path = "inference.onnx", size = 21159378, sha256 = "5435fd747c9e0ef

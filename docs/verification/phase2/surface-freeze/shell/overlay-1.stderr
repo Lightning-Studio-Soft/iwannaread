@@ -1,0 +1,7 @@
+[2m2026-12-03T00:02:14.266226Z[0m [32m INFO[0m [2miwannaread[0m[2m:[0m graphics [3mgpu[0m[2m=[0m{"nvidia":false,"overlay_backend":"default","user_backend":null}
+[2m2026-12-03T00:02:14.308591Z[0m [32m INFO[0m [2miwannaread::shell[0m[2m:[0m tray item registered
+[2m2026-12-03T00:02:14.313329Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/tmp/claude-1000/iwr-rt270/iwannaread.sock
+[2m2026-12-03T00:02:14.701253Z[0m [33m WARN[0m [2mwgpu_hal::gles::egl[0m[2m:[0m Re-initializing Gles context due to Wayland window
+[2m2026-12-03T00:02:19.390871Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m mouse hasn't entered.
+[2m2026-12-03T00:02:23.747080Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m mouse hasn't entered.
+[2m2026-12-03T00:02:28.165098Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m mouse hasn't entered.

@@ -1,0 +1,46 @@
+{
+  "run": "lm-local-index-translate-omni-2b-product",
+  "model": "index-translate-omni-2b",
+  "lines": 300,
+  "errors": 0,
+  "error_examples": [],
+  "speaker_echo_raw": 46,
+  "speaker_echo_left": 0,
+  "wrapping_quotes_raw": 0,
+  "multi_line": 3,
+  "meta_commentary": 3,
+  "japanese_left": 0,
+  "empty": 0,
+  "too_long": 3,
+  "examples": {
+    "speaker_echo_raw": [
+      "s01-02",
+      "s01-03",
+      "s01-04",
+      "s02-01",
+      "s03-02",
+      "s03-03",
+      "s03-06",
+      "s03-09"
+    ],
+    "speaker_echo_left": [],
+    "wrapping_quotes_raw": [],
+    "multi_line": [
+      "s03-07",
+      "s10-09",
+      "s10-11"
+    ],
+    "meta_commentary": [
+      "s10-11",
+      "s10-13",
+      "s10-15"
+    ],
+    "japanese_left": [],
+    "empty": [],
+    "too_long": [
+      "s10-11",
+      "s10-13",
+      "s10-15"
+    ]
+  }
+}

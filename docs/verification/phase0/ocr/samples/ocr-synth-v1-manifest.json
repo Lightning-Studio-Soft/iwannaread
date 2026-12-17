@@ -1,0 +1,209 @@
+{
+  "generator": "synth-ocr 0.1.0",
+  "master_seed": 20261008,
+  "per_bucket": 40,
+  "count": 360,
+  "buckets": [
+    "ja-clean",
+    "ja-outline",
+    "ja-ruby",
+    "ja-pixel",
+    "ja-vertical",
+    "ja-typewriter",
+    "en-clean",
+    "en-outline",
+    "ko-clean"
+  ],
+  "fonts": [
+    {
+      "face_index": 0,
+      "file": "nix-noto-cjk-sans/share/fonts/opentype/noto-cjk/NotoSansCJK-VF.otf.ttc",
+      "id": "noto-sans-cjk-jp-400",
+      "license": "OFL-1.1",
+      "sha256": "d3d8256cdec8dbcb3552284bc6b20c734dd60c2ee9df83b5758e34807c4bac32",
+      "source": "nixpkgs noto-fonts-cjk-sans/serif (github.com/notofonts/noto-cjk)",
+      "wght": 400.0
+    },
+    {
+      "face_index": 0,
+      "file": "nix-noto-cjk-sans/share/fonts/opentype/noto-cjk/NotoSansCJK-VF.otf.ttc",
+      "id": "noto-sans-cjk-jp-500",
+      "license": "OFL-1.1",
+      "sha256": "d3d8256cdec8dbcb3552284bc6b20c734dd60c2ee9df83b5758e34807c4bac32",
+      "source": "nixpkgs noto-fonts-cjk-sans/serif (github.com/notofonts/noto-cjk)",
+      "wght": 500.0
+    },
+    {
+      "face_index": 0,
+      "file": "nix-noto-cjk-sans/share/fonts/opentype/noto-cjk/NotoSansCJK-VF.otf.ttc",
+      "id": "noto-sans-cjk-jp-700",
+      "license": "OFL-1.1",
+      "sha256": "d3d8256cdec8dbcb3552284bc6b20c734dd60c2ee9df83b5758e34807c4bac32",
+      "source": "nixpkgs noto-fonts-cjk-sans/serif (github.com/notofonts/noto-cjk)",
+      "wght": 700.0
+    },
+    {
+      "face_index": 0,
+      "file": "nix-noto-cjk-serif/share/fonts/opentype/noto-cjk/NotoSerifCJK-VF.otf.ttc",
+      "id": "noto-serif-cjk-jp-500",
+      "license": "OFL-1.1",
+      "sha256": "24720ea76c8b13e822059d155cefb0f9f6be1cfdee1e2bb67b61c96067de42c9",
+      "source": "nixpkgs noto-fonts-cjk-sans/serif (github.com/notofonts/noto-cjk)",
+      "wght": 500.0
+    },
+    {
+      "face_index": 0,
+      "file": "nix-noto-cjk-serif/share/fonts/opentype/noto-cjk/NotoSerifCJK-VF.otf.ttc",
+      "id": "noto-serif-cjk-jp-700",
+      "license": "OFL-1.1",
+      "sha256": "24720ea76c8b13e822059d155cefb0f9f6be1cfdee1e2bb67b61c96067de42c9",
+      "source": "nixpkgs noto-fonts-cjk-sans/serif (github.com/notofonts/noto-cjk)",
+      "wght": 700.0
+    },
+    {
+      "face_index": 0,
+      "file": "google/ofl/mplusrounded1c/MPLUSRounded1c-Regular.ttf",
+      "id": "mplus-rounded-1c-400",
+      "license": "OFL-1.1",
+      "sha256": "b75708b53e45b06d17d470aeeca5b766e3d1b3999f03f13ec4eb863ca846c14c",
+      "source": "github.com/google/fonts@2eb0b48d5f760f62e286216f0859a8c540dbc1bd",
+      "wght": null
+    },
+    {
+      "face_index": 0,
+      "file": "google/ofl/mplusrounded1c/MPLUSRounded1c-Bold.ttf",
+      "id": "mplus-rounded-1c-700",
+      "license": "OFL-1.1",
+      "sha256": "c358630584e8e2d8fbd6121d0f4693255ffef6d1e6d4f3441fd6e5a963a11f9e",
+      "source": "github.com/google/fonts@2eb0b48d5f760f62e286216f0859a8c540dbc1bd",
+      "wght": null
+    },
+    {
+      "face_index": 0,
+      "file": "google/apache/kosugimaru/KosugiMaru-Regular.ttf",
+      "id": "kosugi-maru-400",
+      "license": "Apache-2.0",
+      "sha256": "4b8d0022c8dadd090ef67cd1f71f130714767af7806cba2eb4ebe4b0271c1d68",
+      "source": "github.com/google/fonts@2eb0b48d5f760f62e286216f0859a8c540dbc1bd",
+      "wght": null
+    },
+    {
+      "face_index": 0,
+      "file": "google/ofl/zenmarugothic/ZenMaruGothic-Medium.ttf",
+      "id": "zen-maru-gothic-500",
+      "license": "OFL-1.1",
+      "sha256": "3cfdb98a13571ede17fcc769f5093a97c38b80a7b9b2ab754a26b4d822092b3b",
+      "source": "github.com/google/fonts@2eb0b48d5f760f62e286216f0859a8c540dbc1bd",
+      "wght": null
+    },
+    {
+      "face_index": 0,
+      "file": "google/ofl/zenmarugothic/ZenMaruGothic-Bold.ttf",
+      "id": "zen-maru-gothic-700",
+      "license": "OFL-1.1",
+      "sha256": "fe24426b9c8b5523a0146a8235c8674eccf0493af354a53ec895c3596d9eb745",
+      "source": "github.com/google/fonts@2eb0b48d5f760f62e286216f0859a8c540dbc1bd",
+      "wght": null
+    },
+    {
+      "face_index": 0,
+      "file": "google/ofl/kleeone/KleeOne-SemiBold.ttf",
+      "id": "klee-one-600",
+      "license": "OFL-1.1",
+      "sha256": "b031ec426c23ca1143ef1f7d58bee7a79efe119ed654152f121c922202b303fd",
+      "source": "github.com/google/fonts@2eb0b48d5f760f62e286216f0859a8c540dbc1bd",
+      "wght": null
+    },
+    {
+      "face_index": 0,
+      "file": "google/ofl/dotgothic16/DotGothic16-Regular.ttf",
+      "id": "dotgothic16-400",
+      "license": "OFL-1.1",
+      "sha256": "3ad9af88726d42b40f7f365f0dcac785af73cf20ea6f1d5b44e57cc21150b8f1",
+      "source": "github.com/google/fonts@2eb0b48d5f760f62e286216f0859a8c540dbc1bd",
+      "wght": null
+    },
+    {
+      "face_index": 0,
+      "file": "google/ofl/lato/Lato-Regular.ttf",
+      "id": "lato-400",
+      "license": "OFL-1.1",
+      "sha256": "d636e4683231f931eda222d588e944d082bfd3bdba02f928bee461c0f185b251",
+      "source": "github.com/google/fonts@2eb0b48d5f760f62e286216f0859a8c540dbc1bd",
+      "wght": null
+    },
+    {
+      "face_index": 0,
+      "file": "google/ofl/lato/Lato-Bold.ttf",
+      "id": "lato-700",
+      "license": "OFL-1.1",
+      "sha256": "8a0aace75d33794eece4b28187bfc1df0bbd2888b5d8a56e01788c8d65d16be1",
+      "source": "github.com/google/fonts@2eb0b48d5f760f62e286216f0859a8c540dbc1bd",
+      "wght": null
+    },
+    {
+      "face_index": 1,
+      "file": "nix-noto-cjk-sans/share/fonts/opentype/noto-cjk/NotoSansCJK-VF.otf.ttc",
+      "id": "noto-sans-cjk-kr-400",
+      "license": "OFL-1.1",
+      "sha256": "d3d8256cdec8dbcb3552284bc6b20c734dd60c2ee9df83b5758e34807c4bac32",
+      "source": "nixpkgs noto-fonts-cjk-sans/serif (github.com/notofonts/noto-cjk)",
+      "wght": 400.0
+    },
+    {
+      "face_index": 1,
+      "file": "nix-noto-cjk-sans/share/fonts/opentype/noto-cjk/NotoSansCJK-VF.otf.ttc",
+      "id": "noto-sans-cjk-kr-700",
+      "license": "OFL-1.1",
+      "sha256": "d3d8256cdec8dbcb3552284bc6b20c734dd60c2ee9df83b5758e34807c4bac32",
+      "source": "nixpkgs noto-fonts-cjk-sans/serif (github.com/notofonts/noto-cjk)",
+      "wght": 700.0
+    },
+    {
+      "face_index": 1,
+      "file": "nix-noto-cjk-serif/share/fonts/opentype/noto-cjk/NotoSerifCJK-VF.otf.ttc",
+      "id": "noto-serif-cjk-kr-500",
+      "license": "OFL-1.1",
+      "sha256": "24720ea76c8b13e822059d155cefb0f9f6be1cfdee1e2bb67b61c96067de42c9",
+      "source": "nixpkgs noto-fonts-cjk-sans/serif (github.com/notofonts/noto-cjk)",
+      "wght": 500.0
+    },
+    {
+      "face_index": 0,
+      "file": "google/ofl/nanumgothic/NanumGothic-Regular.ttf",
+      "id": "nanum-gothic-400",
+      "license": "OFL-1.1",
+      "sha256": "76f45ef4a6bcff344c837c95a7dcc26e017e38b5846d5ae0cdcb5b86be2e2d31",
+      "source": "github.com/google/fonts@2eb0b48d5f760f62e286216f0859a8c540dbc1bd",
+      "wght": null
+    },
+    {
+      "face_index": 0,
+      "file": "google/ofl/nanumgothic/NanumGothic-Bold.ttf",
+      "id": "nanum-gothic-700",
+      "license": "OFL-1.1",
+      "sha256": "f96298f9fb18e364d2370f4c3ce948ac67a2b61af992d7234bc15c42b033c674",
+      "source": "github.com/google/fonts@2eb0b48d5f760f62e286216f0859a8c540dbc1bd",
+      "wght": null
+    },
+    {
+      "face_index": 0,
+      "file": "google/ofl/nanummyeongjo/NanumMyeongjo-Regular.ttf",
+      "id": "nanum-myeongjo-400",
+      "license": "OFL-1.1",
+      "sha256": "7ed9e8653a8ed04285d51dc343ffea6eb3d9c73afc27383ea8929ee4ffd03205",
+      "source": "github.com/google/fonts@2eb0b48d5f760f62e286216f0859a8c540dbc1bd",
+      "wght": null
+    },
+    {
+      "face_index": 0,
+      "file": "google/ofl/dohyeon/DoHyeon-Regular.ttf",
+      "id": "do-hyeon-400",
+      "license": "OFL-1.1",
+      "sha256": "35644be7f28e0a68a447b1f7af351dcde5674b870f24f7b5f43e26d00b4ab653",
+      "source": "github.com/google/fonts@2eb0b48d5f760f62e286216f0859a8c540dbc1bd",
+      "wght": null
+    }
+  ],
+  "labels_sha256": "3cc348922a2c23c4d943f435a1ab2934bee369fa312c2455b5f8500137539f78"
+}

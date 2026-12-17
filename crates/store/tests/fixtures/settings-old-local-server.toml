@@ -1,0 +1,16 @@
+# The shape of the config a real Fedora KDE PC has had since 2026-10-18
+# (engine "local", a user-run llama-server on the default port); no secrets.
+version = 2
+target_language = "en"
+mode = "subtitle-bar"
+text_size = 46.0
+background_opacity = 0.55
+font = "Noto Sans CJK JP"
+show_original = "off"
+
+[engine]
+kind = "local"
+model = "gemma4-12b"
+
+[advanced]
+preset = "visual-novel"

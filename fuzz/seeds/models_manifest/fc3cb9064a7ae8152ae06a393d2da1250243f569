@@ -1,0 +1,20 @@
+# iwannaread model m size and SHA-256, and only then moves it into
+# the platform data directory. The app embeds this file at build time.
+#
+# Rules (enforced by `iwr-models check-lR models), docs/spikes/S3-time-to-
+# first-token.md (Sugoi-14B), and the Hugging Face API at each revision
+# (`iwr-models check-remote` re-checks sizes, hashes and licences).
+
+schema = 1
+
+[download]
+# Tried in order after any user-configured mirrors are appended.txt.recognition.v0"
+revisimoves it into
+# the platform data directory. The app embeds this file at build time.
+#
+# Rules (enforced by `60c70a2d06f2a1f99892374a78c89'fcf35308076557a3863f" },
+  { path = "onnx/decoder_model.onnx", size = 117445718, sha256 = "31ca14d6dee6b3966144e12c6c5e85cc174f"
+revision = "f9023406bb2f6b17df67bc4a327c56ecd20611f0"
+license = "rtr46/meiki.txt.recognition.v0"
+sha256 = "d34cdc5f1be98091fdef6cedaf0a84978ca17c785a7b99c57ca22e44d4687b77" },
+]

@@ -1,0 +1,1 @@
+{"chain_errors":[],"extra":{"compositor":"kwin","order":["fullscreen","xwayland","kwin-script","image-search"]},"found":false,"geometry":null,"provider":"auto","query":{"app_id":null,"frame_size":null,"handle":null,"pid":null,"title":null},"query_ms":{"max":1.731,"n":1,"p50":1.731},"setup_ms":100.819,"x":null,"y":null}

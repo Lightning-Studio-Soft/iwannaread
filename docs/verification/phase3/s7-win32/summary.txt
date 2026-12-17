@@ -1,0 +1,15 @@
+# s7-win32-iced windows 2026-12-02T11:57:59-05:00
+commit 7a54452a
+free memory: Available Physical Memory: 33,716 MB
+built --manifest-path spikes/win32-overlay/Cargo.toml:     Finished `dev` profile [unoptimized] target(s) in 0.02s
+  warnings outside third_party/: 0
+built --manifest-path spikes/s7-win32-iced/Cargo.toml:     Finished `dev` profile [unoptimized] target(s) in 0.39s
+  warnings outside third_party/: 0
+built -p iwr-minigames --bin iwr-novel:     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.51s
+  warnings outside third_party/: 0
+  0e44c856ce7c05ef19a7032aa0b62066472e0168fb151eea0bf69e22161a7e7c  iwr-novel.exe
+  1315420e045eaaa21fdce0e32b959045ae8e4f200f37d2e8a381276e175c8df9  iwr-s7-overlay.exe
+  142dc3e18c63007081964c6174aaef89c6b396558336b3d339cc4c0fd9f50446  iwr-w32-game.exe
+  c16476ee5cfaa94f0b6cb524b9a7147da03cfaa90a1b44a4abdff462e2f948fd  iwr-w32-probe.exe
+session: done
+checks: 66 passed, 0 failed

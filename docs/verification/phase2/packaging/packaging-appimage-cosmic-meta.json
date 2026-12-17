@@ -1,0 +1,8 @@
+{
+  "kind": "appimage-cosmic",
+  "display": 244,
+  "models": "seed",
+  "loadavg_start": "7.81 11.09 14.90 2/8150 1337523",
+  "loadavg_end": "6.45 10.63 14.69 3/8228 1338305",
+  "seconds_to_overlay": 1.43086
+}

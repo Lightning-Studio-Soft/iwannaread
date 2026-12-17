@@ -1,0 +1,2 @@
+ls: cannot access '/home/tester/.var/app/<old-app-id>/config/iwannaread': No such file or directory
+ls: cannot access '/home/tester/.var/app/<old-app-id>/data/iwannaread': No such file or directory

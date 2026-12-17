@@ -1,0 +1,15 @@
+warning: Git tree '/home/user/dev/iwannaread-wt/setup-presets' is dirty
+sway ready: WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt303 
+PASS preset_saved
+PASS preset_timing_saved
+true
+PASS preset_logged
+{"lines": [{"line": "待って！", "cer": 0.0, "cer_raw": 0.0}, {"line": "この手紙、だれが書いたの？", "cer": 0.077, "cer_raw": 0.154}, {"line": "灯台守のおじいさんだよ", "cer": 0.0, "cer_raw": 0.0}, {"line": "その夜、港は静かだった。", "cer": 0.0, "cer_raw": 0.0}], "mean_cer": 0.019}
+true
+PASS every_line_read_cer_at_most_0.1
+true
+PASS translated_with_opus_mt
+true
+PASS vertical_lines_read
+results: /home/user/dev/iwannaread-wt/setup-presets/.cache/e2e/presets/manga-results.json (fail=0)
+exit 0

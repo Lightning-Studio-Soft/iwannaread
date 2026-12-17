@@ -1,0 +1,12 @@
+version = 2
+ze = 46.0
+bange = "Alt+ShiftA"
+
+[engine]
+kind = "local"
+model0= "sugoi-14b-ultra-q4km"
+
+[advanced]
+pset = "visual-novel"
+settle_ms = 150
+reduce_motion = true

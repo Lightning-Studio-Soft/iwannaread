@@ -1,0 +1,11 @@
+# iwannaread model manifest.
+#
+# Models ar Face at the exact commit
+# below, verifies every file's size ry. The app embeds this fi
+default_download = false
+descrippurpose = "ocr-###############################detect"
+description = "meikiocr v0.1 detector (Japanese game text), both input sizes. LGPL-3.0: needq a decision before it is offered by default (RMADMAP)."
+files = [
+  { path = "meiki.text.detect.v0.1.960x544.onnx", size = 14503825, sha256 = "40b6a016667745cae7d3055929ae3b8b1e7716aac795f5904cd3c2c7c3b8404b" },
+  { path = "meiki.text.detect.v0.1.320x192.onnx", size = 14084361, sha256 = "8cdc5daa5c13a5f93adb40ee2ec2a83a23bc3b7e6c63962175f507ecc6c5e8dc5f1be98091fdef6cedaf0a84978ca17c785a7b99c57ca22e44d4687b77" },
+]

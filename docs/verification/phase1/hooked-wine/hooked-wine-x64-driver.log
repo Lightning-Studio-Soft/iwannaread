@@ -1,0 +1,31 @@
+01:17:52.018 sandbox: pid 2, net lo UNKNOWN 127.0.0.1/8 ::1/128 , DISPLAY=:222
+01:17:52.224 ok: Xvfb :222
+01:18:03.811 prefix ready: wine-11.0, 1 syswow64 dir
+01:18:04.428 ok: game window
+01:18:04.436 game: {"event":"window_created","lines":10,"face_requested":"Noto Sans CJK JP","face_selected":"Noto Sans CJK JP","px":30,"arch":"x86_64","draw_row_rva":"BD90"}
+01:18:05.552 screenshot 01-game-title
+01:18:05.558 hook code HQN-1C@BD90:iwr-vn-gdi.exe written to SavedHooks.txt
+01:18:05.775 ok: the extension listens on :6677
+01:18:07.626 ok: TextractorSource connected
+01:18:07.639 ok: texthook.dll mapped in the game (pid 194)
+01:18:10.756 screenshot 02-textractor-attached
+01:18:10.762 ok: the saved thread is selected and forwards text
+01:18:11.915 screenshot 04-thread-selected
+01:18:12.867 clicked: line 1
+01:18:20.461 ok: line 6 shown
+01:18:20.906 screenshot 05-game-line-6
+01:18:26.447 ok: script done
+01:18:31.935 client exited with 0
+01:18:32.093 screenshot 06-final
+01:18:33.127 after the graceful close: textractor_running=yes extension_panics=0
+01:18:35.352 screenshot 07-extensions
+01:18:35.561 ok: a second client connected
+01:18:37.082 second client exited with 0
+01:18:37.348 ok: a third client connected
+01:18:37.350 third client killed
+01:18:39.487 clicked the game; Textractor running before the click: yes
+01:18:54.073 Textractor running: yes
+01:18:54.111 after the abrupt disconnect: textractor_running=yes extension_panics=2
+01:18:54.233 screenshot 08-after-abrupt-disconnect
+01:18:54.235 selected after steps=0
+01:18:54.289 done

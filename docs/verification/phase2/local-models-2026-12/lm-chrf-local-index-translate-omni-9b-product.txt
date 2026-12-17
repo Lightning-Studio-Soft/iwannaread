@@ -1,0 +1,13 @@
+scored 300 of 300 reference lines (0 missing, policy: empty)
+chrF2    =  58.48  nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|impl:mt-eval-0.1.0 (sacreBLEU-2.6.0-compatible)
+chrF2++  =  56.77  nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|impl:mt-eval-0.1.0 (sacreBLEU-2.6.0-compatible)
+bucket            n   chrF2  chrF2++
+archaic          37   52.59    51.15
+casual          103   57.20    55.39
+dialect           8   62.65    59.97
+keigo            37   58.41    56.41
+narration        27   66.24    65.49
+polite           55   62.31    60.54
+rough            33   52.56    51.02
+honorific        49   57.55    55.52
+no-honorific    251   58.68    57.03

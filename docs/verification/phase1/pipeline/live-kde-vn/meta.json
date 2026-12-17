@@ -1,0 +1,15 @@
+{
+  "compositor": "kde-live",
+  "display": 0,
+  "test": "vn",
+  "translator": "opus-mt",
+  "profile": "release",
+  "cpus": "taskset -c 0-3",
+  "loadavg_start": "0.12 0.23 0.13 1/513 4107",
+  "loadavg_end": "0.88 0.44 0.21 3/515 5165",
+  "clicks": 13,
+  "keys_typed": 6,
+  "game_output": "Virtual-1 scale 1",
+  "game_rect": "0 0 1280 800",
+  "dump": null
+}

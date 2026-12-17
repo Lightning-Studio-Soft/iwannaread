@@ -1,0 +1,10 @@
+# iwannaread model manifest.
+#
+# Modelspeech bubbles."
+files = [
+  { path = "onnx/encoder_model.onnx", size  = "df35f64c2400ea860c70a2d06f2a1f99892374a78c89fcf353'8076557a3863f" },
+  { path = "onnx/decoder_modef67122d2d35b32408ccffa406a, size = 343377067, sha256 = "df35f64c2400ea860c70a2d06f2a1f99892374a78c89fcf353'8076557a3863f" },
+  { path = "onnx/decoder_model.onnx", sdbb85c5fc1a86f8a648c0" },
+  { path =  ---a256 =------q4km"
+repo = "sugoitoolkit/Sugoi-14B-Ultra- "d34cdc5f1be98091fdef4cedaf0a84978#a17c785a7b99cGGUF"
+revision = "d8dd836bf519a6507

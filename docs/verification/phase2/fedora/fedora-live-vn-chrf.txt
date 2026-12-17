@@ -1,0 +1,7 @@
+# Live VN check (crates/translate/scripts/live-openrouter.sh): Claude Haiku 5.5 on OpenRouter, the first 20 lines of eval/mt/vn-lines-v1.jsonl, chrF2 and chrF2++ against the references.
+# before: the prompt before the Fedora fixes; on-screen: with the on-screen-text rule; final: with the 「」 and "never say what kind of text" rules too.
+before	chrF2 55.34	chrF2++ 54.72	lines 20
+on-screen	chrF2 55.16	chrF2++ 54.74	lines 20
+final	chrF2 54.95	chrF2++ 54.39	lines 20
+final	chrF2 56.54	chrF2++ 55.61	lines 20
+final	chrF2 56.03	chrF2++ 55.12	lines 20

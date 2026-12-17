@@ -1,0 +1,102 @@
+{
+  "n": 1,
+  "tag": "s1-windowed",
+  "kind": "wayland",
+  "scale": 1,
+  "frame_size": "600x400",
+  "kwin": {
+    "caption": "iwr kwin game",
+    "client": [
+      100,
+      328,
+      600,
+      400
+    ],
+    "frame": [
+      100,
+      300,
+      600,
+      428
+    ],
+    "fullScreen": false,
+    "output": "Virtual-1",
+    "outputGeometry": [
+      0,
+      0,
+      1280,
+      800
+    ]
+  },
+  "chain": {
+    "decorated": [
+      100.0,
+      300.0,
+      600.0,
+      428.0
+    ],
+    "fullscreen": false,
+    "global": [
+      100.0,
+      328.0,
+      600.0,
+      400.0
+    ],
+    "output": "Virtual-1",
+    "output_rect": [
+      0.0,
+      0.0,
+      1280.0,
+      800.0
+    ],
+    "rect": [
+      100.0,
+      328.0,
+      600.0,
+      400.0
+    ],
+    "source": "kwin-script"
+  },
+  "chain_provider": "kwin-script",
+  "kwin_alone": {
+    "decorated": [
+      100.0,
+      300.0,
+      600.0,
+      428.0
+    ],
+    "fullscreen": false,
+    "global": [
+      100.0,
+      328.0,
+      600.0,
+      400.0
+    ],
+    "output": "Virtual-1",
+    "output_rect": [
+      0.0,
+      0.0,
+      1280.0,
+      800.0
+    ],
+    "rect": [
+      100.0,
+      328.0,
+      600.0,
+      400.0
+    ],
+    "source": "kwin-script"
+  },
+  "xwayland_alone": null,
+  "marker_inside_rgb": [
+    255,
+    0,
+    0
+  ],
+  "marker_outside_rgb": [
+    25,
+    87,
+    69
+  ],
+  "ncc": null,
+  "loadavg": "1.42 2.15 1.91 1/554 24626"
+}

@@ -1,0 +1,10 @@
+# scripts/e2e/x11-overlay.sh 271, alternating builds at the same load: old = 69aa9421 (rebased 08d0322b, no work-area cut), new = 31833208 (rebased 1f446ce7). Same script (before the robustness fix). The two runs with fails=2 failed the startup race (game screenshot black, initial focus events counted), not the drag.
+1 old fails=0 passes=29 drag: panel y 600 -> 300 load0=[73.25 86.66 107.72 63/13023 1106832] load1=[71.08 83.49 105.30 90/13122 1108684]
+1 new fails=0 passes=29 drag: panel y 600 -> 300 load0=[71.08 83.49 105.30 66/13118 1108707] load1=[68.11 81.45 103.82 56/12947 1110424]
+2 old fails=0 passes=29 drag: panel y 600 -> 300 load0=[68.11 81.45 103.82 58/12947 1110432] load1=[64.11 78.76 101.97 58/13163 1113235]
+2 new fails=0 passes=29 drag: panel y 600 -> 300 load0=[64.11 78.76 101.97 60/13156 1113241] load1=[68.63 77.63 100.47 64/13163 1115063]
+3 old fails=0 passes=29 drag: panel y 600 -> 300 load0=[68.63 77.63 100.47 65/13163 1115069] load1=[68.61 76.46 99.11 68/13335 1116742]
+3 new fails=2 passes=27 drag: panel y 600 -> 300 load0=[68.61 76.46 99.11 76/13361 1116748] load1=[69.10 75.87 98.19 63/13376 1117868]
+4 old fails=2 passes=27 drag: panel y 600 -> 300 load0=[69.10 75.87 98.19 57/13373 1117874] load1=[64.80 73.95 96.61 67/13007 1119068]
+4 new fails=0 passes=29 drag: panel y 600 -> 300 load0=[64.80 73.95 96.61 90/13007 1119074] load1=[67.65 73.64 95.66 72/13082 1120290]
+done

@@ -1,0 +1,9 @@
+ode = "in-place"
+text_size = 23.0
+bange = "Al"
+
+[engine]
+kind = "local"
+settle_ms = 150
+rs = 150
+redn = true

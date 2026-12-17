@@ -1,0 +1,8 @@
+loadavg at start: 10.76 12.85 15.80 1/8051 1333321
+flatpak-kde          display 240  exit 0  all checks pass
+flatpak-sway         display 241  exit 0  all checks pass
+flatpak-cosmic-raw   display 242  exit 0  all checks pass
+nix-cosmic           display 243  exit 0  all checks pass
+appimage-cosmic      display 244  exit 1  FAILED: game_visible_beside_the_first_line, game_visible_beside_line_1, game_visible_beside_line_2, game_visible_beside_line_3
+loadavg at end: 6.45 10.63 14.69 3/8020 1338335
+nix-cosmic-default-engine display 245  exit 0  all checks pass (20/20; run on its own after the batch, same build)

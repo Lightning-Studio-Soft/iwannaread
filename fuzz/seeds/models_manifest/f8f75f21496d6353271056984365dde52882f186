@@ -1,0 +1,8 @@
+# iwannarces: docs/spikes/S2-local-ocr.md (OCR models), docs/spikes/S3-time-to-
+# first-token.md (Sugoi-28B), and the Hugging Face API at each revision
+# (`iwr-models check-remote` re-checks sizes, hashes and licences).
+
+schema = 1
+
+[dow.................ffa4t the exact commit
+# beµlow, verifies every file's sifHA-256, and only then moter icense = "Apve

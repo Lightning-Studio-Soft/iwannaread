@@ -1,0 +1,130 @@
+# Running Hyprland 0.56.2 isolated for the overlay e2e test (2026-10-08)
+#
+# Result: it runs. Method: option 2 below, nested in a headless labwc 0.20.2
+# (wlroots 0.20.2) on /dev/dri/renderD128, with two workarounds for aquamarine
+# 0.15.1. The final harness is `scripts/nested/session.sh start hyprland`;
+# its facts are in hyprland-session.txt and the e2e result is 18/18
+# (hyprland/results.json, hyprland.log).
+#
+# Every Hyprland run below ran under
+#   bwrap --dev-bind / / --tmpfs /dev/input --tmpfs /dev/dri --dev-bind /dev/dri/renderD128 /dev/dri/renderD128
+# with a private session bus, DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/...,
+# LIBSEAT_BACKEND=seatd SEATD_SOCK=/nonexistent/iwr-no-seatd and a runtime dir
+# /tmp/claude-1000/iwr-rt15N. The experiments were scratch scripts on displays
+# 150-151; their key commands are quoted below.
+
+## Option 1: Hyprland's own headless operation. Not possible (source, Hyprland 0.56.2 + aquamarine 0.15.1)
+
+- src/Compositor.cpp:309-341 always asks aquamarine for HEADLESS (mandatory), DRM (if available) and
+  WAYLAND (fallback). There is no headless-only switch; line 331 reads "// TODO: headless only".
+- aquamarine src/backend/Headless.cpp:133: CHeadlessBackend::drmFD() returns -1.
+- aquamarine src/backend/Backend.cpp:162-179: the GBM allocator comes from the first backend with a DRM fd.
+  Without one: "Cannot open backend: no allocator available", start() fails, Hyprland aborts with
+  "CBackend::create() failed!".
+- The DRM backend needs a libseat session (logind or seatd) and a KMS card (/dev/dri/card*). Both are off
+  limits here, and the bwrap above hides the card.
+- HYPRLAND_HEADLESS_ONLY=1, which hyprtester sets (hyprtester/src/main.cpp:70), is not read anywhere in
+  0.56.2's src/ (grep). Hyprland's own CI runs hyprtester in a NixOS VM with a virtio-gpu card
+  (nix/tests/default.nix).
+- Earlier log of exactly this path (cosmic host, Wayland backend refused): "Found no gpus to use", then
+  "Cannot open backend: no allocator available" (../flatpak/hyprland-blocked.txt).
+
+## Option 2: labwc 0.20.2 headless on the render node as host. Works, after three fixes
+
+Host command (isolated runtime dir, private bus, scratch -C config dir):
+  WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER=gles2 WLR_RENDER_DRM_DEVICE=/dev/dri/renderD128 \
+    LABWC_UPDATE_ACTIVATION_ENV=0 labwc -C <scratch>
+wayland-info on it:
+  interface: 'wl_drm',                                     version:  2, name:  3
+  interface: 'zwp_linux_dmabuf_v1',                        version:  4, name:  4
+  interface: 'wl_compositor',                              version:  6, name: 11
+  interface: 'xdg_wm_base',                                version:  6, name: 22
+  interface: 'zwlr_layer_shell_v1',                        version:  4, name: 51
+  	main device: 0xE280 (/dev/dri/card1 or /dev/dri/renderD128)
+That is exactly what aquamarine's Wayland backend binds (xdg_wm_base v6, zwp_linux_dmabuf_v1 v4).
+
+### 2a. Plain nesting: Hyprland starts, answers wayland-info, but never gets an output
+  Hyprland -c hyprland.conf   (WAYLAND_DISPLAY=<labwc>, under the bwrap above)
+- `hyprctl monitors -j` stayed [] for 10 s; `grim` on Hyprland: "no wl_output"; labwc's screen stayed black.
+- Hyprland's log: "Output WAYLAND-1: initialized", then nothing for WAYLAND-1. After 2 s
+  "[FallbackStateKeeper] Launch timeout of 2000ms exceeded, entering fallback state" added a headless
+  FALLBACK monitor, which it removed again.
+- Cause, aquamarine src/backend/Wayland.cpp: start() calls createOutput() (line 154) after its last
+  dispatchEvents(). The output's wl_surface/xdg_toplevel requests stay unflushed and its newOutput event
+  stays queued (idleCallbacks, line 185) until the next dispatchEvents(), which runs only when the host
+  socket is readable. A host with no input devices never sends Hyprland anything. (On a desktop, the
+  seat's keymap events arrive at once and hide this.)
+- Fix: wake it once with a short-lived virtual keyboard and pointer on the host:
+    echo sync | WAYLAND_DISPLAY=<labwc> target/debug/iwr-wl-input 1280 800
+  labwc then sends wl_seat.capabilities to Hyprland's connection.
+
+### 2b. With the wake-up: the host kills Hyprland's connection, and Hyprland spins at 100% CPU
+WAYLAND_DEBUG=client on Hyprland (its only libwayland-client connection is the one to labwc):
+  [00:12:37.964299] {Default Queue}  -> wl_surface#7.attach(nil, 0, 0)
+  [00:12:37.964300] {Default Queue}  -> wl_surface#7.commit()
+  [00:12:37.964301] {Default Queue}  -> wl_region#12.destroy()
+  [00:12:38.159994] {Default Queue} wl_seat#9.capabilities(1)
+  [00:12:38.160015] {Default Queue}  -> wl_seat#9.get_pointer(new id wl_pointer#13)
+  [00:12:38.160038] {Default Queue} wl_seat#9.capabilities(3)
+  [00:12:38.160043] {Default Queue}  -> wl_seat#9.get_keyboard(new id wl_keyboard#14)
+  [00:12:38.161565] {Default Queue}  -> zwp_linux_dmabuf_v1#5.create_params(new id zwp_linux_buffer_params_v1#15)
+  [00:12:38.161576] {Default Queue}  -> zwp_linux_buffer_params_v1#15.create_immed(new id wl_buffer#16, 1280, 800, 875713112, 0)
+  [00:12:38.161583] {Default Queue}  -> wl_surface#7.attach(wl_buffer#16, 0, 0)
+  [00:12:38.161585] {Default Queue}  -> wl_surface#7.damage_buffer(0, 0, 2147483647, 2147483647)
+  [00:12:38.161586] {Default Queue}  -> wl_surface#7.frame(new id wl_callback#17)
+  [00:12:38.161588] {Default Queue}  -> wl_surface#7.commit()
+  (no xdg_toplevel.configure, xdg_surface.configure or ack_configure anywhere before the attach)
+labwc's log at the same moment:
+  00:00:00.343 [DEBUG] [types/xdg_shell/wlr_xdg_surface.c:441] new xdg_surface 0x5555561c9540 (res 0x55555623c7c0)
+  00:00:00.344 [INFO] [wayland] error in client communication (pid 919731)
+Hyprland's log of the same experiment without WAYLAND_DEBUG ends with
+  DEBUG ]: New aquamarine output with name WAYLAND-1
+  ERR ]: Monitor WAYLAND-1 has NO PREFERRED MODE
+  DEBUG ]: Monitor WAYLAND-1: requested 1280x800@60.00Hz, using custom mode 1280x800@0.00Hz
+  WARN from aquamarine ]: Output WAYLAND-1: pending state has a non-released buffer??
+and its main thread then ran at 99.7% CPU (top -H) with no further log lines; grim on it hung until killed.
+- Cause: the wake-up's dispatchEvents() first flushes the output's initial commit and then, in the same
+  call, emits newOutput. Hyprland immediately commits a modeset with a buffer, before the host's first
+  configure can arrive. wlroots enforces xdg_surface.unconfigured_buffer (a buffer before the first
+  ack_configure is a protocol error) and disconnects the client. Hyprland's own xdg-shell
+  (src/protocols/XDGShell.cpp) never checks this, which is probably why Hyprland nested in Hyprland works.
+  After the disconnect Hyprland spins; where exactly was not traced (no debugger here), most likely on the
+  dead host socket, which stays readable.
+- Fix: start with the monitor disabled, so the first commit has no buffer. Wait until
+  `hyprctl monitors all -j` shows WAYLAND-1 with a size: the host's configure was handled, and its
+  ack_configure is queued ahead of any later attach. Then enable the monitor. The resulting order is in
+  hyprland-session.txt, "Startup order".
+
+### 2c. Enabling with `hyprctl keyword monitor`: accepted ("ok"), never applied
+- keyword only schedules a monitor reload, which runs at the next render (src/config/shared/monitor/
+  MonitorRuleManager.cpp:24-30). With no enabled monitor nothing renders, so it never runs.
+- `hyprctl reload` applies monitor rules at once (legacy/ConfigManager.cpp:1005-1008, lua/ConfigManager.cpp:816).
+  With a Lua config, keyword is refused anyway ("keyword can't work with non-legacy parsers"). The harness
+  rewrites the rule in its config and runs `hyprctl reload`.
+
+### 2d. Output size and a notification over the screenshots
+- The host's configure decides Hyprland's output size: Wayland-backend outputs count as "created by user"
+  (src/output/Monitor.cpp:228-242, 258-259), and aquamarine turns a 0x0 configure into 1280x720
+  (Wayland.cpp:543-546). Without help the output became 1280x720 (`hyprctl monitors all -j`:
+  {"name":"WAYLAND-1","width":1280,"height":720,"disabled":true}).
+  Fix: a 1280x800 host output (wlr-randr --output HEADLESS-1 --custom-mode 1280x800) and a labwc window rule
+  that fullscreens app_id "aquamarine" without server-side decorations, so every configure is 1280x800.
+- With hyprland.conf, 0.56.2 shows "You are using the .conf config format, support for which will be
+  removed in Hyprland 0.57." at the top right of every screenshot for a while. The harness writes
+  hyprland.lua instead.
+
+## Options 3 and 4 (headless Mutter or gnome-shell; a newer wlroots compositor): not tried, not needed.
+
+## Hosts that cannot work (earlier attempts: ../geometry/hyprland-nested.txt, ../flatpak/hyprland-blocked.txt)
+- sway 1.12 and weston 16: xdg_wm_base v5 ("invalid version for global xdg_wm_base (13): expected at most 5, got 6").
+- niri 26.04 nested on Xvfb: zwp_linux_dmabuf_v1 v3.
+- KWin 6.7.5 and cosmic-comp 1.9.0 nested on Xvfb: no zwp_linux_dmabuf_v1.
+
+## Other limits found
+- Hyprland's event socket does not work under the harness's runtime dir:
+  "ERR ]: Socket2 path is too long. (2) IPC will not work." The path
+  /tmp/claude-1000/iwr-rt15N/hypr/<62-char signature>/.socket2.sock is 108 bytes, one over the limit.
+  .socket.sock (107 bytes) fits, so hyprctl works. Event-stream tests (push updates) need a shorter
+  runtime dir.
+- No software (no-GPU) mode: Hyprland's Wayland backend needs dmabuf on a render node from its host, and
+  wlroots with pixman offers no dmabuf. overlay-all.sh runs Hyprland in GPU mode only.

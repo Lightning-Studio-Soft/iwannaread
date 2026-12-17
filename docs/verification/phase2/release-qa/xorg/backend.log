@@ -1,0 +1,16 @@
+2026-12-04T22:53:51.182568Z  INFO iced_layershell::x11: x11 backend compositing=true visual="0x40" xft_dpi=96.0 wm="Openbox" outputs=[Output { name: "screen", px: Rect { x: 0.0, y: 0.0, width: 1280.0, height: 800.0 }, mm: 339, primary: false, scale: 1.0, logical: Rect { x: 0.0, y: 0.0, width: 1280.0, height: 800.0 } }] override_redirect=true
+2026-12-04T22:53:51.183165Z  INFO iwannaread::shell: hotkeys provider="x11-xgrabkey" reason=X11 session, no GlobalShortcuts portal (hotkey provider unavailable: no org.freedesktop.portal.Desktop: The name org.freedesktop.portal.Desktop was not provided by any .service files; bind `iwannaread ctl <verb>` in the compositor instead)
+2026-12-04T22:53:51.183491Z  INFO iwannaread::shell: hotkey id=hold-peek how=Alt+Shift+P
+2026-12-04T22:53:51.183507Z  INFO iwannaread::shell: hotkey id=retranslate how=Alt+Shift+R
+2026-12-04T22:53:51.183515Z  INFO iwannaread::shell: hotkey id=snapshot how=Alt+Shift+S
+2026-12-04T22:53:51.183519Z  INFO iwannaread::shell: hotkey id=toggle-arrange how=Alt+Shift+A
+2026-12-04T22:53:51.256684Z  INFO iced_wgpu::window::compositor: Available alpha modes: [
+2026-12-04T22:53:51.256690Z  INFO iced_wgpu::window::compositor: Selected format: Bgra8Unorm with alpha mode: PreMultiplied
+2026-12-04T22:53:51.365384Z  INFO iced_layershell::x11: x11 window opened xid="0x1000001" namespace="iwannaread-overlay" x=0 y=0 width=1280 height=800 output="screen" scale=1.0 override_redirect=true takes_keys=false
+2026-12-04T22:53:51.540221Z  INFO iced_layershell::x11: x11 input region xid="0x1000001" rects=1 remap=false
+2026-12-04T22:53:51.598174Z  INFO iced_layershell::x11: x11 input region xid="0x1000001" rects=1 remap=false
+2026-12-04T22:53:51.609263Z  INFO iced_layershell::x11: x11 input region xid="0x1000001" rects=1 remap=false
+2026-12-04T22:53:54.622374Z  INFO iced_layershell::x11: x11 input region xid="0x1000001" rects=1 remap=false
+2026-12-04T22:53:56.148845Z  INFO iced_layershell::x11: x11 input region xid="0x1000001" rects=1 remap=false
+2026-12-04T22:53:56.238211Z  INFO iced_layershell::x11: x11 input region xid="0x1000001" rects=1 remap=false
+2026-12-04T22:54:12.737217Z  INFO iced_layershell::x11: x11 window closed xid="0x1000001"

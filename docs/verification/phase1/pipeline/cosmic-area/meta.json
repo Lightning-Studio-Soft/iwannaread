@@ -1,0 +1,13 @@
+{
+  "compositor": "cosmic",
+  "display": 203,
+  "test": "area",
+  "translator": "opus-mt",
+  "profile": "release",
+  "cpus": "taskset -c 0-3",
+  "loadavg_start": "3.94 6.71 4.55 2/5112 3437971",
+  "loadavg_end": "3.39 6.27 4.48 3/5225 3439003",
+  "clicks": 5,
+  "keys_typed": 6,
+  "dump": "/home/user/dev/iwannaread/.cache/sessions/e2e-pipeline-cosmic-203/dump"
+}

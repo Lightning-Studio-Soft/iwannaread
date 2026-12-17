@@ -1,0 +1,16 @@
+{
+  "lang": "ru",
+  "model": "default",
+  "loadavg": "24.26 25.03 23.18 15/8682 2573507",
+  "pass": true,
+  "checks": [
+    {
+      "check": "language_saved",
+      "pass": true
+    },
+    {
+      "check": "lines_translated",
+      "pass": true
+    }
+  ]
+}

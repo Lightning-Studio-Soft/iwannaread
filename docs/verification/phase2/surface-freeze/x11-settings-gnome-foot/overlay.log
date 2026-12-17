@@ -1,0 +1,111 @@
+[2m2026-12-03T00:10:42.315930Z[0m [32m INFO[0m [2miwannaread[0m[2m:[0m graphics [3mgpu[0m[2m=[0m{"nvidia":false,"overlay_backend":"default","user_backend":null}
+[2m2026-12-03T00:10:42.318469Z[0m [33m WARN[0m [2miwannaread::overlay[0m[2m:[0m IWR_FONT_REGULAR is not set or unreadable; falling back to system fonts
+[2m2026-12-03T00:10:42.318506Z[0m [33m WARN[0m [2miwannaread::overlay[0m[2m:[0m IWR_FONT_BOLD is not set or unreadable; falling back to system fonts
+[2m2026-12-03T00:10:42.332194Z[0m [32m INFO[0m [2miwannaread::shell[0m[2m:[0m no tray on this desktop [3me[0m[2m=[0mtray item could not start: failed to register to the StatusNotifierWatcher: org.freedesktop.DBus.Error.ServiceUnknown: The name org.kde.StatusNotifierWatcher was not provided by any .service files
+[2m2026-12-03T00:10:42.333954Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 backend [3mcompositing[0m[2m=[0mtrue [3mvisual[0m[2m=[0m"0x70" [3mxft_dpi[0m[2m=[0m96.0 [3mwm[0m[2m=[0m"GNOME Shell" [3moutputs[0m[2m=[0m[Output { name: "Meta-0", px: Rect { x: 0.0, y: 32.0, width: 1920.0, height: 1048.0 }, mm: 508, primary: true, scale: 1.0, logical: Rect { x: 0.0, y: 32.0, width: 1920.0, height: 1048.0 } }] [3moverride_redirect[0m[2m=[0mfalse
+[2m2026-12-03T00:10:42.335610Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/tmp/claude-1000/iwr-rt274/iwannaread.sock
+[2m2026-12-03T00:10:42.843719Z[0m [32m INFO[0m [2miced_wgpu::window::compositor[0m[2m:[0m Settings {
+    present_mode: AutoVsync,
+    backends: Backends(
+        NOOP | VULKAN | GL | METAL | DX12 | BROWSER_WEBGPU,
+    ),
+    default_font: Font {
+        family: Name(
+            "Noto Sans CJK JP",
+        ),
+        weight: Normal,
+        stretch: Normal,
+        style: Normal,
+    },
+    default_text_size: Pixels(
+        16.0,
+    ),
+    antialiasing: None,
+}
+[2m2026-12-03T00:10:42.905520Z[0m [32m INFO[0m [2miced_wgpu::window::compositor[0m[2m:[0m Available adapters: [
+    AdapterInfo {
+        name: "AMD Radeon 8060S Graphics (RADV STRIX_HALO)",
+        vendor: 4098,
+        device: 5510,
+        device_type: IntegratedGpu,
+        device_pci_bus_id: "0000:c3:00.0",
+        driver: "radv",
+        driver_info: "Mesa 26.2.4",
+        backend: Vulkan,
+        subgroup_min_size: 32,
+        subgroup_max_size: 64,
+        transient_saves_memory: false,
+    },
+    AdapterInfo {
+        name: "llvmpipe (LLVM 21.1.8, 256 bits)",
+        vendor: 65541,
+        device: 0,
+        device_type: Cpu,
+        device_pci_bus_id: "",
+        driver: "llvmpipe",
+        driver_info: "Mesa 26.2.4 (LLVM 21.1.8)",
+        backend: Vulkan,
+        subgroup_min_size: 8,
+        subgroup_max_size: 8,
+        transient_saves_memory: false,
+    },
+    AdapterInfo {
+        name: "AMD Radeon 8060S Graphics (radeonsi, strix_halo, ACO, DRM 3.64, 7.2.9)",
+        vendor: 4098,
+        device: 0,
+        device_type: Other,
+        device_pci_bus_id: "",
+        driver: "",
+        driver_info: "4.6 (Core Profile) Mesa 26.2.4",
+        backend: Gl,
+        subgroup_min_size: 4,
+        subgroup_max_size: 128,
+        transient_saves_memory: false,
+    },
+]
+[2m2026-12-03T00:10:42.908129Z[0m [32m INFO[0m [2miced_wgpu::window::compositor[0m[2m:[0m Selected: AdapterInfo {
+    name: "AMD Radeon 8060S Graphics (RADV STRIX_HALO)",
+    vendor: 4098,
+    device: 5510,
+    device_type: IntegratedGpu,
+    device_pci_bus_id: "0000:c3:00.0",
+    driver: "radv",
+    driver_info: "Mesa 26.2.4",
+    backend: Vulkan,
+    subgroup_min_size: 32,
+    subgroup_max_size: 64,
+    transient_saves_memory: false,
+}
+[2m2026-12-03T00:10:42.908427Z[0m [32m INFO[0m [2miced_wgpu::window::compositor[0m[2m:[0m Available formats: Copied {
+    it: Iter(
+        [
+            Bgra8UnormSrgb,
+            Bgra8Unorm,
+        ],
+    ),
+}
+[2m2026-12-03T00:10:42.908603Z[0m [32m INFO[0m [2miced_wgpu::window::compositor[0m[2m:[0m Filtered formats (no special features): [
+    Bgra8UnormSrgb,
+    Bgra8Unorm,
+]
+[2m2026-12-03T00:10:42.908768Z[0m [32m INFO[0m [2miced_wgpu::window::compositor[0m[2m:[0m Available alpha modes: [
+    PreMultiplied,
+    Inherit,
+]
+[2m2026-12-03T00:10:42.908917Z[0m [32m INFO[0m [2miced_wgpu::window::compositor[0m[2m:[0m Selected format: Bgra8Unorm with alpha mode: PreMultiplied
+[2m2026-12-03T00:10:44.046201Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 window opened [3mxid[0m[2m=[0m"0x800001" [3mnamespace[0m[2m=[0m"iwannaread-overlay" [3mx[0m[2m=[0m0 [3my[0m[2m=[0m32 [3mwidth[0m[2m=[0m1920 [3mheight[0m[2m=[0m1048 [3moutput[0m[2m=[0m"Meta-0" [3mscale[0m[2m=[0m1.0 [3moverride_redirect[0m[2m=[0mfalse [3mtakes_keys[0m[2m=[0mfalse
+[2m2026-12-03T00:10:44.083895Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 input region [3mxid[0m[2m=[0m"0x800001" [3mrects[0m[2m=[0m1 [3mremap[0m[2m=[0mtrue
+[2m2026-12-03T00:10:44.087305Z[0m [34mDEBUG[0m [2miced_layershell::x11[0m[2m:[0m x11 withdrawn [3mms[0m[2m=[0m2
+[2m2026-12-03T00:10:44.135027Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 input region [3mxid[0m[2m=[0m"0x800001" [3mrects[0m[2m=[0m1 [3mremap[0m[2m=[0mtrue
+[2m2026-12-03T00:10:44.142416Z[0m [34mDEBUG[0m [2miced_layershell::x11[0m[2m:[0m x11 withdrawn [3mms[0m[2m=[0m7
+[2m2026-12-03T00:10:45.308744Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 window opened [3mxid[0m[2m=[0m"0x800024" [3mnamespace[0m[2m=[0m"iwannaread-settings" [3mx[0m[2m=[0m1400 [3my[0m[2m=[0m32 [3mwidth[0m[2m=[0m520 [3mheight[0m[2m=[0m1048 [3moutput[0m[2m=[0m"Meta-0" [3mscale[0m[2m=[0m1.0 [3moverride_redirect[0m[2m=[0mfalse [3mtakes_keys[0m[2m=[0mtrue
+[2m2026-12-03T00:10:47.728455Z[0m [34mDEBUG[0m [2miced_layershell::x11[0m[2m:[0m x11 cursor [3minteraction[0m[2m=[0mPointer [3mcursor[0m[2m=[0m8388682
+[2m2026-12-03T00:10:47.766191Z[0m [34mDEBUG[0m [2miced_layershell::x11[0m[2m:[0m x11 cursor [3minteraction[0m[2m=[0mGrab [3mcursor[0m[2m=[0m8388686
+[2m2026-12-03T00:10:47.804546Z[0m [34mDEBUG[0m [2miced_layershell::x11[0m[2m:[0m x11 cursor [3minteraction[0m[2m=[0mNone [3mcursor[0m[2m=[0m8388690
+[2m2026-12-03T00:10:48.621574Z[0m [34mDEBUG[0m [2miced_layershell::x11[0m[2m:[0m x11 cursor [3minteraction[0m[2m=[0mText [3mcursor[0m[2m=[0m8388694
+[2m2026-12-03T00:10:48.700015Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 keyboard focus taken on click [3mxid[0m[2m=[0m"0x800024" [3mfrom[0m[2m=[0mNone
+[2m2026-12-03T00:10:50.652220Z[0m [34mDEBUG[0m [2miced_layershell::x11[0m[2m:[0m x11 clipboard read [3mok[0m[2m=[0mtrue
+[2m2026-12-03T00:10:50.904732Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 keyboard focus taken on click [3mxid[0m[2m=[0m"0x800024" [3mfrom[0m[2m=[0mNone
+[2m2026-12-03T00:10:53.173353Z[0m [34mDEBUG[0m [2miced_layershell::x11[0m[2m:[0m x11 cursor [3minteraction[0m[2m=[0mNone [3mcursor[0m[2m=[0m8388690
+[2m2026-12-03T00:10:53.964383Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 window closed [3mxid[0m[2m=[0m"0x800024"
+[2m2026-12-03T00:10:55.103450Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 window closed [3mxid[0m[2m=[0m"0x800001"

@@ -1,0 +1,75 @@
+{
+  "tag": "05-follow-wl-sway",
+  "compositor": "sway",
+  "source": "follow-wl",
+  "note": "",
+  "geometry": {
+    "source": "sway get_tree: rect + window_rect",
+    "query_ms": 2,
+    "name": "iwr-game",
+    "app_id": "iwr-game",
+    "shell": "xdg_shell",
+    "type": "floating_con",
+    "rect": {
+      "x": 150,
+      "y": 145,
+      "width": 800,
+      "height": 475
+    },
+    "window_rect": {
+      "x": 2,
+      "y": 0,
+      "width": 796,
+      "height": 473
+    },
+    "deco_rect": {
+      "x": 150,
+      "y": 120,
+      "width": 800,
+      "height": 25
+    },
+    "x": 152,
+    "y": 145,
+    "w": 796,
+    "h": 473,
+    "before_move": {
+      "x": 2,
+      "y": 25
+    },
+    "moved_by": "swaymsg floating enable, move position 150 120",
+    "window_moved": true
+  },
+  "probe_rect": [
+    192,
+    485,
+    720,
+    120
+  ],
+  "check": {
+    "image": "/home/user/dev/iwannaread/.cache/s5-all/sway/s5-follow-wl/05-follow-wl-sway.png",
+    "rect": [
+      192,
+      485,
+      720,
+      120
+    ],
+    "ring_pixels": 3344,
+    "ring_magenta": 3344,
+    "yellow_pixels": 0,
+    "first_yellow": null,
+    "inside": [
+      26,
+      42,
+      108
+    ],
+    "inside_is_navy": true,
+    "outside": [
+      34,
+      114,
+      84
+    ],
+    "outside_ok": true,
+    "pass": true
+  },
+  "pass": true
+}

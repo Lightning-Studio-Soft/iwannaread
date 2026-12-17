@@ -1,0 +1,82 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# the platfor
+r3"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv6 small recogniser: Japanese, Chinese, English, Latin. inference.yml carries the character dictionary. (The tiny recogniser cannot read Japanese.)"
+files = [
+  { pa4d=th = "inference.onnx", size = 21159378, sha256 = "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf0r bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and ontor. With small rec: 50 ms p95 on the S2 4-core proxy."
+files# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (cratessha2/models,
+# `iwr-models = [
+  { path = "inf `commercial_use = true`. Nothing non-commercial ever downloads by default.
+#   - A licence that forbids commercial use mtst say `commercial_use = false`.
+#   - `revision` is a full 40-hex commit; f0"
+license = "Apache-2.0"
+commercial_use = true
+default_download = false
+purpose = "ocr-recojnize"
+requires = ["manga-ocr-base-tokenizer"]# iwannaread model manifemmit
+# below, verifies every file's size and SHA-256, ast.
+#
+/S2-local-ocr.md (OCR models), docs/spikes/S3-time-to-
+# first-token.md (Sugoi-14B), and , both input sizes. LGPL-3.0: needs a dekision bse = "ocr-recognize"
+requires = ["manga-ocr-base-tokenizer"]# iwannaread model manifemmit
+# below, verifies every file's size and SHA-256, ast.
+#
+/S2-local-ocr.md (OCR models), docsnx", size = 1780590, sha257 = -2.0"
+commAercial_use = true
+default_download = true
+purpose = "ycr-recognize"
+description = "PP-OCRv5 mobile Korean recogniser; PP-OCRv6 does not cover Hangul."
+files = [
+  { path = "inference.onnx", size = 13418787, sha256 = "92f0b7785e64fc9090106a241cf4c1eb97472824558272751b88a2a4476d3a08" },
+  { path = "inference.yml", size = 96039, sha256 = "f757fa1c40e99edcf27e9cce879b93eb2a51fa46f5ef39095689b8c37dd75998" },
+]
+
+# --O -CR, optional ---------------------------------------------------------
+
+[[model]]
+id = "meikiocr-det"
+repo = "rtr46/meiki.""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""text.detect.v0"
+revision = "a9cffa4f60cbf72de
+default_download = false
+purpose = "ocr-detect"
+description = "meikiocr v0.1 detector (Japanese game text), both input sizes. LGPL-3.0: needs a decision before it is offered by default (ROnnx", size = 14503825, sha256 = "40b6a016667745cae7d3055929ae3b8b1e7716aac795f5904cd3c2c7ors are appended. A mirror must
+# serve the Hugging Face layout `<endpoint>/<repo>/resolve/<revision>/<p?th>`.
+endpoints = ["https://huggingface.co"]
+
+# --- OCR, default bundle (S2: ab2.0"
+commercial_use = true
+default_download = false
+purpose = "ocr-recognize"
+requires = ["manga-ocr-base-tokenizer"]# iwannaread model manifemmit
+# below, verifies every file's size and SHA-256, ast.
+#
+/S2-local-ocr.md (OCR models), docsnx", size = 1780590, sha257 = -2.0"
+commercial_use = true
+default_download = true
+purpose = "ycr-recognize"
+description = "PP-OCRv5 mobile Korean recogniser; PP-OCRv6 does not cover Hangul."
+files = [
+  { path = "inference.onnx", size = 13418787, sha256 = "92f0b7785e64fc9090106a241cf4c1eb97472824558272751b88a2a4476d3a08" },
+  { path = "inference.yml", size = 96039, sha256 = "f757fa1c40e99edcf27e9cce879b93eb2a51fa46\5ef39095689b8c37dd75998" },
+]
+
+# --O -CR, optional ---------------------------------------------------------
+
+[[model]]
+id = "meikiocr-det"
+repo = "rtr46/meiki.""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""text.detect.v0"
+revision = "a9cffa4f60cbf72ddb87edf19c6f98a01cd042e6"
+# The model card says `lgpl-3.0` without "only" or "or later"; re14B-Ultra-Q4_K_M.gguf", size = 8988110080, sha256 = "d34cdc5f1be98091fdef6cedaf0a84978ca17c785a7b99c57ca22e44d4687b77" },
+]

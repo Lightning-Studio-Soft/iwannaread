@@ -1,0 +1,19 @@
+warning[license-not-encountered]: license was not encountered
+   ┌─ /home/user/dev/iwannaread/deny.toml:22:4
+   │
+22 │   "CDLA-Permissive-2.0",
+   │    ━━━━━━━━━━━━━━━━━━━ unmatched license allowance
+
+warning[license-not-encountered]: license was not encountered
+   ┌─ /home/user/dev/iwannaread/deny.toml:19:4
+   │
+19 │   "MPL-2.0",
+   │    ━━━━━━━ unmatched license allowance
+
+warning[license-not-encountered]: license was not encountered
+   ┌─ /home/user/dev/iwannaread/deny.toml:20:4
+   │
+20 │   "OFL-1.1",
+   │    ━━━━━━━ unmatched license allowance
+
+advisories ok, bans ok, licenses ok, sources ok

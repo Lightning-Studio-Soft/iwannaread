@@ -1,0 +1,8 @@
+cosmic ready: WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt302 Xvfb=:302
+PASS models_seeded_and_verified
+PASS probe_reports_no_backend
+true
+PASS probe_sees_no_layer_shell
+PASS run_exits_3_not_a_crash
+PASS run_says_why
+results: /home/user/dev/iwannaread-wt/release-qa/docs/verification/phase2/release-qa/cosmic/packaging-flatpak-cosmic-results.json (fail=0)

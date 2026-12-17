@@ -1,0 +1,6 @@
+# The phone view (0.0.0.0:47615 in the guest) fetched from the host through QEMU's forward 127.0.0.1:47616,
+# so the request enters the guest on its network interface and passes firewalld. Token not recorded.
+# 2026-10-10T01:57:38Z
+zone FedoraWorkstation: HTTP 200 (title: iwannaread)
+zone public: HTTP 000 
+restored: FedoraWorkstation

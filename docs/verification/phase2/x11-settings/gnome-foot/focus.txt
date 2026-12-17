@@ -1,0 +1,2 @@
+2026-12-02T22:48:38.197335Z  INFO iced_layershell::x11: x11 keyboard focus taken on click xid="0x600024" from=None
+2026-12-02T22:48:40.392288Z  INFO iced_layershell::x11: x11 keyboard focus taken on click xid="0x600024" from=None

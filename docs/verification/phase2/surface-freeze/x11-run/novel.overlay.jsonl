@@ -1,0 +1,10 @@
+{"event":"heartbeat","filled":false,"input_region":[],"live_frames":0,"mode":"reading","mono_ns":366123335056140,"outputs":[],"panel":{"height":120.0,"width":896.0,"x":0.0,"y":0.0},"presses":0,"surface":null}
+{"event":"layout","mono_ns":366123361506637,"outputs":[{"id":"screen","name":"screen","rect":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"safe_area":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"scale":null,"work_area":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0}}]}
+{"event":"surface_requested","mono_ns":366123377681270,"output":"screen"}
+{"event":"frame","height":800,"mono_ns":366124279779461,"rect":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"width":1280}
+{"event":"surface","mono_ns":366124280072733,"output":"screen","size":{"height":800.0,"width":1280.0}}
+{"event":"frame","height":800,"mono_ns":366132798256579,"rect":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"width":1280}
+{"event":"frame","height":800,"mono_ns":366135311446247,"rect":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"width":1280}
+{"event":"frame","height":800,"mono_ns":366137565179749,"rect":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"width":1280}
+{"event":"frame","height":800,"mono_ns":366140260043333,"rect":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"width":1280}
+{"event":"frame","height":800,"mono_ns":366142750603733,"rect":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"width":1280}

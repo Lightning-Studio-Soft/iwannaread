@@ -1,0 +1,23 @@
+WAYLAND_DISPLAY=wayland-kwin
+/run/flatpak/:
+total 0
+drwx------ 5 user users 160 Oct  8 18:42 .
+drwx------ 6 user users 180 Oct  8 18:42 ..
+drwx------ 3 user users  60 Oct  8 18:42 app
+srwxr-xr-x 1 user users   0 Oct  8 18:42 bus
+drwx------ 3 user users  60 Oct  8 18:42 .flatpak
+drwx------ 2 user users 120 Oct  8 18:42 ld.so.conf.d
+-rw------- 1 user users   0 Oct  8 18:42 per-app-dirs-ref
+srwxr-xr-x 1 user users   0 Oct  8 18:42 wayland-kwin
+
+/run/user/1000/:
+total 0
+drwx------ 2 user users 140 Oct  8 18:42 .
+drwx------ 3 user users  60 Oct  8 18:42 ..
+lrwxrwxrwx 1 user users  17 Oct  8 18:42 app -> ../../flatpak/app
+lrwxrwxrwx 1 user users  17 Oct  8 18:42 bus -> ../../flatpak/bus
+lrwxrwxrwx 1 user users  22 Oct  8 18:42 .flatpak -> ../../flatpak/.flatpak
+lrwxrwxrwx 1 user users  22 Oct  8 18:42 flatpak-info -> ../../../.flatpak-info
+lrwxrwxrwx 1 user users  26 Oct  8 18:42 wayland-kwin -> ../../flatpak/wayland-kwin
+2448 2368 0:77 /tmp/claude-1000/iwr-rt132/.flatpak/wl/wayland-8R3TW3 /run/flatpak/wayland-kwin ro,nosuid,nodev,relatime master:804 - tmpfs tmpfs rw,size=13116308k,nr_inodes=3279077,mode=700,uid=1000,gid=100
+F: Created Wayland socket with security context: /tmp/claude-1000/iwr-rt132/.flatpak/wl/wayland-8R3TW3

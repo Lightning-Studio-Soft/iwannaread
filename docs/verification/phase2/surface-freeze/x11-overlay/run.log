@@ -1,0 +1,39 @@
+X11 session :270 up (wm openbox, 1280x800, Xft.dpi 96); source /home/user/dev/iwannaread-wt/surface-freeze/.cache/sessions/e2e-x11-overlay-openbox-270/env
+RESOURCE_MANAGER(STRING) = "Xft.dpi:\t96"
+PASS detection picks the X11 backend (no WAYLAND_DISPLAY)
+PASS probe calls it implemented
+PASS the overlay reports the x11 backend
+PASS the overlay window has a 32-bit TrueColor (ARGB) visual
+PASS _NET_WM_STATE has ABOVE, SKIP_TASKBAR and SKIP_PAGER
+PASS _NET_WM_WINDOW_TYPE is UTILITY
+PASS WM_HINTS input = False
+PASS override-redirect is true
+PASS the window covers the output (1280x800 at 0,0)
+grip 628,599.6 24x24; input shape 628,599 24x25
+PASS Reading: the input shape is the app's region (at most 2 rects, the first covering the grip in whole pixels)
+PASS the game has the input focus, not the overlay
+PASS the game is the active window
+PASS the overlay is the topmost window, above the fullscreen game
+PASS transparent: the game shows unchanged away from the panel (4 probes)
+panel corner probe (266,698): game 29,31,64, overlay 17,20,37
+PASS blended: the panel's backplate changes the game pixel without hiding it
+PASS Reading: a click on the panel body reaches the game
+PASS Reading: the overlay did not get that click
+PASS keys typed with the pointer over the panel reach the game
+PASS Arrange: the input shape is the whole window
+PASS Arrange: the panel takes the click
+PASS Arrange: the game did not get it
+drag: panel y 600 -> 300
+PASS Arrange: a drag moves the panel up (y 600 -> 300)
+PASS the game kept the focus through Arrange and the drag
+PASS back in Reading: the input shape shrinks to the grip again
+top after the game was raised: iwannaread-overlay iwannaread-overlay 
+PASS after the game is activated and raised, the overlay is still topmost
+panel probe after raise: game 167,110,145, screen 79,56,73
+PASS the panel is still drawn over the game after the raise
+PASS the game never lost focus while the overlay ran (no focus=false in its log)
+top after a second fullscreen window was mapped: iwannaread-overlay iwannaread-overlay 
+PASS a fullscreen window mapped after the overlay does not cover it
+re-raises logged: 1
+PASS the override-redirect overlay re-raised itself (x11 re-raised in its log)
+results: /home/user/dev/iwannaread-wt/surface-freeze/docs/verification/phase2/surface-freeze/x11-overlay/results.json (fail=0)

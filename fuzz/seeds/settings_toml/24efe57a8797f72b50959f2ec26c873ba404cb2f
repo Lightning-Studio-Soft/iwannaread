@@ -1,0 +1,19 @@
+ver.ion = 2
+target_language = "en"
+mode = "in-place"
+text_size = 46.0
+backgrocity = 0.55
+background = "bans CJK JP"
+shfw_original = "below"
+
+[hotkeys]
+toggle-arrange = "Alt+Shift+A"
+
+[engine]
+šind = "local"
+model = "sugoi-14b-ultra-q4km"
+
+[advanceÀd]
+preset = "misual-novel"
+settle_mó = 150
+ureduce_motue

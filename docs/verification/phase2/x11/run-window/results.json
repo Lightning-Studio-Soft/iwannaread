@@ -1,0 +1,116 @@
+{
+  "compositor": "openbox",
+  "display": 272,
+  "mode": "run-window",
+  "translator": "opus-mt",
+  "checks": [
+    {
+      "check": "the app reports the x11 overlay backend",
+      "pass": true
+    },
+    {
+      "check": "capture: X11 window capture of the game, a source that excludes the overlay",
+      "pass": true
+    },
+    {
+      "check": "line 1 read exactly (今日は雨が降っています)",
+      "pass": true
+    },
+    {
+      "check": "line 1's translation is drawn in the subtitle bar",
+      "pass": true
+    },
+    {
+      "check": "hotkeys: the app picked the XGrabKey provider",
+      "pass": true
+    },
+    {
+      "check": "hotkeys: toggle-arrange has a key",
+      "pass": true
+    },
+    {
+      "check": "hotkey (Alt+Shift+A) enters Arrange",
+      "pass": true
+    },
+    {
+      "check": "hotkey (Alt+Shift+A) again goes back to Reading",
+      "pass": true
+    },
+    {
+      "check": "the game never got the hotkey's key (a)",
+      "pass": true
+    },
+    {
+      "check": "the game kept the focus through the hotkeys",
+      "pass": true
+    },
+    {
+      "check": "in place: line 1's translation is drawn over the line",
+      "pass": true
+    },
+    {
+      "check": "in place: the screen over the line changed (RMSE > 0.05)",
+      "pass": true
+    },
+    {
+      "check": "pause: the overlay reports paused",
+      "pass": true
+    },
+    {
+      "check": "the game shows line 2",
+      "pass": true
+    },
+    {
+      "check": "pause: nothing was read or translated in 8 s",
+      "pass": true
+    },
+    {
+      "check": "pause: the overlay still shows line 1's translation",
+      "pass": true
+    },
+    {
+      "check": "resume: line 2's translation replaces line 1's",
+      "pass": true
+    },
+    {
+      "check": "OCR ran at least twice (line 1, line 2)",
+      "pass": true
+    },
+    {
+      "check": "no OCR result holds Latin text (the overlay's English is never read)",
+      "pass": true
+    },
+    {
+      "check": "the first read after resume is line 2 exactly, the game's Japanese, not the English on screen there",
+      "pass": true
+    },
+    {
+      "check": "the game kept the focus to the end",
+      "pass": true
+    },
+    {
+      "check": "no panic",
+      "pass": true
+    },
+    {
+      "check": "mini game: X11 window capture of iwr-novel",
+      "pass": true
+    },
+    {
+      "check": "mini game: at least 3 lines translated",
+      "pass": true
+    },
+    {
+      "check": "mini game: a translation is drawn (status text)",
+      "pass": true
+    },
+    {
+      "check": "mini game: no OCR line holds a translation the overlay drew",
+      "pass": true
+    },
+    {
+      "check": "mini game: no panic",
+      "pass": true
+    }
+  ]
+}

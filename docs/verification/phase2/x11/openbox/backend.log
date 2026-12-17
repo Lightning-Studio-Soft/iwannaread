@@ -1,0 +1,8 @@
+[2m2026-12-02T21:47:49.593881Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 backend [3mcompositing[0m[2m=[0mtrue [3mvisual[0m[2m=[0m"0x40" [3mscale[0m[2m=[0m1.0 [3mwm[0m[2m=[0m"Openbox" [3moutputs[0m[2m=[0m[Output { name: "screen", px: Rect { x: 0.0, y: 0.0, width: 1280.0, height: 800.0 }, primary: false }] [3moverride_redirect[0m[2m=[0mtrue
+[2m2026-12-02T21:47:49.721234Z[0m [32m INFO[0m [2miced_wgpu::window::compositor[0m[2m:[0m Available alpha modes: [
+[2m2026-12-02T21:47:49.721565Z[0m [32m INFO[0m [2miced_wgpu::window::compositor[0m[2m:[0m Selected format: Bgra8Unorm with alpha mode: PreMultiplied
+[2m2026-12-02T21:47:49.848944Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 window opened [3mxid[0m[2m=[0m"0xc00001" [3mnamespace[0m[2m=[0m"iwannaread-overlay" [3mx[0m[2m=[0m0 [3my[0m[2m=[0m0 [3mwidth[0m[2m=[0m1280 [3mheight[0m[2m=[0m800 [3moverride_redirect[0m[2m=[0mtrue [3mtakes_keys[0m[2m=[0mfalse
+[2m2026-12-02T21:47:49.885680Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 input region [3mxid[0m[2m=[0m"0xc00001" [3mrects[0m[2m=[0m1 [3mremap[0m[2m=[0mfalse
+[2m2026-12-02T21:47:55.475552Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 input region [3mxid[0m[2m=[0m"0xc00001" [3mrects[0m[2m=[0m1 [3mremap[0m[2m=[0mfalse
+[2m2026-12-02T21:48:03.109095Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 input region [3mxid[0m[2m=[0m"0xc00001" [3mrects[0m[2m=[0m1 [3mremap[0m[2m=[0mfalse
+[2m2026-12-02T21:48:07.103079Z[0m [32m INFO[0m [2miced_layershell::x11[0m[2m:[0m x11 re-raised [3mwindows[0m[2m=[0m1

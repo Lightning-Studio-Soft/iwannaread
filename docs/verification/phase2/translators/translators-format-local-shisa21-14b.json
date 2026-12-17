@@ -1,0 +1,86 @@
+{
+  "run": "translators-local-shisa21-14b",
+  "model": "shisa21-14b",
+  "lines": 300,
+  "errors": 0,
+  "error_examples": [],
+  "speaker_echo_raw": 51,
+  "speaker_echo_left": 31,
+  "wrapping_quotes_raw": 6,
+  "multi_line": 16,
+  "meta_commentary": 190,
+  "japanese_left": 54,
+  "empty": 0,
+  "too_long": 87,
+  "examples": {
+    "speaker_echo_raw": [
+      "s01-02",
+      "s02-01",
+      "s03-02",
+      "s03-06",
+      "s04-02",
+      "s04-05",
+      "s05-01",
+      "s06-01"
+    ],
+    "speaker_echo_left": [
+      "s03-06",
+      "s15-01",
+      "s15-02",
+      "s15-03",
+      "s15-04",
+      "s15-05",
+      "s15-06",
+      "s15-07"
+    ],
+    "wrapping_quotes_raw": [
+      "s11-12",
+      "s12-04",
+      "s14-02",
+      "s14-10",
+      "s14-12",
+      "s18-08"
+    ],
+    "multi_line": [
+      "s02-01",
+      "s04-01",
+      "s05-01",
+      "s06-01",
+      "s07-01",
+      "s08-01",
+      "s09-01",
+      "s10-01"
+    ],
+    "meta_commentary": [
+      "s02-01",
+      "s02-02",
+      "s02-03",
+      "s02-04",
+      "s02-05",
+      "s02-06",
+      "s02-07",
+      "s02-08"
+    ],
+    "japanese_left": [
+      "s02-01",
+      "s02-04",
+      "s02-05",
+      "s04-01",
+      "s04-04",
+      "s04-06",
+      "s05-01",
+      "s05-03"
+    ],
+    "empty": [],
+    "too_long": [
+      "s02-01",
+      "s02-04",
+      "s02-05",
+      "s02-07",
+      "s04-01",
+      "s04-02",
+      "s04-04",
+      "s04-05"
+    ]
+  }
+}

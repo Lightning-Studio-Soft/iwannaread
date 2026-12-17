@@ -1,0 +1,81 @@
+{
+  "compositor": "hyprland",
+  "game_size": [
+    1280.0,
+    800.0
+  ],
+  "checks": [
+    {
+      "check": "backend_is_layer_shell",
+      "pass": true
+    },
+    {
+      "check": "starts_in_reading_mode",
+      "pass": true
+    },
+    {
+      "check": "reading_input_region_empty",
+      "pass": true
+    },
+    {
+      "check": "game_visible_through_overlay",
+      "pass": true
+    },
+    {
+      "check": "panel_backplate_drawn",
+      "pass": true
+    },
+    {
+      "check": "reading_click_reaches_game",
+      "pass": true
+    },
+    {
+      "check": "reading_click_not_seen_by_overlay",
+      "pass": true
+    },
+    {
+      "check": "keys_reach_game_while_reading",
+      "pass": true
+    },
+    {
+      "check": "overlay_gets_no_keys_while_reading",
+      "pass": true
+    },
+    {
+      "check": "arrange_input_region_is_panel",
+      "pass": true
+    },
+    {
+      "check": "arrange_click_taken_by_overlay",
+      "pass": true
+    },
+    {
+      "check": "arrange_click_not_seen_by_game",
+      "pass": true
+    },
+    {
+      "check": "drag_moved_panel_x",
+      "pass": true
+    },
+    {
+      "check": "drag_moved_panel_y",
+      "pass": true
+    },
+    {
+      "check": "drag_click_not_seen_by_game",
+      "pass": true
+    },
+    {
+      "check": "keys_reach_game_while_arranging",
+      "pass": true
+    },
+    {
+      "check": "overlay_gets_no_keys_while_arranging",
+      "pass": true
+    },
+    {
+      "check": "reading_again_click_reaches_game",
+      "pass": true
+    }
+  ]
+}

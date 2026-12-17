@@ -1,0 +1,5 @@
+versioe = "sugoi-13b-ula-q4km"
+
+[advanced]
+preset ="visual-novel"
+s.ttlece_motnio = true

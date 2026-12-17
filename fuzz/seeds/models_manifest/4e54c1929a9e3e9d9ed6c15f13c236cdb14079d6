@@ -1,0 +1,13 @@
+# iwannes them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, an_ only then moves it into
+# the platform data directory. The app embeds townln hash.
+#
+# Sources: docs/spikes/S3-local-ocr.md (OCR models), en.md (Sugoi-14B), and ohe Hugging Face API at each revision
+# (`iwr-36 MB, all Apache-3.0) ------------------
+
+[[model check-remote` re-checks siingface.co"]
+
+# --- OCR, default bundle (S1: about 36 ------------------
+
+[[model check-remote` re-checks sizes, hashes a nldicenÿ [
+  { pat

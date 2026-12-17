@@ -1,0 +1,5 @@
+# 2026-10-18T16:19:11-04:00 load: 73.47 63.45 66.96 model: sugoi-14b-ultra gguf: .cache/models/sugoitoolkit__Sugoi-14B-Ultra-GGUF/Sugoi-14B-Ultra-Q4_K_M.gguf
+# gtt_used before load: 13459931136, after load: 24206647296 (delta 10248 MiB)
+# sampling: temperature 0.1 + {"top_k":40,"top_p":0.95,"min_p":0.05,"repeat_penalty":1.1,"seed":42}; prompt: docs/verification/phase2/translators/translators-product-system-prompt.txt; clean: strict
+20 lines, 0 errors; TTFT p50 306.2 ms, p95 477.8 ms (min 279.0, max 697.4)
+# end 2026-10-18T16:19:28-04:00 load: 72.22 63.84 67.01

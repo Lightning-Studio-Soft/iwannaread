@@ -1,0 +1,40 @@
+{
+  "refs": "eval/mt/vn-lines-v1.jsonl",
+  "hyps": "docs/verification/phase2/translators/translators-screen-gptoss20b-groq.jsonl",
+  "scored": 10,
+  "reference_lines": 300,
+  "missing": 290,
+  "missing_policy": "skipped",
+  "chrf_name": "chrF2",
+  "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|impl:mt-eval-0.1.0 (sacreBLEU-2.6.0-compatible)",
+  "chrf": 33.55027919442894,
+  "chrf_pp_name": "chrF2++",
+  "chrf_pp_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|impl:mt-eval-0.1.0 (sacreBLEU-2.6.0-compatible)",
+  "chrf_pp": 32.53124045332212,
+  "by_register": {
+    "casual": {
+      "n": 9,
+      "chrf": 32.06567530921933,
+      "chrf_pp": 31.307966616396637
+    },
+    "narration": {
+      "n": 1,
+      "chrf": 46.443193266700455,
+      "chrf_pp": 43.13610830744107
+    }
+  },
+  "by_honorific": {
+    "no-honorific": {
+      "n": 10,
+      "chrf": 33.55027919442894,
+      "chrf_pp": 32.53124045332212
+    }
+  },
+  "by_scene": {
+    "s01": {
+      "n": 10,
+      "chrf": 33.55027919442894,
+      "chrf_pp": 32.53124045332212
+    }
+  }
+}

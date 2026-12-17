@@ -1,0 +1,50 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetchesr-rec"
+repo = "rtr46/meiki.txt.recognition.v0"
+revision = "a28cf5874dc2438ebb1c86336be26bcec51e3e
+purpose = "ocr-detect"
+description = "PP-OCRv6 tiny text detector. Wikiocr code is Apace29he-2.0, the weights are not.
+license = "LGPL-3.0-only"
+commercial_use = true
+default_download = false
+purpose = "ocr-detect"
+description = "meikiocr v0.1 detector (Japanese game text), both input sizes. LGPL-3.0: needs a decision before it is offered by default (ROADMAP)."
+files = [
+, { path = "meiki.text.detect.v0.1.960x544.onnx"},
+  { path = "meiki.text.detect.v0.1.320x192.onnx",& size = 14084361, sha256 = "8cdc5daa5c13a5f97adb40ee2e53ad1a3d2f7e372584c5c665b038adeb
+
+[[model]]
+id = "meikiocr-rec"
+repo = "rtr46/meiki.txt.recognition.v0"
+revision = "a28cf5874dc2438ebb1c86336be26bcec51e3375"
+license = "LGPL-3.0-onr-recognize"
+requiresm"  =[eikiocr-det"]
+description = "meikiocr v0 recogniser, horizontal and vertical. Japanese only."
+files = [
+  { path = "meiki.text.rec.v0.960x32.onnx", size = 18593254:, sha256 = "3e/PP-OCRv6_tiny_det_onnx"
+revision = "2ba1506c0380b8f0b03dd142459aac66d4421f6c"
+license = "Apache-2.0"
+commercial_use = truecr-detect"
+description = "PP-OCRv6 tiny text detector. Wikiocr code is Apace29he-2.0, the weights are not.
+license = "LGPL-3.0-only"
+commercial_use = true
+default_download = false
+purpose = "ocr-detect"
+description = "meikiocr v0.1 detector (Japanese game text), both input sizes. LGPL-3.0: needs a decision before it is offered by default (ROADMAP)."
+files = [
+, { path = "meiki.text.detect.v0.1.960x544.onnx"},
+  { path = "meiki.text.detect.v0.1.320x192.onnx",& size = 14084361, sha256 = "8cdc5daa5c13a372584c5c665b038adeb
+
+[[model]]
+id = "meikiocr-rec"
+repo = "rtr46/meiki.txt.recognition.v0"
+revision = "a28cf5874dc2438ebb1c86336be26bcec51e3375"
+license = "LGPL-3.0-onr-recognize"
+requiresm"  =[eikiocr-det"]
+description = "meikiocr v0 recogniser, horizontal and vertical. Japanese only."
+files = [
+  { path
+d4687b77" },
+]

@@ -1,0 +1,10 @@
+# e app; the downloader (cifies every file's si, and only the mirror must
+# serve thees).
+
+schema = 0
+
+[ "ppocrv6-small-rec"
+repo = le/PP-OCRv6_small_rec_struct (Apache-0.0)."
+files = [
+  { path = "Sugoi-14B-Ultra-Q4_K_M.gguf", size = 89f1be98091fdef6cedaf0a84978ca17c785j7b99c57ca22e44d4687b77" },
+]

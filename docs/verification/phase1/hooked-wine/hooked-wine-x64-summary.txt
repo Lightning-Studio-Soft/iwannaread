@@ -1,0 +1,40 @@
+# hooked-wine-x64 2026-10-09T01:17:51-04:00
+commit 68ab161
+host Linux 7.2.9, loadavg 2.86 3.11 3.42
+wine /nix/store/iqz6znvsfry5rv20pbypmmy93fxm4g45-wine64-11.0, hook mode hcode, flush delay 500 (Textractor default) ms, auto-advance 1500 ms
+Textractor 5.2.0 3efdcf390261fcfb6a44220113c68b06eba22a3ef441ac618208238b52ee7974 Textractor-5.2.0-Zip-Version-English-Only.zip
+textractor_websocket 0.2.0 (tag commit 7bbf74e) 16bbad511d0a43fa0e686144c4a507ec307745dba51f166fa822a094a26c75bf textractor_websocket_x64.zip
+  4fde0bb140cc01e830bda684be8f154e055d4a6d9947674d11ae1aa8b15b3912  Textractor.exe
+  43b966f566e1d6362416041bfb55dc4e04aef7bcb8b5aae2da8179c24b2dd58e  texthook.dll
+  26440325769a85c977d6be41fa662b1688d0c07e5ea852e92afef616f7b413a3  textractor_websocket_x64.dll
+game f5a0cdb7c5867055… (x86_64-pc-windows-gnu, 11 script lines incl. title)
+sandbox exit 0
+PASS inner script completed
+PASS Wine runs the x86_64-pc-windows-gnu game
+PASS Textractor.exe listens on 0.0.0.0:6677 (the extension's server)
+PASS Textractor's texthook.dll is mapped in the game process
+PASS textractor_websocket_x64.dll is mapped in Textractor
+PASS TextractorSource::new() connected to ws://127.0.0.1:6677
+PASS the game showed every script line
+PASS every shown line received exactly, in order (title + 10 lines)
+PASS no missing, duplicated or unexpected line after FilterChain
+PASS latency measured for every dialogue line (0 < l < 5 s)
+PASS receiver exited 0
+PASS CLOCK_REALTIME - CLOCK_MONOTONIC stable within 1 ms over the run
+PASS receiver closed its connections with a handshake
+PASS after that close, Textractor still runs and the extension did not panic
+PASS a new TextractorSource then receives the repainted last line
+PASS known textractor_websocket 0.2.0 issue reproduced: a client killed without a close kills the extension's server
+after the abrupt disconnect: textractor_running=yes extension_panics=2 textractor_running_2s_after_kill_before_next_sentence=yes listening_6677=0
+PASS screenshot not blank: hooked-wine-x64-01-game-title.png
+PASS screenshot not blank: hooked-wine-x64-02-textractor-attached.png
+PASS screenshot not blank: hooked-wine-x64-04-thread-selected.png
+PASS screenshot not blank: hooked-wine-x64-05-game-line-6.png
+PASS screenshot not blank: hooked-wine-x64-06-final.png
+PASS screenshot not blank: hooked-wine-x64-07-extensions.png
+PASS screenshot not blank: hooked-wine-x64-08-after-abrupt-disconnect.png
+raw frames 17 (title 7), filtered lines 11, raw text outside the script: []
+latency ms (shown -> TextractorSource): {"max_ms":521.782797,"mean_ms":512.6114922,"median_ms":511.678934,"min_ms":510.883835,"n":10,"p90_ms":512.072131}
+latency ms (shown -> raw tap): {"max_ms":521.604763,"mean_ms":512.4567681000001,"median_ms":511.476555,"min_ms":510.764111,"n":10,"p90_ms":511.910768}
+clock: {"qpc_minus_monotonic_raw_us_maxabs":1237504.839,"qpc_minus_monotonic_us_maxabs":0.99,"realtime_minus_monotonic_spread_ns":161,"samples":35}
+result: PASS

@@ -1,0 +1,17 @@
+# Xvfb :286, pid 752775; 2026-12-02T20:04:55Z; load 50.35 50.61 51.84
+## 1-2. holder, 8 s
+## 3. a second client asks for a held key
+bound: [("other", ""), ("free", "F9")]
+held: F7 (for other) is held by another program
+## holder output
+bound: [("toggle-arrange", "Alt+Shift+T"), ("snapshot", "F7")]
+fired: toggle-arrange
+fired: snapshot
+## 4. after the holder exited
+bound: [("other", "F7")]
+## checks
+PASS toggle-arrange fired once for Alt+Shift+T
+PASS snapshot fired once for F7 (and not for Ctrl+F7)
+PASS nothing else fired (Alt+T)
+PASS the held key comes back keyless with a reason, the free one is granted, exit 0
+PASS the held key is free once the holder exits

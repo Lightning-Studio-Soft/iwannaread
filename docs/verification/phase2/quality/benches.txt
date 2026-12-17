@@ -1,0 +1,44 @@
+# Criterion microbenchmarks, 2026-12-04, this workstation (AMD RYZEN AI MAX+ 395), pinned to CPUs 0-3 (taskset), shared machine.
+# nix develop -c taskset -c 0-3 cargo bench -p <crate> --bench <name> -- --warm-up-time 1 --measurement-time 3 --noplot
+loadavg before: 26.70 24.89 26.02 24/11118 1947724
+capture/crop_dialogue_1080p
+                        time:   [56.972 µs 57.772 µs 58.609 µs]
+                        thrpt:  [131.80 GiB/s 133.71 GiB/s 135.59 GiB/s]
+capture/to_rgb8_1080p   time:   [1.2071 ms 1.2612 ms 1.3215 ms]
+                        thrpt:  [5.8455 GiB/s 6.1250 GiB/s 6.3992 GiB/s]
+capture/yuyv_to_bgra_1080p
+                        time:   [2.7324 ms 2.7526 ms 2.7743 ms]
+                        thrpt:  [2.7844 GiB/s 2.8064 GiB/s 2.8271 GiB/s]
+capture/nv12_to_bgra_1080p
+                        time:   [2.7417 ms 2.7549 ms 2.7681 ms]
+                        thrpt:  [2.7906 GiB/s 2.8040 GiB/s 2.8176 GiB/s]
+layout/split_speaker_dialogue
+                        time:   [294.83 ns 318.91 ns 340.61 ns]
+layout/split_labels_dialogue
+                        time:   [997.31 ns 1.0271 µs 1.0546 µs]
+layout/group_lines_40_boxes
+                        time:   [794.65 ns 823.60 ns 853.02 ns]
+layout/same_line_groups_40_boxes
+                        time:   [4.1535 µs 4.2825 µs 4.4269 µs]
+loadavg after: 30.77 27.95 27.05 29/11112 1989705
+
+# iwr-vision (after a compile fix in benches/hot.rs; loadavg after below)
+vision/preprocess_to_rgb_dialogue
+                        time:   [1.3319 ms 1.3617 ms 1.3908 ms]
+                        thrpt:  [2.1085 GiB/s 2.1536 GiB/s 2.2018 GiB/s]
+vision/thumbnail_dialogue
+                        time:   [626.04 µs 639.40 µs 651.16 µs]
+                        thrpt:  [4.5035 GiB/s 4.5864 GiB/s 4.6843 GiB/s]
+vision/thumbnail_changed_pixels
+                        time:   [150.89 ns 155.84 ns 160.85 ns]
+                        thrpt:  [6.2168 Melem/s 6.4169 Melem/s 6.6273 Melem/s]
+vision/dedup_similarity_ja
+                        time:   [6.1261 µs 6.2287 µs 6.3128 µs]
+                        thrpt:  [158.41 Kelem/s 160.55 Kelem/s 163.24 Kelem/s]
+vision/dedup_similarity_en
+                        time:   [6.2208 µs 6.3436 µs 6.4596 µs]
+                        thrpt:  [154.81 Kelem/s 157.64 Kelem/s 160.75 Kelem/s]
+vision/dedup_check_full_memory_ja
+                        time:   [141.20 µs 146.48 µs 151.52 µs]
+                        thrpt:  [6.5999 Kelem/s 6.8268 Kelem/s 7.0823 Kelem/s]
+loadavg after: 30.90 28.40 27.24

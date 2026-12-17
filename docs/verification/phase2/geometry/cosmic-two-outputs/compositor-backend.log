@@ -1,0 +1,20 @@
+2026-12-02T17:07:37.018354Z ERROR smithay::backend::x11::extension: required extension DRI3 not found
+2026-12-02T17:07:37.023212Z  WARN cosmic_comp::backend: Initializing X11 Backend failed. err=Failed to initilize X11 backend
+2026-12-02T17:07:37.315735Z  WARN winit_x11::xdisplay: error setting XSETTINGS; Xft options won't reload automatically
+2026-12-02T17:07:37.368524Z  WARN winit_x11::util::randr: XRandR reported that the display's 0mm in size, which is certifiably insane
+2026-12-02T17:07:38.366302Z  WARN smithay::backend::egl::error: Erroneous EGL call didn't set EGLError
+2026-12-02T17:07:38.366943Z  WARN cosmic_comp::backend::winit: Failed to egl device for display. Unable to initialize bind display to EGL. err=EglExtensionNotSupported(["EGL_EXT_device_drm"])
+2026-12-02T17:07:38.383229Z  WARN smithay::xwayland::x11_sockets: Failed to create sockets: Read-only file system (os error 30) display=1
+2026-12-02T17:07:38.383885Z  WARN smithay::xwayland::x11_sockets: Failed to remove X11 socket error=Os { code: 30, kind: ReadOnlyFilesystem, message: "Read-only file system" }
+2026-12-02T17:07:38.388349Z  WARN smithay::xwayland::x11_sockets: Failed to create sockets: Read-only file system (os error 30) display=2
+2026-12-02T17:07:38.388540Z  WARN smithay::xwayland::x11_sockets: Failed to remove X11 socket error=Os { code: 30, kind: ReadOnlyFilesystem, message: "Read-only file system" }
+2026-12-02T17:07:38.390134Z  WARN smithay::xwayland::x11_sockets: Failed to create sockets: Read-only file system (os error 30) display=3
+2026-12-02T17:07:38.390290Z  WARN smithay::xwayland::x11_sockets: Failed to remove X11 socket error=Os { code: 30, kind: ReadOnlyFilesystem, message: "Read-only file system" }
+2026-12-02T17:07:38.391701Z  WARN smithay::xwayland::x11_sockets: Failed to create sockets: Read-only file system (os error 30) display=4
+2026-12-02T17:07:38.391843Z  WARN smithay::xwayland::x11_sockets: Failed to remove X11 socket error=Os { code: 30, kind: ReadOnlyFilesystem, message: "Read-only file system" }
+2026-12-02T17:07:38.393418Z  WARN smithay::xwayland::x11_sockets: Failed to create sockets: Read-only file system (os error 30) display=5
+2026-12-02T17:07:38.393556Z  WARN smithay::xwayland::x11_sockets: Failed to remove X11 socket error=Os { code: 30, kind: ReadOnlyFilesystem, message: "Read-only file system" }
+2026-12-02T17:07:38.394859Z  WARN smithay::xwayland::x11_sockets: Failed to create sockets: Read-only file system (os error 30) display=6
+2026-12-02T17:07:38.395013Z  WARN smithay::xwayland::x11_sockets: Failed to remove X11 socket error=Os { code: 30, kind: ReadOnlyFilesystem, message: "Read-only file system" }
+2026-12-02T17:07:38.396527Z  WARN smithay::xwayland::x11_sockets: Failed to create sockets: Read-only file system (os error 30) display=7
+2026-12-02T17:07:38.396687Z  WARN smithay::xwayland::x11_sockets: Failed to remove X11 socket error=Os { code: 30, kind: ReadOnlyFilesystem, message: "Read-only file system" }

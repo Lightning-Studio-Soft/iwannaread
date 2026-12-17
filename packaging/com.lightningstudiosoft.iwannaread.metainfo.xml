@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AppStream metadata, shared by the Flatpak, the .deb, the AUR package and
+     the AppImage. The screenshots are served from the release tag
+     (packaging/screenshots, made by scripts/packaging/screenshots.sh); they
+     exist at that URL once the tag is pushed. -->
+<component type="desktop-application">
+  <id>com.lightningstudiosoft.iwannaread</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <!-- docs/decisions/0003-app-licence-gpl-3.0-or-later.md -->
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>iwannaread</name>
+  <summary>Translate games, visual novels and manga on your screen</summary>
+  <developer id="com.lightningstudiosoft">
+    <name>Lightning Studio LLC</name>
+  </developer>
+  <url type="homepage">https://github.com/Lightning-Studio-Soft/iwannaread</url>
+  <url type="bugtracker">https://github.com/Lightning-Studio-Soft/iwannaread/issues</url>
+  <url type="vcs-browser">https://github.com/Lightning-Studio-Soft/iwannaread</url>
+  <description>
+    <p>
+      iwannaread reads the text of the game you are playing and shows the translation in a
+      small bar over the game, or right over the original text. It reads the screen itself,
+      so it works with any game, visual novel, manga reader or e-book.
+    </p>
+    <ul>
+      <li>Optical character recognition and an offline Japanese to English translator run on your computer</li>
+      <li>Optional online or local language models for better translations, with the offline translator as a fallback</li>
+      <li>The translation bar never takes the keyboard or the mouse from the game</li>
+      <li>Translate a picked area in place, or as a translated copy on another monitor</li>
+      <li>Consoles through a capture card, and a page for phones and tablets on your network</li>
+    </ul>
+    <p>
+      The first start downloads the text-recognition and translation models (about 134 MB)
+      from Hugging Face. The overlay needs a Wayland desktop with the layer-shell protocol, or X11.
+      Inside the Flatpak sandbox only KDE Plasma offers layer-shell, so the Flatpak shows
+      the overlay on KDE Plasma only.
+    </p>
+  </description>
+  <launchable type="desktop-id">com.lightningstudiosoft.iwannaread.desktop</launchable>
+  <screenshots>
+    <screenshot type="default">
+      <caption>The translation bar above a visual novel's dialogue, translated by Local AI</caption>
+      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/Lightning-Studio-Soft/iwannaread/v0.1.0/packaging/screenshots/01-novel-bar.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>A line translated in place over the original text, by Local AI</caption>
+      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/Lightning-Studio-Soft/iwannaread/v0.1.0/packaging/screenshots/02-novel-inplace.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Song lyrics in a rhythm game, translated by Local AI as they change</caption>
+      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/Lightning-Studio-Soft/iwannaread/v0.1.0/packaging/screenshots/03-rhythm-inplace.png</image>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#bfdbfe</color>
+    <color type="primary" scheme_preference="dark">#1e3a8a</color>
+  </branding>
+  <provides>
+    <binary>iwannaread</binary>
+    <id>io.github.ericky14.iwannaread</id>
+  </provides>
+  <!-- The app id was io.github.ericky14.iwannaread before 2026-12-05 (docs/decisions/0005):
+       AppStream and Flathub want the old id in <provides> and <replaces> of the new one. -->
+  <replaces>
+    <id>io.github.ericky14.iwannaread</id>
+  </replaces>
+  <categories>
+    <category>Utility</category>
+  </categories>
+  <keywords>
+    <keyword>translate</keyword>
+    <keyword>translator</keyword>
+    <keyword>OCR</keyword>
+    <keyword>Japanese</keyword>
+    <keyword>visual novel</keyword>
+  </keywords>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <!-- RELEASE_DATE: a stand-in until the tag. The tagging step sets it to the
+         tag's date with scripts/packaging/release-date.sh (docs/phase2/packaging.md
+         "Release steps"). -->
+    <release version="0.1.0" date="2026-12-04" type="stable">
+      <url type="details">https://github.com/Lightning-Studio-Soft/iwannaread/blob/v0.1.0/CHANGELOG.md</url>
+      <description>
+        <p>The first public release, for Linux.</p>
+        <ul>
+          <li>Translations in a subtitle bar, in place over the original text, or as a translated copy of an area</li>
+          <li>An offline Japanese to English translator, or online and local language models</li>
+          <li>Consoles through a USB capture card, and a phone view on your network</li>
+          <li>Wayland desktops with layer-shell, X11, and GNOME through XWayland</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+</component>

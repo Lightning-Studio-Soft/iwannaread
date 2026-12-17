@@ -1,0 +1,13 @@
+{"ev":"ignores","px":615.0,"py":733.0,"set_ms":0.02099609375,"source":"start","t":1791552980543.733,"tag":"metal","tm":0.1515,"value":true}
+{"ev":"ready","frontmost_before_show":33344,"panel_defaults":{"becomes_key_only_if_needed":false,"collection":0,"floating_panel":false,"has_shadow":true,"hides_on_deactivate":false,"ignores_mouse_events":false,"level":0,"opaque":true,"sharing_type":1},"screens":[{"backing_scale":2.0,"display_id":1,"frame":[0.0,0.0,1710.0,1107.0],"frame_appkit":[0.0,0.0,1710.0,1107.0],"index":0,"max_fps":60,"name":"Built-in Retina Display","pixels":[3420.0,2214.0],"safe_area_insets":{"bottom":0.0,"left":0.0,"right":0.0,"top":33.0},"visible_frame":[0.0,34.0,1710.0,983.0]}],"state":{"ack":0,"activation_policy":1,"app_active":false,"can_become_key":false,"can_become_main":false,"collection":262481,"content":"Metal","counts":{"key_down":0,"mouse_down_main":0,"mouse_down_proxy":0,"toggles":1,"window_mouse_down":0},"frame":[0.0,0.0,1710.0,1107.0],"frontmost_pid":33344,"grip":[823.0,699.0,64.0,16.0],"has_shadow":false,"hides_on_deactivate":false,"ignoring":true,"is_key":false,"is_main":false,"is_visible":true,"key_on_demand":false,"level":1000,"mode":"Reading","occlusion_visible":false,"on_active_space":true,"opaque":false,"panel":[495.0,693.0,720.0,120.0],"pid":34990,"proxy":null,"region":[],"region_kind":"Empty","screen":[0.0,0.0,1710.0,1107.0],"screen_scale":2.0,"sharing_type":1,"strategy":"toggle-poll","style_mask":128,"tag":"metal","window_number":2092,"window_scale":2.0},"t":1791552980552.27,"tag":"metal","tm":8.689166}
+{"ev":"cmd","line":"id 19","t":1791552981213.322,"tag":"metal","tm":669.754458}
+{"ev":"cmd","line":"strategy alpha","t":1791552981213.335,"tag":"metal","tm":669.76625}
+{"ev":"cmd","line":"region grip","t":1791552981214.91,"tag":"metal","tm":671.341583}
+{"ev":"ignores","px":615.0,"py":733.0,"set_ms":0.10400390625,"source":"cmd","t":1791552981215.022,"tag":"metal","tm":671.453208,"value":false}
+{"ev":"cmd","line":"id 20","t":1791552981603.085,"tag":"metal","tm":1059.525083}
+{"ev":"cmd","line":"strategy toggle-poll","t":1791552981603.097,"tag":"metal","tm":1059.536041}
+{"ev":"ignores","px":615.0,"py":733.0,"set_ms":0.110107421875,"source":"cmd","t":1791552981603.215,"tag":"metal","tm":1059.653916,"value":true}
+{"ev":"cmd","line":"region grip","t":1791552981604.438,"tag":"metal","tm":1060.877166}
+{"ev":"ignores","px":615.0,"py":733.0,"set_ms":0.010009765625,"source":"cmd","t":1791552981604.455,"tag":"metal","tm":1060.893666,"value":true}
+{"ev":"cmd","line":"quit","t":1791552981993.8691,"tag":"metal","tm":1450.31625}
+{"ev":"quit","t":1791552981993.8792,"tag":"metal","tm":1450.32575,"why":"cmd"}

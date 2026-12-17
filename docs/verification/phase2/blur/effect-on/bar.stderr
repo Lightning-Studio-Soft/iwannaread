@@ -1,0 +1,23 @@
+[2m2026-12-04T22:22:04.503926Z[0m [32m INFO[0m [2miwannaread[0m[2m:[0m graphics [3mgpu[0m[2m=[0m{"nvidia":false,"overlay_backend":"default","user_backend":null}
+[2m2026-12-04T22:22:04.526441Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/run/user/1000/iwr-blur-2398.sock
+[2m2026-12-04T22:22:04.538277Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m compositor blur capability [3mblurs[0m[2m=[0mtrue
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA: info: could not get caps: Function not implemented
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+[2m2026-12-04T22:22:04.776776Z[0m [33m WARN[0m [2mwgpu_hal::gles::egl[0m[2m:[0m Re-initializing Gles context due to Wayland window
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: egl: failed to create dri2 screen
+[2m2026-12-04T22:22:08.248153Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m compositor blur capability [3mblurs[0m[2m=[0mfalse
+[2m2026-12-04T22:22:09.841680Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m compositor blur capability [3mblurs[0m[2m=[0mtrue

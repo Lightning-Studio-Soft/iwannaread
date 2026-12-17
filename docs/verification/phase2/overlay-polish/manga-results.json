@@ -1,0 +1,42 @@
+{
+  "part": "manga-vertical",
+  "loadavg": "48.29 52.72 57.43 34/12174 2964803",
+  "checks": [
+    {
+      "check": "bubble_columns_are_one_block",
+      "pass": true
+    },
+    {
+      "check": "read_as_columns",
+      "pass": true
+    },
+    {
+      "check": "no_column_is_a_speaker",
+      "pass": true
+    },
+    {
+      "check": "every_block_translated",
+      "pass": true
+    },
+    {
+      "check": "no_text_left_untranslated",
+      "pass": true
+    },
+    {
+      "check": "every_block_drawn",
+      "pass": true
+    },
+    {
+      "check": "every_block_fits",
+      "pass": true
+    },
+    {
+      "check": "text_at_least_14px",
+      "pass": true
+    },
+    {
+      "check": "blocks_cover_their_originals",
+      "pass": true
+    }
+  ]
+}

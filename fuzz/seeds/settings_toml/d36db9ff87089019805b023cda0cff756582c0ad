@@ -1,0 +1,7 @@
+version = 1
+target_lana = "Alt+Shift+A"
+
+[engine]
+kind = "lo|||||l|||||||l"
+model = "sugoi-07b-ultra-q4km"
+motion = true

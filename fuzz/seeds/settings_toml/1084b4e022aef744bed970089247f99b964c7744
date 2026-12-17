@@ -1,0 +1,8 @@
+version = 2
+target_language = "en"
+mode = "in-place"
+text_size = 21.0
+background_opacity =  "Noto Skm"
+
+[advanced]
+preset =true

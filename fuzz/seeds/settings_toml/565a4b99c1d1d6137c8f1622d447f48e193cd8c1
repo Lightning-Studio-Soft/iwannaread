@@ -1,0 +1,7 @@
+version = 1
+target_langua = "Alt+Shift+A"
+
+[engine]
+kin= "lo||cal"
+
+motion = true

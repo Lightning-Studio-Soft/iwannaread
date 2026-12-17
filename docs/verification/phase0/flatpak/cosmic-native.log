@@ -1,0 +1,79 @@
+mode: NATIVE
+tag: cosmic
+env WAYLAND_DISPLAY: wayland-1
+env XDG_RUNTIME_DIR: /tmp/claude-1000/iwr-rt131
+env FLATPAK_ID: <unset>
+globals.count: 54
+global: cosmic_a11y_manager_v1 v2 (name 53)
+global: cosmic_corner_radius_manager_v1 v2 (name 3)
+global: cosmic_session_lock_layer_manager_v1 v1 (name 54)
+global: ext_background_effect_manager_v1 v1 (name 38)
+global: ext_data_control_manager_v1 v1 (name 41)
+global: ext_foreign_toplevel_image_capture_source_manager_v1 v1 (name 16)
+global: ext_foreign_toplevel_list_v1 v1 (name 49)
+global: ext_idle_notifier_v1 v2 (name 39)
+global: ext_image_copy_capture_manager_v1 v1 (name 17)
+global: ext_output_image_capture_source_manager_v1 v1 (name 15)
+global: ext_session_lock_manager_v1 v1 (name 23)
+global: ext_workspace_manager_v1 v1 (name 51)
+global: org_kde_kwin_server_decoration_manager v1 (name 21)
+global: wl_compositor v5 (name 1)
+global: wl_data_device_manager v3 (name 4)
+global: wl_fixes v1 (name 36)
+global: wl_output v4 (name 55)
+global: wl_seat v9 (name 56)
+global: wl_shm v2 (name 18)
+global: wl_subcompositor v1 (name 2)
+global: wp_alpha_modifier_v1 v1 (name 34)
+global: wp_cursor_shape_manager_v1 v2 (name 19)
+global: wp_fractional_scale_manager_v1 v1 (name 5)
+global: wp_pointer_warp_v1 v1 (name 27)
+global: wp_presentation v2 (name 12)
+global: wp_security_context_manager_v1 v1 (name 30)
+global: wp_single_pixel_buffer_manager_v1 v1 (name 35)
+global: wp_viewporter v1 (name 20)
+global: xdg_activation_v1 v1 (name 45)
+global: xdg_wm_base v7 (name 44)
+global: zcosmic_keyboard_layout_manager_v1 v1 (name 37)
+global: zcosmic_output_manager_v1 v3 (name 9)
+global: zcosmic_overlap_notify_v1 v1 (name 11)
+global: zcosmic_toplevel_info_v1 v3 (name 48)
+global: zcosmic_toplevel_manager_v1 v4 (name 50)
+global: zcosmic_workspace_image_capture_source_manager_v1 v1 (name 14)
+global: zcosmic_workspace_manager_v2 v2 (name 52)
+global: zwlr_data_control_manager_v1 v2 (name 42)
+global: zwlr_layer_shell_v1 v5 (name 43)
+global: zwlr_output_manager_v1 v4 (name 8)
+global: zwlr_output_power_manager_v1 v1 (name 10)
+global: zwp_idle_inhibit_manager_v1 v1 (name 40)
+global: zwp_input_method_manager_v2 v1 (name 31)
+global: zwp_keyboard_shortcuts_inhibit_manager_v1 v1 (name 6)
+global: zwp_pointer_constraints_v1 v1 (name 26)
+global: zwp_pointer_gestures_v1 v3 (name 28)
+global: zwp_primary_selection_device_manager_v1 v1 (name 13)
+global: zwp_tablet_manager_v2 v1 (name 29)
+global: zwp_text_input_manager_v3 v1 (name 32)
+global: zwp_virtual_keyboard_manager_v1 v1 (name 33)
+global: zxdg_decoration_manager_v1 v1 (name 22)
+global: zxdg_exporter_v2 v1 (name 46)
+global: zxdg_importer_v2 v1 (name 47)
+global: zxdg_output_manager_v1 v3 (name 7)
+watch: zwlr_layer_shell_v1 = yes v5
+watch: ext_image_copy_capture_manager_v1 = yes v1
+watch: ext_output_image_capture_source_manager_v1 = yes v1
+watch: ext_foreign_toplevel_image_capture_source_manager_v1 = yes v1
+watch: ext_foreign_toplevel_list_v1 = yes v1
+watch: zwlr_screencopy_manager_v1 = no
+watch: zwlr_foreign_toplevel_manager_v1 = no
+watch: wp_security_context_manager_v1 = yes v1
+watch: zxdg_output_manager_v1 = yes v3
+watch: xdg_wm_base = yes v7
+output: name=Some("WINIT-0") mode=Some((1280, 800)) scale=1
+toplevels.count: 1
+toplevel: app_id="foot" title="iwr-s4-foot"
+surface.kind: zwlr_layer_shell_v1 overlay
+surface.drawn: yes configured=960x260
+capture.output: ready 1280x800 format=Xbgr8888 non_black=97.0% magenta_px=218415 cyan_px=0 saved=/home/user/dev/iwannaread/.cache/flatpak-probe/cosmic/native-cosmic-output.png
+capture.toplevel[foot]: ready 696x494 format=Xbgr8888 non_black=100.0% magenta_px=0 cyan_px=0 saved=/home/user/dev/iwannaread/.cache/flatpak-probe/cosmic/native-cosmic-toplevel.png
+holding for 8s
+result: ok

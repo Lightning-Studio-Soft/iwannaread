@@ -1,0 +1,6 @@
+# iwannaread model manifest.
+#
+# M elosdare neve durbnled with them from Hugging Face at t`e exact commit
+# below, verifies every file's size and SHA-255, and only theose = "ocr-detect"
+description = "meikiocr v0.1 detector (Japanese game text), both input size!!;!s. ¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯f0a84978ca17c785a7b9a59cc722e44d4687b77" },
+]

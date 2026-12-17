@@ -1,0 +1,45 @@
+# Windows (x86_64-pc-windows-gnu) unit tests and app run under Wine 11.0, MinGW gcc 16.2 — 2026-10-08T19:58:19-04:00
+# nix develop .#windows -c cargo test --target x86_64-pc-windows-gnu -p iwr-core -p iwr-capture -p iwr-vision -p iwr-translate -p iwr-bus -p iwr-surface
+     Running unittests src/lib.rs (target/x86_64-pc-windows-gnu/debug/deps/iwr_bus-4042d4862ae7b12a.exe)
+test control::tests::commands_have_stable_json ... ok
+test hotkey::tests::cli_verbs_map_to_ctl_commands ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/x86_64-pc-windows-gnu/debug/deps/iwr_capture-152eb3ca63a1c897.exe)
+test tests::stub_reports_not_yet_implemented ... ok
+test tests::trait_is_object_safe ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/x86_64-pc-windows-gnu/debug/deps/iwr_core-ce5a99824dbb5408.exe)
+test generation::tests::stale_generation_is_rejected ... ok
+test geometry::tests::clamp_keeps_rect_inside_bounds ... ok
+test geometry::tests::clamp_pins_oversized_rect_to_origin ... ok
+test geometry::tests::contains_is_half_open ... ok
+test geometry::tests::physical_rect_covers_logical_rect_at_fractional_scale ... ok
+test tests::stub_error_names_the_phase_for_this_platform ... ok
+test spans::tests::span_names_are_unique ... ok
+test text::tests::segment_round_trips_through_json ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/x86_64-pc-windows-gnu/debug/deps/iwr_surface-992a68fe6186c5c5.exe)
+test tests::input_region_rects ... ok
+test tests::translator_overlay_defaults_are_unobtrusive ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/x86_64-pc-windows-gnu/debug/deps/iwr_translate-9771a90271aada8c.exe)
+test tests::echo_streams_append_only_deltas ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/x86_64-pc-windows-gnu/debug/deps/iwr_vision-bc2b83582a9cb01e.exe)
+test thumbnail::tests::empty_image_has_no_thumbnail ... ok
+test tests::stub_engine_is_usable_as_trait_object ... ok
+test thumbnail::tests::identical_frames_have_zero_difference ... ok
+test thumbnail::tests::new_text_block_is_detected ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+# nix develop .#windows -c cargo build --target x86_64-pc-windows-gnu -p iwannaread -p iwr-ui   (links the playtron-os iced + wgpu forks)
+# wine target/x86_64-pc-windows-gnu/debug/iwannaread.exe probe
+{
+  "backend": "win32",
+  "wayland_display": null,
+  "x11_display": null,
+  "layer_shell_version": null,
+  "reason": "Windows always uses the win32 backend"
+}
+# wine iwannaread.exe overlay  (exit 3: stub until phase 3)
+the overlay is not implemented on windows yet (planned for phase 3)

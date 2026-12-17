@@ -1,0 +1,14 @@
+[2m2026-12-05T15:38:33.665641Z[0m [32m INFO[0m [2miwannaread[0m[2m:[0m graphics [3mgpu[0m[2m=[0m{"nvidia":false,"overlay_backend":"default","user_backend":null}
+[2m2026-12-05T15:38:33.668269Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m OCR device [3mreport[0m[2m=[0m{"gpu":false,"why":"this ONNX Runtime has no WebGPU provider"}
+[2m2026-12-05T15:38:33.694595Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/tmp/claude-1000/iwr-rt319/iwannaread.sock
+[2m2026-12-05T15:38:33.986066Z[0m [33m WARN[0m [2mwgpu_hal::gles::egl[0m[2m:[0m Re-initializing Gles context due to Wayland window
+[2m2026-12-05T15:38:36.704239Z[0m [33m WARN[0m [2mlayershellev[0m[2m:[0m mouse hasn't entered.
+[2m2026-12-05T15:38:42.972569Z[0m [33m WARN[0m [2miwannaread::run[0m[2m:[0m saved engine unavailable; using the built-in one [3merror[0m[2m=[0mLocal AI is starting… Translating with the built-in engine until then.
+[2m2026-12-05T15:38:45.822073Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m Local AI changed; switching translator [3mtranslator[0m[2m=[0m"llama"
+[2m2026-12-05T15:38:46.008728Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m translating [3mtarget_language[0m[2m=[0men
+[2m2026-12-05T15:39:02.697916Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m switching translator [3mtranslator[0m[2m=[0m"opus-mt"
+[2m2026-12-05T15:39:02.857932Z[0m [33m WARN[0m [2miwannaread::run[0m[2m:[0m saved engine unavailable; using the built-in one [3merror[0m[2m=[0mLocal AI is starting… Translating with the built-in engine until then.
+[2m2026-12-05T15:39:02.858194Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m translating [3mtarget_language[0m[2m=[0men
+[2m2026-12-05T15:39:02.859219Z[0m [33m WARN[0m [2miwannaread::run[0m[2m:[0m saved engine unavailable; using the built-in one [3merror[0m[2m=[0mLocal AI is starting… Translating with the built-in engine until then.
+[2m2026-12-05T15:39:04.766497Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m Local AI changed; switching translator [3mtranslator[0m[2m=[0m"llama"
+[2m2026-12-05T15:39:05.017565Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m translating [3mtarget_language[0m[2m=[0men

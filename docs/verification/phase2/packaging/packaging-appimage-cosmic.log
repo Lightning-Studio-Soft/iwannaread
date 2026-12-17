@@ -1,0 +1,28 @@
+cosmic ready: WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt244 Xvfb=:244
+PASS models_seeded_and_verified
+{"reply":"status","mode":"reading","panel":{"x":192.0,"y":364.0,"width":896.0,"height":120.0},"surface":{"width":0.0,"height":0.0},"input_region":[],"pointer_presses":0,"key_presses":0,"text":"","backend":"wayland-layer-shell","output":"","outputs":[],"anchor":"stay","text_size":34.0,"generation":0,"complete":true,"badge":null,"settings_open":false,"settings_rect":null,"theme":"midnight","themes":["midnight","sakura","yozora","matcha","momiji","umi","fuji","washi","sumi","contrast"],"display":"subtitle","area":null,"external":null,"phone_url":null,"phone_viewers":0,"blocks":[],"picking":false,"selection":null,"frame":null,"toolbar":null,"picker_bar":null,"blur":"compositor","blur_region":[],"backdrops":[],"backplate_alpha":0.6,"paused":false,"settings_file":"/home/user/dev/iwannaread/.claude/worktrees/agent-a5cbd589f998bf7e9/.cache/sessions/e2e-packaging-cosmic-244/cfg/iwannaread/config.toml","game":null,"profile_applied":false}
+PASS ctl_status_answers
+PASS app_has_a_cjk_font
+PASS app_font_is_the_packages_own
+PASS capture_started
+true
+PASS window_capture_through_ext-image-copy-capture
+PASS first_line_translated
+true
+PASS overlay_is_layer_shell
+true
+PASS overlay_shows_english
+true
+PASS host_ctl_reaches_the_same_overlay
+FAIL game_visible_beside_the_first_line
+FAIL game_visible_beside_line_1
+FAIL game_visible_beside_line_2
+FAIL game_visible_beside_line_3
+PASS every_line_translated
+PASS overlay_never_got_a_click
+true
+PASS models_from_the_apps_own_directory
+true
+PASS opus_mt_loaded
+PASS nothing_downloaded
+results: /home/user/dev/iwannaread/.claude/worktrees/agent-a5cbd589f998bf7e9/docs/verification/phase2/packaging/packaging-appimage-cosmic-results.json (fail=1)

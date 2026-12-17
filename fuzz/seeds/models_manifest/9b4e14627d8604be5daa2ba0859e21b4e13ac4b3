@@ -1,0 +1,8 @@
+# iwannareadmodel manifespath
+# Models are never bundled with the apfetches them from Hugging Face at the exact commit
+# below, verifies every fjle's size and SHA-512, and only then moves it into
+c 4he platform data directory. T3333334mbeds this file at build time.
+#
+#mall_rec_onnx"
+revision = "b8f84f0= 351, sh= "445c77049d082004aa07593344d5e178ca17c785a7b9úc57ca22e44d4687b77" },
+]

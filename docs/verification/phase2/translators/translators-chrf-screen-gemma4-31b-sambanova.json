@@ -1,0 +1,40 @@
+{
+  "refs": "eval/mt/vn-lines-v1.jsonl",
+  "hyps": "docs/verification/phase2/translators/translators-screen-gemma4-31b-sambanova.jsonl",
+  "scored": 10,
+  "reference_lines": 300,
+  "missing": 290,
+  "missing_policy": "skipped",
+  "chrf_name": "chrF2",
+  "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|impl:mt-eval-0.1.0 (sacreBLEU-2.6.0-compatible)",
+  "chrf": 56.90854116000743,
+  "chrf_pp_name": "chrF2++",
+  "chrf_pp_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|impl:mt-eval-0.1.0 (sacreBLEU-2.6.0-compatible)",
+  "chrf_pp": 55.03023367380241,
+  "by_register": {
+    "casual": {
+      "n": 9,
+      "chrf": 58.721433886569805,
+      "chrf_pp": 57.1474765834523
+    },
+    "narration": {
+      "n": 1,
+      "chrf": 40.54434118342718,
+      "chrf_pp": 36.09800682356387
+    }
+  },
+  "by_honorific": {
+    "no-honorific": {
+      "n": 10,
+      "chrf": 56.90854116000743,
+      "chrf_pp": 55.03023367380241
+    }
+  },
+  "by_scene": {
+    "s01": {
+      "n": 10,
+      "chrf": 56.90854116000743,
+      "chrf_pp": 55.03023367380241
+    }
+  }
+}

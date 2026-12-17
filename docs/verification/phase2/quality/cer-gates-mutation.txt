@@ -1,0 +1,11 @@
+synthetic  en-clean          3/ 2523 edits  CER  0.12%  gate    5 edits ( 0.20%)
+synthetic  en-outline       10/ 2609 edits  CER  0.38%  gate   12 edits ( 0.46%)
+synthetic  ja-clean          4/ 1497 edits  CER  0.27%  gate    6 edits ( 0.40%)
+synthetic  ja-outline       24/ 1359 edits  CER  1.77%  gate   27 edits ( 1.99%)
+synthetic  ja-pixel         19/ 1233 edits  CER  1.54%  gate   21 edits ( 1.70%)
+synthetic  ja-ruby          38/ 1387 edits  CER  2.74%  gate   12 edits ( 0.87%)
+synthetic  ja-typewriter    15/  701 edits  CER  2.14%  gate   17 edits ( 2.43%)
+synthetic  ja-vertical      79/  948 edits  CER  8.33%  gate   87 edits ( 9.18%)
+synthetic  ko-clean         61/ 1425 edits  CER  4.28%  gate   68 edits ( 4.77%)
+    "synthetic/ja-ruby: 38 edits > gate 12 (CER 2.74% > 0.87%)",
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 68.59s

@@ -1,0 +1,12 @@
+# Hyprland 0.56.2 nested in harness sessions, 2026-10-08: aborts before creating its socket
+host sway 1.12: terminate called after throwing an instance of 'std::runtime_error' what(): CBackend::create() failed!
+host niri 26.04 (Xvfb): terminate called after throwing an instance of 'std::runtime_error' what(): CBackend::create() failed!
+host kwin 6.7.5 (Xvfb): terminate called after throwing an instance of 'std::runtime_error' what(): CBackend::create() failed!
+host cosmic-comp 1.9.0 (Xvfb): terminate called after throwing an instance of 'std::runtime_error' what(): CBackend::create() failed!
+sway:  wl_registry#2: error 0: invalid version for global xdg_wm_base (13): expected at most 5, got 6
+niri:  wl_registry#2: error 0: invalid version for global zwp_linux_dmabuf_v1 (42): expected at most 3, got 4
+
+# Device exposure (cosmic host): without isolation Aquamarine created a DRM/libseat backend too and tried /dev/dri/card1 and /dev/input/event5..12 (blocked by the agent sandbox with EPERM).
+# run-probe.sh now launches Hyprland under: bwrap --dev-bind / / --tmpfs /dev/input --tmpfs /dev/dri --dev-bind /dev/dri/renderD128 /dev/dri/renderD128
+# Inside that wrapper /dev/input is empty and /dev/dri holds only renderD128 (checked with ls).
+cosmic: 'Wayland backend cannot start: Missing protocols', DRM fallback 'Found no gpus to use', then 'Cannot open backend: no allocator available'. kwin: same abort; its detailed log was not kept.

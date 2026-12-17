@@ -1,0 +1,13 @@
+# cargo check --target x86_64-pc-windows-msvc (portable crates incl. iwr-ui -> playtron-os iced + wgpu forks)
+# 2026-10-08T18:30:54-04:00, rustc rustc 1.99.0 (b940084d7 2026-09-28)
+    Checking wgpu-core-deps-windows-linux-android v28.0.1 (https://github.com/playtron-os/wgpu.git?rev=1b9a82c33#1b9a82c3)
+    Checking iced_winit v0.15.0-dev (/home/user/dev/iwannaread/third_party/iced_winit)
+    Checking wgpu-core v28.0.1 (https://github.com/playtron-os/wgpu.git?rev=1b9a82c33#1b9a82c3)
+    Checking wgpu v28.0.1 (https://github.com/playtron-os/wgpu.git?rev=1b9a82c33#1b9a82c3)
+    Checking iced_wgpu v0.15.0-dev (https://github.com/playtron-os/iced.git#00fd4d44)
+    Checking iced_renderer v0.15.0-dev (https://github.com/playtron-os/iced.git#00fd4d44)
+    Checking iced_widget v0.15.0-dev (https://github.com/playtron-os/iced.git#00fd4d44)
+    Checking iced v0.15.0-dev (https://github.com/playtron-os/iced.git#00fd4d44)
+    Checking iwr-ui v0.1.0 (/home/user/dev/iwannaread/crates/ui)
+    Checking iwannaread v0.1.0 (/home/user/dev/iwannaread/crates/app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 12.15s

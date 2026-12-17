@@ -1,0 +1,241 @@
+# 2026-10-08 IWR_OPUS_MT_DIR=/home/user/dev/iwannaread/.cache/models/Xenova__opus-mt-ja-en nix develop -c cargo test --workspace -- --nocapture (exit 0)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.13s
+     Running unittests src/main.rs (target/debug/deps/iwannaread-c4b04113275d529a)
+
+running 4 tests
+test overlay::tests::leaves_far_positions_alone ... ok
+test overlay::tests::snaps_to_horizontal_centre ... ok
+test overlay::tests::parses_panel_option ... ok
+test overlay::tests::snaps_to_edges_within_threshold ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/iwr_bus-823593249f937621)
+
+running 3 tests
+test control::tests::commands_have_stable_json ... ok
+test hotkey::tests::cli_verbs_map_to_ctl_commands ... ok
+test control::tests::round_trip_over_a_real_socket ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/iwr_capture-2ca5b7397b64d1a3)
+
+running 2 tests
+test tests::stub_reports_not_yet_implemented ... ok
+test tests::trait_is_object_safe ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/iwr_core-4ba5bd230d55b745)
+
+running 8 tests
+test geometry::tests::clamp_keeps_rect_inside_bounds ... ok
+test generation::tests::stale_generation_is_rejected ... ok
+test geometry::tests::contains_is_half_open ... ok
+test geometry::tests::physical_rect_covers_logical_rect_at_fractional_scale ... ok
+test geometry::tests::clamp_pins_oversized_rect_to_origin ... ok
+test tests::stub_error_names_the_phase_for_this_platform ... ok
+test spans::tests::span_names_are_unique ... ok
+test text::tests::segment_round_trips_through_json ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/iwr_stimulus-52dbb6b77d81097a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/iwr_surface-58696104c1ce1ed8)
+
+running 4 tests
+test tests::backend_json_names_match_ids ... ok
+test tests::translator_overlay_defaults_are_unobtrusive ... ok
+test wayland::tests::translator_overlay_maps_to_click_through_overlay_layer ... ok
+test tests::input_region_rects ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/iwr_translate-c0e1bb5123ceaeb0)
+
+running 32 tests
+test clean::tests::label_wait_is_short ... ok
+test clean::tests::learned_labels_are_held_for ... ok
+test clean::tests::leading_whitespace_and_newlines ... ok
+test clean::tests::only_the_first_line_is_shown ... ok
+test clean::tests::validate_flags_unclean_text ... ok
+test clean::tests::wrapping_quotes_and_inner_quotes ... ok
+test context::tests::a_cancelled_line_does_not_introduce_its_terms ... ok
+test context::tests::begin_scene_resets_turns_and_sets_summary ... ok
+test context::tests::echoed_labels_are_learned_per_speaker ... ok
+test context::tests::block_d_drops_in_batches ... ok
+test context::tests::empty_answers_are_not_recorded_and_history_is_clean ... ok
+test context::tests::scene_block_rendering ... ok
+test context::tests::requests_are_pure_appends_between_rebases ... ok
+test context::tests::glossary_terms_are_injected_only_when_they_appear ... ok
+test context::tests::summary_refresh_is_deferred_to_the_next_rebase ... ok
+test clean::tests::real_text_is_left_alone ... ok
+test clean::tests::s3_speaker_echo_forms_are_stripped ... ok
+test deepl::tests::language_codes ... ok
+test http::tests::api_key_never_prints ... ok
+test context::tests::system_prompt_has_no_eval_names ... ok
+test http::tests::redacted_hides_secret_headers ... ok
+test opus_mt::spm::tests::decode_skips_specials_and_unescapes ... ok
+test opus_mt::tests::loop_detection ... ok
+test opus_mt::spm::tests::nfkc_and_whitespace_rules ... ok
+test opus_mt::spm::tests::unknown_runs_merge_into_one_unk ... ok
+test opus_mt::spm::tests::viterbi_prefers_the_best_path ... ok
+test sse::tests::byte_by_byte_and_crlf_split_across_chunks ... ok
+test sse::tests::event_without_data_is_not_dispatched ... ok
+test sse::tests::named_events_and_comments ... ok
+test sse::tests::utf8_split_inside_a_character ... ok
+test tests::default_context_uses_default_system_prompt ... ok
+test tests::echo_streams_append_only_deltas ... ok
+
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/backends.rs (target/debug/deps/backends-4a786a31eeb22b00)
+
+running 19 tests
+test anthropic_prewarm_shape ... ok
+test anthropic_request_shape ... ok
+test anthropic_thinking_and_effort_are_configurable ... ok
+test deepl_request_shape ... ok
+test llama_cpp_request_shape ... ok
+test openrouter_request_shape ... ok
+test wire_requests_are_append_only ... ok
+test anthropic_prewarm_and_summary_round_trip ... ok
+test anthropic_error_event ... ok
+test anthropic_http_error_and_refusal ... ok
+test openai_error_chunk_and_summary ... ok
+test anthropic_thinking_is_never_shown ... ok
+test retries_a_connection_dropped_before_the_response ... ok
+test openrouter_recorded_stream ... ok
+test deepl_round_trip_and_quota_error ... ok
+test anthropic_speaker_echo_is_cleaned_while_streaming ... ok
+test anthropic_docs_basic_stream ... ok
+test llama_server_recorded_stream ... ok
+test anthropic_cache_usage_and_ttft ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+     Running tests/cancel_fallback.rs (target/debug/deps/cancel_fallback-e13c04ddd4a9d7c8)
+
+running 13 tests
+test a_primary_failure_before_the_first_token_falls_back_at_once ... ok
+test a_fast_primary_never_starts_tier0 ... ok
+test a_stale_request_never_reaches_the_backend ... ok
+test a_newer_generation_cancels_the_older_stream ... ok
+test a_slow_primary_falls_back_without_mixing ... ok
+test an_empty_primary_answer_falls_back ... ok
+test an_error_after_the_first_token_is_not_papered_over ... ok
+test both_failing_is_an_error ... ok
+test superseding_a_fallback_line_cancels_both_sides ... ok
+test stale_deltas_never_reach_a_consumer_polling_all_streams ... ok
+test the_primary_still_wins_a_race_after_the_deadline ... ok
+test waiting_for_a_first_token_is_interrupted ... ok
+test superseding_closes_the_http_connection ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.93s
+
+     Running tests/live_openrouter.rs (target/debug/deps/live_openrouter-456023451e104cbf)
+
+running 1 test
+test openrouter_haiku_with_the_full_context_engine ... ignored, live: needs OPENROUTER_API_KEY and the network; costs about $0.01
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/opus_mt.rs (target/debug/deps/opus_mt-21964fa700acc05a)
+
+running 2 tests
+test is_the_fallback_when_the_primary_is_silent ... ok
+昼休みの屋上は、いつも通り風が強かった。 -> The roof on which I was off for lunch was as windy as usual.
+うるさいな。 -> Shut up.
+ありがとう、小春さん。 -> Thank you, Koo Young-san.
+test streams_tokens_and_matches_the_direct_call ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.03s
+
+     Running tests/session.rs (target/debug/deps/session-04b599d5fc74aaa4)
+
+running 3 tests
+test a_superseded_line_is_not_recorded ... ok
+test lines_are_recorded_cleaned_and_the_scene_is_prewarmed ... ok
+test the_summary_refreshes_in_the_background_and_lands_at_a_rebase ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src/lib.rs (target/debug/deps/iwr_ui-af5fe49a6b382462)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/snapshots.rs (target/debug/deps/snapshots-a8739f1eff683751)
+
+running 1 test
+skipping golden comparison: set ICED_TEST_BACKEND=tiny-skia
+test panel_snapshots ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/deps/iwr_vision-fec85bedb56c83cb)
+
+running 4 tests
+test tests::stub_engine_is_usable_as_trait_object ... ok
+test thumbnail::tests::empty_image_has_no_thumbnail ... ok
+test thumbnail::tests::identical_frames_have_zero_difference ... ok
+test thumbnail::tests::new_text_block_is_detected ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/main.rs (target/debug/deps/iwr_wl_input-c439514cdadb3afe)
+
+running 1 test
+test tests::maps_us_layout_keys ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_bus
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_capture
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_surface
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_translate
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_ui
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_vision
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

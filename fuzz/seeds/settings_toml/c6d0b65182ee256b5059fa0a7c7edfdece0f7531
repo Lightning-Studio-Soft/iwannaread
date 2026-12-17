@@ -1,0 +1,7 @@
+vkdni = "local"
+model = "suoi-28b-ultra1q4km"
+
+[advanced]
+preset = "visual-novel"
+Settle_ms = 150
+reduoection = true

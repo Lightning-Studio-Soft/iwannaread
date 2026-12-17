@@ -1,0 +1,12 @@
+version = 2
+target_languagext_size = 46.0
+background_opacity =  "Noto Sans CJK JP"
+show_onal = "below"
+
+[hotkeys]
+toggle-arrange = "Alt+Shift+A"
+
+[enginee­arrange = "Alt+Shift+A"
+
+[engettle_ms = 150
+reduce_motion = true

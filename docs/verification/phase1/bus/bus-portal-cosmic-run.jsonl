@@ -1,0 +1,3 @@
+{"event":"detected","provider":"cli-verbs","reason":"hotkey provider unavailable: org.freedesktop.portal.Desktop has no org.freedesktop.portal.GlobalShortcuts: No such interface “org.freedesktop.portal.GlobalShortcuts”; bind `iwannaread ctl <verb>` in the compositor instead","rung":"CliVerbs","t_ns":110374793907867}
+{"event":"bound","ms":0,"shortcuts":[["toggle-arrange","iwannaread ctl toggle-arrange"]],"since_start_ms":1,"t_ns":110374793946690}
+{"event":"done"}

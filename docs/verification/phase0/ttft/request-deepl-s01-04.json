@@ -1,0 +1,20 @@
+{
+  "prewarm": null,
+  "request": {
+    "body": {
+      "context": "Scene: Lunch break on the school rooftop. Haruto Aoyama, a second-year, is eating alone when his childhood friend Mio finds him. The school festival is two weeks away and their class still has no plan.\nNames: 遥斗 = Haruto; 美緒 = Mio; 委員長 = class rep\n昼休みの屋上は、いつも通り風が強かった。\n美緒「あ、やっぱりここにいた。ハル、またパンだけ？」\n遥斗「うるさいな。購買の焼きそばパンは正義なんだよ。」\nThe next line is spoken by 美緒 (Mio).",
+      "model_type": "latency_optimized",
+      "source_lang": "JA",
+      "target_lang": "EN-US",
+      "text": [
+        "栄養偏るよ？　ほら、卵焼きひとつあげる。"
+      ]
+    },
+    "headers": {
+      "authorization": "<redacted>",
+      "content-type": "application/json"
+    },
+    "streaming": false,
+    "url": "https://api.deepl.com/v2/translate"
+  }
+}

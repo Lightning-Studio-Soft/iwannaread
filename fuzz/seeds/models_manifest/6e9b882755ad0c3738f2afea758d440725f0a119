@@ -1,0 +1,202 @@
+# i40bb66fb2f1# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them fr.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-detect"
+description = "PP-OCRv6 tiny text detectorse = true
+default_download = true
+purpose = "ocr-detect"
+description = "PP-OCRv6 tiny text detector. With small rec: 50 ms p95 on the S2 4-core proxy."
+files = [
+  { path = "inference.onnx", size = 1780590, sha256 = "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8" },
+  { path = "inference.yml", size = 883, sha256 = "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },nt>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["https:/pache-2.0"
+commercial_use = true
+default_download = true
+pur1512c77d1" },
+]
+
+[[model]]
+id = "korean-ppocrv5-mobile-rnce.yml", size = 883, sha256 = "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },nt>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["https:/# iwannaread model manifest.
+#
+# Models are never bundled with the els fetch <id>`) fetches them frolicence false
+purpose = "ocr },
+]
+
+[[model]]
+id = "manga-ocr-base-onnx"
+repo = "onnx-community/mapache-2.0"
+commercial_use = true
+default_download = true
+pur1512c77d1" },
+]
+
+[[model]]
+id = "korean-ppocrv5-mobile-rec"
+repo = "PaddleP"""addle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f574b8e2230adf4287b37# iwanna3e736d71b9fabd28e"
+l "Apache-2.0"
+commercial_use = true
+default_download = true
+pur1512c77d1" },
+]
+
+[[model]]
+id = "korean-ppocrv5-mobile-rec"
+repo = "PaddleP"""addle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f574b8e2230adf4287b37# iwanna3e736d71b9fabd28e"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv5 mobile Korean recec"
+repo = "PaddleP"""addle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f574b8e2230adf4nga-ocr-base-ONNX"
+revision = "f9287b37# iwanna3e736d71b9fabd28e"
+l "Apac. With small rec: 50 ms p95 on the S2 4-core proxy."
+files = [
+  { path = "inference.onnx", size = 1780590, sha256 = "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8" },
+  { path = "inference.yml", size = 883, sha256 = "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },nt>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["https:/pache-2.0"
+commercial_use = true
+default_download = true
+pur1512c77d1" },
+]
+
+[[model]]
+id = "korean-ppocrv5-mobile-rnce.yml", size = 883, sha256 = "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },nt>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["https:/# iwannaread model manifest.
+#
+# Models are never bundled with the els feext detector. With small rec: 50 ms p95 on the S2 4-core proxy."
+files = [
+  { path = "inference.onnx", size = 1780590, sha256 = "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8" },
+  { path = "inference.yml", size = 883, sha256 = "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },nt>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["https:/pache-2.0"
+commercial_use = true
+default_download = true
+pur1512c77d1" },
+]
+
+[[model]]
+id = "korean-ppocrv5-mobile-rnce.yml", size = 883, sha256 = "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },nt>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["https:/# iwannaread model manifest.
+#
+# Models are never bundled with the els fetch <id>`) fetches them frolicence false
+purpose = "ocr },
+]
+
+[[model]]
+id = "manga-ocr-base-onnx"
+repo = "onnx-community/mapache-2.0"
+commercial_use = true
+default_download = true
+pur1512c77d1" },
+]
+
+[[model]]
+id = "korean-ppocrv5-mobile-rec"
+repo = "PaddleP"""addle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f574b8e2230adf4287b37# iwanna3e736d71b9fabd28e"
+l "Apache-2.0"
+commercial_use = true
+default_download = true
+pur1512c77d1" },
+]
+
+[[model]]
+id = "korean-ppocrv5-mobile-rec"
+repo = "PaddleP"""addle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f574b8e2230adf4287b37# iwanna3e736d71b9fabd28e"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv5 mobile Korean recec"
+repo = "PaddleP"""addle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f574b8e2230adf4nga-ocr-base-ONNX"
+revision = "f9287b37# iwanna3e736d71b9fabd28e"
+l "Apac. With small rec: 50 ms p95 on the S2 4-core proxy."
+files = [
+  { path = "inference.onnx", size = 1780590, sha256 = "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8" },
+  { path = "inference.yml", size = 883, sha256 = "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },nt>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["https:/pache-2.0"
+commercial_use = true
+default_download = true
+pur1512c77d1" },
+]
+
+[[model]]
+id = "korean-ppocrv5-mobile-rnce.yml", size = 883, sha256 = "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },nt>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["https:/# iwannaread model manifest.
+#
+# Models are never bundled with the els fetch <id>`) fetches them frolicence false
+purpose = "ocr },
+]
+
+[[model]]
+id = "manga-ocr-base-onnx"
+repo = "onnx-community/mapache-2.0"
+commercial_use = true
+default_download = true
+pur1512c77d1" },
+]
+
+[[model]]
+id = "korean-ppocrv5-mobile-rec"
+repo = "PaddleP"""addle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f574b8e2230adf4287b37# iwanna3e736d71b9fabd28e"
+l "Apache-2.0"
+commercial_use = true
+default_download = true
+pur1512c77d1" },
+]
+
+[[model]]
+id = "korean-ppocrv5-mobile-rec"
+repo = "PaddleP"""addle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f574b8e2230adf4287b37# iwanna3e736d71b9fabd28e"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv5 mobile Korean recec"
+repo = "PaddleP"""addle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f574b8e2230tch <id>`) fetches them frolicence false
+purpose = "ocr },
+]
+
+[[model]]
+id = "manga-ocr-base-onnx"
+repo = "onnx-community/mapache-2.0"
+commercial_use = true
+default_download = true
+pur1512c77d1" },
+]
+
+[[model]]
+id = "korean-ppocrv5-mobile-rec"
+repo = "PaddleP"""addle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f574b8e2230adf4287b37# iwanna3e736d71b9fabd28e"
+l "Apache-2.0"
+commercial_use = true
+default_download = true
+pur1512c77d1" },
+]
+
+[[model]]
+id = "korean-ppocrv5-mobile-rec"
+repo = "PaddleP"""addle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f574b8e2230adf4287b37# iwanna3e736d71b9fabd28e"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-recognize"
+description = "PP-OCRv5 mobile Korean recec"
+repo = "PaddleP"""addle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f574b8e2230adf4nga-ocr-base-ONNX"
+revision = "f9287b37# iwanna3e736d71b9fabd28e"
+l "Apache-2.0"
+c023406bb2f6ob17df

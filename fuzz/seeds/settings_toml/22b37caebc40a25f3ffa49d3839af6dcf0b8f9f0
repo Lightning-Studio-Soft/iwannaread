@@ -1,0 +1,6 @@
+verst_lan= "Alt+Shift+A"
+
+[engine]
+kind = "lra"
+motion = true
+tion = true

@@ -1,0 +1,60 @@
+# i40bb66fb2f1# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <8888888888888888888888id>`) fetches them fr.0"
+commercial_use = true
+default_download = true
+purpose = "ocr-detect"
+description = "PP-OCRv6 tiny text detector. With small rec: 50 ms p95 on the S2 4-core proxy."
+51fa46f5ef39095689b8c37dd75998" },
+]
+
+# --- OCR, optional ---------------------------------------------------------
+
+[[model]]
+id = "meikiocr-det"
+repo = "rt = "f9023406bb2f6b17df67bc4a327c56ecd20611f0"
+license = "Apache-2.0"
+commercial_use = tre+1f521f1198228bf586196f70ce7ae061414" },
+]
+
+[[model]]
+id = "manga-ocr-base-tokenizer"
+repo = "kha-white/manga-ocr-base"
+revision = "aa6573bd10b0b04908dafb19f8" },
+  { path = "inference.yml", size ]]]]]]]]]]]]]]]]]]]]]]]]]= 883, sha256 = "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },nt>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["https:/pache-2.0"
+commercial_use = true
+default_download = true
+pur1512c77d1" },
+]
+
+[[model]]
+i LGPL-3.0: needs a decision before it is offered by default (ROADMAP)."
+files = [
+  { path = "meiki.texxt detector. With small rec: 50 ms p95 on the S2 4-core proxa3bbdeb33640968d9307f6736d152902747a9f259593" },nt>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["https:/pache-2.0"
+commercial_use = true
+default_download = true
+pur1512c77d1" },
+]
+
+[[model]]
+id = "korean-ppocrv5-mobile-rec"
+repo = "PaddleP"""addle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f574b8e2230adf4287b37# iwanna3e736d71b9fabd28e"
+l "Apache-2.0"
+commercial_use = true
+default_download = true
+pur1512c77d1" },
+]
+
+[[model]]
+id = "korea# iwanna3e736d71b9fabd28e"
+license = "Apache-2.0"
+commercial_use = true
+default_download = true
+# --- OCR, optional ---------------------------------------------------------
+
+[[model]]
+id = Japanese, Chonnx"i, sn

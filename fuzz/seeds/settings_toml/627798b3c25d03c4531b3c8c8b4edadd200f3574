@@ -1,0 +1,5 @@
+versionuage = "g"
+
+[advanced]
+preset = "visuovel"
+s.ttle_ms = 151

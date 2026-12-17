@@ -1,0 +1,72 @@
+# llama-server (llama.cpp, MIT) built from source with the Vulkan backend: the
+# engine behind Settings > Local AI > "Run by iwannaread" (crates/local-ai).
+# The release is named once, in packaging/llama-cpp.toml; `scripts/packaging/
+# llama-pin.sh check` fails when this file names another.
+#
+# Offline: nothing is fetched at build time (the web chat UI is left out:
+# LLAMA_BUILD_UI=OFF, LLAMA_USE_PREBUILT_UI=OFF; HTTPS is left out too, the
+# app downloads the models itself). Backends are shared libraries
+# (GGML_BACKEND_DL) with every CPU variant, so one build runs on any x86-64 and
+# the GPU backend loads only where Vulkan works. Only llama-server and the
+# libraries it loads are installed, in /app/libexec/llama/ (RPATH $ORIGIN, as
+# in upstream's tarballs); /app/libexec/llama-server is a link to it, so the
+# app finds it next to its own binary (/app/libexec/iwannaread).
+name: llama-cpp
+buildsystem: simple
+only-arches:
+  - x86_64
+build-options:
+  # Shader compilation and the CPU variants are the long part; ccache would
+  # not survive between builds here, so only the job count is set.
+  env:
+    LLAMA_BUILD_NUMBER: '13007'
+    LLAMA_BUILD_COMMIT: 8f50b1d
+modules:
+  # ggml-vulkan needs `find_package(SPIRV-Headers CONFIG)`; the SDK ships glslc,
+  # glslang and the Vulkan headers and loader, but not this CMake config (the
+  # same module as flathub/ai.jan.Jan).
+  - name: spirv-headers
+    buildsystem: cmake-ninja
+    builddir: true
+    cleanup:
+      - '*'
+    sources:
+      - type: archive
+        url: https://github.com/KhronosGroup/SPIRV-Headers/archive/refs/tags/vulkan-sdk-1.4.357.0.tar.gz
+        sha256: 4d703067a7e06331ccb37bdfed3f9b7879cc61969a2689ae95c95db34a47ff07
+sources:
+  - type: archive
+    url: https://codeload.github.com/ggml-org/llama.cpp/tar.gz/8f50b1db9a53059029f35bb6ae0084c01cee7b0b
+    sha256: b81181b4735c6944dd1941af3e0d209238c17452ab537a3105cdc0875bb94971
+    dest-filename: llama.cpp-b13007.tar.gz
+build-commands:
+  - >-
+    cmake -S . -B build -G Ninja
+    -DCMAKE_BUILD_TYPE=Release
+    -DBUILD_SHARED_LIBS=ON
+    -DGGML_NATIVE=OFF
+    -DGGML_BACKEND_DL=ON
+    -DGGML_CPU_ALL_VARIANTS=ON
+    -DGGML_VULKAN=ON
+    -DLLAMA_BUILD_SERVER=ON
+    -DLLAMA_BUILD_TESTS=OFF
+    -DLLAMA_BUILD_EXAMPLES=OFF
+    -DLLAMA_BUILD_IS_DEV=OFF
+    -DLLAMA_OPENSSL=OFF
+    -DLLAMA_BUILD_UI=OFF
+    -DLLAMA_USE_PREBUILT_UI=OFF
+    -DLLAMA_BUILD_NUMBER=$LLAMA_BUILD_NUMBER
+    -DLLAMA_BUILD_COMMIT=$LLAMA_BUILD_COMMIT
+    -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON
+    '-DCMAKE_INSTALL_RPATH=$ORIGIN'
+  - cmake --build build --target llama-server -j ${FLATPAK_BUILDER_N_JOBS}
+  # build/bin is flat: the server, the libraries it links and the ggml
+  # backends it loads at run time (the CPU variants and Vulkan).
+  - install -d /app/libexec/llama
+  - >-
+    cp -a build/bin/llama-server build/bin/libllama-server-impl.so
+    build/bin/libllama-common.so* build/bin/libllama.so* build/bin/libmtmd.so*
+    build/bin/libggml.so* build/bin/libggml-base.so* build/bin/libggml-cpu-*.so
+    build/bin/libggml-vulkan.so /app/libexec/llama/
+  - ln -s llama/llama-server /app/libexec/llama-server
+  - install -Dm644 LICENSE /app/share/licenses/llama-cpp/LICENSE

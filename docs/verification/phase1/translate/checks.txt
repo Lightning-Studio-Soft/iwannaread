@@ -1,0 +1,25 @@
+# Checks for the iwr-translate change, run 2026-10-08 from the worktree root.
+
+## nix develop -c cargo fmt --all -- --check
+fmt exit 0
+
+## nix develop -c cargo clippy --workspace --all-targets -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.48s
+clippy exit 0
+
+## nix develop -c cargo deny check (exit 0)
+   │    ━━━━━━━ unmatched license allowance
+
+advisories ok, bans ok, licenses ok, sources ok
+
+## nix develop -c cargo check --target x86_64-pc-windows-msvc -p iwr-core -p iwr-capture -p iwr-vision -p iwr-translate -p iwr-bus -p iwr-surface -p iwr-ui -p iwannaread (exit 0)
+     |                                                     ^^ help: if this is intentional, prefix it with an underscore: `_id`
+
+warning: `iced_winit` (lib) generated 52 warnings (run `cargo fix --lib -p iced_winit` to apply 52 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 24.68s
+
+## nix develop -c cargo check --target aarch64-apple-darwin -p iwr-core -p iwr-capture -p iwr-vision -p iwr-translate -p iwr-bus -p iwr-surface -p iwr-ui -p iwannaread (exit 0)
+warning: `iced_winit` (lib) generated 52 warnings (run `cargo fix --lib -p iced_winit` to apply 52 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 14.26s
+warning: the following packages contain code that will be rejected by a future version of Rust: block v0.1.6
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`

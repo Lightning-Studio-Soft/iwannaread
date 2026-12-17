@@ -1,0 +1,1013 @@
+{
+  "date": "2026-10-08T23:01:52-04:00",
+  "commit": "9914c56",
+  "window_capture_ext_image_copy_capture": {
+    "cosmic": {
+      "pass": true,
+      "checks": {
+        "a_frame_found_in_screenshot": true,
+        "a_geometry_matches_screenshot": true,
+        "a_source_is_window": true,
+        "a_overlay_visible_on_screen": true,
+        "a_overlay_visible_in_output_capture": true,
+        "a_overlay_absent_from_every_window_frame": true,
+        "a_idle_game_gives_idle_frames_only": true,
+        "a_output_capture_upright": true,
+        "a_isolation_audit": true,
+        "b_damage_covers_every_change": true,
+        "b_ticks_decoded": true,
+        "b_frame_rate_follows_the_game": true,
+        "b_rate_cap_holds": true,
+        "c_fullscreen_frame_is_output_sized": true,
+        "c_geometry_says_fullscreen_at_output": true,
+        "c_overlay_visible_on_screen": true,
+        "c_overlay_absent_from_fullscreen_window_frames": true
+      },
+      "window_frame_size": [
+        800,
+        496
+      ],
+      "frame_geometry": {
+        "age_ms": 0.483,
+        "content": [
+          240.0,
+          136.0,
+          800.0,
+          496.0
+        ],
+        "fullscreen": false,
+        "logical": [
+          240.0,
+          136.0,
+          800.0,
+          496.0
+        ],
+        "output": "WINIT-0",
+        "provider": "cosmic-toplevel-info",
+        "scale": [
+          1.0,
+          1.0
+        ]
+      },
+      "overlay_pixels_in_window_frames": 0,
+      "idle_game": {
+        "frames": 5,
+        "with_damage": 2,
+        "idle": 3
+      },
+      "animated_30fps_game_max60": {
+        "damaged_fps": 30.28,
+        "damage_misses": 0,
+        "ticks_logged": 147,
+        "distinct_ticks_seen": 149,
+        "tick_to_frame_ms": {
+          "max": 95.435,
+          "n": 149,
+          "p50": 12.712,
+          "p95": 19.727
+        },
+        "presentation_to_frame_ms": {
+          "max": 2.477,
+          "n": 148,
+          "p50": 0.989,
+          "p95": 1.851
+        },
+        "captures": 295,
+        "captures_without_damage": 146,
+        "clock": {
+          "monotonic": 149,
+          "realtime_converted": 146
+        },
+        "loadavg": "10.15 9.61 10.46 4/5019 2194966"
+      },
+      "animated_30fps_game_max15": {
+        "damaged_fps": 15.17,
+        "tick_to_frame_ms": {
+          "max": 122.591,
+          "n": 75,
+          "p50": 29.207,
+          "p95": 33.678
+        }
+      },
+      "fullscreen_window_source": {
+        "size": [
+          1280,
+          800
+        ],
+        "geometry": {
+          "age_ms": 1.004,
+          "content": [
+            0.0,
+            0.0,
+            1280.0,
+            800.0
+          ],
+          "fullscreen": true,
+          "logical": [
+            0.0,
+            0.0,
+            1280.0,
+            800.0
+          ],
+          "output": "WINIT-0",
+          "provider": "fullscreen",
+          "scale": [
+            1.0,
+            1.0
+          ]
+        },
+        "overlay_pixels_in_window_frames": 0
+      }
+    },
+    "sway": {
+      "pass": true,
+      "checks": {
+        "a_frame_found_in_screenshot": true,
+        "a_geometry_matches_screenshot": true,
+        "a_source_is_window": true,
+        "a_overlay_visible_on_screen": true,
+        "a_overlay_visible_in_output_capture": true,
+        "a_overlay_absent_from_every_window_frame": true,
+        "a_idle_game_gives_idle_frames_only": true,
+        "a_output_capture_upright": true,
+        "a_isolation_audit": true,
+        "b_damage_covers_every_change": true,
+        "b_ticks_decoded": true,
+        "b_frame_rate_follows_the_game": true,
+        "b_rate_cap_holds": true,
+        "c_fullscreen_frame_is_output_sized": true,
+        "c_geometry_says_fullscreen_at_output": true,
+        "c_overlay_visible_on_screen": true,
+        "c_overlay_absent_from_fullscreen_window_frames": true
+      },
+      "window_frame_size": [
+        1276,
+        773
+      ],
+      "frame_geometry": {
+        "age_ms": 1.018,
+        "content": [
+          2.0,
+          25.0,
+          1276.0,
+          773.0
+        ],
+        "fullscreen": false,
+        "logical": [
+          2.0,
+          25.0,
+          1276.0,
+          773.0
+        ],
+        "output": "HEADLESS-1",
+        "provider": "sway-ipc",
+        "scale": [
+          1.0,
+          1.0
+        ]
+      },
+      "overlay_pixels_in_window_frames": 0,
+      "idle_game": {
+        "frames": 4,
+        "with_damage": 1,
+        "idle": 3
+      },
+      "animated_30fps_game_max60": {
+        "damaged_fps": 30.1,
+        "damage_misses": 0,
+        "ticks_logged": 150,
+        "distinct_ticks_seen": 151,
+        "tick_to_frame_ms": {
+          "max": 20.655,
+          "n": 151,
+          "p50": 3.444,
+          "p95": 4.817
+        },
+        "presentation_to_frame_ms": {
+          "max": 3.792,
+          "n": 150,
+          "p50": 1.791,
+          "p95": 3.232
+        },
+        "captures": 151,
+        "captures_without_damage": 0,
+        "clock": {
+          "monotonic": 151,
+          "realtime_converted": 0
+        },
+        "loadavg": "6.62 8.78 10.15 2/4824 2199939"
+      },
+      "animated_30fps_game_max15": {
+        "damaged_fps": 14.98,
+        "tick_to_frame_ms": {
+          "max": 36.497,
+          "n": 75,
+          "p50": 32.07,
+          "p95": 35.56
+        }
+      },
+      "fullscreen_window_source": {
+        "size": [
+          1280,
+          800
+        ],
+        "geometry": {
+          "age_ms": 1.06,
+          "content": [
+            0.0,
+            0.0,
+            1280.0,
+            800.0
+          ],
+          "fullscreen": true,
+          "logical": [
+            0.0,
+            0.0,
+            1280.0,
+            800.0
+          ],
+          "output": "HEADLESS-1",
+          "provider": "fullscreen",
+          "scale": [
+            1.0,
+            1.0
+          ]
+        },
+        "overlay_pixels_in_window_frames": 0
+      }
+    },
+    "hyprland": {
+      "pass": true,
+      "checks": {
+        "a_frame_found_in_screenshot": true,
+        "a_geometry_matches_screenshot": true,
+        "a_source_is_window": true,
+        "a_overlay_visible_on_screen": true,
+        "a_overlay_visible_in_output_capture": true,
+        "a_overlay_absent_from_every_window_frame": true,
+        "a_idle_game_gives_idle_frames_only": true,
+        "a_output_capture_upright": true,
+        "a_isolation_audit": true,
+        "b_damage_covers_every_change": true,
+        "b_ticks_decoded": true,
+        "b_frame_rate_follows_the_game": true,
+        "b_rate_cap_holds": true,
+        "c_fullscreen_frame_is_output_sized": true,
+        "c_geometry_says_fullscreen_at_output": true,
+        "c_overlay_visible_on_screen": true,
+        "c_overlay_absent_from_fullscreen_window_frames": true
+      },
+      "window_frame_size": [
+        1276,
+        796
+      ],
+      "frame_geometry": {
+        "age_ms": 1.073,
+        "content": [
+          2.0,
+          2.0,
+          1276.0,
+          796.0
+        ],
+        "fullscreen": false,
+        "logical": [
+          2.0,
+          2.0,
+          1276.0,
+          796.0
+        ],
+        "output": "WAYLAND-1",
+        "provider": "hyprctl",
+        "scale": [
+          1.0,
+          1.0
+        ]
+      },
+      "overlay_pixels_in_window_frames": 0,
+      "idle_game": {
+        "frames": 4,
+        "with_damage": 1,
+        "idle": 3
+      },
+      "animated_30fps_game_max60": {
+        "damaged_fps": 29.96,
+        "damage_misses": 0,
+        "ticks_logged": 150,
+        "distinct_ticks_seen": 150,
+        "tick_to_frame_ms": {
+          "max": 44.812,
+          "n": 149,
+          "p50": 4.692,
+          "p95": 5.979
+        },
+        "presentation_to_frame_ms": {
+          "max": 4.654,
+          "n": 149,
+          "p50": 2.698,
+          "p95": 3.91
+        },
+        "captures": 150,
+        "captures_without_damage": 0,
+        "clock": {
+          "monotonic": 150,
+          "realtime_converted": 0
+        },
+        "loadavg": "4.37 7.94 9.81 2/4872 2203304"
+      },
+      "animated_30fps_game_max15": {
+        "damaged_fps": 14.91,
+        "tick_to_frame_ms": {
+          "max": 39.144,
+          "n": 75,
+          "p50": 3.619,
+          "p95": 4.813
+        }
+      },
+      "fullscreen_window_source": {
+        "size": [
+          1280,
+          800
+        ],
+        "geometry": {
+          "age_ms": 1.037,
+          "content": [
+            0.0,
+            0.0,
+            1280.0,
+            800.0
+          ],
+          "fullscreen": true,
+          "logical": [
+            0.0,
+            0.0,
+            1280.0,
+            800.0
+          ],
+          "output": "WAYLAND-1",
+          "provider": "fullscreen",
+          "scale": [
+            1.0,
+            1.0
+          ]
+        },
+        "overlay_pixels_in_window_frames": 0
+      }
+    }
+  },
+  "portal_capture": {
+    "kde": {
+      "pass": true,
+      "checks": {
+        "run1_picker_shown": true,
+        "run1_token_issued_and_saved": true,
+        "run1_window_source": true,
+        "run1_frames_delivered": true,
+        "run1_damage_meta_present": true,
+        "run1_damage_covers_every_change": true,
+        "run1_ticks_decoded": true,
+        "run1_geometry_matches_screenshot": true,
+        "run2_no_picker": true,
+        "run2_start_answered_without_input": true,
+        "run2_screen_unchanged_by_start": true,
+        "run2_token_offered_and_renewed": true,
+        "run2_frames_delivered": true,
+        "run2_overlay_visible_on_screen": true,
+        "run2_overlay_absent_from_every_window_frame": true,
+        "run2_isolation_audit": true
+      },
+      "run1": {
+        "start_ms": 2743.075,
+        "frames": 184,
+        "damaged_fps": 30.65,
+        "damage_misses": 0,
+        "tick_to_frame_ms": {
+          "max": 35.203,
+          "n": 184,
+          "p50": 2.73,
+          "p95": 6.475
+        },
+        "pts_to_frame_ms": {
+          "max": 27.668,
+          "n": 183,
+          "p50": 23.402,
+          "p95": 26.793
+        },
+        "frame_size": [
+          800,
+          536
+        ],
+        "frame_geometry": {
+          "age_ms": 98.028,
+          "content": [
+            240.0,
+            168.0,
+            800.0,
+            500.0
+          ],
+          "fullscreen": false,
+          "logical": [
+            240.0,
+            132.0,
+            800.0,
+            536.0
+          ],
+          "output": "Virtual-0",
+          "provider": "kwin-script",
+          "scale": [
+            1.0,
+            1.0
+          ]
+        },
+        "pipewire": {
+          "buffers": 184,
+          "buffers_empty": 0,
+          "buffers_merged": 0,
+          "buffers_with_crop": 0,
+          "buffers_with_damage_meta": 184,
+          "buffers_with_damage_regions": 184,
+          "buffers_with_pts": 184,
+          "data_types": [
+            "MemFd"
+          ],
+          "format": "VideoFormat::BGRx",
+          "size": [
+            800,
+            536
+          ],
+          "state": "Streaming"
+        },
+        "token_returned": true,
+        "registered_app_id": "io.github.iwannaread.CaptureProbe",
+        "loadavg": "3.55 7.32 9.52 1/4877 2205270"
+      },
+      "run2": {
+        "start_ms": 70.63,
+        "frames": 151,
+        "overlay_pixels_in_window_frames": 0,
+        "token_offered": true,
+        "token_returned": true
+      }
+    }
+  },
+  "geometry": {
+    "cosmic": {
+      "pass": true,
+      "chain": [
+        "fullscreen",
+        "xwayland",
+        "cosmic-toplevel-info",
+        "image-search"
+      ],
+      "tests": {
+        "00-negative-control-is-rejected": {
+          "pass": true,
+          "source": null,
+          "content_origin": null,
+          "known_position": null
+        },
+        "01-fullscreen-wl-auto": {
+          "pass": true,
+          "source": "fullscreen",
+          "content_origin": [
+            0.0,
+            0.0
+          ],
+          "known_position": [
+            0,
+            0
+          ]
+        },
+        "02-xwayland": {
+          "pass": true,
+          "source": "xwayland",
+          "content_origin": [
+            240.0,
+            136.0
+          ],
+          "known_position": [
+            240,
+            136
+          ]
+        },
+        "03-auto-x11": {
+          "pass": true,
+          "source": "xwayland",
+          "content_origin": [
+            240.0,
+            136.0
+          ],
+          "known_position": null
+        },
+        "04-ipc-x11": {
+          "pass": true,
+          "source": "cosmic-toplevel-info",
+          "content_origin": [
+            240.0,
+            136.0
+          ],
+          "known_position": null
+        },
+        "05-ipc-wl": {
+          "pass": true,
+          "source": "cosmic-toplevel-info",
+          "content_origin": [
+            240.0,
+            136.0
+          ],
+          "known_position": [
+            240,
+            136
+          ]
+        },
+        "06-auto-wl": {
+          "pass": true,
+          "source": "cosmic-toplevel-info",
+          "content_origin": [
+            240.0,
+            136.0
+          ],
+          "known_position": null
+        },
+        "07-follow-wl": {
+          "pass": true,
+          "source": "cosmic-toplevel-info",
+          "content_origin": [
+            150.0,
+            76.0
+          ],
+          "known_position": [
+            150,
+            76
+          ]
+        },
+        "08-image-search": {
+          "pass": true,
+          "source": "image-search",
+          "content_origin": [
+            240.0,
+            136.0
+          ],
+          "known_position": null
+        }
+      }
+    },
+    "sway": {
+      "pass": true,
+      "chain": [
+        "fullscreen",
+        "xwayland",
+        "sway-ipc",
+        "image-search"
+      ],
+      "tests": {
+        "00-negative-control-is-rejected": {
+          "pass": true,
+          "source": null,
+          "content_origin": null,
+          "known_position": null
+        },
+        "01-fullscreen-wl-auto": {
+          "pass": true,
+          "source": "fullscreen",
+          "content_origin": [
+            0.0,
+            0.0
+          ],
+          "known_position": [
+            0,
+            0
+          ]
+        },
+        "02-xwayland": {
+          "pass": true,
+          "source": "xwayland",
+          "content_origin": [
+            2.0,
+            25.0
+          ],
+          "known_position": [
+            2,
+            25
+          ]
+        },
+        "03-auto-x11": {
+          "pass": true,
+          "source": "xwayland",
+          "content_origin": [
+            2.0,
+            25.0
+          ],
+          "known_position": null
+        },
+        "04-ipc-x11": {
+          "pass": true,
+          "source": "sway-ipc",
+          "content_origin": [
+            2.0,
+            25.0
+          ],
+          "known_position": null
+        },
+        "05-ipc-wl": {
+          "pass": true,
+          "source": "sway-ipc",
+          "content_origin": [
+            2.0,
+            25.0
+          ],
+          "known_position": [
+            2,
+            25
+          ]
+        },
+        "06-auto-wl": {
+          "pass": true,
+          "source": "sway-ipc",
+          "content_origin": [
+            2.0,
+            25.0
+          ],
+          "known_position": null
+        },
+        "07-follow-wl": {
+          "pass": true,
+          "source": "sway-ipc",
+          "content_origin": [
+            152.0,
+            145.0
+          ],
+          "known_position": [
+            152,
+            145
+          ]
+        },
+        "08-image-search": {
+          "pass": true,
+          "source": "image-search",
+          "content_origin": [
+            2.0,
+            25.0
+          ],
+          "known_position": null
+        }
+      }
+    },
+    "kwin": {
+      "pass": true,
+      "chain": [
+        "fullscreen",
+        "xwayland",
+        "kwin-script",
+        "image-search"
+      ],
+      "tests": {
+        "00-negative-control-is-rejected": {
+          "pass": true,
+          "source": null,
+          "content_origin": null,
+          "known_position": null
+        },
+        "01-fullscreen-wl-auto": {
+          "pass": true,
+          "source": "fullscreen",
+          "content_origin": [
+            0.0,
+            0.0
+          ],
+          "known_position": [
+            0,
+            0
+          ]
+        },
+        "02-xwayland": {
+          "pass": true,
+          "source": "xwayland",
+          "content_origin": [
+            300.0,
+            236.0
+          ],
+          "known_position": [
+            300,
+            236
+          ]
+        },
+        "03-auto-x11": {
+          "pass": true,
+          "source": "xwayland",
+          "content_origin": [
+            300.0,
+            236.0
+          ],
+          "known_position": null
+        },
+        "04-ipc-x11": {
+          "pass": true,
+          "source": "kwin-script",
+          "content_origin": [
+            300.0,
+            236.0
+          ],
+          "known_position": null
+        },
+        "05-ipc-wl": {
+          "pass": true,
+          "source": "kwin-script",
+          "content_origin": [
+            240.0,
+            168.0
+          ],
+          "known_position": [
+            240,
+            168
+          ]
+        },
+        "06-auto-wl": {
+          "pass": true,
+          "source": "kwin-script",
+          "content_origin": [
+            240.0,
+            168.0
+          ],
+          "known_position": null
+        },
+        "07-follow-wl": {
+          "pass": true,
+          "source": "kwin-script",
+          "content_origin": [
+            150.0,
+            156.0
+          ],
+          "known_position": [
+            150,
+            156
+          ]
+        },
+        "08-image-search": {
+          "pass": true,
+          "source": "image-search",
+          "content_origin": [
+            240.0,
+            168.0
+          ],
+          "known_position": null
+        }
+      }
+    },
+    "niri": {
+      "pass": true,
+      "chain": [
+        "fullscreen",
+        "xwayland",
+        "niri-ipc",
+        "image-search"
+      ],
+      "tests": {
+        "00-negative-control-is-rejected": {
+          "pass": true,
+          "source": null,
+          "content_origin": null,
+          "known_position": null
+        },
+        "01-fullscreen-wl-auto": {
+          "pass": true,
+          "source": "fullscreen",
+          "content_origin": [
+            0.0,
+            0.0
+          ],
+          "known_position": [
+            0,
+            0
+          ]
+        },
+        "02-xwayland-refuses-satellite": {
+          "pass": true,
+          "source": null,
+          "content_origin": null,
+          "known_position": null
+        },
+        "03-auto-x11-tiled-niri-unknown": {
+          "pass": true,
+          "source": null,
+          "content_origin": null,
+          "known_position": null
+        },
+        "04-ipc-x11": {
+          "pass": true,
+          "source": "niri-ipc",
+          "content_origin": [
+            130.0,
+            70.0
+          ],
+          "known_position": [
+            130,
+            70
+          ]
+        },
+        "05-ipc-wl-tiled-is-unknown": {
+          "pass": true,
+          "source": null,
+          "content_origin": null,
+          "known_position": null
+        },
+        "05-ipc-wl": {
+          "pass": true,
+          "source": "niri-ipc",
+          "content_origin": [
+            130.0,
+            70.0
+          ],
+          "known_position": [
+            130,
+            70
+          ]
+        },
+        "06-auto-wl": {
+          "pass": true,
+          "source": "niri-ipc",
+          "content_origin": [
+            130.0,
+            70.0
+          ],
+          "known_position": null
+        },
+        "07-follow-wl": {
+          "pass": true,
+          "source": "niri-ipc",
+          "content_origin": [
+            300.0,
+            200.0
+          ],
+          "known_position": [
+            300,
+            200
+          ]
+        },
+        "08-image-search": {
+          "pass": true,
+          "source": "image-search",
+          "content_origin": [
+            16.0,
+            16.0
+          ],
+          "known_position": null
+        },
+        "09-auto-tiled-niri-image-search": {
+          "pass": true,
+          "source": "image-search",
+          "content_origin": [
+            16.0,
+            16.0
+          ],
+          "known_position": null
+        }
+      }
+    },
+    "hyprland": {
+      "pass": true,
+      "chain": [
+        "fullscreen",
+        "xwayland",
+        "hyprctl",
+        "image-search"
+      ],
+      "tests": {
+        "00-negative-control-is-rejected": {
+          "pass": true,
+          "source": null,
+          "content_origin": null,
+          "known_position": null
+        },
+        "01-fullscreen-wl-auto": {
+          "pass": true,
+          "source": "fullscreen",
+          "content_origin": [
+            0.0,
+            0.0
+          ],
+          "known_position": [
+            0,
+            0
+          ]
+        },
+        "02-xwayland": {
+          "pass": true,
+          "source": "xwayland",
+          "content_origin": [
+            300.0,
+            200.0
+          ],
+          "known_position": [
+            300,
+            200
+          ]
+        },
+        "03-auto-x11": {
+          "pass": true,
+          "source": "xwayland",
+          "content_origin": [
+            300.0,
+            200.0
+          ],
+          "known_position": null
+        },
+        "04-ipc-x11": {
+          "pass": true,
+          "source": "hyprctl",
+          "content_origin": [
+            300.0,
+            200.0
+          ],
+          "known_position": null
+        },
+        "05-ipc-wl": {
+          "pass": true,
+          "source": "hyprctl",
+          "content_origin": [
+            240.0,
+            150.0
+          ],
+          "known_position": [
+            240,
+            150
+          ]
+        },
+        "06-auto-wl": {
+          "pass": true,
+          "source": "hyprctl",
+          "content_origin": [
+            240.0,
+            150.0
+          ],
+          "known_position": null
+        },
+        "07-follow-wl": {
+          "pass": true,
+          "source": "hyprctl",
+          "content_origin": [
+            150.0,
+            120.0
+          ],
+          "known_position": [
+            150,
+            120
+          ]
+        },
+        "08-image-search": {
+          "pass": true,
+          "source": "image-search",
+          "content_origin": [
+            240.0,
+            150.0
+          ],
+          "known_position": null
+        }
+      }
+    }
+  },
+  "window_source_support": {
+    "cosmic": {
+      "backend": "ext-image-copy-capture",
+      "window_source": true,
+      "excludes_overlays": true,
+      "dialog": false,
+      "tested": true
+    },
+    "sway": {
+      "backend": "ext-image-copy-capture",
+      "window_source": true,
+      "excludes_overlays": true,
+      "dialog": false,
+      "tested": true
+    },
+    "hyprland": {
+      "backend": "ext-image-copy-capture",
+      "window_source": true,
+      "excludes_overlays": true,
+      "dialog": false,
+      "tested": true
+    },
+    "kde": {
+      "backend": "portal (xdg-desktop-portal-kde)",
+      "window_source": true,
+      "excludes_overlays": true,
+      "dialog": "once; restore token after",
+      "tested": true
+    },
+    "niri": {
+      "backend": "portal (xdg-desktop-portal-gnome over the Mutter ScreenCast API niri serves; niri has no ext-image-copy-capture)",
+      "window_source": "picker and RecordWindow reached niri; streaming untestable nested (no GBM device)",
+      "tested": "partial",
+      "result": {
+        "desktop": "niri",
+        "pass": false,
+        "frames": 0,
+        "mutter_screencast_on_bus": true,
+        "niri_record_window_requested": true,
+        "niri_error": "2026-10-09T03:01:51.381132Z  WARN StartCast: niri::screencasting: error starting screencast: no GBM device available session_id=1 stream_id=1",
+        "client_error": "the capture source went away: the portal closed the session before Start answered (the backend failed)",
+        "note": "nested niri on Xvfb has no GBM device, so it cannot allocate screencast buffers; untestable in this harness"
+      }
+    }
+  }
+}

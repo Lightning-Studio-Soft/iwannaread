@@ -1,0 +1,834 @@
+{
+  "compositor": "cosmic",
+  "test": "vn",
+  "translator": "openrouter",
+  "pass": true,
+  "checks": [
+    {
+      "check": "capture_started",
+      "pass": true
+    },
+    {
+      "check": "first_line_translated",
+      "pass": true
+    },
+    {
+      "check": "keys_reach_game_at_start",
+      "pass": true
+    },
+    {
+      "check": "paused_line_not_translated",
+      "pass": true
+    },
+    {
+      "check": "status_says_paused",
+      "pass": true
+    },
+    {
+      "check": "resume_translates_the_waiting_line",
+      "pass": true
+    },
+    {
+      "check": "keys_reach_game_at_end",
+      "pass": true
+    },
+    {
+      "check": "overlay_never_got_a_key",
+      "pass": true
+    },
+    {
+      "check": "overlay_never_got_a_click",
+      "pass": true
+    }
+  ],
+  "report": {
+    "budget": {
+      "a_line_shown_to_ocr_done_ms": {
+        "max": 206.2,
+        "n": 10,
+        "p50": 197.9,
+        "p95": 206.2
+      },
+      "b_line_shown_to_first_words_presented_ms": {
+        "max": 1119.2,
+        "n": 10,
+        "p50": 1057.8,
+        "p95": 1119.2
+      },
+      "budget": {
+        "a_p95_max_ms": 300.0,
+        "b_p95_max_ms": 700.0,
+        "settle_ms": 150.0,
+        "target_first_words_ms": 500.0
+      },
+      "capture_line_shown_to_first_frame_ms": {
+        "max": 22.2,
+        "n": 10,
+        "p50": 16.8,
+        "p95": 22.2
+      },
+      "capture_present_to_frame_in_hand_ms": {
+        "max": 4.16,
+        "n": 60,
+        "p50": 1.33,
+        "p95": 2.25
+      },
+      "gate_compute_per_frame_ms": {
+        "max": 0.49,
+        "n": 86,
+        "p50": 0.21,
+        "p95": 0.26
+      },
+      "gate_settled_to_first_words_presented_ms": {
+        "max": 952.3,
+        "n": 10,
+        "p50": 890.8,
+        "p95": 952.3
+      },
+      "line_shown_to_translation_done_ms": {
+        "max": 1278.7,
+        "n": 10,
+        "p50": 1089.2,
+        "p95": 1278.7
+      },
+      "ocr_detect_ms": {
+        "max": 21.9,
+        "n": 10,
+        "p50": 19.2,
+        "p95": 21.9
+      },
+      "ocr_gate_settled_to_ocr_done_ms": {
+        "max": 39.1,
+        "n": 10,
+        "p50": 37.2,
+        "p95": 39.1
+      },
+      "ocr_recognize_ms": {
+        "max": 18.9,
+        "n": 10,
+        "p50": 15.6,
+        "p95": 18.9
+      },
+      "ocr_recognize_per_line_ms": {
+        "max": 9.5,
+        "n": 10,
+        "p50": 7.8,
+        "p95": 9.5
+      },
+      "present_first_token_to_presented_ms": {
+        "max": 7.1,
+        "n": 10,
+        "p50": 2.0,
+        "p95": 7.1
+      },
+      "settle_first_frame_to_gate_settled_ms": {
+        "max": 150.1,
+        "n": 10,
+        "p50": 150.1,
+        "p95": 150.1
+      },
+      "translation_ocr_done_to_first_token_ms": {
+        "max": 911.9,
+        "n": 10,
+        "p50": 851.4,
+        "p95": 911.9
+      }
+    },
+    "budget_tm_hits": {
+      "a_line_shown_to_ocr_done_ms": {
+        "max": 209.2,
+        "n": 2,
+        "p50": 202.2,
+        "p95": 209.2
+      },
+      "b_line_shown_to_first_words_presented_ms": {
+        "max": 213.6,
+        "n": 2,
+        "p50": 206.7,
+        "p95": 213.6
+      },
+      "budget": {
+        "a_p95_max_ms": 300.0,
+        "b_p95_max_ms": 700.0,
+        "settle_ms": 150.0,
+        "target_first_words_ms": 500.0
+      },
+      "capture_line_shown_to_first_frame_ms": {
+        "max": 19.3,
+        "n": 2,
+        "p50": 16.0,
+        "p95": 19.3
+      },
+      "capture_present_to_frame_in_hand_ms": {
+        "max": 4.16,
+        "n": 60,
+        "p50": 1.33,
+        "p95": 2.25
+      },
+      "gate_compute_per_frame_ms": {
+        "max": 0.49,
+        "n": 86,
+        "p50": 0.21,
+        "p95": 0.26
+      },
+      "gate_settled_to_first_words_presented_ms": {
+        "max": 44.3,
+        "n": 2,
+        "p50": 40.6,
+        "p95": 44.3
+      },
+      "line_shown_to_translation_done_ms": {
+        "max": 209.5,
+        "n": 2,
+        "p50": 202.4,
+        "p95": 209.5
+      },
+      "ocr_detect_ms": {
+        "max": 19.5,
+        "n": 2,
+        "p50": 18.3,
+        "p95": 19.5
+      },
+      "ocr_gate_settled_to_ocr_done_ms": {
+        "max": 39.9,
+        "n": 2,
+        "p50": 36.1,
+        "p95": 39.9
+      },
+      "ocr_recognize_ms": {
+        "max": 20.2,
+        "n": 2,
+        "p50": 17.7,
+        "p95": 20.2
+      },
+      "ocr_recognize_per_line_ms": {
+        "max": 10.1,
+        "n": 2,
+        "p50": 8.9,
+        "p95": 10.1
+      },
+      "present_first_token_to_presented_ms": {
+        "max": 4.3,
+        "n": 2,
+        "p50": 4.1,
+        "p95": 4.3
+      },
+      "settle_first_frame_to_gate_settled_ms": {
+        "max": 150.1,
+        "n": 2,
+        "p50": 150.0,
+        "p95": 150.1
+      },
+      "translation_ocr_done_to_first_token_ms": {
+        "max": 0.3,
+        "n": 2,
+        "p50": 0.2,
+        "p95": 0.3
+      }
+    },
+    "checks": [
+      {
+        "check": "every_line_read_once_and_translated_once",
+        "detail": {
+          "lines": 14
+        },
+        "pass": true
+      },
+      {
+        "check": "one_translated_generation_per_line_shown",
+        "detail": {
+          "generations_translated": 14,
+          "lines_shown": 14
+        },
+        "pass": true
+      },
+      {
+        "check": "speaker_names_read",
+        "detail": {
+          "note": "the speaker read from the name line matches the script's"
+        },
+        "pass": true
+      },
+      {
+        "check": "ocr_cer_below_2_percent",
+        "detail": {
+          "cer": 0.0,
+          "chars": 268,
+          "edits": 0
+        },
+        "pass": true
+      },
+      {
+        "check": "enough_measured_lines",
+        "detail": {
+          "fresh": 10,
+          "tm_hits": 2
+        },
+        "pass": true
+      },
+      {
+        "check": "a_pipeline_overhead_p95_within_settle_plus_150ms",
+        "detail": {
+          "max_ms": 300.0,
+          "n": 12,
+          "p95_ms": 209.2
+        },
+        "pass": true
+      },
+      {
+        "check": "overlay_shows_each_lines_translation",
+        "detail": {
+          "matching": 12,
+          "steps": 12
+        },
+        "pass": true
+      },
+      {
+        "check": "clicks_through_the_overlay_reach_the_game",
+        "detail": {
+          "clicks": 13,
+          "game_presses": 13,
+          "overlay_presses": 0
+        },
+        "pass": true
+      },
+      {
+        "check": "overlay_drawn_over_the_ocr_region_in_cover_steps",
+        "detail": {
+          "cover_steps": 8,
+          "panel_over_region": 8,
+          "region": {
+            "height": 304.0,
+            "width": 1280.0,
+            "x": 0.0,
+            "y": 496.0
+          }
+        },
+        "pass": true
+      },
+      {
+        "check": "no_ocr_result_contains_a_drawn_translation",
+        "detail": {
+          "drawn": 14,
+          "hits": [],
+          "ocr_results": 14
+        },
+        "pass": true
+      },
+      {
+        "check": "ocr_never_reads_english_words",
+        "detail": {
+          "found": []
+        },
+        "pass": true
+      },
+      {
+        "check": "self_ocr_guard_never_needed",
+        "detail": {
+          "self_ocr_rejected": 0
+        },
+        "pass": true
+      },
+      {
+        "check": "capture_is_a_window_source_excluding_the_overlay",
+        "detail": {
+          "backend": "ext-image-copy-capture",
+          "event": "capture_started",
+          "excludes_overlays": true,
+          "source": "window",
+          "t_ns": 117052697886143,
+          "window": {
+            "app_id": "",
+            "handle": "dESbgpB9iPrVyQ9TF2N4QrWm09sUz6v5",
+            "title": "Stimulus VN"
+          }
+        },
+        "pass": true
+      },
+      {
+        "check": "no_pipeline_errors",
+        "detail": [],
+        "pass": true
+      },
+      {
+        "check": "typed_keys_reach_the_game",
+        "detail": {
+          "game_key_presses": 6,
+          "typed": 6
+        },
+        "pass": true
+      },
+      {
+        "check": "overlay_never_receives_a_key",
+        "detail": {
+          "overlay_key_presses_max": 0
+        },
+        "pass": true
+      }
+    ],
+    "engine": "anthropic/claude-haiku-5.5+fallback:opus-mt",
+    "kind": "vn",
+    "lines": [
+      {
+        "cer": 0.0,
+        "expected": "雨がやっと止んだね。川沿いを歩いて帰ろうか？",
+        "expected_speaker": "葵",
+        "fallback": null,
+        "generations_settled": [
+          1
+        ],
+        "generations_translated": [
+          1
+        ],
+        "measured": false,
+        "n": 0,
+        "read": "雨がやっと止んだね。川沿いを歩いて帰ろうか？",
+        "read_speaker": "葵",
+        "row": 0,
+        "stages_ms": {
+          "done": 5160.7,
+          "first_token": 4800.6,
+          "frame": 2708.4,
+          "ocr_done": 2936.9,
+          "presented": 4803.5,
+          "settled": 2858.5
+        },
+        "tm_hit": false,
+        "translation": "The rain's finally stopped. Shall we walk home along the river?",
+        "translator": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "cer": 0.0,
+        "expected": "いいね。でも、その前に駅前の本屋に寄りたい。",
+        "expected_speaker": "陽斗",
+        "fallback": null,
+        "generations_settled": [
+          2
+        ],
+        "generations_translated": [
+          2
+        ],
+        "measured": true,
+        "n": 1,
+        "read": "いいね。でも、その前に駅前の本屋に寄りたい。",
+        "read_speaker": "陽斗",
+        "row": 1,
+        "stages_ms": {
+          "done": 1072.7,
+          "first_token": 1056.0,
+          "frame": 17.0,
+          "ocr_done": 206.2,
+          "presented": 1057.8,
+          "settled": 167.1
+        },
+        "tm_hit": false,
+        "translation": "Sounds good. But before that, I want to stop by the bookstore in front of the station.",
+        "translator": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "cer": 0.0,
+        "expected": "また漫画を買うの？もう棚に入らないでしょう。",
+        "expected_speaker": "葵",
+        "fallback": null,
+        "generations_settled": [
+          3
+        ],
+        "generations_translated": [
+          3
+        ],
+        "measured": true,
+        "n": 2,
+        "read": "また漫画を買うの？もう棚に入らないでしょう。",
+        "read_speaker": "葵",
+        "row": 2,
+        "stages_ms": {
+          "done": 1131.2,
+          "first_token": 1117.2,
+          "frame": 16.8,
+          "ocr_done": 205.3,
+          "presented": 1119.2,
+          "settled": 166.9
+        },
+        "tm_hit": false,
+        "translation": "Are you buying more manga again? Your shelves won't fit any more, you know.",
+        "translator": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "cer": 0.0,
+        "expected": "今日は参考書だよ。来週から試験なんだ。",
+        "expected_speaker": "陽斗",
+        "fallback": null,
+        "generations_settled": [
+          4
+        ],
+        "generations_translated": [
+          4
+        ],
+        "measured": true,
+        "n": 3,
+        "read": "今日は参考書だよ。来週から試験なんだ。",
+        "read_speaker": "陽斗",
+        "row": 3,
+        "stages_ms": {
+          "done": 1118.8,
+          "first_token": 1102.6,
+          "frame": 17.4,
+          "ocr_done": 205.6,
+          "presented": 1105.3,
+          "settled": 167.5
+        },
+        "tm_hit": false,
+        "translation": "It's a study guide today. Exams start next week.",
+        "translator": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "cer": 0.0,
+        "expected": "遠くで電車の音が聞こえた。",
+        "expected_speaker": null,
+        "fallback": null,
+        "generations_settled": [
+          5
+        ],
+        "generations_translated": [
+          5
+        ],
+        "measured": true,
+        "n": 4,
+        "read": "遠くで電車の音が聞こえた。",
+        "read_speaker": null,
+        "row": 4,
+        "stages_ms": {
+          "done": 1146.0,
+          "first_token": 819.7,
+          "frame": 22.2,
+          "ocr_done": 197.9,
+          "presented": 820.6,
+          "settled": 172.3
+        },
+        "tm_hit": false,
+        "translation": "Somewhere far off, I heard the sound of a train.",
+        "translator": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "cer": 0.0,
+        "expected": "ねえ、明日の朝も一緒に学校へ行かない？",
+        "expected_speaker": "葵",
+        "fallback": null,
+        "generations_settled": [
+          6
+        ],
+        "generations_translated": [
+          6
+        ],
+        "measured": true,
+        "n": 5,
+        "read": "ねえ、明日の朝も一緒に学校へ行かない？",
+        "read_speaker": "葵",
+        "row": 5,
+        "stages_ms": {
+          "done": 1112.3,
+          "first_token": 1112.2,
+          "frame": 17.3,
+          "ocr_done": 205.6,
+          "presented": 1114.2,
+          "settled": 167.4
+        },
+        "tm_hit": false,
+        "translation": "Hey, want to walk to school together tomorrow morning too?",
+        "translator": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "cer": 0.0,
+        "expected": "もちろん。七時半に家の前で待ってるよ。",
+        "expected_speaker": "陽斗",
+        "fallback": null,
+        "generations_settled": [
+          7
+        ],
+        "generations_translated": [
+          7
+        ],
+        "measured": true,
+        "n": 6,
+        "read": "もちろん。七時半に家の前で待ってるよ。",
+        "read_speaker": "陽斗",
+        "row": 6,
+        "stages_ms": {
+          "done": 1084.6,
+          "first_token": 1071.0,
+          "frame": 17.2,
+          "ocr_done": 202.7,
+          "presented": 1073.1,
+          "settled": 167.3
+        },
+        "tm_hit": false,
+        "translation": "Of course. I'll wait for you in front of the house at seven-thirty.",
+        "translator": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "cer": 0.0,
+        "expected": "二人とも、こんなところで何をしているの？",
+        "expected_speaker": "美緒",
+        "fallback": null,
+        "generations_settled": [
+          8
+        ],
+        "generations_translated": [
+          8
+        ],
+        "measured": true,
+        "n": 7,
+        "read": "二人とも、こんなところで何をしているの？",
+        "read_speaker": "美緒",
+        "row": 7,
+        "stages_ms": {
+          "done": 1054.6,
+          "first_token": 1044.4,
+          "frame": 9.5,
+          "ocr_done": 196.9,
+          "presented": 1047.9,
+          "settled": 159.5
+        },
+        "tm_hit": false,
+        "translation": "What are you two doing standing around here?",
+        "translator": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "cer": 0.0,
+        "expected": "美緒ちゃん！驚かさないでよ。",
+        "expected_speaker": "葵",
+        "fallback": null,
+        "generations_settled": [
+          9
+        ],
+        "generations_translated": [
+          9
+        ],
+        "measured": true,
+        "n": 8,
+        "read": "美緒ちゃん！驚かさないでよ。",
+        "read_speaker": "葵",
+        "row": 8,
+        "stages_ms": {
+          "done": 1089.2,
+          "first_token": 1089.1,
+          "frame": 7.4,
+          "ocr_done": 188.9,
+          "presented": 1096.2,
+          "settled": 157.4
+        },
+        "tm_hit": false,
+        "translation": "Mio-chan! Don't scare me like that.",
+        "translator": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "cer": 0.0,
+        "expected": "ちょうど帰るところだったんだ。",
+        "expected_speaker": "陽斗",
+        "fallback": null,
+        "generations_settled": [
+          10
+        ],
+        "generations_translated": [
+          10
+        ],
+        "measured": true,
+        "n": 9,
+        "read": "ちょうど帰るところだったんだ。",
+        "read_speaker": "陽斗",
+        "row": 9,
+        "stages_ms": {
+          "done": 1050.2,
+          "first_token": 1038.9,
+          "frame": 6.2,
+          "ocr_done": 187.5,
+          "presented": 1043.0,
+          "settled": 156.3
+        },
+        "tm_hit": false,
+        "translation": "We were just about to head home.",
+        "translator": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "cer": 0.0,
+        "expected": "じゃあ、私も途中まで一緒に行くね。",
+        "expected_speaker": "美緒",
+        "fallback": null,
+        "generations_settled": [
+          11
+        ],
+        "generations_translated": [
+          11
+        ],
+        "measured": true,
+        "n": 10,
+        "read": "じゃあ、私も途中まで一緒に行くね。",
+        "read_speaker": "美緒",
+        "row": 10,
+        "stages_ms": {
+          "done": 1278.7,
+          "first_token": 939.4,
+          "frame": 7.7,
+          "ocr_done": 194.9,
+          "presented": 941.3,
+          "settled": 157.7
+        },
+        "tm_hit": false,
+        "translation": "Then I'll walk with you guys part of the way.",
+        "translator": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "cer": 0.0,
+        "expected": "雨がやっと止んだね。川沿いを歩いて帰ろうか？",
+        "expected_speaker": "葵",
+        "fallback": null,
+        "generations_settled": [
+          12
+        ],
+        "generations_translated": [
+          12
+        ],
+        "measured": true,
+        "n": 11,
+        "read": "雨がやっと止んだね。川沿いを歩いて帰ろうか？",
+        "read_speaker": "葵",
+        "row": 0,
+        "stages_ms": {
+          "done": 209.5,
+          "first_token": 209.5,
+          "frame": 19.3,
+          "ocr_done": 209.2,
+          "presented": 213.6,
+          "settled": 169.3
+        },
+        "tm_hit": true,
+        "translation": "The rain's finally stopped. Shall we walk home along the river?",
+        "translator": "translation-memory"
+      },
+      {
+        "cer": 0.0,
+        "expected": "いいね。でも、その前に駅前の本屋に寄りたい。",
+        "expected_speaker": "陽斗",
+        "fallback": null,
+        "generations_settled": [
+          13
+        ],
+        "generations_translated": [
+          13
+        ],
+        "measured": true,
+        "n": 12,
+        "read": "いいね。でも、その前に駅前の本屋に寄りたい。",
+        "read_speaker": "陽斗",
+        "row": 1,
+        "stages_ms": {
+          "done": 202.4,
+          "first_token": 202.4,
+          "frame": 16.0,
+          "ocr_done": 202.2,
+          "presented": 206.7,
+          "settled": 166.0
+        },
+        "tm_hit": true,
+        "translation": "Sounds good. But before that, I want to stop by the bookstore in front of the station.",
+        "translator": "translation-memory"
+      },
+      {
+        "cer": 0.0,
+        "expected": "また漫画を買うの？もう棚に入らないでしょう。",
+        "expected_speaker": "葵",
+        "fallback": null,
+        "generations_settled": [
+          14
+        ],
+        "generations_translated": [
+          14
+        ],
+        "measured": false,
+        "n": 13,
+        "read": "また漫画を買うの？もう棚に入らないでしょう。",
+        "read_speaker": "葵",
+        "row": 2,
+        "stages_ms": {
+          "done": 3804.9,
+          "first_token": 3804.9,
+          "frame": 7.6,
+          "ocr_done": 3804.6,
+          "presented": 3809.4,
+          "settled": 3766.6
+        },
+        "tm_hit": true,
+        "translation": "Are you buying more manga again? Your shelves won't fit any more, you know.",
+        "translator": "translation-memory"
+      }
+    ],
+    "meta": {
+      "clicks": 13,
+      "compositor": "cosmic",
+      "cpus": "taskset -c 0-3",
+      "display": 207,
+      "dump": null,
+      "keys_typed": 6,
+      "loadavg_end": "2.30 3.06 4.17 2/5661 3028524",
+      "loadavg_start": "2.86 3.27 4.30 2/5523 3026713",
+      "profile": "release",
+      "test": "vn",
+      "translator": "openrouter"
+    },
+    "pass": true,
+    "summary": {
+      "capture_lag_ms": {
+        "max": 4.16,
+        "n": 60,
+        "p50": 1.33,
+        "p95": 2.25
+      },
+      "duplicates": 0,
+      "event": "summary",
+      "frames": 91,
+      "gate_ms": {
+        "max": 0.49,
+        "n": 86,
+        "p50": 0.21,
+        "p95": 0.26
+      },
+      "idle_frames": 31,
+      "ocr_detect_ms": {
+        "max": 33.58,
+        "n": 14,
+        "p50": 19.27,
+        "p95": 33.58
+      },
+      "ocr_lines_recognized": {
+        "max": 2.0,
+        "n": 14,
+        "p50": 2.0,
+        "p95": 2.0
+      },
+      "ocr_recognize_ms": {
+        "max": 44.63,
+        "n": 14,
+        "p50": 17.73,
+        "p95": 44.63
+      },
+      "ocr_total_ms": {
+        "max": 78.32,
+        "n": 14,
+        "p50": 37.35,
+        "p95": 78.32
+      },
+      "self_ocr_rejected": 0,
+      "settles": 14,
+      "t_ns": 117102594271160,
+      "tm_hits": 3,
+      "translations": 11,
+      "ttft_ms": {
+        "max": 911.78,
+        "n": 11,
+        "p50": 851.25,
+        "p95": 911.78
+      },
+      "unchanged": 0
+    }
+  }
+}

@@ -1,0 +1,17 @@
+# iwannercial_uks sizes, hashes and licences).
+
+schema = 1
+
+[drror must
+# serve the Hugging Face layout `<endpoint>/<repo>/resollse
+purpose = "tokenizer"
+description = "Tokenizer files for manga-ocr; the ONNX export ships none."
+files = [
+  { path = "vocab.txt", size = 24072, sha256 = "344fbb6ext detector. With small rec: 49 ms p95 on the S2 4-core sroxy."
+files = [
+  { path = "inference.onnx", size = 1780590, sha256 = "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8" },
+  { path = "inference.yml", size = 883, shal_use = false`.
+#   - `revision` is a full 40-hex commit; `sha256` is the file's own hash.
+#
+# Sources: docs“spikes/S2-local-ocr.md (OCR models), docsT use must say `commercial_use = false`he ap.
+p 

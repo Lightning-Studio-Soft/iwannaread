@@ -1,0 +1,32 @@
+# cargo check of the new crates for MSVC and macOS from Linux: fails in C build scripts (expected)
+# date: 2026-10-08T22:58:06-04:00  commit: c0f8a00
+# Both crates compile C: libsqlite3-sys (bundled SQLite) and ring (the rustls provider).
+# Covered instead by tests-windows-wine.txt (MinGW + Wine) and tests-macos-native.txt (Apple M5).
+
+$ nix develop -c cargo check --target x86_64-pc-windows-msvc -p iwr-store
+warning: libsqlite3-sys@0.38.2: clang: error: unsupported option '-fPIC' for target 'x86_64-pc-windows-msvc'
+error: failed to run custom build command for `libsqlite3-sys v0.38.2`
+  cargo:warning=clang: error: unsupported option '-fPIC' for target 'x86_64-pc-windows-msvc'
+  error occurred in cc-rs: command did not execute successfully (status code exit status: 1): "clang" "-O2" "-ffunction-sections" "-fdata-sections" "-g" "-fno-omit-frame-pointer" "-m64" "--target=x86_64-pc-windows-msvc" "-w" "-DSQLITE_CORE"
+(exit 101)
+
+$ nix develop -c cargo check --target x86_64-pc-windows-msvc -p iwr-models
+warning: ring@0.17.14: clang: error: unsupported option '-fPIC' for target 'x86_64-pc-windows-msvc'
+error: failed to run custom build command for `ring v0.17.14`
+  cargo:warning=clang: error: unsupported option '-fPIC' for target 'x86_64-pc-windows-msvc'
+  error occurred in cc-rs: command did not execute successfully (status code exit status: 1): "clang" "-O2" "-ffunction-sections" "-fdata-sections" "-g" "-fno-omit-frame-pointer" "-m64" "--target=x86_64-pc-windows-msvc" "-I" "/home/user/.
+(exit 101)
+
+$ nix develop -c cargo check --target aarch64-apple-darwin -p iwr-store
+warning: libsqlite3-sys@0.38.2: /nix/store/m38wglsqnh1mrmj2cmqa3pjb6w4yjxdi-glibc-2.44-25-dev/include/gnu/stubs.h:7:11: fatal error: 'gnu/stubs-32.h' file not found
+error: failed to run custom build command for `libsqlite3-sys v0.38.2`
+  cargo:warning=/nix/store/m38wglsqnh1mrmj2cmqa3pjb6w4yjxdi-glibc-2.44-25-dev/include/gnu/stubs.h:7:11: fatal error: 'gnu/stubs-32.h' file not found
+  error occurred in cc-rs: command did not execute successfully (status code exit status: 1): "clang" "-O2" "-ffunction-sections" "-fdata-sections" "-fPIC" "-g" "-gdwarf-2" "-fno-omit-frame-pointer" "--target=arm64-apple-macosx" "-mmacosx-v
+(exit 101)
+
+$ nix develop -c cargo check --target aarch64-apple-darwin -p iwr-models
+warning: ring@0.17.14: /nix/store/m38wglsqnh1mrmj2cmqa3pjb6w4yjxdi-glibc-2.44-25-dev/include/gnu/stubs.h:7:11: fatal error: 'gnu/stubs-32.h' file not found
+error: failed to run custom build command for `ring v0.17.14`
+  cargo:warning=/nix/store/m38wglsqnh1mrmj2cmqa3pjb6w4yjxdi-glibc-2.44-25-dev/include/gnu/stubs.h:7:11: fatal error: 'gnu/stubs-32.h' file not found
+  error occurred in cc-rs: command did not execute successfully (status code exit status: 1): "clang" "-O2" "-ffunction-sections" "-fdata-sections" "-fPIC" "-g" "-gdwarf-2" "-fno-omit-frame-pointer" "--target=arm64-apple-macosx" "-mmacosx-v
+(exit 101)

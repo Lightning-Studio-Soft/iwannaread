@@ -1,0 +1,217 @@
+{
+  "checks": {
+    "clock_offset_stable": true,
+    "every_line_received_exactly_in_order": true,
+    "game_showed_every_line": true,
+    "latency_measured_for_every_line": true,
+    "no_missing_duplicate_or_unexpected": true
+  },
+  "clock": {
+    "qpc_minus_monotonic_raw_us_maxabs": 1237351.81,
+    "qpc_minus_monotonic_us_maxabs": 0.84,
+    "realtime_minus_monotonic_spread_ns": 209,
+    "samples": 33
+  },
+  "duplicated": [],
+  "expected": [
+    "ぼくらの放課後　― クリックで開始 ―",
+    "「おはようございます。今日もいい天気ですね。」",
+    "窓の外では、桜の花びらが静かに舞っていた。",
+    "「……あれ？　鍵、どこに置いたっけ」",
+    "「コーヒーを淹れてくるね。ミルクは要る？」",
+    "午前９時１５分、駅前の喫茶店で待ち合わせ。",
+    "「𠮷野家の牛丼、久しぶりに食べたいな」",
+    "彼女は少し考えてから、ゆっくりと首を横に振った。",
+    "「ねえ、聞いてる？　今の話、ちゃんと覚えておいてよ！」",
+    "ＡＢＣ商事の山田さんから、Fax 03-1234-5678 で連絡があった。",
+    "「ありがとう。……また明日」"
+  ],
+  "filters_changed": [],
+  "game": {
+    "lines_shown": 11,
+    "script_done": true,
+    "title_paints": 26
+  },
+  "latency": {
+    "max_ms": 521.466081,
+    "mean_ms": 515.4749478,
+    "median_ms": 512.277832,
+    "min_ms": 511.272339,
+    "n": 10,
+    "p90_ms": 520.79305
+  },
+  "lines": [
+    {
+      "latency_ms": 21520.357586,
+      "n": 0,
+      "qpc_minus_monotonic_raw_us": -1237311.727,
+      "qpc_minus_monotonic_us": 0.49,
+      "raw_frames": 5,
+      "raw_tap_latency_ms": 21520.24751,
+      "received": true,
+      "received_ns": 119024002951776,
+      "seq": 1,
+      "shown_mono_ns": 119002482594190,
+      "text": "ぼくらの放課後　― クリックで開始 ―"
+    },
+    {
+      "latency_ms": 520.79305,
+      "n": 1,
+      "qpc_minus_monotonic_raw_us": -1237321.501,
+      "qpc_minus_monotonic_us": 0.69,
+      "raw_frames": 1,
+      "raw_tap_latency_ms": 520.689957,
+      "received": true,
+      "received_ns": 119028562897240,
+      "seq": 2,
+      "shown_mono_ns": 119028042104190,
+      "text": "「おはようございます。今日もいい天気ですね。」"
+    },
+    {
+      "latency_ms": 520.042364,
+      "n": 2,
+      "qpc_minus_monotonic_raw_us": -1237324.68,
+      "qpc_minus_monotonic_us": 0.8,
+      "raw_frames": 1,
+      "raw_tap_latency_ms": 519.912882,
+      "received": true,
+      "received_ns": 119030062511064,
+      "seq": 3,
+      "shown_mono_ns": 119029542468700,
+      "text": "窓の外では、桜の花びらが静かに舞っていた。"
+    },
+    {
+      "latency_ms": 520.411143,
+      "n": 3,
+      "qpc_minus_monotonic_raw_us": -1237328.011,
+      "qpc_minus_monotonic_us": 0.75,
+      "raw_frames": 1,
+      "raw_tap_latency_ms": 520.235123,
+      "received": true,
+      "received_ns": 119031562788093,
+      "seq": 4,
+      "shown_mono_ns": 119031042376950,
+      "text": "「……あれ？　鍵、どこに置いたっけ」"
+    },
+    {
+      "latency_ms": 512.118739,
+      "n": 4,
+      "qpc_minus_monotonic_raw_us": -1237331.267,
+      "qpc_minus_monotonic_us": 0.81,
+      "raw_frames": 1,
+      "raw_tap_latency_ms": 511.938431,
+      "received": true,
+      "received_ns": 119033054592199,
+      "seq": 5,
+      "shown_mono_ns": 119032542473460,
+      "text": "「コーヒーを淹れてくるね。ミルクは要る？」"
+    },
+    {
+      "latency_ms": 512.277832,
+      "n": 5,
+      "qpc_minus_monotonic_raw_us": -1237334.613,
+      "qpc_minus_monotonic_us": 0.84,
+      "raw_frames": 1,
+      "raw_tap_latency_ms": 512.125206,
+      "received": true,
+      "received_ns": 119034554634672,
+      "seq": 6,
+      "shown_mono_ns": 119034042356840,
+      "text": "午前９時１５分、駅前の喫茶店で待ち合わせ。"
+    },
+    {
+      "latency_ms": 511.272339,
+      "n": 6,
+      "qpc_minus_monotonic_raw_us": -1237337.998,
+      "qpc_minus_monotonic_us": 0.801,
+      "raw_frames": 1,
+      "raw_tap_latency_ms": 511.115284,
+      "received": true,
+      "received_ns": 119036053744290,
+      "seq": 7,
+      "shown_mono_ns": 119035542471951,
+      "text": "「𠮷野家の牛丼、久しぶりに食べたいな」"
+    },
+    {
+      "latency_ms": 521.466081,
+      "n": 7,
+      "qpc_minus_monotonic_raw_us": -1237341.551,
+      "qpc_minus_monotonic_us": 0.67,
+      "raw_frames": 1,
+      "raw_tap_latency_ms": 521.363289,
+      "received": true,
+      "received_ns": 119037563994501,
+      "seq": 8,
+      "shown_mono_ns": 119037042528420,
+      "text": "彼女は少し考えてから、ゆっくりと首を横に振った。"
+    },
+    {
+      "latency_ms": 512.034934,
+      "n": 8,
+      "qpc_minus_monotonic_raw_us": -1237344.701,
+      "qpc_minus_monotonic_us": 0.84,
+      "raw_frames": 1,
+      "raw_tap_latency_ms": 511.871187,
+      "received": true,
+      "received_ns": 119039054521874,
+      "seq": 9,
+      "shown_mono_ns": 119038542486940,
+      "text": "「ねえ、聞いてる？　今の話、ちゃんと覚えておいてよ！」"
+    },
+    {
+      "latency_ms": 512.219587,
+      "n": 9,
+      "qpc_minus_monotonic_raw_us": -1237348.255,
+      "qpc_minus_monotonic_us": 0.7,
+      "raw_frames": 1,
+      "raw_tap_latency_ms": 512.064076,
+      "received": true,
+      "received_ns": 119040554570837,
+      "seq": 10,
+      "shown_mono_ns": 119040042351250,
+      "text": "ＡＢＣ商事の山田さんから、Fax 03-1234-5678 で連絡があった。"
+    },
+    {
+      "latency_ms": 512.113409,
+      "n": 10,
+      "qpc_minus_monotonic_raw_us": -1237351.81,
+      "qpc_minus_monotonic_us": 0.581,
+      "raw_frames": 1,
+      "raw_tap_latency_ms": 512.002722,
+      "received": true,
+      "received_ns": 119042054453090,
+      "seq": 11,
+      "shown_mono_ns": 119041542339681,
+      "text": "「ありがとう。……また明日」"
+    }
+  ],
+  "missing": [],
+  "raw": {
+    "distinct": 11,
+    "frames": 15,
+    "not_in_script": [],
+    "title_frames": 5
+  },
+  "raw_tap_latency": {
+    "max_ms": 521.363289,
+    "mean_ms": 515.3318157000001,
+    "median_ms": 512.125206,
+    "min_ms": 511.115284,
+    "n": 10,
+    "p90_ms": 520.689957
+  },
+  "received": [
+    "ぼくらの放課後　― クリックで開始 ―",
+    "「おはようございます。今日もいい天気ですね。」",
+    "窓の外では、桜の花びらが静かに舞っていた。",
+    "「……あれ？　鍵、どこに置いたっけ」",
+    "「コーヒーを淹れてくるね。ミルクは要る？」",
+    "午前９時１５分、駅前の喫茶店で待ち合わせ。",
+    "「𠮷野家の牛丼、久しぶりに食べたいな」",
+    "彼女は少し考えてから、ゆっくりと首を横に振った。",
+    "「ねえ、聞いてる？　今の話、ちゃんと覚えておいてよ！」",
+    "ＡＢＣ商事の山田さんから、Fax 03-1234-5678 で連絡があった。",
+    "「ありがとう。……また明日」"
+  ],
+  "unexpected": []
+}

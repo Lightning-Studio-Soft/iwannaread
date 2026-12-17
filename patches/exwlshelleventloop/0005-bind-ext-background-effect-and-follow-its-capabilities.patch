@@ -1,0 +1,255 @@
+diff --git a/third_party/layershellev/src/background_effect.rs b/third_party/layershellev/src/background_effect.rs
+index 12a96de3..13fbf106 100644
+--- a/third_party/layershellev/src/background_effect.rs
++++ b/third_party/layershellev/src/background_effect.rs
+@@ -62,7 +62,21 @@ pub fn apply(effect: &ExtBackgroundEffectSurfaceV1, region: Option<&WlRegion>) {
+     effect.set_blur_region(region);
+ }
+ 
+-/// Blanket implementation for background effect manager dispatch
++/// The `blur` bit of the manager's `capabilities` event.
++pub const CAPABILITY_BLUR: u32 = 1;
++
++/// The raw bits of a `capabilities` event, unknown bits included.
++pub fn capability_bits(
++    flags: wayland_client::WEnum<ext_background_effect_manager_v1::Capability>,
++) -> u32 {
++    match flags {
++        wayland_client::WEnum::Value(c) => c.bits(),
++        wayland_client::WEnum::Unknown(bits) => bits,
++    }
++}
++
++/// Blanket implementation for background effect manager dispatch, for a
++/// state that ignores the capabilities (`WindowState` keeps them).
+ impl<D> Dispatch<ExtBackgroundEffectManagerV1, (), D> for ()
+ where
+     D: Dispatch<ExtBackgroundEffectManagerV1, ()>,
+@@ -75,8 +89,6 @@ where
+         _conn: &Connection,
+         _qhandle: &QueueHandle<D>,
+     ) {
+-        // The only event is `capabilities`, and blur is the only capability the
+-        // protocol defines, so there is nothing to branch on yet.
+     }
+ }
+ 
+diff --git a/third_party/layershellev/src/lib.rs b/third_party/layershellev/src/lib.rs
+index c07d3414..1250ac91 100644
+--- a/third_party/layershellev/src/lib.rs
++++ b/third_party/layershellev/src/lib.rs
+@@ -1215,6 +1215,10 @@ pub struct WindowState<T> {
+     /// only one of this and KDE blur, so both are bound and both are set.
+     background_effect_manager:
+         Option<background_effect::ext_background_effect_manager_v1::ExtBackgroundEffectManagerV1>,
++    /// The manager's last `capabilities` flags; `None` until the first one.
++    /// The global alone says nothing: KWin advertises it with its blur effect
++    /// off, and blurs only while the flags include `blur`.
++    background_effect_capabilities: Option<u32>,
+     background_effect_surfaces: HashMap<
+         u32,
+         background_effect::ext_background_effect_surface_v1::ExtBackgroundEffectSurfaceV1,
+@@ -2132,14 +2136,56 @@ impl<T: 'static> WindowState<T> {
+         }
+     }
+ 
+-    /// Enable or disable blur effect for a specific surface.
+-    /// Requires compositor support for org_kde_kwin_blur protocol.
++    /// Whether the compositor says it blurs through `ext_background_effect_v1`:
++    /// `None` without the manager or before its first `capabilities` event.
++    pub fn background_effect_blur(&self) -> Option<bool> {
++        self.background_effect_manager.as_ref()?;
++        self.background_effect_capabilities
++            .map(|flags| flags & background_effect::CAPABILITY_BLUR != 0)
++    }
++
++    /// Give `surface` a whole-surface `ext_background_effect_v1` blur region,
++    /// once. The protocol has no whole-surface request, so the region is
++    /// oversized and the compositor clips it, which stays right across
++    /// resizes.
++    fn set_background_effect_whole_surface(&mut self, surface: &WlSurface) {
++        let surface_id = surface.id().protocol_id();
++        let compositor = self
++            .wl_compositor
++            .as_ref()
++            .or(self.cached_compositor.as_ref());
++        if let Some(effect_manager) = &self.background_effect_manager
++            && let Some(compositor) = compositor
++            && let Some(unit) = self.units.first()
++            && !self.background_effect_surfaces.contains_key(&surface_id)
++        {
++            let effect = effect_manager.get_background_effect(
++                surface,
++                &unit.qh,
++                background_effect::BackgroundEffectData {
++                    surface: surface.clone(),
++                },
++            );
++            let (x, y, w, h) = background_effect::WHOLE_SURFACE;
++            let region = compositor.create_region(&unit.qh, ());
++            region.add(x, y, w, h);
++            background_effect::apply(&effect, Some(&region));
++            region.destroy();
++            self.background_effect_surfaces.insert(surface_id, effect);
++        }
++    }
++
++    /// Enable or disable blur effect for a specific surface, over KDE's blur
++    /// protocol and `ext_background_effect_v1`, whichever the compositor has.
+     pub fn set_blur_for_surface(&mut self, surface: &WlSurface, enabled: bool) {
+         let surface_id = surface.id().protocol_id();
+ 
+         if enabled {
+             // Check if blur is already enabled for this surface
+-            if self.blur_surfaces.contains_key(&surface_id) {
++            if self.blur_surfaces.contains_key(&surface_id)
++                || (self.blur_manager.is_none()
++                    && self.background_effect_surfaces.contains_key(&surface_id))
++            {
+                 return;
+             }
+ 
+@@ -2182,7 +2228,7 @@ impl<T: 'static> WindowState<T> {
+                 }
+             }
+ 
+-            if let Some(manager) = &self.blur_manager {
++            if let Some(manager) = self.blur_manager.clone() {
+                 if let Some(unit) = self.units.first() {
+                     let blur_data = blur::BlurData {
+                         surface: surface.clone(),
+@@ -2202,50 +2248,33 @@ impl<T: 'static> WindowState<T> {
+                     apply_blur_params(&blur_obj, radius, saturation, tint, border);
+                     blur_obj.commit();
+                     self.blur_surfaces.insert(surface_id, blur_obj);
+-
+-                    if let Some(effect_manager) = &self.background_effect_manager
+-                        && let Some(compositor) = &self.wl_compositor
+-                        && !self.background_effect_surfaces.contains_key(&surface_id)
+-                    {
+-                        let effect = effect_manager.get_background_effect(
+-                            surface,
+-                            &unit.qh,
+-                            background_effect::BackgroundEffectData {
+-                                surface: surface.clone(),
+-                            },
+-                        );
+-                        // This protocol has no whole-surface request, so ask for
+-                        // an oversized region and let the compositor clip it to
+-                        // the surface. That keeps it right across resizes, which
+-                        // a surface-sized region would not without a resend.
+-                        let (x, y, w, h) = background_effect::WHOLE_SURFACE;
+-                        let region = compositor.create_region(&unit.qh, ());
+-                        region.add(x, y, w, h);
+-                        background_effect::apply(&effect, Some(&region));
+-                        region.destroy();
+-                        self.background_effect_surfaces.insert(surface_id, effect);
+-                    }
+-
++                    self.set_background_effect_whole_surface(surface);
+                     surface.commit();
+                     log::info!(
+                         "Enabled blur for surface (radius={radius:?}, saturation={saturation:?}, tint={tint:?}, border={border:?})"
+                     );
+                 }
++            } else if self.background_effect_manager.is_some() {
++                // Only the standard protocol (KWin 6.7): the region, nothing else.
++                self.set_background_effect_whole_surface(surface);
++                surface.commit();
++                log::info!("Enabled blur for surface (ext_background_effect_v1 only)");
+             } else {
+-                log::warn!("Blur manager not available - compositor may not support blur");
++                log::warn!("No blur protocol available - compositor may not support blur");
+             }
+         } else {
+-            // Disable blur by releasing the blur object
+-            if let Some(blur_obj) = self.blur_surfaces.remove(&surface_id) {
++            // Tear down both, or the surface keeps whichever protocol the
++            // compositor actually honoured.
++            let kde = self.blur_surfaces.remove(&surface_id);
++            let ext = self.background_effect_surfaces.remove(&surface_id);
++            if let Some(blur_obj) = &kde {
+                 blur_obj.release();
+-
+-                // Tear down both, or the surface keeps whichever protocol the
+-                // compositor actually honoured.
+-                if let Some(effect) = self.background_effect_surfaces.remove(&surface_id) {
+-                    effect.set_blur_region(None);
+-                    effect.destroy();
+-                }
+-
++            }
++            if let Some(effect) = &ext {
++                effect.set_blur_region(None);
++                effect.destroy();
++            }
++            if kde.is_some() || ext.is_some() {
+                 surface.commit();
+                 log::info!("Disabled blur for surface");
+             }
+@@ -3755,6 +3784,7 @@ impl<T> Default for WindowState<T> {
+             blur_manager: None,
+             blur_surfaces: HashMap::new(),
+             background_effect_manager: None,
++            background_effect_capabilities: None,
+             background_effect_surfaces: HashMap::new(),
+             blur_params: HashMap::new(),
+             adaptive_foreground_manager: None,
+@@ -5586,7 +5616,33 @@ impl<T: 'static> Dispatch<blur::org_kde_kwin_blur::OrgKdeKwinBlur, blur::BlurDat
+ }
+ 
+ // Background effect protocol delegates
+-delegate_noop!(@<T> WindowState<T>: ignore background_effect::ext_background_effect_manager_v1::ExtBackgroundEffectManagerV1);
++// The manager's one event, `capabilities`, says whether the compositor blurs:
++// sent on bind and again whenever it changes (KWin: its blur effect loaded or
++// unloaded). A region set without the capability is kept and blurs once it
++// comes back, so it is sent either way.
++impl<T: 'static>
++    Dispatch<background_effect::ext_background_effect_manager_v1::ExtBackgroundEffectManagerV1, ()>
++    for WindowState<T>
++{
++    fn event(
++        state: &mut Self,
++        _proxy: &background_effect::ext_background_effect_manager_v1::ExtBackgroundEffectManagerV1,
++        event: <background_effect::ext_background_effect_manager_v1::ExtBackgroundEffectManagerV1 as Proxy>::Event,
++        _data: &(),
++        _conn: &Connection,
++        _qhandle: &QueueHandle<Self>,
++    ) {
++        // `capabilities` is the manager's only event.
++        let background_effect::ext_background_effect_manager_v1::Event::Capabilities { flags } =
++            event;
++        let flags = background_effect::capability_bits(flags);
++        state.background_effect_capabilities = Some(flags);
++        log::info!(
++            "ext_background_effect_manager_v1 capabilities {flags:#x} (blur: {})",
++            flags & background_effect::CAPABILITY_BLUR != 0
++        );
++    }
++}
+ 
+ impl<T: 'static>
+     Dispatch<
+@@ -6734,6 +6790,22 @@ impl<T: 'static> WindowState<T> {
+             log::info!("Successfully bound org_kde_kwin_blur_manager protocol for blur support");
+         }
+ 
++        // The standard background-effect manager too, here and not lazily: the
++        // event loop takes `globals` before any surface asks for blur, so a
++        // lazy bind always found nothing and the region was never sent (KWin
++        // 6.7 offers only this protocol). Its `capabilities` event says
++        // whether the compositor blurs now.
++        self.background_effect_manager = globals
++            .bind::<background_effect::ext_background_effect_manager_v1::ExtBackgroundEffectManagerV1, _, _>(
++                &qh,
++                1..=1,
++                (),
++            )
++            .ok();
++        if self.background_effect_manager.is_some() {
++            log::info!("Bound ext_background_effect_manager_v1 for blur support");
++        }
++
+         // Bind adaptive foreground, for surfaces that draw onto the wallpaper and
+         // have to stay legible against whatever it happens to be.
+         self.adaptive_foreground_manager = globals

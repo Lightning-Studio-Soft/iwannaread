@@ -1,0 +1,95 @@
+{
+  "refs": "eval/mt/vn-lines-v1.jsonl",
+  "hyps": "docs/verification/phase2/translators/translators-local-qwen35-9b-product-quiet.jsonl",
+  "scored": 100,
+  "reference_lines": 300,
+  "missing": 200,
+  "missing_policy": "skipped",
+  "chrf_name": "chrF2",
+  "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|impl:mt-eval-0.1.0 (sacreBLEU-2.6.0-compatible)",
+  "chrf": 54.192119222903834,
+  "chrf_pp_name": "chrF2++",
+  "chrf_pp_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|impl:mt-eval-0.1.0 (sacreBLEU-2.6.0-compatible)",
+  "chrf_pp": 53.16424593123593,
+  "by_register": {
+    "archaic": {
+      "n": 19,
+      "chrf": 52.89079503929142,
+      "chrf_pp": 51.335272178811685
+    },
+    "casual": {
+      "n": 35,
+      "chrf": 52.760890814228475,
+      "chrf_pp": 52.2098742998709
+    },
+    "keigo": {
+      "n": 8,
+      "chrf": 45.36342219652779,
+      "chrf_pp": 44.3936314688018
+    },
+    "narration": {
+      "n": 5,
+      "chrf": 58.579121567621605,
+      "chrf_pp": 56.38756121268472
+    },
+    "polite": {
+      "n": 23,
+      "chrf": 59.81760061067796,
+      "chrf_pp": 58.68328529491532
+    },
+    "rough": {
+      "n": 10,
+      "chrf": 52.63651449320397,
+      "chrf_pp": 51.666227665914185
+    }
+  },
+  "by_honorific": {
+    "honorific": {
+      "n": 18,
+      "chrf": 64.05077546884587,
+      "chrf_pp": 63.05776133183838
+    },
+    "no-honorific": {
+      "n": 82,
+      "chrf": 51.468923043205706,
+      "chrf_pp": 50.51318673551578
+    }
+  },
+  "by_scene": {
+    "s01": {
+      "n": 15,
+      "chrf": 44.50182194818889,
+      "chrf_pp": 43.98464242343563
+    },
+    "s02": {
+      "n": 15,
+      "chrf": 56.8008971061919,
+      "chrf_pp": 55.68629894915254
+    },
+    "s03": {
+      "n": 15,
+      "chrf": 52.17048409735048,
+      "chrf_pp": 51.64862480432467
+    },
+    "s04": {
+      "n": 15,
+      "chrf": 62.83904718187037,
+      "chrf_pp": 61.66968502482164
+    },
+    "s05": {
+      "n": 15,
+      "chrf": 55.44939110703335,
+      "chrf_pp": 54.51954232329857
+    },
+    "s06": {
+      "n": 15,
+      "chrf": 54.32195141171412,
+      "chrf_pp": 53.71667827649055
+    },
+    "s07": {
+      "n": 10,
+      "chrf": 56.38109055063594,
+      "chrf_pp": 53.52870662577299
+    }
+  }
+}

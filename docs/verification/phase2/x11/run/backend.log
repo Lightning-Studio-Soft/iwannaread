@@ -1,0 +1,6 @@
+2026-12-02T21:10:33.942102Z  INFO iced_layershell::x11: x11 backend compositing=true visual="0x40" scale=1.0 wm="Openbox" outputs=[Output { name: "screen", px: Rect { x: 0.0, y: 0.0, width: 1280.0, height: 800.0 }, primary: false }] override_redirect=true
+2026-12-02T21:10:35.340359Z  INFO iced_wgpu::window::compositor: Available alpha modes: [
+2026-12-02T21:10:35.340463Z  INFO iced_wgpu::window::compositor: Selected format: Bgra8Unorm with alpha mode: PreMultiplied
+2026-12-02T21:10:36.367683Z  INFO iced_layershell::x11: x11 window opened xid="0x600001" namespace="iwannaread-overlay" x=0 y=0 width=1280 height=800 override_redirect=true takes_keys=false
+2026-12-02T21:10:37.208232Z  INFO iced_layershell::x11: x11 input region xid="0x600001" rects=2 remap=false
+2026-12-02T21:11:00.892781Z  INFO iced_layershell::x11: x11 window closed xid="0x600001"

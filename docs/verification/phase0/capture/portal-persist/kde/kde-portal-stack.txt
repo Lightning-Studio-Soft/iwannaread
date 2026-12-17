@@ -1,0 +1,12 @@
+xdg-desktop-portal: /nix/store/q8dr0mbn9r3kfqi41a4zfmii0cwl8ivw-xdg-desktop-portal-1.22.1
+backend: /nix/store/jkmsa9d7jd71i1kdv7jlszf2jaki8f4x-xdg-desktop-portal-kde-6.7.5
+pipewire: /nix/store/dsa4ky2h1m6khl1hf0g1vvl4bvx4hxg8-pipewire-1.6.9
+wireplumber: /nix/store/nsnzd5br3dw05hgd7861ca44krl72ahz-wireplumber-0.5.18
+XDG_CURRENT_DESKTOP=KDE
+DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-u5OhNRhPwH,guid=b3922466dcb44947ef4a26006ac83bcd
+DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus
+XDG_DATA_HOME (portal processes)=/home/user/dev/iwannaread/.cache/portal-persist/run-kde/persist/data
+portals.conf:
+  [preferred]
+  default=kde
+  org.freedesktop.impl.portal.ScreenCast=kde

@@ -1,0 +1,12 @@
+niri ready: WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt189 Xvfb=:189
+== capture-related globals
+interface: 'ext_foreign_toplevel_list_v1'
+interface: 'zwlr_foreign_toplevel_manager_v1'
+interface: 'zwlr_screencopy_manager_v1'
+== session bus names
+string "org.freedesktop.DBus"
+== probe globals
+{"ext_capture":{"foreign_toplevel_list":true,"image_copy_capture_manager":false,"output_source_manager":false,"toplevel_source_manager":false},"ext_window_capture_available":false,"compositor":"niri"}
+== niri log mentions
+[2m2026-10-09T03:00:05.557944Z[0m [33m WARN[0m [2mniri::dbus[0m[2m:[0m error starting login1 watcher: I/O error: No such file or directory (os error 2)
+[2m2026-10-09T03:00:05.557991Z[0m [33m WARN[0m [2mniri::dbus[0m[2m:[0m error starting locale1 watcher: I/O error: No such file or directory (os error 2)

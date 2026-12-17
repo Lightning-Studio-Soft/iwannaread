@@ -1,0 +1,7 @@
+{
+  "idle_cpu_percent_of_one_core": 0.8,
+  "rss_mb": 960,
+  "peak_rss_mb": 960,
+  "seconds": 20,
+  "loadavg": "12.22 25.90 24.68 10/12338 3046851"
+}

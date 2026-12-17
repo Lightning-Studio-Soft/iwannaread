@@ -1,0 +1,72 @@
+# macOS native: 26.6 (25G72), arm64, Apple M5, rustc 1.99.0 (b940084d7 2026-09-28)
+# 2026-10-09T01:36:03Z; source = phase-0 working tree synced from the workstation
+
+## cargo build -p iwr-core -p iwr-capture -p iwr-vision -p iwr-translate -p iwr-bus -p iwr-surface -p iwr-ui -p iwannaread -p iwr-stimulus
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.31s
+exit: 0
+
+## cargo test -p iwr-core -p iwr-capture -p iwr-vision -p iwr-translate -p iwr-bus -p iwr-surface
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.21s
+test hotkey::tests::cli_verbs_map_to_ctl_commands ... ok
+test control::tests::commands_have_stable_json ... ok
+test control::tests::round_trip_over_a_real_socket ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test tests::stub_reports_not_yet_implemented ... ok
+test tests::trait_is_object_safe ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test generation::tests::stale_generation_is_rejected ... ok
+test geometry::tests::clamp_keeps_rect_inside_bounds ... ok
+test geometry::tests::clamp_pins_oversized_rect_to_origin ... ok
+test geometry::tests::physical_rect_covers_logical_rect_at_fractional_scale ... ok
+test spans::tests::span_names_are_unique ... ok
+test tests::stub_error_names_the_phase_for_this_platform ... ok
+test geometry::tests::contains_is_half_open ... ok
+test text::tests::segment_round_trips_through_json ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test tests::translator_overlay_defaults_are_unobtrusive ... ok
+test tests::input_region_rects ... ok
+test tests::backend_json_names_match_ids ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test tests::echo_streams_append_only_deltas ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test tests::stub_engine_is_usable_as_trait_object ... ok
+test thumbnail::tests::empty_image_has_no_thumbnail ... ok
+test thumbnail::tests::identical_frames_have_zero_difference ... ok
+test thumbnail::tests::new_text_block_is_detected ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit: 0
+
+## env ICED_TEST_BACKEND=wgpu IWR_SNAPSHOT_DIR=/Users/user/iwannaread-phase0/snapshots cargo test -p iwr-ui --test snapshots
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.40s
+test panel_snapshots ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+exit: 0
+
+## env ICED_TEST_BACKEND=tiny-skia IWR_SNAPSHOT_DIR=/Users/user/iwannaread-phase0/snapshots cargo test -p iwr-ui --test snapshots
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s
+test panel_snapshots ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+exit: 0
+
+## target/debug/iwannaread probe
+{
+  "backend": "appkit",
+  "wayland_display": null,
+  "x11_display": null,
+  "layer_shell_version": null,
+  "reason": "macOS always uses the appkit backend"
+}
+exit: 0
+
+## target/debug/iwannaread overlay
+the overlay is not implemented on macos yet (planned for phase 4)
+exit: 3
+
+target/debug/iwannaread:   Mach-O 64-bit executable arm64
+target/debug/iwr-stimulus: Mach-O 64-bit executable arm64

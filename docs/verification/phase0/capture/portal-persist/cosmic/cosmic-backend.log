@@ -1,0 +1,280 @@
+2026-10-09T00:55:37.069558Z  WARN xdg_desktop_portal_cosmic: failed to connect to journald
+2026-10-09T00:55:37.069729Z  INFO i18n_embed::requester: Current Locale: [LanguageIdentifier { language: Language(Some("en")), script: None, region: Some(Region("US")), variants: None }]
+2026-10-09T00:55:37.069752Z  INFO i18n_embed: Selecting translations for domain "xdg_desktop_portal_cosmic"
+2026-10-09T00:55:37.085073Z  INFO iced_winit: System theme: None
+2026-10-09T00:55:37.086204Z  INFO iced_winit::platform_specific::wayland::event_loop: SCTK setup complete.
+    present_mode: AutoNoVsync,
+    backends: Backends(
+        NOOP | VULKAN | GL | METAL | DX12 | BROWSER_WEBGPU,
+    ),
+    default_font: Font {
+        family: Name(
+            "Open Sans",
+        ),
+        weight: Normal,
+        stretch: Normal,
+        style: Normal,
+    },
+    default_text_size: Pixels(
+        14.0,
+    ),
+    antialiasing: Some(
+        MSAAx4,
+    ),
+}
+    name: "llvmpipe (LLVM 21.1.8, 256 bits)",
+    vendor: 65541,
+    device: 0,
+    device_type: Cpu,
+    device_pci_bus_id: "",
+    driver: "llvmpipe",
+    driver_info: "Mesa 26.2.4 (LLVM 21.1.8)",
+    subgroup_min_size: 8,
+    subgroup_max_size: 8,
+    transient_saves_memory: false,
+}
+    it: Iter(
+        [
+            Bgra8UnormSrgb,
+            Rgba8UnormSrgb,
+            Bgra8Unorm,
+            Rgba8Unorm,
+        ],
+    ),
+}
+    Opaque,
+    PreMultiplied,
+]
+=== run1 2026-10-08T20:55:37-04:00 ===
+2026-10-09T00:55:43.694050Z  INFO xdg_desktop_portal_cosmic::screencast_thread: state-changed 'Connecting' -> 'Paused'
+2026-10-09T00:55:43.769529Z  INFO xdg_desktop_portal_cosmic::screencast_thread: modifier fixated. Setting other params.
+2026-10-09T00:55:43.779340Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:43.779441Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:43.779457Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:43.779466Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:43.779476Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:43.779485Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:43.779494Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:43.779503Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:43.779511Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:43.779520Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:43.779528Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:43.779536Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:43.779544Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:43.779552Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:43.779560Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:43.779568Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:43.779967Z  INFO xdg_desktop_portal_cosmic::screencast_thread: state-changed 'Paused' -> 'Streaming'
+2026-10-09T00:55:43.780226Z  INFO xdg_desktop_portal_cosmic::screencast_thread: state-changed 'Streaming' -> 'Paused'
+2026-10-09T00:55:43.780497Z  INFO xdg_desktop_portal_cosmic::screencast_thread: state-changed 'Paused' -> 'Streaming'
+2026-10-09T00:55:43.894734Z  INFO xdg_desktop_portal_cosmic::screencast_thread: state-changed 'Streaming' -> 'Paused'
+2026-10-09T00:55:51.491497Z  WARN xdg_desktop_portal_cosmic: failed to connect to journald
+2026-10-09T00:55:51.491616Z  INFO i18n_embed::requester: Current Locale: [LanguageIdentifier { language: Language(Some("en")), script: None, region: Some(Region("US")), variants: None }]
+2026-10-09T00:55:51.491627Z  INFO i18n_embed: Selecting translations for domain "xdg_desktop_portal_cosmic"
+2026-10-09T00:55:51.505214Z  INFO iced_winit: System theme: None
+2026-10-09T00:55:51.505476Z  INFO iced_winit::platform_specific::wayland::event_loop: SCTK setup complete.
+    present_mode: AutoNoVsync,
+    backends: Backends(
+        NOOP | VULKAN | GL | METAL | DX12 | BROWSER_WEBGPU,
+    ),
+    default_font: Font {
+        family: Name(
+            "Open Sans",
+        ),
+        weight: Normal,
+        stretch: Normal,
+        style: Normal,
+    },
+    default_text_size: Pixels(
+        14.0,
+    ),
+    antialiasing: Some(
+        MSAAx4,
+    ),
+}
+    name: "llvmpipe (LLVM 21.1.8, 256 bits)",
+    vendor: 65541,
+    device: 0,
+    device_type: Cpu,
+    device_pci_bus_id: "",
+    driver: "llvmpipe",
+    driver_info: "Mesa 26.2.4 (LLVM 21.1.8)",
+    subgroup_min_size: 8,
+    subgroup_max_size: 8,
+    transient_saves_memory: false,
+}
+    it: Iter(
+        [
+            Bgra8UnormSrgb,
+            Rgba8UnormSrgb,
+            Bgra8Unorm,
+            Rgba8Unorm,
+        ],
+    ),
+}
+    Opaque,
+    PreMultiplied,
+]
+=== run2-portals 2026-10-08T20:55:51-04:00 ===
+2026-10-09T00:55:53.548477Z  INFO xdg_desktop_portal_cosmic::screencast_thread: state-changed 'Connecting' -> 'Paused'
+2026-10-09T00:55:53.576536Z  INFO xdg_desktop_portal_cosmic::screencast_thread: modifier fixated. Setting other params.
+2026-10-09T00:55:53.592300Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:53.592387Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:53.592397Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:53.592405Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:53.592419Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:53.592425Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:53.592432Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:53.592437Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:53.592443Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:53.592450Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:53.592456Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:53.592463Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:53.592471Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:53.592477Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:53.592484Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:53.592491Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:55:53.592804Z  INFO xdg_desktop_portal_cosmic::screencast_thread: state-changed 'Paused' -> 'Streaming'
+2026-10-09T00:55:53.594636Z  INFO xdg_desktop_portal_cosmic::screencast_thread: state-changed 'Streaming' -> 'Paused'
+2026-10-09T00:55:53.594656Z  INFO xdg_desktop_portal_cosmic::screencast_thread: state-changed 'Paused' -> 'Streaming'
+2026-10-09T00:55:53.672511Z  INFO xdg_desktop_portal_cosmic::screencast_thread: state-changed 'Streaming' -> 'Paused'
+2026-10-09T00:56:03.716114Z  WARN xdg_desktop_portal_cosmic: failed to connect to journald
+2026-10-09T00:56:03.716239Z  INFO i18n_embed::requester: Current Locale: [LanguageIdentifier { language: Language(Some("en")), script: None, region: Some(Region("US")), variants: None }]
+2026-10-09T00:56:03.716253Z  INFO i18n_embed: Selecting translations for domain "xdg_desktop_portal_cosmic"
+2026-10-09T00:56:03.729610Z  INFO iced_winit: System theme: None
+2026-10-09T00:56:03.730059Z  INFO iced_winit::platform_specific::wayland::event_loop: SCTK setup complete.
+    present_mode: AutoNoVsync,
+    backends: Backends(
+        NOOP | VULKAN | GL | METAL | DX12 | BROWSER_WEBGPU,
+    ),
+    default_font: Font {
+        family: Name(
+            "Open Sans",
+        ),
+        weight: Normal,
+        stretch: Normal,
+        style: Normal,
+    },
+    default_text_size: Pixels(
+        14.0,
+    ),
+    antialiasing: Some(
+        MSAAx4,
+    ),
+}
+    name: "llvmpipe (LLVM 21.1.8, 256 bits)",
+    vendor: 65541,
+    device: 0,
+    device_type: Cpu,
+    device_pci_bus_id: "",
+    driver: "llvmpipe",
+    driver_info: "Mesa 26.2.4 (LLVM 21.1.8)",
+    subgroup_min_size: 8,
+    subgroup_max_size: 8,
+    transient_saves_memory: false,
+}
+    it: Iter(
+        [
+            Bgra8UnormSrgb,
+            Rgba8UnormSrgb,
+            Bgra8Unorm,
+            Rgba8Unorm,
+        ],
+    ),
+}
+    Opaque,
+    PreMultiplied,
+]
+=== run2-relaunch 2026-10-08T20:56:04-04:00 ===
+2026-10-09T00:56:10.214194Z  INFO xdg_desktop_portal_cosmic::screencast_thread: state-changed 'Connecting' -> 'Paused'
+2026-10-09T00:56:10.240805Z  INFO xdg_desktop_portal_cosmic::screencast_thread: modifier fixated. Setting other params.
+2026-10-09T00:56:10.252352Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:10.252456Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:10.252471Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:10.252481Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:10.252502Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:10.252512Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:10.252522Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:10.252532Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:10.252541Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:10.252551Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:10.252561Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:10.252572Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:10.252581Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:10.252592Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:10.252602Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:10.252611Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:10.253030Z  INFO xdg_desktop_portal_cosmic::screencast_thread: state-changed 'Paused' -> 'Streaming'
+2026-10-09T00:56:10.253143Z  INFO xdg_desktop_portal_cosmic::screencast_thread: state-changed 'Streaming' -> 'Paused'
+2026-10-09T00:56:10.253444Z  INFO xdg_desktop_portal_cosmic::screencast_thread: state-changed 'Paused' -> 'Streaming'
+2026-10-09T00:56:10.349910Z  INFO xdg_desktop_portal_cosmic::screencast_thread: state-changed 'Streaming' -> 'Paused'
+2026-10-09T00:56:23.119092Z  WARN xdg_desktop_portal_cosmic: failed to connect to journald
+2026-10-09T00:56:23.119188Z  INFO i18n_embed::requester: Current Locale: [LanguageIdentifier { language: Language(Some("en")), script: None, region: Some(Region("US")), variants: None }]
+2026-10-09T00:56:23.119203Z  INFO i18n_embed: Selecting translations for domain "xdg_desktop_portal_cosmic"
+2026-10-09T00:56:23.133032Z  INFO iced_winit: System theme: None
+2026-10-09T00:56:23.133510Z  INFO iced_winit::platform_specific::wayland::event_loop: SCTK setup complete.
+    present_mode: AutoNoVsync,
+    backends: Backends(
+        NOOP | VULKAN | GL | METAL | DX12 | BROWSER_WEBGPU,
+    ),
+    default_font: Font {
+        family: Name(
+            "Open Sans",
+        ),
+        weight: Normal,
+        stretch: Normal,
+        style: Normal,
+    },
+    default_text_size: Pixels(
+        14.0,
+    ),
+    antialiasing: Some(
+        MSAAx4,
+    ),
+}
+    name: "llvmpipe (LLVM 21.1.8, 256 bits)",
+    vendor: 65541,
+    device: 0,
+    device_type: Cpu,
+    device_pci_bus_id: "",
+    driver: "llvmpipe",
+    driver_info: "Mesa 26.2.4 (LLVM 21.1.8)",
+    subgroup_min_size: 8,
+    subgroup_max_size: 8,
+    transient_saves_memory: false,
+}
+    it: Iter(
+        [
+            Rgba8UnormSrgb,
+            Bgra8UnormSrgb,
+            Rgba8Unorm,
+            Bgra8Unorm,
+        ],
+    ),
+}
+    Opaque,
+    PreMultiplied,
+]
+=== run2-full 2026-10-08T20:56:23-04:00 ===
+2026-10-09T00:56:29.829007Z  INFO xdg_desktop_portal_cosmic::screencast_thread: state-changed 'Connecting' -> 'Paused'
+2026-10-09T00:56:29.856754Z  INFO xdg_desktop_portal_cosmic::screencast_thread: modifier fixated. Setting other params.
+2026-10-09T00:56:29.868270Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:29.868334Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:29.868343Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:29.868350Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:29.868357Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:29.868364Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:29.868371Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:29.868377Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:29.868394Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:29.868400Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:29.868407Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:29.868413Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:29.868420Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:29.868425Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:29.868432Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:29.868438Z  INFO xdg_desktop_portal_cosmic::screencast_thread: Allocate shm buffer
+2026-10-09T00:56:29.868658Z  INFO xdg_desktop_portal_cosmic::screencast_thread: state-changed 'Paused' -> 'Streaming'
+2026-10-09T00:56:29.868708Z  INFO xdg_desktop_portal_cosmic::screencast_thread: state-changed 'Streaming' -> 'Paused'
+2026-10-09T00:56:29.868845Z  INFO xdg_desktop_portal_cosmic::screencast_thread: state-changed 'Paused' -> 'Streaming'
+2026-10-09T00:56:29.986286Z  INFO xdg_desktop_portal_cosmic::screencast_thread: state-changed 'Streaming' -> 'Paused'

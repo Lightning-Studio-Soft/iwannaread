@@ -1,0 +1,12 @@
+XDP: portal implementation supports org.freedesktop.impl.portal.GlobalShortcuts
+XDP: Found 'kde' in configuration for org.freedesktop.impl.portal.GlobalShortcuts
+XDP: Using kde.portal for org.freedesktop.impl.portal.GlobalShortcuts (default config)
+XDP: Providing portal org.freedesktop.portal.GlobalShortcuts
+XDP: Providing portal org.freedesktop.host.portal.Registry
+XDP: Adding registered host app 'io.github.iwannaread.HotkeyTest'
+XDP: Adding registered host app 'io.github.iwannaread.HotkeyTest'
+XDP: Received activated /org/freedesktop/portal/desktop/session/1_31/ashpd_gcB14JDfpi for toggle-arrange
+XDP: Received deactivated /org/freedesktop/portal/desktop/session/1_31/ashpd_gcB14JDfpi for toggle-arrange
+XDP: Received activated /org/freedesktop/portal/desktop/session/1_31/ashpd_gcB14JDfpi for reread
+XDP: Adding registered host app 'io.github.iwannaread.HotkeyTest'
+XDP: Received activated /org/freedesktop/portal/desktop/session/1_46/ashpd_lyA0bDzBKm for toggle-arrange

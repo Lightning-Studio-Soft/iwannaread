@@ -1,0 +1,22 @@
+Installing app/com.lightningstudiosoft.iwannaread/x86_64/stable
+
+iwannaread - Translate games, visual novels and manga on your screen
+
+            ID: com.lightningstudiosoft.iwannaread
+           Ref: app/com.lightningstudiosoft.iwannaread/x86_64/stable
+          Arch: x86_64
+        Branch: stable
+       Version: 0.1.0
+       License: GPL-3.0-or-later
+        Origin: iwannaread1-origin
+    Collection: 
+  Installation: user
+Installed Size: 209.4 MB
+       Runtime: org.freedesktop.Platform/x86_64/26.08
+           Sdk: org.freedesktop.Sdk/x86_64/26.08
+
+        Commit: fd2d1033bffc841a054a498012e9f280e2d81f3b29f676ec796c12d190e3ed96
+       Subject: Export com.lightningstudiosoft.iwannaread
+          Date: 1980-01-01 00:00:00 +0000
+com.lightningstudiosoft.iwannaread	stable	iwannaread1-origin
+<old-app-id>	stable	iwannaread-origin

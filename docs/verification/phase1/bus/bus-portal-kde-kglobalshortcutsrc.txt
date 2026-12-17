@@ -1,0 +1,5 @@
+[io.github.iwannaread.HotkeyTest]
+_k_friendly_name=iwannaread hotkey test
+reread=Ctrl+Alt+Shift+R,Ctrl+Alt+Shift+R,Read the text again
+toggle-arrange=Ctrl+Alt+Y,Ctrl+Alt+Y,Enter or leave Arrange
+

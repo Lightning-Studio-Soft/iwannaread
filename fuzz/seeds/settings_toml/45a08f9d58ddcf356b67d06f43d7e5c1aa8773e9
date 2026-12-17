@@ -1,0 +1,14 @@
+ver.ion = 2
+target_language = "en"
+7mode = "in-place"
+text_size = 46.0
+backgrocity = 0.55
+background = "b-urred"
+[engine]
+kind = "local"
+model = "sugoi-14b-ultra-q4km"
+
+[advanced]
+preset = "misual-novel"
+settle_ms = 150
+reduce_motion = true

@@ -1,0 +1,4 @@
+10:[com.lightningstudiosoft.iwannaread]
+11:_k_friendly_name=iwannaread
+17:[<old-app-id>]
+18:_k_friendly_name=iwannaread

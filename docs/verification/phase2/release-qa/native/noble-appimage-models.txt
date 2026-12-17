@@ -1,0 +1,7 @@
+total 20
+drwxrwxr-x 5 tester tester 4096 Dec  4 23:54 .
+drwxrwxr-x 3 tester tester 4096 Dec  4 23:54 ..
+drwxrwxr-x 3 tester tester 4096 Dec  4 23:54 opus-mt-ja-en
+drwxrwxr-x 3 tester tester 4096 Dec  4 23:54 ppocrv6-small-rec
+drwxrwxr-x 3 tester tester 4096 Dec  4 23:54 ppocrv6-tiny-det
+129M	/home/tester/.local/share/iwannaread/models

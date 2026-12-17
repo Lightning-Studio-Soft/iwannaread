@@ -1,0 +1,1 @@
+hyprland ready: WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt182 

@@ -1,0 +1,32 @@
+[package]
+name = "iwr-stimulus"
+description = "A fake visual-novel 'game' for end-to-end tests: known dialogue box, input log"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "iwr-stimulus"
+path = "src/main.rs"
+
+[dependencies]
+iced.workspace = true
+serde_json.workspace = true
+futures.workspace = true
+# The shared latency clock (CLOCK_MONOTONIC; QueryPerformanceCounter on Windows).
+iwr-bus.workspace = true
+
+[dev-dependencies]
+# tests/ocr_dialogue.rs: render the scene headlessly and OCR the dialogue box.
+iced_test = { git = "https://github.com/playtron-os/iced.git" }
+image = { version = "0.25", default-features = false, features = ["png"] }
+iwr-core.workspace = true
+iwr-vision.workspace = true
+
+[lints]
+workspace = true

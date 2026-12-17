@@ -1,0 +1,11 @@
+[   0.003] registered host app id io.github.iwannaread.PortalWindow
+[   0.005] CreateSession ok
+[   0.009] SelectSources ok (persist_mode=2, restore_token=9N1MsEFKu8dDDjHR6Ed9yw)
+[   0.009] Start sent
+[   0.022] Start answered after 12 ms
+[   0.023] OpenPipeWireRemote fd 11
+[   0.023] gst: pipewiresrc fd=11 path=45 num-buffers=3
+[   8.032] gst: timeout after 8 s, killed (fewer than 3 buffers: the source sent no new frames)
+[   8.032] frames done (status -2)
+[   8.032] holding the session for 6 s
+[  14.044] session closed

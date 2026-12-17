@@ -1,0 +1,51 @@
+# Vendored from playtron-os/exwlshelleventloop at rev
+# 04047ad77f3035c58c78da390f6da01189931ae0 (layershellev 0.15.0-rc1), with
+# patches/exwlshelleventloop/0001-return-error-without-layer-shell.patch
+# applied. Workspace-inherited fields are expanded to the fork's values.
+# Remove this copy once the patch lands in the fork; see ./README.iwannaread.md.
+[package]
+name = "layershellev"
+authors = [
+  "Decodertalkers <aakari@tutanota.com>",
+  "Aakash Sen Sharma <aakashsensharma@gmail.com>",
+]
+version = "0.15.0-rc1"
+edition = "2024"
+license = "MIT"
+keywords = ["wayland", "wlroots"]
+repository = "https://github.com/waycrate/exwlshelleventloop"
+readme = "README.md"
+description = "extra shell binding for layershell with winit like eventloop"
+
+[features]
+default = []
+foreign-toplevel = []
+cosmic-toplevel = ["foreign-toplevel", "dep:cosmic-protocols"]
+screencopy = ["foreign-toplevel"]
+workspaces = ["dep:cosmic-protocols"]
+
+[dependencies]
+tempfile = "3.24.0"
+thiserror = "2.0.12"
+wayland-client = { version = "0.31.7" }
+wayland-protocols = { version = "0.32.5", default-features = false, features = [
+  "unstable",
+  "staging",
+  "client",
+] }
+wayland-cursor = "0.31.7"
+wayland-protocols-wlr = { version = "0.3.5", default-features = false, features = [
+  "client",
+] }
+wayland-protocols-misc = { version = "0.3.5", features = ["client"] }
+wayland-backend = { version = "0.3.7", features = ["client_system"] }
+wayland-scanner = "0.31.5"
+rwh_06 = { package = "raw-window-handle", version = "0.6", features = ["std"] }
+bitflags = "2.9.0"
+calloop = "0.14.1"
+calloop-wayland-source = "0.4.0"
+log = "0.4.22"
+waycrate_xkbkeycode = { git = "https://github.com/playtron-os/exwlshelleventloop.git" }
+cosmic-protocols = { git = "https://github.com/playtron-os/cosmic-protocols", default-features = false, features = [
+  "client",
+], optional = true }

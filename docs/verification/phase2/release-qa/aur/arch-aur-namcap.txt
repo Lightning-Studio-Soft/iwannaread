@@ -1,0 +1,57 @@
+== namcap PKGBUILD
+== namcap package
+iwannaread I: Script link detected (sh) in file ['usr/lib/iwannaread/libexec/iwannaread-usb-power-fix', 'usr/bin/iwannaread']
+iwannaread I: Soname 'ld-linux-x86-64.so=2-64' is not specified as provides by glibc yet (needed in files ['usr/lib/iwannaread/lib/libonnxruntime.so.1.27.0', 'usr/lib/iwannaread/bin/iwannaread'])
+iwannaread I: Soname 'libc.so=6-64' is not specified as provides by glibc yet (needed in files ['usr/lib/iwannaread/lib/libonnxruntime.so.1.27.0', 'usr/lib/iwannaread/bin/iwannaread'])
+iwannaread I: Soname 'libdl.so=2-64' is not specified as provides by glibc yet (needed in files ['usr/lib/iwannaread/lib/libonnxruntime.so.1.27.0'])
+iwannaread I: Soname 'libm.so=6-64' is not specified as provides by glibc yet (needed in files ['usr/lib/iwannaread/lib/libonnxruntime.so.1.27.0', 'usr/lib/iwannaread/bin/iwannaread'])
+iwannaread I: Soname 'libpthread.so=0-64' is not specified as provides by glibc yet (needed in files ['usr/lib/iwannaread/lib/libonnxruntime.so.1.27.0'])
+iwannaread I: Soname 'librt.so=1-64' is not specified as provides by glibc yet (needed in files ['usr/lib/iwannaread/lib/libonnxruntime.so.1.27.0'])
+iwannaread I: Link-level dependence (glibc) in file ['usr/lib/ld-linux-x86-64.so.2', 'usr/lib/libdl.so.2', 'usr/lib/librt.so.1', 'usr/lib/libpthread.so.0', 'usr/lib/libc.so.6', 'usr/lib/libm.so.6']
+iwannaread I: Link-level dependence (libgcc) in file ['usr/lib/libgcc_s.so.1']
+iwannaread I: Link-level dependence (libpipewire) in file ['usr/lib/libpipewire-0.3.so.0']
+iwannaread I: Link-level dependence (libstdc++) in file ['usr/lib/libstdc++.so.6']
+iwannaread I: Soname dependency 'libgcc_s.so=1-64' provided by libgcc detected and not included (needed in files ['usr/lib/iwannaread/lib/libonnxruntime.so.1.27.0', 'usr/lib/iwannaread/bin/iwannaread'])
+iwannaread I: Soname dependency 'libpipewire-0.3.so=0-64' provided by libpipewire detected and not included (needed in files ['usr/lib/iwannaread/bin/iwannaread'])
+iwannaread I: Soname dependency 'libstdc++.so=6-64' provided by libstdc++ detected and not included (needed in files ['usr/lib/iwannaread/lib/libonnxruntime.so.1.27.0'])
+iwannaread I: Soname depends as namcap sees them: depends=(glibc libgcc_s.so=1-64 libpipewire-0.3.so=0-64 libstdc++.so=6-64)
+iwannaread I: Provides as namcap sees them: provides=()
+iwannaread I: Symlink (usr/lib/iwannaread/lib/libonnxruntime.so.1) found that points to libonnxruntime.so.1.27.0
+iwannaread W: Unused shared library '/usr/lib64/ld-linux-x86-64.so.2' by file ('usr/lib/iwannaread/bin/iwannaread')
+iwannaread W: Unused shared library '/usr/lib/libdl.so.2' by file ('usr/lib/iwannaread/lib/libonnxruntime.so.1.27.0')
+iwannaread W: Unused shared library '/usr/lib/librt.so.1' by file ('usr/lib/iwannaread/lib/libonnxruntime.so.1.27.0')
+iwannaread W: Unused shared library '/usr/lib/libpthread.so.0' by file ('usr/lib/iwannaread/lib/libonnxruntime.so.1.27.0')
+iwannaread W: Dependency included, but may not be needed ('libxkbcommon')
+iwannaread W: Dependency included, but may not be needed ('wayland')
+iwannaread W: Dependency included, but may not be needed ('vulkan-icd-loader')
+iwannaread W: Dependency included, but may not be needed ('noto-fonts-cjk')
+iwannaread I: Dependency glibc detected and satisfied (libraries ['usr/lib/ld-linux-x86-64.so.2', 'usr/lib/libdl.so.2', 'usr/lib/librt.so.1', 'usr/lib/libpthread.so.0', 'usr/lib/libc.so.6', 'usr/lib/libm.so.6'] needed in files ['usr/lib/iwannaread/lib/libonnxruntime.so.1.27.0', 'usr/lib/iwannaread/bin/iwannaread'])
+iwannaread I: Dependency libgcc detected and satisfied (libraries ['usr/lib/libgcc_s.so.1'] needed in files ['usr/lib/iwannaread/lib/libonnxruntime.so.1.27.0', 'usr/lib/iwannaread/bin/iwannaread'])
+iwannaread I: Dependency hicolor-icon-theme detected and satisfied (needed for hicolor theme hierarchy)
+iwannaread I: Dependency libstdc++ detected and satisfied (libraries ['usr/lib/libstdc++.so.6'] needed in files ['usr/lib/iwannaread/lib/libonnxruntime.so.1.27.0'])
+iwannaread I: Dependency bash detected and satisfied (programs ['sh'] needed in scripts ['usr/lib/iwannaread/libexec/iwannaread-usb-power-fix', 'usr/bin/iwannaread'])
+iwannaread I: Dependency libpipewire detected and satisfied (libraries ['usr/lib/libpipewire-0.3.so.0'] needed in files ['usr/lib/iwannaread/bin/iwannaread'])
+iwannaread I: Depends as namcap sees them: depends=(glibc libgcc hicolor-icon-theme libstdc++ bash libpipewire)
+== package
+-rw-r--r-- 1 tester tester 29168111 Dec  5 00:03 iwannaread-0.1.0-1-x86_64.pkg.tar.zst
+Name            : iwannaread
+Version         : 0.1.0-1
+Description     : Translate games, visual novels and manga on your screen
+Architecture    : x86_64
+URL             : https://github.com/Lightning-Studio-Soft/iwannaread
+Licenses        : GPL-3.0-or-later  MIT
+Groups          : None
+Provides        : None
+Depends On      : bash  glibc  libgcc  libstdc++  libpipewire  libxkbcommon  wayland  vulkan-icd-loader  noto-fonts-cjk  hicolor-icon-theme
+Optional Deps   : xdg-desktop-portal: screen capture where the compositor offers no capture protocol
+                  polkit: the fix for capture cards stopped by USB power saving
+Conflicts With  : None
+Replaces        : None
+Compressed Size : 27.82 MiB
+Installed Size  : 77.20 MiB
+Packager        : Unknown Packager
+Build Date      : Fri Dec  4 23:58:06 2026
+Install Script  : No
+Validated By    : None
+Signatures      : None
+

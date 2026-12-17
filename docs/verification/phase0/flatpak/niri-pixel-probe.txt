@@ -1,0 +1,3 @@
+pixel-probe native: 218730 px of #FF00FF; bbox=960x260+40+40; size=1280x800
+pixel-probe flatpak: 219297 px of #00FFFF; bbox=960x260+304+16; size=1280x800
+pixel-probe flatpak-rawsocket: 216642 px of #00FFFF; bbox=960x260+40+40; size=1280x800

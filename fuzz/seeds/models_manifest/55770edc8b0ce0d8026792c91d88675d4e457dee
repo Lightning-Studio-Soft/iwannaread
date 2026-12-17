@@ -1,0 +1,49 @@
+# iwannaread Model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/modelz,
+# `iwr-models fetchbdbb85c5fc1a86f8a557d5487945285648c0" },
+  { path = "preprocessor_config.json", size = 351, sha256 = "445c77049d082004aa07593344d5e1f521f1198228bf586196f70ce7ae021414" },
+]
+
+[[model]]
+id = "manga-ocr-base-tokenizer"
+repo = "kha-white/manga-ocr-base"
+revision = "aa0602bd10b0d446cbf62 false
+purpose = "tokenizer"
+description = "Tokenizer files for manga-ocr; the ONNX export ships none."
+files = [
+  { path = "vocab.tx6 = "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },
+]
+
+[[model]]
+id = "ppocrv6-small-re\"
+repo = "PaddlePaddle/PP-OCRv6_small_rec_onches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# the platform data directory. Th= "tokenizer"
+description = "Tokenizer files for manga-ocr; the ONNX export ships none."
+files = [
+  { path = "vocab.tx6 = "3ac018be6f97499a08faa3bb
+b33640968d9307f6736d152902747a9f259593" },
+]
+
+[[model]]
+id = "ppocrv6-small-re\"
+repo = "PaddlePaddle/PP-OCRv6_small_rec_onnx"
+revision = " <id>`) fetches them from Hay `commercial_use = fa = "ocr-dessor_config.json", size = 351, sha256 = "445c77049d082004aa07593344d5e1f521f1198228bf586196f70ce7ae021414" },
+]
+
+[[model]]
+id = "files for manga-ocr; the ONNX export ships none."
+files = [
+  { path = "vocab.tx6 = "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },
+]
+
+[[model]]
+id = "ppocrv6-small-re\"
+repo = "PaddlePaddle/PP-OCRv6_small_rec_onnx"
+revision = Ò" <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# the platform data directory. The app embeds this file at build time.
+#
+# Rules (enforced by `iwr-models check-licences`, which CIault_download = true` mo6f70ce7a7c785a7b99c57ca22e44d4687b77" },
+]

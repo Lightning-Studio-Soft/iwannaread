@@ -1,0 +1,14 @@
+{
+  "kind": "nix-kde",
+  "display": 300,
+  "models": "seed",
+  "loadavg_start": "12.90 11.96 18.36 52/12428 3062329",
+  "loadavg_end": "28.42 16.28 19.52 36/12403 3064102",
+  "seconds_to_overlay": 0.250208,
+  "ocr_total_ms": {
+    "max": 208.56,
+    "n": 5,
+    "p50": 171.78,
+    "p95": 208.56
+  }
+}

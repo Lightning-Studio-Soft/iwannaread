@@ -1,0 +1,35 @@
+== flatpak --user info
+
+iwannaread - Translate games, visual novels and manga on your screen
+
+            ID: <old-app-id>
+           Ref: app/<old-app-id>/x86_64/stable
+          Arch: x86_64
+        Branch: stable
+       Version: 0.1.0
+        Origin: iwannaread-origin
+    Collection: 
+  Installation: user
+Installed Size: 112.9 MB
+       Runtime: org.freedesktop.Platform/x86_64/26.08
+           Sdk: org.freedesktop.Sdk/x86_64/26.08
+
+        Commit: ca60a98820e14d8dd6becc44a310e94697ab8231408e12b034bd15a7d5148e03
+        Parent: 7cb76e64d19622e92a65164086d0d91caac253a29428ec72d64664a62865f304
+       Subject: Export <old-app-id>
+          Date: 1980-01-01 00:00:00 +0000
+== permissions
+[Context]
+shared=network;
+sockets=wayland;
+devices=all;
+
+[Session Bus Policy]
+org.kde.StatusNotifierWatcher=talk
+org.kde.StatusNotifierItem-2-1=own
+org.freedesktop.secrets=talk
+
+[Environment]
+IWR_FONT_REGULAR=/app/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc
+IWR_FONT_BOLD=/app/share/fonts/noto-cjk/NotoSansCJK-Bold.ttc
+== flatpak run extra (test only): --nosocket=wayland --filesystem=xdg-run/wayland-1 --env=IWR_WAYLAND_DISPLAY=/tmp/claude-1000/iwr-rt242/wayland-1 --filesystem=/home/user/dev/iwannaread/.claude/worktrees/agent-a5cbd589f998bf7e9/docs/verification/phase2/packaging

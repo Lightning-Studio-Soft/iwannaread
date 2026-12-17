@@ -1,0 +1,7 @@
+{"event":"resized","height":700.0,"mono_ns":774680266623,"width":1120.0}
+{"event":"screen","mono_ns":774680323721,"screen":"title_card"}
+{"complete":true,"en":"Chapter One","event":"text_shown","id":"card-00","kind":"title","mono_ns":774680323721,"rect":{"height":133.0,"width":896.0,"x":112.0,"y":189.0},"speaker":null,"text":"第一章"}
+{"complete":true,"en":"The Lighthouse Keeper's Letter","event":"text_shown","id":"card-00-sub","kind":"title","mono_ns":774680323721,"rect":{"height":70.0,"width":896.0,"x":112.0,"y":364.0},"speaker":null,"text":"灯台守の手紙"}
+{"event":"resized","height":700.0,"mono_ns":774680373555,"width":1120.0}
+{"event":"focus","focused":true,"mono_ns":774681399540}
+{"event":"focus","focused":false,"mono_ns":774778481336}

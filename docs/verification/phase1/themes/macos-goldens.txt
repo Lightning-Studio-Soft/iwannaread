@@ -1,0 +1,14 @@
+# The iwr-ui goldens (including panel-arrange-sakura and the two picker goldens
+# changed by on_accent) compared on macOS, headless (iced_test, no windows).
+# Date: 2026-10-09T12:34Z. Machine: Apple M5, macOS 26.6, Rust 1.99 (rustup).
+# Source: git archive of commit dd0bd6d (crates, tools, third_party, patches, manifests)
+#   into ~/iwannaread-phase0/ui-check on the Mac.
+
+## IWR_FONT_REGULAR=.fonts/NotoSansCJK-Regular.ttc IWR_FONT_BOLD=.fonts/NotoSansCJK-Bold.ttc ICED_TEST_BACKEND=tiny-skia cargo test -p iwr-ui --test snapshots
+running 1 test
+test snapshots ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.59s
+
+## cargo test -p iwr-ui --lib   (theme parsing, WCAG contrast of every built-in theme, backdrop, area)
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s

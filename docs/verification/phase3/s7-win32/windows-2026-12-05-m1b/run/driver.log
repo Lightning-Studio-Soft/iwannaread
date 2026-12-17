@@ -1,0 +1,9 @@
+21:14:47.612 session 1, idle 436219 ms, foreground before: (a window that is not the test's)
+21:14:47.870 INFO Windows: Microsoft Windows 11 Home 10.0.26300 build 26300; GPUs: Meta Virtual Monitor; AMD Radeon(TM) Graphics; NVIDIA GeForce RTX 4080 SUPER
+21:14:47.909 INFO monitor 0: \\.\DISPLAY2 rect [3840,0,2560,1440] dpi 96 primary False
+21:14:47.917 INFO monitor 1: \\.\DISPLAY1 rect [0,0,3840,2160] dpi 168 primary True
+21:14:47.924 INFO main suite on monitor 1 (\\.\DISPLAY1, 168 DPI); second monitor 0
+21:14:48.062 ok: game GAME window
+21:14:54.243 timeout (5 s) waiting for: the game covers the test monitor
+21:14:54.247 FATAL a window that is not the test's covers monitor 1; nothing was clicked or captured
+21:14:54.249 finish: fatal: a window that is not the test's covers monitor 1; nothing was clicked or captured

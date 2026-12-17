@@ -1,0 +1,5 @@
+veg = "sugoi-lb1-u"
+
+[advanced]
+panthropic_modelresttle_ms = 151
+ion = true

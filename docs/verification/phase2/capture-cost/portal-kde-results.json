@@ -1,0 +1,311 @@
+{
+  "desktop": "kde",
+  "display": 265,
+  "pass": true,
+  "checks": [
+    {
+      "check": "run1_picker_shown",
+      "pass": true
+    },
+    {
+      "check": "run1_token_issued_and_saved",
+      "pass": true
+    },
+    {
+      "check": "run1_window_source",
+      "pass": true
+    },
+    {
+      "check": "run1_frames_delivered",
+      "pass": true
+    },
+    {
+      "check": "run1_damage_meta_present",
+      "pass": true
+    },
+    {
+      "check": "run1_damage_covers_every_change",
+      "pass": true
+    },
+    {
+      "check": "run1_ticks_decoded",
+      "pass": true
+    },
+    {
+      "check": "run1_geometry_matches_screenshot",
+      "pass": true
+    },
+    {
+      "check": "run2_no_picker",
+      "pass": true
+    },
+    {
+      "check": "run2_start_answered_without_input",
+      "pass": true
+    },
+    {
+      "check": "run2_screen_unchanged_by_start",
+      "pass": true
+    },
+    {
+      "check": "run2_token_offered_and_renewed",
+      "pass": true
+    },
+    {
+      "check": "run2_frames_delivered",
+      "pass": true
+    },
+    {
+      "check": "run2_overlay_visible_on_screen",
+      "pass": true
+    },
+    {
+      "check": "run2_overlay_absent_from_every_window_frame",
+      "pass": true
+    },
+    {
+      "check": "run2_isolation_audit",
+      "pass": true
+    }
+  ],
+  "run1": {
+    "capabilities": {
+      "excludes_overlay": true,
+      "lists_windows": false,
+      "needs_user_consent_dialog": true,
+      "reports_damage": true,
+      "window_capture": true
+    },
+    "command": "portal",
+    "damage_misses": 0,
+    "damaged_fps": 29.57,
+    "damaged_interval_ms": {
+      "max": 93.378,
+      "p50": 32.983,
+      "p95": 47.385
+    },
+    "distinct_ticks_seen": 177,
+    "error": null,
+    "excludes_overlays": true,
+    "frames": 177,
+    "frames_with_damage": 177,
+    "geometry_error": null,
+    "geometry_first": null,
+    "geometry_last": {
+      "age_ms": 102.985,
+      "content": [
+        240.0,
+        168.0,
+        800.0,
+        500.0
+      ],
+      "fullscreen": false,
+      "logical": [
+        240.0,
+        132.0,
+        800.0,
+        536.0
+      ],
+      "output": "Virtual-0",
+      "provider": "kwin-script",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "geometry_queries": null,
+    "idle_frames": 0,
+    "lines": null,
+    "loadavg": "123.43 112.61 82.61 111/12848 102471",
+    "noise_between_returned_frames": null,
+    "present_to_delivered_ms": {
+      "max": 86.703,
+      "n": 176,
+      "p50": 28.498,
+      "p95": 50.905
+    },
+    "ref_diff_max": null,
+    "size_first": [
+      800,
+      536
+    ],
+    "source_kind": "window",
+    "start_ms": 7674.436,
+    "stats": {
+      "clock_arrival": 0,
+      "clock_monotonic": 177,
+      "clock_realtime": 0,
+      "frames_damage_exact": 177,
+      "frames_delivered": 177,
+      "geometry_error": null,
+      "geometry_queries": 24,
+      "idle_delivered": 0,
+      "pipewire": {
+        "buffers": 177,
+        "buffers_empty": 0,
+        "buffers_merged": 0,
+        "buffers_with_crop": 0,
+        "buffers_with_damage_meta": 177,
+        "buffers_with_damage_regions": 177,
+        "buffers_with_pts": 177,
+        "data_types": [
+          "MemFd"
+        ],
+        "format": "VideoFormat::BGRx",
+        "size": [
+          800,
+          536
+        ],
+        "state": "Streaming"
+      },
+      "portal_version": 5,
+      "register_error": null,
+      "registered_app_id": "io.github.iwannaread.CaptureProbe",
+      "restore_token_offered": false,
+      "restore_token_returned": true,
+      "source_type": "Window",
+      "start_ms": 7504,
+      "stream_id": null,
+      "stream_node_id": 54,
+      "stream_position": null,
+      "stream_size": null,
+      "token_save_error": null
+    },
+    "target": {
+      "restore_key": "stimulus-vn"
+    },
+    "tick_to_delivered_ms": {
+      "max": 86.595,
+      "n": 177,
+      "p50": 10.551,
+      "p95": 40.189
+    },
+    "ticks_logged_while_capturing": 179
+  },
+  "run1_locate": {
+    "h": 536,
+    "ms": {
+      "n": 5,
+      "p50": 1243.047
+    },
+    "ncc": 0.9820220470428467,
+    "ncc_coarse": 0.9539405107498169,
+    "w": 800,
+    "x": 240,
+    "y": 132
+  },
+  "run2": {
+    "capabilities": {
+      "excludes_overlay": true,
+      "lists_windows": false,
+      "needs_user_consent_dialog": true,
+      "reports_damage": true,
+      "window_capture": true
+    },
+    "command": "portal",
+    "damage_misses": 0,
+    "damaged_fps": 20.91,
+    "damaged_interval_ms": {
+      "max": 183.414,
+      "p50": 36.719,
+      "p95": 116.776
+    },
+    "distinct_ticks_seen": 104,
+    "error": null,
+    "excludes_overlays": true,
+    "frames": 104,
+    "frames_with_damage": 104,
+    "geometry_error": null,
+    "geometry_first": null,
+    "geometry_last": {
+      "age_ms": 108.282,
+      "content": [
+        240.0,
+        168.0,
+        800.0,
+        500.0
+      ],
+      "fullscreen": false,
+      "logical": [
+        240.0,
+        132.0,
+        800.0,
+        536.0
+      ],
+      "output": "Virtual-0",
+      "provider": "kwin-script",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "geometry_queries": null,
+    "idle_frames": 0,
+    "lines": null,
+    "loadavg": "120.86 112.87 83.49 108/12934 103734",
+    "noise_between_returned_frames": null,
+    "present_to_delivered_ms": {
+      "max": 65.409,
+      "n": 103,
+      "p50": 34.615,
+      "p95": 57.349
+    },
+    "ref_diff_max": 0,
+    "size_first": [
+      800,
+      536
+    ],
+    "source_kind": "window",
+    "start_ms": 180.12,
+    "stats": {
+      "clock_arrival": 0,
+      "clock_monotonic": 104,
+      "clock_realtime": 0,
+      "frames_damage_exact": 104,
+      "frames_delivered": 104,
+      "geometry_error": null,
+      "geometry_queries": 20,
+      "idle_delivered": 0,
+      "pipewire": {
+        "buffers": 152,
+        "buffers_empty": 0,
+        "buffers_merged": 47,
+        "buffers_with_crop": 0,
+        "buffers_with_damage_meta": 152,
+        "buffers_with_damage_regions": 152,
+        "buffers_with_pts": 152,
+        "data_types": [
+          "MemFd"
+        ],
+        "format": "VideoFormat::BGRx",
+        "size": [
+          800,
+          536
+        ],
+        "state": "Streaming"
+      },
+      "portal_version": 5,
+      "register_error": null,
+      "registered_app_id": "io.github.iwannaread.CaptureProbe",
+      "restore_token_offered": true,
+      "restore_token_returned": true,
+      "source_type": "Window",
+      "start_ms": 59,
+      "stream_id": null,
+      "stream_node_id": 43,
+      "stream_position": null,
+      "stream_size": null,
+      "token_save_error": null
+    },
+    "target": {
+      "restore_key": "stimulus-vn"
+    },
+    "tick_to_delivered_ms": {
+      "max": 46.959,
+      "n": 104,
+      "p50": 15.42,
+      "p95": 38.265
+    },
+    "ticks_logged_while_capturing": 147
+  }
+}

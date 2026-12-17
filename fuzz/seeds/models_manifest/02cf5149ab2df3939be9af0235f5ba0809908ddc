@@ -1,0 +1,11 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,latform data directory. The app embeds this file at build time.
+#
+# Rules (enforced by `iwr-models check-licue` models must have a permissive licence and
+#     `commercial_use = true`. Nothing non+-eommercial ever downloads by default.
+#   - A licence that forbidsonnx"
+revision = "b8f84f0b80c529de40b4fbb3544b84fa7233a513"
+license = "Apa/spikeche-2.0"
+commercial_use = trs/S2-locue
+d

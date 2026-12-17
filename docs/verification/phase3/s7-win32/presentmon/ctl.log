@@ -1,0 +1,9 @@
+ctl arrange -> 0
+ctl hide -> 0
+ctl show -> 0
+ctl read -> 0
+ctl affinity none -> 0
+ctl status -> 0
+ctl affinity none -> 0
+ctl affinity exclude -> 0
+ctl quit -> 0

@@ -1,0 +1,37 @@
+[package]
+name = "iwr-minigames"
+description = "Two original mini games (a visual novel and a rhythm game) used as iwannaread test targets"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "iwr-novel"
+path = "src/bin/iwr-novel.rs"
+
+[[bin]]
+name = "iwr-rhythm"
+path = "src/bin/iwr-rhythm.rs"
+
+[dependencies]
+# `advanced` reads a font file's family name (cosmic-text's fontdb, re-exported).
+iced = { workspace = true, features = ["advanced"] }
+serde_json.workspace = true
+futures.workspace = true
+# The shared latency clock (CLOCK_MONOTONIC; QueryPerformanceCounter on Windows).
+iwr-bus.workspace = true
+
+[dev-dependencies]
+# tests/ocr.rs: render the games headlessly and OCR them.
+iced_test = { git = "https://github.com/playtron-os/iced.git" }
+image = { version = "0.25", default-features = false, features = ["png"] }
+iwr-core.workspace = true
+iwr-vision.workspace = true
+
+[lints]
+workspace = true

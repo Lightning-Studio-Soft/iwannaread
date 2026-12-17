@@ -1,0 +1,8 @@
+Fedora release 44 (Forty Four)
+plasma-workspace-6.8.4-1.fc44.x86_64
+kwin-6.8.4-1.fc44.x86_64
+plasma-login-manager-6.8.4-1.fc44.x86_64
+flatpak-1.18.6-1.fc44.x86_64
+xdg-desktop-portal-kde-6.8.4-1.fc44.x86_64
+Enforcing
+FedoraWorkstation

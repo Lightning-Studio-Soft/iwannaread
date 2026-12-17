@@ -1,0 +1,55 @@
+store: SQLITE_BUSY while switching a fresh translation memory to WAL (found under Wine)
+=====================================================================================
+
+Date: 2026-10-08. Host: Linux 7.2.9 x86_64. Windows binaries built with the
+flake's MinGW toolchain and run under Wine (`nix develop .#windows`).
+
+What happened
+-------------
+`nix develop .#windows -c cargo test --no-fail-fast --target x86_64-pc-windows-gnu -p iwr-store -p iwr-models`
+passed every test except tm_concurrency::concurrent_writers_queue_instead_of_failing,
+which hung. The test starts four threads that each open the same, not yet
+existing, database file and then meet at a barrier. Three threads failed in
+`TranslationMemory::open` with
+
+    Sqlite(SqliteFailure(Error { code: DatabaseBusy, extended_code: 5 }, Some("database is locked")))
+
+and the fourth waited at the barrier forever (that was the hang). The same test
+passes on Linux: there, connections in one process share SQLite's in-process
+lock table, so the race never shows.
+
+Which step
+----------
+With the failing step now named in the error (`TmError::Open { step, .. }`)
+and a temporary eprintln in the retry branch, 10 runs under Wine printed:
+
+     20 PROBE setup busy: could not open the translation memory while switching to WAL: database is locked
+
+So `PRAGMA journal_mode=WAL` on a freshly created file returns SQLITE_BUSY at
+once when another connection holds a lock; SQLite's busy handler (5 s busy
+timeout) never runs for it.
+
+Fix (crates/store/src/tm.rs, TranslationMemory::open)
+-----------------------------------------------------
+- Read journal_mode first and switch only if it is not already WAL.
+- Retry the whole setup (WAL switch, synchronous=NORMAL, schema migration) on
+  SQLITE_BUSY/SQLITE_LOCKED with 2–100 ms exponential backoff until the 5 s
+  busy timeout runs out.
+- Roll back if the schema batch fails after BEGIN IMMEDIATE.
+
+Before and after: 20 runs each, as Windows binaries under Wine
+--------------------------------------------------------------
+Script: run the test binary 20 times with
+`timeout 60 wine <tm_concurrency.exe> --exact concurrent_writers_queue_instead_of_failing --nocapture`
+(exit 101 = panic, exit 124 = hang killed by the timeout).
+
+before (no setup retry): 20 runs under Wine: 7 passed, 13 failed; setup retries after SQLITE_BUSY: 0
+  run 1: exit 101, run 2: exit 124, run 3: exit 101, run 6: exit 124, run 8: exit 124,
+  run 12: exit 101, run 13: exit 124, run 14: exit 124, run 16: exit 124, run 17: exit 124,
+  run 18: exit 101, run 19: exit 101, run 20: exit 101
+  (every failure: DatabaseBusy, "database is locked")
+
+after (setup retry):     20 runs under Wine: 20 passed, 0 failed; setup retries after SQLITE_BUSY: 19
+
+The 19 retries show the retry is what makes the difference, not timing luck.
+The full Wine run after the fix is in tests-windows-wine.txt.

@@ -1,0 +1,41 @@
+# portal window persistence on kde, 2026-10-08T20:56:45-04:00, runtime dir /tmp/claude-1000/iwr-rt140
+# command: /home/user/dev/iwannaread/spikes/capture/portal-persist/scripts/run.sh kde 140
+== run1
+  game window identity: [{"caption":"Stimulus VN","resourceClass":"iwr-stimulus","desktopFileName":""}]
+  restore token in: none
+  PICKER shown (detected by window list): kde-02-run1-picker.png
+  run1: KDE picker at [271,13,738x774]; click the 'Stimulus VN' card at 640,228
+  isolation: audit: PASS (no connection to the live session bus, system bus or any other outside socket; no login session named)
+  client: {"portal_version":5,"available_source_types":"BitFlags<SourceType>(0b111, Monitor | Window | Virtual)","used_restore_token":null,"start_ms":2654,"streams":[{"node_id":49,"size":null,"position":null,"source_type":"Window","id":null}],"new_restore_token":"hp6IQ0EABMr7Yty5iCvVCA"} (exit 0)
+  frame: {"buffer":"run1-frame-buf01.png","buffer_size":"800x536","content_crop":"800x536+0+0","gradient_top_left_rgb":[0.845256,0.507639,0.491737],"dialogue_box_rgb":[0.090827,0.107626,0.235611],"checks":{"size_is_game_window":true,"top_left_is_warm_gradient":true,"box_is_navy":true},"pass":true}
+-- stopped PipeWire, WirePlumber, the permission store, the backend and the frontend (the client had exited)
+== run2-portals
+  game window identity: [{"caption":"Stimulus VN","resourceClass":"iwr-stimulus","desktopFileName":""}]
+  restore token in: hp6IQ0EABMr7Yty5iCvVCA
+  no picker: Start answered with no input; picker window after Start: no; pixels changed vs before Start: 0 (kde-06-run2-portals-after-start.png)
+  isolation: audit: PASS (no connection to the live session bus, system bus or any other outside socket; no login session named)
+  client: {"portal_version":5,"available_source_types":"BitFlags<SourceType>(0b111, Monitor | Window | Virtual)","used_restore_token":"hp6IQ0EABMr7Yty5iCvVCA","start_ms":11,"streams":[{"node_id":43,"size":null,"position":null,"source_type":"Window","id":null}],"new_restore_token":"hp6IQ0EABMr7Yty5iCvVCA"} (exit 0)
+  frame: {"buffer":"run2-portals-frame-buf00.png","buffer_size":"800x536","content_crop":"800x536+0+0","gradient_top_left_rgb":[0.845256,0.507639,0.491737],"dialogue_box_rgb":[0.090827,0.107626,0.235611],"checks":{"size_is_game_window":true,"top_left_is_warm_gradient":true,"box_is_navy":true},"pass":true}
+== run2-relaunch
+  game window identity: [{"caption":"Stimulus VN","resourceClass":"iwr-stimulus","desktopFileName":""}]
+  restore token in: hp6IQ0EABMr7Yty5iCvVCA
+  no picker: Start answered with no input; picker window after Start: no; pixels changed vs before Start: 0 (kde-09-run2-relaunch-after-start.png)
+  isolation: audit: PASS (no connection to the live session bus, system bus or any other outside socket; no login session named)
+  client: {"portal_version":5,"available_source_types":"BitFlags<SourceType>(0b111, Monitor | Window | Virtual)","used_restore_token":"hp6IQ0EABMr7Yty5iCvVCA","start_ms":10,"streams":[{"node_id":43,"size":null,"position":null,"source_type":"Window","id":null}],"new_restore_token":"hp6IQ0EABMr7Yty5iCvVCA"} (exit 0)
+  frame: {"buffer":"run2-relaunch-frame-buf00.png","buffer_size":"800x536","content_crop":"800x536+0+0","gradient_top_left_rgb":[0.845256,0.507639,0.491737],"dialogue_box_rgb":[0.090827,0.107626,0.235611],"checks":{"size_is_game_window":true,"top_left_is_warm_gradient":true,"box_is_navy":true},"pass":true}
+-- stopped the compositor, the game and the portal stack; kept only /home/user/dev/iwannaread/.cache/portal-persist/run-kde/persist (the permission store DB)
+== run2-full
+  game window identity: [{"caption":"Stimulus VN","resourceClass":"iwr-stimulus","desktopFileName":""}]
+  restore token in: hp6IQ0EABMr7Yty5iCvVCA
+  no picker: Start answered with no input; picker window after Start: no; pixels changed vs before Start: 0 (kde-12-run2-full-after-start.png)
+  isolation: audit: PASS (no connection to the live session bus, system bus or any other outside socket; no login session named)
+  client: {"portal_version":5,"available_source_types":"BitFlags<SourceType>(0b111, Monitor | Window | Virtual)","used_restore_token":"hp6IQ0EABMr7Yty5iCvVCA","start_ms":15,"streams":[{"node_id":43,"size":null,"position":null,"source_type":"Window","id":null}],"new_restore_token":"hp6IQ0EABMr7Yty5iCvVCA"} (exit 0)
+  frame: {"buffer":"run2-full-frame-buf00.png","buffer_size":"800x536","content_crop":"800x536+0+0","gradient_top_left_rgb":[0.845256,0.507639,0.491737],"dialogue_box_rgb":[0.090827,0.107626,0.235611],"checks":{"size_is_game_window":true,"top_left_is_warm_gradient":true,"box_is_navy":true},"pass":true}
+# host journal lines from this run's programs:  none;
+# matrix
+  desktop,phase,token_in,token_out,start_ms,picker_shown,frame
+  kde,run1,none,hp6IQ0EABMr7Yty5iCvVCA,2654,1,yes
+  kde,run2-portals,hp6IQ0EABMr7Yty5iCvVCA,hp6IQ0EABMr7Yty5iCvVCA,11,0,yes
+  kde,run2-relaunch,hp6IQ0EABMr7Yty5iCvVCA,hp6IQ0EABMr7Yty5iCvVCA,10,0,yes
+  kde,run2-full,hp6IQ0EABMr7Yty5iCvVCA,hp6IQ0EABMr7Yty5iCvVCA,15,0,yes
+# processes left with this run's runtime dir:  none

@@ -1,0 +1,47 @@
+warning: Git tree '/home/user/dev/iwannaread-wt/sheet-overlap' is dirty
+sway ready: WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt329 
+overlay up; 1920x1080 on sway (load 74.62)
+== case auto
+PASS auto: the sheet opened
+sheet 3320.0	520.0, bar 2134.148	971.704
+PASS auto: the bar and its input rects are clear of the sheet
+PASS auto: the bar still shows the line and the notice
+PASS auto: the sheet closed
+bar before the sheet: 2215	1328; after it closed: 2215	1328
+PASS auto: closing the sheet puts the bar back (x and width within 3 px)
+PASS auto: the sheet opened again
+sheet pixels differing: 0 of 561600
+PASS auto: the sheet's pixels do not depend on the bar
+PASS auto: the sheet stayed open
+== case manual
+PASS manual: the sheet opened
+sheet 1400.0	520.0, bar 71.56592	1328.4341
+PASS manual: the bar and its input rects are clear of the sheet
+PASS manual: the bar still shows the line and the notice
+PASS manual: the sheet closed
+bar before the sheet: 237	1328; after it closed: 237	1328
+PASS manual: closing the sheet puts the bar back (x and width within 3 px)
+PASS manual: the sheet opened again
+sheet pixels differing: 0 of 561600
+PASS manual: the sheet's pixels do not depend on the bar
+PASS manual: the sheet stayed open
+== case manual-right
+PASS manual-right: the sheet opened
+sheet 0.0	520.0, bar 620.99695	1254.0061
+PASS manual-right: the bar and its input rects are clear of the sheet
+PASS manual-right: the bar still shows the line and the notice
+PASS manual-right: the sheet closed
+bar before the sheet: 620	1254; after it closed: 620	1254
+PASS manual-right: closing the sheet puts the bar back (x and width within 3 px)
+PASS manual-right: the sheet opened again
+sheet pixels differing: 0 of 561600
+PASS manual-right: the sheet's pixels do not depend on the bar
+PASS manual-right: the sheet stayed open
+== case reorder
+PASS reorder: the bar's surface is on the sheet's output again
+PASS reorder: the bar and its input rects are clear of the sheet
+sheet pixels differing: 0 of 561600
+PASS reorder: the sheet's pixels do not depend on the bar
+PASS reorder: the sheet closed
+PASS no sheet left open
+results: /home/user/dev/iwannaread-wt/sheet-overlap/docs/verification/phase2/sheet-overlap/after-sway-1920x1080/results.json (fail=0)

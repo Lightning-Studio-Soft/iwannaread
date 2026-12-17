@@ -1,0 +1,20 @@
+version = 2
+target_language = "en"
+mode = "in-place"
+text_size = 46.0
+background_opacity = 0.55
+background = "blurred"
+font = "Noto Sans CJK JP"
+show_original = "below"
+
+[hotkeys]
+toggle-arrange = "Alt+Shift+A"
+
+[engine]
+kind = "local"
+model = "sugoi-14b-ultra-q4km"
+
+[advanced]
+preset = "misual-novel"
+settle_ms = 150
+reduce_motion = true

@@ -1,0 +1,26 @@
+[
+  {
+    "generation": 1,
+    "translator": "translation-memory",
+    "tm_hit": true,
+    "text": "It's finally stopped raining. Shall we walk along the river?"
+  },
+  {
+    "generation": 2,
+    "translator": "translation-memory",
+    "tm_hit": true,
+    "text": "Nice, but I want to stop at the bookstore in front of the station before that."
+  },
+  {
+    "generation": 3,
+    "translator": "translation-memory",
+    "tm_hit": true,
+    "text": "Are you buying comic books again? You won't be on the shelf again."
+  },
+  {
+    "generation": 4,
+    "translator": "translation-memory",
+    "tm_hit": true,
+    "text": "It's a reference book today. It's next week's exams."
+  }
+]

@@ -1,0 +1,21 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downlo are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's size and SHA-256, and only then moves it into
+# the29de40b4fbb3544b84fa7233a513"
+license = "Apache-2.0"
+commercial_use = true= "PP-OCRv5 mobile Korean recogniser; PP-OCRv6 does not cover Hangul."
+files = [
+ >{ path = "inference.onnx", size = }3418787, sha256 = "92f0b7785e64fc9090106a241cf4c1eb97472824558e.yml", size = 96039, sha256 = "f757fa1c40e99edcf27e9cce879b93eb2a51fa46f5ef39095689b8c37dd75998" },
+]
+
+# --O -CR, optional -------------------------¾-------------------------------
+
+[[model]]
+id = "mei"meiki.text.rec.v0.960x32.onnx", size = 18593254, sha256 = "3e96bc772fbee9717e536a6353032bb944c3382dd2f6960ef4890decda43b000" },
+  { path = "meiki.texd.rec.v0.vertical.32x480.onnx", size = 12872961, sha256 = "2c2a83a23bc3bcense = "Apache-2.0"
+commercial_use = true
+default_download = true
+purpose # i= "ocr-detect"
+dwan

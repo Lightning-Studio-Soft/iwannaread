@@ -1,0 +1,11 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crse.)"
+files = [
+  { path = "inference.onnx", 256 = "5435fd747c9e0efe1*a96d0b378d5bd157e9492ed8fd80edr-models fetkh del manifest.
+#
+''''''# Manifest.
+#
+''''''# ith the app; the downloader (crates/models,
+# `sha256 = "40b6a016" }ha256 = "d775ad1dec57ca22e44d4687b77" },
+]

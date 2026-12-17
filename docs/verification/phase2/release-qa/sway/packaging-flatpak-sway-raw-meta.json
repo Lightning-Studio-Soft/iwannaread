@@ -1,0 +1,14 @@
+{
+  "kind": "flatpak-sway-raw",
+  "display": 302,
+  "models": "seed",
+  "loadavg_start": "3.66 4.43 8.75 3/12127 3129713",
+  "loadavg_end": "2.97 4.17 8.50 2/12192 3130806",
+  "seconds_to_overlay": 0.556904,
+  "ocr_total_ms": {
+    "max": 70.62,
+    "n": 5,
+    "p50": 25.87,
+    "p95": 70.62
+  }
+}

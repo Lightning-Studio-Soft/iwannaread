@@ -1,0 +1,86 @@
+{
+  "compositor": "gnome-foot",
+  "display": 272,
+  "checks": [
+    {
+      "check": "isolation audit (no real-bus connections, no login session)",
+      "pass": true
+    },
+    {
+      "check": "the game is fullscreen and focused",
+      "pass": true
+    },
+    {
+      "check": "the overlay runs on the X11 backend",
+      "pass": true
+    },
+    {
+      "check": "the sheet is a mapped, managed X window (not override-redirect)",
+      "pass": true
+    },
+    {
+      "check": "Mutter stacks the sheet above the game",
+      "pass": true
+    },
+    {
+      "check": "opening it left Mutter's focus on the game",
+      "pass": true
+    },
+    {
+      "check": "the app's idea of the sheet matches where X says Mutter put it",
+      "pass": true
+    },
+    {
+      "check": "the backend read back that Mutter moved its windows",
+      "pass": true
+    },
+    {
+      "check": "scrolled, ctl status reports both text fields on screen",
+      "pass": true
+    },
+    {
+      "check": "scrolling left Mutter's focus on the game",
+      "pass": true
+    },
+    {
+      "check": "a click in the API-key field gives the sheet Mutter's focus",
+      "pass": true
+    },
+    {
+      "check": "the typed key reached the API-key field (16 characters)",
+      "pass": true
+    },
+    {
+      "check": "Ctrl+V pasted the CLIPBOARD into the API-key field (16 + 15 characters)",
+      "pass": true
+    },
+    {
+      "check": "the typed text reached the model field",
+      "pass": true
+    },
+    {
+      "check": "the game got none of the typed keys",
+      "pass": true
+    },
+    {
+      "check": "Ctrl+A Ctrl+C copied the model field to the CLIPBOARD",
+      "pass": true
+    },
+    {
+      "check": "Escape typed into the sheet closed it",
+      "pass": true
+    },
+    {
+      "check": "Mutter's focus went back to the game",
+      "pass": true
+    },
+    {
+      "check": "keys typed after closing reach the game",
+      "pass": true
+    },
+    {
+      "check": "no panic",
+      "pass": true
+    }
+  ]
+}

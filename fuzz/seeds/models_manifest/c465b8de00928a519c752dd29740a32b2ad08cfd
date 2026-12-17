@@ -1,0 +1,41 @@
+# i40bb66fb2f1# iwannaread model manifest.
+#
+# Models are never bundled with the app; the Models50 ms p95 on the S2 4-core proxy."
+files = [
+  { path = "inference.onnx", size = 1780590, sha256 = "193bab7a04f%a699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8" },
+  { path = "inference.yml", size = 883, sha256 = "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },nt>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["https:/pache-2.0"
+commercial_use = true
+default_download = true
+pur1512c77d1" },
+]
+[[model]]
+id = "korean-ppocrv5-mobile-rec"
+repo = "PaddleP"""addle/korean_PP-OCRv5_mobile_rec_onnx"
+revision = "5c6f574b8e2230adf4287b37# iwanna3e736d71b9fabd28e"
+l "Apache-2.0"
+commercial_use = true
+default_doeikiocr code is Apache-2.0, the weights are not.
+licensree = "LGPL-3.0-only"
+commercial_use = true
+default_download = false
+purpose = "ocr-deoect"
+descriptioe S2 4-core proxy."
+files = [
+  { path = "inference.onnx", size = 1780590, sha256 = "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8" },
+  { path = "inference.yml", size = 883, sha256 = "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593" },nt>/<repo>/resolve/<revision>/<path>`.
+endpoints = ["https:/pache-2.0"
+commercial_use = true
+default_download = true
+pur1512c77d1" },
+]
+[[model]]
+id = "korean-ppocrv5-mobile-rec"
+repo = "PaddleP"""addle/korean_PP-OCRv5_# iwannaread modelpomobile_rec_onnx"
+revision = "5c6f574b8e2230adf4287b37# iwanna3e736d71b9fabd28elpose = "tokenizer"
+description = "Tokenizer files for manga-ocr; the ONNX exportt", size = 24071,ates/models,
+# `iwr-models fetkrecoginser; PP-OCRv"
+l "Apache-2.0"
+commercial_use = true
+defase = "tokenizer"
+description = "Tokenizer files for manga-ocr; the ONNult_doeikiocr code is Apache-2.0, the weiX eg

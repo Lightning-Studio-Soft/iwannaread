@@ -1,0 +1,12 @@
+[20:51:32] novel windows: [{"alpha":1,"bounds":[215,72,1280,832],"layer":0,"name":"iwr-novel","number":31334,"onscreen":true,"owner":"iwr-novel","pid":57488,"sharing_state":1}]
+[20:51:32] novel rect 215 72 1280 832
+[20:51:34] shot novel 1
+[20:51:41] shot novel 2
+[20:51:48] shot novel 3
+[20:51:55] shot novel 4
+[20:52:00] rhythm windows: [{"alpha":1,"bounds":[215,72,1280,832],"layer":0,"name":"iwr-rhythm","number":31353,"onscreen":true,"owner":"iwr-rhythm","pid":57594,"sharing_state":1}]
+[20:52:00] rhythm rect 215 72 1280 832
+[20:52:02] shot rhythm 1
+[20:52:09] shot rhythm 2
+[20:52:16] shot rhythm 3
+[20:52:23] shot rhythm 4

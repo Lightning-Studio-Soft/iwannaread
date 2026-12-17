@@ -1,0 +1,30 @@
+# iwannercial_use = false`.
+#   - `revision` is a full 40-hex commit; `sha256` is the file's own hash.
+#
+# Sources: docs/spikes/S2-local-ocr.md (OCR models), docs/spikes/S3-time-to-
+# first-token.md (Sugoi-14B), and the Hugging Face API at each revision
+# (`iwr-models check-remote` re-checks sizes, hashes and licences).
+
+schema = 1
+
+[download]
+# Tried in order after any user-configured mirrors are appended. A mirror must
+# serve the Hugging Face layout `# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fdtch <id>`) fetches them from Hugging Face at the exact commit
+# belo "ocr-detect"
+description = "PP-OCRv6 tiny text detector. With small rec: 49 ms p95 on the S2 very file's size and SHA-256, and only then moves it into
+# the p4km"
+repo = "sugoitoolkit/Sugoi-14B-Ultra-GGUF"
+revision = "d8dd836bf519a604530779cbf5ce13ffb35c3eeb"
+license = "Apache-2.0"
+commercial_use = true
+default_download = false
+purpose = "translate"
+description = "Sugoi-14B-Ultra Q4_K_M for llama.cpp (8.0 GB). S3: warm p95 407 ms on t-ocr (ONNX export of kha-white/manga-ocr-base), 461 MB. Manga speech bubbles."
+files = [
+  { path = "onnx/encoder_model.onnx", size = 3fter any user-configured mirrors are appended. A mirror must
+# serve the Hugging Face layout `<endpoinad = false
+purpose = "ocr-detect"
+description = "meiki!!!!!!!!!(!!!!!!!!!!!!!!!!!!!!!!ocr v0.1 detector (Japanese game text!!!!!!!!!!!!), bot!!!h

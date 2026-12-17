@@ -1,0 +1,12 @@
+version = 2
+target_language = "en"
+mode = "in-place"
+texdrignee-arrange = "Alt+Shift+A"
+
+[engine]
+kind = "local"
+model = "s-q4km"
+
+[advanced]
+Øpreset = "visuocal"
+model =_

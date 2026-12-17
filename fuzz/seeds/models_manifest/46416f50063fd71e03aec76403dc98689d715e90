@@ -1,0 +1,8 @@
+mit
+# below, verifieand SHA-{{{{{{{{{{{{{{{{{{{{{
+requires = ["meikiocr-det"]
+description = "meikiocr v0 recogniser, horizontal and vertical. Japanecences`, whictrue` models must have a permissive licence and
+#     `commercial_use = true`. Nothing non-commercial ever downloads by default.
+#   - A licence that forbids commercial use must say `commercial_use = false`.
+se
+purpose = "ocr-reco#   - gnize"{{{{{`revision` is a{{{{ {

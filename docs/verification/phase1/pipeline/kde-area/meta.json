@@ -1,0 +1,13 @@
+{
+  "compositor": "kde",
+  "display": 204,
+  "test": "area",
+  "translator": "opus-mt",
+  "profile": "release",
+  "cpus": "taskset -c 0-3",
+  "loadavg_start": "3.19 6.09 4.45 1/5039 3439422",
+  "loadavg_end": "2.95 5.84 4.40 3/5082 3440808",
+  "clicks": 5,
+  "keys_typed": 6,
+  "dump": "/home/user/dev/iwannaread/.cache/sessions/e2e-pipeline-kde-204/dump"
+}

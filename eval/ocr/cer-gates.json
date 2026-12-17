@@ -1,0 +1,60 @@
+{
+  "about": "CER gates per OCR bucket (crates/vision/tests/cer_gates.rs). edits and ref_chars: measured on 2026-12-02 with the shipped models (PP-OCRv6 tiny det + small rec, Korean PP-OCRv5 mobile rec) through TextReader on the CPU. max_edits = edits + max(2, ceil(10% of edits)). Raise a gate only with a reason in docs/phase2/quality.md \"CER gates\".",
+  "measured": "2026-12-02",
+  "buckets": {
+    "synthetic": {
+      "ja-clean": {
+        "edits": 4,
+        "ref_chars": 1497,
+        "max_edits": 6
+      },
+      "ja-outline": {
+        "edits": 24,
+        "ref_chars": 1359,
+        "max_edits": 27
+      },
+      "ja-ruby": {
+        "edits": 10,
+        "ref_chars": 1387,
+        "max_edits": 12
+      },
+      "ja-pixel": {
+        "edits": 19,
+        "ref_chars": 1233,
+        "max_edits": 21
+      },
+      "ja-vertical": {
+        "edits": 79,
+        "ref_chars": 948,
+        "max_edits": 87
+      },
+      "ja-typewriter": {
+        "edits": 15,
+        "ref_chars": 701,
+        "max_edits": 17
+      },
+      "en-clean": {
+        "edits": 3,
+        "ref_chars": 2523,
+        "max_edits": 5
+      },
+      "en-outline": {
+        "edits": 10,
+        "ref_chars": 2609,
+        "max_edits": 12
+      },
+      "ko-clean": {
+        "edits": 61,
+        "ref_chars": 1425,
+        "max_edits": 68
+      }
+    },
+    "real-game": {
+      "local-screens": {
+        "edits": 21,
+        "ref_chars": 537,
+        "max_edits": 24
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+version = 2
+target_language = "en"
+mode = "in-place"
+tert_size = 46.0
+background_opacity = 0.5
+
+[hotkeys]
+woggle-arrange = "Alt+Shift+A"
+
+[ennced]
+preset = "misual-novel"
+settle_ms = 150
+reduce_motion = true

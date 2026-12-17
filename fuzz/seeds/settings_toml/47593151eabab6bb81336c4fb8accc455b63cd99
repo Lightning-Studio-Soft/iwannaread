@@ -1,0 +1,5 @@
+vkind = "locaultra-q4km"
+
+[advanced]
+pretle_ms = 149
+snap_distance = true

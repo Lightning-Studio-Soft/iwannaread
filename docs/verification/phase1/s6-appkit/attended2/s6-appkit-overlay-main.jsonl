@@ -1,0 +1,78 @@
+{"ev":"ignores","px":943.0078125,"py":696.41015625,"set_ms":0.010009765625,"source":"start","t":1791553128075.829,"tag":"main","tm":0.101333,"value":true}
+{"ev":"ready","frontmost_before_show":35392,"panel_defaults":{"becomes_key_only_if_needed":false,"collection":0,"floating_panel":false,"has_shadow":true,"hides_on_deactivate":false,"ignores_mouse_events":false,"level":0,"opaque":true,"sharing_type":1},"screens":[{"backing_scale":2.0,"display_id":1,"frame":[0.0,0.0,1710.0,1107.0],"frame_appkit":[0.0,0.0,1710.0,1107.0],"index":0,"max_fps":60,"name":"Built-in Retina Display","pixels":[3420.0,2214.0],"safe_area_insets":{"bottom":0.0,"left":0.0,"right":0.0,"top":33.0},"visible_frame":[0.0,34.0,1710.0,983.0]}],"state":{"ack":0,"activation_policy":1,"app_active":false,"can_become_key":false,"can_become_main":false,"collection":262481,"content":"DrawRect","counts":{"key_down":0,"mouse_down_main":0,"mouse_down_proxy":0,"toggles":1,"window_mouse_down":0},"frame":[0.0,0.0,1710.0,1107.0],"frontmost_pid":35392,"grip":[823.0,699.0,64.0,16.0],"has_shadow":false,"hides_on_deactivate":false,"ignoring":true,"is_key":false,"is_main":false,"is_visible":true,"key_on_demand":false,"level":1000,"mode":"Reading","occlusion_visible":false,"on_active_space":true,"opaque":false,"panel":[495.0,693.0,720.0,120.0],"pid":35422,"proxy":null,"region":[],"region_kind":"Empty","screen":[0.0,0.0,1710.0,1107.0],"screen_scale":2.0,"sharing_type":1,"strategy":"toggle-poll","style_mask":128,"tag":"main","window_number":2108,"window_scale":2.0},"t":1791553128077.388,"tag":"main","tm":1.659708}
+{"ev":"cmd","line":"id 1","t":1791553129247.986,"tag":"main","tm":1172.282833}
+{"ev":"cmd","line":"strategy toggle-poll","t":1791553129248.006,"tag":"main","tm":1172.300667}
+{"ev":"cmd","line":"region grip","t":1791553129248.127,"tag":"main","tm":1172.4217919999999}
+{"ev":"ignores","px":943.0078125,"py":696.41015625,"set_ms":0.091064453125,"source":"cmd","t":1791553129248.2432,"tag":"main","tm":1172.537417,"value":true}
+{"ev":"cmd","line":"id 2","t":1791553129608.0042,"tag":"main","tm":1532.3061249999998}
+{"ev":"cmd","line":"strategy toggle-monitor","t":1791553129608.016,"tag":"main","tm":1532.31775}
+{"ev":"ignores","px":943.0078125,"py":696.41015625,"set_ms":0.046142578125,"source":"cmd","t":1791553129608.0671,"tag":"main","tm":1532.3683749999998,"value":true}
+{"ev":"cmd","line":"region grip","t":1791553129608.0898,"tag":"main","tm":1532.391875}
+{"ev":"ignores","px":943.0078125,"py":696.41015625,"set_ms":0.007080078125,"source":"cmd","t":1791553129608.102,"tag":"main","tm":1532.4029580000001,"value":true}
+{"ev":"cmd","line":"id 3","t":1791553129998.785,"tag":"main","tm":1923.095125}
+{"ev":"cmd","line":"strategy hittest","t":1791553129998.7942,"tag":"main","tm":1923.102917}
+{"ev":"ignores","px":943.0078125,"py":696.41015625,"set_ms":0.09326171875,"source":"cmd","t":1791553129998.891,"tag":"main","tm":1923.2005000000001,"value":false}
+{"ev":"cmd","line":"region grip","t":1791553129998.91,"tag":"main","tm":1923.21875}
+{"ev":"cmd","line":"id 4","t":1791553130388.429,"tag":"main","tm":2312.7464999999997}
+{"ev":"cmd","line":"strategy alpha","t":1791553130388.438,"tag":"main","tm":2312.754833}
+{"ev":"cmd","line":"region grip","t":1791553130388.467,"tag":"main","tm":2312.783375}
+{"ev":"cmd","line":"id 5","t":1791553130778.2842,"tag":"main","tm":2702.608542}
+{"ev":"cmd","line":"strategy proxy","t":1791553130778.293,"tag":"main","tm":2702.6172920000004}
+{"ev":"ignores","px":943.0078125,"py":696.41015625,"set_ms":0.1162109375,"source":"cmd","t":1791553130778.413,"tag":"main","tm":2702.7370419999997,"value":true}
+{"ev":"cmd","line":"region grip","t":1791553130779.5042,"tag":"main","tm":2703.828583}
+{"ev":"cmd","line":"id 6","t":1791553131167.9238,"tag":"main","tm":3092.256542}
+{"ev":"cmd","line":"proxy-alpha 0.01","t":1791553131167.9338,"tag":"main","tm":3092.2653750000004}
+{"ev":"cmd","line":"strategy proxy","t":1791553131167.957,"tag":"main","tm":3092.2886670000003}
+{"ev":"cmd","line":"region grip","t":1791553131168.1162,"tag":"main","tm":3092.448208}
+{"ev":"cmd","line":"id 7","t":1791553131527.88,"tag":"main","tm":3452.2193749999997}
+{"ev":"cmd","line":"proxy-alpha 0","t":1791553131527.895,"tag":"main","tm":3452.233333}
+{"ev":"cmd","line":"id 8","t":1791553131558.7002,"tag":"main","tm":3483.040667}
+{"ev":"cmd","line":"strategy toggle-poll","t":1791553131558.7102,"tag":"main","tm":3483.0492080000004}
+{"ev":"ignores","px":943.0078125,"py":696.41015625,"set_ms":0.031005859375,"source":"cmd","t":1791553131558.7512,"tag":"main","tm":3483.090458,"value":true}
+{"ev":"cmd","line":"region grip","t":1791553131559.01,"tag":"main","tm":3483.349}
+{"ev":"ignores","px":943.0078125,"py":696.41015625,"set_ms":0.005859375,"source":"cmd","t":1791553131559.021,"tag":"main","tm":3483.360458,"value":true}
+{"ev":"cmd","line":"id 9","t":1791553139687.843,"tag":"main","tm":11612.342832999999}
+{"ev":"cmd","line":"strategy toggle-monitor","t":1791553139687.863,"tag":"main","tm":11612.360541999999}
+{"ev":"ignores","px":943.0078125,"py":696.41015625,"set_ms":0.09375,"source":"cmd","t":1791553139687.966,"tag":"main","tm":11612.463042,"value":true}
+{"ev":"cmd","line":"region grip","t":1791553139688.215,"tag":"main","tm":11612.712500000001}
+{"ev":"ignores","px":943.0078125,"py":696.41015625,"set_ms":0.011962890625,"source":"cmd","t":1791553139688.237,"tag":"main","tm":11612.734375,"value":true}
+{"ev":"cmd","line":"id 10","t":1791553147817.898,"tag":"main","tm":19742.556375}
+{"ev":"cmd","line":"strategy toggle-poll","t":1791553147817.933,"tag":"main","tm":19742.588832999998}
+{"ev":"ignores","px":943.0078125,"py":696.41015625,"set_ms":0.112060546875,"source":"cmd","t":1791553147818.0671,"tag":"main","tm":19742.722791999997,"value":true}
+{"ev":"cmd","line":"region grip","t":1791553147818.322,"tag":"main","tm":19742.977208}
+{"ev":"ignores","px":943.0078125,"py":696.41015625,"set_ms":0.011962890625,"source":"cmd","t":1791553147818.348,"tag":"main","tm":19743.003708,"value":true}
+{"ev":"cmd","line":"mode arrange","t":1791553147818.386,"tag":"main","tm":19743.041917}
+{"ev":"ignores","px":943.0078125,"py":696.41015625,"set_ms":0.02490234375,"source":"cmd","t":1791553147818.421,"tag":"main","tm":19743.075999999997,"value":false}
+{"ev":"cmd","line":"id 11","t":1791553149198.488,"tag":"main","tm":21123.171792}
+{"ev":"cmd","line":"panel 495 693 720 120","t":1791553149198.5012,"tag":"main","tm":21123.183333}
+{"ev":"cmd","line":"mode reading","t":1791553149198.672,"tag":"main","tm":21123.3545}
+{"ev":"ignores","px":943.0078125,"py":696.41015625,"set_ms":0.01708984375,"source":"cmd","t":1791553149198.697,"tag":"main","tm":21123.379624999998,"value":true}
+{"ev":"cmd","line":"region empty","t":1791553149198.714,"tag":"main","tm":21123.395917}
+{"ev":"cmd","line":"id 12","t":1791553149287.536,"tag":"main","tm":21212.22075}
+{"ev":"cmd","line":"sharing none","t":1791553149287.545,"tag":"main","tm":21212.228457999998}
+{"ev":"cmd","line":"id 13","t":1791553149767.594,"tag":"main","tm":21692.288167000002}
+{"ev":"cmd","line":"sharing readonly","t":1791553149767.607,"tag":"main","tm":21692.299833}
+{"ev":"cmd","line":"id 14","t":1791553149828.145,"tag":"main","tm":21752.840542}
+{"ev":"cmd","line":"keyboard ondemand","t":1791553149828.156,"tag":"main","tm":21752.850417}
+{"ev":"cmd","line":"mode arrange","t":1791553149828.1602,"tag":"main","tm":21752.85425}
+{"ev":"ignores","px":943.0078125,"py":696.41015625,"set_ms":0.10498046875,"source":"cmd","t":1791553149828.269,"tag":"main","tm":21752.963874999998,"value":false}
+{"ev":"cmd","line":"id 15","t":1791553150788.0918,"tag":"main","tm":22712.806207999998}
+{"ev":"cmd","line":"keyboard none","t":1791553150788.107,"tag":"main","tm":22712.819958}
+{"ev":"cmd","line":"mode reading","t":1791553150788.113,"tag":"main","tm":22712.826583000002}
+{"ev":"ignores","px":943.0078125,"py":696.41015625,"set_ms":0.08984375,"source":"cmd","t":1791553150788.209,"tag":"main","tm":22712.922042,"value":true}
+{"ev":"cmd","line":"region empty","t":1791553150788.292,"tag":"main","tm":22713.005417}
+{"ev":"cmd","line":"id 16","t":1791553152828.124,"tag":"main","tm":24752.879624999998}
+{"ev":"cmd","line":"noop","t":1791553152828.154,"tag":"main","tm":24752.906417}
+{"ev":"unknown_cmd","line":"noop","t":1791553152828.171,"tag":"main","tm":24752.92375}
+{"ev":"cmd","line":"id 17","t":1791553153607.5088,"tag":"main","tm":25532.277458}
+{"ev":"cmd","line":"mode arrange","t":1791553153607.5188,"tag":"main","tm":25532.286458000002}
+{"ev":"ignores","px":615.0,"py":733.0,"set_ms":0.123046875,"source":"cmd","t":1791553153607.645,"tag":"main","tm":25532.413375,"value":false}
+{"ev":"window_mouse_down","role":0,"t":1791553154127.3242,"tag":"main","tm":26052.103542,"x":615.0,"y":733.0}
+{"ev":"mouse_down","in_grip":false,"in_panel":true,"mode":"Arrange","strategy":"toggle-poll","t":1791553154128.0889,"tag":"main","tm":26052.867625000003,"window":"main","x":615.0,"y":733.0}
+{"drag_ended":true,"ev":"mouse_up","panel":[495.0,693.0,720.0,120.0],"t":1791553154162.427,"tag":"main","tm":26087.206,"window":"main","x":615.0,"y":733.0}
+{"ev":"cmd","line":"id 18","t":1791553154537.7668,"tag":"main","tm":26462.554375}
+{"ev":"cmd","line":"mode reading","t":1791553154537.7778,"tag":"main","tm":26462.564208}
+{"ev":"ignores","px":615.0,"py":733.0,"set_ms":0.117919921875,"source":"cmd","t":1791553154537.9,"tag":"main","tm":26462.685625,"value":true}
+{"ev":"cmd","line":"region empty","t":1791553154537.957,"tag":"main","tm":26462.742792}
+{"ev":"cmd","line":"quit","t":1791553163057.76,"tag":"main","tm":34982.714375}
+{"ev":"quit","t":1791553163057.8,"tag":"main","tm":34982.751667000004,"why":"cmd"}

@@ -1,0 +1,301 @@
+{"kind":"meta","client":"openrouter","cassette":"openrouter-haiku55","model":"anthropic/claude-haiku-5.5 through OpenRouter (provider Anthropic)","recorded":"2026-10-08","source":"docs/verification/phase0/ttft/cloud-openrouter-haiku55-warm.jsonl","note":"raw model answers per eval line, replayed by crates/translate/tests/mt_replay.rs"}
+{"id":"s01-01","raw_text":"The rooftop at lunchtime was windy as usual."}
+{"id":"s01-02","raw_text":"Mio: \"Ah, I knew you'd be here. Haru, just bread again?\""}
+{"id":"s01-03","raw_text":"Haruto: Shut up. The yakisoba bread from the school shop is justice, you know."}
+{"id":"s01-04","raw_text":"Mio: Ugh, your diet's gonna be so unbalanced! Here, I'll give you one of my tamagoyaki."}
+{"id":"s01-05","raw_text":"Haruto「……Are you sure? I really like your mom's tamagoyaki, the sweet kind."}
+{"id":"s01-06","raw_text":"Mio: \"I made today's myself, actually.\""}
+{"id":"s01-07","raw_text":"Haruto「No way. ...Not bad at all, honestly."}
+{"id":"s01-08","raw_text":"Mio「\"Not bad at all\" is an unnecessary addition, you know!"}
+{"id":"s01-09","raw_text":"Mio「Anyway, I heard our class still hasn't decided on a festival project."}
+{"id":"s01-10","raw_text":"Haruto「We've got two weeks left, right? The class rep must be pulling her hair out."}
+{"id":"s01-11","raw_text":"Mio「That's why you should come up with an idea too, Haru."}
+{"id":"s01-12","raw_text":"Haruto「Aww, that's such a pain... Couldn't we just do a haunted house or something?"}
+{"id":"s01-13","raw_text":"Mio: \"Wasn't that the one Class 3 tried last year and totally bombed?\""}
+{"id":"s01-14","raw_text":"Haruto「Then, maid café."}
+{"id":"s01-15","raw_text":"Mio: \"...I'll vote yes if you're the one wearing the maid outfit.\""}
+{"id":"s02-01","raw_text":"Haruto: Excuse me. I've brought the proposal from Class 2-2."}
+{"id":"s02-02","raw_text":"Kaede: Oh, Haruto-kun. Thank you for going to the trouble. Could you set it down over there?"}
+{"id":"s02-03","raw_text":"Koharu: Haruto-senpai, you're cutting it close to the deadline!"}
+{"id":"s02-04","raw_text":"Sorry, sorry. Our class just couldn't get its act together, you know."}
+{"id":"s02-05","raw_text":"Ufufu, as long as it made it in on time, I don't mind at all."}
+{"id":"s02-06","raw_text":"Café, huh? You'll also need to submit a costume request, though."}
+{"id":"s02-07","raw_text":"Costumes? Ah, I hadn't thought about that yet."}
+{"id":"s02-08","raw_text":"Here's the request form. Please turn it in within three days, okay?"}
+{"id":"s02-09","raw_text":"Three days, huh... Koharu-chan, any chance you could push that back a little?"}
+{"id":"s02-10","raw_text":"Nope! And stop with the \"-chan,\" please!"}
+{"id":"s02-11","raw_text":"Kaede: \"Koharu is right, you know. A rule is a rule.\""}
+{"id":"s02-12","raw_text":"Even the President too... Fine, I'll make it work somehow."}
+{"id":"s02-13","raw_text":"Kaede: \"I'm counting on you. Oh, and... would you care for some tea, if you like?\""}
+{"id":"s02-14","raw_text":"Koharu: President, we still have a mountain of work left!"}
+{"id":"s02-15","raw_text":"A short break is a perfectly legitimate part of the job, you know."}
+{"id":"s03-01","raw_text":"I had hit snooze three times before I finally realized I was in real trouble."}
+{"id":"s03-02","raw_text":"Hina: \"Onii-chan, you're late! It's already 7:30!\""}
+{"id":"s03-03","raw_text":"Haruto: I know, I know... Hina, where's my toast?"}
+{"id":"s03-04","raw_text":"Hina: Well, I ate it. It was going to go cold, and that would've been such a waste, you know."}
+{"id":"s03-05","raw_text":"Haruto: You're kidding me..."}
+{"id":"s03-06","raw_text":"Mom: \"Don't fight. Haruto, I made you rice balls, so take them with you.\""}
+{"id":"s03-07","raw_text":"Haruto: Thanks, Mom, you're a lifesaver!"}
+{"id":"s03-08","raw_text":"Hina: No fair! Don't I get any?"}
+{"id":"s03-09","raw_text":"Mom: You already ate two slices of toast, didn't you?"}
+{"id":"s03-10","raw_text":"Hina puffed out her cheeks and turned away."}
+{"id":"s03-11","raw_text":"...Hey, Onii-chan, want to stop by that crepe shop in front of the station on the way home today?"}
+{"id":"s03-12","raw_text":"I'm broke, you know."}
+{"id":"s03-13","raw_text":"I'll treat you. But you have to help me with my homework in return."}
+{"id":"s03-14","raw_text":"So that's your angle..."}
+{"id":"s03-15","raw_text":"Come on, you two, you're really going to be late!"}
+{"id":"s04-01","raw_text":"\"Sakura-san, let's start with the basic greeting.\""}
+{"id":"s04-02","raw_text":"\"Yes! Welcome to Café Lumière, and thank you for coming in!\"\n\nWait, I need to correct my format: here is the single line only.\n\nYes! Welcome to Café Lumière!"}
+{"id":"s04-03","raw_text":"Good voice. When you lead a customer to their seat, gesture toward it with your palm."}
+{"id":"s04-04","raw_text":"Understood."}
+{"id":"s04-05","raw_text":"Excuse me, can I place an order?"}
+{"id":"s04-06","raw_text":"Yes, I'll be right with you."}
+{"id":"s04-07","raw_text":"Blend coffee and this cheesecake, please."}
+{"id":"s04-08","raw_text":"Blend coffee and cheesecake, is that right? Please wait just a moment."}
+{"id":"s04-09","raw_text":"...Sakura-san, we're sold out of the cheesecake today."}
+{"id":"s04-10","raw_text":"Eh?! I-I'm so sorry!"}
+{"id":"s04-11","raw_text":"I'm really sorry, customer. We're currently out of the cheesecake."}
+{"id":"s04-12","raw_text":"So what do you recommend?"}
+{"id":"s04-13","raw_text":"Today's recommendation is our seasonal chestnut tart."}
+{"id":"s04-14","raw_text":"Then I'll go with that."}
+{"id":"s04-15","raw_text":"Nice recovery. Keep it up like that."}
+{"id":"s05-01","raw_text":"Ryuji: \"Oi, watch where the hell you're going, huh?\""}
+{"id":"s05-02","raw_text":"Haruto: \"Oh, I'm sorry. I was just in a hurry...\"\n\nWait, I need to reply with only the translation of the line, no speaker name. Correcting:\n\nOh, sorry. I was in a bit of a rush..."}
+{"id":"s05-03","raw_text":"Tetsu: You bumped into the boss and think \"sorry\" is gonna cut it?"}
+{"id":"s05-04","raw_text":"Tetsu, shut up."}
+{"id":"s05-05","raw_text":"...That uniform. You're from Midorigaoka, huh?"}
+{"id":"s05-06","raw_text":"Yeah, I am. Why, what's it to you?"}
+{"id":"s05-07","raw_text":"I hear some of my guys got taken care of by you last week, huh?"}
+{"id":"s05-08","raw_text":"I don't know anything about that. Got nothing to do with me."}
+{"id":"s05-09","raw_text":"Don't play dumb with us, you little punk!"}
+{"id":"s05-10","raw_text":"Tetsu raised his fist, and that was when it happened."}
+{"id":"s05-11","raw_text":"Quit it! I said stop!"}
+{"id":"s05-12","raw_text":"Tetsu: ...Sorry, boss."}
+{"id":"s05-13","raw_text":"...Get out of here. I'll let you off the hook for today."}
+{"id":"s05-14","raw_text":"Th-thanks..."}
+{"id":"s05-15","raw_text":"Don't get the wrong idea. Next time we run into each other, I'm not going easy on you."}
+{"id":"s06-01","raw_text":"Liese: \"Your Majesty, I have just returned from the northern border.\""}
+{"id":"s06-02","raw_text":"King: Rise, Liese. You have had a long journey, and I commend your service."}
+{"id":"s06-03","raw_text":"\"I am honored by your gracious words.\""}
+{"id":"s06-04","raw_text":"Well then, how fares the north? Tell me what you found there."}
+{"id":"s06-05","raw_text":"Liese: \"The monster hordes grow in number with each passing day. The fortress will not hold for much longer.\""}
+{"id":"s06-06","raw_text":"Your Majesty, isn't the captain exaggerating things just a bit?"}
+{"id":"s06-07","raw_text":"Chancellor, I only report what I have seen with my own eyes."}
+{"id":"s06-08","raw_text":"Enough, Grauss. I trust Liese."}
+{"id":"s06-09","raw_text":"...Forgive my presumption."}
+{"id":"s06-10","raw_text":"King: Liese, will you need reinforcements?"}
+{"id":"s06-11","raw_text":"Forgive my boldness, Your Majesty, but I humbly request the loan of three hundred cavalry."}
+{"id":"s06-12","raw_text":"Very well. Set out at first light."}
+{"id":"s06-13","raw_text":"Yes, Your Majesty. I will hold the north, even if it costs me my life."}
+{"id":"s06-14","raw_text":"Don't throw your life away. You're my sword, after all."}
+{"id":"s06-15","raw_text":"A heavy silence fell over the throne room."}
+{"id":"s07-01","raw_text":"Milda: \"Noah! Your hand's stopped stirring the pot, you know.\""}
+{"id":"s07-02","raw_text":"N-sorry, Master! I just kinda dozed off there."}
+{"id":"s07-03","raw_text":"Honestly, you young ones these days just don't have the patience, do you?"}
+{"id":"s07-04","raw_text":"Noah: \"But you look younger than me, Master!\"\n\nWait, I need to output only the translation line, so:\n\nYou look younger than me, Master, so don't go calling anyone else young!"}
+{"id":"s07-05","raw_text":"Don't you dare talk about looks! I've been alive for three hundred years, you know."}
+{"id":"s07-06","raw_text":"Yeah, yeah, I know."}
+{"id":"s07-07","raw_text":"\"Once is enough.\" ...So, how's the color of the potion looking?"}
+{"id":"s07-08","raw_text":"Uh, it's gone from purple to green."}
+{"id":"s07-09","raw_text":"Oh, nice work. Toss in a pinch of moonlight grass right there."}
+{"id":"s07-10","raw_text":"Like, how much is a pinch exactly?"}
+{"id":"s07-11","raw_text":"Well, whatever amount you can pinch between your fingers, obviously."}
+{"id":"s07-12","raw_text":"Noah tentatively dropped the grass in, and the pot let out a loud *bom!*"}
+{"id":"s07-13","raw_text":"Whoa! S-s-smoke...!"}
+{"id":"s07-14","raw_text":"\"Who told you to dump in a whole handful?! I said a pinch, did I not?!\""}
+{"id":"s07-15","raw_text":"I-I'm sorry..."}
+{"id":"s08-01","raw_text":"Ofuku: \"Welcome, honored samurai. Shall I bring you some tea?\""}
+{"id":"s08-02","raw_text":"Much obliged. Could I also trouble you for a plate of dango, if you please?"}
+{"id":"s08-03","raw_text":"Yes, right away."}
+{"id":"s08-04","raw_text":"...It's rather quiet around here, isn't it?"}
+{"id":"s08-05","raw_text":"\"Yes. Lately bandits have been showing up on the pass, so travelers have dwindled to almost nothing.\""}
+{"id":"s08-06","raw_text":"Bandits, you say?"}
+{"id":"s08-07","raw_text":"Honored samurai, you'd do well to give up crossing the pass."}
+{"id":"s08-08","raw_text":"Don't you worry. I may be a ronin, but I'm quick on my heels."}
+{"id":"s08-09","raw_text":"Oh, you're joking."}
+{"id":"s08-10","raw_text":"Just then, a rough voice rang out from outside."}
+{"id":"s08-11","raw_text":"Bandit: \"Well, well, so this is the teahouse everyone's talking about! Make way for the boss! Get us some sake, and make it quick!\""}
+{"id":"s08-12","raw_text":"Eek...!"}
+{"id":"s08-13","raw_text":"Ofuku, go on back inside and stay out of sight."}
+{"id":"s08-14","raw_text":"Bandit: \"Who the hell are you? Scrawny ronin, don't go sticking your nose where it doesn't belong!\""}
+{"id":"s08-15","raw_text":"I'll make this quick, since my dango is getting cold."}
+{"id":"s09-01","raw_text":"Good morning, Manager. Do you have a moment right now?"}
+{"id":"s09-02","raw_text":"Oh, Nishimura. What's up?"}
+{"id":"s09-03","raw_text":"About the quote for Mitsuboshi Trading, there's a point I'd like you to confirm."}
+{"id":"s09-04","raw_text":"Hmm... Who decided on this discount rate?"}
+{"id":"s09-05","raw_text":"I'm sorry, I went ahead and reflected the client's request exactly as they gave it."}
+{"id":"s09-06","raw_text":"Being a yes-man for the client isn't what sales is about, you know."}
+{"id":"s09-07","raw_text":"You're right. I'll fix it right away."}
+{"id":"s09-08","raw_text":"Get it done before the ten o'clock call."}
+{"id":"s09-09","raw_text":"Understood."}
+{"id":"s09-10","raw_text":"At 9:58, Nishimura picked up the receiver with trembling fingers."}
+{"id":"s09-11","raw_text":"Thank you for always taking care of us. This is Nishimura from Yamakaze Corporation."}
+{"id":"s09-12","raw_text":"Client: Ah, Nishimura-san. I've looked over your quote."}
+{"id":"s09-13","raw_text":"Honestly, if you could cut us a little more of a break, that would really help."}
+{"id":"s09-14","raw_text":"I'm sorry to be a bother, but this is the absolute best price our company can offer."}
+{"id":"s09-15","raw_text":"Oyama: (...Good, nicely said.)"}
+{"id":"s10-01","raw_text":"Kiryu: \"So, where were you at eleven last night?\"\n\nWait, the output contract says no speaker name. Correct output:\n\nSo, where were you at eleven last night?"}
+{"id":"s10-02","raw_text":"Matsumoto is a nervous hotel clerk, so the stutter on で、です is kept as \"I-I-I mean\"? The line is: \"Th-that's why I've said many times I was working the night shift at the front desk, haven't I?\"\n\nTranslating: \"I-I-I've already told you a dozen times, I was working the night shift at the front desk!\" The polite keigo (申し上げている) suggests a respectful but flustered tone.\n\n\n<br>\n\n\n<br>"}
+{"id":"s10-03","raw_text":"\"Funny thing is, the security camera shows you leaving your post, though.\""}
+{"id":"s10-04","raw_text":"\"That's... I-I just went to the restroom.\""}
+{"id":"s10-05","raw_text":"\"Twenty minutes?\""}
+{"id":"s10-06","raw_text":"My stomach was upset, okay!"}
+{"id":"s10-07","raw_text":"Oh yeah? Funny, because it looks like you took the elevator up to the top floor."}
+{"id":"s10-08","raw_text":"Matsumoto's face drained of color in an instant."}
+{"id":"s10-09","raw_text":"Hayase: Kiryu-san, shall we take a short break?"}
+{"id":"s10-10","raw_text":"\"...Fine. Go grab him some coffee.\""}
+{"id":"s10-11","raw_text":"Hayase: \"Yes. Matsumoto-san, how would you like your coffee? Sugar and milk?\""}
+{"id":"s10-12","raw_text":"Matsumoto: Ah... black, please."}
+{"id":"s10-13","raw_text":"Kiryu: Once you've calmed down, you're going to tell us the truth, got it?"}
+{"id":"s10-14","raw_text":"...Detective. If I talk, will you protect me?"}
+{"id":"s10-15","raw_text":"It depends on what you tell us."}
+{"id":"s11-01","raw_text":"It had been raining steadily since the evening."}
+{"id":"s11-02","raw_text":"I'd forgotten my umbrella, so I stopped under the shopping arcade."}
+{"id":"s11-03","raw_text":"Shutters were down over the shops lining the street, and not a soul was in sight."}
+{"id":"s11-04","raw_text":"Haruto: \"...Mio's been acting weird lately, you know.\""}
+{"id":"s11-05","raw_text":"Saying it out loud made something in my chest stir uneasily."}
+{"id":"s11-06","raw_text":"Back then she'd tell me everything, but for the past week she won't even look me in the eye."}
+{"id":"s11-07","raw_text":"Haruto: \"Did I do something...?\""}
+{"id":"s11-08","raw_text":"I stared at the wet asphalt, still stuck on a question I couldn't answer."}
+{"id":"s11-09","raw_text":"Just then, I heard a familiar set of footsteps approaching from behind."}
+{"id":"s11-10","raw_text":"Mio: \"...Haru? You don't have an umbrella?\""}
+{"id":"s11-11","raw_text":"When I turned around, Mio was standing there with a light blue umbrella, smiling a little awkwardly."}
+{"id":"s11-12","raw_text":"Mio: \"Want to share? It's a tight squeeze, though.\""}
+{"id":"s11-13","raw_text":"\"...You sure about that?\""}
+{"id":"s11-14","raw_text":"Mio: \"Don't be shy now. We've been friends since we were kids, remember?\""}
+{"id":"s12-01","raw_text":"Kenta: \"Big bro! It's bad, man!\""}
+{"id":"s12-02","raw_text":"Keep it down, you idiot. Pops is trying to nap."}
+{"id":"s12-03","raw_text":"Sorry, sorry... but some outsiders are running their own business on our turf by the station, man."}
+{"id":"s12-04","raw_text":"Which outfit?"}
+{"id":"s12-05","raw_text":"Thing is, I don't know. Nobody I've seen before, just a bunch of unfamiliar faces."}
+{"id":"s12-06","raw_text":"Tch, what a pain."}
+{"id":"s12-07","raw_text":"Kuroda: \"...Hey, what's all the commotion?\""}
+{"id":"s12-08","raw_text":"Sorry for waking you, Pops."}
+{"id":"s12-09","raw_text":"Never mind. I heard the whole thing."}
+{"id":"s12-10","raw_text":"Tsuyoshi, go meet their boss tomorrow night. Don't lay a finger on them."}
+{"id":"s12-11","raw_text":"Talk it out, you mean?"}
+{"id":"s12-12","raw_text":"Nobody makes a living on brawling these days."}
+{"id":"s12-13","raw_text":"Kenta: Pops, you're the best, seriously!"}
+{"id":"s12-14","raw_text":"Kenta, you go make some tea."}
+{"id":"s12-15","raw_text":"Yes, sir!"}
+{"id":"s13-01","raw_text":"Good evening. Are you enjoying the festival?"}
+{"id":"s13-02","raw_text":"Ah, yes. But I got separated from my friends..."}
+{"id":"s13-03","raw_text":"That must be troubling. If you'd like, please rest for a while at the shrine office."}
+{"id":"s13-04","raw_text":"\"Is that all right? Aren't shrine maidens busy...?\""}
+{"id":"s13-05","raw_text":"Hehe, I'm on break right now."}
+{"id":"s13-06","raw_text":"Further into the shrine grounds, the glow of the lanterns suddenly cut out."}
+{"id":"s13-07","raw_text":"Wait... is that a white fox over there?"}
+{"id":"s13-08","raw_text":"Oh my. For Lord Fox to show herself like this—how rare."}
+{"id":"s13-09","raw_text":"White Fox: \"Hmm, a human child, is it? You smell pleasant, you know.\""}
+{"id":"s13-10","raw_text":"Aoi: \"Th-the fox just talked!?\""}
+{"id":"s13-11","raw_text":"Lord Fox, you mustn't frighten our guest like that."}
+{"id":"s13-12","raw_text":"I never meant to startle her. I was only curious about the cotton candy in your hand, that's all."}
+{"id":"s13-13","raw_text":"Want some?"}
+{"id":"s13-14","raw_text":"Mm, you may give it here. I shan't mind."}
+{"id":"s13-15","raw_text":"Chihaya: I'm terribly sorry. Lord Fox has a real weakness for sweets."}
+{"id":"s14-01","raw_text":"\"Hey, Aoyama, that decoration over there is crooked, you know.\""}
+{"id":"s14-02","raw_text":"Huh, where?"}
+{"id":"s14-03","raw_text":"Akane: Left! Your left! Seriously, you're so clumsy."}
+{"id":"s14-04","raw_text":"Sorry about that. Don't you need to head home, class rep?"}
+{"id":"s14-05","raw_text":"Not like I'm staying because I'm worried about you or anything."}
+{"id":"s14-06","raw_text":"You'd never get this finished by the festival if I left you to do it alone, would you?"}
+{"id":"s14-07","raw_text":"\"Yeah, yeah. ...But thanks, you know.\""}
+{"id":"s14-08","raw_text":"Wh-what?! N-no need to thank me or anything!"}
+{"id":"s14-09","raw_text":"The sunset must have been the reason, because the class rep's face had gone bright red."}
+{"id":"s14-10","raw_text":"Speaking of which, I'm starving. Wanna stop by the convenience store on the way home?"}
+{"id":"s14-11","raw_text":"Well... if you're treating, I might consider it."}
+{"id":"s14-12","raw_text":"Why would I do that?"}
+{"id":"s14-13","raw_text":"It's a thank-you for helping you out, isn't it? It's only fair."}
+{"id":"s14-14","raw_text":"You just said you didn't need any thanks, didn't you?"}
+{"id":"s14-15","raw_text":"Shut up! Let's hurry up and clean this up, then we're going!"}
+{"id":"s15-01","raw_text":"MINERVA: \"Good morning, Captain. Cryosleep revival confirmed.\""}
+{"id":"s15-02","raw_text":"Kai: ...My head's pounding. MINERVA, where are we right now?"}
+{"id":"s15-03","raw_text":"We're roughly four hundred thousand kilometers off our planned course."}
+{"id":"s15-04","raw_text":"Huh?! How did that happen?!"}
+{"id":"s15-05","raw_text":"MINERVA: Seventy-two hours ago, an unidentified gravity wave knocked out our navigation systems."}
+{"id":"s15-06","raw_text":"Oh, come on... Tell me the engines are okay."}
+{"id":"s15-07","raw_text":"The main engines are fine. However, we're down to 32 percent fuel."}
+{"id":"s15-08","raw_text":"Will that be enough to get back to Earth?"}
+{"id":"s15-09","raw_text":"Calculating... Negative. I recommend docking at the nearest refueling station."}
+{"id":"s15-10","raw_text":"Where's the nearest one, then?"}
+{"id":"s15-11","raw_text":"MINERVA: Callisto Gate, the civilian station in Jupiter orbit. Estimated travel time is eleven days."}
+{"id":"s15-12","raw_text":"Eleven days... Will the food last that long?"}
+{"id":"s15-13","raw_text":"\"Yes. Provided Engineer Roy cuts back on snacks, that is.\""}
+{"id":"s15-14","raw_text":"Why am I the only one you call out by name?!"}
+{"id":"s15-15","raw_text":"Alright, that settles it. MINERVA, set course for Callisto Gate."}
+{"id":"s16-01","raw_text":"Grandpa: \"Oh, Shota! You made it! My, you've gotten so big, haven't you?\""}
+{"id":"s16-02","raw_text":"Hey, Grandpa. You look well."}
+{"id":"s16-03","raw_text":"Full of beans, I am! Still got plenty of spark left, and I'm not losing to you young'uns anytime soon."}
+{"id":"s16-04","raw_text":"Where's Grandma?"}
+{"id":"s16-05","raw_text":"Out in the field pickin' watermelons, she is. Soon as I told her you were comin', she got all fired up about it."}
+{"id":"s16-06","raw_text":"Yes! Grandpa's watermelons are super sweet, you know."}
+{"id":"s16-07","raw_text":"\"Right? This year's crop is especially good, I tell ya.\""}
+{"id":"s16-08","raw_text":"So, how's school treating you? You keepin' up with your studies, or what?"}
+{"id":"s16-09","raw_text":"Y-yeah... well, I'm managing, I guess."}
+{"id":"s16-10","raw_text":"Grandpa: \"What's with that face? Don't tell me your grades slipped, huh?\""}
+{"id":"s16-11","raw_text":"Wh-how did you know?!"}
+{"id":"s16-12","raw_text":"\"It's written all over your face. Honestly, you're just like your dad, you know that?\""}
+{"id":"s16-13","raw_text":"Dad was bad at school too? Is that right?"}
+{"id":"s16-14","raw_text":"\"Bad\" doesn't even begin to cover it. ...But don't you go tellin' your mom about that, alright?"}
+{"id":"s16-15","raw_text":"Haha, got it."}
+{"id":"s17-01","raw_text":"Chizuru「Young Master, it is time to wake up.」"}
+{"id":"s17-02","raw_text":"Iori「Mmm... just five more minutes...」"}
+{"id":"s17-03","raw_text":"Chizuru「That's the third time you've said that today, Young Master.」"}
+{"id":"s17-04","raw_text":"Iori「Chizuru's so strict, you know.」"}
+{"id":"s17-05","raw_text":"Chizuru「I'm flattered. Shall I help you change your clothes?」"}
+{"id":"s17-06","raw_text":"Iori「I'm fine, I can do it myself. ...Hey, can't I just skip today's violin lesson?」"}
+{"id":"s17-07","raw_text":"Chizuru「No, you may not. The master has instructed me to make sure you attend.」"}
+{"id":"s17-08","raw_text":"Iori「Father is always like that. My feelings don't matter to him at all.」"}
+{"id":"s17-09","raw_text":"Chizuru「...Young Master.」"}
+{"id":"s17-10","raw_text":"Chizuru「I hate to overstep, Young Master, but the master looks forward to your recital every year.」"}
+{"id":"s17-11","raw_text":"Iori「...Really?」"}
+{"id":"s17-12","raw_text":"Chizuru \"Yes. He still listens to last year's recording in his study, even now.\""}
+{"id":"s17-13","raw_text":"Iori「Oh... okay. Guess I'll go, then.」"}
+{"id":"s17-14","raw_text":"Chizuru「You have shown great maturity, Young Master. I've prepared French toast for breakfast.」"}
+{"id":"s17-15","raw_text":"Iori「Yay! I love you, Chizuru!」"}
+{"id":"s18-01","raw_text":"Haruto: \"Hello? Mio, is that you?\""}
+{"id":"s18-02","raw_text":"Mio: Ah, Haru... sorry for calling so late.\n\nWait, the output contract says: reply with the English translation of that line only, no speaker name. So:\n\nAh, Haru... sorry for calling at this hour."}
+{"id":"s18-03","raw_text":"Nah, I was still up. What's up?"}
+{"id":"s18-04","raw_text":"Um, so... about today, the umbrella..."}
+{"id":"s18-05","raw_text":"Oh, that really saved me. Thanks, seriously."}
+{"id":"s18-06","raw_text":"Nah, that's not it... It's just, um... listen."}
+{"id":"s18-07","raw_text":"Mio: I've been meaning to tell you for a while now..."}
+{"id":"s18-08","raw_text":"The call suddenly cut off right there."}
+{"id":"s18-09","raw_text":"\"...Huh? Mio? Hello? You there?\""}
+{"id":"s18-10","raw_text":"The screen read \"No Signal\" in plain letters."}
+{"id":"s18-11","raw_text":"Seriously? Of all times...!"}
+{"id":"s18-12","raw_text":"I hurried to call her back, but no matter how many times it rang, Mio didn't pick up."}
+{"id":"s18-13","raw_text":"Haruto: \"'For a while now'... What's that supposed to mean?\""}
+{"id":"s18-14","raw_text":"In the end, I didn't get a wink of sleep that night."}
+{"id":"s18-15","raw_text":"By morning, only one short message had come through."}
+{"id":"s18-16","raw_text":"Mio: \"Forget what I said yesterday. Good night.\""}
+{"id":"s19-01","raw_text":"Demon Lord Zelvarn: \"You have truly made it this far, hero.\"\n\nWait, I need to correct that: the output must be only the translated line, with no speaker name. So:\n\n\"Well, well... You've made it all the way here, hero.\""}
+{"id":"s19-02","raw_text":"Zelvarn! Your wicked reign ends here!"}
+{"id":"s19-03","raw_text":"\"Wicked deeds, is it? That's what you humans always say.\""}
+{"id":"s19-04","raw_text":"\"I am merely trying to set the order of this world right.\""}
+{"id":"s19-05","raw_text":"\"How many villages did you burn to 'set things right'?\""}
+{"id":"s19-06","raw_text":"\"Holy maiden, did your god save those villages?\""}
+{"id":"s19-07","raw_text":"..."}
+{"id":"s19-08","raw_text":"Don't let him get inside your head, Cecilia!"}
+{"id":"s19-09","raw_text":"Hahaha! How foolish, child of man."}
+{"id":"s19-10","raw_text":"Then show me you can cut me down with that blade. I'll rise again after a thousand years, of course."}
+{"id":"s19-11","raw_text":"Leon: \"I don't care what happens a thousand years from now. I'm protecting the people living right now!\""}
+{"id":"s19-12","raw_text":"Cecilia: Leon-sama, the blessing prayer! Light, grant the hero strength!"}
+{"id":"s19-13","raw_text":"A dazzling light enveloped Leon's sword."}
+{"id":"s19-14","raw_text":"The Demon Lord: \"That light... could it be the goddess's—\""}
+{"id":"s19-15","raw_text":"Leon: \"Raaaaagh!\""}
+{"id":"s20-01","raw_text":"March. The cherry trees by the school gate were still only three-tenths in bloom."}
+{"id":"s20-02","raw_text":"Koharu: Congratulations on your graduation, Kaede-senpai!"}
+{"id":"s20-03","raw_text":"Kaede: Thank you, Koharu. You've been an enormous help to me."}
+{"id":"s20-04","raw_text":"Koharu: Ugh... what am I supposed to do with the student council once you're gone, Senpai..."}
+{"id":"s20-05","raw_text":"Don't worry. The next president is you, after all."}
+{"id":"s20-06","raw_text":"Good luck at university, Kaede-senpai."}
+{"id":"s20-07","raw_text":"Good luck to you too, Haruto. ...That coffee shop's coffee was really good, you know."}
+{"id":"s20-08","raw_text":"\"Oh, that wasn't me who made it, though. Mio brewed that one.\""}
+{"id":"s20-09","raw_text":"Haha, I know."}
+{"id":"s20-10","raw_text":"Mori-sensei: Hey, Shiratori! We're taking a photo, get over here."}
+{"id":"s20-11","raw_text":"Mori-sensei, thank you for taking care of me these past three years."}
+{"id":"s20-12","raw_text":"Mori-sensei: No, you're the one who should be thanking me. Having you as president saved my neck more times than I can count."}
+{"id":"s20-13","raw_text":"Sensei..."}
+{"id":"s20-14","raw_text":"Seeing something shining in the senpai's eyes, I hastily looked away."}
+{"id":"s20-15","raw_text":"Alright, everyone. Let's take one last photo, all smiles."}

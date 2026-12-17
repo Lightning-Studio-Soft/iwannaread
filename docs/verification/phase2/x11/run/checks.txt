@@ -1,0 +1,6 @@
+PASS run: the app reports the x11 backend
+PASS run: a translation (Latin text) is drawn in the overlay
+PASS run: the overlay window is ARGB and on top
+PASS run: the mirror panel shows the picture (not flat)
+PASS run: the next line's translation replaces the first
+PASS run: no panic

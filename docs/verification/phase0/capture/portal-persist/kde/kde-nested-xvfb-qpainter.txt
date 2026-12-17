@@ -1,0 +1,32 @@
+# 2026-10-08T21:04:51-04:00: KWin from scripts/nested/session.sh (x11-windowed backend on Xvfb :141)
+# org.kde.KWin.supportInformation, compositing lines:
+  Compositing is active
+  Compositing Type: QPainter
+# client: types=WINDOW, persist_mode=2; the picker appears, then one click on the window card
+# client log:
+  [   0.001] registered host app id io.github.iwannaread.PortalWindow
+  [   0.014] CreateSession ok
+  [   0.015] SelectSources ok (persist_mode=2, restore_token=none)
+  [   0.015] Start sent
+  [   4.946] Start failed after 4931 ms: Portal request didn't succeed with no information
+# client stdout: {"portal_version":5,"used_restore_token":null,"start_ms":4931,"error":"Portal request didn't succeed with no information"}
+# xdg-desktop-portal-kde, screencast lines:
+  xdp-kde-screencast: CreateSession called with parameters:
+  xdp-kde-screencast:     handle:  "/org/freedesktop/portal/desktop/request/1_19/ashpd_VCxbXmSH4e"
+  xdp-kde-screencast:     session_handle:  "/org/freedesktop/portal/desktop/session/1_19/ashpd_tpA1WSqFqp"
+  xdp-kde-screencast:     app_id:  "io.github.iwannaread.PortalWindow"
+  xdp-kde-screencast:     options:  QMap()
+  xdp-kde-screencast: SelectSource called with parameters:
+  xdp-kde-screencast:     handle:  "/org/freedesktop/portal/desktop/request/1_19/ashpd_jwSkEiMLMy"
+  xdp-kde-screencast:     session_handle:  "/org/freedesktop/portal/desktop/session/1_19/ashpd_tpA1WSqFqp"
+  xdp-kde-screencast:     app_id:  "io.github.iwannaread.PortalWindow"
+  xdp-kde-screencast:     options:  QMap(("cursor_mode", QVariant(uint, 1))("multiple", QVariant(bool, false))("persist_mode", QVariant(uint, 2))("types", QVariant(uint, 2)))
+  xdp-kde-screencast: Start called with parameters:
+  xdp-kde-screencast:     handle:  "/org/freedesktop/portal/desktop/request/1_19/ashpd_WK82iAFtks"
+  xdp-kde-screencast:     session_handle:  "/org/freedesktop/portal/desktop/session/1_19/ashpd_tpA1WSqFqp"
+  xdp-kde-screencast:     app_id:  "io.github.iwannaread.PortalWindow"
+  xdp-kde-screencast:     parent_window:  ""
+  xdp-kde-screencast:     options:  QMap()
+  error creating screencast "Unsupported compositing type"
+  xdp-kde-wayland-integration: failed to start streaming ScreencastingStream(0x7fff30c7f6e0) "Unsupported compositing type"
+  xdp-kde-screencast: Invalid window! KWayland::Client::PlasmaWindow(0x7fffe80090f0)

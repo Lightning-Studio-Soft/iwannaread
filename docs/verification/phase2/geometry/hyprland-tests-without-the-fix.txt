@@ -1,0 +1,18 @@
+# 2026-12-02: hyprland.rs monitor_rect with the width/height swap removed (the old rectangle), then
+# nix develop -c cargo test -p iwr-capture --lib -- hyprland::tests
+test linux::geometry::hyprland::tests::a_fullscreen_window_on_a_rotated_monitor_fills_its_logical_rectangle ... FAILED
+test linux::geometry::hyprland::tests::a_monitor_turned_90_degrees_is_as_wide_as_its_mode_is_tall ... FAILED
+test linux::geometry::hyprland::tests::every_odd_transform_swaps_and_scale_divides ... FAILED
+thread 'linux::geometry::hyprland::tests::a_fullscreen_window_on_a_rotated_monitor_fills_its_logical_rectangle' (115270) panicked at crates/capture/src/linux/geometry/hyprland.rs:184:9:
+assertion `left == right` failed
+  left: Some(Rect { x: 0.0, y: 0.0, width: 1280.0, height: 800.0 })
+ right: Some(Rect { x: 0.0, y: 0.0, width: 800.0, height: 1280.0 })
+thread 'linux::geometry::hyprland::tests::a_monitor_turned_90_degrees_is_as_wide_as_its_mode_is_tall' (115271) panicked at crates/capture/src/linux/geometry/hyprland.rs:167:9:
+assertion `left == right` failed
+  left: Some(Rect { x: 0.0, y: 0.0, width: 1280.0, height: 800.0 })
+ right: Some(Rect { x: 0.0, y: 0.0, width: 800.0, height: 1280.0 })
+thread 'linux::geometry::hyprland::tests::every_odd_transform_swaps_and_scale_divides' (115272) panicked at crates/capture/src/linux/geometry/hyprland.rs:206:13:
+assertion `left == right` failed: transform 1
+  left: Some(Rect { x: 0.0, y: 0.0, width: 1920.0, height: 1080.0 })
+ right: Some(Rect { x: 0.0, y: 0.0, width: 1080.0, height: 1920.0 })
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 112 filtered out; finished in 0.00s

@@ -1,0 +1,18 @@
+== 2026-12-03T02:38:00Z HEAD 4c234ba4; loadavg 43.70 36.47 46.29 54/11919 2285604
+== build
+   Compiling iwannaread v0.1.0 (/home/user/dev/iwannaread-wt/packaging/crates/app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 8m 12s
+== fmt
+fmt rc=0
+== clippy
+    Checking iwr-pipeline-report v0.1.0 (/home/user/dev/iwannaread-wt/packaging/tools/pipeline-report)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 59s
+== deny
+          └── zbus v5.19.0 (*)
+advisories ok, bans ok, licenses ok, sources ok
+== windows
+    Checking iwr-pipeline-report v0.1.0 (/home/user/dev/iwannaread-wt/packaging/tools/pipeline-report)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4m 12s
+== shellcheck
+no shellcheck
+done

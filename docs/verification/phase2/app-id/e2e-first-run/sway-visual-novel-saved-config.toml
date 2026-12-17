@@ -1,0 +1,54 @@
+# iwannaread settings. The app rewrites this file; API keys live in the OS keyring.
+version = 2
+target_language = "en"
+mode = "subtitle-bar"
+text_size = 46.0
+background_opacity = 0.55
+background = "blurred"
+font = "Noto Sans CJK JP"
+show_original = "off"
+theme = "midnight"
+
+[hotkeys]
+hold-peek = "Alt+Shift+P"
+retranslate = "Alt+Shift+R"
+snapshot = "Alt+Shift+S"
+toggle-arrange = "Alt+Shift+A"
+toggle-overlay = "Alt+Shift+H"
+
+[engine]
+kind = "online"
+
+[console]
+enabled = false
+
+[phone]
+enabled = false
+port = 47615
+
+[advanced]
+source_language = "auto"
+preset = "visual-novel"
+settle_ms = 150
+settle_cap_ms = 1000
+read_on = "changes"
+dedup_threshold_alphabetic = 0.65
+dedup_threshold_cjk = 0.55
+ocr_threads = 4
+ocr_gpu = true
+furigana_filter = true
+translation_memory = true
+context_turns = 10
+summary_refresh_lines = 50
+translate_timeout_ms = 3000
+anthropic_model = "claude-haiku-5-5"
+openrouter_model = "anthropic/claude-haiku-5.5"
+outline = true
+crossfade_ms = 150
+reduce_motion = false
+shimmer_delay_ms = 400
+snap_distance = 10.0
+textractor = false
+textractor_port = 6677
+model_mirrors = []
+log_filter = "info"

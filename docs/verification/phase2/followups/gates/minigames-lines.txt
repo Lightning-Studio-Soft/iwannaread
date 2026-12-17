@@ -1,0 +1,4 @@
+subtitle: 30/30 lines read (CER of read lines 0.0033), 0 partial, 0 unmatched reads, translated once 30, speakers 21/21, blocks on text 0/0, panel on game 123/123
+area: 12/12 lines read (CER of read lines 0.0000), 0 partial, 0 unmatched reads, translated once 0, speakers 0/8, blocks on text 33/33, panel on game 0/0
+area: 40/40 lines read (CER of read lines 0.0000), 0 partial, 6 unmatched reads, translated once 0, speakers 0/0, blocks on text 134/134, panel on game 0/0
+subtitle: 28/30 lines read (CER of read lines 0.0053), 0 partial, 2 unmatched reads, translated once 28, speakers 21/21, blocks on text 0/0, panel on game 123/123

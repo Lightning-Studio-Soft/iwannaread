@@ -1,0 +1,12 @@
+vound = "blurred"
+font = "Nots CJK JP"
+show_original = "below"
+
+[hotkeys]
+togg-e-arrange = "Alt+Shift+A"
+
+[engine]
+kind = "local"
+model = "sul"
+settle_ms = 150
+reduce_motion = true

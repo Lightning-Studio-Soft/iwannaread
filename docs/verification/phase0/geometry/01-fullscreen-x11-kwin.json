@@ -1,0 +1,54 @@
+{
+  "tag": "01-fullscreen-x11-kwin",
+  "compositor": "kwin",
+  "source": "fullscreen-x11",
+  "note": "",
+  "geometry": {
+    "source": "fullscreen: window == output at 0,0",
+    "game_is_fullscreen": true,
+    "x11_geom": {
+      "source": "xwayland",
+      "window": "0x600000",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 800,
+      "root_w": 1280,
+      "root_h": 800,
+      "query_us": 342
+    }
+  },
+  "probe_rect": [
+    40,
+    340,
+    720,
+    120
+  ],
+  "check": {
+    "image": "/home/user/dev/iwannaread/.cache/s5-all/kwin/s5-fullscreen-x11/01-fullscreen-x11-kwin.png",
+    "rect": [
+      40,
+      340,
+      720,
+      120
+    ],
+    "ring_pixels": 3344,
+    "ring_magenta": 3344,
+    "yellow_pixels": 0,
+    "first_yellow": null,
+    "inside": [
+      26,
+      42,
+      108
+    ],
+    "inside_is_navy": true,
+    "outside": [
+      32,
+      88,
+      84
+    ],
+    "outside_ok": true,
+    "pass": true
+  },
+  "pass": true
+}

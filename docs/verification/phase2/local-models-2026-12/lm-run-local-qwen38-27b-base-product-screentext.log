@@ -1,0 +1,5 @@
+# 2026-12-05T11:04:11-05:00 load: 124.56 78.58 68.44 model: qwen38-27b-base gguf: /home/user/dev/iwannaread-wt/model-survey/.cache/models/unsloth__Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-IQ4_XS.gguf server args: none
+# gtt_used before load: 27485319168, after load: 42391896064 (delta 14216 MiB)
+# sampling: temperature 0.1 + {"top_k":40,"top_p":0.95,"min_p":0.05,"repeat_penalty":1.1,"seed":42,"chat_template_kwargs":{"enable_thinking":false}}; prompt: docs/verification/phase2/translators/translators-product-system-prompt.txt; clean: strict
+20 lines, 0 errors; TTFT p50 1074.6 ms, p95 3608.1 ms (min 871.8, max 5768.5)
+# end 2026-12-05T11:04:59-05:00 load: 95.86 78.29 68.90

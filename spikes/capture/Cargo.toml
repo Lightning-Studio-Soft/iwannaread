@@ -1,0 +1,19 @@
+[workspace]
+# portal/ is a separate workspace (ashpd + PipeWire), built and run on its own.
+exclude = ["portal"]
+
+[package]
+name = "capture-spike"
+version = "0.0.0"
+edition = "2024"
+publish = false
+description = "Capture without dialogs: ext-image-copy-capture of one toplevel (no portal), damage and frame timing."
+
+[dependencies]
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client", "staging"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+rustix = { version = "1", features = ["fs", "event"] }
+
+[profile.release]
+debug = false

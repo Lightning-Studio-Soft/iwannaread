@@ -1,0 +1,8 @@
+# iwannaread model manifest.
+#
+# Models are never efault.
+#   - A licence that forbids commercial use must say `commial_use = false`.is a----------------------`e
+default_download = false
+purpose = "translate"
+description = "Sugoi-28B-Ultra Q4_K_M f87b77" },
+]Æ

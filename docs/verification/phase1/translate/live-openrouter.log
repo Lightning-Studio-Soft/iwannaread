@@ -1,0 +1,66 @@
+# 2026-10-08T22:38:25-04:00 load: 9.47 11.56 14.43
+   Compiling iwr-translate v0.1.0 (/home/user/dev/iwannaread/.claude/worktrees/agent-a71cada5e21917f1f/crates/translate)
+    Finished `release` profile [optimized] target(s) in 2.94s
+     Running tests/live_openrouter.rs (target/release/deps/live_openrouter-169b46d68295d6f7)
+
+running 1 test
+prewarm s01 882 ms
+s01-01 ttft=783ms cache_read=Some(1265) turns=0 | The rooftop at lunchtime was windy as usual.
+s01-02 ttft=979ms cache_read=Some(1265) turns=1 | Ah, I knew you'd be here. Haruto, just bread again?
+s01-03 ttft=1103ms cache_read=Some(1348) turns=2 | Shut up. The yakisoba bread from the co-op store is justice, you know.
+s01-04 ttft=684ms cache_read=Some(1450) turns=3 | Your diet's going to be lopsided, you know. Here, I'll give you one tamagoyaki.
+s01-05 ttft=776ms cache_read=Some(1511) turns=4 | ...Are you sure? I really like your mom's tamagoyaki. It's so sweet.
+s01-06 ttft=637ms cache_read=Some(1586) turns=5 | Today's was actually made by me, though.
+s01-07 ttft=1024ms cache_read=Some(1641) turns=6 | No way. ...It's actually pretty good.
+s01-08 ttft=625ms cache_read=Some(1675) turns=7 | "Pretty good" is unnecessary!
+s01-09 ttft=556ms cache_read=Some(1320) turns=4 | Anyway, we still haven't decided on a booth for the festival, you know.
+s01-10 ttft=506ms cache_read=Some(1531) turns=5 | Two weeks left, right? The class rep's probably tearing her hair out.
+s01-11 ttft=550ms cache_read=Some(1621) turns=6 | So you come up with something too, Haru.
+s01-12 ttft=651ms cache_read=Some(1671) turns=7 | Ugh, so troublesome... How about a haunted house or something?
+s01-13 ttft=945ms cache_read=Some(1169) turns=4 | That's the one Class 3 did last year and totally flopped, isn't it?
+s01-14 ttft=634ms cache_read=Some(1747) turns=5 | Then, a maid café.
+s01-15 ttft=826ms cache_read=Some(1795) turns=6 | ...If you're the one wearing the maid outfit, I'll vote yes.
+prewarm s02 677 ms
+s02-01 ttft=547ms cache_read=Some(1358) turns=0 | Excuse me. Class 2-2's proposal is here.
+s02-02 ttft=547ms cache_read=Some(1358) turns=1 | Oh, Haruto-kun. Thank you for bringing it all the way here. Could you set it down over there?
+s02-03 ttft=552ms cache_read=Some(1485) turns=2 | Senpai, you're cutting it close with the deadline!
+s02-04 ttft=554ms cache_read=Some(1576) turns=3 | Sorry, sorry. Our class has been really hard to pull together, you know.
+s02-05 ttft=912ms cache_read=Some(1632) turns=4 | Well, it made the deadline, so I don't mind at all.
+{
+  "block_d_entries_failing_validation": 0,
+  "cache_hit_lines": 20,
+  "cleaner_hold_ms": {
+    "max": 411.491108,
+    "p50": 0.006892999999934091,
+    "p95": 336.4726945500002
+  },
+  "cost_usd_reported_per_request": 0.00103681,
+  "engine": {
+    "batch_drops": 2,
+    "lines_recorded": 20,
+    "rebases": 4,
+    "summaries_applied": 1
+  },
+  "final_block_c": "Haruto delivers his class's festival proposal to the student council room, where President Kaede Shiratori and first-year secretary Koharu are buried in paperwork.",
+  "first_raw_text_ms": {
+    "p50": 629.396821,
+    "p95": 835.5902335500001
+  },
+  "key_usage_after_usd": 0.08431461,
+  "key_usage_before_usd": 0.08338743,
+  "key_usage_delta_usd": 0.0009271799999999997,
+  "lines": 20,
+  "lines_with_label_or_quotes_removed": 4,
+  "summary_calls": 1,
+  "ttft_ms": {
+    "max": 1102.951564,
+    "min": 505.63823500000007,
+    "p50": 643.5811409999999,
+    "p95": 1028.3545069000002
+  }
+}
+test openrouter_haiku_with_the_full_context_engine ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 31.37s
+
+# end 2026-10-08T22:38:59-04:00 load: 7.68 10.83 14.08

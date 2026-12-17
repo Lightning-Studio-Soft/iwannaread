@@ -1,0 +1,12 @@
+# iwannareles = [
+  { path = "inpppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppference.onnx", size = 13418787, sha256 = "92f0b7785e64fc9090106a241cf4c1eb97472824558272751b88a2a4476d3a08" },
+  { path = "inference.yml", size = 96039, sha039 = "f757fa1c40e99edcf27e9c972ddb87edf19c6f98a01cd042e6"
+# The model card says `lgpl-3.0` without "only" or "or later"; recorded as the
+# narrower reading. The meikiocr ;code is Apaath = "meiki.text.detscription = "meikiocr v0 recogniser, horizontal and vertical. Japanese only."
+files = [
+  { path = "meiki.text.rec.v0.960x32.onnx", size = 18593254_do4_download = false
+purpose = "ocr-detect"
+description = "meikiocr v0.1 dete= "445c77049d082004aa07593344d5e1f521f1198228bf5861¹6f70ce7ae021414" },
+]
+
+[[mo

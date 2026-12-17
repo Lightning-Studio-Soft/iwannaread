@@ -1,0 +1,24 @@
+WAYLAND_DISPLAY=wayland-gnome
+/run/flatpak/:
+total 0
+drwx------ 5 user users 160 Oct  8 18:41 .
+drwx------ 6 user users 180 Oct  8 18:41 ..
+drwx------ 3 user users  60 Oct  8 18:41 app
+srwxr-xr-x 1 user users   0 Oct  8 18:41 bus
+drwx------ 3 user users  60 Oct  8 18:41 .flatpak
+drwx------ 2 user users 120 Oct  8 18:41 ld.so.conf.d
+-rw------- 1 user users   0 Oct  8 18:41 per-app-dirs-ref
+srwxr-xr-x 1 user users   0 Oct  8 18:41 wayland-gnome
+
+/run/user/1000/:
+total 0
+drwx------ 2 user users 140 Oct  8 18:41 .
+drwx------ 3 user users  60 Oct  8 18:41 ..
+lrwxrwxrwx 1 user users  17 Oct  8 18:41 app -> ../../flatpak/app
+lrwxrwxrwx 1 user users  17 Oct  8 18:41 bus -> ../../flatpak/bus
+lrwxrwxrwx 1 user users  22 Oct  8 18:41 .flatpak -> ../../flatpak/.flatpak
+lrwxrwxrwx 1 user users  22 Oct  8 18:41 flatpak-info -> ../../../.flatpak-info
+lrwxrwxrwx 1 user users  27 Oct  8 18:41 wayland-gnome -> ../../flatpak/wayland-gnome
+2571 2491 0:77 /tmp/claude-1000/iwr-rt138/wayland-gnome /run/flatpak/wayland-gnome ro,nosuid,nodev,relatime master:804 - tmpfs tmpfs rw,size=13116308k,nr_inodes=3279077,mode=700,uid=1000,gid=100
+F: Wayland display does not support security_context_manager_v1
+F: Using ordinary Wayland socket, without security context

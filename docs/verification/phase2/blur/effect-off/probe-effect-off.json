@@ -1,0 +1,28 @@
+{
+  "backend": "wayland-layer-shell",
+  "blur": null,
+  "blur_unused": "ext_background_effect_manager_v1 advertised, capabilities 0x0 without blur",
+  "gpu": {
+    "nvidia": false,
+    "overlay_backend": "default",
+    "user_backend": null
+  },
+  "implemented": true,
+  "layer_shell_version": 5,
+  "ocr": {
+    "gpu": false,
+    "why": "this ONNX Runtime has no WebGPU provider"
+  },
+  "reason": "Wayland compositor advertises zwlr_layer_shell_v1 v5",
+  "surface": {
+    "available": true,
+    "capture_exclusion": "not-excluded",
+    "input_region": "exact",
+    "needs_compositing_manager": false,
+    "reserved_areas": "reachable",
+    "sheet": "on-overlay-layer",
+    "stacking": "guaranteed"
+  },
+  "wayland_display": "wayland-0",
+  "x11_display": null
+}

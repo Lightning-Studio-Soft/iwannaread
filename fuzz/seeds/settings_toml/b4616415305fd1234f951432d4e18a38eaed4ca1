@@ -1,0 +1,9 @@
+riginal = "below"
+
+e = "Alt+Shift+A"
+
+[engine]
+k.55ind = "local"
+model = "sul"
+settle_ms = 150
+reduce_motion = true

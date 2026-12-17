@@ -1,0 +1,831 @@
+{
+  "budget": {
+    "a_line_shown_to_ocr_done_ms": {
+      "max": 165.3,
+      "n": 5,
+      "p50": 157.0,
+      "p95": 165.3
+    },
+    "b_line_shown_to_first_words_presented_ms": {
+      "max": 172.7,
+      "n": 5,
+      "p50": 170.5,
+      "p95": 172.7
+    },
+    "budget": {
+      "a_p95_max_ms": 250.0,
+      "b_p95_max_ms": 700.0,
+      "settle_ms": 100.0,
+      "target_first_words_ms": 500.0
+    },
+    "capture_line_shown_to_first_frame_ms": {
+      "max": 35.3,
+      "n": 5,
+      "p50": 26.1,
+      "p95": 35.3
+    },
+    "capture_present_to_frame_in_hand_ms": {
+      "max": 4.74,
+      "n": 30,
+      "p50": 1.3,
+      "p95": 3.81
+    },
+    "gate_compute_per_frame_ms": {
+      "max": 0.28,
+      "n": 45,
+      "p50": 0.1,
+      "p95": 0.22
+    },
+    "gate_settled_to_first_words_presented_ms": {
+      "max": 50.7,
+      "n": 5,
+      "p50": 37.3,
+      "p95": 50.7
+    },
+    "line_shown_to_translation_done_ms": {
+      "max": 417.6,
+      "n": 5,
+      "p50": 274.0,
+      "p95": 417.6
+    },
+    "ocr_detect_ms": {
+      "max": 9.2,
+      "n": 5,
+      "p50": 6.9,
+      "p95": 9.2
+    },
+    "ocr_gate_settled_to_ocr_done_ms": {
+      "max": 45.5,
+      "n": 5,
+      "p50": 21.6,
+      "p95": 45.5
+    },
+    "ocr_recognize_ms": {
+      "max": 25.1,
+      "n": 5,
+      "p50": 13.9,
+      "p95": 25.1
+    },
+    "ocr_recognize_per_line_ms": {
+      "max": 6.9,
+      "n": 5,
+      "p50": 5.7,
+      "p95": 6.9
+    },
+    "present_first_token_to_presented_ms": {
+      "max": 4.4,
+      "n": 5,
+      "p50": 3.4,
+      "p95": 4.4
+    },
+    "settle_first_frame_to_gate_settled_ms": {
+      "max": 100.1,
+      "n": 5,
+      "p50": 100.1,
+      "p95": 100.1
+    },
+    "translation_ocr_done_to_first_token_ms": {
+      "max": 12.5,
+      "n": 5,
+      "p50": 0.8,
+      "p95": 12.5
+    }
+  },
+  "budget_tm_hits": null,
+  "checks": [
+    {
+      "check": "each_lyric_read_once_into_blocks",
+      "detail": {
+        "lyrics_after_pick": 5
+      },
+      "pass": true
+    },
+    {
+      "check": "enough_measured_lyrics",
+      "detail": {
+        "measured": 5
+      },
+      "pass": true
+    },
+    {
+      "check": "a_pipeline_overhead_p95_within_settle_plus_150ms",
+      "detail": {
+        "max_ms": 250.0,
+        "n": 5,
+        "p95_ms": 165.3
+      },
+      "pass": true
+    },
+    {
+      "check": "b_first_words_presented_p95_within_budget",
+      "detail": {
+        "engine": "opus-mt",
+        "max_ms": 700.0,
+        "n": 5,
+        "p95_ms": 172.7
+      },
+      "pass": true
+    },
+    {
+      "check": "known_lyrics_shown_at_once_from_memory",
+      "detail": {
+        "blocks_reused_or_from_tm": 4
+      },
+      "pass": false
+    },
+    {
+      "check": "in_place_blocks_drawn_inside_the_area",
+      "detail": {},
+      "pass": true
+    },
+    {
+      "check": "ocr_of_screenshots_never_reads_the_original",
+      "detail": [
+        {
+          "cjk_chars": 0,
+          "ocr": "You shot him in the night with a bullet in his mouth.",
+          "rect": {
+            "height": 72.0,
+            "width": 972.7999877929688,
+            "x": 153.59999084472656,
+            "y": 592.0
+          },
+          "shot": "04-in-place.png"
+        },
+        {
+          "cjk_chars": 0,
+          "ocr": "If we hold Mike, we'll be free.",
+          "rect": {
+            "height": 48.0,
+            "width": 768.0,
+            "x": 256.0,
+            "y": 680.0
+          },
+          "shot": "04-in-place.png"
+        },
+        {
+          "cjk_chars": 0,
+          "ocr": "If we hold Mike, we'll be free.",
+          "rect": {
+            "height": 72.0,
+            "width": 972.7999877929688,
+            "x": 153.59999084472656,
+            "y": 592.0
+          },
+          "shot": "05-lyric-01.png"
+        },
+        {
+          "cjk_chars": 0,
+          "ocr": "Cut the still beat.",
+          "rect": {
+            "height": 48.0,
+            "width": 768.0,
+            "x": 256.0,
+            "y": 680.0
+          },
+          "shot": "05-lyric-01.png"
+        },
+        {
+          "cjk_chars": 0,
+          "ocr": "Cut the still beat.",
+          "rect": {
+            "height": 72.0,
+            "width": 972.7999877929688,
+            "x": 153.59999084472656,
+            "y": 592.0
+          },
+          "shot": "06-lyric-02.png"
+        },
+        {
+          "cjk_chars": 0,
+          "ocr": "I need you to gather all the lights in this city.",
+          "rect": {
+            "height": 48.0,
+            "width": 768.0,
+            "x": 256.0,
+            "y": 680.0
+          },
+          "shot": "06-lyric-02.png"
+        },
+        {
+          "cjk_chars": 0,
+          "ocr": "I'm gonna collect all the lights in this city.",
+          "rect": {
+            "height": 72.0,
+            "width": 972.7999877929688,
+            "x": 153.59999084472656,
+            "y": 592.0
+          },
+          "shot": "07-lyric-03.png"
+        },
+        {
+          "cjk_chars": 0,
+          "ocr": "I don't want to wait fc  omorrow.",
+          "rect": {
+            "height": 48.0,
+            "width": 768.0,
+            "x": 256.0,
+            "y": 680.0
+          },
+          "shot": "07-lyric-03.png"
+        },
+        {
+          "cjk_chars": 0,
+          "ocr": "I can't wait for tomorrow.",
+          "rect": {
+            "height": 72.0,
+            "width": 972.7999877929688,
+            "x": 153.59999084472656,
+            "y": 592.0
+          },
+          "shot": "08-lyric-04.png"
+        },
+        {
+          "cjk_chars": 0,
+          "ocr": "Keep screaming till your voice dies.",
+          "rect": {
+            "height": 48.0,
+            "width": 768.0,
+            "x": 256.0,
+            "y": 680.0
+          },
+          "shot": "08-lyric-04.png"
+        },
+        {
+          "cjk_chars": 0,
+          "ocr": "Keep screaming till your voice dies.",
+          "rect": {
+            "height": 72.0,
+            "width": 972.7999877929688,
+            "x": 153.59999084472656,
+            "y": 592.0
+          },
+          "shot": "09-lyric-05.png"
+        },
+        {
+          "cjk_chars": 0,
+          "ocr": "You shot him in the night with a bullet in his mouth.",
+          "rect": {
+            "height": 48.0,
+            "width": 768.0,
+            "x": 256.0,
+            "y": 680.0
+          },
+          "shot": "09-lyric-05.png"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "check": "original_glyphs_all_covered_by_blocks",
+      "detail": [
+        {
+          "generation": 2,
+          "glyph_pixels": 9066,
+          "shot": "04-in-place.png",
+          "still_visible_fraction": 0.08085153320097066,
+          "uncovered": 0
+        },
+        {
+          "generation": 3,
+          "glyph_pixels": 7875,
+          "shot": "05-lyric-01.png",
+          "still_visible_fraction": 0.09168253968253968,
+          "uncovered": 0
+        },
+        {
+          "generation": 4,
+          "glyph_pixels": 6937,
+          "shot": "06-lyric-02.png",
+          "still_visible_fraction": 0.0870693383306905,
+          "uncovered": 0
+        },
+        {
+          "generation": 5,
+          "glyph_pixels": 7162,
+          "shot": "07-lyric-03.png",
+          "still_visible_fraction": 0.08838313320301591,
+          "uncovered": 0
+        },
+        {
+          "generation": 6,
+          "glyph_pixels": 6783,
+          "shot": "08-lyric-04.png",
+          "still_visible_fraction": 0.03715170278637771,
+          "uncovered": 0
+        },
+        {
+          "generation": 7,
+          "glyph_pixels": 8209,
+          "shot": "09-lyric-05.png",
+          "still_visible_fraction": 0.07382141551955171,
+          "uncovered": 0
+        }
+      ],
+      "pass": true
+    },
+    {
+      "check": "detected_boxes_offered_to_the_picker",
+      "detail": {
+        "candidate_sets": 1
+      },
+      "pass": true
+    },
+    {
+      "check": "area_frames_read",
+      "detail": {
+        "reads": 6
+      },
+      "pass": true
+    },
+    {
+      "check": "no_ocr_result_contains_a_drawn_translation",
+      "detail": {
+        "drawn": 13,
+        "hits": [],
+        "ocr_results": 7
+      },
+      "pass": true
+    },
+    {
+      "check": "ocr_never_reads_english_words",
+      "detail": {
+        "found": []
+      },
+      "pass": true
+    },
+    {
+      "check": "self_ocr_guard_never_needed",
+      "detail": {
+        "self_ocr_rejected": 0
+      },
+      "pass": true
+    },
+    {
+      "check": "capture_is_a_window_source_excluding_the_overlay",
+      "detail": {
+        "backend": "ext-image-copy-capture",
+        "event": "capture_started",
+        "excludes_overlays": true,
+        "source": "window",
+        "t_ns": 142610732825542,
+        "window": {
+          "app_id": "",
+          "handle": "vjqwHefh4r4gFWrEhBfKfVS77NJQ0dMz",
+          "title": "Stimulus rhythm"
+        }
+      },
+      "pass": true
+    },
+    {
+      "check": "no_pipeline_errors",
+      "detail": [],
+      "pass": true
+    },
+    {
+      "check": "typed_keys_reach_the_game",
+      "detail": {
+        "game_key_presses": 6,
+        "typed": 6
+      },
+      "pass": true
+    },
+    {
+      "check": "overlay_never_receives_a_key",
+      "detail": {
+        "overlay_key_presses_max": 0
+      },
+      "pass": true
+    }
+  ],
+  "engine": "opus-mt",
+  "kind": "area",
+  "lyrics": [
+    {
+      "blocks": [
+        {
+          "align": "center",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "fill": [
+            0.05882352963089943,
+            0.03921568766236305,
+            0.12156862765550612,
+            1.0
+          ],
+          "rect": {
+            "height": 57.0400390625,
+            "width": 580.0400390625,
+            "x": 361.9800109863281,
+            "y": 597.47998046875
+          },
+          "source": "マイクを握れば俺たちは自由"
+        },
+        {
+          "align": "center",
+          "color": [
+            0.6470588445663452,
+            0.6274510025978088,
+            0.7803921699523926,
+            1.0
+          ],
+          "fill": [
+            0.05882352963089943,
+            0.03921568766236305,
+            0.12156862765550612,
+            1.0
+          ],
+          "rect": {
+            "height": 43.4000244140625,
+            "width": 315.9000244140625,
+            "x": 480.0499877929687,
+            "y": 681.7999877929688
+          },
+          "source": "止まらない鼓動を刻め"
+        }
+      ],
+      "from_tm": 0,
+      "generation": 3,
+      "lyric": "マイクを握れば俺たちは自由",
+      "lyric_read": true,
+      "n": 1,
+      "reused": 1,
+      "stages_ms": {
+        "done": 224.9,
+        "first_token": 166.1,
+        "frame": 19.7,
+        "ocr_done": 165.3,
+        "presented": 170.5,
+        "settled": 119.8
+      },
+      "texts": [
+        "If we hold Mike, we'll be free.",
+        "Cut the still beat."
+      ],
+      "translated": 1
+    },
+    {
+      "blocks": [
+        {
+          "align": "center",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "fill": [
+            0.05882352963089943,
+            0.03921568766236305,
+            0.12156862765550612,
+            1.0
+          ],
+          "rect": {
+            "height": 62.0,
+            "width": 450.0,
+            "x": 414.0,
+            "y": 595.0
+          },
+          "source": "止まらない鼓動を刻め"
+        },
+        {
+          "align": "center",
+          "color": [
+            0.7647058963775635,
+            0.7450980544090271,
+            0.9098039269447328,
+            1.0
+          ],
+          "fill": [
+            0.05882352963089943,
+            0.03921568766236305,
+            0.12156862765550612,
+            1.0
+          ],
+          "rect": {
+            "height": 35.9599609375,
+            "width": 316.9599914550781,
+            "x": 480.5199890136719,
+            "y": 685.52001953125
+          },
+          "source": "この街の光を全部集めて"
+        }
+      ],
+      "from_tm": 0,
+      "generation": 4,
+      "lyric": "止まらない鼓動を刻め",
+      "lyric_read": true,
+      "n": 2,
+      "reused": 1,
+      "stages_ms": {
+        "done": 274.0,
+        "first_token": 145.8,
+        "frame": 26.1,
+        "ocr_done": 145.1,
+        "presented": 148.4,
+        "settled": 126.2
+      },
+      "texts": [
+        "Cut the still beat.",
+        "I need you to gather all the lights in this city."
+      ],
+      "translated": 1
+    },
+    {
+      "blocks": [
+        {
+          "align": "center",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "fill": [
+            0.05882352963089943,
+            0.03921568766236305,
+            0.12156862765550612,
+            1.0
+          ],
+          "rect": {
+            "height": 57.0400390625,
+            "width": 450.0400085449219,
+            "x": 398.4800109863281,
+            "y": 597.47998046875
+          },
+          "source": "この街の光を全部集め"
+        },
+        {
+          "align": "center",
+          "color": [
+            0.5764706134796143,
+            0.5607843399047852,
+            0.7019608020782471,
+            1.0
+          ],
+          "fill": [
+            0.05882352963089943,
+            0.03921568766236305,
+            0.12156862765550612,
+            1.0
+          ],
+          "rect": {
+            "height": 45.8800048828125,
+            "width": 218.8800048828125,
+            "x": 443.55999755859375,
+            "y": 681.5599975585938
+          },
+          "source": "明日なんて待っ"
+        },
+        {
+          "align": "center",
+          "color": [
+            0.6627451181411743,
+            0.6431372761726379,
+            0.7921568751335144,
+            1.0
+          ],
+          "fill": [
+            0.05882352963089943,
+            0.03921568766236305,
+            0.12156862765550612,
+            1.0
+          ],
+          "rect": {
+            "height": 16.1199951171875,
+            "width": 20.1199951171875,
+            "x": 711.4400024414062,
+            "y": 696.4400024414062
+          },
+          "source": "É"
+        }
+      ],
+      "from_tm": 0,
+      "generation": 5,
+      "lyric": "この街の光を全部集めて",
+      "lyric_read": true,
+      "n": 3,
+      "reused": 0,
+      "stages_ms": {
+        "done": 417.6,
+        "first_token": 170.1,
+        "frame": 33.9,
+        "ocr_done": 157.6,
+        "presented": 172.1,
+        "settled": 133.9
+      },
+      "texts": [
+        "I'm gonna collect all the lights in this city.",
+        "I don't want to wait for tomorrow.",
+        "EI"
+      ],
+      "translated": 3
+    },
+    {
+      "blocks": [
+        {
+          "align": "center",
+          "color": [
+            0.7647058963775635,
+            0.7607843279838562,
+            0.7803921699523926,
+            1.0
+          ],
+          "fill": [
+            0.05882352963089943,
+            0.03921568766236305,
+            0.12156862765550612,
+            1.0
+          ],
+          "rect": {
+            "height": 57.0400390625,
+            "width": 580.0400390625,
+            "x": 348.4800109863281,
+            "y": 598.47998046875
+          },
+          "source": "明日なんて待っていられない"
+        },
+        {
+          "align": "center",
+          "color": [
+            0.6627451181411743,
+            0.6431372761726379,
+            0.7921568751335144,
+            1.0
+          ],
+          "fill": [
+            0.05882352963089943,
+            0.03921568766236305,
+            0.12156862765550612,
+            1.0
+          ],
+          "rect": {
+            "height": 39.6800537109375,
+            "width": 355.6800231933594,
+            "x": 460.1600036621094,
+            "y": 684.1599731445312
+          },
+          "source": "声が枯れるまで叫び続けろ"
+        }
+      ],
+      "from_tm": 0,
+      "generation": 6,
+      "lyric": "明日なんて待っていられない",
+      "lyric_read": true,
+      "n": 4,
+      "reused": 0,
+      "stages_ms": {
+        "done": 320.8,
+        "first_token": 169.3,
+        "frame": 35.3,
+        "ocr_done": 157.0,
+        "presented": 172.7,
+        "settled": 135.4
+      },
+      "texts": [
+        "I can't wait for tomorrow.",
+        "Keep screaming till your voice dies."
+      ],
+      "translated": 2
+    },
+    {
+      "blocks": [
+        {
+          "align": "center",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "fill": [
+            0.05882352963089943,
+            0.03921568766236305,
+            0.12156862765550612,
+            1.0
+          ],
+          "rect": {
+            "height": 62.0,
+            "width": 540.0,
+            "x": 367.0,
+            "y": 595.0
+          },
+          "source": "声が枯れるまで叫び続けろ"
+        },
+        {
+          "align": "center",
+          "color": [
+            0.7215686440467834,
+            0.6980392336845398,
+            0.8549019694328308,
+            1.0
+          ],
+          "fill": [
+            0.05882352963089943,
+            0.03921568766236305,
+            0.12156862765550612,
+            1.0
+          ],
+          "rect": {
+            "height": 44.6400146484375,
+            "width": 351.6400146484375,
+            "x": 462.6799926757813,
+            "y": 680.6799926757812
+          },
+          "source": "言葉の弾丸で夜を撃ち抜け"
+        }
+      ],
+      "from_tm": 0,
+      "generation": 7,
+      "lyric": "声が枯れるまで叫び続けろ",
+      "lyric_read": true,
+      "n": 5,
+      "reused": 2,
+      "stages_ms": {
+        "done": 129.9,
+        "first_token": 129.9,
+        "frame": 7.7,
+        "ocr_done": 129.2,
+        "presented": 133.3,
+        "settled": 107.8
+      },
+      "texts": [
+        "Keep screaming till your voice dies.",
+        "You shot him in the night with a bullet in his mouth."
+      ],
+      "translated": 0
+    }
+  ],
+  "meta": {
+    "clicks": 5,
+    "compositor": "cosmic",
+    "cpus": "taskset -c 0-3",
+    "display": 209,
+    "dump": "/home/user/dev/iwannaread/.cache/sessions/e2e-pipeline-cosmic-209/dump",
+    "keys_typed": 6,
+    "loadavg_end": "4.80 5.80 4.47 3/5010 3442867",
+    "loadavg_start": "3.24 5.63 4.38 3/4843 3441896",
+    "profile": "release",
+    "test": "area",
+    "translator": "opus-mt"
+  },
+  "pass": false,
+  "summary": {
+    "capture_lag_ms": {
+      "max": 4.74,
+      "n": 30,
+      "p50": 1.3,
+      "p95": 3.81
+    },
+    "duplicates": 0,
+    "event": "summary",
+    "frames": 44,
+    "gate_ms": {
+      "max": 0.28,
+      "n": 45,
+      "p50": 0.1,
+      "p95": 0.22
+    },
+    "idle_frames": 14,
+    "ocr_detect_ms": {
+      "max": 32.08,
+      "n": 7,
+      "p50": 7.24,
+      "p95": 32.08
+    },
+    "ocr_lines_recognized": {
+      "max": 6.0,
+      "n": 7,
+      "p50": 2.0,
+      "p95": 6.0
+    },
+    "ocr_recognize_ms": {
+      "max": 25.06,
+      "n": 7,
+      "p50": 16.57,
+      "p95": 25.06
+    },
+    "ocr_total_ms": {
+      "max": 56.17,
+      "n": 7,
+      "p50": 23.29,
+      "p95": 56.17
+    },
+    "self_ocr_rejected": 0,
+    "settles": 7,
+    "t_ns": 142636162302880,
+    "tm_hits": 0,
+    "translations": 10,
+    "ttft_ms": {
+      "max": 12.14,
+      "n": 4,
+      "p50": 11.49,
+      "p95": 12.14
+    },
+    "unchanged": 0
+  }
+}

@@ -1,0 +1,5 @@
+verst_lan= "Alt+Shift+A"
+
+[engine]
+kind = "lo|||||4b-ultra-q4km"
+motion = true

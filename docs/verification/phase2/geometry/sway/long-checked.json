@@ -1,0 +1,299 @@
+{
+  "rows": 1296,
+  "rows_without_geometry": 0,
+  "max_age_ms": 276.178,
+  "providers": {
+    "fullscreen": 140,
+    "sway-ipc": 1156
+  },
+  "phases_seen_in_order": [
+    {
+      "tag": "s1-windowed",
+      "row": 23,
+      "t_ms": 3068.989,
+      "seq": 23,
+      "size": [
+        800,
+        500
+      ],
+      "geometry": {
+        "age_ms": 105.784,
+        "content": [
+          102.0,
+          105.0,
+          800.0,
+          500.0
+        ],
+        "fullscreen": false,
+        "logical": [
+          102.0,
+          105.0,
+          800.0,
+          500.0
+        ],
+        "output": "HEADLESS-1",
+        "provider": "sway-ipc",
+        "scale": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "tag": "s1-fullscreen",
+      "row": 58,
+      "t_ms": 7876.35,
+      "seq": 58,
+      "size": [
+        1280,
+        800
+      ],
+      "geometry": {
+        "age_ms": 43.085,
+        "content": [
+          0.0,
+          0.0,
+          1280.0,
+          800.0
+        ],
+        "fullscreen": true,
+        "logical": [
+          0.0,
+          0.0,
+          1280.0,
+          800.0
+        ],
+        "output": "HEADLESS-1",
+        "provider": "fullscreen",
+        "scale": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "tag": "s2-windowed",
+      "row": 165,
+      "t_ms": 22464.275,
+      "seq": 165,
+      "size": [
+        400,
+        250
+      ],
+      "geometry": {
+        "age_ms": 200.49,
+        "content": [
+          52.0,
+          65.0,
+          400.0,
+          250.0
+        ],
+        "fullscreen": false,
+        "logical": [
+          52.0,
+          65.0,
+          400.0,
+          250.0
+        ],
+        "output": "HEADLESS-1",
+        "provider": "sway-ipc",
+        "scale": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "tag": "s2-fullscreen",
+      "row": 192,
+      "t_ms": 26179.361,
+      "seq": 192,
+      "size": [
+        640,
+        400
+      ],
+      "geometry": {
+        "age_ms": 25.544,
+        "content": [
+          0.0,
+          0.0,
+          640.0,
+          400.0
+        ],
+        "fullscreen": true,
+        "logical": [
+          0.0,
+          0.0,
+          640.0,
+          400.0
+        ],
+        "output": "HEADLESS-1",
+        "provider": "fullscreen",
+        "scale": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "tag": "two-windowed-on-scale1",
+      "row": 436,
+      "t_ms": 60263.463,
+      "seq": 436,
+      "size": [
+        800,
+        500
+      ],
+      "geometry": {
+        "age_ms": 34.258,
+        "content": [
+          842.0,
+          175.0,
+          800.0,
+          500.0
+        ],
+        "fullscreen": false,
+        "logical": [
+          842.0,
+          175.0,
+          800.0,
+          500.0
+        ],
+        "output": "HEADLESS-2",
+        "provider": "sway-ipc",
+        "scale": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "tag": "two-fullscreen-on-scale1",
+      "row": 536,
+      "t_ms": 74425.885,
+      "seq": 536,
+      "size": [
+        1920,
+        1080
+      ],
+      "geometry": {
+        "age_ms": 84.337,
+        "content": [
+          640.0,
+          0.0,
+          1920.0,
+          1080.0
+        ],
+        "fullscreen": true,
+        "logical": [
+          640.0,
+          0.0,
+          1920.0,
+          1080.0
+        ],
+        "output": "HEADLESS-2",
+        "provider": "fullscreen",
+        "scale": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "tag": "two-across-outputs",
+      "row": 612,
+      "t_ms": 84864.827,
+      "seq": 612,
+      "size": [
+        800,
+        300
+      ],
+      "geometry": {
+        "age_ms": 187.328,
+        "content": [
+          342.0,
+          85.0,
+          800.0,
+          300.0
+        ],
+        "fullscreen": false,
+        "logical": [
+          342.0,
+          85.0,
+          800.0,
+          300.0
+        ],
+        "output": "HEADLESS-2",
+        "provider": "sway-ipc",
+        "scale": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "tag": "two-windowed-on-scale2",
+      "row": 704,
+      "t_ms": 97662.318,
+      "seq": 704,
+      "size": [
+        400,
+        250
+      ],
+      "geometry": {
+        "age_ms": 24.194,
+        "content": [
+          262.0,
+          100.0,
+          400.0,
+          250.0
+        ],
+        "fullscreen": false,
+        "logical": [
+          262.0,
+          100.0,
+          400.0,
+          250.0
+        ],
+        "output": "HEADLESS-1",
+        "provider": "sway-ipc",
+        "scale": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "tag": "unplugged-windowed-on-scale2",
+      "row": 779,
+      "t_ms": 107666.773,
+      "seq": 779,
+      "size": [
+        400,
+        250
+      ],
+      "geometry": {
+        "age_ms": 203.777,
+        "content": [
+          122.0,
+          115.0,
+          400.0,
+          250.0
+        ],
+        "fullscreen": false,
+        "logical": [
+          122.0,
+          115.0,
+          400.0,
+          250.0
+        ],
+        "output": "HEADLESS-1",
+        "provider": "sway-ipc",
+        "scale": [
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

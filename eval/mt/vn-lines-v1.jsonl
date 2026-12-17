@@ -1,0 +1,300 @@
+{"id":"s01-01","scene":"s01","line":1,"speaker":"ナレーション","speaker_en":"Narration","register":"narration","honorific":false,"ja":"昼休みの屋上は、いつも通り風が強かった。","en":"As usual, the wind was strong on the rooftop at lunch break."}
+{"id":"s01-02","scene":"s01","line":2,"speaker":"美緒","speaker_en":"Mio","register":"casual","honorific":false,"ja":"あ、やっぱりここにいた。ハル、またパンだけ？","en":"Ah, I knew you'd be here. Haru, just bread again?"}
+{"id":"s01-03","scene":"s01","line":3,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"うるさいな。購買の焼きそばパンは正義なんだよ。","en":"Quit nagging. The school store's yakisoba bread is the best thing ever."}
+{"id":"s01-04","scene":"s01","line":4,"speaker":"美緒","speaker_en":"Mio","register":"casual","honorific":false,"ja":"栄養偏るよ？　ほら、卵焼きひとつあげる。","en":"That's not a balanced diet, you know. Here, have a piece of my rolled omelet."}
+{"id":"s01-05","scene":"s01","line":5,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"……いいのか？　お前の母さんの卵焼き、甘くて好きなんだよな。","en":"...Are you sure? I love your mom's rolled omelet. It's so sweet."}
+{"id":"s01-06","scene":"s01","line":6,"speaker":"美緒","speaker_en":"Mio","register":"casual","honorific":false,"ja":"今日のはわたしが作ったんだけどね。","en":"Actually, I made today's."}
+{"id":"s01-07","scene":"s01","line":7,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"マジか。……普通にうまい。","en":"Seriously? ...It's actually good."}
+{"id":"s01-08","scene":"s01","line":8,"speaker":"美緒","speaker_en":"Mio","register":"casual","honorific":false,"ja":"「普通に」は余計でしょ！","en":"You didn't have to add 'actually'!"}
+{"id":"s01-09","scene":"s01","line":9,"speaker":"美緒","speaker_en":"Mio","register":"casual","honorific":false,"ja":"それより、文化祭の出し物、まだ決まってないんだって。","en":"More importantly, I heard our class still hasn't decided what to do for the school festival."}
+{"id":"s01-10","scene":"s01","line":10,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"あと二週間だろ？　委員長、頭抱えてそうだな。","en":"Isn't it only two weeks away? The class rep must be tearing her hair out."}
+{"id":"s01-11","scene":"s01","line":11,"speaker":"美緒","speaker_en":"Mio","register":"casual","honorific":false,"ja":"だからさ、ハルも何か案出してよ。","en":"So come on, Haru, you come up with an idea too."}
+{"id":"s01-12","scene":"s01","line":12,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"えー、面倒くさい……お化け屋敷とかでいいんじゃね？","en":"Ugh, what a pain... Can't we just do a haunted house or something?"}
+{"id":"s01-13","scene":"s01","line":13,"speaker":"美緒","speaker_en":"Mio","register":"casual","honorific":false,"ja":"それ、去年三組がやって大失敗したやつじゃん。","en":"That's the one Class 3 did last year, and it was a total disaster."}
+{"id":"s01-14","scene":"s01","line":14,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"じゃあ、メイド喫茶。","en":"Then a maid café."}
+{"id":"s01-15","scene":"s01","line":15,"speaker":"美緒","speaker_en":"Mio","register":"casual","honorific":false,"ja":"……ハルが着るなら賛成してあげる。","en":"...I'll vote for it if you're the one wearing the outfit, Haru."}
+{"id":"s02-01","scene":"s02","line":1,"speaker":"遥斗","speaker_en":"Haruto","register":"polite","honorific":false,"ja":"失礼します。二年二組の企画書を持ってきました。","en":"Excuse me. I've brought Class 2-2's project proposal."}
+{"id":"s02-02","scene":"s02","line":2,"speaker":"楓","speaker_en":"Kaede","register":"polite","honorific":true,"ja":"あら、遥斗くん。わざわざありがとう。そこに置いてくださる？","en":"Oh, Haruto-kun. Thank you for coming all this way. Could you put it over there?"}
+{"id":"s02-03","scene":"s02","line":3,"speaker":"小春","speaker_en":"Koharu","register":"polite","honorific":true,"ja":"遥斗先輩、締め切りギリギリですよ！","en":"Haruto-senpai, you're cutting it really close to the deadline!"}
+{"id":"s02-04","scene":"s02","line":4,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"悪い悪い。うちのクラス、なかなかまとまらなくてさ。","en":"Sorry, sorry. Our class just couldn't agree on anything."}
+{"id":"s02-05","scene":"s02","line":5,"speaker":"楓","speaker_en":"Kaede","register":"polite","honorific":false,"ja":"ふふ、間に合ったのですから構いませんわ。","en":"Hehe, it's fine, since you made it in time."}
+{"id":"s02-06","scene":"s02","line":6,"speaker":"楓","speaker_en":"Kaede","register":"polite","honorific":false,"ja":"……喫茶店、ですか。衣装の申請も必要になりますけれど。","en":"...A café, is it? You'll also need to submit a costume request."}
+{"id":"s02-07","scene":"s02","line":7,"speaker":"遥斗","speaker_en":"Haruto","register":"polite","honorific":false,"ja":"衣装？　ああ、それはまだ考えてなかったです。","en":"Costumes? Oh, I hadn't thought about that yet."}
+{"id":"s02-08","scene":"s02","line":8,"speaker":"小春","speaker_en":"Koharu","register":"polite","honorific":false,"ja":"申請書はこっちです。三日以内に提出してくださいね。","en":"The request form is over here. Please hand it in within three days."}
+{"id":"s02-09","scene":"s02","line":9,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":true,"ja":"三日か……小春ちゃん、もうちょっと延ばせない？","en":"Three days, huh... Koharu-chan, can't you extend it a little?"}
+{"id":"s02-10","scene":"s02","line":10,"speaker":"小春","speaker_en":"Koharu","register":"polite","honorific":true,"ja":"ダメです！　それと「ちゃん」付けはやめてください！","en":"No way! And please stop adding -chan to my name!"}
+{"id":"s02-11","scene":"s02","line":11,"speaker":"楓","speaker_en":"Kaede","register":"polite","honorific":true,"ja":"小春さんの言う通りですよ。規則は規則ですから。","en":"Koharu-san is right. Rules are rules, after all."}
+{"id":"s02-12","scene":"s02","line":12,"speaker":"遥斗","speaker_en":"Haruto","register":"polite","honorific":false,"ja":"会長まで……わかりました、なんとかします。","en":"Even you, President... All right, I'll figure something out."}
+{"id":"s02-13","scene":"s02","line":13,"speaker":"楓","speaker_en":"Kaede","register":"polite","honorific":false,"ja":"期待していますわ。あ、それと――よろしければ、お茶でもいかが？","en":"I'm counting on you. Oh, and—if you'd like, would you care for some tea?"}
+{"id":"s02-14","scene":"s02","line":14,"speaker":"小春","speaker_en":"Koharu","register":"polite","honorific":false,"ja":"会長、仕事がまだ山ほど残ってます！","en":"President, we still have a mountain of work left!"}
+{"id":"s02-15","scene":"s02","line":15,"speaker":"楓","speaker_en":"Kaede","register":"polite","honorific":false,"ja":"少しの休憩も、立派な仕事のうちですわよ。","en":"A short break is an important part of the job too, you know."}
+{"id":"s03-01","scene":"s03","line":1,"speaker":"ナレーション","speaker_en":"Narration","register":"narration","honorific":false,"ja":"目覚ましを三回止めたところで、さすがにまずいと気づいた。","en":"After shutting off the alarm for the third time, I finally realized I was in trouble."}
+{"id":"s03-02","scene":"s03","line":2,"speaker":"陽菜","speaker_en":"Hina","register":"casual","honorific":true,"ja":"お兄ちゃん、遅い！　もう七時半だよ！","en":"Onii-chan, you're late! It's already seven thirty!"}
+{"id":"s03-03","scene":"s03","line":3,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"わかってるって……陽菜、俺のトーストは？","en":"I know, I know... Hina, where's my toast?"}
+{"id":"s03-04","scene":"s03","line":4,"speaker":"陽菜","speaker_en":"Hina","register":"casual","honorific":false,"ja":"食べちゃった。だって冷めちゃうともったいないじゃん。","en":"I ate it. It would've been a waste to let it get cold."}
+{"id":"s03-05","scene":"s03","line":5,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"お前な……","en":"Seriously, you..."}
+{"id":"s03-06","scene":"s03","line":6,"speaker":"母","speaker_en":"Mom","register":"casual","honorific":false,"ja":"喧嘩しないの。遥斗、おにぎり作っておいたから持っていきなさい。","en":"No fighting. Haruto, I made you a rice ball, so take it with you."}
+{"id":"s03-07","scene":"s03","line":7,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"さすが母さん、助かる！","en":"You're the best, Mom. That's a lifesaver!"}
+{"id":"s03-08","scene":"s03","line":8,"speaker":"陽菜","speaker_en":"Hina","register":"casual","honorific":false,"ja":"ずるい！　陽菜にはないの？","en":"No fair! Isn't there one for me?"}
+{"id":"s03-09","scene":"s03","line":9,"speaker":"母","speaker_en":"Mom","register":"casual","honorific":false,"ja":"あなたはトーストを二枚も食べたでしょう。","en":"You already ate two slices of toast."}
+{"id":"s03-10","scene":"s03","line":10,"speaker":"ナレーション","speaker_en":"Narration","register":"narration","honorific":false,"ja":"陽菜は頬をふくらませて、そっぽを向いた。","en":"Hina puffed out her cheeks and looked away."}
+{"id":"s03-11","scene":"s03","line":11,"speaker":"陽菜","speaker_en":"Hina","register":"casual","honorific":true,"ja":"……ねえお兄ちゃん、今日の帰り、駅前のクレープ屋さん寄らない？","en":"...Hey, Onii-chan, wanna stop by the crepe shop by the station on the way home today?"}
+{"id":"s03-12","scene":"s03","line":12,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"金ないぞ。","en":"I'm broke."}
+{"id":"s03-13","scene":"s03","line":13,"speaker":"陽菜","speaker_en":"Hina","register":"casual","honorific":false,"ja":"陽菜がおごってあげる。そのかわり、宿題教えてね。","en":"I'll treat you. In exchange, help me with my homework."}
+{"id":"s03-14","scene":"s03","line":14,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"それが狙いか……。","en":"So that's what you were after..."}
+{"id":"s03-15","scene":"s03","line":15,"speaker":"母","speaker_en":"Mom","register":"casual","honorific":false,"ja":"ほら二人とも、本当に遅刻するわよ！","en":"Come on, you two, you're really going to be late!"}
+{"id":"s04-01","scene":"s04","line":1,"speaker":"店長","speaker_en":"Manager","register":"casual","honorific":true,"ja":"佐倉さん、まずは基本の挨拶からいこう。","en":"Sakura-san, let's start with the basic greetings."}
+{"id":"s04-02","scene":"s04","line":2,"speaker":"結衣","speaker_en":"Yui","register":"keigo","honorific":false,"ja":"はい！　いらっしゃいませ、カフェ・ルミエールへようこそ！","en":"Right! Hello, and welcome to Café Lumière!"}
+{"id":"s04-03","scene":"s04","line":3,"speaker":"店長","speaker_en":"Manager","register":"casual","honorific":true,"ja":"うん、いい声だ。お客様をお席にご案内するときは、手のひらで示してね。","en":"Good, nice and clear. When you show customers to their seats, gesture with your open palm."}
+{"id":"s04-04","scene":"s04","line":4,"speaker":"結衣","speaker_en":"Yui","register":"keigo","honorific":false,"ja":"かしこまりました。","en":"Certainly."}
+{"id":"s04-05","scene":"s04","line":5,"speaker":"客","speaker_en":"Customer","register":"polite","honorific":false,"ja":"すみません、注文いいですか。","en":"Excuse me, can I order?"}
+{"id":"s04-06","scene":"s04","line":6,"speaker":"結衣","speaker_en":"Yui","register":"keigo","honorific":false,"ja":"はい、ただいま伺います。","en":"Yes, I'll be right with you."}
+{"id":"s04-07","scene":"s04","line":7,"speaker":"客","speaker_en":"Customer","register":"polite","honorific":false,"ja":"ブレンドコーヒーと、このチーズケーキをください。","en":"A blend coffee and this cheesecake, please."}
+{"id":"s04-08","scene":"s04","line":8,"speaker":"結衣","speaker_en":"Yui","register":"keigo","honorific":false,"ja":"ブレンドコーヒーとチーズケーキでございますね。少々お待ちくださいませ。","en":"That's one blend coffee and one cheesecake. Please wait just a moment."}
+{"id":"s04-09","scene":"s04","line":9,"speaker":"店長","speaker_en":"Manager","register":"casual","honorific":true,"ja":"……佐倉さん、チーズケーキは本日売り切れなんだ。","en":"...Sakura-san, the cheesecake is sold out today."}
+{"id":"s04-10","scene":"s04","line":10,"speaker":"結衣","speaker_en":"Yui","register":"keigo","honorific":false,"ja":"えっ！？　し、失礼いたしました！","en":"What!? I-I'm terribly sorry!"}
+{"id":"s04-11","scene":"s04","line":11,"speaker":"結衣","speaker_en":"Yui","register":"keigo","honorific":true,"ja":"大変申し訳ございません、お客様。チーズケーキはただいま品切れとなっております。","en":"I'm very sorry. We're currently out of cheesecake."}
+{"id":"s04-12","scene":"s04","line":12,"speaker":"客","speaker_en":"Customer","register":"polite","honorific":false,"ja":"そうなんですか。じゃあ、おすすめは何ですか？","en":"Oh, really? Then what do you recommend?"}
+{"id":"s04-13","scene":"s04","line":13,"speaker":"結衣","speaker_en":"Yui","register":"keigo","honorific":false,"ja":"本日のおすすめは、季節限定の栗のタルトでございます。","en":"Today's recommendation is our seasonal chestnut tart."}
+{"id":"s04-14","scene":"s04","line":14,"speaker":"客","speaker_en":"Customer","register":"casual","honorific":false,"ja":"じゃあそれで。","en":"I'll have that, then."}
+{"id":"s04-15","scene":"s04","line":15,"speaker":"店長","speaker_en":"Manager","register":"casual","honorific":false,"ja":"ナイスリカバリー。その調子で頼むよ。","en":"Nice recovery. Keep it up."}
+{"id":"s05-01","scene":"s05","line":1,"speaker":"竜二","speaker_en":"Ryuji","register":"rough","honorific":false,"ja":"おい、てめえ。どこ見て歩いてんだ、コラ。","en":"Hey, you. Watch where the hell you're going."}
+{"id":"s05-02","scene":"s05","line":2,"speaker":"遥斗","speaker_en":"Haruto","register":"polite","honorific":false,"ja":"あ、すみません。ちょっと急いでて……","en":"Oh, sorry. I'm kind of in a hurry..."}
+{"id":"s05-03","scene":"s05","line":3,"speaker":"鉄","speaker_en":"Tetsu","register":"rough","honorific":true,"ja":"兄貴にぶつかっといて、「すみません」で済むと思ってんのか？","en":"You bump into the boss and think saying sorry is enough?"}
+{"id":"s05-04","scene":"s05","line":4,"speaker":"竜二","speaker_en":"Ryuji","register":"rough","honorific":false,"ja":"鉄、黙ってろ。","en":"Tetsu, shut up."}
+{"id":"s05-05","scene":"s05","line":5,"speaker":"竜二","speaker_en":"Ryuji","register":"rough","honorific":false,"ja":"……その制服、緑ヶ丘のヤツか。","en":"...That uniform. You're from Midorigaoka, huh?"}
+{"id":"s05-06","scene":"s05","line":6,"speaker":"遥斗","speaker_en":"Haruto","register":"polite","honorific":false,"ja":"そうですけど、それが何か？","en":"Yeah, so what?"}
+{"id":"s05-07","scene":"s05","line":7,"speaker":"竜二","speaker_en":"Ryuji","register":"rough","honorific":false,"ja":"先週うちのモンが世話になったらしいじゃねえか。","en":"I hear one of my boys got roughed up by your lot last week."}
+{"id":"s05-08","scene":"s05","line":8,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"知りませんよ、そんなの。俺には関係ない。","en":"I don't know anything about that. It's got nothing to do with me."}
+{"id":"s05-09","scene":"s05","line":9,"speaker":"鉄","speaker_en":"Tetsu","register":"rough","honorific":false,"ja":"とぼけてんじゃねえぞ、オラァ！","en":"Don't play dumb with me, punk!"}
+{"id":"s05-10","scene":"s05","line":10,"speaker":"ナレーション","speaker_en":"Narration","register":"narration","honorific":false,"ja":"鉄が拳を振り上げた、その瞬間だった。","en":"It happened just as Tetsu raised his fist."}
+{"id":"s05-11","scene":"s05","line":11,"speaker":"竜二","speaker_en":"Ryuji","register":"rough","honorific":false,"ja":"やめろっつってんだろうが！","en":"I told you to knock it off!"}
+{"id":"s05-12","scene":"s05","line":12,"speaker":"鉄","speaker_en":"Tetsu","register":"rough","honorific":true,"ja":"ひっ……す、すんません、兄貴。","en":"Eek... S-sorry, boss."}
+{"id":"s05-13","scene":"s05","line":13,"speaker":"竜二","speaker_en":"Ryuji","register":"rough","honorific":false,"ja":"……行けよ。今日のところは見逃してやる。","en":"...Get lost. I'll let you off for today."}
+{"id":"s05-14","scene":"s05","line":14,"speaker":"遥斗","speaker_en":"Haruto","register":"polite","honorific":false,"ja":"ど、どうも……","en":"Th-thanks..."}
+{"id":"s05-15","scene":"s05","line":15,"speaker":"竜二","speaker_en":"Ryuji","register":"rough","honorific":false,"ja":"勘違いすんなよ。次に会ったら容赦しねえからな。","en":"Don't get the wrong idea. Next time we meet, I won't go easy on you."}
+{"id":"s06-01","scene":"s06","line":1,"speaker":"リーゼ","speaker_en":"Liese","register":"archaic","honorific":true,"ja":"陛下、北方国境より只今帰還いたしました。","en":"Your Majesty, I have just returned from the northern border."}
+{"id":"s06-02","scene":"s06","line":2,"speaker":"国王","speaker_en":"King","register":"archaic","honorific":false,"ja":"面を上げよ、リーゼ。長旅、大儀であった。","en":"Raise your head, Liese. You have done well on your long journey."}
+{"id":"s06-03","scene":"s06","line":3,"speaker":"リーゼ","speaker_en":"Liese","register":"archaic","honorific":false,"ja":"もったいなきお言葉にございます。","en":"You honor me with such words."}
+{"id":"s06-04","scene":"s06","line":4,"speaker":"国王","speaker_en":"King","register":"archaic","honorific":false,"ja":"して、北の様子はどうであった。","en":"And what of the north? How did you find it?"}
+{"id":"s06-05","scene":"s06","line":5,"speaker":"リーゼ","speaker_en":"Liese","register":"archaic","honorific":false,"ja":"魔物の群れが日に日に数を増しております。砦も長くは持ちますまい。","en":"The monster hordes grow larger by the day. The fortress will not hold for long."}
+{"id":"s06-06","scene":"s06","line":6,"speaker":"宰相","speaker_en":"Chancellor","register":"archaic","honorific":true,"ja":"陛下、騎士団長殿は少々大げさに申しておるのでは。","en":"Your Majesty, perhaps the Knight Captain exaggerates somewhat."}
+{"id":"s06-07","scene":"s06","line":7,"speaker":"リーゼ","speaker_en":"Liese","register":"archaic","honorific":true,"ja":"宰相殿、私は己の目で見たことのみを申し上げております。","en":"Lord Chancellor, I speak only of what I have seen with my own eyes."}
+{"id":"s06-08","scene":"s06","line":8,"speaker":"国王","speaker_en":"King","register":"archaic","honorific":false,"ja":"控えよ、グラウス。余はリーゼを信じておる。","en":"Hold your tongue, Grauss. I trust Liese."}
+{"id":"s06-09","scene":"s06","line":9,"speaker":"宰相","speaker_en":"Chancellor","register":"archaic","honorific":false,"ja":"……出過ぎた真似をいたしました。","en":"...I overstepped my bounds."}
+{"id":"s06-10","scene":"s06","line":10,"speaker":"国王","speaker_en":"King","register":"archaic","honorific":false,"ja":"リーゼよ、援軍が要るか。","en":"Liese, do you require reinforcements?"}
+{"id":"s06-11","scene":"s06","line":11,"speaker":"リーゼ","speaker_en":"Liese","register":"archaic","honorific":false,"ja":"恐れながら、騎兵三百をお貸しいただきたく存じます。","en":"With respect, I humbly request the loan of three hundred cavalry."}
+{"id":"s06-12","scene":"s06","line":12,"speaker":"国王","speaker_en":"King","register":"archaic","honorific":false,"ja":"よかろう。明朝、出立せよ。","en":"Very well. Depart at dawn."}
+{"id":"s06-13","scene":"s06","line":13,"speaker":"リーゼ","speaker_en":"Liese","register":"archaic","honorific":false,"ja":"御意。この命に代えましても、必ずや北を守り抜いてみせます。","en":"As you command. I will defend the north, even if it costs me my life."}
+{"id":"s06-14","scene":"s06","line":14,"speaker":"国王","speaker_en":"King","register":"archaic","honorific":false,"ja":"命を粗末にするでないぞ。そなたは余の剣なのだからな。","en":"Do not throw your life away. You are my sword, after all."}
+{"id":"s06-15","scene":"s06","line":15,"speaker":"ナレーション","speaker_en":"Narration","register":"narration","honorific":false,"ja":"玉座の間に、重い沈黙が落ちた。","en":"A heavy silence fell over the throne room."}
+{"id":"s07-01","scene":"s07","line":1,"speaker":"ミルダ","speaker_en":"Milda","register":"archaic","honorific":false,"ja":"これ、ノア！　鍋をかき混ぜる手が止まっておるぞ。","en":"Hey, Noah! Your hand has stopped stirring the pot."}
+{"id":"s07-02","scene":"s07","line":2,"speaker":"ノア","speaker_en":"Noah","register":"polite","honorific":true,"ja":"す、すみません師匠！　つい、うとうとしてしまって。","en":"S-sorry, Master! I just started nodding off."}
+{"id":"s07-03","scene":"s07","line":3,"speaker":"ミルダ","speaker_en":"Milda","register":"archaic","honorific":false,"ja":"まったく、近頃の若い者は根気が足りんのう。","en":"Honestly, young folk these days have no patience."}
+{"id":"s07-04","scene":"s07","line":4,"speaker":"ノア","speaker_en":"Noah","register":"polite","honorific":true,"ja":"師匠だって見た目は僕より若いじゃないですか。","en":"But you look younger than me, Master."}
+{"id":"s07-05","scene":"s07","line":5,"speaker":"ミルダ","speaker_en":"Milda","register":"archaic","honorific":false,"ja":"見た目の話をするでない！　わしはこれでも三百年生きておるのじゃ。","en":"Don't bring up my looks! I'll have you know I've lived for three hundred years."}
+{"id":"s07-06","scene":"s07","line":6,"speaker":"ノア","speaker_en":"Noah","register":"keigo","honorific":false,"ja":"はいはい、存じております。","en":"Yes, yes, I'm well aware."}
+{"id":"s07-07","scene":"s07","line":7,"speaker":"ミルダ","speaker_en":"Milda","register":"archaic","honorific":false,"ja":"「はい」は一回でよい。……さて、薬の色はどうじゃ？","en":"One yes is enough. ...Now then, what color is the potion?"}
+{"id":"s07-08","scene":"s07","line":8,"speaker":"ノア","speaker_en":"Noah","register":"polite","honorific":false,"ja":"ええと、紫から緑に変わりました。","en":"Um, it's changed from purple to green."}
+{"id":"s07-09","scene":"s07","line":9,"speaker":"ミルダ","speaker_en":"Milda","register":"archaic","honorific":false,"ja":"ほう、上出来じゃ。そこに月光草をひとつまみ入れるのじゃ。","en":"Oh ho, well done. Now add a pinch of moonlight grass."}
+{"id":"s07-10","scene":"s07","line":10,"speaker":"ノア","speaker_en":"Noah","register":"polite","honorific":false,"ja":"ひとつまみって、どのくらいですか？","en":"How much is a pinch?"}
+{"id":"s07-11","scene":"s07","line":11,"speaker":"ミルダ","speaker_en":"Milda","register":"archaic","honorific":false,"ja":"指でつまめるくらいに決まっておろう。","en":"As much as you can pinch between your fingers, obviously."}
+{"id":"s07-12","scene":"s07","line":12,"speaker":"ナレーション","speaker_en":"Narration","register":"narration","honorific":false,"ja":"ノアがおそるおそる草を落とすと、鍋がぼんっと音を立てた。","en":"When Noah timidly dropped the herb in, the pot went off with a pop."}
+{"id":"s07-13","scene":"s07","line":13,"speaker":"ノア","speaker_en":"Noah","register":"casual","honorific":false,"ja":"うわっ！　け、煙が……！","en":"Whoa! Th-there's smoke...!"}
+{"id":"s07-14","scene":"s07","line":14,"speaker":"ミルダ","speaker_en":"Milda","register":"archaic","honorific":false,"ja":"誰がひと握り入れろと言うた！　ひとつまみじゃと申したであろうが！","en":"Who told you to put in a handful!? I said a pinch, did I not!?"}
+{"id":"s07-15","scene":"s07","line":15,"speaker":"ノア","speaker_en":"Noah","register":"polite","honorific":false,"ja":"ご、ごめんなさい……。","en":"I-I'm sorry..."}
+{"id":"s08-01","scene":"s08","line":1,"speaker":"お福","speaker_en":"Ofuku","register":"keigo","honorific":true,"ja":"いらっしゃいまし。お侍様、お茶をお持ちいたしましょうか。","en":"Welcome, good samurai. Shall I bring you some tea?"}
+{"id":"s08-02","scene":"s08","line":2,"speaker":"十兵衛","speaker_en":"Jubei","register":"archaic","honorific":false,"ja":"かたじけない。団子もひと皿頼めるでござるか。","en":"Much obliged. Might I also trouble you for a plate of dumplings?"}
+{"id":"s08-03","scene":"s08","line":3,"speaker":"お福","speaker_en":"Ofuku","register":"keigo","honorific":false,"ja":"はい、ただいま。","en":"Yes, right away."}
+{"id":"s08-04","scene":"s08","line":4,"speaker":"十兵衛","speaker_en":"Jubei","register":"archaic","honorific":false,"ja":"……この辺りは、ずいぶんと静かでござるな。","en":"...It is rather quiet around these parts."}
+{"id":"s08-05","scene":"s08","line":5,"speaker":"お福","speaker_en":"Ofuku","register":"keigo","honorific":false,"ja":"ええ。近ごろは峠に山賊が出るとかで、旅のお方もめっきり減ってしまいまして。","en":"Yes. They say bandits have been showing up on the pass lately, so there are hardly any travelers anymore."}
+{"id":"s08-06","scene":"s08","line":6,"speaker":"十兵衛","speaker_en":"Jubei","register":"archaic","honorific":false,"ja":"山賊とな。","en":"Bandits, you say?"}
+{"id":"s08-07","scene":"s08","line":7,"speaker":"お福","speaker_en":"Ofuku","register":"keigo","honorific":true,"ja":"お侍様も、峠を越えるのはおやめになったほうがよろしゅうございます。","en":"You would do well not to cross the pass either, sir."}
+{"id":"s08-08","scene":"s08","line":8,"speaker":"十兵衛","speaker_en":"Jubei","register":"archaic","honorific":false,"ja":"心配ご無用。拙者、逃げ足だけは速いゆえ。","en":"No need to worry. If there is one thing I am good at, it is running away."}
+{"id":"s08-09","scene":"s08","line":9,"speaker":"お福","speaker_en":"Ofuku","register":"keigo","honorific":false,"ja":"まあ、ご冗談を。","en":"Oh my, you jest."}
+{"id":"s08-10","scene":"s08","line":10,"speaker":"ナレーション","speaker_en":"Narration","register":"narration","honorific":false,"ja":"そのとき、表で荒々しい声が上がった。","en":"Just then, a rough voice rang out from outside."}
+{"id":"s08-11","scene":"s08","line":11,"speaker":"山賊","speaker_en":"Bandit","register":"rough","honorific":false,"ja":"おうおう、ここが噂の茶屋か！　親分のお通りだ、酒を出しやがれ！","en":"Well, well, so this is the famous teahouse! Make way for the boss, and bring out the sake!"}
+{"id":"s08-12","scene":"s08","line":12,"speaker":"お福","speaker_en":"Ofuku","register":"casual","honorific":false,"ja":"ひっ……！","en":"Eek...!"}
+{"id":"s08-13","scene":"s08","line":13,"speaker":"十兵衛","speaker_en":"Jubei","register":"archaic","honorific":true,"ja":"お福殿、奥へ下がっておられよ。","en":"Ofuku-dono, please step back inside."}
+{"id":"s08-14","scene":"s08","line":14,"speaker":"山賊","speaker_en":"Bandit","register":"rough","honorific":false,"ja":"なんだぁ、てめえ。痩せ浪人がしゃしゃり出てくんじゃねえ！","en":"Who the hell are you? Stay out of this, you scrawny ronin!"}
+{"id":"s08-15","scene":"s08","line":15,"speaker":"十兵衛","speaker_en":"Jubei","register":"archaic","honorific":false,"ja":"拙者の団子が冷めてしまうゆえ、手短に済ませるでござる。","en":"My dumplings are getting cold, so I shall keep this brief."}
+{"id":"s09-01","scene":"s09","line":1,"speaker":"西村","speaker_en":"Nishimura","register":"keigo","honorific":false,"ja":"部長、おはようございます。今、少々お時間よろしいでしょうか。","en":"Good morning, sir. Do you have a moment?"}
+{"id":"s09-02","scene":"s09","line":2,"speaker":"大山","speaker_en":"Oyama","register":"casual","honorific":true,"ja":"ああ、西村くん。どうした？","en":"Ah, Nishimura-kun. What is it?"}
+{"id":"s09-03","scene":"s09","line":3,"speaker":"西村","speaker_en":"Nishimura","register":"keigo","honorific":true,"ja":"三ツ星商事様へのお見積もりの件で、ご確認いただきたい点がございまして。","en":"There's something I'd like you to check regarding the estimate for Mitsuboshi Trading."}
+{"id":"s09-04","scene":"s09","line":4,"speaker":"大山","speaker_en":"Oyama","register":"casual","honorific":false,"ja":"ふむ……この値引き率、誰が決めたんだ？","en":"Hmm... Who decided on this discount rate?"}
+{"id":"s09-05","scene":"s09","line":5,"speaker":"西村","speaker_en":"Nishimura","register":"keigo","honorific":false,"ja":"申し訳ございません、先方のご要望をそのまま反映してしまいました。","en":"I'm very sorry. I simply put in what the client requested."}
+{"id":"s09-06","scene":"s09","line":6,"speaker":"大山","speaker_en":"Oyama","register":"casual","honorific":false,"ja":"先方の言いなりになるのが営業じゃないぞ。","en":"Doing whatever the client says isn't what sales is about."}
+{"id":"s09-07","scene":"s09","line":7,"speaker":"西村","speaker_en":"Nishimura","register":"keigo","honorific":false,"ja":"おっしゃる通りです。すぐに修正いたします。","en":"You're absolutely right. I'll fix it right away."}
+{"id":"s09-08","scene":"s09","line":8,"speaker":"大山","speaker_en":"Oyama","register":"casual","honorific":false,"ja":"十時の電話までに間に合わせてくれ。","en":"Get it done before the ten o'clock call."}
+{"id":"s09-09","scene":"s09","line":9,"speaker":"西村","speaker_en":"Nishimura","register":"keigo","honorific":false,"ja":"承知いたしました。","en":"Understood."}
+{"id":"s09-10","scene":"s09","line":10,"speaker":"ナレーション","speaker_en":"Narration","register":"narration","honorific":false,"ja":"九時五十八分。西村は震える指で受話器を取った。","en":"9:58. Nishimura picked up the receiver with trembling fingers."}
+{"id":"s09-11","scene":"s09","line":11,"speaker":"西村","speaker_en":"Nishimura","register":"keigo","honorific":false,"ja":"お世話になっております。山風物産の西村でございます。","en":"Thank you for your continued business. This is Nishimura from Yamakaze Corporation."}
+{"id":"s09-12","scene":"s09","line":12,"speaker":"取引先","speaker_en":"Client","register":"keigo","honorific":true,"ja":"ああ、西村さん。お見積もり、拝見しましたよ。","en":"Ah, Nishimura-san. I've looked over the estimate."}
+{"id":"s09-13","scene":"s09","line":13,"speaker":"取引先","speaker_en":"Client","register":"keigo","honorific":false,"ja":"正直に申し上げて、もう少し勉強していただけると助かるんですがね。","en":"To be honest, it would help us if you could bring the price down a little more."}
+{"id":"s09-14","scene":"s09","line":14,"speaker":"西村","speaker_en":"Nishimura","register":"keigo","honorific":false,"ja":"恐れ入りますが、こちらが弊社として精一杯の金額でございます。","en":"I'm afraid this is the best price our company can offer."}
+{"id":"s09-15","scene":"s09","line":15,"speaker":"大山","speaker_en":"Oyama","register":"casual","honorific":false,"ja":"（……よし、よく言った）","en":"(...Good. Well said.)"}
+{"id":"s10-01","scene":"s10","line":1,"speaker":"霧生","speaker_en":"Kiryu","register":"rough","honorific":false,"ja":"で、昨夜の十一時、あんたはどこにいた？","en":"So, where were you at eleven last night?"}
+{"id":"s10-02","scene":"s10","line":2,"speaker":"松本","speaker_en":"Matsumoto","register":"polite","honorific":false,"ja":"で、ですから、フロントで夜勤をしていたと何度も申し上げているじゃないですか。","en":"L-like I've told you over and over, I was working the night shift at the front desk."}
+{"id":"s10-03","scene":"s10","line":3,"speaker":"霧生","speaker_en":"Kiryu","register":"rough","honorific":false,"ja":"防犯カメラには、あんたが持ち場を離れる姿が映ってるんだがな。","en":"Funny, the security camera shows you leaving your post."}
+{"id":"s10-04","scene":"s10","line":4,"speaker":"松本","speaker_en":"Matsumoto","register":"polite","honorific":false,"ja":"それは……ト、トイレに行っただけです。","en":"That's... I-I just went to the bathroom."}
+{"id":"s10-05","scene":"s10","line":5,"speaker":"早瀬","speaker_en":"Hayase","register":"polite","honorific":false,"ja":"二十分もですか？","en":"For twenty minutes?"}
+{"id":"s10-06","scene":"s10","line":6,"speaker":"松本","speaker_en":"Matsumoto","register":"polite","honorific":false,"ja":"お腹の調子が悪かったんですよ！","en":"I had an upset stomach!"}
+{"id":"s10-07","scene":"s10","line":7,"speaker":"霧生","speaker_en":"Kiryu","register":"rough","honorific":false,"ja":"ほう。それにしちゃ、エレベーターで最上階に向かってたみてえだが。","en":"Oh yeah? Then how come it looks like you took the elevator to the top floor?"}
+{"id":"s10-08","scene":"s10","line":8,"speaker":"ナレーション","speaker_en":"Narration","register":"narration","honorific":false,"ja":"松本の顔から、さっと血の気が引いた。","en":"The color drained from Matsumoto's face."}
+{"id":"s10-09","scene":"s10","line":9,"speaker":"早瀬","speaker_en":"Hayase","register":"polite","honorific":true,"ja":"霧生さん、少し休憩を入れませんか。","en":"Kiryu-san, shall we take a short break?"}
+{"id":"s10-10","scene":"s10","line":10,"speaker":"霧生","speaker_en":"Kiryu","register":"rough","honorific":false,"ja":"……いいだろう。コーヒーでも持ってきてやれ。","en":"...Fine. Go get him a coffee or something."}
+{"id":"s10-11","scene":"s10","line":11,"speaker":"早瀬","speaker_en":"Hayase","register":"keigo","honorific":true,"ja":"はい。松本さん、お砂糖とミルクはどうされますか？","en":"Okay. Matsumoto-san, would you like sugar and milk?"}
+{"id":"s10-12","scene":"s10","line":12,"speaker":"松本","speaker_en":"Matsumoto","register":"polite","honorific":false,"ja":"あ……ブラックで、お願いします。","en":"Ah... Black, please."}
+{"id":"s10-13","scene":"s10","line":13,"speaker":"霧生","speaker_en":"Kiryu","register":"rough","honorific":false,"ja":"落ち着いたら、本当のことを話してもらうぞ。","en":"Once you've calmed down, you're going to tell us the truth."}
+{"id":"s10-14","scene":"s10","line":14,"speaker":"松本","speaker_en":"Matsumoto","register":"polite","honorific":true,"ja":"……刑事さん。もし話したら、僕は守ってもらえるんですか？","en":"...Detective. If I talk, will you protect me?"}
+{"id":"s10-15","scene":"s10","line":15,"speaker":"霧生","speaker_en":"Kiryu","register":"rough","honorific":false,"ja":"それは、あんたの話次第だな。","en":"That depends on what you tell us."}
+{"id":"s11-01","scene":"s11","line":1,"speaker":"ナレーション","speaker_en":"Narration","register":"narration","honorific":false,"ja":"雨は、夕方からずっと降り続いていた。","en":"The rain had kept falling since early evening."}
+{"id":"s11-02","scene":"s11","line":2,"speaker":"ナレーション","speaker_en":"Narration","register":"narration","honorific":false,"ja":"傘を忘れた俺は、商店街のアーケードの下で足を止めた。","en":"Having forgotten my umbrella, I stopped under the roof of the shopping arcade."}
+{"id":"s11-03","scene":"s11","line":3,"speaker":"ナレーション","speaker_en":"Narration","register":"narration","honorific":false,"ja":"シャッターの閉まった店が並び、通りには人影ひとつない。","en":"Shuttered shops lined the street, and there wasn't a soul in sight."}
+{"id":"s11-04","scene":"s11","line":4,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"……最近の美緒、なんか変だよな。","en":"...Mio's been kind of weird lately."}
+{"id":"s11-05","scene":"s11","line":5,"speaker":"ナレーション","speaker_en":"Narration","register":"narration","honorific":false,"ja":"口に出してみると、胸の奥がわずかにざわついた。","en":"Saying it out loud made something stir faintly deep in my chest."}
+{"id":"s11-06","scene":"s11","line":6,"speaker":"ナレーション","speaker_en":"Narration","register":"narration","honorific":false,"ja":"昔はなんでも話してくれたのに、ここ一週間は目も合わせてくれない。","en":"She used to tell me everything, but for the past week she won't even look me in the eye."}
+{"id":"s11-07","scene":"s11","line":7,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"俺、何かしたっけ……。","en":"Did I do something...?"}
+{"id":"s11-08","scene":"s11","line":8,"speaker":"ナレーション","speaker_en":"Narration","register":"narration","honorific":false,"ja":"答えの出ない問いを抱えたまま、俺は濡れたアスファルトを見つめた。","en":"Holding on to a question with no answer, I stared at the wet asphalt."}
+{"id":"s11-09","scene":"s11","line":9,"speaker":"ナレーション","speaker_en":"Narration","register":"narration","honorific":false,"ja":"そのとき、背後から聞き慣れた足音が近づいてきた。","en":"Just then, familiar footsteps approached from behind."}
+{"id":"s11-10","scene":"s11","line":10,"speaker":"美緒","speaker_en":"Mio","register":"casual","honorific":false,"ja":"……ハル？　傘、ないの？","en":"...Haru? Don't you have an umbrella?"}
+{"id":"s11-11","scene":"s11","line":11,"speaker":"ナレーション","speaker_en":"Narration","register":"narration","honorific":false,"ja":"振り返ると、水色の傘を差した美緒が、少し困ったように笑っていた。","en":"When I turned around, Mio was standing there under a light blue umbrella, smiling a little awkwardly."}
+{"id":"s11-12","scene":"s11","line":12,"speaker":"美緒","speaker_en":"Mio","register":"casual","honorific":false,"ja":"入ってく？　狭いけど。","en":"Want to share? It's a bit cramped, though."}
+{"id":"s11-13","scene":"s11","line":13,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"……いいのか？","en":"...You sure?"}
+{"id":"s11-14","scene":"s11","line":14,"speaker":"美緒","speaker_en":"Mio","register":"casual","honorific":false,"ja":"今さら遠慮しないでよ。幼なじみでしょ。","en":"Don't be shy now. We're childhood friends, aren't we?"}
+{"id":"s12-01","scene":"s12","line":1,"speaker":"健太","speaker_en":"Kenta","register":"rough","honorific":true,"ja":"兄貴！　大変っす！","en":"Big bro! We got trouble!"}
+{"id":"s12-02","scene":"s12","line":2,"speaker":"剛","speaker_en":"Tsuyoshi","register":"rough","honorific":true,"ja":"騒ぐんじゃねえ。親父が昼寝してんだろうが。","en":"Pipe down. Pops is taking a nap."}
+{"id":"s12-03","scene":"s12","line":3,"speaker":"健太","speaker_en":"Kenta","register":"rough","honorific":false,"ja":"す、すんません……でも、駅前のシマで、よそのモンが勝手に商売してるんすよ。","en":"S-sorry... but some outsiders are doing business on our turf by the station without permission."}
+{"id":"s12-04","scene":"s12","line":4,"speaker":"剛","speaker_en":"Tsuyoshi","register":"rough","honorific":false,"ja":"どこの組だ。","en":"Which family?"}
+{"id":"s12-05","scene":"s12","line":5,"speaker":"健太","speaker_en":"Kenta","register":"rough","honorific":false,"ja":"それが、わかんねえんす。見たことねえ顔ばっかで。","en":"That's the thing, I dunno. They're all faces I've never seen before."}
+{"id":"s12-06","scene":"s12","line":6,"speaker":"剛","speaker_en":"Tsuyoshi","register":"rough","honorific":false,"ja":"ちっ、面倒くせえな。","en":"Tch, what a pain."}
+{"id":"s12-07","scene":"s12","line":7,"speaker":"黒田","speaker_en":"Kuroda","register":"rough","honorific":false,"ja":"……おい、何の騒ぎだ。","en":"...Hey, what's all the racket?"}
+{"id":"s12-08","scene":"s12","line":8,"speaker":"剛","speaker_en":"Tsuyoshi","register":"rough","honorific":true,"ja":"親父、起こしちまってすいやせん。","en":"Sorry for waking you, Pops."}
+{"id":"s12-09","scene":"s12","line":9,"speaker":"黒田","speaker_en":"Kuroda","register":"rough","honorific":false,"ja":"構わねえ。話は聞こえてた。","en":"Doesn't matter. I heard everything."}
+{"id":"s12-10","scene":"s12","line":10,"speaker":"黒田","speaker_en":"Kuroda","register":"rough","honorific":false,"ja":"剛、明日の晩、そいつらの頭に会ってこい。手は出すなよ。","en":"Tsuyoshi, go meet their leader tomorrow night. And keep your hands to yourself."}
+{"id":"s12-11","scene":"s12","line":11,"speaker":"剛","speaker_en":"Tsuyoshi","register":"rough","honorific":false,"ja":"……話し合い、っすか。","en":"...You mean talk it out?"}
+{"id":"s12-12","scene":"s12","line":12,"speaker":"黒田","speaker_en":"Kuroda","register":"rough","honorific":false,"ja":"今どき、喧嘩で飯は食えねえんだよ。","en":"These days, you can't make a living by fighting."}
+{"id":"s12-13","scene":"s12","line":13,"speaker":"健太","speaker_en":"Kenta","register":"rough","honorific":true,"ja":"さすが親父っす……！","en":"That's Pops for you...!"}
+{"id":"s12-14","scene":"s12","line":14,"speaker":"黒田","speaker_en":"Kuroda","register":"rough","honorific":false,"ja":"健太、てめえは茶でも淹れてこい。","en":"Kenta, you go make some tea."}
+{"id":"s12-15","scene":"s12","line":15,"speaker":"健太","speaker_en":"Kenta","register":"rough","honorific":false,"ja":"うっす！","en":"Yes, sir!"}
+{"id":"s13-01","scene":"s13","line":1,"speaker":"千早","speaker_en":"Chihaya","register":"keigo","honorific":false,"ja":"こんばんは。お祭り、楽しんでいらっしゃいますか？","en":"Good evening. Are you enjoying the festival?"}
+{"id":"s13-02","scene":"s13","line":2,"speaker":"蒼","speaker_en":"Aoi","register":"polite","honorific":false,"ja":"あ、はい。でも、友達とはぐれちゃって……","en":"Oh, yes. But I got separated from my friends..."}
+{"id":"s13-03","scene":"s13","line":3,"speaker":"千早","speaker_en":"Chihaya","register":"keigo","honorific":false,"ja":"それはお困りでしょう。よろしければ、社務所でお休みになっていってください。","en":"That must be troubling. If you like, please rest a while at the shrine office."}
+{"id":"s13-04","scene":"s13","line":4,"speaker":"蒼","speaker_en":"Aoi","register":"polite","honorific":true,"ja":"いいんですか？　巫女さんって、お忙しいんじゃ……","en":"Are you sure? Aren't shrine maidens busy...?"}
+{"id":"s13-05","scene":"s13","line":5,"speaker":"千早","speaker_en":"Chihaya","register":"polite","honorific":false,"ja":"ふふ、今は休憩中ですので。","en":"Hehe, I'm on my break right now."}
+{"id":"s13-06","scene":"s13","line":6,"speaker":"ナレーション","speaker_en":"Narration","register":"narration","honorific":false,"ja":"境内の奥へ進むと、提灯の明かりがふっと途切れた。","en":"As we went deeper into the shrine grounds, the line of paper lanterns came to an abrupt end."}
+{"id":"s13-07","scene":"s13","line":7,"speaker":"蒼","speaker_en":"Aoi","register":"casual","honorific":false,"ja":"あれ……あそこにいるの、白い狐？","en":"Huh... Is that a white fox over there?"}
+{"id":"s13-08","scene":"s13","line":8,"speaker":"千早","speaker_en":"Chihaya","register":"keigo","honorific":true,"ja":"まあ。お狐様がお姿を見せるなんて、珍しいこと。","en":"Oh my. It's rare for Lord Fox to show himself."}
+{"id":"s13-09","scene":"s13","line":9,"speaker":"白狐","speaker_en":"White Fox","register":"archaic","honorific":false,"ja":"……ほう、人の子か。そなた、良い匂いがするのう。","en":"...Oh? A child of man. You have a pleasant scent about you."}
+{"id":"s13-10","scene":"s13","line":10,"speaker":"蒼","speaker_en":"Aoi","register":"casual","honorific":false,"ja":"き、狐がしゃべった！？","en":"Th-the fox just talked!?"}
+{"id":"s13-11","scene":"s13","line":11,"speaker":"千早","speaker_en":"Chihaya","register":"polite","honorific":true,"ja":"お狐様、お客様を驚かせてはいけませんよ。","en":"Lord Fox, you mustn't startle our guests."}
+{"id":"s13-12","scene":"s13","line":12,"speaker":"白狐","speaker_en":"White Fox","register":"archaic","honorific":false,"ja":"驚かせたつもりはない。わしはただ、その手の綿あめが気になっただけじゃ。","en":"I meant no such thing. I was merely curious about the cotton candy in your hand."}
+{"id":"s13-13","scene":"s13","line":13,"speaker":"蒼","speaker_en":"Aoi","register":"polite","honorific":false,"ja":"……食べます？","en":"...Do you want some?"}
+{"id":"s13-14","scene":"s13","line":14,"speaker":"白狐","speaker_en":"White Fox","register":"archaic","honorific":false,"ja":"うむ、苦しゅうない。","en":"Mm, very well. I shall accept."}
+{"id":"s13-15","scene":"s13","line":15,"speaker":"千早","speaker_en":"Chihaya","register":"keigo","honorific":true,"ja":"申し訳ございません。お狐様は、甘いものに目がなくて。","en":"I'm terribly sorry. Lord Fox has a weakness for sweets."}
+{"id":"s14-01","scene":"s14","line":1,"speaker":"茜","speaker_en":"Akane","register":"casual","honorific":false,"ja":"ちょっと青山、そこの飾り、曲がってるんだけど。","en":"Hey, Aoyama, that decoration over there is crooked."}
+{"id":"s14-02","scene":"s14","line":2,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"え、どこ？","en":"Huh, where?"}
+{"id":"s14-03","scene":"s14","line":3,"speaker":"茜","speaker_en":"Akane","register":"casual","honorific":false,"ja":"左！　あんたから見て左！　もう、本当に不器用なんだから。","en":"Left! Your left! Geez, you're so clumsy."}
+{"id":"s14-04","scene":"s14","line":4,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"悪かったな。委員長は帰らなくていいのか？","en":"Sorry about that. Don't you have to go home, class rep?"}
+{"id":"s14-05","scene":"s14","line":5,"speaker":"茜","speaker_en":"Akane","register":"casual","honorific":false,"ja":"べつに、あんたが心配で残ってるわけじゃないから。","en":"It's not like I'm staying because I'm worried about you or anything."}
+{"id":"s14-06","scene":"s14","line":6,"speaker":"茜","speaker_en":"Akane","register":"casual","honorific":false,"ja":"あんた一人に任せたら、文化祭までに終わらないでしょ。","en":"If I leave it all to you, it'll never be done in time for the festival."}
+{"id":"s14-07","scene":"s14","line":7,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"はいはい。……でも、ありがとな。","en":"Yeah, yeah. ...But thanks."}
+{"id":"s14-08","scene":"s14","line":8,"speaker":"茜","speaker_en":"Akane","register":"casual","honorific":false,"ja":"なっ……！？　お、お礼なんていらないわよ！","en":"Wha...!? I-I don't need your thanks!"}
+{"id":"s14-09","scene":"s14","line":9,"speaker":"ナレーション","speaker_en":"Narration","register":"narration","honorific":false,"ja":"夕日のせいか、委員長の顔は真っ赤だった。","en":"Maybe it was the setting sun, but the class rep's face was bright red."}
+{"id":"s14-10","scene":"s14","line":10,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"そういえば、腹減ったな。帰りにコンビニ寄らないか？","en":"Come to think of it, I'm hungry. Want to stop by the convenience store on the way home?"}
+{"id":"s14-11","scene":"s14","line":11,"speaker":"茜","speaker_en":"Akane","register":"casual","honorific":false,"ja":"……あんたのおごりなら、考えてあげてもいいけど。","en":"...If you're paying, I might consider it."}
+{"id":"s14-12","scene":"s14","line":12,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"なんでだよ。","en":"How does that work?"}
+{"id":"s14-13","scene":"s14","line":13,"speaker":"茜","speaker_en":"Akane","register":"casual","honorific":false,"ja":"手伝ってあげたお礼でしょ。当然じゃない。","en":"It's your thank-you for my help. Obviously."}
+{"id":"s14-14","scene":"s14","line":14,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"さっき、お礼はいらないって言わなかったか？","en":"Didn't you just say you didn't need my thanks?"}
+{"id":"s14-15","scene":"s14","line":15,"speaker":"茜","speaker_en":"Akane","register":"casual","honorific":false,"ja":"う、うるさい！　さっさと片付けて行くわよ！","en":"Sh-shut up! Hurry and clean up, we're leaving!"}
+{"id":"s15-01","scene":"s15","line":1,"speaker":"ミネルヴァ","speaker_en":"MINERVA","register":"polite","honorific":false,"ja":"おはようございます、船長。冷凍睡眠からの覚醒を確認しました。","en":"Good morning, Captain. I have confirmed your awakening from cryosleep."}
+{"id":"s15-02","scene":"s15","line":2,"speaker":"カイ","speaker_en":"Kai","register":"casual","honorific":false,"ja":"……頭がガンガンする。ミネルヴァ、今どこだ？","en":"...My head is pounding. MINERVA, where are we?"}
+{"id":"s15-03","scene":"s15","line":3,"speaker":"ミネルヴァ","speaker_en":"MINERVA","register":"polite","honorific":false,"ja":"現在位置は、予定航路から約四十万キロメートル外れています。","en":"Our current position is approximately four hundred thousand kilometers off our planned course."}
+{"id":"s15-04","scene":"s15","line":4,"speaker":"カイ","speaker_en":"Kai","register":"casual","honorific":false,"ja":"はあ！？　なんでそんなことになってる！","en":"What!? How did that happen!?"}
+{"id":"s15-05","scene":"s15","line":5,"speaker":"ミネルヴァ","speaker_en":"MINERVA","register":"polite","honorific":false,"ja":"七十二時間前、未確認の重力波により航法システムに障害が発生しました。","en":"Seventy-two hours ago, an unidentified gravitational wave caused a failure in the navigation system."}
+{"id":"s15-06","scene":"s15","line":6,"speaker":"ロイ","speaker_en":"Roy","register":"casual","honorific":false,"ja":"おいおい、マジかよ……。エンジンは無事なのか？","en":"Whoa, seriously...? Is the engine okay?"}
+{"id":"s15-07","scene":"s15","line":7,"speaker":"ミネルヴァ","speaker_en":"MINERVA","register":"polite","honorific":false,"ja":"主機関は正常です。ただし、燃料残量は三十二パーセントです。","en":"The main engine is functioning normally. However, remaining fuel is at thirty-two percent."}
+{"id":"s15-08","scene":"s15","line":8,"speaker":"カイ","speaker_en":"Kai","register":"casual","honorific":false,"ja":"地球に戻るには足りるか？","en":"Is that enough to get back to Earth?"}
+{"id":"s15-09","scene":"s15","line":9,"speaker":"ミネルヴァ","speaker_en":"MINERVA","register":"polite","honorific":false,"ja":"計算中です。……否定。最寄りの補給ステーションへの寄港を推奨します。","en":"Calculating... Negative. I recommend docking at the nearest supply station."}
+{"id":"s15-10","scene":"s15","line":10,"speaker":"ロイ","speaker_en":"Roy","register":"casual","honorific":false,"ja":"最寄りって、どこだよ。","en":"And where's the nearest one?"}
+{"id":"s15-11","scene":"s15","line":11,"speaker":"ミネルヴァ","speaker_en":"MINERVA","register":"polite","honorific":false,"ja":"木星軌道上の民間ステーション「カリスト・ゲート」です。所要時間は十一日と予測されます。","en":"The civilian station Callisto Gate, in Jupiter orbit. Estimated travel time is eleven days."}
+{"id":"s15-12","scene":"s15","line":12,"speaker":"カイ","speaker_en":"Kai","register":"casual","honorific":false,"ja":"十一日か……食料はもつな？","en":"Eleven days, huh... We've got enough food, right?"}
+{"id":"s15-13","scene":"s15","line":13,"speaker":"ミネルヴァ","speaker_en":"MINERVA","register":"polite","honorific":false,"ja":"はい。ただし、ロイ機関士がおやつを控えた場合に限ります。","en":"Yes. However, only if Engineer Roy cuts back on snacks."}
+{"id":"s15-14","scene":"s15","line":14,"speaker":"ロイ","speaker_en":"Roy","register":"casual","honorific":false,"ja":"なんで俺だけ名指しなんだよ！","en":"Why are you singling me out!?"}
+{"id":"s15-15","scene":"s15","line":15,"speaker":"カイ","speaker_en":"Kai","register":"casual","honorific":false,"ja":"決まりだな。ミネルヴァ、針路をカリスト・ゲートへ。","en":"That settles it. MINERVA, set a course for Callisto Gate."}
+{"id":"s16-01","scene":"s16","line":1,"speaker":"じいちゃん","speaker_en":"Grandpa","register":"dialect","honorific":false,"ja":"おお、翔太！　よう来たなあ。えらい大きなったやんか。","en":"Oh, Shota! Good to see you. Look how big you've gotten!"}
+{"id":"s16-02","scene":"s16","line":2,"speaker":"翔太","speaker_en":"Shota","register":"casual","honorific":false,"ja":"久しぶり、じいちゃん。元気そうだね。","en":"Long time no see, Grandpa. You look well."}
+{"id":"s16-03","scene":"s16","line":3,"speaker":"じいちゃん","speaker_en":"Grandpa","register":"dialect","honorific":false,"ja":"元気も元気や。まだまだ若いもんには負けへんで。","en":"Fit as a fiddle. I won't lose to you young folks just yet."}
+{"id":"s16-04","scene":"s16","line":4,"speaker":"翔太","speaker_en":"Shota","register":"casual","honorific":false,"ja":"ばあちゃんは？","en":"Where's Grandma?"}
+{"id":"s16-05","scene":"s16","line":5,"speaker":"じいちゃん","speaker_en":"Grandpa","register":"dialect","honorific":false,"ja":"畑でスイカ採っとるわ。お前が来る言うたら、張り切ってなあ。","en":"She's out in the field picking watermelons. She got all fired up when she heard you were coming."}
+{"id":"s16-06","scene":"s16","line":6,"speaker":"翔太","speaker_en":"Shota","register":"casual","honorific":false,"ja":"やった！　じいちゃんちのスイカ、めっちゃ甘いんだよな。","en":"Yes! The watermelons at Grandpa's place are super sweet."}
+{"id":"s16-07","scene":"s16","line":7,"speaker":"じいちゃん","speaker_en":"Grandpa","register":"dialect","honorific":false,"ja":"せやろ？　今年のは特にええ出来やで。","en":"Right? This year's crop turned out especially good."}
+{"id":"s16-08","scene":"s16","line":8,"speaker":"じいちゃん","speaker_en":"Grandpa","register":"dialect","honorific":false,"ja":"ほんで、学校はどないや。ちゃんと勉強しとるんか？","en":"So, how's school? Are you studying properly?"}
+{"id":"s16-09","scene":"s16","line":9,"speaker":"翔太","speaker_en":"Shota","register":"casual","honorific":false,"ja":"う、うん……まあ、それなりに。","en":"Y-yeah... well, sort of."}
+{"id":"s16-10","scene":"s16","line":10,"speaker":"じいちゃん","speaker_en":"Grandpa","register":"dialect","honorific":false,"ja":"なんや、その顔は。さては成績下がったんちゃうか？","en":"What's with that face? Don't tell me your grades dropped?"}
+{"id":"s16-11","scene":"s16","line":11,"speaker":"翔太","speaker_en":"Shota","register":"casual","honorific":false,"ja":"な、なんでわかるの！？","en":"H-how did you know!?"}
+{"id":"s16-12","scene":"s16","line":12,"speaker":"じいちゃん","speaker_en":"Grandpa","register":"dialect","honorific":false,"ja":"顔に書いてあるわ。ほんま、お前は父ちゃんそっくりやなあ。","en":"It's written all over your face. Honestly, you're just like your dad."}
+{"id":"s16-13","scene":"s16","line":13,"speaker":"翔太","speaker_en":"Shota","register":"casual","honorific":false,"ja":"父さんも成績悪かったの？","en":"Dad had bad grades too?"}
+{"id":"s16-14","scene":"s16","line":14,"speaker":"じいちゃん","speaker_en":"Grandpa","register":"dialect","honorific":false,"ja":"悪いなんてもんやあらへん。……まあ、それは母ちゃんには内緒やで。","en":"Bad doesn't even begin to cover it. ...But keep that a secret from your mom."}
+{"id":"s16-15","scene":"s16","line":15,"speaker":"翔太","speaker_en":"Shota","register":"casual","honorific":false,"ja":"あはは、わかった。","en":"Haha, got it."}
+{"id":"s17-01","scene":"s17","line":1,"speaker":"千鶴","speaker_en":"Chizuru","register":"keigo","honorific":true,"ja":"坊ちゃま、お目覚めの時間でございます。","en":"Young Master, it is time to wake up."}
+{"id":"s17-02","scene":"s17","line":2,"speaker":"伊織","speaker_en":"Iori","register":"casual","honorific":false,"ja":"ん……あと五分だけ……","en":"Mm... Just five more minutes..."}
+{"id":"s17-03","scene":"s17","line":3,"speaker":"千鶴","speaker_en":"Chizuru","register":"keigo","honorific":false,"ja":"そのお言葉は、本日すでに三度目でございます。","en":"That is the third time you have said that this morning."}
+{"id":"s17-04","scene":"s17","line":4,"speaker":"伊織","speaker_en":"Iori","register":"casual","honorific":false,"ja":"千鶴は厳しいなあ。","en":"You're so strict, Chizuru."}
+{"id":"s17-05","scene":"s17","line":5,"speaker":"千鶴","speaker_en":"Chizuru","register":"keigo","honorific":false,"ja":"恐れ入ります。お召し替えのお手伝いをいたしましょうか。","en":"You flatter me. Shall I help you get dressed?"}
+{"id":"s17-06","scene":"s17","line":6,"speaker":"伊織","speaker_en":"Iori","register":"casual","honorific":false,"ja":"いいよ、自分でできるから。……ねえ、今日のバイオリンの稽古、休んじゃだめ？","en":"It's fine, I can do it myself. ...Hey, can't I skip my violin lesson today?"}
+{"id":"s17-07","scene":"s17","line":7,"speaker":"千鶴","speaker_en":"Chizuru","register":"keigo","honorific":true,"ja":"なりません。旦那様より、必ず出席させるよう申しつかっております。","en":"You may not. The master has instructed me to make sure you attend."}
+{"id":"s17-08","scene":"s17","line":8,"speaker":"伊織","speaker_en":"Iori","register":"casual","honorific":false,"ja":"父上はいつもそうだ。僕の気持ちなんて、どうでもいいんだ。","en":"Father is always like that. He doesn't care how I feel."}
+{"id":"s17-09","scene":"s17","line":9,"speaker":"千鶴","speaker_en":"Chizuru","register":"keigo","honorific":true,"ja":"……坊ちゃま。","en":"...Young Master."}
+{"id":"s17-10","scene":"s17","line":10,"speaker":"千鶴","speaker_en":"Chizuru","register":"keigo","honorific":true,"ja":"差し出がましいようですが、旦那様は坊ちゃまの演奏会を、毎年楽しみにしておいでです。","en":"It may be presumptuous of me to say so, but the master looks forward to your recital every year."}
+{"id":"s17-11","scene":"s17","line":11,"speaker":"伊織","speaker_en":"Iori","register":"casual","honorific":false,"ja":"……本当に？","en":"...Really?"}
+{"id":"s17-12","scene":"s17","line":12,"speaker":"千鶴","speaker_en":"Chizuru","register":"keigo","honorific":false,"ja":"はい。昨年の録音を、今でも書斎でお聴きになっていらっしゃいます。","en":"Yes. He still listens to last year's recording in his study."}
+{"id":"s17-13","scene":"s17","line":13,"speaker":"伊織","speaker_en":"Iori","register":"casual","honorific":false,"ja":"そっか……じゃあ、行くよ。","en":"I see... I'll go, then."}
+{"id":"s17-14","scene":"s17","line":14,"speaker":"千鶴","speaker_en":"Chizuru","register":"keigo","honorific":false,"ja":"ご立派でございます。朝食はフレンチトーストをご用意いたしました。","en":"How admirable. I have prepared French toast for breakfast."}
+{"id":"s17-15","scene":"s17","line":15,"speaker":"伊織","speaker_en":"Iori","register":"casual","honorific":false,"ja":"やった！　千鶴、大好き！","en":"Yay! I love you, Chizuru!"}
+{"id":"s18-01","scene":"s18","line":1,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"もしもし？　美緒か？","en":"Hello? Mio?"}
+{"id":"s18-02","scene":"s18","line":2,"speaker":"美緒","speaker_en":"Mio","register":"casual","honorific":false,"ja":"あ、ハル……ごめん、こんな時間に。","en":"Oh, Haru... Sorry for calling so late."}
+{"id":"s18-03","scene":"s18","line":3,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"いや、起きてたし。どうした？","en":"Nah, I was up anyway. What's up?"}
+{"id":"s18-04","scene":"s18","line":4,"speaker":"美緒","speaker_en":"Mio","register":"casual","honorific":false,"ja":"えっと、その……今日、傘……","en":"Um, well... today, the umbrella..."}
+{"id":"s18-05","scene":"s18","line":5,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"ああ、助かったよ。ありがとな。","en":"Oh, yeah, you really saved me. Thanks."}
+{"id":"s18-06","scene":"s18","line":6,"speaker":"美緒","speaker_en":"Mio","register":"casual","honorific":false,"ja":"ううん、そうじゃなくて……あのね。","en":"No, that's not it... Listen."}
+{"id":"s18-07","scene":"s18","line":7,"speaker":"美緒","speaker_en":"Mio","register":"casual","honorific":false,"ja":"わたし、ずっと前から――","en":"I've been, for a long time—"}
+{"id":"s18-08","scene":"s18","line":8,"speaker":"ナレーション","speaker_en":"Narration","register":"narration","honorific":false,"ja":"そこで、通話がぷつりと途切れた。","en":"Right then, the call cut off."}
+{"id":"s18-09","scene":"s18","line":9,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"……え？　美緒？　おーい？","en":"...Huh? Mio? Hello?"}
+{"id":"s18-10","scene":"s18","line":10,"speaker":"ナレーション","speaker_en":"Narration","register":"narration","honorific":false,"ja":"画面には「圏外」の二文字。","en":"The screen just said: No Service."}
+{"id":"s18-11","scene":"s18","line":11,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"マジかよ、こんな時に……！","en":"You've gotta be kidding me, right now of all times...!"}
+{"id":"s18-12","scene":"s18","line":12,"speaker":"ナレーション","speaker_en":"Narration","register":"narration","honorific":false,"ja":"慌ててかけ直したが、何度鳴らしても美緒は出なかった。","en":"I frantically called back, but no matter how many times it rang, Mio didn't pick up."}
+{"id":"s18-13","scene":"s18","line":13,"speaker":"遥斗","speaker_en":"Haruto","register":"casual","honorific":false,"ja":"『ずっと前から』……何だよ、それ。","en":"'For a long time'... What's that supposed to mean?"}
+{"id":"s18-14","scene":"s18","line":14,"speaker":"ナレーション","speaker_en":"Narration","register":"narration","honorific":false,"ja":"結局その夜、俺は一睡もできなかった。","en":"In the end, I didn't get a wink of sleep that night."}
+{"id":"s18-15","scene":"s18","line":15,"speaker":"ナレーション","speaker_en":"Narration","register":"narration","honorific":false,"ja":"朝になって届いたのは、短いメッセージがひとつだけ。","en":"When morning came, all I got was one short message."}
+{"id":"s18-16","scene":"s18","line":16,"speaker":"美緒","speaker_en":"Mio","register":"casual","honorific":false,"ja":"『昨日のは忘れて。おやすみ』","en":"'Forget about yesterday. Good night.'"}
+{"id":"s19-01","scene":"s19","line":1,"speaker":"魔王","speaker_en":"Demon Lord","register":"archaic","honorific":false,"ja":"よくぞここまで辿り着いた、勇者よ。","en":"You have done well to make it this far, Hero."}
+{"id":"s19-02","scene":"s19","line":2,"speaker":"レオン","speaker_en":"Leon","register":"casual","honorific":false,"ja":"ゼルヴァーン！　お前の悪行もここまでだ！","en":"Zelvarn! Your evil deeds end here!"}
+{"id":"s19-03","scene":"s19","line":3,"speaker":"魔王","speaker_en":"Demon Lord","register":"archaic","honorific":false,"ja":"悪行、か。人間どもはいつもそう言う。","en":"Evil deeds, you say. That is what you humans always say."}
+{"id":"s19-04","scene":"s19","line":4,"speaker":"魔王","speaker_en":"Demon Lord","register":"archaic","honorific":false,"ja":"我はただ、この世界の理を正そうとしているにすぎぬ。","en":"I merely seek to set right the laws of this world."}
+{"id":"s19-05","scene":"s19","line":5,"speaker":"セシリア","speaker_en":"Cecilia","register":"polite","honorific":false,"ja":"理を正すため、どれほどの村を焼いたのですか！","en":"And how many villages did you burn to set them right!?"}
+{"id":"s19-06","scene":"s19","line":6,"speaker":"魔王","speaker_en":"Demon Lord","register":"archaic","honorific":false,"ja":"聖女よ、そなたの神は、その村々を救ったか？","en":"Saint, did your goddess save those villages?"}
+{"id":"s19-07","scene":"s19","line":7,"speaker":"セシリア","speaker_en":"Cecilia","register":"polite","honorific":false,"ja":"それは……","en":"That's..."}
+{"id":"s19-08","scene":"s19","line":8,"speaker":"レオン","speaker_en":"Leon","register":"casual","honorific":false,"ja":"惑わされるな、セシリア！","en":"Don't let him get to you, Cecilia!"}
+{"id":"s19-09","scene":"s19","line":9,"speaker":"魔王","speaker_en":"Demon Lord","register":"archaic","honorific":false,"ja":"ふはははは！　愚かなり、人の子よ。","en":"Fuhahaha! How foolish, child of man."}
+{"id":"s19-10","scene":"s19","line":10,"speaker":"魔王","speaker_en":"Demon Lord","register":"archaic","honorific":false,"ja":"ならば、その剣で我を討ってみせよ。千年の時を経て、我は再び蘇るであろうがな。","en":"Then strike me down with that sword, if you can. Though I shall rise again after a thousand years."}
+{"id":"s19-11","scene":"s19","line":11,"speaker":"レオン","speaker_en":"Leon","register":"casual","honorific":false,"ja":"千年後のことなんか知るか。俺は、今を生きる人たちを守る！","en":"Who cares about a thousand years from now? I'm going to protect the people living today!"}
+{"id":"s19-12","scene":"s19","line":12,"speaker":"セシリア","speaker_en":"Cecilia","register":"polite","honorific":true,"ja":"レオン様、加護の祈りを！　光よ、勇者に力を！","en":"Leon-sama, receive my blessing! O light, grant the hero strength!"}
+{"id":"s19-13","scene":"s19","line":13,"speaker":"ナレーション","speaker_en":"Narration","register":"narration","honorific":false,"ja":"まばゆい光が、レオンの剣を包み込んだ。","en":"A dazzling light enveloped Leon's sword."}
+{"id":"s19-14","scene":"s19","line":14,"speaker":"魔王","speaker_en":"Demon Lord","register":"archaic","honorific":false,"ja":"その光……まさか、女神の――","en":"That light... It can't be, the goddess's—"}
+{"id":"s19-15","scene":"s19","line":15,"speaker":"レオン","speaker_en":"Leon","register":"casual","honorific":false,"ja":"うおおおおっ！","en":"Raaaaah!"}
+{"id":"s20-01","scene":"s20","line":1,"speaker":"ナレーション","speaker_en":"Narration","register":"narration","honorific":false,"ja":"三月。校門の桜は、まだ三分咲きだった。","en":"March. The cherry trees at the school gate were only about a third in bloom."}
+{"id":"s20-02","scene":"s20","line":2,"speaker":"小春","speaker_en":"Koharu","register":"keigo","honorific":true,"ja":"楓先輩、ご卒業おめでとうございます！","en":"Kaede-senpai, congratulations on your graduation!"}
+{"id":"s20-03","scene":"s20","line":3,"speaker":"楓","speaker_en":"Kaede","register":"polite","honorific":true,"ja":"ありがとう、小春さん。あなたには本当に助けられましたわ。","en":"Thank you, Koharu-san. You were truly a great help to me."}
+{"id":"s20-04","scene":"s20","line":4,"speaker":"小春","speaker_en":"Koharu","register":"polite","honorific":true,"ja":"うう……先輩がいなくなったら、生徒会どうすればいいんですか……。","en":"Waaah... What's the student council supposed to do without you, Senpai...?"}
+{"id":"s20-05","scene":"s20","line":5,"speaker":"楓","speaker_en":"Kaede","register":"polite","honorific":false,"ja":"大丈夫。次の会長は、あなたなのですから。","en":"It'll be fine. After all, you're the next president."}
+{"id":"s20-06","scene":"s20","line":6,"speaker":"遥斗","speaker_en":"Haruto","register":"polite","honorific":true,"ja":"楓先輩、大学でも頑張ってください。","en":"Kaede-senpai, good luck at university."}
+{"id":"s20-07","scene":"s20","line":7,"speaker":"楓","speaker_en":"Kaede","register":"polite","honorific":true,"ja":"遥斗くんも。……あの喫茶店のコーヒー、とても美味しかったですわ。","en":"You too, Haruto-kun. ...The coffee at that café of yours was delicious."}
+{"id":"s20-08","scene":"s20","line":8,"speaker":"遥斗","speaker_en":"Haruto","register":"polite","honorific":false,"ja":"あれ、俺じゃなくて美緒が淹れたやつですけどね。","en":"Mio's the one who made that, not me, though."}
+{"id":"s20-09","scene":"s20","line":9,"speaker":"楓","speaker_en":"Kaede","register":"polite","honorific":false,"ja":"ふふ、知っていますわよ。","en":"Hehe, I know."}
+{"id":"s20-10","scene":"s20","line":10,"speaker":"森先生","speaker_en":"Mori-sensei","register":"casual","honorific":false,"ja":"おーい、白鳥。写真撮るぞ、こっち来い。","en":"Hey, Shiratori. We're taking pictures, come over here."}
+{"id":"s20-11","scene":"s20","line":11,"speaker":"楓","speaker_en":"Kaede","register":"keigo","honorific":true,"ja":"森先生、三年間お世話になりました。","en":"Mori-sensei, thank you for everything these past three years."}
+{"id":"s20-12","scene":"s20","line":12,"speaker":"森先生","speaker_en":"Mori-sensei","register":"casual","honorific":false,"ja":"何言ってる、世話になったのはこっちのほうだ。お前が会長で本当に助かったよ。","en":"What are you talking about? I'm the one who should thank you. Having you as president was a real help."}
+{"id":"s20-13","scene":"s20","line":13,"speaker":"楓","speaker_en":"Kaede","register":"polite","honorific":true,"ja":"先生……。","en":"Sensei..."}
+{"id":"s20-14","scene":"s20","line":14,"speaker":"ナレーション","speaker_en":"Narration","register":"narration","honorific":true,"ja":"先輩の目に光るものを見て、俺は慌てて視線をそらした。","en":"Seeing the tears glistening in Senpai's eyes, I hurriedly looked away."}
+{"id":"s20-15","scene":"s20","line":15,"speaker":"楓","speaker_en":"Kaede","register":"polite","honorific":true,"ja":"さあ、皆さん。最後に一枚、笑顔で撮りましょう。","en":"Now, everyone. Let's take one last picture, all smiling."}

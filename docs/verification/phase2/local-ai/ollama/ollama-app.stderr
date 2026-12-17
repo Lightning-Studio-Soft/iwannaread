@@ -1,0 +1,14 @@
+[2m2026-12-05T14:16:39.841296Z[0m [32m INFO[0m [2miwannaread[0m[2m:[0m graphics [3mgpu[0m[2m=[0m{"nvidia":false,"overlay_backend":"default","user_backend":null}
+[2m2026-12-05T14:16:39.859918Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m OCR device [3mreport[0m[2m=[0m{"gpu":false,"why":"this ONNX Runtime has no WebGPU provider"}
+[2m2026-12-05T14:16:40.046400Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/tmp/claude-1000/iwr-rt319/iwannaread.sock
+[2m2026-12-05T14:16:40.819859Z[0m [33m WARN[0m [2mwgpu_hal::gles::egl[0m[2m:[0m Re-initializing Gles context due to Wayland window
+[2m2026-12-05T14:16:47.869838Z[0m [33m WARN[0m [2miwannaread::run[0m[2m:[0m saved engine unavailable; using the built-in one [3merror[0m[2m=[0mLocal AI is starting…
+[2m2026-12-05T14:17:09.499204Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m Local AI changed; switching translator [3mtranslator[0m[2m=[0m"ollama"
+[2m2026-12-05T14:17:09.703513Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m translating [3mtarget_language[0m[2m=[0men
+[2m2026-12-05T14:17:40.011294Z[0m [33m WARN[0m [2miwr_translate::fallback[0m[2m:[0m primary failed before its first token; using tier 0 [3merror[0m[2m=[0mnetwork error: error sending request for url (http://127.0.0.1:19411/v1/chat/completions): client error (Connect): tcp connect error: Connection refused (os error 111)
+[2m2026-12-05T14:17:43.111119Z[0m [33m WARN[0m [2miwr_translate::fallback[0m[2m:[0m primary failed before its first token; using tier 0 [3merror[0m[2m=[0mnetwork error: error sending request for url (http://127.0.0.1:19411/v1/chat/completions): client error (Connect): tcp connect error: Connection refused (os error 111)
+[2m2026-12-05T14:17:45.734979Z[0m [33m WARN[0m [2miwr_local_ai::manager[0m[2m:[0m local AI cannot run [3mwhy[0m[2m=[0mOllama stopped answering
+[2m2026-12-05T14:17:45.736171Z[0m [33m WARN[0m [2miwannaread::run[0m[2m:[0m saved engine unavailable; using the built-in one [3merror[0m[2m=[0mLocal AI is not available: Ollama stopped answering
+[2m2026-12-05T14:17:45.736262Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m Local AI changed; switching translator [3mtranslator[0m[2m=[0m"opus-mt"
+[2m2026-12-05T14:17:46.068157Z[0m [33m WARN[0m [2miwannaread::run[0m[2m:[0m saved engine unavailable; using the built-in one [3merror[0m[2m=[0mLocal AI is not available: Ollama stopped answering
+[2m2026-12-05T14:17:46.068216Z[0m [32m INFO[0m [2miwannaread::run[0m[2m:[0m translating [3mtarget_language[0m[2m=[0men

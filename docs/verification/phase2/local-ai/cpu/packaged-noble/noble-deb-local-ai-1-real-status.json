@@ -1,0 +1,11 @@
+{
+  "model": "Qwen3-0.6B-Q4_K_M",
+  "on_processor": false,
+  "phase": "failed",
+  "pid": null,
+  "reason": "Local AI is not available: this PC has no graphics card, and only Hy-MT3 1.8B runs without one (on the processor). Translating with the built-in engine.",
+  "retry_helps": false,
+  "speed": null,
+  "url": null,
+  "way": "managed"
+}

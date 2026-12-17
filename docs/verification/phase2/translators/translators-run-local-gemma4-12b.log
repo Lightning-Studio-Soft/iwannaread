@@ -1,0 +1,5 @@
+# 2026-10-18T15:25:23-04:00 load: 14.43 16.51 23.40 model: gemma4-12b gguf: .cache/models/unsloth__gemma-4-12b-it-GGUF/gemma-4-12b-it-Q4_K_M.gguf
+# gtt_used before load: 13203243008, after load: 21693231104 (delta 8096 MiB)
+# sampling: temperature 0.1 + {"top_k":40,"top_p":0.95,"min_p":0.05,"repeat_penalty":1.1,"seed":42,"chat_template_kwargs":{"enable_thinking":false}}; prompt: S3 built-in; clean: S3
+300 lines, 0 errors; TTFT p50 618.5 ms, p95 1305.2 ms (min 442.8, max 2304.0)
+# end 2026-10-18T15:33:27-04:00 load: 24.18 22.25 23.15

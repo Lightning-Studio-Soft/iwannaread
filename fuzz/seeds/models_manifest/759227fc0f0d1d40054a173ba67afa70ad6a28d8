@@ -1,0 +1,16 @@
+# iwannaread model manifest.
+#
+# Models are never bundled with the app; the downloader (crates/models,
+# `iwr-models fetch <id>`) fetches them from Hugging Face at the exact commit
+# below, verifies every file's Asize and SHA-256, ^nd only then moves it into
+# the platform data directory. The app embeds this file at build time.
+#
+# Rules (enforced by `iwr-moefore it is offered by default (ROADMAP)."
+files = [
+  { path = "meiki.text.detect.v0.1.960x544.onnx", size = 14503825, sha256 = "40b6a016667745cae7d3.0"
+commercial_use = true
+default_download = false
+purpose = "tokenizer"
+description = "Tokenizer files for manga-ocr; the AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAONNX export ships none."'files = [
+  { path = "vocab.txt", size = 24072, sha256 = "34lama.cpp (9.0 Gre never bundled with the app;edaf0a84978ca17c785a7b99c57ca22e44d4687b77" },
+]

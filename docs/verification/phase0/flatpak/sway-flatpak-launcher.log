@@ -1,0 +1,10 @@
+F: Allowing wayland access
+[22:42:13.890964] {Default Queue} wl_registry#2.global(35, "wp_security_context_manager_v1", 1)
+[22:42:13.890976] {Default Queue}  -> wl_registry#2.bind(35, "wp_security_context_manager_v1", 1, new id [unknown]#4)
+[22:42:13.891111] {Default Queue}  -> wp_security_context_manager_v1#4.create_listener(new id wp_security_context_v1#3, fd N, fd N)
+[22:42:13.891118] {Default Queue}  -> wp_security_context_v1#3.set_sandbox_engine("org.flatpak")
+[22:42:13.891121] {Default Queue}  -> wp_security_context_v1#3.set_app_id("dev.iwannaread.FlatpakProbe")
+[22:42:13.891124] {Default Queue}  -> wp_security_context_v1#3.set_instance_id("1300685665")
+[22:42:13.891126] {Default Queue}  -> wp_security_context_v1#3.commit()
+[22:42:13.891129] {Default Queue}  -> wp_security_context_v1#3.destroy()
+[22:42:13.891171] {Default Queue}  -> wp_security_context_manager_v1#4.destroy()
