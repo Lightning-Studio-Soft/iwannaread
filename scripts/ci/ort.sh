@@ -33,7 +33,9 @@ elif [ ! -f "$pkg" ]; then
 fi
 
 if command -v sha256sum > /dev/null; then
-    got=$(sha256sum "$pkg" | cut -d' ' -f1)
+    # From stdin: given a path with a backslash (Git Bash on Windows), sha256sum
+    # escapes the name and puts a backslash before the hash.
+    got=$(sha256sum < "$pkg" | cut -d' ' -f1)
 else
     got=$(shasum -a 256 "$pkg" | cut -d' ' -f1)
 fi
