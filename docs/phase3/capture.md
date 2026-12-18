@@ -264,7 +264,7 @@ messages. In runs 15 and 16 the moved geometry came 62 ms after the move (the ca
 and 0.9 ms). The 50 ms poll stays: every other step was seen in 11 to 62 ms, except run 15's
 restore at 564 ms (the restore check has no time bound; that run's restore had one frame).
 
-## Runs 6 to 19
+## Runs 6 to 22
 
 | Run | Commit | Fullscreen part on | Result |
 |---|---|---|---|
@@ -281,14 +281,26 @@ restore at 564 ms (the restore check has no time bound; that run's restore had o
 | 16 | 32ae978a | second, only | **31 of 31** |
 | 17 | f84fdc17 | primary, only | 27 of 34: a window that is not the test's came up over the game during the overlay part (crops skipped, the game lost the foreground); the native tests passed first |
 | 18 | f84fdc17 | primary, only | refused: the desktop was in use |
-| 19 | f84fdc17 | primary, only | **31 of 31** |
+| 19 | f84fdc17 | primary, only | 31 of 31 |
+| 20 | 1f558846 | primary, only | refused for the fullscreen part (a window that is not the test's covered the monitor); the native tests passed first (80 passed, 1 ignored) |
+| 21 | 1f558846 | second, only | **31 of 31** |
+| 22 | 1f558846 | primary, only | **31 of 31** |
 
-Run 19 ([`run19-primary-monitor/`](../verification/phase3/capture/run19-primary-monitor/)) is the final code,
+Runs 21 and 22 ([`run21-secondary-monitor/`](../verification/phase3/capture/run21-secondary-monitor/),
+[`run22-primary-monitor/`](../verification/phase3/capture/run22-primary-monitor/), native tests in
+[`run22-primary-monitor/native-tests.log`](../verification/phase3/capture/run22-primary-monitor/native-tests.log), taken
+in run 20) are the regression runs at 1f558846, where DXGI's normal and idle frames take
+their geometry from `wgc::monitor_geometry` and a monitor change sends an idle frame at once.
+Every DXGI check passes on both monitors: BGRA8 on the second, FP16 converted at SDR white
+3.0 on the HDR primary, the monitor's logical rectangle and scale as geometry, and the game's
+colour. `monitor_changes` is 0 in both, as nothing changed the display settings. All 16 PNGs
+show only the test's windows.
+
+Run 19 ([`run19-primary-monitor/`](../verification/phase3/capture/run19-primary-monitor/)) is at
 f84fdc17: the monitor re-reads ("Monitor captures after a DPI or layout change") and the
 re-read after `ACCESS_LOST`, on the HDR primary; `monitor_changes` is 0 in both monitor
 captures, as nothing changed the display settings. Its eight PNGs show only the test's
-windows. The second monitor's run at the final code is run 16, at 32ae978a: f84fdc17
-changed only how the monitor's place is read again.
+windows. Runs 21 and 22 above supersede it on both monitors.
 
 Runs 6 to 14 are history: what each found is below or above, and runs 15 and 16 repeat every
 check at the current code.
