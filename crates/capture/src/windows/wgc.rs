@@ -18,9 +18,9 @@
 //!   frame with the new geometry when it moved, was resized, minimised or
 //!   changed monitor (and with it, scale).
 
-use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{Receiver, RecvTimeoutError, sync_channel};
+use std::sync::{Arc, OnceLock};
 use std::time::{Duration, Instant};
 
 use iwr_core::Rect;
@@ -42,7 +42,7 @@ use windows::Win32::System::WinRT::Graphics::Capture::IGraphicsCaptureItemIntero
 use windows::Win32::System::WinRT::{RO_INIT_MULTITHREADED, RoInitialize};
 use windows::core::Interface;
 
-use crate::clock;
+use crate::clock::{self, ClockSource};
 use crate::pacing::Pacer;
 use crate::windows::d3d::{Staging, device, err};
 use crate::windows::maths::{client_in_frame, parse_handle, region_in, system_relative_time};
@@ -81,6 +81,19 @@ pub struct WgcStats {
     pub border_off: bool,
     /// From `StartCapture` to the first delivered frame.
     pub first_frame_ms: Option<f64>,
+    /// Where that time goes: from `StartCapture` to the first `FrameArrived`
+    /// event, to the first frame's present time (on the QPC clock; negative
+    /// when the frame shows content presented before the capture started),
+    /// and the longest GPU-to-CPU read of a frame.
+    pub first_arrival_ms: Option<f64>,
+    pub first_present_ms: Option<f64>,
+    pub readback_ms_max: f64,
+    /// [`clock::monotonic_now`] at `StartCapture`, in ms: frame timestamps
+    /// are on this clock (QueryPerformanceCounter).
+    pub start_timestamp_ms: f64,
+    /// Frames whose present time was missing or not on that clock and
+    /// became the arrival time instead.
+    pub clock_arrival: u64,
     /// The last frame's `ContentSize`.
     pub content_size: (u32, u32),
 }
@@ -118,6 +131,8 @@ struct Active {
     geometry: Option<FrameGeometry>,
     next_geometry_poll: Instant,
     started: Instant,
+    /// When the first `FrameArrived` event fired (set by the handler).
+    first_arrival: Arc<OnceLock<Instant>>,
 }
 
 impl Drop for Active {
@@ -215,7 +230,10 @@ impl WgcCapture {
         )
         .map_err(|e| err("CreateFreeThreaded", e))?;
         let (tx, arrived) = sync_channel(1);
+        let first_arrival = Arc::new(OnceLock::new());
+        let first = first_arrival.clone();
         pool.FrameArrived(&TypedEventHandler::new(move |_, _| {
+            let _ = first.set(Instant::now());
             // Full means a wake-up is already waiting: nothing is lost.
             let _ = tx.try_send(());
             Ok(())
@@ -237,6 +255,7 @@ impl WgcCapture {
         self.stats.border_off = session.SetIsBorderRequired(false).is_ok();
         session.StartCapture().map_err(|e| err("StartCapture", e))?;
         let now = Instant::now();
+        self.stats.start_timestamp_ms = clock::monotonic_now().as_secs_f64() * 1000.0;
         self.active = Some(Active {
             target,
             _item: item,
@@ -257,6 +276,7 @@ impl WgcCapture {
             geometry: None,
             next_geometry_poll: now,
             started: now,
+            first_arrival,
         });
         Ok(())
     }
@@ -343,6 +363,10 @@ impl Active {
         }
         if stats.first_frame_ms.is_none() {
             stats.first_frame_ms = Some(self.started.elapsed().as_secs_f64() * 1000.0);
+            stats.first_arrival_ms = self
+                .first_arrival
+                .get()
+                .map(|t| t.saturating_duration_since(self.started).as_secs_f64() * 1000.0);
         }
         self.frames.keep_last(&mut self.last, &f);
         f
@@ -418,11 +442,15 @@ impl Active {
         let tex: ID3D11Texture2D =
             unsafe { access.GetInterface() }.map_err(|e| err("GetInterface", e))?;
         let mut buf = self.frames.take(crop.byte_len());
+        let read_from = Instant::now();
         let read = self
             .staging
             .read(&self.dev, &self.ctx, &tex, crop, &mut buf);
         let _ = frame.Close();
         read?;
+        stats.readback_ms_max = stats
+            .readback_ms_max
+            .max(read_from.elapsed().as_secs_f64() * 1000.0);
         stats.frames_read += 1;
         let (w, h) = (crop.width, crop.height);
         let damage = match &self.last {
@@ -441,8 +469,15 @@ impl Active {
             self.frames.give_vec(buf);
             return Ok(None);
         }
-        let (timestamp, _) =
+        let (timestamp, clock_source) =
             clock::normalise(raw_time, clock::monotonic_now(), clock::realtime_now());
+        if clock_source == ClockSource::Arrival {
+            stats.clock_arrival += 1;
+        }
+        if stats.first_present_ms.is_none() {
+            stats.first_present_ms =
+                Some(timestamp.as_secs_f64() * 1000.0 - stats.start_timestamp_ms);
+        }
         let f = Frame {
             width: w,
             height: h,

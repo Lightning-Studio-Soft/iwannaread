@@ -116,6 +116,8 @@ fn frame_json(f: &Frame) -> Value {
         "source": f.source,
         "damage": f.damage.iter().map(|d| [d.x, d.y, d.width, d.height]).collect::<Vec<_>>(),
         "timestamp_ms": f.timestamp.as_secs_f64() * 1000.0,
+        // When the probe got the frame, on the same (QPC) clock.
+        "arrival_ms": iwr_capture::clock::monotonic_now().as_secs_f64() * 1000.0,
         "age_ms": iwr_capture::clock::monotonic_now().saturating_sub(f.timestamp).as_secs_f64() * 1000.0,
         "geometry": f.geometry,
     })
@@ -313,12 +315,25 @@ fn follow_cmd(args: &[String]) -> R<Value> {
                 }
             }
         };
-    let first = pump(
-        &mut c,
-        Instant::now() + Duration::from_millis(800),
-        &mut log_lines,
-    )?;
-    let before = first.last().and_then(|(_, f)| f.geometry.clone());
+    // The steps time how soon a frame shows the new place, so they start
+    // only once a first frame has come (up to 5 s): before that, the first
+    // frame itself would count as the step's (run 5's 695 ms "move").
+    let mut first = Vec::new();
+    let warm_up = Instant::now() + Duration::from_millis(800);
+    let first_deadline = Instant::now() + Duration::from_secs(5);
+    while first.is_empty() && Instant::now() < first_deadline {
+        first = pump(
+            &mut c,
+            Instant::now() + Duration::from_millis(100),
+            &mut log_lines,
+        )?;
+    }
+    let first_after_ms = t0.elapsed().as_secs_f64() * 1000.0;
+    first.extend(pump(&mut c, warm_up, &mut log_lines)?);
+    let Some(before) = first.last().and_then(|(_, f)| f.geometry.clone()) else {
+        return Err("no frame with a geometry within 5 s of the start".into());
+    };
+    let before = Some(before);
     let mut prev = before.clone();
     for step in steps.split(';').map(str::trim).filter(|s| !s.is_empty()) {
         let w: Vec<&str> = step.split_whitespace().collect();
@@ -375,6 +390,10 @@ fn follow_cmd(args: &[String]) -> R<Value> {
                 _ => return Err(format!("unknown step {step:?}")),
             }
         }
+        // SetWindowPos and ShowWindow wait for the game to handle the
+        // messages they send, so on a busy desktop the call itself can take
+        // a while: logged apart from the capture's part.
+        let call_ms = t0.elapsed().as_secs_f64() * 1000.0 - t_step;
         let client_after = client_px(h);
         let frames = pump(
             &mut c,
@@ -390,6 +409,7 @@ fn follow_cmd(args: &[String]) -> R<Value> {
             "step": step,
             "t_ms": t_step,
             "client_px_after": client_after,
+            "call_ms": call_ms,
             "frames": frames.len(),
             "first_new_geometry_ms": changed.map(|(t, _)| t - t_step),
             "last_size": last.map(|f| [f.width, f.height]),
@@ -406,7 +426,9 @@ fn follow_cmd(args: &[String]) -> R<Value> {
         let text: String = log_lines.iter().map(|l| format!("{l}\n")).collect();
         std::fs::write(p, text).map_err(|e| format!("{p}: {e}"))?;
     }
-    Ok(json!({"before": before, "steps": results, "stats": stats, "log": log_path}))
+    Ok(
+        json!({"before": before, "first_frame_after_ms": first_after_ms, "steps": results, "stats": stats, "log": log_path}),
+    )
 }
 
 fn list_cmd(args: &[String]) -> R<Value> {

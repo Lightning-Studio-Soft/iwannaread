@@ -1,7 +1,8 @@
 //! The platform-free half of the Windows backends: monitor layout, physical
 //! to logical conversion, where a window's content lies in a
 //! Windows.Graphics.Capture frame, the changed rectangle between two frames,
-//! window handles as strings and DXGI rotations. Compiled on every platform
+//! window handles as strings, DXGI rotations, and FP16 scRGB to 8-bit sRGB
+//! for advanced-colour (HDR) desktops. Compiled on every platform
 //! so its tests run on Linux and under Wine as well as on Windows.
 //!
 //! Coordinates: a Per-Monitor V2 aware thread sees every window and monitor
@@ -240,6 +241,94 @@ pub fn system_relative_time(ticks_100ns: i64) -> Option<std::time::Duration> {
     (ticks_100ns > 0).then(|| std::time::Duration::from_nanos(ticks_100ns.unsigned_abs() * 100))
 }
 
+/// A half-precision float (IEEE 754 binary16, as in
+/// `DXGI_FORMAT_R16G16B16A16_FLOAT`) from its bits.
+pub fn f16_to_f32(h: u16) -> f32 {
+    let sign = if h & 0x8000 != 0 { -1.0 } else { 1.0 };
+    let exp = i32::from((h >> 10) & 0x1f);
+    let man = f32::from(h & 0x3ff);
+    match exp {
+        0 => sign * man * 2f32.powi(-24),
+        31 if man == 0.0 => sign * f32::INFINITY,
+        31 => f32::NAN,
+        e => sign * (1.0 + man / 1024.0) * 2f32.powi(e - 15),
+    }
+}
+
+/// sRGB's transfer function (IEC 61966-2-1): linear light 0..1 to 0..255,
+/// clamped (NaN reads as 0).
+pub fn srgb_encode(linear: f32) -> u8 {
+    let l = if linear.is_nan() {
+        0.0
+    } else {
+        linear.clamp(0.0, 1.0)
+    };
+    let v = if l <= 0.003_130_8 {
+        12.92 * l
+    } else {
+        1.055 * l.powf(1.0 / 2.4) - 0.055
+    };
+    (v * 255.0).round().clamp(0.0, 255.0) as u8
+}
+
+/// sRGB 0..255 to linear light 0..1 (the tests' encoder side).
+#[cfg(test)]
+pub fn srgb_decode(v: u8) -> f32 {
+    let c = f32::from(v) / 255.0;
+    if c <= 0.040_45 {
+        c / 12.92
+    } else {
+        ((c + 0.055) / 1.055).powf(2.4)
+    }
+}
+
+/// An advanced-colour (HDR) desktop's FP16 scRGB pixels as the 8-bit sRGB
+/// the rest of the pipeline reads.
+///
+/// On such a desktop DWM composes in scRGB: linear light, BT.709 primaries,
+/// 1.0 = 80 nits, and SDR content's white at the monitor's SDR white level
+/// (`DISPLAYCONFIG_SDR_WHITE_LEVEL::SDRWhiteLevel / 1000`, the multiplier of
+/// 80 nits). Dividing by that level gives back the SDR content's linear
+/// values, so a game's (40,120,200) is (40,120,200) again. Light above SDR
+/// white (an HDR game's highlights) and colours outside BT.709 clip. One
+/// table entry per half-float bit pattern, so a pixel costs three lookups.
+pub struct ScrgbToSrgb {
+    lut: Vec<u8>,
+}
+
+impl ScrgbToSrgb {
+    /// `white`: the SDR white level as a multiplier of 80 nits (1.0 when
+    /// unknown or not positive).
+    pub fn new(white: f32) -> Self {
+        let white = if white.is_finite() && white > 0.0 {
+            white
+        } else {
+            1.0
+        };
+        let lut = (0..=u16::MAX)
+            .map(|h| srgb_encode(f16_to_f32(h) / white))
+            .collect();
+        Self { lut }
+    }
+
+    /// One row: `src` RGBA FP16 (8 bytes a pixel, little-endian), `dst`
+    /// BGRX8 (4 bytes a pixel, X = 255). Stops at the shorter of the two.
+    pub fn row(&self, src: &[u8], dst: &mut [u8]) {
+        let at = |s: &[u8], i: usize| self.lut[usize::from(u16::from_le_bytes([s[i], s[i + 1]]))];
+        for (s, d) in src
+            .as_chunks::<8>()
+            .0
+            .iter()
+            .zip(dst.as_chunks_mut::<4>().0)
+        {
+            d[0] = at(s, 4);
+            d[1] = at(s, 2);
+            d[2] = at(s, 0);
+            d[3] = 255;
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -425,5 +514,95 @@ mod tests {
             Some(std::time::Duration::from_secs(1))
         );
         assert_eq!(system_relative_time(0), None);
+    }
+
+    /// binary16 bits of `v` (round to nearest; normal range only), the
+    /// encoder side of what DWM writes.
+    fn f32_to_f16(v: f32) -> u16 {
+        if v == 0.0 {
+            return 0;
+        }
+        let sign = if v < 0.0 { 0x8000 } else { 0 };
+        let a = v.abs();
+        let e = a.log2().floor() as i32;
+        let man = ((a / 2f32.powi(e) - 1.0) * 1024.0).round() as u16;
+        let (e, man) = if man == 1024 { (e + 1, 0) } else { (e, man) };
+        sign | (((e + 15) as u16) << 10) | man
+    }
+
+    #[test]
+    fn f16_decodes_normals_subnormals_and_specials() {
+        assert_eq!(f16_to_f32(0x3c00), 1.0);
+        assert_eq!(f16_to_f32(0xc000), -2.0);
+        assert_eq!(f16_to_f32(0x3555), 0.333_251_95);
+        assert_eq!(f16_to_f32(0x0001), 2f32.powi(-24));
+        assert_eq!(f16_to_f32(0x7bff), 65504.0);
+        assert_eq!(f16_to_f32(0x7c00), f32::INFINITY);
+        assert!(f16_to_f32(0x7e00).is_nan());
+        for v in [0.0212f32, 0.188, 0.578, 3.0, 0.001] {
+            assert!((f16_to_f32(f32_to_f16(v)) - v).abs() < v * 1e-3);
+        }
+    }
+
+    #[test]
+    fn srgb_round_trips_every_byte() {
+        for v in 0..=255u8 {
+            assert_eq!(srgb_encode(srgb_decode(v)), v);
+        }
+        assert_eq!(srgb_encode(-1.0), 0);
+        assert_eq!(srgb_encode(7.0), 255);
+        assert_eq!(srgb_encode(f32::NAN), 0);
+    }
+
+    /// The PC's HDR monitor gave (71,198,255) for the game's (40,120,200)
+    /// through the legacy 8-bit duplication: the scRGB values at an SDR
+    /// white of about 3 (240 nits), clipped. Through FP16 and this
+    /// conversion the game's colour comes back within 1 for SDR white
+    /// levels Windows' slider allows (80 to 480 nits).
+    #[test]
+    fn scrgb_at_the_sdr_white_level_gives_back_the_srgb_colour() {
+        for white in [1.0f32, 2.5, 3.0, 6.0] {
+            let conv = ScrgbToSrgb::new(white);
+            let mut worst = 0i32;
+            for rgb in [
+                [40u8, 120, 200],
+                [10, 20, 40],
+                [255, 255, 255],
+                [0, 0, 0],
+                [234, 138, 20],
+            ] {
+                let mut src = Vec::new();
+                for c in [rgb[0], rgb[1], rgb[2]] {
+                    src.extend_from_slice(&f32_to_f16(srgb_decode(c) * white).to_le_bytes());
+                }
+                src.extend_from_slice(&f32_to_f16(1.0).to_le_bytes());
+                let mut dst = [0u8; 4];
+                conv.row(&src, &mut dst);
+                assert_eq!(dst[3], 255);
+                for (got, want) in [dst[2], dst[1], dst[0]].into_iter().zip(rgb) {
+                    worst = worst.max((i32::from(got) - i32::from(want)).abs());
+                }
+            }
+            assert!(worst <= 1, "white {white}: off by {worst}");
+        }
+        // Brighter than SDR white and negative (out of BT.709) values clip.
+        let conv = ScrgbToSrgb::new(3.0);
+        let mut src = Vec::new();
+        for v in [10.0f32, -0.5, 0.0, 1.0] {
+            src.extend_from_slice(&f32_to_f16(v).to_le_bytes());
+        }
+        let mut dst = [0u8; 4];
+        conv.row(&src, &mut dst);
+        assert_eq!(dst, [0, 0, 255, 255]);
+        // An unknown (zero) white level converts as 80 nits.
+        let mut src = Vec::new();
+        for v in [1.0f32, 0.5, 0.0, 1.0] {
+            src.extend_from_slice(&f32_to_f16(v).to_le_bytes());
+        }
+        let (mut a, mut b) = ([0u8; 4], [0u8; 4]);
+        ScrgbToSrgb::new(0.0).row(&src, &mut a);
+        ScrgbToSrgb::new(1.0).row(&src, &mut b);
+        assert_eq!(a, b);
+        assert_eq!(a, [0, 188, 255, 255]);
     }
 }

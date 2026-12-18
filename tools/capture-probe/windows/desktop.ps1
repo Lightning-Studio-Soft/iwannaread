@@ -160,7 +160,9 @@ Info "picker: $($list.windows.Count) test window(s), $($list.others) other windo
 
 $w = Cap window window --title GAME-capture --frames 3 --points "480,300;5,5" --png "$Run\shots\01-window-capture.png"
 $f = $w.frames[-1]; $c = $w.window.client_px
-Info "window capture: backend $($w.backend), $($w.frames.Count) frames, size [$(J $f.size)], client [$(J $c)], window [$(J $w.window.window_px)], geometry logical [$($f.geometry.logical.x),$($f.geometry.logical.y),$($f.geometry.logical.width),$($f.geometry.logical.height)] scale $($f.geometry.scale_x) output $($f.geometry.output), first frame after $($w.stats.first_frame_ms) ms, age $([int]$f.age_ms) ms"
+Info "window capture: backend $($w.backend), $($w.frames.Count) frames, size [$(J $f.size)], client [$(J $c)], window [$(J $w.window.window_px)], geometry logical [$($f.geometry.logical.x),$($f.geometry.logical.y),$($f.geometry.logical.width),$($f.geometry.logical.height)] scale $($f.geometry.scale_x) output $($f.geometry.output), first frame after $($w.stats.first_frame_ms) ms"
+$f0 = $w.frames[0]
+Info "window capture timing (ms after StartCapture): first FrameArrived $($w.stats.first_arrival_ms), first frame presented $($w.stats.first_present_ms), delivered $($w.stats.first_frame_ms) (slowest read-back $($w.stats.readback_ms_max)); frame 0 timestamp $($f0.timestamp_ms), arrival $($f0.arrival_ms), capture start $($w.stats.start_timestamp_ms) (QPC ms); times replaced by arrival: $($w.stats.clock_arrival)"
 Check 'window capture: backend wgc, source window, excludes overlays' { $w.backend -eq 'wgc' -and $w.source_kind -eq 'window' -and $w.excludes_overlays }
 Check 'window capture: the frame is the client area''s size in physical pixels (no title bar, no border)' { ($f.size[0] -eq $c[2]) -and ($f.size[1] -eq $c[3]) }
 Check 'window capture: geometry scale is the monitor''s (DPI / 96), and logical size x scale = frame size' {
@@ -172,16 +174,21 @@ Check 'window capture: the logical rectangle is the client area converted with t
 Check 'window capture: the game''s colour at the centre (40,120,200 exactly)' { Near $w.points[0].rgb $GAMEC 0 }
 Check 'window capture: pixel (5,5) is the game''s dark strip (10,20,40): the frame starts at the client area''s corner' { Near $w.points[1].rgb $STRIP 0 }
 Check 'window capture: the strip holds the game''s white status text' { $w.white_in_top_strip -gt 20 }
-Check 'window capture: the first frame was presented less than a second before delivery (QPC clock; idle repeats keep their content''s time)' { $w.frames[0].age_ms -ge 0 -and $w.frames[0].age_ms -lt 1000 }
+# A frame's timestamp is when the compositor presented its content, on the
+# QPC clock. Not checked: how old it is at delivery (run 5's failed bound),
+# which adds the busy desktop's delivery delay to the content's age.
+Check 'window capture: frame times are on the QPC clock: the first frame was presented after StartCapture and before the probe got it, and no time was replaced by the arrival time' {
+  ($w.stats.clock_arrival -eq 0) -and ($f0.timestamp_ms -ge $w.stats.start_timestamp_ms) -and ($f0.timestamp_ms -le $f0.arrival_ms) }
 
 # 2. The geometry follows the window: move, resize, minimise, restore, the other monitor.
 $steps = "move 200 120; size 800 500; min; restore"
 if ($B -ge 0) { $MBW = $mons.monitors[$B].work; $steps += "; to $($MBW[0] + 120) $($MBW[1] + 120); to $gx $gy" }
 $fo = Cap follow follow --title GAME-capture --steps $steps --log "$Run\follow.jsonl"
 $b0 = $fo.before
+Info "follow: first frame $($fo.first_frame_after_ms) ms after start (the steps wait for it); first FrameArrived $($fo.stats.first_arrival_ms) ms, first present $($fo.stats.first_present_ms) ms, slowest read-back $($fo.stats.readback_ms_max) ms"
 foreach ($s in $fo.steps) {
   $g = $s.last_geometry
-  Info "follow '$($s.step)': $($s.frames) frames, first new geometry after $($s.first_new_geometry_ms) ms; size [$(J $s.last_size)], client [$(J $s.client_px_after)], logical $(if ($g) { "[$($g.logical.x),$($g.logical.y),$($g.logical.width),$($g.logical.height)] scale $($g.scale_x) on $($g.output)" } else { 'none (minimised)' })"
+  Info "follow '$($s.step)': $($s.frames) frames, first new geometry after $($s.first_new_geometry_ms) ms (the call itself $([math]::Round($s.call_ms, 1)) ms); size [$(J $s.last_size)], client [$(J $s.client_px_after)], logical $(if ($g) { "[$($g.logical.x),$($g.logical.y),$($g.logical.width),$($g.logical.height)] scale $($g.scale_x) on $($g.output)" } else { 'none (minimised)' })"
 }
 $st = @{}; foreach ($s in $fo.steps) { $st[$s.step] = $s }
 $mv = $st['move 200 120']
@@ -239,6 +246,11 @@ foreach ($meth in 'wgc', 'dxgi') {
   $o = Cap "monitor-$meth" output --name $MF.device --frames 2 --screen-points "$cx,$cy;$($MFR[0] + 5),$($MFR[1] + 5)" @extra @pngArgs
   $f = $o.frames[-1]
   Info "monitor capture ($meth): backend $($o.backend), size [$(J $f.size)], geometry logical [$($f.geometry.logical.x),$($f.geometry.logical.y),$($f.geometry.logical.width),$($f.geometry.logical.height)] scale $($f.geometry.scale_x), first frame after $($o.stats.first_frame_ms) ms"
+  if ($meth -eq 'dxgi') {
+    Info "monitor capture (dxgi): output colour space $($o.stats.color_space) $($o.stats.color_space_name), $($o.stats.bits_per_color) bits, peak $($o.stats.max_luminance) nits, advanced colour $($o.stats.advanced_color); $($o.stats.duplicate_call) hands back $($o.stats.format_name) ($($o.stats.format)), SDR white $(if ($null -ne $o.stats.sdr_white) { "$($o.stats.sdr_white) x 80 = $([math]::Round($o.stats.sdr_white * 80)) nits" } else { 'not needed' })"
+    Check 'monitor capture (dxgi): an HDR output is duplicated in FP16 and converted at its SDR white level, an SDR one in BGRA8' {
+      if ($o.stats.advanced_color) { ($o.stats.format_name -eq 'R16G16B16A16_FLOAT') -and ($o.stats.sdr_white -gt 0) } else { $o.stats.format_name -in 'B8G8R8A8_UNORM', 'R16G16B16A16_FLOAT' } }
+  }
   Check "monitor capture ($meth): backend $meth, source output, frame = the monitor's physical size, geometry = its logical rectangle" {
     ($o.backend -eq $meth) -and ($o.source_kind -eq 'output') -and ($f.size[0] -eq $MFR[2]) -and ($f.size[1] -eq $MFR[3]) -and
     (Close $f.geometry.logical.width $cm.monitors[$FI].logical.width 0.01) -and (Close $f.geometry.scale_x $sF 0.01) }

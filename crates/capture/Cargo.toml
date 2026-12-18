@@ -38,7 +38,8 @@ x11rb = { version = "0.14", features = ["allow-unsafe-code", "dl-libxcb", "randr
 libc = "0.2"
 
 # Windows: Windows.Graphics.Capture and DXGI desktop duplication over
-# Direct3D 11 (windows, the version wgpu-hal already pulls in), user32, DWM and
+# Direct3D 11 (windows, the version wgpu-hal already pulls in), user32 (and its
+# display configuration, for an HDR monitor's SDR white level), DWM and
 # shcore for windows, monitors and DPI, and QueryPerformanceCounter, the clock
 # Windows.Graphics.Capture stamps frames with (both MIT OR Apache-2.0).
 [target.'cfg(windows)'.dependencies]
@@ -48,6 +49,7 @@ windows = { version = "0.62", features = [
   "Graphics_Capture",
   "Graphics_DirectX",
   "Graphics_DirectX_Direct3D11",
+  "Win32_Devices_Display",
   "Win32_Foundation",
   "Win32_Graphics_Direct3D",
   "Win32_Graphics_Direct3D11",

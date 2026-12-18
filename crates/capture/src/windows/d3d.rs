@@ -69,6 +69,29 @@ impl Staging {
         region: PixelRect,
         out: &mut [u8],
     ) -> Result<(), CaptureError> {
+        let row = region.width as usize * 4;
+        if out.len() < row * region.height as usize {
+            return Err(CaptureError::Backend(
+                "the frame buffer is too short".into(),
+            ));
+        }
+        self.read_rows(dev, ctx, src, region, 4, |y, r| {
+            out[y * row..(y + 1) * row].copy_from_slice(r);
+        })
+    }
+
+    /// Hand each row of `region` of `src`, `region.width * bpp` bytes, to
+    /// `each` with its index (FP16 desktops have 8 bytes a pixel and are
+    /// converted row by row). Only the region crosses to the CPU.
+    pub(crate) fn read_rows(
+        &mut self,
+        dev: &ID3D11Device,
+        ctx: &ID3D11DeviceContext,
+        src: &ID3D11Texture2D,
+        region: PixelRect,
+        bpp: usize,
+        mut each: impl FnMut(usize, &[u8]),
+    ) -> Result<(), CaptureError> {
         let mut d = D3D11_TEXTURE2D_DESC::default();
         // SAFETY: `src` is live; GetDesc fills `d`.
         unsafe { src.GetDesc(&mut d) };
@@ -120,9 +143,9 @@ impl Staging {
             ctx.Map(staging, 0, D3D11_MAP_READ, 0, Some(&mut m))
         }
         .map_err(|e| err("Map", e))?;
-        let row = w as usize * 4;
+        let row = w as usize * bpp;
         let pitch = m.RowPitch as usize;
-        if pitch < row || out.len() < row * h as usize {
+        if pitch < row {
             // SAFETY: mapped above.
             unsafe { ctx.Unmap(staging, 0) };
             return Err(CaptureError::Backend("staging rows are too short".into()));
@@ -132,7 +155,7 @@ impl Staging {
             std::slice::from_raw_parts(m.pData as *const u8, pitch * (h as usize - 1) + row)
         };
         for y in 0..h as usize {
-            out[y * row..(y + 1) * row].copy_from_slice(&src_bytes[y * pitch..y * pitch + row]);
+            each(y, &src_bytes[y * pitch..y * pitch + row]);
         }
         // SAFETY: mapped above.
         unsafe { ctx.Unmap(staging, 0) };

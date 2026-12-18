@@ -12,22 +12,40 @@
 //!   [`CaptureError::Stopped`] comes only when that keeps failing.
 //! - Rotated monitors are turned upright with [`Transform`] (not tried on a
 //!   rotated monitor yet).
+//! - Advanced-colour (HDR) monitors: the desktop is FP16 scRGB there, and the
+//!   8-bit `DuplicateOutput` hands back its values clipped to 0..1, SDR
+//!   content about three times too bright in linear light (docs/phase3/
+//!   capture.md "Run 5"). So the output's colour space is read
+//!   (`IDXGIOutput6::GetDesc1`); on an advanced-colour output the
+//!   duplication is made with `IDXGIOutput5::DuplicateOutput1` in FP16 and
+//!   each frame divided by the monitor's SDR white level and encoded as sRGB
+//!   ([`ScrgbToSrgb`]), giving the same 8-bit frames as an SDR monitor.
 
 use std::time::{Duration, Instant};
 
 use iwr_core::Rect;
+use windows::Win32::Devices::Display::{
+    DISPLAYCONFIG_DEVICE_INFO_GET_SDR_WHITE_LEVEL, DISPLAYCONFIG_DEVICE_INFO_GET_SOURCE_NAME,
+    DISPLAYCONFIG_DEVICE_INFO_HEADER, DISPLAYCONFIG_MODE_INFO, DISPLAYCONFIG_PATH_INFO,
+    DISPLAYCONFIG_SDR_WHITE_LEVEL, DISPLAYCONFIG_SOURCE_DEVICE_NAME, DisplayConfigGetDeviceInfo,
+    GetDisplayConfigBufferSizes, QDC_ONLY_ACTIVE_PATHS, QueryDisplayConfig,
+};
 use windows::Win32::Graphics::Direct3D11::{ID3D11Device, ID3D11DeviceContext, ID3D11Texture2D};
+use windows::Win32::Graphics::Dxgi::Common::{
+    DXGI_COLOR_SPACE_RGB_FULL_G22_NONE_P709, DXGI_FORMAT, DXGI_FORMAT_B8G8R8A8_UNORM,
+    DXGI_FORMAT_R16G16B16A16_FLOAT,
+};
 use windows::Win32::Graphics::Dxgi::{
     CreateDXGIFactory1, DXGI_ERROR_ACCESS_LOST, DXGI_ERROR_WAIT_TIMEOUT, DXGI_OUTDUPL_FRAME_INFO,
-    IDXGIAdapter, IDXGIAdapter1, IDXGIFactory1, IDXGIOutput1, IDXGIOutputDuplication,
-    IDXGIResource,
+    IDXGIAdapter, IDXGIAdapter1, IDXGIFactory1, IDXGIOutput1, IDXGIOutput5, IDXGIOutput6,
+    IDXGIOutputDuplication, IDXGIResource,
 };
 use windows::core::Interface;
 
-use crate::clock;
+use crate::clock::{self, ClockSource};
 use crate::pacing::Pacer;
 use crate::windows::d3d::{Staging, device, err};
-use crate::windows::maths::dxgi_rotation;
+use crate::windows::maths::{ScrgbToSrgb, dxgi_rotation};
 use crate::windows::win32::{self, DpiAware, Monitor};
 use crate::{
     CaptureCapabilities, CaptureError, CaptureSource, CaptureTarget, Frame, FrameData,
@@ -46,6 +64,45 @@ pub struct DxgiStats {
     pub access_lost: u64,
     pub rotation: i32,
     pub first_frame_ms: Option<f64>,
+    /// [`clock::monotonic_now`] when the duplication started, in ms: frame
+    /// timestamps are on this clock (QueryPerformanceCounter).
+    pub start_timestamp_ms: f64,
+    /// Frames whose present time was not on that clock and became the
+    /// arrival time instead.
+    pub clock_arrival: u64,
+    /// The output's colour space from `IDXGIOutput6::GetDesc1`
+    /// (`DXGI_COLOR_SPACE_TYPE`; `None` where that interface is missing).
+    pub color_space: Option<i32>,
+    pub color_space_name: String,
+    pub bits_per_color: u32,
+    /// The monitor's peak luminance in nits, as Windows reports it.
+    pub max_luminance: f32,
+    /// An advanced-colour (HDR) output: the colour space is not sRGB.
+    pub advanced_color: bool,
+    /// The SDR white level as a multiplier of 80 nits, read when the
+    /// duplication hands back FP16.
+    pub sdr_white: Option<f32>,
+    /// What duplication hands back (`DXGI_FORMAT`) and the call that made it.
+    pub format: i32,
+    pub format_name: String,
+    pub duplicate_call: String,
+}
+
+fn color_space_name(cs: i32) -> &'static str {
+    match cs {
+        0 => "RGB_FULL_G22_NONE_P709 (sRGB)",
+        1 => "RGB_FULL_G10_NONE_P709 (scRGB)",
+        12 => "RGB_FULL_G2084_NONE_P2020 (HDR10)",
+        _ => "other",
+    }
+}
+
+fn format_name(f: DXGI_FORMAT) -> &'static str {
+    match f {
+        DXGI_FORMAT_B8G8R8A8_UNORM => "B8G8R8A8_UNORM",
+        DXGI_FORMAT_R16G16B16A16_FLOAT => "R16G16B16A16_FLOAT",
+        _ => "other",
+    }
 }
 
 struct Active {
@@ -57,6 +114,8 @@ struct Active {
     ctx: ID3D11DeviceContext,
     dup: Option<IDXGIOutputDuplication>,
     rotation: Transform,
+    /// FP16 desktops: scRGB to 8-bit sRGB at the monitor's SDR white level.
+    convert: Option<ScrgbToSrgb>,
     staging: Staging,
     pacer: Pacer,
     sequence: u64,
@@ -115,6 +174,66 @@ fn find_output(device: &str) -> Result<(IDXGIAdapter1, IDXGIOutput1, String), Ca
     )))
 }
 
+/// The SDR white level of the monitor `device` (`\\.\DISPLAY1`) as a
+/// multiplier of 80 nits: where an advanced-colour desktop puts SDR white in
+/// scRGB. `None` when Windows doesn't say.
+fn sdr_white(device: &str) -> Option<f32> {
+    let (mut np, mut nm) = (0u32, 0u32);
+    // SAFETY: valid out-pointers.
+    if unsafe { GetDisplayConfigBufferSizes(QDC_ONLY_ACTIVE_PATHS, &mut np, &mut nm) }.0 != 0 {
+        return None;
+    }
+    let mut paths = vec![DISPLAYCONFIG_PATH_INFO::default(); np as usize];
+    let mut modes = vec![DISPLAYCONFIG_MODE_INFO::default(); nm as usize];
+    // SAFETY: the arrays hold the counts passed with them.
+    let got = unsafe {
+        QueryDisplayConfig(
+            QDC_ONLY_ACTIVE_PATHS,
+            &mut np,
+            paths.as_mut_ptr(),
+            &mut nm,
+            modes.as_mut_ptr(),
+            None,
+        )
+    };
+    if got.0 != 0 {
+        return None;
+    }
+    for p in paths.iter().take(np as usize) {
+        let mut name = DISPLAYCONFIG_SOURCE_DEVICE_NAME {
+            header: DISPLAYCONFIG_DEVICE_INFO_HEADER {
+                r#type: DISPLAYCONFIG_DEVICE_INFO_GET_SOURCE_NAME,
+                size: std::mem::size_of::<DISPLAYCONFIG_SOURCE_DEVICE_NAME>() as u32,
+                adapterId: p.sourceInfo.adapterId,
+                id: p.sourceInfo.id,
+            },
+            ..Default::default()
+        };
+        // SAFETY: the header's size and type match the struct it heads.
+        if unsafe { DisplayConfigGetDeviceInfo(&mut name.header) } != 0
+            || !wide(&name.viewGdiDeviceName).eq_ignore_ascii_case(device)
+        {
+            continue;
+        }
+        let mut white = DISPLAYCONFIG_SDR_WHITE_LEVEL {
+            header: DISPLAYCONFIG_DEVICE_INFO_HEADER {
+                r#type: DISPLAYCONFIG_DEVICE_INFO_GET_SDR_WHITE_LEVEL,
+                size: std::mem::size_of::<DISPLAYCONFIG_SDR_WHITE_LEVEL>() as u32,
+                adapterId: p.targetInfo.adapterId,
+                id: p.targetInfo.id,
+            },
+            SDRWhiteLevel: 0,
+        };
+        // SAFETY: as above.
+        if unsafe { DisplayConfigGetDeviceInfo(&mut white.header) } != 0 || white.SDRWhiteLevel == 0
+        {
+            return None;
+        }
+        return Some(white.SDRWhiteLevel as f32 / 1000.0);
+    }
+    None
+}
+
 impl DxgiCapture {
     pub fn new() -> Self {
         Self::with_pacing(Pacing::default())
@@ -139,11 +258,78 @@ impl Active {
         // DuplicateOutput wants a Per-Monitor aware caller, or it refuses or
         // scales the image.
         let _dpi = DpiAware::new();
-        // SAFETY: a device on the adapter that owns this output.
-        let dup = unsafe { self.output.DuplicateOutput(&self.dev) }
-            .map_err(|e| err("DuplicateOutput", e))?;
+        // SAFETY: a live output; GetDesc1 only fills a struct.
+        let desc1 = self
+            .output
+            .cast::<IDXGIOutput6>()
+            .ok()
+            .and_then(|o| unsafe { o.GetDesc1() }.ok());
+        if let Some(d) = &desc1 {
+            stats.color_space = Some(d.ColorSpace.0);
+            stats.color_space_name = color_space_name(d.ColorSpace.0).into();
+            stats.bits_per_color = d.BitsPerColor;
+            stats.max_luminance = d.MaxLuminance;
+        }
+        let advanced = desc1
+            .as_ref()
+            .is_some_and(|d| d.ColorSpace != DXGI_COLOR_SPACE_RGB_FULL_G22_NONE_P709);
+        stats.advanced_color = advanced;
+        // An advanced-colour desktop only in FP16 (8 bits would clip it); an
+        // SDR one in its own BGRA8, FP16 accepted should the desktop be that.
+        let formats: &[DXGI_FORMAT] = if advanced {
+            &[DXGI_FORMAT_R16G16B16A16_FLOAT]
+        } else {
+            &[DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_R16G16B16A16_FLOAT]
+        };
+        let dup1 = self
+            .output
+            .cast::<IDXGIOutput5>()
+            // SAFETY: a device on the adapter that owns this output.
+            .and_then(|o| unsafe { o.DuplicateOutput1(&self.dev, 0, formats) });
+        let dup = match dup1 {
+            Ok(d) => {
+                stats.duplicate_call = "DuplicateOutput1".into();
+                d
+            }
+            Err(e) if advanced => {
+                return Err(err(
+                    "DuplicateOutput1 in FP16 (an HDR monitor, whose colours 8-bit duplication would clip)",
+                    e,
+                ));
+            }
+            Err(_) => {
+                stats.duplicate_call = "DuplicateOutput".into();
+                // SAFETY: as above.
+                unsafe { self.output.DuplicateOutput(&self.dev) }
+                    .map_err(|e| err("DuplicateOutput", e))?
+            }
+        };
         // SAFETY: a live duplication.
         let desc = unsafe { dup.GetDesc() };
+        let format = desc.ModeDesc.Format;
+        stats.format = format.0;
+        stats.format_name = format_name(format).into();
+        self.convert = None;
+        stats.sdr_white = None;
+        if format == DXGI_FORMAT_R16G16B16A16_FLOAT {
+            // An SDR desktop in FP16 has its white at 1.0.
+            let white = match sdr_white(&self.monitor.px.device) {
+                Some(w) => w,
+                None if !advanced => 1.0,
+                None => {
+                    return Err(CaptureError::Unsupported(
+                        "an HDR monitor whose SDR white level Windows does not report".into(),
+                    ));
+                }
+            };
+            stats.sdr_white = Some(white);
+            self.convert = Some(ScrgbToSrgb::new(white));
+        } else if format != DXGI_FORMAT_B8G8R8A8_UNORM {
+            return Err(CaptureError::Unsupported(format!(
+                "desktop duplication in DXGI format {}",
+                format.0
+            )));
+        }
         stats.rotation = desc.Rotation.0;
         self.rotation = dxgi_rotation(desc.Rotation.0);
         self.dup = Some(dup);
@@ -179,8 +365,22 @@ impl Active {
         unsafe { tex.GetDesc(&mut d) };
         let (w, h) = (d.Width, d.Height);
         let mut buf = self.frames.take(w as usize * h as usize * 4);
-        self.staging
-            .read(&self.dev, &self.ctx, &tex, PixelRect::whole(w, h), &mut buf)?;
+        let whole = PixelRect::whole(w, h);
+        if d.Format == DXGI_FORMAT_R16G16B16A16_FLOAT {
+            let Some(conv) = &self.convert else {
+                return Err(CaptureError::Backend(
+                    "an FP16 frame from a BGRA8 duplication".into(),
+                ));
+            };
+            let row = w as usize * 4;
+            self.staging
+                .read_rows(&self.dev, &self.ctx, &tex, whole, 8, |y, r| {
+                    conv.row(r, &mut buf[y * row..(y + 1) * row]);
+                })?;
+        } else {
+            self.staging
+                .read(&self.dev, &self.ctx, &tex, whole, &mut buf)?;
+        }
         if self.rotation == Transform::Normal {
             return Ok((buf, w, h));
         }
@@ -235,6 +435,7 @@ impl CaptureSource for DxgiCapture {
             ctx,
             dup: None,
             rotation: Transform::Normal,
+            convert: None,
             staging: Staging::default(),
             pacer: Pacer::new(self.pacing),
             sequence: 0,
@@ -244,6 +445,7 @@ impl CaptureSource for DxgiCapture {
             started: Instant::now(),
         };
         a.duplicate(&mut self.stats)?;
+        self.stats.start_timestamp_ms = clock::monotonic_now().as_secs_f64() * 1000.0;
         self.active = Some(a);
         Ok(())
     }
@@ -339,11 +541,14 @@ impl CaptureSource for DxgiCapture {
                 a.frames.give_vec(buf);
                 continue;
             }
-            let (timestamp, _) = clock::normalise(
+            let (timestamp, clock_source) = clock::normalise(
                 clock::qpc_ticks(info.LastPresentTime),
                 clock::monotonic_now(),
                 clock::realtime_now(),
             );
+            if clock_source == ClockSource::Arrival {
+                stats.clock_arrival += 1;
+            }
             let mut g =
                 FrameGeometry::covering(a.monitor.logical, a.monitor.logical, w, h, "output");
             g.output = Some(a.monitor.px.device.clone());
