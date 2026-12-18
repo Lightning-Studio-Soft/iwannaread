@@ -1,0 +1,6 @@
+phase	case	point	expected	got	WindowFromPoint	result
+reading	panel-body	1560,1890	game	game	GAME	ok
+reading	transparent	1920,1604	game	game	GAME	ok
+arrange	grip	1920,1765	overlay	overlay	iwannaread-input	ok
+other-monitor	panel-body	4884,1083	game	game	GAME-M2	ok
+other-monitor	grip	5120,1000	overlay	overlay	iwannaread-input	ok

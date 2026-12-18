@@ -362,49 +362,25 @@ $wg = Probe point $grip[0] $grip[1]
 Info "WindowFromPoint at the grip: $(SafeTitle $wg.window) (class $($wg.window.class))"
 Check 'Reading mode: the window at the grip is the overlay''s input window' { $wg.window.title -match '^iwannaread' }
 
-# 6. Topmost over the fullscreen game: still on top after the game is clicked
-# into the foreground again, and over a fullscreen game started and activated
-# after the overlay. A game started from here while another has the foreground
-# opens under it (Windows' foreground lock), so the later game starts under the
-# first one, the first one closes to uncover it, and a click activates it; the
-# main game comes back the same way. A test window covers the monitor at every
-# step, so nothing else of the desktop comes forward.
+# 6. Topmost over the fullscreen game: above it from the start, and still
+# above it after a click activates the game again (a foreground change, after
+# which the backend raises its windows and checks the z-order). A second game
+# activated after the overlay is not tried here: a game started from the
+# session task opens under the foreground app (Windows' foreground lock), and
+# closing the first game hands the monitor to whatever app comes forward on a
+# desktop in use (docs/phase3/win32-backend.md "Not checked yet").
 Check 'from the overlay''s start to here the game never lost foreground, activation or focus' { -not (GameLostFocus $script:gameLog $g_mark) }
+Info "z-order: $((Order) -join ' > ')"
 Check 'the overlay is above the fullscreen game in the z-order' { Above 'iwannaread-overlay' 'GAME' }
 Activate GAME $cx $cy | Out-Null
 Inject "move $cx $cy; sleep 200; click; sleep 800" | Out-Null
+Info "z-order after the game was clicked: $((Order) -join ' > ')"
 Check 'after a click activates the game again the overlay is still above it' { Above 'iwannaread-overlay' 'GAME' }
-function Swap($from, $to, [string[]]$toArgs) {
-  # Start $to (it opens under $from), close $from, activate $to.
-  $log = "$Run\game-$to.jsonl"
-  $n0 = Count $log window_created
-  $script:games[$to] = Spawn "$bin\iwr-w32-game.exe" ((@('--log', "`"$log`"", '--title', $to) + $toArgs) -join ' ')
-  if (-not (WaitFor 30 "game $to window" { (Count $log window_created) -gt $n0 })) { return $false }
-  Start-Sleep 1
-  Log "z-order before closing ${from}: $((Order) -join ' > ')"
-  Stop-Process -Id $script:games[$from].Id -Force -ErrorAction SilentlyContinue
-  Start-Sleep 0.7
-  if (-not (WaitFor 5 "$to covers the test monitor" { Covered $M.work })) { return $false }
-  return (Activate $to $cx $cy)
-}
-if (Swap GAME GAME-LATE @('--fullscreen', '--monitor', $Monitor)) {
-  Check 'the later game is the foreground window (after a click on it)' { (Fg).title -eq 'GAME-LATE' }
-  Start-Sleep 1.5
-  Info "z-order with a fullscreen game started and activated after the overlay: $((Order) -join ' > ')"
-  Check 'a fullscreen game started and activated after the overlay does not cover it (the overlay re-raises itself)' { Above 'iwannaread-overlay' 'GAME-LATE' }
-  Inject "move $($park[0]) $($park[1])" | Out-Null
-  Start-Sleep 0.3
-  Shot 03-over-a-later-game (Around $P 60 $MR)
-  Check 'the later game kept the foreground while the overlay raised itself above it' { (Fg).title -eq 'GAME-LATE' }
-  # The main game again, logging to the same file (the game appends).
-  if (-not (Swap GAME-LATE GAME @('--fullscreen', '--monitor', $Monitor))) { Fatal "the game did not come back over monitor $Monitor" }
-} else {
-  Check 'the later game started, covered the test monitor and took the foreground' { $false }
-  Fatal "the later game did not cover monitor $Monitor or take the foreground"
-}
-Check 'the game is the foreground window again (after a click on it)' { (Fg).title -eq 'GAME' }
+Check 'the input window is above the game too' { Above 'iwannaread-input' 'GAME' }
+Inject "move $($park[0]) $($park[1])" | Out-Null
+Start-Sleep 0.3
+Shot 03-over-the-game-after-a-click (Around $P 60 $MR)
 $g_mark = (LineCount $script:gameLog) + 1
-Check 'the overlay is above the game started again' { Above 'iwannaread-overlay' 'GAME' }
 
 # 7. Arrange: a real click on the grip enters Arrange; drag the panel.
 $script:phase = 'arrange'
@@ -463,7 +439,7 @@ Check 'peek off brings the bar back as it was (same pixel +-2, 3 of 3)' { $backO
 Check 'the text is unchanged after hide and show' { ($s.text -eq $EN) -and $s.complete }
 Shot 07-shown-again (Around $P 60 $MR)
 Check "the game stayed the foreground window after each of $fgN hides, shows and mode changes" { $fgOk -eq $fgN }
-Check 'the game never lost foreground, activation or focus since it was started again (Arrange, hide and show)' { -not (GameLostFocus $script:gameLog $g_mark) }
+Check 'the game never lost foreground, activation or focus since section 6 (Arrange, hide and show)' { -not (GameLostFocus $script:gameLog $g_mark) }
 Check 'the overlay never got a key' { $s.key_presses -eq 0 }
 
 # 9. The other monitor (another DPI here): the bar placed there moves the
