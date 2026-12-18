@@ -14,7 +14,6 @@
 //! ```
 
 mod about;
-#[cfg(target_os = "linux")]
 mod cards;
 #[cfg(target_os = "linux")]
 mod first_run;
@@ -22,31 +21,23 @@ mod first_run;
 mod frames;
 #[cfg(target_os = "linux")]
 mod gpu;
-#[cfg(target_os = "linux")]
 mod hf;
-#[cfg(target_os = "linux")]
 mod history;
 #[cfg(target_os = "linux")]
 mod id_move;
-#[cfg(target_os = "linux")]
+// Parts used only by `run`, which is Linux-only for now, stay built on every
+// platform so wiring `run` there later is a matter of ungating it.
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))] // used by `run` (Linux-only for now)
 mod local_ai;
-#[cfg(target_os = "linux")]
 mod overlay;
-#[cfg(target_os = "linux")]
 mod phone;
-#[cfg(target_os = "linux")]
 mod picture;
 #[cfg(target_os = "linux")]
 mod run;
-#[cfg(target_os = "linux")]
 mod settings;
-#[cfg(target_os = "linux")]
 mod settings_hf;
-#[cfg(target_os = "linux")]
 mod settings_recommended;
-#[cfg(target_os = "linux")]
 mod shell;
-#[cfg(target_os = "linux")]
 mod themes;
 
 use std::process::ExitCode;
@@ -195,12 +186,17 @@ fn hand_over() -> Option<ExitCode> {
     }
 }
 
-#[cfg(target_os = "linux")]
+/// `iwannaread overlay`: the overlay alone, on the backend detection picks
+/// (layer-shell or X11 on Linux, Win32 on Windows). macOS refuses until its
+/// AppKit backend exists.
 fn run_overlay(args: &[String]) -> ExitCode {
-    id_move::move_once();
-    // The overlay's graphics API, while no other thread runs (gpu.rs).
-    let gpu = gpu::choose_backend();
-    tracing::info!(%gpu, "graphics");
+    #[cfg(target_os = "linux")]
+    {
+        id_move::move_once();
+        // The overlay's graphics API, while no other thread runs (gpu.rs).
+        let gpu = gpu::choose_backend();
+        tracing::info!(%gpu, "graphics");
+    }
     let options = match overlay::Options::parse(args) {
         Ok(o) => o,
         Err(e) => {
@@ -236,15 +232,6 @@ fn run_overlay(args: &[String]) -> ExitCode {
         },
         None,
     ))
-}
-
-#[cfg(not(target_os = "linux"))]
-fn run_overlay(_args: &[String]) -> ExitCode {
-    eprintln!(
-        "{}",
-        iwr_core::NotYetImplemented::on_current_platform("the overlay")
-    );
-    ExitCode::from(3)
 }
 
 fn rect4(a: &[String]) -> Option<(f32, f32, f32, f32)> {
@@ -518,10 +505,11 @@ mod tests {
 }
 
 /// The exit code for the overlay's result.
-#[cfg(target_os = "linux")]
 fn overlay_result(result: Result<(), iced_layershell::Error>) -> ExitCode {
     match result {
         Ok(()) => ExitCode::SUCCESS,
+        // A lost Wayland or X connection (Linux only).
+        #[cfg(target_os = "linux")]
         Err(iced_layershell::Error::ConnectionLost(_)) => start_again_after_compositor_loss(),
         Err(e) => {
             let mut msg = format!("overlay failed: {e}");

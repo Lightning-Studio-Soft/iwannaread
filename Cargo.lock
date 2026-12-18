@@ -2488,6 +2488,7 @@ dependencies = [
  "wayland-backend",
  "wayland-client",
  "wayland-scanner",
+ "wgpu",
  "window_clipboard",
  "windows-sys 0.61.2",
  "x11rb 0.14.0",

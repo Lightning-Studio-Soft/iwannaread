@@ -73,6 +73,9 @@ x11rb = { version = "0.14", features = ["allow-unsafe-code", "dl-libxcb", "randr
 # DirectComposition swap chain), and builds the program's renderer from it.
 iced_wgpu = { git = "https://github.com/playtron-os/iced.git", default-features = false }
 iced_tiny_skia = { git = "https://github.com/playtron-os/iced.git", default-features = false }
+# The DX12 backend and its DirectComposition presentation (the same wgpu as
+# iced_wgpu's).
+wgpu = { git = "https://github.com/playtron-os/wgpu.git", rev = "1b9a82c33", default-features = false, features = ["dx12"] }
 windows-sys = { version = "0.61", features = [
   "Win32_Foundation",
   "Win32_Graphics_Dwm",

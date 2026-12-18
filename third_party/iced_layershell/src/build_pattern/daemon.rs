@@ -698,6 +698,7 @@ impl<P: Program> Daemon<P> {
         );
         // iwannaread patches 0004 and 0006: the same program on X11 or Win32
         // windows; Wayland and X11 only on Linux.
+        #[cfg(any(target_os = "linux", windows))]
         use crate::settings::Backend;
         match settings.backend.clone() {
             #[cfg(target_os = "linux")]

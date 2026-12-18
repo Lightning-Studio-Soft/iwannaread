@@ -8,13 +8,7 @@ use wayland_protocols::ext::background_effect::v1::client::ext_background_effect
     self, ExtBackgroundEffectManagerV1,
 };
 
-/// KDE's blur protocol. KWin creates this global only while its blur effect
-/// is loaded, so its presence means the compositor blurs.
-pub const KDE_BLUR: &str = "org_kde_kwin_blur_manager";
-/// The upstream staging protocol. Its global alone means nothing (KWin 6.7
-/// advertises it with its blur effect off): the manager's `capabilities`
-/// event says whether the compositor blurs.
-pub const EXT_BLUR: &str = "ext_background_effect_manager_v1";
+pub use crate::detect::{EXT_BLUR, KDE_BLUR};
 
 /// What the compositor advertises.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]

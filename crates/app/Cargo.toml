@@ -20,9 +20,9 @@ iwr-store.workspace = true
 serde_json.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true
-
-[target.'cfg(target_os = "linux")'.dependencies]
-ashpd = { version = "0.13", default-features = false, features = ["tokio", "file_chooser", "open_uri"] }
+# The overlay (`iwannaread overlay`) builds on every platform; `run`, the
+# capture side, portals, the tray and gpu.rs's Vulkan probe are Linux-only
+# for now.
 iced = { workspace = true, features = ["image-without-codecs", "selector"] }
 iced_layershell.workspace = true
 futures.workspace = true
@@ -36,12 +36,6 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg"]
 iwr-pipeline.workspace = true
 # The capture cards the settings sheet offers.
 iwr-capture.workspace = true
-# gpu.rs: asks a hidden Vulkan surface whether it can be transparent (the
-# same wgpu as iced's), on a raw Wayland surface (libwayland, `system`).
-wgpu = { git = "https://github.com/playtron-os/wgpu.git", rev = "1b9a82c33", default-features = false, features = ["vulkan"] }
-wayland-client = { workspace = true, features = ["system"] }
-# gpu.rs: the same probe on a hidden depth-32 X window (X11 sessions, GNOME).
-x11rb = { version = "0.14", features = ["allow-unsafe-code", "dl-libxcb"] }
 # gpu.rs: whether the loaded ONNX Runtime can run OCR on the GPU.
 iwr-vision.workspace = true
 # The model ids Settings suggests for the API-key engine.
@@ -54,10 +48,20 @@ iwr-models.workspace = true
 iwr-local-ai.workspace = true
 tokio = { version = "1.53", features = ["rt", "time"] }
 
+[target.'cfg(target_os = "linux")'.dependencies]
+# Portals: the file chooser and opening links.
+ashpd = { version = "0.13", default-features = false, features = ["tokio", "file_chooser", "open_uri"] }
+# gpu.rs: asks a hidden Vulkan surface whether it can be transparent (the
+# same wgpu as iced's), on a raw Wayland surface (libwayland, `system`).
+wgpu = { git = "https://github.com/playtron-os/wgpu.git", rev = "1b9a82c33", default-features = false, features = ["vulkan"] }
+wayland-client = { workspace = true, features = ["system"] }
+# gpu.rs: the same probe on a hidden depth-32 X window (X11 sessions, GNOME).
+x11rb = { version = "0.14", features = ["allow-unsafe-code", "dl-libxcb"] }
+
 [lints]
 workspace = true
 
-[target.'cfg(target_os = "linux")'.dev-dependencies]
+[dev-dependencies]
 # Headless renders of the settings sheet in every theme (L1 goldens).
 iced_test = { git = "https://github.com/playtron-os/iced.git" }
 tempfile = "3.27"
