@@ -185,7 +185,7 @@ $steps = "move 200 120; size 800 500; min; restore"
 if ($B -ge 0) { $MBW = $mons.monitors[$B].work; $steps += "; to $($MBW[0] + 120) $($MBW[1] + 120); to $gx $gy" }
 $fo = Cap follow follow --title GAME-capture --steps $steps --log "$Run\follow.jsonl"
 $b0 = $fo.before
-Info "follow: first frame $($fo.first_frame_after_ms) ms after start (the steps wait for it); first FrameArrived $($fo.stats.first_arrival_ms) ms, first present $($fo.stats.first_present_ms) ms, slowest read-back $($fo.stats.readback_ms_max) ms; frames in an older, smaller buffer dropped: $($fo.stats.stale_buffer), pool remade $($fo.stats.pool_recreated) times"
+Info "follow: first frame $($fo.first_frame_after_ms) ms after start (the steps wait for it); first FrameArrived $($fo.stats.first_arrival_ms) ms, first present $($fo.stats.first_present_ms) ms, slowest read-back $($fo.stats.readback_ms_max) ms; frames in an older, smaller buffer (window: the part held): $($fo.stats.stale_buffer), pool remade $($fo.stats.pool_recreated) times"
 foreach ($s in $fo.steps) {
   $g = $s.last_geometry
   Info "follow '$($s.step)': $($s.frames) frames, first new geometry after $($s.first_new_geometry_ms) ms (the call itself $([math]::Round($s.call_ms, 1)) ms); size [$(J $s.last_size)], client [$(J $s.client_px_after)], logical $(if ($g) { "[$($g.logical.x),$($g.logical.y),$($g.logical.width),$($g.logical.height)] scale $($g.scale_x) on $($g.output)" } else { 'none (minimised)' })"

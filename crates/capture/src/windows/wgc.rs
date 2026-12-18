@@ -46,7 +46,8 @@ use crate::clock::{self, ClockSource};
 use crate::pacing::Pacer;
 use crate::windows::d3d::{Staging, device, err};
 use crate::windows::maths::{
-    client_in_frame, parse_handle, region_in, system_relative_time, usable_picture,
+    client_in_frame, held_part, idle_geometry, parse_handle, part_geometry, region_in,
+    system_relative_time, usable_picture,
 };
 use crate::windows::win32::{self, GEOMETRY_POLL, Monitor, PROVIDER_ID};
 use crate::{
@@ -102,8 +103,9 @@ pub struct WgcStats {
     pub geometry_changes: u64,
     /// Frame pool re-creations after a size change.
     pub pool_recreated: u64,
-    /// Frames dropped because their buffer was smaller than their content
-    /// (an older size, handed out after a `Recreate`).
+    /// Frames that came in a buffer smaller than their content (an older
+    /// size, handed out after a `Recreate`): a window frame gives the part
+    /// it holds, a monitor frame is dropped.
     pub stale_buffer: u64,
     pub cursor_off: bool,
     pub border_off: bool,
@@ -327,11 +329,14 @@ fn same_place(a: &Option<FrameGeometry>, b: &Option<FrameGeometry>) -> bool {
 /// Where a window's frame of `w`×`h` pixels lies: the content area (or the
 /// region in it), its monitor, the frame's pixels per logical unit. `None`
 /// while it is minimised or gone. Also returns the crop in the WGC frame
-/// for a frame of `content` pixels.
+/// for a frame of `content` pixels in a texture of `texture` pixels: when
+/// the texture is smaller (an older buffer, after a resize), the crop is the
+/// part it holds and the geometry that part's ([`part_geometry`]).
 fn window_frame(
     hwnd: isize,
     region: Option<&Rect>,
     content: (u32, u32),
+    texture: (u32, u32),
 ) -> Option<(FrameGeometry, PixelRect)> {
     let (wg, place) = win32::window_geometry(hwnd)?;
     let mut crop = client_in_frame(&place.bounds, &place.client, content)?;
@@ -361,6 +366,9 @@ fn window_frame(
         );
         crop = inner;
     }
+    let held = held_part(crop, texture)?;
+    g = part_geometry(&g, crop, held);
+    let crop = held;
     g.output = wg.output.clone();
     g.fullscreen = wg.fullscreen;
     Some((g, crop))
@@ -445,33 +453,41 @@ impl Active {
         let mut desc = Default::default();
         // SAFETY: a live texture; GetDesc only fills `desc`.
         unsafe { tex.GetDesc(&mut desc) };
-        // The picture, when the frame's texture holds all of it. After a
-        // Recreate the pool can still hand out frames in buffers of an older
-        // size (a minimised window's 256x45 came after the restore in one
-        // run): such a frame is dropped, as its picture is cut and its
-        // geometry would not match; the pool is already being remade at the
-        // new size above, and the next frame comes in it.
-        let Some(usable) = usable_picture(
-            (content.Width.max(0) as u32, content.Height.max(0) as u32),
-            (desc.Width, desc.Height),
-        ) else {
+        // After a Recreate the pool can still hand out frames in buffers of
+        // an older size: the new picture, cut to the old buffer (a window
+        // moved to a monitor of another DPI), or a minimised window's 256x45
+        // after the restore. The pool is already being remade at the new
+        // size above. A window frame gives the part it holds, with that
+        // part's geometry: the window's next frame may be a long time coming
+        // when it doesn't repaint. A monitor frame that doesn't fit is
+        // dropped: a monitor's size changes only with its mode, and then
+        // the whole desktop is drawn again.
+        let content = (content.Width.max(0) as u32, content.Height.max(0) as u32);
+        let texture = (desc.Width, desc.Height);
+        if usable_picture(content, texture).is_none() {
             stats.stale_buffer += 1;
-            let _ = frame.Close();
-            return Ok(None);
-        };
+        }
         let (geometry, crop) = match &self.target {
-            Target::Window { hwnd, region } => match window_frame(*hwnd, region.as_ref(), usable) {
-                Some((g, c)) => (Some(g), c),
-                // Minimised or gone: nothing to read.
+            Target::Window { hwnd, region } => {
+                match window_frame(*hwnd, region.as_ref(), content, texture) {
+                    Some((g, c)) => (Some(g), c),
+                    // Minimised, gone, or nothing of it in this buffer.
+                    None => {
+                        let _ = frame.Close();
+                        return Ok(None);
+                    }
+                }
+            }
+            Target::Monitor(m) => match usable_picture(content, texture) {
+                Some(usable) => (
+                    Some(monitor_geometry(m, usable.0, usable.1)),
+                    PixelRect::whole(usable.0, usable.1),
+                ),
                 None => {
                     let _ = frame.Close();
                     return Ok(None);
                 }
             },
-            Target::Monitor(m) => (
-                Some(monitor_geometry(m, usable.0, usable.1)),
-                PixelRect::whole(usable.0, usable.1),
-            ),
         };
         if crop.width == 0 || crop.height == 0 {
             let _ = frame.Close();
@@ -549,17 +565,15 @@ impl Active {
             self.pool_size.Width.max(0) as u32,
             self.pool_size.Height.max(0) as u32,
         );
-        let now = window_frame(*hwnd, region.as_ref(), size).map(|(mut g, crop)| {
-            // Scale against the delivered frame's size until a new frame
-            // brings the new size.
+        let last_scale = last.geometry.as_ref().map(|g| (g.scale_x, g.scale_y));
+        let now = window_frame(*hwnd, region.as_ref(), size, size).map(|(g, crop)| {
+            // Until a frame of the new size comes, the repeated frame's
+            // pixels are described as they are (maths::idle_geometry).
             if (crop.width, crop.height) != (last.width, last.height) {
-                g = FrameGeometry {
-                    scale_x: last.width as f32 / g.logical.width.max(1.0),
-                    scale_y: last.height as f32 / g.logical.height.max(1.0),
-                    ..g
-                };
+                idle_geometry(g, (last.width, last.height), last_scale)
+            } else {
+                g
             }
-            g
         });
         if same_place(&self.geometry, &now) {
             return Ok(false);

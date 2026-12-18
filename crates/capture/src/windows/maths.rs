@@ -16,7 +16,7 @@
 
 use iwr_core::Rect;
 
-use crate::{PixelRect, Transform};
+use crate::{FrameGeometry, PixelRect, Transform};
 
 /// A rectangle in physical pixels: left, top, width, height.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize)]
@@ -341,6 +341,77 @@ pub fn usable_picture(content: (u32, u32), texture: (u32, u32)) -> Option<(u32, 
     fits.then_some(content)
 }
 
+/// The part of `want` (a crop in frame pixels) that a frame texture of
+/// `texture` pixels holds. A window frame can come in a buffer smaller than
+/// its content: one remade for the new size after a resize or a DPI change,
+/// while an older, smaller buffer was already filled with the new picture.
+/// `None` when nothing of `want` is in it.
+pub fn held_part(want: PixelRect, texture: (u32, u32)) -> Option<PixelRect> {
+    let x1 = (want.x + want.width).min(texture.0);
+    let y1 = (want.y + want.height).min(texture.1);
+    (x1 > want.x && y1 > want.y).then(|| PixelRect {
+        width: x1 - want.x,
+        height: y1 - want.y,
+        ..want
+    })
+}
+
+/// The geometry of `held`, part of the crop `crop` whose geometry is `g`:
+/// the logical rectangle of just those pixels, at the same scale. So a cut
+/// frame maps its pixels to where they are, instead of being stretched over
+/// the whole window.
+pub fn part_geometry(g: &FrameGeometry, crop: PixelRect, held: PixelRect) -> FrameGeometry {
+    if held == crop {
+        return g.clone();
+    }
+    let r = Rect::new(
+        held.x.saturating_sub(crop.x) as f32,
+        held.y.saturating_sub(crop.y) as f32,
+        held.width as f32,
+        held.height as f32,
+    );
+    FrameGeometry {
+        logical: g.frame_to_logical(&r),
+        ..g.clone()
+    }
+}
+
+/// The geometry an idle frame gets when the window moved or was resized
+/// after the last frame: `now` is the window's geometry for a frame of its
+/// new size, `last` the size of the frame being repeated and `last_scale`
+/// that frame's scale.
+///
+/// - Same scale: the last frame's pixels are the top-left part of the
+///   window's content at this scale (a cut frame, or the window grew), so
+///   the geometry covers that part only.
+/// - Another scale (the window moved to a monitor of another DPI and no
+///   frame at the new size came yet): the old picture is stretched over the
+///   new logical rectangle, the best that can be said of it.
+pub fn idle_geometry(
+    now: FrameGeometry,
+    last: (u32, u32),
+    last_scale: Option<(f32, f32)>,
+) -> FrameGeometry {
+    let same_scale = last_scale
+        .is_some_and(|(sx, sy)| (sx - now.scale_x).abs() < 1e-3 && (sy - now.scale_y).abs() < 1e-3);
+    let fits = last.0 as f32 <= now.logical.width * now.scale_x + 0.5
+        && last.1 as f32 <= now.logical.height * now.scale_y + 0.5;
+    if same_scale && fits {
+        let logical = Rect::new(
+            now.logical.x,
+            now.logical.y,
+            last.0 as f32 / now.scale_x,
+            last.1 as f32 / now.scale_y,
+        );
+        return FrameGeometry { logical, ..now };
+    }
+    FrameGeometry {
+        scale_x: last.0 as f32 / now.logical.width.max(1.0),
+        scale_y: last.1 as f32 / now.logical.height.max(1.0),
+        ..now
+    }
+}
+
 /// Keeps an HDR monitor's SDR white level current during a capture: the
 /// level is read again every [`Self::INTERVAL`], and the converter rebuilt
 /// only when it changed. Windows' SDR brightness slider changes it without
@@ -626,6 +697,85 @@ mod tests {
         }
         println!("table {table_ms:.1} ms; 3840x2160 frame, best of 10: {best:.1} ms");
         assert!(dst.iter().any(|&b| b != 0));
+    }
+
+    fn px(x: u32, y: u32, width: u32, height: u32) -> PixelRect {
+        PixelRect {
+            x,
+            y,
+            width,
+            height,
+        }
+    }
+
+    #[test]
+    fn a_cut_window_frame_gets_the_geometry_of_the_part_it_holds() {
+        // Run 10: the restored window's client crop against the minimised
+        // window's 256x45 buffer: the client starts below it, nothing held.
+        assert_eq!(held_part(px(2, 52, 776, 436), (256, 45)), None);
+        // A whole crop is held whole.
+        assert_eq!(
+            held_part(px(2, 52, 776, 436), (780, 490)),
+            Some(px(2, 52, 776, 436))
+        );
+        // Moved to a 1.0 monitor, the client grew to 784x461 but the frame
+        // came in the 778x488 buffer of the 1.75 one: 776x436 of it is held.
+        let crop = px(0, 0, 784, 461);
+        let held = held_part(crop, (776, 436)).unwrap();
+        assert_eq!(held, px(0, 0, 776, 436));
+        let g = FrameGeometry::covering(
+            Rect::new(3968.0, 151.0, 784.0, 461.0),
+            Rect::new(3968.0, 151.0, 784.0, 461.0),
+            784,
+            461,
+            "t",
+        );
+        let part = part_geometry(&g, crop, held);
+        assert_eq!(part.logical, Rect::new(3968.0, 151.0, 776.0, 436.0));
+        assert_eq!((part.scale_x, part.scale_y), (1.0, 1.0));
+        assert_eq!(part.content, g.content);
+        // At 1.75, a cut on the right and the bottom of a 2,52 crop.
+        let crop = px(2, 52, 175, 70);
+        let g = FrameGeometry::covering(
+            Rect::new(10.0, 20.0, 100.0, 40.0),
+            Rect::new(10.0, 20.0, 100.0, 40.0),
+            175,
+            70,
+            "t",
+        );
+        let held = held_part(crop, (2 + 105, 52 + 35)).unwrap();
+        let part = part_geometry(&g, crop, held);
+        assert!((part.logical.width - 60.0).abs() < 1e-3);
+        assert!((part.logical.height - 20.0).abs() < 1e-3);
+        assert_eq!((part.logical.x, part.logical.y), (10.0, 20.0));
+        assert!((part.scale_x - 1.75).abs() < 1e-4);
+        assert_eq!(part_geometry(&g, crop, crop), g);
+    }
+
+    #[test]
+    fn an_idle_frame_keeps_its_scale_on_the_same_monitor_and_stretches_across_dpi() {
+        let now = FrameGeometry::covering(
+            Rect::new(3968.0, 151.0, 784.0, 461.0),
+            Rect::new(3968.0, 151.0, 784.0, 461.0),
+            784,
+            461,
+            "t",
+        );
+        // Run 14: a 776x436 frame at scale 1.0 repeated after the window took
+        // 784x461 there: it is the window's top-left 776x436, still at 1.0.
+        let g = idle_geometry(now.clone(), (776, 436), Some((1.0, 1.0)));
+        assert_eq!((g.scale_x, g.scale_y), (1.0, 1.0));
+        assert_eq!(g.logical, Rect::new(3968.0, 151.0, 776.0, 436.0));
+        // A frame from the 1.75 monitor (no frame at the new size yet): the
+        // old picture is stretched over the new place.
+        let g = idle_geometry(now.clone(), (776, 436), Some((1.75, 1.75)));
+        assert!((g.scale_x - 776.0 / 784.0).abs() < 1e-4);
+        assert_eq!(g.logical, now.logical);
+        // Same size: unchanged.
+        assert_eq!(
+            idle_geometry(now.clone(), (784, 461), Some((1.0, 1.0))),
+            now
+        );
     }
 
     #[test]
