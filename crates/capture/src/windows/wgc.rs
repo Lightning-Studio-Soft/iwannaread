@@ -46,8 +46,8 @@ use crate::clock::{self, ClockSource};
 use crate::pacing::Pacer;
 use crate::windows::d3d::{Staging, device, err};
 use crate::windows::maths::{
-    client_in_frame, held_part, idle_geometry, parse_handle, part_geometry, region_in,
-    system_relative_time, usable_picture,
+    PlaceWatch, client_in_frame, held_part, idle_geometry, parse_handle, part_geometry, region_in,
+    system_relative_time, take_reading, usable_picture,
 };
 use crate::windows::win32::{self, GEOMETRY_POLL, Monitor, PROVIDER_ID};
 use crate::{
@@ -107,6 +107,9 @@ pub struct WgcStats {
     /// size, handed out after a `Recreate`): a window frame gives the part
     /// it holds, a monitor frame is dropped.
     pub stale_buffer: u64,
+    /// Changes of a captured monitor's place or scale seen during the
+    /// capture.
+    pub monitor_changes: u64,
     pub cursor_off: bool,
     pub border_off: bool,
     /// From `StartCapture` to the first delivered frame.
@@ -160,6 +163,9 @@ struct Active {
     /// The window's latest geometry for the last frame's size (window targets).
     geometry: Option<FrameGeometry>,
     next_geometry_poll: Instant,
+    /// Monitor targets: when the monitor's place and scale are read again
+    /// (each second, and on a new frame size).
+    place: PlaceWatch,
     started: Instant,
     /// When the first `FrameArrived` event fired (set by the handler).
     first_arrival: Arc<OnceLock<Instant>>,
@@ -305,6 +311,7 @@ impl WgcCapture {
             frames: FramePool::default(),
             geometry: None,
             next_geometry_poll: now,
+            place: PlaceWatch::new(now),
             started: now,
             first_arrival,
         });
@@ -411,10 +418,25 @@ impl Active {
     fn idle_frame(&mut self, now: Instant, stats: &mut WgcStats) -> Option<Frame> {
         let mut f = self.last.clone()?;
         f.damage.clear();
-        if matches!(self.target, Target::Window { .. }) {
-            f.geometry = self.geometry.clone();
+        match &self.target {
+            Target::Window { .. } => f.geometry = self.geometry.clone(),
+            Target::Monitor(m) => f.geometry = Some(monitor_geometry(m, f.width, f.height)),
         }
         Some(self.deliver(f, now, stats))
+    }
+
+    /// Monitor targets: read the monitor's place and scale again. True when
+    /// they changed (a scale or layout change that didn't end the capture).
+    fn refresh_monitor(&mut self, stats: &mut WgcStats) -> bool {
+        let Target::Monitor(m) = &mut self.target else {
+            return false;
+        };
+        let read = win32::find_monitor(&m.px.device);
+        let changed = take_reading(m, read);
+        if changed {
+            stats.monitor_changes += 1;
+        }
+        changed
     }
 
     /// Read `frame` back (the crop only), compare it with the last one, and
@@ -464,6 +486,9 @@ impl Active {
         // the whole desktop is drawn again.
         let content = (content.Width.max(0) as u32, content.Height.max(0) as u32);
         let texture = (desc.Width, desc.Height);
+        if matches!(self.target, Target::Monitor(_)) && self.place.due(now, Some(content)) {
+            self.refresh_monitor(stats);
+        }
         if usable_picture(content, texture).is_none() {
             stats.stale_buffer += 1;
         }
@@ -638,6 +663,15 @@ impl CaptureSource for WgcCapture {
                     }
                 }
             }
+            if matches!(a.target, Target::Monitor(_))
+                && a.place.due(now, None)
+                && a.refresh_monitor(stats)
+                && let Some(f) = a.idle_frame(now, stats)
+            {
+                // The monitor moved or changed scale: say so with the last
+                // picture, whose geometry idle_frame computes afresh.
+                return Ok(Some(f));
+            }
             while let Ok(f) = a.pool.TryGetNextFrame() {
                 stats.frames_arrived += 1;
                 if let Some(old) = a.pending.replace(f) {
@@ -662,8 +696,9 @@ impl CaptureSource for WgcCapture {
                 return Ok(None);
             }
             let mut wake = deadline;
-            if matches!(a.target, Target::Window { .. }) {
-                wake = wake.min(a.next_geometry_poll);
+            match a.target {
+                Target::Window { .. } => wake = wake.min(a.next_geometry_poll),
+                Target::Monitor(_) => wake = wake.min(a.place.next_check()),
             }
             if a.pending.is_some() {
                 wake = wake.min(a.pacer.next_request_at(now));

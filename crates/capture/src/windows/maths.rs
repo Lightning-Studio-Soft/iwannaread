@@ -412,6 +412,66 @@ pub fn idle_geometry(
     }
 }
 
+/// When to read a captured monitor's place and scale again: a change of
+/// scale or of the layout moves its logical rectangle without ending the
+/// capture (a 3840x2160 monitor from 175 % to 150 % still sends 3840x2160
+/// frames, but 2560 logical units wide instead of 2194).
+pub struct PlaceWatch {
+    next_check: std::time::Instant,
+    size: Option<(u32, u32)>,
+}
+
+impl PlaceWatch {
+    /// Once a second: display settings change by hand, and a reading is a
+    /// monitor enumeration, too much for every frame.
+    pub const INTERVAL: std::time::Duration = std::time::Duration::from_secs(1);
+
+    pub fn new(now: std::time::Instant) -> Self {
+        Self {
+            next_check: now + Self::INTERVAL,
+            size: None,
+        }
+    }
+
+    /// Whether to read again at `now`: a second since the last reading, a
+    /// frame of another size than the last one seen (`frame_size`, when a
+    /// frame came), or after [`Self::force`]. Starts the next interval when
+    /// it says yes.
+    pub fn due(&mut self, now: std::time::Instant, frame_size: Option<(u32, u32)>) -> bool {
+        let resized = matches!((frame_size, self.size), (Some(new), Some(old)) if new != old);
+        if frame_size.is_some() {
+            self.size = frame_size;
+        }
+        if resized || now >= self.next_check {
+            self.next_check = now + Self::INTERVAL;
+            return true;
+        }
+        false
+    }
+
+    /// Read again on the next [`Self::due`] (after a mode change).
+    pub fn force(&mut self, now: std::time::Instant) {
+        self.next_check = now;
+    }
+
+    /// When the next reading is due without a frame.
+    pub fn next_check(&self) -> std::time::Instant {
+        self.next_check
+    }
+}
+
+/// Takes a fresh reading: `current` becomes it and the result is true when
+/// it differs. `None` (the monitor was not found this time) keeps `current`.
+pub fn take_reading<T: PartialEq>(current: &mut T, read: Option<T>) -> bool {
+    match read {
+        Some(r) if r != *current => {
+            *current = r;
+            true
+        }
+        _ => false,
+    }
+}
+
 /// Keeps an HDR monitor's SDR white level current during a capture: the
 /// level is read again every [`Self::INTERVAL`], and the converter rebuilt
 /// only when it changed. Windows' SDR brightness slider changes it without
@@ -776,6 +836,45 @@ mod tests {
             idle_geometry(now.clone(), (784, 461), Some((1.0, 1.0))),
             now
         );
+    }
+
+    #[test]
+    fn a_monitors_place_is_read_again_each_second_and_on_a_new_frame_size() {
+        let t0 = std::time::Instant::now();
+        let mut w = PlaceWatch::new(t0);
+        let ms = |n| t0 + std::time::Duration::from_millis(n);
+        // The first frame's size is only remembered.
+        assert!(!w.due(ms(10), Some((3840, 2160))));
+        assert!(!w.due(ms(500), Some((3840, 2160))));
+        assert!(!w.due(ms(999), None));
+        assert!(w.due(ms(1000), None));
+        assert!(!w.due(ms(1001), None));
+        assert_eq!(w.next_check(), ms(2000));
+        // A frame of another size: read at once.
+        assert!(w.due(ms(1200), Some((2560, 1440))));
+        assert!(!w.due(ms(1300), Some((2560, 1440))));
+        // After ACCESS_LOST.
+        w.force(ms(1400));
+        assert!(w.due(ms(1400), None));
+    }
+
+    #[test]
+    fn a_scale_change_without_a_mode_change_gives_the_new_geometry() {
+        // A 3840x2160 monitor at 175 %, then at 150 %: same frames, new place.
+        let at = |scale: f32| Rect::new(0.0, 0.0, 3840.0 / scale, 2160.0 / scale);
+        let mut mon = (at(1.75), 1.75f32);
+        let before = FrameGeometry::covering(mon.0, mon.0, 3840, 2160, "output");
+        assert!((before.logical.width - 2194.2856).abs() < 1e-2);
+        assert!(!take_reading(&mut mon, Some((at(1.75), 1.75))));
+        assert!(!take_reading(&mut mon, None));
+        assert!(take_reading(&mut mon, Some((at(1.5), 1.5))));
+        let after = FrameGeometry::covering(mon.0, mon.0, 3840, 2160, "output");
+        assert_eq!(after.logical.width, 2560.0);
+        assert!((after.scale_x - 1.5).abs() < 1e-6 && (after.scale_y - 1.5).abs() < 1e-6);
+        // A layout change on another monitor moves this one's origin.
+        let moved = Rect::new(-2560.0, 0.0, 2560.0, 1440.0);
+        assert!(take_reading(&mut mon, Some((moved, 1.5))));
+        assert_eq!(mon.0.x, -2560.0);
     }
 
     #[test]

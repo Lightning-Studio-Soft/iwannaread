@@ -45,7 +45,9 @@ use windows::core::Interface;
 use crate::clock::{self, ClockSource};
 use crate::pacing::Pacer;
 use crate::windows::d3d::{Staging, device, err};
-use crate::windows::maths::{ScrgbToSrgb, WhiteLevelWatch, dxgi_rotation};
+use crate::windows::maths::{
+    PlaceWatch, ScrgbToSrgb, WhiteLevelWatch, dxgi_rotation, take_reading,
+};
 use crate::windows::win32::{self, DpiAware, Monitor};
 use crate::{
     CaptureCapabilities, CaptureError, CaptureSource, CaptureTarget, Frame, FrameData,
@@ -127,7 +129,7 @@ struct Active {
     white_watch: Option<WhiteLevelWatch>,
     /// When the monitor's place and scale are read again (each second: a
     /// DPI or layout change need not end the duplication).
-    next_monitor_check: Instant,
+    place: PlaceWatch,
     staging: Staging,
     pacer: Pacer,
     sequence: u64,
@@ -362,12 +364,9 @@ impl Active {
             stats.sdr_white = Some(watch.white());
             stats.sdr_white_changes += 1;
         }
-        if now >= self.next_monitor_check {
-            self.next_monitor_check = now + WhiteLevelWatch::INTERVAL;
-            if let Some(m) = win32::find_monitor(&self.monitor.px.device)
-                && (m.logical != self.monitor.logical || m.px.scale != self.monitor.px.scale)
-            {
-                self.monitor = m;
+        if self.place.due(now, None) {
+            let read = win32::find_monitor(&self.monitor.px.device);
+            if take_reading(&mut self.monitor, read) {
                 stats.monitor_changes += 1;
             }
         }
@@ -474,7 +473,7 @@ impl CaptureSource for DxgiCapture {
             rotation: Transform::Normal,
             convert: None,
             white_watch: None,
-            next_monitor_check: Instant::now() + WhiteLevelWatch::INTERVAL,
+            place: PlaceWatch::new(Instant::now()),
             staging: Staging::default(),
             pacer: Pacer::new(self.pacing),
             sequence: 0,
@@ -549,7 +548,7 @@ impl CaptureSource for DxgiCapture {
                     a.dup = None;
                     // A mode change: read the monitor's place and scale again
                     // on the next pass, not a second later.
-                    a.next_monitor_check = now;
+                    a.place.force(now);
                     continue;
                 }
                 Err(e) => return Err(err("AcquireNextFrame", e)),
