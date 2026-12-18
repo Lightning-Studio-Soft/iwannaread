@@ -21,7 +21,8 @@
 # app downloads them first (134 MB). The PC is a person's desktop
 # (agent-notes/machines.md "Windows test machine"): run-e2e.ps1 will not start
 # if the desktop was used in the last minute, and every injected click or key
-# lands only on the test's own windows. Env: W32E_SKIP_BUILD=1.
+# lands only on the test's own windows. Env: W32E_SKIP_BUILD=1, W32E_PROFILE=release
+# (the app and the game; the default is debug).
 set -uo pipefail
 host=${IWR_WIN_HOST:?set IWR_WIN_HOST=user@host (agent-notes/machines.md "Windows test machine")}
 repo=$(cd "$(dirname "$0")/../.." && pwd)
@@ -46,8 +47,11 @@ note "# iwannaread run e2e on Windows $(date -Is)"
 note "commit $(git -C "$repo" rev-parse --short HEAD)$(git -C "$repo" diff --quiet HEAD || echo '+dirty')"
 
 # 1. Build (one cargo at a time, -j 8, so the desktop stays usable).
+prof=${W32E_PROFILE:-debug}
+rel=; [ "$prof" = release ] && rel="--release "
+note "profile: $prof"
 if [ "${W32E_SKIP_BUILD:-}" != 1 ]; then
-  for m in "-p iwannaread -p iwr-stimulus" "--manifest-path spikes/win32-overlay/Cargo.toml --target-dir target/w32-spike --bin iwr-w32-probe"; do
+  for m in "$rel-p iwannaread -p iwr-stimulus" "--manifest-path spikes/win32-overlay/Cargo.toml --target-dir target/w32-spike --bin iwr-w32-probe"; do
     if "$repo/scripts/windows/sync.sh" run "build -j 8 $m" >/dev/null; then
       note "built $m: $(grep -E '^ *Finished' "$repo/.cache/windows/win-run.log" | tr -d '\r')"
     else
@@ -64,7 +68,7 @@ if [ "$(ssh_ "powershell -NoProfile -Command \"if (Test-Path '$run\\bin\\NotoSan
   scp -q "$font" "$host:iwannaread-test/.cache/win-run-e2e/bin/NotoSansCJK-Regular.ttc" 2> >(quiet)
 fi
 scp -q "$repo/scripts/e2e/pipeline-vn.txt" "$host:iwannaread-test/.cache/win-run-e2e/bin/" 2> >(quiet)
-copy="Copy-Item -Force '$tree\\target\\debug\\iwannaread.exe','$tree\\target\\debug\\iwr-stimulus.exe','$tree\\target\\w32-spike\\debug\\iwr-w32-probe.exe','$tree\\.cache\\ort\\pkg\\runtimes\\win-x64\\native\\onnxruntime.dll' '$run\\bin\\';"
+copy="Copy-Item -Force '$tree\\target\\$prof\\iwannaread.exe','$tree\\target\\$prof\\iwr-stimulus.exe','$tree\\target\\w32-spike\\debug\\iwr-w32-probe.exe','$tree\\.cache\\ort\\pkg\\runtimes\\win-x64\\native\\onnxruntime.dll' '$run\\bin\\';"
 [ "${W32E_SKIP_BUILD:-}" = 1 ] && copy=
 ssh_ "powershell -NoProfile -Command \"$copy Get-FileHash '$run\\bin\\*.exe','$run\\bin\\*.dll' -Algorithm SHA256 | ForEach-Object { \$_.Hash.ToLower() + '  ' + (Split-Path -Leaf \$_.Path) }\"" |
   tr -d '\r' | sed 's/^/  /' | tee -a "$summary"
@@ -122,6 +126,10 @@ for p in "$r"/shots/*.png; do
   n=$(basename "$p" .png)
   pcheck "screen capture $n is a picture (more than 16 colours)" test "$(magick "$p" -format '%k' info:)" -gt 16
 done
+pcheck "the first line the pipeline read is Japanese (kana or kanji)" \
+  jq -e -s '[.[] | select(.event == "line_found")][0].text | test("[぀-ヿ一-鿿]")' "$r/pipeline.jsonl"
+pcheck "every translation is English by OPUS-MT or the translation memory" \
+  jq -e -s '[.[] | select(.event == "translation")] | length > 0 and all(.translator == "opus-mt" or .translator == "translation-memory")' "$r/pipeline.jsonl"
 # Latency: from the game putting a line on screen (line_shown, mono_ns) to the
 # overlay presenting its translation (overlay_presented, t_ns), the same QPC
 # clock. Lines the pipeline did not translate (paused) have no row.
