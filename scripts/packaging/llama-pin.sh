@@ -4,6 +4,7 @@
 #   scripts/packaging/llama-pin.sh get KEY    # print one value (tag, number, commit, source_sha256, …)
 #   scripts/packaging/llama-pin.sh check      # fail when a manifest names another release
 #
+# The Windows and macOS runtime is fetched by crates/local-ai/src/runtime.rs, which `check` compares too.
 # The Nix package reads the file itself (packaging/nix/llama-server.nix) and
 # native-build.sh reads it with `get`; the Flatpak manifest cannot, so `check`
 # compares its literals. The AUR package uses Arch's own llama-cpp.
@@ -21,6 +22,14 @@ check)
   }
   commit=$(get commit); number=$(get number); tag=$(get tag)
   [ "$(get source_sha256)" ] && [ "$(get vulkan_x64_sha256)" ] && [ "$(get source_nix_hash)" ] || { echo "llama-pin: empty hash in $toml" >&2; fail=1; }
+  # Windows and macOS: the app fetches these itself, and crates/local-ai/src/runtime.rs names the same file and hash.
+  for k in windows_vulkan_x64 macos_arm64; do
+    [ "$(get ${k}_asset)" ] && [ "$(get ${k}_sha256)" ] || { echo "llama-pin: no ${k}_asset or ${k}_sha256 in $toml" >&2; fail=1; continue; }
+    case $(get ${k}_asset) in *"-b$number-"*) ;; *) echo "llama-pin: ${k}_asset is not release $tag" >&2; fail=1 ;; esac
+    need crates/local-ai/src/runtime.rs "\"$(get ${k}_asset)\""
+    need crates/local-ai/src/runtime.rs "\"$(get ${k}_sha256)\""
+  done
+  need crates/local-ai/src/runtime.rs "pub const TAG: &str = \"$tag\";"
   [ "${commit:0:7}" ] || fail=1
   [ "$tag" = "b$number" ] || { echo "llama-pin: tag $tag is not b$number" >&2; fail=1; }
   for f in packaging/flatpak/llama-cpp.yml; do

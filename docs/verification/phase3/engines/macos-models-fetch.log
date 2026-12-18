@@ -1,0 +1,101 @@
+   Compiling libc v0.2.190
+   Compiling syn v2.0.119
+   Compiling bitflags v2.13.2
+   Compiling zeroize v1.9.1
+   Compiling serde_core v1.0.229
+   Compiling hashbrown v0.17.1
+   Compiling rustls-pki-types v1.15.1
+   Compiling typenum v1.20.1
+   Compiling indexmap v2.14.2
+   Compiling generic-array v0.14.7
+   Compiling form_urlencoded v1.2.3
+   Compiling regex-syntax v0.8.11
+   Compiling url v2.5.9
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling serde v1.0.229
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.4
+   Compiling tokio v1.54.1
+   Compiling getrandom v0.2.17
+   Compiling ring v0.17.14
+   Compiling system-configuration-sys v0.6.0
+   Compiling core-foundation v0.9.4
+   Compiling system-configuration v0.7.0
+   Compiling security-framework-sys v2.17.0
+   Compiling core-foundation v0.10.1
+   Compiling rustls-webpki v0.103.17
+   Compiling security-framework v3.7.0
+   Compiling tokio-util v0.7.19
+   Compiling rustls v0.23.46
+   Compiling tower v0.5.3
+   Compiling regex-automata v0.4.18
+   Compiling dirs-sys v0.5.0
+   Compiling tower-http v0.6.11
+   Compiling serde_spanned v1.1.2
+   Compiling toml_datetime v1.1.2+spec-1.1.0
+   Compiling cpufeatures v0.2.17
+   Compiling digest v0.10.7
+   Compiling toml v1.1.8+spec-1.1.0
+   Compiling sha2 v0.10.9
+   Compiling tokio-rustls v0.26.6
+   Compiling rustls-platform-verifier v0.7.1
+   Compiling matchers v0.2.0
+   Compiling serde_json v1.0.157
+   Compiling dirs v7.0.0
+   Compiling tracing-attributes v0.1.31
+   Compiling tracing v0.1.44
+   Compiling h2 v0.4.20
+   Compiling tracing-subscriber v0.3.23
+   Compiling hyper v1.12.0
+   Compiling hyper-util v0.1.21
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.13.5
+   Compiling iwr-models v0.1.0 (~/iwannaread-phase0/current/crates/models)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 20.96s
+     Running `target/debug/iwr-models fetch ppocrv6-tiny-det ppocrv6-small-rec opus-mt-ja-en`
+models dir: ~/Library/Application Support/iwannaread/models
+endpoints: https://huggingface.co
+[ppocrv6-tiny-det 1/2] inference.onnx: GET https://huggingface.co (attempt 1)
+[ppocrv6-tiny-det 1/2] inference.onnx: 1.8 MB / 1.8 MB (100%)
+[ppocrv6-tiny-det 1/2] inference.onnx: verifying SHA-256
+[ppocrv6-tiny-det 1/2] inference.onnx: installed ~/Library/Application Support/iwannaread/models/ppocrv6-tiny-det/2ba1506c0380b8f0b03dd142459aac66d4421f6c/inference.onnx
+[ppocrv6-tiny-det 2/2] inference.yml: GET https://huggingface.co (attempt 1)
+[ppocrv6-tiny-det 2/2] inference.yml: 883 B / 883 B (100%)
+[ppocrv6-tiny-det 2/2] inference.yml: verifying SHA-256
+[ppocrv6-tiny-det 2/2] inference.yml: installed ~/Library/Application Support/iwannaread/models/ppocrv6-tiny-det/2ba1506c0380b8f0b03dd142459aac66d4421f6c/inference.yml
+[ppocrv6-small-rec 1/2] inference.onnx: GET https://huggingface.co (attempt 1)
+[ppocrv6-small-rec 1/2] inference.onnx: 21.2 MB / 21.2 MB (100%)
+[ppocrv6-small-rec 1/2] inference.onnx: verifying SHA-256
+[ppocrv6-small-rec 1/2] inference.onnx: installed ~/Library/Application Support/iwannaread/models/ppocrv6-small-rec/b8f84f0b80c529de40b4fbb3544b84fa7233a513/inference.onnx
+[ppocrv6-small-rec 2/2] inference.yml: GET https://huggingface.co (attempt 1)
+[ppocrv6-small-rec 2/2] inference.yml: 150.6 KB / 150.6 KB (100%)
+[ppocrv6-small-rec 2/2] inference.yml: verifying SHA-256
+[ppocrv6-small-rec 2/2] inference.yml: installed ~/Library/Application Support/iwannaread/models/ppocrv6-small-rec/b8f84f0b80c529de40b4fbb3544b84fa7233a513/inference.yml
+[opus-mt-ja-en 1/5] config.json: GET https://huggingface.co (attempt 1)
+[opus-mt-ja-en 1/5] config.json: 1.4 KB / 1.4 KB (100%)
+[opus-mt-ja-en 1/5] config.json: verifying SHA-256
+[opus-mt-ja-en 1/5] config.json: installed ~/Library/Application Support/iwannaread/models/opus-mt-ja-en/1a906cfaaf7c8f4193f67f5885c082aa6dbd9d16/config.json
+[opus-mt-ja-en 2/5] vocab.json: GET https://huggingface.co (attempt 1)
+[opus-mt-ja-en 2/5] vocab.json: 1.6 MB / 1.6 MB (100%)
+[opus-mt-ja-en 2/5] vocab.json: verifying SHA-256
+[opus-mt-ja-en 2/5] vocab.json: installed ~/Library/Application Support/iwannaread/models/opus-mt-ja-en/1a906cfaaf7c8f4193f67f5885c082aa6dbd9d16/vocab.json
+[opus-mt-ja-en 3/5] source.spm: GET https://huggingface.co (attempt 1)
+[opus-mt-ja-en 3/5] source.spm: 781.9 KB / 781.9 KB (100%)
+[opus-mt-ja-en 3/5] source.spm: verifying SHA-256
+[opus-mt-ja-en 3/5] source.spm: installed ~/Library/Application Support/iwannaread/models/opus-mt-ja-en/1a906cfaaf7c8f4193f67f5885c082aa6dbd9d16/source.spm
+[opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: GET https://huggingface.co (attempt 1)
+[opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: 46.0 MB / 50.7 MB (90%)
+[opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: 50.7 MB / 50.7 MB (100%)
+[opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: verifying SHA-256
+[opus-mt-ja-en 4/5] onnx/encoder_model_quantized.onnx: installed ~/Library/Application Support/iwannaread/models/opus-mt-ja-en/1a906cfaaf7c8f4193f67f5885c082aa6dbd9d16/onnx/encoder_model_quantized.onnx
+[opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: GET https://huggingface.co (attempt 1)
+[opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: 45.7 MB / 58.0 MB (78%)
+[opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: 58.0 MB / 58.0 MB (100%)
+[opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: verifying SHA-256
+[opus-mt-ja-en 5/5] onnx/decoder_model_merged_quantized.onnx: installed ~/Library/Application Support/iwannaread/models/opus-mt-ja-en/1a906cfaaf7c8f4193f67f5885c082aa6dbd9d16/onnx/decoder_model_merged_quantized.onnx
+ok: ppocrv6-tiny-det: 2 file(s)
+ok: ppocrv6-small-rec: 2 file(s)
+ok: opus-mt-ja-en: 5 file(s)
+done in 3.8 s
+exit 0

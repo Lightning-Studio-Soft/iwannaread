@@ -1,0 +1,74 @@
+warning: variant `Pyke` is never constructed
+  --> third_party\ort-sys\build\static_link\mod.rs:14:2
+   |
+13 | pub enum BinariesSource {
+   |          -------------- variant in this enum
+14 |     Pyke { feature_set: HashSet<&'static str> },
+   |     ^^^^
+   |
+   = note: `BinariesSource` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `ort-sys` (build script) generated 1 warning
+   Compiling iwr-local-ai v0.1.0 (%USERPROFILE%\iwannaread-test\crates\local-ai)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.78s
+     Running tests\native_engine.rs (target\debug\deps\native_engine-d4848a47a86271d7.exe)
+
+running 1 test
+[    0.00 s] no llama-server installed; the pin for this machine is llama-b13007-bin-win-vulkan-x64.zip from https://github.com/ggml-org/llama.cpp/releases/download/b13007/llama-b13007-bin-win-vulkan-x64.zip
+[    0.00 s] model Hy-MT3-1.8B-Q4_K_M.gguf (1348432160 bytes)
+[    5.27 s] model download 268448447/1348432160
+[   10.18 s] model download 536876991/1348432160
+[   15.35 s] model download 805311542/1348432160
+[   20.32 s] model download 1073748397/1348432160
+[   25.29 s] model download 1342178340/1348432160
+[   25.43 s] model download 1348432160/1348432160
+[   25.94 s] model download 1348432160/1348432160
+[   25.94 s] model at %USERPROFILE%\iwannaread-test\crates\local-ai\../../.cache/native-engine\models\hf/tencent--Hy-MT3-1.8B-GGUF\02969629feae5b30a9c084179517a5de188f8862\Hy-MT3-1.8B-Q4_K_M.gguf after 25.9 s
+[   25.94 s] phase Starting (on the processor: false)
+[   27.11 s] llama-server download 18887613/38612993
+[   27.26 s] llama-server download 34617609/38612993
+[   27.30 s] llama-server download 38612993/38612993
+[   27.32 s] llama-server download 38612993/38612993
+[   27.35 s] llama-server download 38612993/38612993
+[   27.37 s] llama-server download 38612993/38612993
+[   27.39 s] llama-server download 38612993/38612993
+[   27.41 s] llama-server download 38612993/38612993
+[   27.43 s] llama-server download 38612993/38612993
+[   27.45 s] llama-server download 38612993/38612993
+[   27.47 s] llama-server download 38612993/38612993
+[   27.50 s] llama-server download 38612993/38612993
+[   27.52 s] llama-server download 38612993/38612993
+[   27.54 s] llama-server download 38612993/38612993
+[   27.56 s] llama-server download 38612993/38612993
+[   27.58 s] llama-server download 38612993/38612993
+[   27.60 s] llama-server download 38612993/38612993
+[   27.62 s] llama-server download 38612993/38612993
+[   27.65 s] llama-server download 38612993/38612993
+[   27.67 s] llama-server download 38612993/38612993
+[   27.69 s] llama-server download 38612993/38612993
+[   27.71 s] llama-server download 38612993/38612993
+[   27.74 s] llama-server download 38612993/38612993
+[   27.76 s] llama-server download 38612993/38612993
+[   27.78 s] llama-server download 38612993/38612993
+[   27.80 s] llama-server download 38612993/38612993
+[   27.82 s] llama-server download 38612993/38612993
+[   27.85 s] llama-server download 38612993/38612993
+[   27.87 s] llama-server download 38612993/38612993
+[   27.89 s] llama-server download 38612993/38612993
+[   27.91 s] llama-server download 38612993/38612993
+[   27.93 s] llama-server download 38612993/38612993
+[   27.95 s] llama-server download 38612993/38612993
+[   31.87 s] phase Checking (on the processor: false)
+[   33.01 s] phase Ready (on the processor: false)
+[   33.01 s] ready after 7.1 s (engine download included), pid 153444
+[   33.28 s] llama-server at %USERPROFILE%\iwannaread-test\crates\local-ai\../../.cache/native-engine\llama\b13007\llama-server.exe
+[   33.32 s] llama-server --version: version: 1.1.1-dev (build 13007, commit 8f50b1db9) | built with Clang 22.1.8 for Windows x86_64
+[   33.32 s] speed check: A line takes 0.1 s on this PC (the first text in under 0.1 s).
+[   33.39 s] TRANSLATION うるさいな。 -> Ugh, this is so annoying!
+[   34.62 s] after deactivate: pid 153444 alive = false
+test the_real_engine_downloads_starts_translates_and_stops ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 34.62s
+
+exit 0
