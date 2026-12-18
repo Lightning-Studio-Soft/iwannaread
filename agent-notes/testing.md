@@ -28,7 +28,7 @@ IWR_MODELS_DIR=… nix develop -c scripts/e2e/x11-capture.sh 280   # X11 capture
 nix develop -c scripts/e2e/pipeline.sh cosmic 201 <out> vn   # `iwannaread run` L3: VN lines → translations, latency budget (also kde; area; guard)
 IWR_LLAMA_URL=… IWR_ENV_FILE=… nix develop -c scripts/e2e/pipeline-all.sh   # every pipeline run, displays 201-209 → docs/verification/phase1/pipeline
 IWR_LIVE=1 nix develop -c scripts/e2e/pipeline-live.sh <out> vn|area   # on the LIVE desktop, only with the user's go-ahead (see "Live runs")
-for t in x86_64-pc-windows-msvc aarch64-apple-darwin; do nix develop -c cargo check --target $t -p iwr-ui -p iwannaread; done
+for t in x86_64-pc-windows-msvc aarch64-apple-darwin; do nix develop -c cargo check --target $t -p iwr-ui -p iwr-surface -p iced_layershell; done   # the app itself now builds OCR (C code) everywhere: check it with the gnu target, the PC or the Mac
 nix develop .#windows -c cargo test --target x86_64-pc-windows-gnu -p iwr-core   # Windows tests under Wine (headless; DISPLAY cleared)
 nix develop -c spikes/hooked-wine/scripts/run.sh x86|x64|x64-builtin   # real Textractor under Wine → TextractorSource, displays 221–223 → docs/verification/phase1/hooked-wine
 scripts/vm/kde/run.sh ssh "IWR_CHROMIUM=… bash /repo/scripts/vm/kde/console.sh /tmp/console-vn vn"   # a console end to end in the KDE VM (also rhythm) → docs/verification/phase2/console
