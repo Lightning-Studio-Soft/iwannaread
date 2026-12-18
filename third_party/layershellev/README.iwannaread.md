@@ -2,7 +2,7 @@
 
 - **Upstream:** https://github.com/playtron-os/exwlshelleventloop, crate `layershellev`.
 - **Rev:** `04047ad77f3035c58c78da390f6da01189931ae0` (2026-10-07).
-- **Patches:** `patches/exwlshelleventloop/0001-return-error-without-layer-shell.patch`, `0002-return-error-when-the-connection-is-lost.patch`, `0003-keep-the-pointer-when-capabilities-are-announced-again.patch`, `0004-x11-backend.patch` (iced_layershell only), `0005-bind-ext-background-effect-and-follow-its-capabilities.patch` (layershellev).
+- **Patches:** `patches/exwlshelleventloop/0001-return-error-without-layer-shell.patch`, `0002-return-error-when-the-connection-is-lost.patch`, `0003-keep-the-pointer-when-capabilities-are-announced-again.patch`, `0004-x11-backend.patch` (iced_layershell only), `0005-bind-ext-background-effect-and-follow-its-capabilities.patch` (layershellev), `0006-win32-backend-and-wayland-gated-to-linux.patch` (both crates).
 
 ## What the patch changes
 
@@ -49,6 +49,14 @@ KWin 6.7 offers only `ext_background_effect_manager_v1` for blur (never `org_kde
 - `background_effect::capability_bits` and `CAPABILITY_BLUR` decode the event.
 
 KWin sends `capabilities(1)` only while its blur effect is loaded and `capabilities(0)` otherwise, at bind and again on every change, so the app counts blur from the capabilities, not the global (`crates/surface/src/wayland.rs`). Verified in the KDE Plasma VM (KWin 6.7.5): `set_blur_region` on the overlay's surface, and the game's text under a block smeared away (docs/phase2/blur.md).
+
+## The sixth patch: a Win32 backend, and Wayland and X11 only on Linux
+
+The overlay runs on iced_layershell on every platform (ADR 0001), so both crates must build for Windows and macOS, and Windows needs a backend.
+- **Gating.** layershellev's Wayland dependencies are Linux-only in its `Cargo.toml`, and everything in its `lib.rs` sits in a `linux_only! { … }` block (a macro that puts `#[cfg(target_os = "linux")]` on each item, so the diff stays small). Off Linux, `src/portable.rs` supplies what an iced_layershell backend needs: `Anchor`, `Layer`, `KeyboardInteractivity`, `NewLayerShellSettings`, `OutputOption`, `StartMode`, `LayerTransition`, `OutputLayoutItem` and the other plain settings, copied from `events.rs` and `lib.rs`; `WlRegion`, `Connection` and `wl_keyboard::KeymapFormat` are uninhabited stand-ins, so the action types still name them. iced_layershell gates `multi_window`, `x11`, `conversion`, `session_hold`, `ime_preedit`, the Wayland-only events and `clipboard::connect` the same way; `Application` refuses to run off Linux.
+- **`Backend::Win32`** (`settings.rs`) runs `src/win32/` from `Daemon::run`; any backend not built for the platform returns `Error::WindowCreationFailed` naming it. `Daemon::run` gains a `P::Renderer: 'static` bound (the backend builds the program's renderer through `Any`).
+- **`src/win32/`** is the S6 and S7 recipe (docs/spikes/S6-win32-windows.md, S7-win32-iced.md; docs/surface-api.md "Phase 3"): wgpu on DX12 with a DirectComposition swap chain (`DxgiFromVisual`) and premultiplied alpha on `WS_EX_NOREDIRECTIONBITMAP` windows (`gpu.rs`, its own instance, since iced_wgpu's compositor cannot choose the presentation system); keyboard-less surfaces are `WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW` popups, click-through, shown with `SW_SHOWNOACTIVATE`; an input region is one owned input window per rectangle (no content); a surface that takes keys is a topmost window that activates on click (an `Exclusive` one also takes the foreground when it opens) and, if it is still the foreground window when it closes, hands the foreground back; topmost surfaces are raised again on a foreground change (`SetWinEventHook`) and checked with a z-order query that counts only windows a person could see (`cover.rs`: not cloaked, not fully transparent, not empty; tested in `crates/surface`) and backs off while one window keeps covering them; outputs come from `EnumDisplayMonitors` (`\\.\DISPLAYn`, logical rectangles by the X11 rule, `x11/dpi.rs`), surfaces are placed with `x11/geometry.rs` in their monitor's logical units, and `WM_DPICHANGED` and `WM_DISPLAYCHANGE` lay them out again; every window is excluded from capture (`WDA_EXCLUDEFROMCAPTURE`, `WDA_MONITOR` before Windows 10 2004), except with `IWR_WIN32_SHOW_IN_CAPTURE=1`, a switch for evidence runs that leaves the windows visible to screen captures; `Settings::fonts` and `LoadFont` load into iced's font system. The loop is a Win32 message pump (`MsgWaitForMultipleObjectsEx`); `IcedProxy` gained an optional waker that posts a message to the backend's hidden window, so actions from other threads wake it.
+- Evidence: docs/phase3/win32-backend.md.
 
 ## How it is wired in
 

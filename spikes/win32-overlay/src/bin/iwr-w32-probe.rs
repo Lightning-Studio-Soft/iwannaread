@@ -57,6 +57,7 @@ mod probe {
         ex_style, ex_style_names, last_error, monitors, rect_json, window_json, window_rect,
     };
     use windows_sys::Win32::Foundation::{HWND, LPARAM, POINT};
+    use windows_sys::Win32::Graphics::Dwm::{DWMWA_CLOAKED, DwmGetWindowAttribute};
     use windows_sys::Win32::Graphics::Gdi::{
         BI_RGB, BITMAPINFO, BITMAPINFOHEADER, BitBlt, CAPTUREBLT, CreateCompatibleDC,
         CreateDIBSection, DIB_RGB_COLORS, DeleteDC, DeleteObject, GetDC, GetPixel, ReleaseDC,
@@ -87,13 +88,30 @@ mod probe {
                 continue;
             }
             out.push(format!(
-                "{{\"z\":{z},\"window\":{},\"rect\":{},\"ex_style\":{}}}",
+                "{{\"z\":{z},\"window\":{},\"rect\":{},\"ex_style\":{},\"cloaked\":{}}}",
                 window_json(*h),
                 rect_json(&window_rect(*h)),
-                ex_style_names(ex_style(*h))
+                ex_style_names(ex_style(*h)),
+                cloaked(*h)
             ));
         }
         format!("{{\"windows\":[{}]}}", out.join(","))
+    }
+
+    /// `DWMWA_CLOAKED`: non-zero when DWM does not draw the window although
+    /// `IsWindowVisible` says it is visible.
+    fn cloaked(h: HWND) -> u32 {
+        let mut v = 0u32;
+        // SAFETY: a 4-byte out-pointer for a 4-byte attribute.
+        let hr = unsafe {
+            DwmGetWindowAttribute(
+                h,
+                DWMWA_CLOAKED as u32,
+                (&mut v as *mut u32).cast(),
+                std::mem::size_of::<u32>() as u32,
+            )
+        };
+        if hr == 0 { v } else { 0 }
     }
 
     /// Captures a rectangle of the screen with BitBlt into a top-down BGRA buffer.
@@ -230,7 +248,11 @@ mod probe {
         }
     }
 
-    fn mouse(flags: u32, dx: i32, dy: i32) -> windows_sys::Win32::UI::Input::KeyboardAndMouse::INPUT {
+    fn mouse(
+        flags: u32,
+        dx: i32,
+        dy: i32,
+    ) -> windows_sys::Win32::UI::Input::KeyboardAndMouse::INPUT {
         use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
             INPUT, INPUT_0, INPUT_MOUSE, MOUSEINPUT,
         };
@@ -376,7 +398,10 @@ mod probe {
         let mut done = Vec::new();
         for step in script.split(';').map(str::trim).filter(|s| !s.is_empty()) {
             let words: Vec<&str> = step.split_whitespace().collect();
-            let n = |s: &str| s.parse::<i32>().map_err(|_| format!("bad number {s} in {step:?}"));
+            let n = |s: &str| {
+                s.parse::<i32>()
+                    .map_err(|_| format!("bad number {s} in {step:?}"))
+            };
             let r = match words.as_slice() {
                 ["move", x, y] => move_to(n(x)?, n(y)?),
                 ["sleep", ms] => {
@@ -385,7 +410,10 @@ mod probe {
                 }
                 ["click"] => {
                     let g = guard_point("click").map_err(|e| fail(&done, e))?;
-                    send(&[mouse(MOUSEEVENTF_LEFTDOWN, 0, 0), mouse(MOUSEEVENTF_LEFTUP, 0, 0)]);
+                    send(&[
+                        mouse(MOUSEEVENTF_LEFTDOWN, 0, 0),
+                        mouse(MOUSEEVENTF_LEFTUP, 0, 0),
+                    ]);
                     g
                 }
                 ["down"] => {
@@ -417,6 +445,36 @@ mod probe {
                         iwr_w32_overlay::json_str(text),
                         window_json(fg)
                     )
+                }
+                // The Escape key itself (a virtual key, not a character), for
+                // closing a sheet; guarded like `type`.
+                ["escape"] => {
+                    use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
+                        INPUT, INPUT_0, INPUT_KEYBOARD, KEYBDINPUT, KEYEVENTF_KEYUP, VK_ESCAPE,
+                    };
+                    // SAFETY: plain query.
+                    let fg = unsafe { GetForegroundWindow() };
+                    if !ours(fg) {
+                        return Err(fail(
+                            &done,
+                            "guard: refused a key: the foreground window is not one of the spike's programs"
+                                .into(),
+                        ));
+                    }
+                    let esc = |up: bool| INPUT {
+                        r#type: INPUT_KEYBOARD,
+                        Anonymous: INPUT_0 {
+                            ki: KEYBDINPUT {
+                                wVk: VK_ESCAPE,
+                                wScan: 0,
+                                dwFlags: if up { KEYEVENTF_KEYUP } else { 0 },
+                                time: 0,
+                                dwExtraInfo: 0,
+                            },
+                        },
+                    };
+                    send(&[esc(false), esc(true)]);
+                    format!("{{\"step\":\"escape\",\"fg\":{}}}", window_json(fg))
                 }
                 ["key", chord, rest @ ..] => {
                     // SAFETY: plain query.

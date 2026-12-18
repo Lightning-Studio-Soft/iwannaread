@@ -1,0 +1,76 @@
+ctl status -> 1 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl source-rect 110 864 1975 308 -> 0 {"reply":"ok"}
+ctl setting show-original below -> 0 {"reply":"ok"}
+ctl line 7 雨がやっと止んだね。 葵 -> 0 {"reply":"ok"}
+ctl delta 7 "The " -> 0 {"reply":"ok"}
+ctl delta 7 "rain " -> 0 {"reply":"ok"}
+ctl delta 7 "has " -> 0 {"reply":"ok"}
+ctl delta 7 "finally " -> 0 {"reply":"ok"}
+ctl delta 7 stopped. -> 0 {"reply":"ok"}
+ctl done 7 -> 0 {"reply":"ok"}
+ctl status -> 0 (status)
+ctl area 329 185 1097 370 in-place -> 0 {"reply":"ok"}
+ctl json "{\"cmd\":\"blocks\",\"generation\":1,\"blocks\":[{\"rect\":{\"x\":349,\"y\":205,\"width\":1057,\"height\":60},\"text\":\"The rain has finally stopped.\",\"fill\":[0.06,0.04,0.12,1],\"color\":[1,1,1,1],\"align\":\"center\"},{\"rect\":{\"x\":349,\"y\":305,\"width\":1057,\"height\":60},\"text\":\"葵: 雨がやっと止んだね。\",\"fill\":[0.06,0.04,0.12,1],\"color\":[1,1,1,1],\"align\":\"center\"}]}" -> 0 {"reply":"ok"}
+ctl status -> 0 (status)
+ctl clear-area -> 0 {"reply":"ok"}
+ctl display subtitle -> 0 {"reply":"ok"}
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl read -> 0 {"reply":"ok"}
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl peek on -> 0 {"reply":"ok"}
+ctl peek off -> 0 {"reply":"ok"}
+ctl toggle -> 0 {"reply":"ok"}
+ctl toggle -> 0 {"reply":"ok"}
+ctl arrange -> 0 {"reply":"ok"}
+ctl read -> 0 {"reply":"ok"}
+ctl peek on -> 0 {"reply":"ok"}
+ctl peek off -> 0 {"reply":"ok"}
+ctl toggle -> 0 {"reply":"ok"}
+ctl toggle -> 0 {"reply":"ok"}
+ctl arrange -> 0 {"reply":"ok"}
+ctl read -> 0 {"reply":"ok"}
+ctl peek on -> 0 {"reply":"ok"}
+ctl peek off -> 0 {"reply":"ok"}
+ctl toggle -> 0 {"reply":"ok"}
+ctl toggle -> 0 {"reply":"ok"}
+ctl arrange -> 0 {"reply":"ok"}
+ctl read -> 0 {"reply":"ok"}
+ctl status -> 0 (status)
+ctl settings -> 0 {"reply":"ok"}
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl game-rect 3840.0 0.0 2560.0 1440.0 -> 0 {"reply":"ok"}
+ctl move 4709 1008 -> 0 {"reply":"ok"}
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl read -> 0 {"reply":"ok"}
+ctl game-rect 0.0 0.0 2194.0 1234.0 -> 0 {"reply":"ok"}
+ctl move 866 876 -> 0 {"reply":"ok"}
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl quit -> 0 {"reply":"ok"}
+ctl status -> 1 (status)
+ctl status -> 0 (status)
+ctl line 8 雨がやっと止んだね。 葵 -> 0 {"reply":"ok"}
+ctl delta 8 "The rain has finally stopped." -> 0 {"reply":"ok"}
+ctl done 8 -> 0 {"reply":"ok"}
+ctl status -> 0 (status)
+ctl quit -> 0 {"reply":"ok"}

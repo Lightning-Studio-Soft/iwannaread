@@ -224,8 +224,9 @@ impl SurfaceBackend for X11 {
     }
 }
 
-/// Win32 (Phase 3): not built. Its capabilities are the plan the S6 and S7
-/// prototypes measured; `check` refuses everything.
+/// Win32 (Phase 3): the vendored iced_layershell's `win32` module (patch
+/// 0006, `docs/phase3/win32-backend.md`), the recipe the S6 and S7
+/// prototypes measured.
 #[derive(Debug, Clone, Copy, Default)]
 pub struct Win32;
 
@@ -236,16 +237,18 @@ impl SurfaceBackend for Win32 {
 
     fn capabilities(&self) -> Capabilities {
         Capabilities {
-            available: false,
+            available: true,
             // WS_EX_TOPMOST, re-raised on foreground changes and checked
             // with a z-order query; a topmost game started later covers it.
             stacking: Stacking::BestEffort,
             // One no-redirection input window per rectangle (S7).
             input_region: InputRegionSupport::Exact,
             sheet: SheetSupport::TopmostWindow,
-            // The window rect comes from rcMonitor, not the work area.
+            // A surface that ignores reserved areas is placed on rcMonitor,
+            // the others on rcWork.
             reserved_areas: ReservedAreas::Reachable,
-            // WDA_EXCLUDEFROMCAPTURE (Windows 10 2004 and later, with DWM).
+            // WDA_EXCLUDEFROMCAPTURE (Windows 10 2004 and later, with DWM);
+            // `capture_exclusion` says what this system achieves.
             capture_exclusion: CaptureExclusion::Excluded,
             needs_compositing_manager: false,
         }
@@ -253,18 +256,57 @@ impl SurfaceBackend for Win32 {
 
     fn check(&self, spec: &OverlaySurfaceSpec) -> Result<(), SurfaceError> {
         spec.validate()?;
-        // What the built backend will refuse: no on-demand keyboard on an
-        // overlay surface while the game stays focused (S6).
+        // No on-demand keyboard on an overlay surface while the game stays
+        // focused (S6): a surface that takes keys is a sheet, which activates
+        // when clicked.
         if spec.kind == SurfaceKind::Overlay && spec.keyboard == KeyboardInteractivity::OnDemand {
             return Err(SurfaceError::Unsupported {
                 backend: Backend::Win32,
                 field: "keyboard",
             });
         }
-        Err(SurfaceError::NotAvailable {
-            backend: Backend::Win32,
-            phase: "Phase 3",
-        })
+        Ok(())
+    }
+
+    fn capture_exclusion(&self, spec: &OverlaySurfaceSpec) -> CaptureExclusion {
+        if spec.exclude_from_capture {
+            win32_capture_exclusion()
+        } else {
+            CaptureExclusion::NotExcluded
+        }
+    }
+}
+
+/// What `WDA_EXCLUDEFROMCAPTURE` achieves here. Windows 10 2004 (build
+/// 19041) and later leave the window out of captures; older builds only know
+/// `WDA_MONITOR`, which blacks it out. Wine accepts neither (S6), so the
+/// overlay stays in its captures. The backend logs the call's result per
+/// window (`affinity` in "win32 window opened").
+fn win32_capture_exclusion() -> CaptureExclusion {
+    let shown = std::env::var_os(WIN32_SHOW_IN_CAPTURE).is_some_and(|v| v == "1");
+    #[cfg(windows)]
+    let system = match crate::win32_version::current() {
+        Some(v) if v.wine => CaptureExclusion::NotExcluded,
+        Some(v) if v.build >= 19041 => CaptureExclusion::Excluded,
+        Some(_) => CaptureExclusion::BlackedOut,
+        None => CaptureExclusion::NotExcluded,
+    };
+    // The plan, for tools that describe the backend from elsewhere.
+    #[cfg(not(windows))]
+    let system = CaptureExclusion::Excluded;
+    win32_exclusion(shown, system)
+}
+
+/// The Win32 backend's evidence switch: `1` leaves its windows visible to
+/// screen captures (`third_party/iced_layershell/src/win32/sys.rs`
+/// `exclude_from_capture`), so the overlay is in every capture then.
+pub const WIN32_SHOW_IN_CAPTURE: &str = "IWR_WIN32_SHOW_IN_CAPTURE";
+
+fn win32_exclusion(shown_in_capture: bool, system: CaptureExclusion) -> CaptureExclusion {
+    if shown_in_capture {
+        CaptureExclusion::NotExcluded
+    } else {
+        system
     }
 }
 
@@ -354,18 +396,23 @@ mod tests {
     }
 
     #[test]
-    fn unbuilt_backends_refuse_everything_and_say_why() {
-        for b in [Backend::Win32, Backend::AppKit] {
-            let be = for_backend(b);
-            assert!(!be.capabilities().available);
-            let err = be
-                .check(&OverlaySurfaceSpec::translator_overlay(
-                    OutputSelector::Active,
-                ))
-                .unwrap_err();
-            assert!(matches!(err, SurfaceError::NotAvailable { .. }), "{err}");
-            assert!(err.to_string().contains("not built yet"), "{err}");
+    fn win32_honours_every_surface_the_app_opens() {
+        for s in specs() {
+            assert_eq!(Win32.check(&s), Ok(()), "{}", s.namespace);
         }
+    }
+
+    #[test]
+    fn unbuilt_backends_refuse_everything_and_say_why() {
+        let be = for_backend(Backend::AppKit);
+        assert!(!be.capabilities().available);
+        let err = be
+            .check(&OverlaySurfaceSpec::translator_overlay(
+                OutputSelector::Active,
+            ))
+            .unwrap_err();
+        assert!(matches!(err, SurfaceError::NotAvailable { .. }), "{err}");
+        assert!(err.to_string().contains("not built yet"), "{err}");
     }
 
     #[test]
@@ -381,10 +428,7 @@ mod tests {
         );
         // The same on-demand keyboard is fine on a sheet: a topmost window.
         let sheet = OverlaySurfaceSpec::settings_sheet(OutputSelector::Active, Side::Left, 400.0);
-        assert!(matches!(
-            Win32.check(&sheet),
-            Err(SurfaceError::NotAvailable { .. })
-        ));
+        assert_eq!(Win32.check(&sheet), Ok(()));
         let p =
             OverlaySurfaceSpec::picker(OutputSelector::Active, KeyboardInteractivity::Exclusive);
         let err = AppKit.check(&p).unwrap_err();
@@ -430,10 +474,33 @@ mod tests {
             assert!(overlay_in_capture(false, e));
             assert!(!overlay_in_capture(true, e));
         }
-        assert!(!overlay_in_capture(false, Win32.capture_exclusion(&s)));
+        assert!(!overlay_in_capture(false, CaptureExclusion::Excluded));
         assert!(overlay_in_capture(false, CaptureExclusion::BlackedOut));
+        // What Win32 reports depends on the system (excluded from build 19041,
+        // blacked out before, not excluded under Wine); the guard follows it.
+        let e = Win32.capture_exclusion(&s);
+        assert_eq!(
+            overlay_in_capture(false, e),
+            e != CaptureExclusion::Excluded,
+            "{e:?}"
+        );
         s.exclude_from_capture = false;
         assert_eq!(Win32.capture_exclusion(&s), CaptureExclusion::NotExcluded);
+    }
+
+    #[test]
+    fn the_win32_evidence_switch_puts_the_overlay_in_captures() {
+        for system in [
+            CaptureExclusion::Excluded,
+            CaptureExclusion::BlackedOut,
+            CaptureExclusion::NotExcluded,
+        ] {
+            assert_eq!(win32_exclusion(false, system), system);
+            let shown = win32_exclusion(true, system);
+            assert_eq!(shown, CaptureExclusion::NotExcluded);
+            // The OCR guard then knows an output capture holds the overlay.
+            assert!(overlay_in_capture(false, shown));
+        }
     }
 
     #[test]

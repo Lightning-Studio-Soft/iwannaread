@@ -1,0 +1,3764 @@
+diff --git a/third_party/iced_layershell/Cargo.toml b/third_party/iced_layershell/Cargo.toml
+index f984062d..a910f02a 100644
+--- a/third_party/iced_layershell/Cargo.toml
++++ b/third_party/iced_layershell/Cargo.toml
+@@ -3,6 +3,8 @@
+ # patches/exwlshelleventloop/0001-return-error-without-layer-shell.patch
+ # applied. Workspace-inherited fields are expanded to the fork's values.
+ # Remove this copy once the patch lands in the fork; see ../layershellev/README.iwannaread.md.
++# iwannaread patch 0006: Wayland and X11 dependencies only on Linux; a Win32
++# backend on Windows.
+ [package]
+ name = "iced_layershell"
+ authors = [
+@@ -48,18 +50,40 @@ iced_devtools = { git = "https://github.com/playtron-os/iced.git" }
+ iced_layershell_macros = { git = "https://github.com/playtron-os/exwlshelleventloop.git" }
+ iced_exdevtools = { git = "https://github.com/playtron-os/exwlshelleventloop.git" }
+ layershellev = { git = "https://github.com/playtron-os/exwlshelleventloop.git" }
+-wayland-client = { version = "0.31.7" }
+-wayland-backend = { version = "0.3.7", features = ["client_system"] }
+-wayland-scanner = "0.31.5"
+ tracing = "0.1.40"
+ thiserror = "2.0.12"
+ window_clipboard = "0.5.0"
+ log = "0.4.22"
+ futures = "0.3.32"
+ enumflags2 = "0.7.11"
++raw-window-handle = "0.6"
++
++# iwannaread patches 0004 (X11 backend) and 0006 (Win32 backend; Wayland and X11
++# only on Linux): see ../layershellev/README.iwannaread.md.
++[target.'cfg(target_os = "linux")'.dependencies]
++wayland-client = { version = "0.31.7" }
++wayland-backend = { version = "0.3.7", features = ["client_system"] }
++wayland-scanner = "0.31.5"
+ mundy = { version = "0.2.0", optional = true }
+-# iwannaread patch 0004 (X11 backend, patches/exwlshelleventloop/0004-x11-backend.patch):
+-# see ../layershellev/README.iwannaread.md.
+ waycrate_xkbkeycode = { git = "https://github.com/playtron-os/exwlshelleventloop.git" }
+-raw-window-handle = "0.6"
+ x11rb = { version = "0.14", features = ["allow-unsafe-code", "dl-libxcb", "randr", "shape", "resource_manager", "cursor", "render"] }
++
++[target.'cfg(windows)'.dependencies]
++# The Win32 backend draws with iced_wgpu on its own DX12 instance (a
++# DirectComposition swap chain), and builds the program's renderer from it.
++iced_wgpu = { git = "https://github.com/playtron-os/iced.git", default-features = false }
++iced_tiny_skia = { git = "https://github.com/playtron-os/iced.git", default-features = false }
++# The DX12 backend and its DirectComposition presentation (the same wgpu as
++# iced_wgpu's).
++wgpu = { git = "https://github.com/playtron-os/wgpu.git", rev = "1b9a82c33", default-features = false, features = ["dx12"] }
++windows-sys = { version = "0.61", features = [
++  "Win32_Foundation",
++  "Win32_Graphics_Dwm",
++  "Win32_Graphics_Gdi",
++  "Win32_System_LibraryLoader",
++  "Win32_System_Threading",
++  "Win32_UI_Accessibility",
++  "Win32_UI_HiDpi",
++  "Win32_UI_Input_KeyboardAndMouse",
++  "Win32_UI_WindowsAndMessaging",
++] }
+diff --git a/third_party/iced_layershell/src/build_pattern/application.rs b/third_party/iced_layershell/src/build_pattern/application.rs
+index a665dae0..c0468153 100644
+--- a/third_party/iced_layershell/src/build_pattern/application.rs
++++ b/third_party/iced_layershell/src/build_pattern/application.rs
+@@ -618,13 +618,22 @@ impl<P: Program> SingleApplication<P> {
+             settings.layer_settings.start_mode,
+             StartMode::AllScreens | StartMode::Background
+         ));
+-        crate::multi_window::run(
++        // iwannaread patch 0006: layer-shell exists only on Linux.
++        #[cfg(target_os = "linux")]
++        return crate::multi_window::run(
+             program,
+             &self.namespace,
+             settings,
+             renderer_settings,
+             self.automation,
+-        )
++        );
++        #[cfg(not(target_os = "linux"))]
++        {
++            let _ = (program, settings, renderer_settings);
++            Err(crate::Error::WindowCreationFailed(
++                "an iced_layershell application needs Wayland layer-shell".into(),
++            ))
++        }
+     }
+ 
+     pub fn settings(self, settings: Settings) -> Self {
+diff --git a/third_party/iced_layershell/src/build_pattern/daemon.rs b/third_party/iced_layershell/src/build_pattern/daemon.rs
+index 3f96691a..2b8c9019 100644
+--- a/third_party/iced_layershell/src/build_pattern/daemon.rs
++++ b/third_party/iced_layershell/src/build_pattern/daemon.rs
+@@ -659,6 +659,8 @@ impl<P: Program> Daemon<P> {
+     pub fn run(self) -> Result
+     where
+         Self: 'static,
++        // iwannaread patch 0006: the Win32 backend builds the renderer itself.
++        P::Renderer: 'static,
+         P::Message: std::fmt::Debug
+             + Send
+             + 'static
+@@ -694,17 +696,33 @@ impl<P: Program> Daemon<P> {
+                 || matches!(settings.layer_settings.start_mode, StartMode::Background),
+             "Size must be specified unless start_mode is Background"
+         );
+-        // iwannaread patch 0004: the same program on X11 windows.
+-        if let crate::settings::Backend::X11(x11) = settings.backend.clone() {
+-            return crate::x11::run(program, &self.namespace, settings, x11, renderer_settings);
+-        }
+-        crate::multi_window::run(
+-            program,
+-            &self.namespace,
+-            settings,
+-            renderer_settings,
+-            self.automation,
+-        )
++        // iwannaread patches 0004 and 0006: the same program on X11 or Win32
++        // windows; Wayland and X11 only on Linux.
++        #[cfg(any(target_os = "linux", windows))]
++        use crate::settings::Backend;
++        match settings.backend.clone() {
++            #[cfg(target_os = "linux")]
++            Backend::LayerShell => crate::multi_window::run(
++                program,
++                &self.namespace,
++                settings,
++                renderer_settings,
++                self.automation,
++            ),
++            #[cfg(target_os = "linux")]
++            Backend::X11(x11) => {
++                crate::x11::run(program, &self.namespace, settings, x11, renderer_settings)
++            }
++            #[cfg(windows)]
++            Backend::Win32 => crate::win32::run(program, &self.namespace, settings, renderer_settings),
++            #[allow(unreachable_patterns)]
++            other => {
++                let _ = (program, renderer_settings);
++                Err(crate::Error::WindowCreationFailed(
++                    format!("the {other:?} backend is not built for this platform").into(),
++                ))
++            }
++        }
+     }
+ 
+     pub fn settings(self, settings: Settings) -> Self {
+diff --git a/third_party/iced_layershell/src/clipboard.rs b/third_party/iced_layershell/src/clipboard.rs
+index 01f35b32..be23784b 100644
+--- a/third_party/iced_layershell/src/clipboard.rs
++++ b/third_party/iced_layershell/src/clipboard.rs
+@@ -1,4 +1,5 @@
+ use iced_core::clipboard::{Content, Error, Kind};
++#[cfg(target_os = "linux")]
+ use layershellev::WindowWrapper;
+ 
+ pub struct LayerShellClipboard {
+@@ -12,6 +13,7 @@ enum State {
+ 
+ impl LayerShellClipboard {
+     /// Creates a new [`Clipboard`] for the given window.
++    #[cfg(target_os = "linux")]
+     pub fn connect(window: &WindowWrapper) -> Self {
+         #[allow(unsafe_code)]
+         let state = unsafe { window_clipboard::Clipboard::connect(window) }
+diff --git a/third_party/iced_layershell/src/event.rs b/third_party/iced_layershell/src/event.rs
+index 3db75622..75bc7ca5 100644
+--- a/third_party/iced_layershell/src/event.rs
++++ b/third_party/iced_layershell/src/event.rs
+@@ -1,18 +1,31 @@
++// iwannaread patch 0006: the Wayland events build only on Linux; the output
++// channels and their subscriptions are on every platform.
++macro_rules! linux_only {
++    ($($item:item)*) => { $( #[cfg(target_os = "linux")] $item )* };
++}
++
++#[cfg(target_os = "linux")]
+ use iced_core::mouse;
++#[cfg(target_os = "linux")]
+ use iced_runtime::Action;
++#[cfg(target_os = "linux")]
+ use layershellev::DispatchMessage;
+ #[cfg(feature = "foreign-toplevel")]
+ use layershellev::foreign_toplevel::ForeignToplevelEvent;
++#[cfg(target_os = "linux")]
+ use layershellev::keyboard::ModifiersState;
++#[cfg(target_os = "linux")]
+ use layershellev::reexport::wayland_client::{ButtonState, KeyState, WEnum, WlCompositor};
+ #[cfg(feature = "screencopy")]
+ pub use layershellev::screencopy::{CapturedFrame, ScreencopyEvent};
++#[cfg(target_os = "linux")]
+ use layershellev::xkb_keyboard::KeyEvent as LayerShellKeyEvent;
+ #[cfg(any(feature = "foreign-toplevel", feature = "screencopy"))]
+ use std::sync::OnceLock;
+ #[cfg(any(feature = "foreign-toplevel", feature = "screencopy"))]
+ use std::sync::mpsc;
+ 
++#[cfg(target_os = "linux")]
+ use iced_core::keyboard::Modifiers as IcedModifiers;
+ 
+ // Global channel for foreign toplevel events
+@@ -395,6 +408,8 @@ pub fn usable_area_subscription() -> iced_futures::Subscription<UsableAreaEvent>
+     })
+ }
+ 
++linux_only! {
++
+ /// A workspace switch, as reported by the compositor.
+ pub use layershellev::workspace_transition::WorkspaceTransition;
+ 
+@@ -785,6 +800,8 @@ pub enum WindowEvent {
+     Workspaces(WorkspaceEvent),
+ }
+ 
++} // linux_only!
++
+ /// The logical size (logical px) of the output a layer surface is shown on.
+ ///
+ /// Delivered via [`output_info_subscription`]. Use it to position/size centered
+@@ -823,6 +840,8 @@ pub struct UsableAreaEvent {
+     pub height: i32,
+ }
+ 
++linux_only! {
++
+ #[derive(Debug)]
+ pub enum IcedLayerShellEvent<Message> {
+     /// The compositor global, kept so a fresh `wl_region` can be made per
+@@ -1032,3 +1051,5 @@ impl From<&DispatchMessage> for WindowEvent {
+         }
+     }
+ }
++
++} // linux_only!
+diff --git a/third_party/iced_layershell/src/lib.rs b/third_party/iced_layershell/src/lib.rs
+index 58c86f1a..cebf7add 100644
+--- a/third_party/iced_layershell/src/lib.rs
++++ b/third_party/iced_layershell/src/lib.rs
+@@ -1,16 +1,26 @@
+ #![doc = include_str!("../README.md")]
++// iwannaread patch 0006: off Linux, the helpers only the Wayland and X11
++// backends call are unused.
++#![cfg_attr(not(target_os = "linux"), allow(dead_code))]
+ pub mod actions;
+ pub mod build_pattern;
+ mod clipboard;
++#[cfg(target_os = "linux")]
+ mod conversion;
+ mod error;
+ pub mod event;
++#[cfg(target_os = "linux")]
+ mod multi_window;
+ mod proxy;
++#[cfg(target_os = "linux")]
+ pub mod session_hold;
+ mod user_interface;
+ // iwannaread patch 0004: the X11 backend.
++#[cfg(target_os = "linux")]
+ mod x11;
++// iwannaread patch 0006: the Win32 backend; Wayland and X11 only on Linux.
++#[cfg(windows)]
++mod win32;
+ 
+ pub mod settings;
+ 
+@@ -34,11 +44,13 @@ pub mod reexport {
+     pub use iced_runtime::Task;
+ 
+     /// Wayland xdg_popup support
++    #[cfg(target_os = "linux")]
+     pub mod popup {
+         pub use iced_runtime::platform_specific::wayland::popup::*;
+     }
+ }
+ 
++#[cfg(target_os = "linux")]
+ mod ime_preedit;
+ 
+ pub use iced_layershell_macros::to_layer_message;
+diff --git a/third_party/iced_layershell/src/proxy.rs b/third_party/iced_layershell/src/proxy.rs
+index 2d180fe8..7ffb7649 100644
+--- a/third_party/iced_layershell/src/proxy.rs
++++ b/third_party/iced_layershell/src/proxy.rs
+@@ -8,24 +8,44 @@ use iced_runtime::{Action, window};
+ use layershellev::calloop::channel::Sender as WlSender;
+ use std::pin::Pin;
+ 
++/// Wakes an event loop that does not wait on the channel itself (iwannaread
++/// patch 0006: the Win32 backend waits for window messages).
++type Waker = std::sync::Arc<dyn Fn() + Send + Sync>;
++
+ /// An event loop proxy that implements `Sink`.
+ /// NOTE: not proxy anything now
+-#[derive(Debug)]
+-pub struct IcedProxy<Message: 'static>(WlSender<Message>);
++pub struct IcedProxy<Message: 'static>(WlSender<Message>, Option<Waker>);
++
++impl<Message: 'static> std::fmt::Debug for IcedProxy<Message> {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        f.debug_tuple("IcedProxy").finish_non_exhaustive()
++    }
++}
+ 
+ impl<Message: 'static> Clone for IcedProxy<Message> {
+     fn clone(&self) -> Self {
+-        Self(self.0.clone())
++        Self(self.0.clone(), self.1.clone())
+     }
+ }
+ 
+ impl<T: 'static> IcedProxy<T> {
+     pub fn new(sender: WlSender<T>) -> Self {
+-        Self(sender)
++        Self(sender, None)
++    }
++    /// A proxy that also calls `wake` after each send (iwannaread patch 0006).
++    #[allow(unused)]
++    pub fn with_waker(sender: WlSender<T>, wake: Waker) -> Self {
++        Self(sender, Some(wake))
+     }
+     #[allow(unused)]
+     pub fn send_action(&self, action: T) {
+         self.0.send(action).ok();
++        self.wake();
++    }
++    fn wake(&self) {
++        if let Some(wake) = &self.1 {
++            wake();
++        }
+     }
+ }
+ 
+@@ -38,6 +58,7 @@ impl<Message: 'static> Sink<Action<Message>> for IcedProxy<Action<Message>> {
+ 
+     fn start_send(self: Pin<&mut Self>, message: Action<Message>) -> Result<(), Self::Error> {
+         self.0.send(message).ok();
++        self.wake();
+         Ok(())
+     }
+ 
+diff --git a/third_party/iced_layershell/src/settings.rs b/third_party/iced_layershell/src/settings.rs
+index cc1c57a1..c3585771 100644
+--- a/third_party/iced_layershell/src/settings.rs
++++ b/third_party/iced_layershell/src/settings.rs
+@@ -73,6 +73,10 @@ pub enum Backend {
+     /// X11 windows (an X11 session, or GNOME through XWayland). Layer-shell
+     /// surfaces become ARGB windows kept above others; see `src/x11/`.
+     X11(X11Settings),
++    /// iwannaread patch 0006: Win32 windows (Windows). Layer-shell surfaces
++    /// become topmost, click-through windows drawn through DirectComposition;
++    /// see `src/win32/`.
++    Win32,
+ }
+ 
+ /// iwannaread patch 0004: options of the X11 backend.
+diff --git a/third_party/iced_layershell/src/win32/cover.rs b/third_party/iced_layershell/src/win32/cover.rs
+new file mode 100644
+index 00000000..e65e37ed
+--- /dev/null
++++ b/third_party/iced_layershell/src/win32/cover.rs
+@@ -0,0 +1,340 @@
++//! The z-order check's rules (iwannaread patch 0006), kept free of Win32
++//! calls so they are unit-tested on every platform (`crates/surface`
++//! includes this file in its tests).
++//!
++//! A window above an overlay counts as covering it only if a person could
++//! see it there. On a Windows 11 desktop, Explorer keeps topmost
++//! `ThumbnailDeviceHelperWnd` windows that `IsWindowVisible` reports as
++//! visible: 1×1 pixel at the primary monitor's origin, cloaked by DWM
++//! (`DWMWA_CLOAKED`), layered and never activated. Raising over one never
++//! works, so before this filter the check raised and logged every second for
++//! a whole run (docs/phase3/win32-backend.md "The z-order check").
++
++use std::time::Duration;
++
++/// What the check reads about a window above the overlay.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub struct Above {
++    /// One of this process's windows (a surface or an input window).
++    pub ours: bool,
++    pub visible: bool,
++    /// `DWMWA_CLOAKED` is non-zero: DWM does not draw it.
++    pub cloaked: bool,
++    /// left, top, right, bottom in screen pixels.
++    pub rect: (i32, i32, i32, i32),
++    /// The constant alpha of a layered window that set one
++    /// (`GetLayeredWindowAttributes` with `LWA_ALPHA`), else `None`.
++    pub layered_alpha: Option<u8>,
++}
++
++/// Whether `w` really covers an overlay at `me` (left, top, right, bottom).
++pub fn covers(me: (i32, i32, i32, i32), w: &Above) -> bool {
++    if w.ours || !w.visible || w.cloaked || w.layered_alpha == Some(0) {
++        return false;
++    }
++    let (l, t, r, b) = w.rect;
++    if r <= l || b <= t {
++        return false;
++    }
++    l < me.2 && me.0 < r && t < me.3 && me.1 < b
++}
++
++/// The check's period while nothing covers an overlay.
++pub const PERIOD: Duration = Duration::from_secs(1);
++/// The longest gap between checks while one window keeps covering it.
++pub const MAX_PERIOD: Duration = Duration::from_secs(32);
++
++/// What to do after one check.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub struct Next {
++    /// Log this check: the first time a window covers the overlay, or a
++    /// different window than the last.
++    pub log: bool,
++    /// When to check again.
++    pub after: Duration,
++}
++
++/// Backs off while raising does not help: the same window still covers the
++/// overlay at the next check. The gap doubles up to [`MAX_PERIOD`] and the
++/// log line is written once per covering window, not every check.
++#[derive(Debug, Default)]
++pub struct Backoff {
++    last: Option<usize>,
++    repeats: u32,
++}
++
++impl Backoff {
++    /// `by`: the window covering an overlay at this check, if any.
++    pub fn after_check(&mut self, by: Option<usize>) -> Next {
++        match by {
++            None => {
++                self.last = None;
++                self.repeats = 0;
++                Next {
++                    log: false,
++                    after: PERIOD,
++                }
++            }
++            Some(h) if self.last == Some(h) => {
++                self.repeats = self.repeats.saturating_add(1);
++                let after = PERIOD
++                    .saturating_mul(1 << self.repeats.min(6))
++                    .min(MAX_PERIOD);
++                Next { log: false, after }
++            }
++            Some(h) => {
++                self.last = Some(h);
++                self.repeats = 0;
++                Next {
++                    log: true,
++                    after: PERIOD,
++                }
++            }
++        }
++    }
++
++    /// How many checks in a row found the same window (0: the first).
++    pub fn repeats(&self) -> u32 {
++        self.repeats
++    }
++}
++
++/// Puts the next periodic check into `pending` (the times checks are due)
++/// after a check at `now` decided `next`. Generic over the clock so tests
++/// use a fake one. While nothing covers the overlay, or a different window
++/// than last time does, a long back-off check still waiting is dropped and
++/// the next check comes within [`PERIOD`]: the back-off holds only while the
++/// same window keeps covering it.
++pub fn schedule<T>(pending: &mut Vec<T>, now: T, next: Next)
++where
++    T: Copy + Ord + std::ops::Add<Duration, Output = T>,
++{
++    if next.after <= PERIOD {
++        let soon = now + PERIOD;
++        pending.retain(|t| *t <= soon);
++    }
++    if pending.is_empty() {
++        pending.push(now + next.after);
++    }
++}
++
++/// How many windows of other processes that had the foreground are kept,
++/// newest first, for handing the foreground back.
++pub const HISTORY: usize = 8;
++
++/// Records a window of another process that took the foreground.
++pub fn remember<H: Copy + PartialEq>(history: &mut Vec<H>, h: H) {
++    history.retain(|x| *x != h);
++    history.insert(0, h);
++    history.truncate(HISTORY);
++}
++
++/// The window to hand the foreground back to: the first of `candidates`
++/// (the one the surface took it from, then the history, newest first) that
++/// `usable` accepts: alive, visible, not cloaked, not minimised, not ours.
++pub fn hand_back_to<H: Copy>(
++    candidates: impl IntoIterator<Item = H>,
++    usable: impl Fn(H) -> bool,
++) -> Option<H> {
++    candidates.into_iter().find(|h| usable(*h))
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    /// Runs every check due by `now` on a fake clock (a `Duration` since
++    /// the start), with `by` covering the overlay at each.
++    fn run_due(
++        pending: &mut Vec<Duration>,
++        b: &mut Backoff,
++        now: Duration,
++        by: Option<usize>,
++    ) -> u32 {
++        let mut ran = 0;
++        if pending.iter().any(|t| *t <= now) {
++            pending.retain(|t| *t > now);
++            schedule(pending, now, b.after_check(by));
++            ran += 1;
++        }
++        ran
++    }
++
++    #[test]
++    fn a_new_covering_window_drops_the_long_back_off_check() {
++        let mut b = Backoff::default();
++        let mut pending = vec![Duration::ZERO];
++        let mut now = Duration::ZERO;
++        // Window 7 keeps covering: the gap grows to 32 s.
++        while now < Duration::from_secs(120) {
++            run_due(&mut pending, &mut b, now, Some(7));
++            now = *pending.iter().min().unwrap();
++        }
++        assert_eq!(pending.len(), 1);
++        assert_eq!(pending[0] - now, Duration::ZERO);
++        run_due(&mut pending, &mut b, now, Some(7));
++        assert_eq!(pending, vec![now + MAX_PERIOD]);
++        // A foreground change 2 s later adds the quick checks; at +60 ms
++        // window 9 covers the overlay.
++        let fg = now + Duration::from_secs(2);
++        pending.extend([
++            fg + Duration::from_millis(60),
++            fg + Duration::from_millis(300),
++        ]);
++        let at = fg + Duration::from_millis(60);
++        assert_eq!(run_due(&mut pending, &mut b, at, Some(9)), 1);
++        assert!(
++            pending.iter().all(|t| *t <= at + PERIOD),
++            "the 32 s check is gone: {pending:?}"
++        );
++        // The +300 ms check runs, and after it the next one is within 1 s.
++        let at = fg + Duration::from_millis(300);
++        run_due(&mut pending, &mut b, at, Some(9));
++        assert_eq!(pending, vec![at + 2 * PERIOD]);
++        // Window 9 is gone: back to every second, the long check dropped.
++        let at = at + 2 * PERIOD;
++        run_due(&mut pending, &mut b, at, None);
++        assert_eq!(pending, vec![at + PERIOD]);
++    }
++
++    #[test]
++    fn nothing_covering_is_checked_every_second() {
++        let mut b = Backoff::default();
++        let mut pending = vec![Duration::ZERO];
++        for s in 0..5 {
++            let now = Duration::from_secs(s);
++            assert_eq!(run_due(&mut pending, &mut b, now, None), 1);
++            assert_eq!(pending, vec![now + PERIOD]);
++        }
++        // Quick checks after a foreground change stay; the periodic one is
++        // added once they have run.
++        let now = Duration::from_millis(4_500);
++        pending.extend([now + Duration::from_millis(60)]);
++        assert_eq!(pending.len(), 2);
++    }
++
++    #[test]
++    fn the_hand_back_skips_windows_that_cannot_take_the_foreground() {
++        let mut history = Vec::new();
++        for h in [1, 2, 3, 2] {
++            remember(&mut history, h);
++        }
++        assert_eq!(history, vec![2, 3, 1]);
++        for h in 10..30 {
++            remember(&mut history, h);
++        }
++        assert_eq!(history.len(), HISTORY);
++        assert_eq!(history[0], 29);
++        // 5: the window the sheet took the foreground from, now hidden or
++        // minimised; 29 and 28 closed: the first usable one is 27.
++        let usable = |h: i32| h != 5 && h != 29 && h != 28;
++        let to = hand_back_to(std::iter::once(5).chain(history.iter().copied()), usable);
++        assert_eq!(to, Some(27));
++        assert_eq!(hand_back_to(std::iter::once(5), usable), None);
++        assert_eq!(hand_back_to([4, 5], usable), Some(4));
++    }
++
++    const ME: (i32, i32, i32, i32) = (0, 0, 1920, 1080);
++
++    fn window(rect: (i32, i32, i32, i32)) -> Above {
++        Above {
++            ours: false,
++            visible: true,
++            cloaked: false,
++            rect,
++            layered_alpha: None,
++        }
++    }
++
++    #[test]
++    fn a_visible_overlapping_window_covers() {
++        assert!(covers(ME, &window((100, 100, 500, 400))));
++        assert!(covers(ME, &window((-50, -50, 1, 1))));
++        assert!(covers(
++            ME,
++            &Above {
++                layered_alpha: Some(1),
++                ..window((0, 0, 10, 10))
++            }
++        ));
++    }
++
++    #[test]
++    fn the_explorer_helper_window_does_not_cover() {
++        // ThumbnailDeviceHelperWnd as found on the test PC: 1x1 at the
++        // origin, topmost, layered with no constant alpha, cloaked.
++        let helper = Above {
++            cloaked: true,
++            ..window((0, 0, 1, 1))
++        };
++        assert!(!covers(ME, &helper));
++        assert!(covers(
++            ME,
++            &Above {
++                cloaked: false,
++                ..helper
++            }
++        ));
++    }
++
++    #[test]
++    fn invisible_ours_transparent_empty_or_elsewhere_do_not_cover() {
++        let w = window((10, 10, 200, 200));
++        assert!(!covers(ME, &Above { ours: true, ..w }));
++        assert!(!covers(
++            ME,
++            &Above {
++                visible: false,
++                ..w
++            }
++        ));
++        assert!(!covers(
++            ME,
++            &Above {
++                layered_alpha: Some(0),
++                ..w
++            }
++        ));
++        assert!(!covers(ME, &window((10, 10, 10, 200))));
++        assert!(!covers(ME, &window((10, 10, 0, 0))));
++        // Edge to edge is not overlapping.
++        assert!(!covers(ME, &window((1920, 0, 2560, 1080))));
++        assert!(!covers(ME, &window((0, -100, 1920, 0))));
++    }
++
++    #[test]
++    fn backoff_logs_once_and_doubles_while_the_same_window_covers() {
++        let mut b = Backoff::default();
++        let first = b.after_check(Some(7));
++        assert_eq!(
++            first,
++            Next {
++                log: true,
++                after: PERIOD
++            }
++        );
++        let gaps: Vec<Next> = (0..8).map(|_| b.after_check(Some(7))).collect();
++        assert!(gaps.iter().all(|n| !n.log));
++        let secs: Vec<u64> = gaps.iter().map(|n| n.after.as_secs()).collect();
++        assert_eq!(secs, [2, 4, 8, 16, 32, 32, 32, 32]);
++        // Another window: logged, back to the short period.
++        assert_eq!(
++            b.after_check(Some(9)),
++            Next {
++                log: true,
++                after: PERIOD
++            }
++        );
++        // Nothing covers: quiet, short period, and the next cover logs again.
++        b.after_check(Some(9));
++        assert_eq!(
++            b.after_check(None),
++            Next {
++                log: false,
++                after: PERIOD
++            }
++        );
++        assert_eq!(b.repeats(), 0);
++        assert!(b.after_check(Some(9)).log);
++    }
++}
+diff --git a/third_party/iced_layershell/src/win32/gpu.rs b/third_party/iced_layershell/src/win32/gpu.rs
+new file mode 100644
+index 00000000..a8bbcadd
+--- /dev/null
++++ b/third_party/iced_layershell/src/win32/gpu.rs
+@@ -0,0 +1,200 @@
++//! iced_wgpu on DirectComposition (iwannaread patch 0006, from spike S7).
++//!
++//! `Dx12SwapchainKind::DxgiFromVisual` makes wgpu-hal create, for each HWND,
++//! a DirectComposition target and visual and a swap chain made with
++//! `CreateSwapChainForComposition`. That surface offers
++//! `CompositeAlphaMode::PreMultiplied`; a swap chain made from the HWND
++//! offers only opaque. iced_wgpu's own compositor makes its instance with the
++//! default (HWND) presentation, so the backend makes its own instance and
++//! builds the program's renderer from an [`Engine`] on it. No fork patch.
++
++use std::any::{Any, TypeId};
++use std::num::NonZeroIsize;
++
++use iced_core::{Color, Font, Pixels};
++use iced_graphics::{Shell, Viewport};
++use iced_wgpu::{Engine, wgpu};
++use raw_window_handle::{
++    RawDisplayHandle, RawWindowHandle, Win32WindowHandle, WindowsDisplayHandle,
++};
++use windows_sys::Win32::Foundation::HWND;
++
++/// The renderer iced builds when both wgpu and tiny-skia are on (the app's).
++type Fallback = iced_renderer::fallback::Renderer<iced_wgpu::Renderer, iced_tiny_skia::Renderer>;
++
++/// The shared device; one surface per window.
++pub struct Gpu {
++    instance: wgpu::Instance,
++    adapter: wgpu::Adapter,
++    device: wgpu::Device,
++    engine: Engine,
++    format: wgpu::TextureFormat,
++    pub info: String,
++}
++
++fn surface_for(instance: &wgpu::Instance, hwnd: HWND) -> Result<wgpu::Surface<'static>, String> {
++    let raw = NonZeroIsize::new(hwnd as isize).ok_or("null HWND")?;
++    let mut wh = Win32WindowHandle::new(raw);
++    wh.hinstance = NonZeroIsize::new(super::sys::hinstance() as isize);
++    // SAFETY: the backend drops each surface before destroying its window.
++    unsafe {
++        instance.create_surface_unsafe(wgpu::SurfaceTargetUnsafe::RawHandle {
++            raw_display_handle: RawDisplayHandle::Windows(WindowsDisplayHandle::new()),
++            raw_window_handle: RawWindowHandle::Win32(wh),
++        })
++    }
++    .map_err(|e| format!("create_surface: {e}"))
++}
++
++impl Gpu {
++    /// The device, chosen for the first window's surface, which it returns.
++    /// Fails if that surface cannot be premultiplied-alpha transparent: the
++    /// overlay would paint the game black (the rule that keeps tiny-skia out).
++    pub fn new(
++        hwnd: HWND,
++        settings: &iced_graphics::Settings,
++        shell: Shell,
++    ) -> Result<(Self, wgpu::Surface<'static>), String> {
++        let backends = wgpu::Backends::from_env().unwrap_or(wgpu::Backends::DX12);
++        let instance = wgpu::Instance::new(&wgpu::InstanceDescriptor {
++            backends,
++            flags: wgpu::InstanceFlags::default(),
++            memory_budget_thresholds: wgpu::MemoryBudgetThresholds::default(),
++            backend_options: wgpu::BackendOptions {
++                dx12: wgpu::Dx12BackendOptions {
++                    presentation_system: wgpu::Dx12SwapchainKind::DxgiFromVisual,
++                    ..wgpu::Dx12BackendOptions::default()
++                },
++                ..wgpu::BackendOptions::default()
++            },
++        });
++        let surface = surface_for(&instance, hwnd)?;
++        let adapter =
++            futures::executor::block_on(instance.request_adapter(&wgpu::RequestAdapterOptions {
++                power_preference:
++                    wgpu::PowerPreference::from_env().unwrap_or(wgpu::PowerPreference::None),
++                force_fallback_adapter: false,
++                compatible_surface: Some(&surface),
++            }))
++            .map_err(|e| format!("request_adapter: {e}"))?;
++        let caps = surface.get_capabilities(&adapter);
++        let format = [
++            wgpu::TextureFormat::Bgra8UnormSrgb,
++            wgpu::TextureFormat::Rgba8UnormSrgb,
++        ]
++        .into_iter()
++        .find(|f| caps.formats.contains(f))
++        .ok_or_else(|| format!("no 8-bit sRGB surface format: {:?}", caps.formats))?;
++        if !caps
++            .alpha_modes
++            .contains(&wgpu::CompositeAlphaMode::PreMultiplied)
++        {
++            return Err(format!(
++                "the surface does not offer premultiplied alpha: {:?}",
++                caps.alpha_modes
++            ));
++        }
++        let (device, queue) =
++            futures::executor::block_on(adapter.request_device(&wgpu::DeviceDescriptor {
++                label: Some("iced_layershell win32"),
++                required_features: wgpu::Features::empty(),
++                required_limits: wgpu::Limits {
++                    max_bind_groups: 2,
++                    max_non_sampler_bindings: 2048,
++                    ..wgpu::Limits::default()
++                },
++                memory_hints: wgpu::MemoryHints::MemoryUsage,
++                trace: wgpu::Trace::Off,
++                experimental_features: wgpu::ExperimentalFeatures::disabled(),
++            }))
++            .map_err(|e| format!("request_device: {e}"))?;
++        let a = adapter.get_info();
++        let info = format!(
++            "{:?} {} ({:?}), {format:?}, premultiplied alpha, DxgiFromVisual",
++            a.backend, a.name, a.device_type
++        );
++        let engine = Engine::new(
++            &adapter,
++            device.clone(),
++            queue,
++            format,
++            settings.antialiasing,
++            shell,
++        );
++        Ok((
++            Self {
++                instance,
++                adapter,
++                device,
++                engine,
++                format,
++                info,
++            },
++            surface,
++        ))
++    }
++
++    pub fn surface(&self, hwnd: HWND) -> Result<wgpu::Surface<'static>, String> {
++        surface_for(&self.instance, hwnd)
++    }
++
++    pub fn configure(&self, surface: &wgpu::Surface<'static>, width: u32, height: u32) {
++        let mut usage = wgpu::TextureUsages::RENDER_ATTACHMENT;
++        if surface
++            .get_capabilities(&self.adapter)
++            .usages
++            .contains(wgpu::TextureUsages::COPY_SRC)
++        {
++            usage |= wgpu::TextureUsages::COPY_SRC;
++        }
++        surface.configure(
++            &self.device,
++            &wgpu::SurfaceConfiguration {
++                usage,
++                format: self.format,
++                width: width.max(1),
++                height: height.max(1),
++                present_mode: wgpu::PresentMode::Fifo,
++                desired_maximum_frame_latency: 2,
++                alpha_mode: wgpu::CompositeAlphaMode::PreMultiplied,
++                view_formats: vec![],
++            },
++        );
++    }
++
++    /// A renderer of the program's type on this device; `None` when the
++    /// program uses a renderer that is not iced_wgpu's.
++    pub fn renderer<R: 'static>(&self, font: Font, size: Pixels) -> Option<R> {
++        let r = iced_wgpu::Renderer::new(self.engine.clone(), font, size);
++        let boxed: Box<dyn Any> = if TypeId::of::<R>() == TypeId::of::<Fallback>() {
++            Box::new(Fallback::Primary(r))
++        } else {
++            Box::new(r)
++        };
++        boxed.downcast::<R>().ok().map(|b| *b)
++    }
++}
++
++/// The iced_wgpu renderer inside the program's renderer.
++pub fn wgpu_renderer<R: 'static>(r: &mut R) -> Option<&mut iced_wgpu::Renderer> {
++    let any = r as &mut dyn Any;
++    if any.is::<Fallback>() {
++        return match any.downcast_mut::<Fallback>() {
++            Some(Fallback::Primary(w)) => Some(w),
++            _ => None,
++        };
++    }
++    any.downcast_mut::<iced_wgpu::Renderer>()
++}
++
++/// Draw what the renderer holds into the window's swap chain.
++pub fn present<R: 'static>(
++    renderer: &mut R,
++    surface: &mut wgpu::Surface<'static>,
++    viewport: &Viewport,
++    background: Color,
++) -> Result<(), String> {
++    let r = wgpu_renderer(renderer).ok_or("not an iced_wgpu renderer")?;
++    iced_wgpu::window::compositor::present(r, surface, viewport, background, || {})
++        .map_err(|e| format!("{e:?}"))
++}
+diff --git a/third_party/iced_layershell/src/win32/mod.rs b/third_party/iced_layershell/src/win32/mod.rs
+new file mode 100644
+index 00000000..2a8bfa63
+--- /dev/null
++++ b/third_party/iced_layershell/src/win32/mod.rs
+@@ -0,0 +1,1785 @@
++//! The Win32 backend of iced_layershell (iwannaread patch 0006).
++//!
++//! It runs the same daemon program as the layer-shell and X11 backends and
++//! interprets the same layer-shell actions on Win32 windows, so an app written
++//! against iced_layershell runs unchanged on Windows. Rendering is iced_wgpu
++//! on a DirectComposition swap chain with premultiplied alpha ([`gpu`]),
++//! driven through iced_runtime's `UserInterface`; no winit. The recipe comes
++//! from the S6 and S7 spikes (`docs/spikes/S6-win32-windows.md`,
++//! `docs/spikes/S7-win32-iced.md`; `docs/surface-api.md` "Phase 3"):
++//!
++//! - a surface that takes no keyboard is a `WS_POPUP` with
++//!   `WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW | WS_EX_NOREDIRECTIONBITMAP |
++//!   WS_EX_LAYERED | WS_EX_TRANSPARENT` (and `WS_EX_TOPMOST` on the top and
++//!   overlay layers), layered at constant alpha 255, shown with
++//!   `SW_SHOWNOACTIVATE`; `WM_MOUSEACTIVATE` answers `MA_NOACTIVATE`. It is
++//!   click-through everywhere;
++//! - its input region is one owned input window per rectangle
++//!   (`WS_EX_NOREDIRECTIONBITMAP`, no content: hit-tested by its rectangle,
++//!   drawn as nothing), raised explicitly and carrying the surface's display
++//!   affinity. The whole surface (no region) is one input window over all of
++//!   it;
++//! - a surface that takes the keyboard is a topmost window that can be
++//!   activated: nothing on Win32 lets a window take keys while the game
++//!   stays active (S6). The foreground moves to it in two cases only:
++//!   - `OnDemand` (the settings sheet): opening it never activates it; a
++//!     click on it does;
++//!   - `Exclusive`: opening it shows it and calls `SetForegroundWindow`, as
++//!     it must take keys with no click. The app asks for this only for the
++//!     area picker over a capture card's mirror, where no game window wants
++//!     the keys. Windows may refuse the call (its foreground lock); then it
++//!     activates on a click like a sheet.
++//!
++//!   When it is activated it remembers the window that lost the foreground
++//!   (`WM_ACTIVATE`; Windows gives no handle across processes, so then the
++//!   newest of the last other-process windows the foreground hook saw).
++//!   When it closes, and only if it is still the foreground window itself,
++//!   it hands the foreground back to the first of those that is alive,
++//!   visible, not cloaked and not minimised. If the person switched to
++//!   another window meanwhile, nothing is taken from that window;
++//! - topmost surfaces are re-raised when another process's window comes to
++//!   the foreground, and a z-order query confirms it shortly after and every
++//!   second (S6: the event alone lost the race). Only windows a person could
++//!   see count as covering ([`cover`]: Explorer's cloaked helper windows do
++//!   not); while the same window keeps covering a surface the query backs
++//!   off up to every 32 s and logs once, and a different window or none
++//!   brings the 1 s check back at once. A topmost game started later can
++//!   still cover them;
++//! - outputs are `EnumDisplayMonitors`: `\\.\DISPLAYn` names, `rcMonitor`,
++//!   and `rcWork` for surfaces that avoid reserved areas. Per-Monitor V2 DPI:
++//!   a surface is placed in its monitor's logical units times that monitor's
++//!   scale; a `WM_DPICHANGED` lays it out again (its suggested rectangle is
++//!   ignored). Outputs reach the app in logical pixels (the X11 rule: origins
++//!   divided by the smallest scale, sizes by their own);
++//! - every window is excluded from screen capture
++//!   (`WDA_EXCLUDEFROMCAPTURE`; `WDA_MONITOR` before Windows 10 2004), and the
++//!   result is logged per window. `IWR_WIN32_SHOW_IN_CAPTURE=1` leaves them
++//!   visible to captures, for evidence runs only;
++//! - `HideWindow` and `ShowWindow` keep the composition content.
++
++#[allow(dead_code)]
++#[path = "../x11/dpi.rs"]
++mod dpi;
++#[allow(dead_code)]
++#[path = "../x11/geometry.rs"]
++mod geometry;
++mod cover;
++mod gpu;
++mod sys;
++
++use std::borrow::Cow;
++use std::collections::HashMap;
++use std::num::NonZeroIsize;
++use std::ptr::null_mut;
++use std::sync::Arc;
++use std::task::Poll;
++use std::time::{Duration, Instant};
++
++use futures::StreamExt;
++use iced_core::keyboard;
++use iced_core::mouse;
++use iced_core::theme;
++use iced_core::window::{Event as WindowEvent, Id as IcedId, RedrawRequest};
++use iced_core::{Event as IcedEvent, Point, Size};
++use iced_futures::{Executor, Runtime};
++use iced_graphics::{Shell, Viewport};
++use iced_program::Instance;
++use iced_program::Program as IcedProgram;
++use iced_runtime::Action;
++use iced_runtime::user_interface;
++use iced_wgpu::wgpu;
++use layershellev::calloop::EventLoop;
++use layershellev::calloop::channel::{Event as ChannelEvent, channel};
++use layershellev::reexport::{KeyboardInteractivity, Layer};
++use layershellev::{NewLayerShellSettings, OutputLayoutItem, OutputOption};
++use raw_window_handle::{
++    DisplayHandle, HandleError, HasDisplayHandle, HasWindowHandle, RawDisplayHandle,
++    RawWindowHandle, Win32WindowHandle, WindowHandle, WindowsDisplayHandle,
++};
++use windows_sys::Win32::Foundation::HWND;
++use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
++    GetKeyState, ReleaseCapture, SetCapture, TME_LEAVE, TRACKMOUSEEVENT, TrackMouseEvent, VK_BACK,
++    VK_CONTROL, VK_DELETE, VK_DOWN, VK_END, VK_ESCAPE, VK_F1, VK_F12, VK_HOME, VK_LEFT, VK_LWIN,
++    VK_MENU, VK_NEXT, VK_PRIOR, VK_RETURN, VK_RIGHT, VK_RWIN, VK_SHIFT, VK_TAB, VK_UP,
++};
++use windows_sys::Win32::UI::WindowsAndMessaging::{
++    DestroyWindow, DispatchMessageW, EVENT_SYSTEM_FOREGROUND, IDC_APPSTARTING, IDC_ARROW,
++    IDC_CROSS, IDC_HAND, IDC_HELP, IDC_IBEAM, IDC_NO, IDC_SIZEALL, IDC_SIZENESW, IDC_SIZENS,
++    IDC_SIZENWSE, IDC_SIZEWE, IDC_WAIT, LWA_ALPHA, LoadCursorW, MSG, MWMO_INPUTAVAILABLE,
++    MsgWaitForMultipleObjectsEx, PM_REMOVE, PeekMessageW, QS_ALLINPUT, SW_HIDE, SW_SHOW,
++    SW_SHOWNOACTIVATE, SWP_NOACTIVATE, SWP_NOZORDER, SetForegroundWindow,
++    SetLayeredWindowAttributes, SetWindowPos, ShowWindow, TranslateMessage, WA_INACTIVE,
++    WM_ACTIVATE, WM_CHAR, WM_DISPLAYCHANGE, WM_DPICHANGED, WM_KEYDOWN, WM_KEYUP, WM_LBUTTONDOWN,
++    WM_LBUTTONUP, WM_MBUTTONDOWN, WM_MBUTTONUP, WM_MOUSEHWHEEL, WM_MOUSEMOVE, WM_MOUSEWHEEL,
++    WM_RBUTTONDOWN, WM_RBUTTONUP, WM_SYSKEYDOWN, WM_SYSKEYUP, WS_EX_LAYERED, WS_EX_NOACTIVATE,
++    WS_EX_NOREDIRECTIONBITMAP, WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_EX_TRANSPARENT, WS_POPUP,
++};
++
++use self::sys::{Role, WM_MOUSELEAVE};
++use crate::DefaultStyle;
++use crate::actions::{LayershellCustomAction, LayershellCustomActionWithId};
++use crate::clipboard::LayerShellClipboard;
++use crate::error::Error;
++use crate::event::OutputLayoutEvent;
++use crate::proxy::IcedProxy;
++use crate::settings::Settings;
++use crate::user_interface::UserInterfaces;
++
++type WinRuntime<E, Message> = Runtime<E, IcedProxy<Action<Message>>, Action<Message>>;
++type LayerActions = Vec<(Option<IcedId>, LayershellCustomAction)>;
++/// x, y, width, height in screen (physical) pixels.
++type PxRect = (i32, i32, i32, i32);
++
++/// The shortest gap between two presents of one window.
++const FRAME: Duration = Duration::from_millis(8);
++/// When the z-order is checked again after a foreground change. While
++/// surfaces are open it is also checked every `cover::PERIOD`, less often
++/// while one window keeps covering them (`cover::Backoff`).
++const RAISE_CHECKS: [Duration; 2] = [Duration::from_millis(60), Duration::from_millis(300)];
++
++fn failed(e: impl Into<Box<dyn std::error::Error + Send + Sync>>) -> Error {
++    Error::WindowCreationFailed(e.into())
++}
++
++/// The handles window_clipboard needs (it ignores them on Windows).
++struct WinHandle(HWND);
++
++impl HasWindowHandle for WinHandle {
++    fn window_handle(&self) -> Result<WindowHandle<'_>, HandleError> {
++        let raw = NonZeroIsize::new(self.0 as isize).ok_or(HandleError::Unavailable)?;
++        // SAFETY: the message window lives as long as the backend.
++        Ok(
++            unsafe {
++                WindowHandle::borrow_raw(RawWindowHandle::Win32(Win32WindowHandle::new(raw)))
++            },
++        )
++    }
++}
++
++impl HasDisplayHandle for WinHandle {
++    fn display_handle(&self) -> Result<DisplayHandle<'_>, HandleError> {
++        // SAFETY: Windows has no display connection.
++        Ok(unsafe {
++            DisplayHandle::borrow_raw(RawDisplayHandle::Windows(WindowsDisplayHandle::new()))
++        })
++    }
++}
++
++/// One output: a monitor, and its rectangle in global logical pixels.
++struct Output {
++    mon: sys::Monitor,
++    logical: geometry::Rect,
++}
++
++struct Win<P>
++where
++    P: IcedProgram,
++{
++    hwnd: HWND,
++    role: Role,
++    spec: NewLayerShellSettings,
++    topmost: bool,
++    renderer: P::Renderer,
++    surface: wgpu::Surface<'static>,
++    /// Where the window is, in screen pixels.
++    px: PxRect,
++    /// The output it is on, and that output's scale.
++    output: String,
++    scale: f64,
++    /// The input region in surface-local logical pixels; `None` = all of it.
++    region: Option<Vec<(i32, i32, i32, i32)>>,
++    /// The owned input windows (overlay surfaces only).
++    inputs: Vec<HWND>,
++    /// What the display-affinity call achieved (`WDA_*`), `None` = failed.
++    affinity: Option<u32>,
++    /// The window a click took the foreground from (sheets).
++    focus_from: Option<HWND>,
++    hidden: bool,
++    cursor: Option<Point>,
++    /// Buttons held down (the input window holds the mouse capture).
++    buttons: u32,
++    /// `TrackMouseEvent` armed, per window of this surface.
++    tracking: Vec<HWND>,
++    interaction: mouse::Interaction,
++    configured: (u32, u32),
++    redraw_at: Option<Instant>,
++    last_present: Option<Instant>,
++    theme: P::Theme,
++    style: theme::Style,
++}
++
++/// Run `program` on Win32 windows: [`crate::daemon`] with
++/// [`crate::settings::Backend::Win32`].
++pub(crate) fn run<P>(
++    program: P,
++    namespace: &str,
++    settings: Settings,
++    compositor_settings: iced_graphics::Settings,
++) -> Result<(), Error>
++where
++    P: IcedProgram + 'static,
++    P::Theme: DefaultStyle,
++    P::Renderer: 'static,
++    P::Message: 'static + TryInto<LayershellCustomActionWithId, Error = P::Message>,
++{
++    let dpi_aware = sys::dpi_aware();
++    sys::register_classes().map_err(failed)?;
++    let message = sys::create(
++        Role::Message,
++        WS_EX_TOOLWINDOW,
++        WS_POPUP,
++        namespace,
++        (0, 0, 1, 1),
++        null_mut(),
++    )
++    .map_err(failed)?;
++
++    let (sender, receiver) = channel::<Action<P::Message>>();
++    let proxy = IcedProxy::with_waker(sender, Arc::new(sys::wake));
++    let mut runtime: WinRuntime<P::Executor, P::Message> = {
++        let executor = P::Executor::new().map_err(Error::ExecutorCreationFailed)?;
++        Runtime::new(executor, proxy.clone())
++    };
++    let (application, task) = runtime.enter(|| Instance::new(program));
++    if let Some(stream) = iced_runtime::task::into_stream(task) {
++        runtime.run(stream);
++    }
++    runtime.track(iced_futures::subscription::into_recipes(
++        runtime.enter(|| application.subscription().map(Action::Output)),
++    ));
++
++    let mut backend = Backend::<P> {
++        namespace: namespace.to_owned(),
++        gpu: None,
++        compositor_settings,
++        fonts: settings.fonts,
++        proxy,
++        runtime,
++        uis: UserInterfaces::new(application),
++        windows: HashMap::new(),
++        order: Vec::new(),
++        events: Vec::new(),
++        messages: Vec::new(),
++        layer_actions: Vec::new(),
++        should_exit: false,
++        system_theme: theme::Mode::default(),
++        clipboard: LayerShellClipboard::connect_handle(&WinHandle(message)),
++        modifiers: keyboard::Modifiers::empty(),
++        outputs: Vec::new(),
++        checks: Vec::new(),
++        cover: cover::Backoff::default(),
++        high_surrogate: None,
++        foreign_fg: [sys::foreground()]
++            .into_iter()
++            .filter(|h| !h.is_null())
++            .collect(),
++    };
++    for font in std::mem::take(&mut backend.fonts) {
++        load_font(font);
++    }
++    backend.read_outputs();
++    let hook = sys::ForegroundHook::new();
++    tracing::info!(
++        dpi_aware,
++        foreground_hook = hook.installed(),
++        outputs = backend.outputs.len(),
++        "win32 backend started"
++    );
++
++    let mut event_loop: EventLoop<'static, Vec<Action<P::Message>>> =
++        EventLoop::try_new().map_err(failed)?;
++    event_loop
++        .handle()
++        .insert_source(receiver, |event, _, actions| {
++            if let ChannelEvent::Msg(action) = event {
++                actions.push(action);
++            }
++        })
++        .map_err(|e| failed(e.error.to_string()))?;
++
++    let mut actions = Vec::new();
++    let result = 'run: loop {
++        sys::woken();
++        if let Err(e) = event_loop.dispatch(Some(Duration::ZERO), &mut actions) {
++            break Err(Error::EventLoopFailed(Box::new(e)));
++        }
++        if let Err(e) = backend.process(&mut actions) {
++            break Err(e);
++        }
++        if backend.should_exit {
++            break Ok(());
++        }
++        if !actions.is_empty() {
++            continue;
++        }
++        let timeout = backend.next_wake().map_or(u32::MAX, |t| {
++            let ms = t.saturating_duration_since(Instant::now()).as_millis();
++            u32::try_from(ms).unwrap_or(u32::MAX - 1)
++        });
++        // SAFETY: no handles; wakes on any message, a wake-up included.
++        unsafe {
++            MsgWaitForMultipleObjectsEx(
++                0,
++                std::ptr::null(),
++                timeout,
++                QS_ALLINPUT,
++                MWMO_INPUTAVAILABLE,
++            )
++        };
++        // SAFETY: plain old data.
++        let mut msg: MSG = unsafe { std::mem::zeroed() };
++        // SAFETY: the standard message pump, for every window of this thread.
++        while unsafe { PeekMessageW(&mut msg, null_mut(), 0, 0, PM_REMOVE) } != 0 {
++            if msg.message == windows_sys::Win32::UI::WindowsAndMessaging::WM_QUIT {
++                break 'run Ok(());
++            }
++            // SAFETY: a message PeekMessageW filled in.
++            unsafe {
++                TranslateMessage(&msg);
++                DispatchMessageW(&msg);
++            }
++        }
++    };
++    let ids: Vec<IcedId> = backend.windows.keys().copied().collect();
++    for id in ids {
++        backend.remove_window(id);
++    }
++    backend.gpu = None;
++    drop(hook);
++    // SAFETY: our own window.
++    unsafe { DestroyWindow(message) };
++    result
++}
++
++fn load_font(font: Cow<'static, [u8]>) {
++    if let Ok(mut fonts) = iced_graphics::text::font_system().write() {
++        fonts.load_font(font);
++    }
++}
++
++struct Backend<P>
++where
++    P: IcedProgram + 'static,
++{
++    namespace: String,
++    gpu: Option<gpu::Gpu>,
++    compositor_settings: iced_graphics::Settings,
++    fonts: Vec<Cow<'static, [u8]>>,
++    proxy: IcedProxy<Action<P::Message>>,
++    runtime: WinRuntime<P::Executor, P::Message>,
++    uis: UserInterfaces<P>,
++    windows: HashMap<IcedId, Win<P>>,
++    /// Windows in the order they were opened.
++    order: Vec<IcedId>,
++    events: Vec<(IcedId, IcedEvent)>,
++    messages: Vec<P::Message>,
++    layer_actions: LayerActions,
++    should_exit: bool,
++    system_theme: theme::Mode,
++    clipboard: LayerShellClipboard,
++    /// The modifiers last reported to the widgets (`ModifiersChanged`).
++    modifiers: keyboard::Modifiers,
++    outputs: Vec<Output>,
++    /// When to check the z-order of the topmost surfaces.
++    checks: Vec<Instant>,
++    /// Backs the check off while raising does not help (`cover`).
++    cover: cover::Backoff,
++    /// The first half of a UTF-16 pair from `WM_CHAR`.
++    high_surrogate: Option<u16>,
++    /// The last windows of other processes that had the foreground, newest
++    /// first (`cover::remember`): where a keyboard surface hands the
++    /// foreground back.
++    foreign_fg: Vec<HWND>,
++}
++
++impl<P> Backend<P>
++where
++    P: IcedProgram + 'static,
++    P::Theme: DefaultStyle,
++    P::Renderer: 'static,
++    P::Message: 'static + TryInto<LayershellCustomActionWithId, Error = P::Message>,
++{
++    /// Everything that is ready: window messages, actions, app updates,
++    /// layer-shell actions, z-order checks and due redraws, until nothing is
++    /// left.
++    fn process(&mut self, actions: &mut Vec<Action<P::Message>>) -> Result<(), Error> {
++        loop {
++            let mut busy = false;
++            for raw in sys::take_events() {
++                self.raw_event(raw)?;
++                busy = true;
++            }
++            for action in std::mem::take(actions) {
++                self.action(action);
++                busy = true;
++            }
++            if !self.events.is_empty() {
++                self.dispatch_events();
++                busy = true;
++            }
++            if !self.messages.is_empty() {
++                self.update_app();
++                busy = true;
++            }
++            for (id, action) in std::mem::take(&mut self.layer_actions) {
++                self.layer_action(id, action)?;
++                busy = true;
++            }
++            self.checks_due();
++            self.redraw_due();
++            if self.should_exit || (!busy && self.messages.is_empty() && self.events.is_empty()) {
++                return Ok(());
++            }
++        }
++    }
++
++    fn next_wake(&self) -> Option<Instant> {
++        self.windows
++            .values()
++            .filter(|w| !w.hidden)
++            .filter_map(|w| w.redraw_at)
++            .chain(self.checks.iter().copied())
++            .min()
++    }
++
++    fn by_hwnd(&self, hwnd: HWND) -> Option<IcedId> {
++        self.windows
++            .iter()
++            .find(|(_, w)| w.hwnd == hwnd || w.inputs.contains(&hwnd))
++            .map(|(id, _)| *id)
++    }
++
++    fn ours(&self, hwnd: HWND) -> bool {
++        self.windows
++            .values()
++            .any(|w| w.hwnd == hwnd || w.inputs.contains(&hwnd))
++    }
++
++    // Outputs.
++
++    fn read_outputs(&mut self) {
++        let mons = sys::monitors();
++        let rects: Vec<([f64; 4], f64)> = mons
++            .iter()
++            .map(|m| {
++                let r = m.rect;
++                (
++                    [
++                        f64::from(r.left),
++                        f64::from(r.top),
++                        f64::from(r.right - r.left),
++                        f64::from(r.bottom - r.top),
++                    ],
++                    m.scale(),
++                )
++            })
++            .collect();
++        let logical = dpi::logical_rects(&rects);
++        self.outputs = mons
++            .into_iter()
++            .zip(logical)
++            .map(|(mon, [x, y, w, h])| Output {
++                mon,
++                logical: geometry::Rect::new(x, y, w, h),
++            })
++            .collect();
++        for o in &self.outputs {
++            tracing::info!(
++                device = o.mon.device.as_str(),
++                rect = ?(o.mon.rect.left, o.mon.rect.top, o.mon.rect.right, o.mon.rect.bottom),
++                work = ?(o.mon.work.left, o.mon.work.top, o.mon.work.right, o.mon.work.bottom),
++                dpi = o.mon.dpi,
++                primary = o.mon.primary,
++                logical = ?(o.logical.x, o.logical.y, o.logical.width, o.logical.height),
++                "win32 output"
++            );
++        }
++        crate::event::send_output_layout_event(OutputLayoutEvent {
++            outputs: self
++                .outputs
++                .iter()
++                .map(|o| OutputLayoutItem {
++                    name: o.mon.device.clone(),
++                    x: o.logical.x.round() as i32,
++                    y: o.logical.y.round() as i32,
++                    width: o.logical.width.round() as i32,
++                    height: o.logical.height.round() as i32,
++                })
++                .collect(),
++        });
++    }
++
++    fn output_named(&self, name: &str) -> Option<&Output> {
++        self.outputs.iter().find(|o| o.mon.device == name)
++    }
++
++    /// The output a new surface goes on: the named one, else the foreground
++    /// window's ("active"), else the primary.
++    fn output_for(&self, spec: &NewLayerShellSettings) -> Option<&Output> {
++        let named = match &spec.output_option {
++            OutputOption::OutputName(n) => self.output_named(n),
++            _ => None,
++        };
++        let active = sys::active_monitor();
++        named
++            .or_else(|| self.outputs.iter().find(|o| o.mon.handle == active))
++            .or_else(|| self.outputs.iter().find(|o| o.mon.primary))
++            .or_else(|| self.outputs.first())
++    }
++
++    /// Where a surface goes on `output`, in screen pixels, and the scale.
++    fn place(spec: &NewLayerShellSettings, output: &Output) -> (PxRect, f64) {
++        let scale = output.mon.scale();
++        // A surface that ignores reserved areas covers the whole monitor
++        // (the overlay); others stay out of the taskbar (S6: `rcMonitor`).
++        let area = if spec.exclusive_zone == Some(-1) {
++            output.mon.rect
++        } else {
++            output.mon.work
++        };
++        let local = geometry::Rect::new(
++            0.0,
++            0.0,
++            f64::from(area.right - area.left) / scale,
++            f64::from(area.bottom - area.top) / scale,
++        );
++        let r = geometry::place(
++            local,
++            spec.anchor,
++            spec.margin.unwrap_or((0, 0, 0, 0)),
++            spec.size,
++        );
++        let px = |v: f64| (v * scale).round() as i32;
++        (
++            (
++                area.left + px(r.x),
++                area.top + px(r.y),
++                px(r.width).max(1),
++                px(r.height).max(1),
++            ),
++            scale,
++        )
++    }
++
++    fn outputs_changed(&mut self) -> Result<(), Error> {
++        self.read_outputs();
++        let ids: Vec<IcedId> = self.windows.keys().copied().collect();
++        for id in ids {
++            self.relayout(id)?;
++        }
++        Ok(())
++    }
++
++    /// Place a window again (its output, anchors, size or DPI changed) and
++    /// tell its widgets the new logical size and scale.
++    fn relayout(&mut self, id: IcedId) -> Result<(), Error> {
++        let Some(w) = self.windows.get(&id) else {
++            return Ok(());
++        };
++        let output = self
++            .output_named(&w.output)
++            .or_else(|| self.outputs.iter().find(|o| o.mon.primary))
++            .or_else(|| self.outputs.first());
++        let Some(output) = output else {
++            return Ok(());
++        };
++        let (px, scale) = Self::place(&w.spec, output);
++        let name = output.mon.device.clone();
++        let Some(w) = self.windows.get_mut(&id) else {
++            return Ok(());
++        };
++        let old = (w.px, w.scale);
++        w.px = px;
++        w.scale = scale;
++        w.output = name;
++        // SAFETY: our own window. A WM_DPICHANGED sent from inside this call
++        // is queued and lands here again with the same placement.
++        unsafe {
++            SetWindowPos(
++                w.hwnd,
++                null_mut(),
++                px.0,
++                px.1,
++                px.2,
++                px.3,
++                SWP_NOZORDER | SWP_NOACTIVATE,
++            )
++        };
++        let dpi = sys::dpi_of(w.hwnd);
++        if old == (px, scale) {
++            return Ok(());
++        }
++        tracing::info!(
++            hwnd = format!("{:#x}", w.hwnd as usize),
++            x = px.0,
++            y = px.1,
++            width = px.2,
++            height = px.3,
++            scale,
++            dpi_for_window = dpi,
++            output = w.output.as_str(),
++            "win32 window placed again"
++        );
++        let size = logical_size(px, scale);
++        if (old.1 - scale).abs() > f64::EPSILON {
++            self.events
++                .push((id, IcedEvent::Window(WindowEvent::Rescaled(scale as f32))));
++        }
++        self.events
++            .push((id, IcedEvent::Window(WindowEvent::Resized(size))));
++        let _ = self.uis.invalidate(&id);
++        self.sync_inputs(id);
++        if let Some(w) = self.windows.get_mut(&id) {
++            schedule(w, Instant::now());
++        }
++        Ok(())
++    }
++
++    // Window messages.
++
++    fn raw_event(&mut self, raw: sys::Raw) -> Result<(), Error> {
++        use iced_core::mouse::{Button, Event as Mouse, ScrollDelta};
++        match raw.msg {
++            EVENT_SYSTEM_FOREGROUND => {
++                if self.ours(raw.hwnd) {
++                    return Ok(());
++                }
++                cover::remember(&mut self.foreign_fg, raw.hwnd);
++                self.raise_all("foreground");
++                let now = Instant::now();
++                self.checks.extend(RAISE_CHECKS.iter().map(|d| now + *d));
++            }
++            WM_DISPLAYCHANGE => self.outputs_changed()?,
++            WM_DPICHANGED => {
++                if let Some(id) = self.by_hwnd(raw.hwnd) {
++                    tracing::info!(
++                        hwnd = format!("{:#x}", raw.hwnd as usize),
++                        dpi = raw.wp & 0xffff,
++                        "win32 WM_DPICHANGED"
++                    );
++                    // The monitor's scale may have changed: read it again.
++                    self.read_outputs();
++                    self.relayout(id)?;
++                }
++            }
++            WM_MOUSEMOVE | WM_LBUTTONDOWN | WM_LBUTTONUP | WM_RBUTTONDOWN | WM_RBUTTONUP
++            | WM_MBUTTONDOWN | WM_MBUTTONUP | WM_MOUSEWHEEL | WM_MOUSEHWHEEL => {
++                let Some(id) = self.by_hwnd(raw.hwnd) else {
++                    return Ok(());
++                };
++                let Some(w) = self.windows.get_mut(&id) else {
++                    return Ok(());
++                };
++                let p = Point::new(
++                    (f64::from(raw.screen.0 - w.px.0) / w.scale) as f32,
++                    (f64::from(raw.screen.1 - w.px.1) / w.scale) as f32,
++                );
++                if !w.tracking.contains(&raw.hwnd) {
++                    let mut t = TRACKMOUSEEVENT {
++                        cbSize: std::mem::size_of::<TRACKMOUSEEVENT>() as u32,
++                        dwFlags: TME_LEAVE,
++                        hwndTrack: raw.hwnd,
++                        dwHoverTime: 0,
++                    };
++                    // SAFETY: our own window and a valid struct.
++                    if unsafe { TrackMouseEvent(&mut t) } != 0 {
++                        w.tracking.push(raw.hwnd);
++                    }
++                }
++                if w.cursor.is_none() {
++                    self.events
++                        .push((id, IcedEvent::Mouse(Mouse::CursorEntered)));
++                }
++                w.cursor = Some(p);
++                self.events
++                    .push((id, IcedEvent::Mouse(Mouse::CursorMoved { position: p })));
++                let button = match raw.msg {
++                    WM_LBUTTONDOWN | WM_LBUTTONUP => Some(Button::Left),
++                    WM_RBUTTONDOWN | WM_RBUTTONUP => Some(Button::Right),
++                    WM_MBUTTONDOWN | WM_MBUTTONUP => Some(Button::Middle),
++                    _ => None,
++                };
++                let pressed = matches!(raw.msg, WM_LBUTTONDOWN | WM_RBUTTONDOWN | WM_MBUTTONDOWN);
++                if let Some(b) = button {
++                    let bit = match b {
++                        Button::Left => 1,
++                        Button::Right => 2,
++                        _ => 4,
++                    };
++                    if pressed {
++                        if w.buttons == 0 {
++                            // SAFETY: our own window; drags go on outside it.
++                            unsafe { SetCapture(raw.hwnd) };
++                        }
++                        w.buttons |= bit;
++                        self.events
++                            .push((id, IcedEvent::Mouse(Mouse::ButtonPressed(b))));
++                    } else {
++                        w.buttons &= !bit;
++                        if w.buttons == 0 {
++                            // SAFETY: no arguments.
++                            unsafe { ReleaseCapture() };
++                        }
++                        self.events
++                            .push((id, IcedEvent::Mouse(Mouse::ButtonReleased(b))));
++                    }
++                    tracing::debug!(
++                        hwnd = format!("{:#x}", raw.hwnd as usize),
++                        x = p.x,
++                        y = p.y,
++                        pressed,
++                        "win32 button"
++                    );
++                }
++                if matches!(raw.msg, WM_MOUSEWHEEL | WM_MOUSEHWHEEL) {
++                    let notches = f32::from(((raw.wp >> 16) & 0xffff) as u16 as i16) / 120.0;
++                    let (x, y) = if raw.msg == WM_MOUSEWHEEL {
++                        (0.0, notches)
++                    } else {
++                        (notches, 0.0)
++                    };
++                    self.events.push((
++                        id,
++                        IcedEvent::Mouse(Mouse::WheelScrolled {
++                            delta: ScrollDelta::Lines { x, y },
++                        }),
++                    ));
++                }
++            }
++            WM_MOUSELEAVE => {
++                let Some(id) = self.by_hwnd(raw.hwnd) else {
++                    return Ok(());
++                };
++                let Some(w) = self.windows.get_mut(&id) else {
++                    return Ok(());
++                };
++                w.tracking.retain(|h| *h != raw.hwnd);
++                // Leaving one input window for another of the same surface,
++                // or a drag holding the capture, is not leaving the surface.
++                if w.buttons == 0 && w.tracking.is_empty() {
++                    w.cursor = None;
++                    self.events.push((id, IcedEvent::Mouse(Mouse::CursorLeft)));
++                }
++            }
++            WM_ACTIVATE => {
++                let Some(id) = self.by_hwnd(raw.hwnd) else {
++                    return Ok(());
++                };
++                let other = raw.lp as HWND;
++                let active = (raw.wp & 0xffff) as u32 != WA_INACTIVE;
++                // Windows passes no handle when the window losing the
++                // foreground belongs to another process (the game: seen on
++                // Windows 11), so fall back to the last other-process window
++                // the foreground hook saw that can still take it.
++                let from = cover::hand_back_to(
++                    std::iter::once(other).chain(self.foreign_fg.iter().copied()),
++                    |h| !self.ours(h) && sys::can_take_foreground(h),
++                );
++                if let Some(w) = self.windows.get_mut(&id) {
++                    if active && from.is_some() {
++                        w.focus_from = from;
++                    }
++                    tracing::info!(
++                        hwnd = format!("{:#x}", raw.hwnd as usize),
++                        role = ?w.role,
++                        active,
++                        "win32 activation"
++                    );
++                }
++                let e = if active {
++                    WindowEvent::Focused
++                } else {
++                    WindowEvent::Unfocused
++                };
++                self.events.push((id, IcedEvent::Window(e)));
++            }
++            WM_KEYDOWN | WM_SYSKEYDOWN | WM_KEYUP | WM_SYSKEYUP | WM_CHAR => {
++                let Some(id) = self.by_hwnd(raw.hwnd) else {
++                    return Ok(());
++                };
++                self.key(id, raw);
++            }
++            _ => {}
++        }
++        Ok(())
++    }
++
++    fn key(&mut self, id: IcedId, raw: sys::Raw) {
++        let modifiers = modifiers_now();
++        self.modifiers_changed(id, modifiers);
++        let scan = ((raw.lp >> 16) & 0x1ff) as u16;
++        let physical_key =
++            keyboard::key::Physical::Unidentified(keyboard::key::NativeCode::Windows(scan));
++        let location = keyboard::Location::Standard;
++        if raw.msg == WM_CHAR {
++            let unit = raw.wp as u16;
++            let c = if (0xd800..0xdc00).contains(&unit) {
++                self.high_surrogate = Some(unit);
++                return;
++            } else if (0xdc00..0xe000).contains(&unit) {
++                let Some(high) = self.high_surrogate.take() else {
++                    return;
++                };
++                char::decode_utf16([high, unit]).next().and_then(Result::ok)
++            } else {
++                char::from_u32(u32::from(unit))
++            };
++            // Control characters come from keys handled on WM_KEYDOWN.
++            let Some(c) = c.filter(|c| !c.is_control()) else {
++                return;
++            };
++            if modifiers.control() || modifiers.alt() {
++                return;
++            }
++            let s: iced_core::SmolStr = c.to_string().into();
++            let key = keyboard::Key::Character(s.to_lowercase().into());
++            self.events.push((
++                id,
++                IcedEvent::Keyboard(keyboard::Event::KeyPressed {
++                    modified_key: keyboard::Key::Character(s.clone()),
++                    key,
++                    physical_key,
++                    location,
++                    modifiers,
++                    text: Some(s),
++                    repeat: raw.lp & (1 << 30) != 0,
++                }),
++            ));
++            return;
++        }
++        let pressed = matches!(raw.msg, WM_KEYDOWN | WM_SYSKEYDOWN);
++        let vk = raw.wp as u16;
++        let key = match named_key(vk) {
++            Some(named) => keyboard::Key::Named(named),
++            // Letters and digits with Ctrl or Alt are shortcuts (no WM_CHAR
++            // text): report the key itself.
++            None if (modifiers.control() || modifiers.alt())
++                && (vk.is_ascii_alphanumeric_u16()) =>
++            {
++                let c = char::from(vk as u8).to_ascii_lowercase();
++                keyboard::Key::Character(c.to_string().into())
++            }
++            None => return,
++        };
++        let event = if pressed {
++            keyboard::Event::KeyPressed {
++                modified_key: key.clone(),
++                key,
++                physical_key,
++                location,
++                modifiers,
++                text: None,
++                repeat: raw.lp & (1 << 30) != 0,
++            }
++        } else {
++            keyboard::Event::KeyReleased {
++                modified_key: key.clone(),
++                key,
++                physical_key,
++                location,
++                modifiers,
++            }
++        };
++        self.events.push((id, IcedEvent::Keyboard(event)));
++    }
++
++    fn modifiers_changed(&mut self, id: IcedId, m: keyboard::Modifiers) {
++        if m != self.modifiers {
++            self.modifiers = m;
++            self.events.push((
++                id,
++                IcedEvent::Keyboard(keyboard::Event::ModifiersChanged(m)),
++            ));
++        }
++    }
++
++    // Stacking.
++
++    /// Put every visible topmost surface back on top: overlays first, then
++    /// sheets, each followed by its input windows.
++    fn raise_all(&mut self, why: &str) {
++        let mut raised = 0;
++        for role in [Role::Overlay, Role::Sheet] {
++            for id in &self.order {
++                let Some(w) = self.windows.get(id) else {
++                    continue;
++                };
++                if w.role != role || !w.topmost || w.hidden {
++                    continue;
++                }
++                sys::restack(w.hwnd, true);
++                for i in &w.inputs {
++                    sys::restack(*i, true);
++                }
++                raised += 1;
++            }
++        }
++        tracing::debug!(why, raised, "win32 raise");
++    }
++
++    fn checks_due(&mut self) {
++        let now = Instant::now();
++        if !self.checks.iter().any(|t| *t <= now) {
++            return;
++        }
++        self.checks.retain(|t| *t > now);
++        let mut covered = None;
++        for w in self.windows.values() {
++            if w.role == Role::Overlay && w.topmost && !w.hidden {
++                if let Some(by) = sys::covered_by(w.hwnd, &|h| self.ours(h)) {
++                    covered = Some((w.hwnd, by));
++                    break;
++                }
++            }
++        }
++        let next = self.cover.after_check(covered.map(|(_, by)| by as usize));
++        if let Some((hwnd, by)) = covered {
++            if next.log {
++                tracing::info!(
++                    hwnd = format!("{:#x}", hwnd as usize),
++                    covered_by = format!("{:#x}", by as usize),
++                    class = sys::class_name(by).as_str(),
++                    "win32 z-order check: covered, raising"
++                );
++            } else if self.cover.repeats() == 1 {
++                tracing::info!(
++                    covered_by = format!("{:#x}", by as usize),
++                    "win32 z-order check: still covered after raising, checking less often"
++                );
++            }
++            self.raise_all("z-order check");
++        }
++        if !self.windows.is_empty() {
++            cover::schedule(&mut self.checks, now, next);
++        }
++    }
++
++    // Input windows.
++
++    /// Make the input windows match the region: one per rectangle, the whole
++    /// surface for `None`, none while hidden. Sheets take input themselves.
++    fn sync_inputs(&mut self, id: IcedId) {
++        let Some(w) = self.windows.get_mut(&id) else {
++            return;
++        };
++        if w.role != Role::Overlay {
++            return;
++        }
++        let rects: Vec<PxRect> = if w.hidden {
++            Vec::new()
++        } else {
++            match &w.region {
++                None => vec![w.px],
++                Some(r) => r
++                    .iter()
++                    .filter(|r| r.2 > 0 && r.3 > 0)
++                    .map(|&(x, y, rw, rh)| {
++                        let s = w.scale;
++                        let x0 = (f64::from(x) * s).floor() as i32;
++                        let y0 = (f64::from(y) * s).floor() as i32;
++                        let x1 = (f64::from(x + rw) * s).ceil() as i32;
++                        let y1 = (f64::from(y + rh) * s).ceil() as i32;
++                        (w.px.0 + x0, w.px.1 + y0, x1 - x0, y1 - y0)
++                    })
++                    .collect(),
++            }
++        };
++        while w.inputs.len() > rects.len() {
++            if let Some(h) = w.inputs.pop() {
++                w.tracking.retain(|t| *t != h);
++                // SAFETY: our own window.
++                unsafe { DestroyWindow(h) };
++            }
++        }
++        let ex = WS_EX_NOACTIVATE
++            | WS_EX_TOOLWINDOW
++            | WS_EX_NOREDIRECTIONBITMAP
++            | if w.topmost { WS_EX_TOPMOST } else { 0 };
++        for (i, r) in rects.iter().enumerate() {
++            if let Some(h) = w.inputs.get(i) {
++                // SAFETY: our own window.
++                unsafe {
++                    SetWindowPos(
++                        *h,
++                        null_mut(),
++                        r.0,
++                        r.1,
++                        r.2,
++                        r.3,
++                        SWP_NOZORDER | SWP_NOACTIVATE,
++                    )
++                };
++                sys::restack(*h, w.topmost);
++                continue;
++            }
++            match sys::create(Role::Input, ex, WS_POPUP, "iwannaread-input", *r, w.hwnd) {
++                Ok(h) => {
++                    let affinity = sys::exclude_from_capture(h);
++                    // SAFETY: our own window.
++                    unsafe { ShowWindow(h, SW_SHOWNOACTIVATE) };
++                    sys::restack(h, w.topmost);
++                    if affinity != w.affinity {
++                        tracing::warn!(?affinity, "win32 input window affinity differs");
++                    }
++                    w.inputs.push(h);
++                }
++                Err(e) => tracing::error!(e, "win32 input window"),
++            }
++        }
++        tracing::debug!(
++            hwnd = format!("{:#x}", w.hwnd as usize),
++            inputs = w.inputs.len(),
++            "win32 input region"
++        );
++    }
++
++    // Actions.
++
++    fn action(&mut self, action: Action<P::Message>) {
++        use iced_runtime::window::Action as WindowAction;
++        match action {
++            Action::Output(message) => match message.try_into() {
++                Ok(LayershellCustomActionWithId(id, action)) => {
++                    self.layer_actions.push((id, action));
++                }
++                Err(message) => self.messages.push(message),
++            },
++            Action::Window(WindowAction::Close(id)) => self.remove_window(id),
++            Action::Window(WindowAction::RedrawAll) => self.redraw_all(),
++            Action::Window(WindowAction::RelayoutAll) => {
++                let _ = self.uis.invalidate_all();
++                self.redraw_all();
++            }
++            Action::Window(WindowAction::GetOldest(channel)) => {
++                let _ = channel.send(self.order.first().copied());
++            }
++            Action::Window(WindowAction::GetLatest(channel)) => {
++                let _ = channel.send(self.order.last().copied());
++            }
++            Action::Window(_) => tracing::debug!("win32: window action not supported"),
++            Action::Exit => self.should_exit = true,
++            Action::Widget(operation) => self.operate(operation),
++            Action::LoadFont { bytes, channel } => {
++                load_font(bytes);
++                let _ = channel.send(Ok(()));
++            }
++            Action::Event { window, event } => self.events.push((window, event)),
++            Action::Tick | Action::Reload => {}
++            Action::Clipboard(action) => {
++                use iced_runtime::clipboard::Action as C;
++                match action {
++                    C::Read { kind, channel } => {
++                        let _ = channel.send(self.clipboard.read_sync(kind));
++                    }
++                    C::Write { content, channel } => {
++                        self.clipboard.write(content, move |r| {
++                            let _ = channel.send(r);
++                        });
++                    }
++                    C::ReadPrimary { channel } => {
++                        self.clipboard.read_primary(move |r| {
++                            let _ = channel.send(r);
++                        });
++                    }
++                    C::WritePrimary { text, channel } => {
++                        self.clipboard.write_primary(text, move |r| {
++                            let _ = channel.send(r);
++                        });
++                    }
++                }
++            }
++            Action::System(_) | Action::Image(_) | Action::PlatformSpecific(_) => {}
++        }
++    }
++
++    fn operate(&mut self, operation: Box<dyn iced_core::widget::Operation>) {
++        use iced_core::widget::operation::Outcome;
++        let mut current = Some(operation);
++        while let Some(mut operation) = current.take() {
++            for (id, w) in self.windows.iter_mut() {
++                let size = logical_size(w.px, w.scale);
++                if let Some(mut ui) = self.uis.ui_mut(id, &mut w.renderer, size) {
++                    ui.operate(&w.renderer, operation.as_mut());
++                }
++            }
++            if let Outcome::Chain(next) = operation.finish() {
++                current = Some(next);
++            }
++        }
++    }
++
++    /// Hand window events to each window's widgets, then to subscriptions.
++    fn dispatch_events(&mut self) {
++        let events = std::mem::take(&mut self.events);
++        let mut i = 0;
++        while i < events.len() {
++            let id = events[i].0;
++            let mut j = i;
++            while j < events.len() && events[j].0 == id {
++                j += 1;
++            }
++            let batch: Vec<IcedEvent> = events[i..j].iter().map(|(_, e)| e.clone()).collect();
++            i = j;
++            let mut out = None;
++            let statuses = match self.windows.get_mut(&id) {
++                Some(w) => {
++                    let size = logical_size(w.px, w.scale);
++                    let cursor = cursor_of(w);
++                    let updated = self.uis.ui_mut(&id, &mut w.renderer, size).map(|mut ui| {
++                        ui.update(&batch, cursor, &mut w.renderer, &mut self.messages)
++                    });
++                    match updated {
++                        Some((state, statuses)) => {
++                            let o = ui_state(w, state);
++                            if o.outdated {
++                                self.uis.invalidate(&id);
++                            }
++                            out = Some(o);
++                            statuses
++                        }
++                        None => Vec::new(),
++                    }
++                }
++                None => Vec::new(),
++            };
++            if let Some(o) = out {
++                self.after_update(id, o);
++            }
++            for (k, event) in batch.into_iter().enumerate() {
++                let status = statuses
++                    .get(k)
++                    .copied()
++                    .unwrap_or(iced_core::event::Status::Ignored);
++                self.runtime
++                    .broadcast(iced_futures::subscription::Event::Interaction {
++                        window: id,
++                        event,
++                        status,
++                    });
++            }
++        }
++    }
++
++    fn update_app(&mut self) {
++        let application = self.uis.invalidate_all();
++        update(
++            application,
++            &mut self.runtime,
++            &mut self.messages,
++            &mut self.layer_actions,
++        );
++        let now = Instant::now();
++        for (id, w) in self.windows.iter_mut() {
++            let (theme, style) = theme_of(self.uis.application(), *id, self.system_theme);
++            w.theme = theme;
++            w.style = style;
++            schedule(w, now);
++        }
++    }
++
++    fn after_update(&mut self, id: IcedId, out: UiOut) {
++        use iced_core::clipboard::{Error as ClipError, Event as Clip};
++        let requests = out.clipboard;
++        for kind in requests.reads {
++            let r = if kind == iced_core::clipboard::Kind::Files {
++                Err(ClipError::ContentNotAvailable)
++            } else {
++                self.clipboard.read_sync(kind)
++            };
++            self.events
++                .push((id, IcedEvent::Clipboard(Clip::Read(r.map(Arc::new)))));
++        }
++        if let Some(content) = requests.write {
++            let r = self.clipboard.write_sync(content);
++            self.events
++                .push((id, IcedEvent::Clipboard(Clip::Written(r))));
++        }
++        if requests.primary_reads {
++            let r = self.clipboard.read_primary_sync();
++            self.events
++                .push((id, IcedEvent::Clipboard(Clip::PrimaryRead(r.map(Arc::new)))));
++        }
++        if let Some(text) = requests.primary_write {
++            let r = self.clipboard.write_primary_sync(text);
++            self.events
++                .push((id, IcedEvent::Clipboard(Clip::PrimaryWritten(r))));
++        }
++        let Some(interaction) = out.interaction else {
++            return;
++        };
++        let Some(w) = self.windows.get_mut(&id) else {
++            return;
++        };
++        if w.interaction == interaction || w.cursor.is_none() {
++            return;
++        }
++        w.interaction = interaction;
++        // SAFETY: a system cursor.
++        let c = unsafe { LoadCursorW(null_mut(), cursor_id(interaction)) };
++        sys::set_cursor(c);
++    }
++
++    fn layer_action(
++        &mut self,
++        id: Option<IcedId>,
++        action: LayershellCustomAction,
++    ) -> Result<(), Error> {
++        use LayershellCustomAction as A;
++        match action {
++            A::NewLayerShell { settings, id } => return self.open_window(id, settings),
++            A::RemoveWindow => {
++                if let Some(id) = id {
++                    self.remove_window(id);
++                }
++                return Ok(());
++            }
++            _ => {}
++        }
++        let Some(id) = id.or_else(|| self.order.first().copied()) else {
++            return Ok(());
++        };
++        let Some(w) = self.windows.get_mut(&id) else {
++            return Ok(());
++        };
++        match action {
++            A::SetInputRegion(callback) => match callback.rects() {
++                Some(rects) => {
++                    let region = Some(rects.to_vec());
++                    if w.region != region {
++                        w.region = region;
++                        self.sync_inputs(id);
++                    }
++                }
++                None => tracing::warn!(
++                    "win32: an input region without rectangles (use ActionCallback::from_rects)"
++                ),
++            },
++            A::AnchorChange(anchor) => {
++                w.spec.anchor = anchor;
++                return self.relayout(id);
++            }
++            A::AnchorSizeChange(anchor, size) => {
++                w.spec.anchor = anchor;
++                w.spec.size = Some(size);
++                return self.relayout(id);
++            }
++            A::MarginChange(margin) => {
++                w.spec.margin = Some(margin);
++                return self.relayout(id);
++            }
++            A::SizeChange(size) => {
++                w.spec.size = Some(size);
++                return self.relayout(id);
++            }
++            A::ExclusiveZoneChange(zone) => {
++                w.spec.exclusive_zone = Some(zone);
++                return self.relayout(id);
++            }
++            A::LayerChange(layer) => {
++                w.spec.layer = layer;
++                w.topmost = matches!(layer, Layer::Top | Layer::Overlay);
++                let (hwnd, top) = (w.hwnd, w.topmost);
++                sys::restack(hwnd, top);
++                self.sync_inputs(id);
++            }
++            A::HideWindow => {
++                w.hidden = true;
++                // SAFETY: our own window. DirectComposition keeps its content.
++                unsafe { ShowWindow(w.hwnd, SW_HIDE) };
++                self.sync_inputs(id);
++            }
++            A::ShowWindow => {
++                w.hidden = false;
++                // SAFETY: our own window.
++                unsafe { ShowWindow(w.hwnd, SW_SHOWNOACTIVATE) };
++                sys::restack(w.hwnd, w.topmost);
++                schedule(w, Instant::now());
++                self.sync_inputs(id);
++            }
++            other => tracing::debug!(?other, "win32: layer-shell action not supported"),
++        }
++        Ok(())
++    }
++
++    fn open_window(&mut self, id: IcedId, spec: NewLayerShellSettings) -> Result<(), Error> {
++        let role = if spec.keyboard_interactivity == KeyboardInteractivity::None {
++            Role::Overlay
++        } else {
++            Role::Sheet
++        };
++        let Some(output) = self.output_for(&spec) else {
++            return Err(failed("win32: no monitor"));
++        };
++        let (px, scale) = Self::place(&spec, output);
++        let output = output.mon.device.clone();
++        let topmost = matches!(spec.layer, Layer::Top | Layer::Overlay);
++        let top = if topmost { WS_EX_TOPMOST } else { 0 };
++        let ex = match role {
++            Role::Overlay => {
++                WS_EX_NOACTIVATE
++                    | WS_EX_TOOLWINDOW
++                    | WS_EX_NOREDIRECTIONBITMAP
++                    | WS_EX_LAYERED
++                    | WS_EX_TRANSPARENT
++                    | top
++            }
++            _ => WS_EX_TOOLWINDOW | WS_EX_NOREDIRECTIONBITMAP | top,
++        };
++        let title = spec
++            .namespace
++            .clone()
++            .unwrap_or_else(|| self.namespace.clone());
++        let hwnd = sys::create(role, ex, WS_POPUP, &title, px, null_mut()).map_err(failed)?;
++        if role == Role::Overlay {
++            // A layered window shows nothing until it has attributes: constant
++            // alpha 255, so the visual's own per-pixel alpha is all that blends.
++            // SAFETY: our own window.
++            unsafe { SetLayeredWindowAttributes(hwnd, 0, 255, LWA_ALPHA) };
++        }
++        let affinity = sys::exclude_from_capture(hwnd);
++        let created = match self.surface_for(hwnd, px) {
++            Ok(v) => v,
++            Err(e) => {
++                // SAFETY: our own window.
++                unsafe { DestroyWindow(hwnd) };
++                return Err(failed(format!("win32 graphics: {e}")));
++            }
++        };
++        let (surface, mut renderer) = created;
++        let (theme, style) = theme_of(self.uis.application(), id, self.system_theme);
++        let size = logical_size(px, scale);
++        self.uis
++            .build(id, user_interface::Cache::default(), &mut renderer, size);
++        tracing::info!(
++            hwnd = format!("{:#x}", hwnd as usize),
++            namespace = title.as_str(),
++            role = ?role,
++            x = px.0,
++            y = px.1,
++            width = px.2,
++            height = px.3,
++            output = output.as_str(),
++            scale,
++            topmost,
++            affinity = ?affinity,
++            gpu = self.gpu.as_ref().map_or("", |g| g.info.as_str()),
++            "win32 window opened"
++        );
++        let hidden = spec.start_hidden || spec.start_hidden_without_animating;
++        let exclusive = spec.keyboard_interactivity == KeyboardInteractivity::Exclusive;
++        let region = spec.events_transparent.then(Vec::new);
++        self.windows.insert(
++            id,
++            Win {
++                hwnd,
++                role,
++                spec,
++                topmost,
++                renderer,
++                surface,
++                px,
++                output,
++                scale,
++                region,
++                inputs: Vec::new(),
++                affinity,
++                focus_from: None,
++                hidden,
++                cursor: None,
++                buttons: 0,
++                tracking: Vec::new(),
++                interaction: mouse::Interaction::default(),
++                configured: (px.2 as u32, px.3 as u32),
++                redraw_at: Some(Instant::now()),
++                last_present: None,
++                theme,
++                style,
++            },
++        );
++        self.order.push(id);
++        self.events.push((
++            id,
++            IcedEvent::Window(WindowEvent::Opened {
++                position: None,
++                size,
++            }),
++        ));
++        if !hidden {
++            // Content first, then show without activating (S7).
++            self.dispatch_events();
++            self.draw(id);
++            if exclusive {
++                // SAFETY: our own window; the keyboard is what it asked for.
++                unsafe {
++                    ShowWindow(hwnd, SW_SHOW);
++                    SetForegroundWindow(hwnd);
++                }
++            } else {
++                // SAFETY: our own window.
++                unsafe { ShowWindow(hwnd, SW_SHOWNOACTIVATE) };
++            }
++            sys::restack(hwnd, topmost);
++        }
++        self.sync_inputs(id);
++        if self.checks.is_empty() {
++            self.checks.push(Instant::now() + cover::PERIOD);
++        }
++        Ok(())
++    }
++
++    /// A swap chain for the window (making the device on the first one) and
++    /// a renderer of the program's type.
++    fn surface_for(
++        &mut self,
++        hwnd: HWND,
++        px: PxRect,
++    ) -> Result<(wgpu::Surface<'static>, P::Renderer), String> {
++        let surface = match &self.gpu {
++            Some(g) => g.surface(hwnd)?,
++            None => {
++                let shell = Shell::new(self.proxy.clone());
++                let (g, surface) = gpu::Gpu::new(hwnd, &self.compositor_settings, shell)?;
++                tracing::info!(gpu = g.info.as_str(), "win32 graphics");
++                self.gpu = Some(g);
++                surface
++            }
++        };
++        let Some(g) = self.gpu.as_ref() else {
++            return Err("no device".into());
++        };
++        g.configure(&surface, px.2 as u32, px.3 as u32);
++        let renderer = g
++            .renderer::<P::Renderer>(
++                self.compositor_settings.default_font,
++                self.compositor_settings.default_text_size,
++            )
++            .ok_or("the program's renderer is not iced_wgpu's")?;
++        Ok((surface, renderer))
++    }
++
++    fn remove_window(&mut self, id: IcedId) {
++        let Some(w) = self.windows.remove(&id) else {
++            return;
++        };
++        self.order.retain(|o| *o != id);
++        let _ = self.uis.remove(&id);
++        let hwnd = w.hwnd;
++        // Still in front after a click took the foreground: hand it back.
++        // Only to a window that can take it: alive, visible, not cloaked,
++        // not minimised (else the next one the hook saw).
++        if sys::foreground() == hwnd
++            && let Some(from) = cover::hand_back_to(
++                w.focus_from.into_iter().chain(self.foreign_fg.iter().copied()),
++                |h| h != hwnd && !self.ours(h) && sys::can_take_foreground(h),
++            )
++        {
++            // SAFETY: a window that was in front before ours.
++            let ok = unsafe { SetForegroundWindow(from) } != 0;
++            tracing::info!(
++                to = format!("{:#x}", from as usize),
++                ok,
++                "win32 foreground handed back"
++            );
++        }
++        for i in &w.inputs {
++            // SAFETY: our own windows.
++            unsafe { DestroyWindow(*i) };
++        }
++        // The surface goes before its window.
++        drop(w);
++        // SAFETY: our own window.
++        unsafe { DestroyWindow(hwnd) };
++        tracing::info!(
++            hwnd = format!("{:#x}", hwnd as usize),
++            "win32 window closed"
++        );
++        self.runtime
++            .broadcast(iced_futures::subscription::Event::Interaction {
++                window: id,
++                event: IcedEvent::Window(WindowEvent::Closed),
++                status: iced_core::event::Status::Ignored,
++            });
++        if self.windows.is_empty() {
++            self.checks.clear();
++        }
++    }
++
++    fn redraw_all(&mut self) {
++        let now = Instant::now();
++        for w in self.windows.values_mut() {
++            schedule(w, now);
++        }
++    }
++
++    fn redraw_due(&mut self) {
++        let now = Instant::now();
++        let due: Vec<IcedId> = self
++            .windows
++            .iter()
++            .filter(|(_, w)| w.redraw_at.is_some_and(|t| t <= now) && !w.hidden)
++            .map(|(id, _)| *id)
++            .collect();
++        for id in due {
++            self.draw(id);
++        }
++    }
++
++    fn draw(&mut self, id: IcedId) {
++        let Some(g) = self.gpu.as_ref() else {
++            return;
++        };
++        let Some(w) = self.windows.get_mut(&id) else {
++            return;
++        };
++        w.redraw_at = None;
++        let scale = w.scale;
++        let size = logical_size(w.px, scale);
++        let physical = (w.px.2.max(1) as u32, w.px.3.max(1) as u32);
++        if w.configured != physical {
++            g.configure(&w.surface, physical.0, physical.1);
++            w.configured = physical;
++        }
++        let cursor = cursor_of(w);
++        let event = IcedEvent::Window(WindowEvent::RedrawRequested(Instant::now()));
++        let Some(mut ui) = self.uis.ui_mut(&id, &mut w.renderer, size) else {
++            return;
++        };
++        let (state, statuses) = ui.update(
++            std::slice::from_ref(&event),
++            cursor,
++            &mut w.renderer,
++            &mut self.messages,
++        );
++        ui.draw(
++            &mut w.renderer,
++            &w.theme,
++            &iced_core::renderer::Style {
++                text_color: w.style.text_color,
++            },
++            cursor,
++        );
++        drop(ui);
++        let out = ui_state(w, state);
++        let outdated = out.outdated;
++        self.runtime
++            .broadcast(iced_futures::subscription::Event::Interaction {
++                window: id,
++                event,
++                status: statuses
++                    .first()
++                    .copied()
++                    .unwrap_or(iced_core::event::Status::Ignored),
++            });
++        let viewport = Viewport::with_physical_size(
++            Size::new(physical.0, physical.1),
++            (scale * f64::from(self.uis.application().scale_factor(id))) as f32,
++        );
++        let background = w.style.background_color;
++        match gpu::present(&mut w.renderer, &mut w.surface, &viewport, background) {
++            Ok(()) => w.last_present = Some(Instant::now()),
++            Err(e) => {
++                tracing::warn!(e, "win32 present failed; reconfiguring");
++                w.configured = (0, 0);
++                w.redraw_at = Some(Instant::now() + FRAME);
++            }
++        }
++        if outdated {
++            self.uis.invalidate(&id);
++        }
++        self.after_update(id, out);
++    }
++}
++
++/// The app's update, as `multi_window::update` does it on Wayland: run each
++/// message, take the layer-shell actions its tasks return at once, hand the
++/// rest to the runtime, then track the subscriptions.
++fn update<P: IcedProgram, E: Executor>(
++    application: &mut Instance<P>,
++    runtime: &mut WinRuntime<E, P::Message>,
++    messages: &mut Vec<P::Message>,
++    layer_actions: &mut LayerActions,
++) where
++    P::Theme: DefaultStyle,
++    P::Message: 'static + TryInto<LayershellCustomActionWithId, Error = P::Message>,
++{
++    let waker = futures::task::noop_waker();
++    let mut cx = std::task::Context::from_waker(&waker);
++    let pending: Vec<_> = std::mem::take(messages);
++    for message in pending {
++        let task = runtime.enter(|| application.update(message));
++        let Some(mut stream) = iced_runtime::task::into_stream(task) else {
++            continue;
++        };
++        loop {
++            match runtime.enter(|| stream.as_mut().poll_next(&mut cx)) {
++                Poll::Ready(Some(Action::Output(msg))) => match msg.try_into() {
++                    Ok(LayershellCustomActionWithId(id, action)) => {
++                        layer_actions.push((id, action));
++                    }
++                    Err(msg) => messages.push(msg),
++                },
++                Poll::Ready(Some(other)) => {
++                    let rest = futures::stream::once(async move { other })
++                        .chain(stream)
++                        .boxed();
++                    runtime.run(rest);
++                    break;
++                }
++                Poll::Ready(None) => break,
++                Poll::Pending => {
++                    runtime.run(stream);
++                    break;
++                }
++            }
++        }
++    }
++    let subscription = runtime.enter(|| application.subscription());
++    runtime.track(iced_futures::subscription::into_recipes(
++        subscription.map(Action::Output),
++    ));
++}
++
++/// Ask for a redraw no sooner than one frame after the last present.
++fn schedule<P: IcedProgram>(w: &mut Win<P>, at: Instant) {
++    let at = w.last_present.map_or(at, |p| at.max(p + FRAME));
++    w.redraw_at = Some(w.redraw_at.map_or(at, |t| t.min(at)));
++}
++
++/// What a widget update asked of the backend besides a redraw.
++struct UiOut {
++    outdated: bool,
++    clipboard: iced_core::Clipboard,
++    interaction: Option<mouse::Interaction>,
++}
++
++fn ui_state<P: IcedProgram>(w: &mut Win<P>, state: user_interface::State) -> UiOut {
++    match state {
++        user_interface::State::Outdated { clipboard, .. } => {
++            schedule(w, Instant::now());
++            UiOut {
++                outdated: true,
++                clipboard,
++                interaction: None,
++            }
++        }
++        user_interface::State::Updated {
++            redraw_request,
++            clipboard,
++            mouse_interaction,
++            ..
++        } => {
++            match redraw_request {
++                RedrawRequest::NextFrame => schedule(w, Instant::now()),
++                RedrawRequest::At(t) => schedule(w, t),
++                RedrawRequest::Wait => {}
++            }
++            UiOut {
++                outdated: false,
++                clipboard,
++                interaction: Some(mouse_interaction),
++            }
++        }
++    }
++}
++
++fn cursor_of<P: IcedProgram>(w: &Win<P>) -> mouse::Cursor {
++    w.cursor
++        .map_or(mouse::Cursor::Unavailable, mouse::Cursor::Available)
++}
++
++fn logical_size(px: PxRect, scale: f64) -> Size {
++    Size::new(
++        (f64::from(px.2) / scale) as f32,
++        (f64::from(px.3) / scale) as f32,
++    )
++}
++
++fn theme_of<P>(app: &Instance<P>, id: IcedId, mode: theme::Mode) -> (P::Theme, theme::Style)
++where
++    P: IcedProgram,
++    P::Theme: DefaultStyle,
++{
++    let theme = app
++        .theme(id)
++        .unwrap_or_else(|| <P::Theme as theme::Base>::default(mode));
++    let style = app.style(&theme);
++    (theme, style)
++}
++
++fn modifiers_now() -> keyboard::Modifiers {
++    // SAFETY: plain queries of this thread's key state.
++    let down = |vk: u16| unsafe { GetKeyState(i32::from(vk)) } < 0;
++    let mut m = keyboard::Modifiers::empty();
++    m.set(keyboard::Modifiers::SHIFT, down(VK_SHIFT));
++    m.set(keyboard::Modifiers::CTRL, down(VK_CONTROL));
++    m.set(keyboard::Modifiers::ALT, down(VK_MENU));
++    m.set(keyboard::Modifiers::LOGO, down(VK_LWIN) || down(VK_RWIN));
++    m
++}
++
++trait AsciiAlnum {
++    fn is_ascii_alphanumeric_u16(self) -> bool;
++}
++
++impl AsciiAlnum for u16 {
++    fn is_ascii_alphanumeric_u16(self) -> bool {
++        (u16::from(b'A')..=u16::from(b'Z')).contains(&self)
++            || (u16::from(b'0')..=u16::from(b'9')).contains(&self)
++    }
++}
++
++fn named_key(vk: u16) -> Option<keyboard::key::Named> {
++    use keyboard::key::Named as N;
++    Some(match vk {
++        VK_RETURN => N::Enter,
++        VK_ESCAPE => N::Escape,
++        VK_BACK => N::Backspace,
++        VK_TAB => N::Tab,
++        VK_DELETE => N::Delete,
++        VK_HOME => N::Home,
++        VK_END => N::End,
++        VK_PRIOR => N::PageUp,
++        VK_NEXT => N::PageDown,
++        VK_LEFT => N::ArrowLeft,
++        VK_RIGHT => N::ArrowRight,
++        VK_UP => N::ArrowUp,
++        VK_DOWN => N::ArrowDown,
++        VK_SHIFT => N::Shift,
++        VK_CONTROL => N::Control,
++        VK_MENU => N::Alt,
++        f if (VK_F1..=VK_F12).contains(&f) => [
++            N::F1,
++            N::F2,
++            N::F3,
++            N::F4,
++            N::F5,
++            N::F6,
++            N::F7,
++            N::F8,
++            N::F9,
++            N::F10,
++            N::F11,
++            N::F12,
++        ][usize::from(f - VK_F1)],
++        _ => return None,
++    })
++}
++
++fn cursor_id(i: mouse::Interaction) -> windows_sys::core::PCWSTR {
++    use mouse::Interaction as I;
++    match i {
++        I::Pointer => IDC_HAND,
++        I::Grab | I::Grabbing | I::Move => IDC_SIZEALL,
++        I::Text => IDC_IBEAM,
++        I::Crosshair => IDC_CROSS,
++        I::NotAllowed => IDC_NO,
++        I::ResizingHorizontally => IDC_SIZEWE,
++        I::ResizingVertically => IDC_SIZENS,
++        I::ResizingDiagonallyUp => IDC_SIZENESW,
++        I::ResizingDiagonallyDown => IDC_SIZENWSE,
++        I::Wait => IDC_WAIT,
++        I::Progress => IDC_APPSTARTING,
++        I::Help => IDC_HELP,
++        _ => IDC_ARROW,
++    }
++}
+diff --git a/third_party/iced_layershell/src/win32/sys.rs b/third_party/iced_layershell/src/win32/sys.rs
+new file mode 100644
+index 00000000..199d01dd
+--- /dev/null
++++ b/third_party/iced_layershell/src/win32/sys.rs
+@@ -0,0 +1,648 @@
++//! Win32 calls of the Win32 backend (iwannaread patch 0006): window classes
++//! and procedures, the queue that carries window messages to the backend,
++//! monitors, stacking and display affinity.
++//!
++//! The window procedures never touch the backend: they answer what must be
++//! answered at once (`WM_MOUSEACTIVATE`, `WM_SETCURSOR`, `WM_DPICHANGED`'s
++//! suggested rectangle) and queue the rest ([`take_events`]), so a message
++//! sent re-entrantly from inside the backend's own `SetWindowPos` (S7:
++//! `WM_DPICHANGED`) is handled after that call returns.
++
++use std::cell::{Cell, RefCell};
++use std::ptr::{null, null_mut};
++use std::sync::atomic::{AtomicBool, AtomicIsize, Ordering};
++
++use super::cover;
++use windows_sys::Win32::Foundation::{
++    GetLastError, HINSTANCE, HWND, LPARAM, LRESULT, RECT, WPARAM,
++};
++use windows_sys::Win32::Graphics::Dwm::{DWMWA_CLOAKED, DwmGetWindowAttribute};
++use windows_sys::Win32::Graphics::Gdi::{
++    EnumDisplayMonitors, GetMonitorInfoW, HDC, HMONITOR, MONITOR_DEFAULTTOPRIMARY, MONITORINFO,
++    MONITORINFOEXW, MonitorFromWindow,
++};
++use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
++use windows_sys::Win32::UI::Accessibility::{HWINEVENTHOOK, SetWinEventHook, UnhookWinEvent};
++
++use windows_sys::Win32::UI::HiDpi::{
++    DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, GetDpiForMonitor, GetDpiForWindow,
++    MDT_EFFECTIVE_DPI, SetProcessDpiAwarenessContext,
++};
++use windows_sys::Win32::UI::WindowsAndMessaging::{
++    CreateWindowExW, DefWindowProcW, EVENT_SYSTEM_FOREGROUND, GW_HWNDPREV, GWL_EXSTYLE,
++    GetClassNameW, GetForegroundWindow, GetLayeredWindowAttributes, GetWindowLongW, IsIconic,
++    LWA_ALPHA,
++    WS_EX_LAYERED,
++    GetWindow, GetWindowRect, HCURSOR, HTCLIENT, HWND_BOTTOM, HWND_TOPMOST, IDC_ARROW, IsWindow,
++    IsWindowVisible, LoadCursorW, MA_NOACTIVATE, PostMessageW, RegisterClassExW, SWP_NOACTIVATE,
++    SWP_NOMOVE, SWP_NOSIZE, SetCursor, SetWindowDisplayAffinity, SetWindowPos,
++    WDA_EXCLUDEFROMCAPTURE, WDA_MONITOR, WINEVENT_OUTOFCONTEXT, WINEVENT_SKIPOWNPROCESS,
++    WM_ACTIVATE, WM_APP, WM_CHAR, WM_CLOSE, WM_DISPLAYCHANGE, WM_DPICHANGED, WM_KEYDOWN, WM_KEYUP,
++    WM_KILLFOCUS, WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MBUTTONDOWN, WM_MBUTTONUP, WM_MOUSEACTIVATE,
++    WM_MOUSEHWHEEL, WM_MOUSEMOVE, WM_MOUSEWHEEL, WM_RBUTTONDOWN, WM_RBUTTONUP, WM_SETCURSOR,
++    WM_SETFOCUS, WM_SYSKEYDOWN, WM_SYSKEYUP, WNDCLASSEXW,
++};
++
++/// Posted to the message window to wake the loop (an action arrived).
++pub const WM_WAKE: u32 = WM_APP + 0x51;
++/// `WM_MOUSELEAVE` (in windows-sys' `Win32_UI_Controls`, not worth the feature).
++pub const WM_MOUSELEAVE: u32 = 0x02A3;
++
++/// What a window of ours is.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub enum Role {
++    /// The visual surface of a layer surface that takes no keyboard:
++    /// click-through, never activated.
++    Overlay,
++    /// An input window of an overlay surface: one per input rectangle, no
++    /// content, never activated.
++    Input,
++    /// A surface that takes the keyboard (the settings sheet): a topmost
++    /// window that activates when clicked.
++    Sheet,
++    /// The hidden window that receives wake-ups and display changes.
++    Message,
++}
++
++impl Role {
++    fn class(self) -> &'static str {
++        match self {
++            Role::Overlay => "IwrLayerOverlay",
++            Role::Input => "IwrLayerInput",
++            Role::Sheet => "IwrLayerSheet",
++            Role::Message => "IwrLayerMessage",
++        }
++    }
++}
++
++/// A window message the backend handles after the procedure returned.
++#[derive(Debug, Clone, Copy)]
++pub struct Raw {
++    pub hwnd: HWND,
++    pub msg: u32,
++    pub wp: WPARAM,
++    pub lp: LPARAM,
++    /// The pointer in screen pixels, for mouse messages: computed when the
++    /// message arrives, before the backend moves any window.
++    pub screen: (i32, i32),
++}
++
++thread_local! {
++    static EVENTS: RefCell<Vec<Raw>> = const { RefCell::new(Vec::new()) };
++    /// The cursor the widgets under the pointer asked for (`WM_SETCURSOR`).
++    static CURSOR: Cell<HCURSOR> = const { Cell::new(null_mut()) };
++}
++
++/// The message window, for [`wake`] from other threads (an `HWND` as an
++/// integer: it is not `Send`).
++static WAKE_HWND: AtomicIsize = AtomicIsize::new(0);
++/// A wake-up is already posted and not yet taken.
++static WAKE_POSTED: AtomicBool = AtomicBool::new(false);
++
++/// Wake the loop from any thread. Wake-ups coalesce until [`woken`].
++pub fn wake() {
++    let hwnd = WAKE_HWND.load(Ordering::Acquire);
++    if hwnd != 0 && !WAKE_POSTED.swap(true, Ordering::AcqRel) {
++        // SAFETY: posting to our own window; a destroyed one just fails.
++        unsafe { PostMessageW(hwnd as HWND, WM_WAKE, 0, 0) };
++    }
++}
++
++/// The loop is about to read the action channel: later sends post again.
++pub fn woken() {
++    WAKE_POSTED.store(false, Ordering::Release);
++}
++
++/// The queued messages, oldest first.
++pub fn take_events() -> Vec<Raw> {
++    EVENTS.with(|e| std::mem::take(&mut *e.borrow_mut()))
++}
++
++fn push(raw: Raw) {
++    EVENTS.with(|e| {
++        if let Ok(mut e) = e.try_borrow_mut() {
++            e.push(raw);
++        }
++    });
++}
++
++pub fn set_cursor(c: HCURSOR) {
++    CURSOR.with(|cell| cell.set(c));
++    // SAFETY: a cursor handle from LoadCursorW (or null: none).
++    unsafe { SetCursor(c) };
++}
++
++pub fn wide(s: &str) -> Vec<u16> {
++    s.encode_utf16().chain(std::iter::once(0)).collect()
++}
++
++pub fn last_error() -> u32 {
++    // SAFETY: no arguments.
++    unsafe { GetLastError() }
++}
++
++pub fn hinstance() -> HINSTANCE {
++    // SAFETY: plain query of this module.
++    unsafe { GetModuleHandleW(null()) }
++}
++
++/// Per-Monitor V2 DPI awareness, before any window exists. It fails when the
++/// process already chose (a manifest): that is fine as long as it is V2.
++pub fn dpi_aware() -> bool {
++    // SAFETY: process-wide setting.
++    unsafe { SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2) != 0 }
++}
++
++/// Register the four window classes (once per process).
++pub fn register_classes() -> Result<(), String> {
++    static DONE: std::sync::OnceLock<Result<(), String>> = std::sync::OnceLock::new();
++    DONE.get_or_init(|| {
++        let hinst = hinstance();
++        // SAFETY: a system cursor.
++        let arrow = unsafe { LoadCursorW(null_mut(), IDC_ARROW) };
++        for (role, proc_) in [
++            (Role::Overlay, overlay_proc as WndProc),
++            (Role::Input, input_proc as WndProc),
++            (Role::Sheet, sheet_proc as WndProc),
++            (Role::Message, message_proc as WndProc),
++        ] {
++            let name = wide(role.class());
++            let wc = WNDCLASSEXW {
++                cbSize: std::mem::size_of::<WNDCLASSEXW>() as u32,
++                style: 0,
++                lpfnWndProc: Some(proc_),
++                cbClsExtra: 0,
++                cbWndExtra: 0,
++                hInstance: hinst,
++                hIcon: null_mut(),
++                hCursor: arrow,
++                hbrBackground: null_mut(),
++                lpszMenuName: null(),
++                lpszClassName: name.as_ptr(),
++                hIconSm: null_mut(),
++            };
++            // SAFETY: the class name lives through the call; Windows copies it.
++            if unsafe { RegisterClassExW(&wc) } == 0 {
++                return Err(format!(
++                    "RegisterClassExW({}) failed: {}",
++                    role.class(),
++                    last_error()
++                ));
++            }
++        }
++        Ok(())
++    })
++    .clone()
++}
++
++/// Create a window of `role`. `rect` is in screen pixels.
++pub fn create(
++    role: Role,
++    ex: u32,
++    style: u32,
++    title: &str,
++    rect: (i32, i32, i32, i32),
++    owner: HWND,
++) -> Result<HWND, String> {
++    let class = wide(role.class());
++    let title = wide(title);
++    // SAFETY: registered class; the strings live through the call.
++    let hwnd = unsafe {
++        CreateWindowExW(
++            ex,
++            class.as_ptr(),
++            title.as_ptr(),
++            style,
++            rect.0,
++            rect.1,
++            rect.2,
++            rect.3,
++            owner,
++            null_mut(),
++            hinstance(),
++            null(),
++        )
++    };
++    if hwnd.is_null() {
++        return Err(format!(
++            "CreateWindowExW({}) failed: {}",
++            role.class(),
++            last_error()
++        ));
++    }
++    if role == Role::Message {
++        WAKE_HWND.store(hwnd as isize, Ordering::Release);
++    }
++    Ok(hwnd)
++}
++
++pub fn window_rect(hwnd: HWND) -> RECT {
++    let mut r = RECT {
++        left: 0,
++        top: 0,
++        right: 0,
++        bottom: 0,
++    };
++    // SAFETY: valid out-pointer; a stale HWND leaves it zero.
++    unsafe { GetWindowRect(hwnd, &mut r) };
++    r
++}
++
++/// Above every non-topmost window (`top`), or at the bottom.
++pub fn restack(hwnd: HWND, top: bool) -> bool {
++    let after = if top { HWND_TOPMOST } else { HWND_BOTTOM };
++    // SAFETY: our own window.
++    unsafe {
++        SetWindowPos(
++            hwnd,
++            after,
++            0,
++            0,
++            0,
++            0,
++            SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE,
++        ) != 0
++    }
++}
++
++/// The first window above `hwnd` that really covers it ([`cover::covers`]:
++/// visible, not ours, not cloaked, not fully transparent, overlapping): the
++/// z-order query that confirms a re-raise (S6: the foreground event alone
++/// lost the race).
++pub fn covered_by(hwnd: HWND, ours: &dyn Fn(HWND) -> bool) -> Option<HWND> {
++    let r = window_rect(hwnd);
++    let me = (r.left, r.top, r.right, r.bottom);
++    // SAFETY: a z-order walk; each handle comes from the previous call.
++    let mut w = unsafe { GetWindow(hwnd, GW_HWNDPREV) };
++    let mut steps = 0;
++    while !w.is_null() && steps < 4096 {
++        steps += 1;
++        // SAFETY: as above.
++        let visible = unsafe { IsWindowVisible(w) } != 0;
++        if visible && !ours(w) {
++            let r = window_rect(w);
++            let above = cover::Above {
++                ours: false,
++                visible,
++                cloaked: cloaked(w),
++                rect: (r.left, r.top, r.right, r.bottom),
++                layered_alpha: layered_alpha(w),
++            };
++            if cover::covers(me, &above) {
++                return Some(w);
++            }
++        }
++        // SAFETY: as above.
++        w = unsafe { GetWindow(w, GW_HWNDPREV) };
++    }
++    None
++}
++
++/// DWM does not draw the window (`DWMWA_CLOAKED`): on another virtual
++/// desktop, a suspended app, or a shell helper.
++fn cloaked(hwnd: HWND) -> bool {
++    let mut v = 0u32;
++    // SAFETY: a 4-byte out-pointer for a 4-byte attribute.
++    let hr = unsafe {
++        DwmGetWindowAttribute(
++            hwnd,
++            DWMWA_CLOAKED as u32,
++            (&mut v as *mut u32).cast(),
++            std::mem::size_of::<u32>() as u32,
++        )
++    };
++    hr == 0 && v != 0
++}
++
++/// The constant alpha of a layered window that set one with `LWA_ALPHA`.
++fn layered_alpha(hwnd: HWND) -> Option<u8> {
++    // SAFETY: plain query.
++    let ex = unsafe { GetWindowLongW(hwnd, GWL_EXSTYLE) } as u32;
++    if ex & WS_EX_LAYERED == 0 {
++        return None;
++    }
++    let (mut key, mut alpha, mut flags) = (0u32, 0u8, 0u32);
++    // SAFETY: valid out-pointers; it fails for windows drawn with
++    // UpdateLayeredWindow, which have no constant alpha.
++    let ok = unsafe { GetLayeredWindowAttributes(hwnd, &mut key, &mut alpha, &mut flags) } != 0;
++    (ok && flags & LWA_ALPHA != 0).then_some(alpha)
++}
++
++/// A window's class name, for logs (never its title).
++pub fn class_name(hwnd: HWND) -> String {
++    let mut buf = [0u16; 256];
++    // SAFETY: the buffer and its length match.
++    let n = unsafe { GetClassNameW(hwnd, buf.as_mut_ptr(), buf.len() as i32) };
++    String::from_utf16_lossy(&buf[..n.max(0) as usize])
++}
++
++/// Keep a window out of screen captures: `WDA_EXCLUDEFROMCAPTURE`, or
++/// `WDA_MONITOR` (blacked out) where Windows is older than 10 2004. `None`
++/// when neither call succeeds (Wine 11 has a stub that fails).
++pub fn exclude_from_capture(hwnd: HWND) -> Option<u32> {
++    // Tests only: `IWR_WIN32_SHOW_IN_CAPTURE=1` leaves the window visible to
++    // screen captures (affinity `WDA_NONE`), so an evidence run can capture
++    // what DWM composes. Logged as affinity `Some(0)`.
++    if std::env::var_os("IWR_WIN32_SHOW_IN_CAPTURE").is_some_and(|v| v == "1") {
++        return Some(0);
++    }
++    for v in [WDA_EXCLUDEFROMCAPTURE, WDA_MONITOR] {
++        // SAFETY: our own window.
++        if unsafe { SetWindowDisplayAffinity(hwnd, v) } != 0 {
++            return Some(v);
++        }
++    }
++    None
++}
++
++pub fn foreground() -> HWND {
++    // SAFETY: plain query.
++    unsafe { GetForegroundWindow() }
++}
++
++pub fn alive(hwnd: HWND) -> bool {
++    // SAFETY: plain query; any value is allowed.
++    !hwnd.is_null() && unsafe { IsWindow(hwnd) } != 0
++}
++
++/// A window the foreground can be handed to: alive, visible, not cloaked by
++/// DWM and not minimised.
++pub fn can_take_foreground(hwnd: HWND) -> bool {
++    // SAFETY: plain queries on a live handle.
++    alive(hwnd)
++        && unsafe { IsWindowVisible(hwnd) } != 0
++        && unsafe { IsIconic(hwnd) } == 0
++        && !cloaked(hwnd)
++}
++
++pub fn dpi_of(hwnd: HWND) -> u32 {
++    // SAFETY: plain query.
++    unsafe { GetDpiForWindow(hwnd) }
++}
++
++/// One monitor, in physical pixels (Per-Monitor V2).
++#[derive(Clone)]
++pub struct Monitor {
++    pub handle: HMONITOR,
++    /// `\\.\DISPLAYn`: the output's name for the app.
++    pub device: String,
++    pub rect: RECT,
++    pub work: RECT,
++    pub primary: bool,
++    pub dpi: u32,
++}
++
++impl Monitor {
++    pub fn scale(&self) -> f64 {
++        if self.dpi == 0 {
++            1.0
++        } else {
++            f64::from(self.dpi) / 96.0
++        }
++    }
++}
++
++fn monitor_info(h: HMONITOR) -> Option<Monitor> {
++    // SAFETY: plain old data.
++    let mut mi: MONITORINFOEXW = unsafe { std::mem::zeroed() };
++    mi.monitorInfo.cbSize = std::mem::size_of::<MONITORINFOEXW>() as u32;
++    // SAFETY: MONITORINFOEXW starts with MONITORINFO and cbSize says which.
++    let ok = unsafe { GetMonitorInfoW(h, &mut mi as *mut MONITORINFOEXW as *mut MONITORINFO) };
++    if ok == 0 {
++        return None;
++    }
++    let (mut dx, mut dy) = (0u32, 0u32);
++    // SAFETY: valid out-pointers.
++    let hr = unsafe { GetDpiForMonitor(h, MDT_EFFECTIVE_DPI, &mut dx, &mut dy) };
++    let len = mi
++        .szDevice
++        .iter()
++        .position(|c| *c == 0)
++        .unwrap_or(mi.szDevice.len());
++    Some(Monitor {
++        handle: h,
++        device: String::from_utf16_lossy(&mi.szDevice[..len]),
++        rect: mi.monitorInfo.rcMonitor,
++        work: mi.monitorInfo.rcWork,
++        primary: mi.monitorInfo.dwFlags & 1 != 0,
++        dpi: if hr == 0 { dx } else { 96 },
++    })
++}
++
++unsafe extern "system" fn enum_monitor(h: HMONITOR, _: HDC, _: *mut RECT, data: LPARAM) -> i32 {
++    // SAFETY: `data` is the &mut Vec passed by `monitors()`.
++    let v = unsafe { &mut *(data as *mut Vec<HMONITOR>) };
++    v.push(h);
++    1
++}
++
++/// Monitors in `EnumDisplayMonitors` order.
++pub fn monitors() -> Vec<Monitor> {
++    let mut hs: Vec<HMONITOR> = Vec::new();
++    // SAFETY: the callback only pushes into `hs`, which outlives the call.
++    unsafe {
++        EnumDisplayMonitors(
++            null_mut(),
++            null(),
++            Some(enum_monitor),
++            &mut hs as *mut Vec<HMONITOR> as LPARAM,
++        )
++    };
++    hs.into_iter().filter_map(monitor_info).collect()
++}
++
++/// The monitor of the foreground window: the "active" output.
++pub fn active_monitor() -> HMONITOR {
++    // SAFETY: plain queries.
++    unsafe { MonitorFromWindow(GetForegroundWindow(), MONITOR_DEFAULTTOPRIMARY) }
++}
++
++unsafe extern "system" fn win_event(
++    _hook: HWINEVENTHOOK,
++    event: u32,
++    hwnd: HWND,
++    _obj: i32,
++    _child: i32,
++    _thread: u32,
++    _time: u32,
++) {
++    if event == EVENT_SYSTEM_FOREGROUND {
++        push(Raw {
++            hwnd,
++            msg: EVENT_SYSTEM_FOREGROUND,
++            wp: 0,
++            lp: 0,
++            screen: (0, 0),
++        });
++    }
++}
++
++/// Foreground changes of other processes, through this thread's message
++/// loop. They arrive as [`Raw`] with `msg == EVENT_SYSTEM_FOREGROUND`.
++pub struct ForegroundHook(HWINEVENTHOOK);
++
++impl ForegroundHook {
++    pub fn new() -> Self {
++        // SAFETY: an out-of-context hook: the callback runs in this thread
++        // while it pumps messages.
++        let h = unsafe {
++            SetWinEventHook(
++                EVENT_SYSTEM_FOREGROUND,
++                EVENT_SYSTEM_FOREGROUND,
++                null_mut(),
++                Some(win_event),
++                0,
++                0,
++                WINEVENT_OUTOFCONTEXT | WINEVENT_SKIPOWNPROCESS,
++            )
++        };
++        Self(h)
++    }
++
++    pub fn installed(&self) -> bool {
++        !self.0.is_null()
++    }
++}
++
++impl Drop for ForegroundHook {
++    fn drop(&mut self) {
++        if !self.0.is_null() {
++            // SAFETY: our own hook.
++            unsafe { UnhookWinEvent(self.0) };
++        }
++    }
++}
++
++type WndProc = unsafe extern "system" fn(HWND, u32, WPARAM, LPARAM) -> LRESULT;
++
++fn lo(l: LPARAM) -> i32 {
++    (l & 0xffff) as i16 as i32
++}
++
++fn hi(l: LPARAM) -> i32 {
++    ((l >> 16) & 0xffff) as i16 as i32
++}
++
++fn is_mouse(msg: u32) -> bool {
++    matches!(
++        msg,
++        WM_MOUSEMOVE
++            | WM_LBUTTONDOWN
++            | WM_LBUTTONUP
++            | WM_RBUTTONDOWN
++            | WM_RBUTTONUP
++            | WM_MBUTTONDOWN
++            | WM_MBUTTONUP
++    )
++}
++
++/// What every window of ours does with a message; `None` = `DefWindowProc`.
++fn common(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM, role: Role) -> Option<LRESULT> {
++    match msg {
++        // Never activate an overlay or input window on a click: with
++        // DefWindowProc answering, one click activated it (S6).
++        WM_MOUSEACTIVATE if role != Role::Sheet => Some(MA_NOACTIVATE as LRESULT),
++        WM_SETCURSOR if (lp & 0xffff) as u32 == HTCLIENT => {
++            let c = CURSOR.with(Cell::get);
++            if c.is_null() {
++                return None;
++            }
++            // SAFETY: a cursor handle from LoadCursorW.
++            unsafe { SetCursor(c) };
++            Some(1)
++        }
++        m if is_mouse(m) => {
++            let r = window_rect(hwnd);
++            push(Raw {
++                hwnd,
++                msg,
++                wp,
++                lp,
++                screen: (r.left + lo(lp), r.top + hi(lp)),
++            });
++            Some(0)
++        }
++        // Wheel positions are already in screen coordinates.
++        WM_MOUSEWHEEL | WM_MOUSEHWHEEL => {
++            push(Raw {
++                hwnd,
++                msg,
++                wp,
++                lp,
++                screen: (lo(lp), hi(lp)),
++            });
++            Some(0)
++        }
++        WM_MOUSELEAVE | WM_KEYDOWN | WM_KEYUP | WM_SYSKEYDOWN | WM_SYSKEYUP | WM_CHAR
++        | WM_ACTIVATE | WM_SETFOCUS | WM_KILLFOCUS => {
++            push(Raw {
++                hwnd,
++                msg,
++                wp,
++                lp,
++                screen: (0, 0),
++            });
++            // Queued for the backend, then passed to DefWindowProc for every
++            // role: it keeps the default handling of focus, activation and
++            // system keys (Alt+F4 reaches WM_CLOSE below, which the app owns).
++            // Only a keyboard surface ever gets keys: overlay and input
++            // windows are never activated.
++            None
++        }
++        // The backend lays the window out again at the new DPI, in logical
++        // units, and ignores the suggested rectangle (S7).
++        WM_DPICHANGED => {
++            push(Raw {
++                hwnd,
++                msg,
++                wp,
++                lp: 0,
++                screen: (0, 0),
++            });
++            Some(0)
++        }
++        // Closing is the app's: it removes the surface.
++        WM_CLOSE => Some(0),
++        _ => None,
++    }
++}
++
++unsafe extern "system" fn overlay_proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
++    match common(hwnd, msg, wp, lp, Role::Overlay) {
++        Some(r) => r,
++        // SAFETY: forwarding the original arguments.
++        None => unsafe { DefWindowProcW(hwnd, msg, wp, lp) },
++    }
++}
++
++unsafe extern "system" fn input_proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
++    match common(hwnd, msg, wp, lp, Role::Input) {
++        Some(r) => r,
++        // SAFETY: forwarding the original arguments.
++        None => unsafe { DefWindowProcW(hwnd, msg, wp, lp) },
++    }
++}
++
++unsafe extern "system" fn sheet_proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
++    match common(hwnd, msg, wp, lp, Role::Sheet) {
++        Some(r) => r,
++        // SAFETY: forwarding the original arguments.
++        None => unsafe { DefWindowProcW(hwnd, msg, wp, lp) },
++    }
++}
++
++unsafe extern "system" fn message_proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
++    match msg {
++        WM_WAKE => return 0,
++        WM_DISPLAYCHANGE => push(Raw {
++            hwnd,
++            msg,
++            wp,
++            lp,
++            screen: (0, 0),
++        }),
++        _ => {}
++    }
++    // SAFETY: forwarding the original arguments.
++    unsafe { DefWindowProcW(hwnd, msg, wp, lp) }
++}
+diff --git a/third_party/layershellev/Cargo.toml b/third_party/layershellev/Cargo.toml
+index ea713818..9862f730 100644
+--- a/third_party/layershellev/Cargo.toml
++++ b/third_party/layershellev/Cargo.toml
+@@ -3,6 +3,7 @@
+ # patches/exwlshelleventloop/0001-return-error-without-layer-shell.patch
+ # applied. Workspace-inherited fields are expanded to the fork's values.
+ # Remove this copy once the patch lands in the fork; see ./README.iwannaread.md.
++# iwannaread patch 0006 gates the Wayland dependencies to Linux.
+ [package]
+ name = "layershellev"
+ authors = [
+@@ -25,8 +26,16 @@ screencopy = ["foreign-toplevel"]
+ workspaces = ["dep:cosmic-protocols"]
+ 
+ [dependencies]
+-tempfile = "3.24.0"
+ thiserror = "2.0.12"
++rwh_06 = { package = "raw-window-handle", version = "0.6", features = ["std"] }
++bitflags = "2.9.0"
++calloop = "0.14.1"
++log = "0.4.22"
++
++# iwannaread patch 0006 (portable types off Linux): the Wayland side builds only
++# on Linux; see README.iwannaread.md.
++[target.'cfg(target_os = "linux")'.dependencies]
++tempfile = "3.24.0"
+ wayland-client = { version = "0.31.7" }
+ wayland-protocols = { version = "0.32.5", default-features = false, features = [
+   "unstable",
+@@ -40,11 +49,7 @@ wayland-protocols-wlr = { version = "0.3.5", default-features = false, features
+ wayland-protocols-misc = { version = "0.3.5", features = ["client"] }
+ wayland-backend = { version = "0.3.7", features = ["client_system"] }
+ wayland-scanner = "0.31.5"
+-rwh_06 = { package = "raw-window-handle", version = "0.6", features = ["std"] }
+-bitflags = "2.9.0"
+-calloop = "0.14.1"
+ calloop-wayland-source = "0.4.0"
+-log = "0.4.22"
+ waycrate_xkbkeycode = { git = "https://github.com/playtron-os/exwlshelleventloop.git" }
+ cosmic-protocols = { git = "https://github.com/playtron-os/cosmic-protocols", default-features = false, features = [
+   "client",
+diff --git a/third_party/layershellev/src/lib.rs b/third_party/layershellev/src/lib.rs
+index 1250ac91..6b08d055 100644
+--- a/third_party/layershellev/src/lib.rs
++++ b/third_party/layershellev/src/lib.rs
+@@ -107,6 +107,22 @@
+ //! }
+ //! ```
+ //!
++// iwannaread patch 0006: everything below speaks Wayland, so it builds only on
++// Linux. Other platforms get the platform-neutral types an iced_layershell
++// backend needs (settings, anchors, layers, output layout), from `portable.rs`.
++pub mod id;
++#[cfg(not(target_os = "linux"))]
++mod portable;
++#[cfg(not(target_os = "linux"))]
++pub use portable::*;
++
++/// Puts `#[cfg(target_os = "linux")]` on each item (iwannaread patch 0006).
++macro_rules! linux_only {
++    ($($item:item)*) => { $( #[cfg(target_os = "linux")] $item )* };
++}
++
++linux_only! {
++
+ use calloop::channel::Channel;
+ pub use events::LayerTransition;
+ pub use events::NewInputPanelSettings;
+@@ -149,7 +165,6 @@ pub mod workspace_transition;
+ 
+ use events::DispatchMessageInner;
+ 
+-pub mod id;
+ 
+ pub use events::{
+     AxisScroll, DispatchMessage, Ime, LayerShellEvent, OutputLayoutItem, ReturnData,
+@@ -8872,3 +8887,5 @@ mod tests {
+         assert!(!may_finish(2, DndAction::Copy));
+     }
+ }
++
++} // linux_only! (iwannaread patch 0006)
+diff --git a/third_party/layershellev/src/portable.rs b/third_party/layershellev/src/portable.rs
+new file mode 100644
+index 00000000..84248d8a
+--- /dev/null
++++ b/third_party/layershellev/src/portable.rs
+@@ -0,0 +1,323 @@
++//! iwannaread patch 0006: layershellev off Linux.
++//!
++//! Wayland does not exist there, so the event loop and every protocol binding
++//! are left out (`lib.rs` builds them only on Linux). What stays is what an
++//! iced_layershell backend on another platform reads: the settings of a new
++//! surface, its anchors, layer and keyboard interactivity, the output layout,
++//! the start mode, and calloop. The types below are copies of the Linux ones
++//! (`events.rs`, `lib.rs` and the wlr-layer-shell protocol's enums) with the
++//! Wayland-only variants left out (`OutputOption::Output`,
++//! `StartMode::TargetOutput`); keep them in step with those.
++//!
++//! `reexport::wayland_client` holds stand-ins for the three Wayland types
++//! iced_layershell's public API names (`WlRegion` in region callbacks,
++//! `Connection` and `KeymapFormat` in its settings). They cannot be
++//! constructed: off Linux no callback ever receives a region, and no setting
++//! can name a connection.
++
++pub use calloop;
++
++use self::reexport::{Anchor, KeyboardInteractivity, Layer};
++
++pub mod reexport {
++    /// The wlr-layer-shell protocol's enums, as wayland-scanner generates
++    /// them (`zwlr_layer_surface_v1::Anchor`, `KeyboardInteractivity`,
++    /// `zwlr_layer_shell_v1::Layer`).
++    pub use super::protocol::{Anchor, KeyboardInteractivity, Layer};
++
++    pub mod wayland_client {
++        pub use super::super::stand_in::{Connection, WlRegion};
++        pub mod wl_keyboard {
++            pub use super::super::super::stand_in::KeymapFormat;
++        }
++    }
++}
++
++mod protocol {
++    bitflags::bitflags! {
++        /// The edges a layer surface is anchored to.
++        #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
++        pub struct Anchor: u32 {
++            const Top = 1;
++            const Bottom = 2;
++            const Left = 4;
++            const Right = 8;
++        }
++    }
++
++    /// The layer a surface is stacked in.
++    #[repr(u32)]
++    #[derive(Copy, Clone, Debug, PartialEq, Eq, Hash)]
++    #[non_exhaustive]
++    pub enum Layer {
++        Background = 0,
++        Bottom = 1,
++        Top = 2,
++        Overlay = 3,
++    }
++
++    /// Whether, and how, a surface takes the keyboard.
++    #[repr(u32)]
++    #[derive(Copy, Clone, Debug, PartialEq, Eq, Hash)]
++    #[non_exhaustive]
++    pub enum KeyboardInteractivity {
++        None = 0,
++        Exclusive = 1,
++        OnDemand = 2,
++    }
++}
++
++mod stand_in {
++    use std::convert::Infallible;
++
++    /// Stands in for `wayland_client::Connection`; never exists off Linux.
++    #[derive(Debug, Clone, PartialEq, Eq)]
++    pub struct Connection(Infallible);
++
++    /// Stands in for `wl_region::WlRegion`; never exists off Linux, so a
++    /// region callback is never called there (backends read the rectangles
++    /// of `ActionCallback::from_rects` instead).
++    #[derive(Debug, Clone, PartialEq, Eq)]
++    pub struct WlRegion(Infallible);
++
++    impl WlRegion {
++        /// `wl_region.add`.
++        pub fn add(&self, _x: i32, _y: i32, _width: i32, _height: i32) {
++            match self.0 {}
++        }
++
++        /// `wl_region.subtract`.
++        pub fn subtract(&self, _x: i32, _y: i32, _width: i32, _height: i32) {
++            match self.0 {}
++        }
++    }
++
++    /// Stands in for `wl_keyboard::KeymapFormat`.
++    #[repr(u32)]
++    #[derive(Copy, Clone, Debug, PartialEq, Eq, Hash)]
++    pub enum KeymapFormat {
++        NoKeymap = 0,
++        XkbV1 = 1,
++    }
++}
++
++/// Which output a new surface goes on.
++#[derive(Debug, Clone, PartialEq, Eq, Default)]
++pub enum OutputOption {
++    LastOutput,
++
++    OutputName(String),
++
++    #[default]
++    None,
++}
++
++/// Show/hide transition animation a layer surface requests from the compositor
++/// via the `zcosmic_layer_surface_visibility` protocol (`set_transition`).
++///
++/// When left unset, the compositor picks the default based on the surface's
++/// anchor: a surface anchored to a single lateral edge (left or right) slides
++/// in/out from that edge, while everything else fades in/out with a subtle
++/// upward slide.  Setting this overrides that default — request
++/// [`LayerTransition::Fade`] to keep the fade+rise on an edge-anchored surface,
++/// or [`LayerTransition::Slide`] to force the full edge slide (e.g. the dock,
++/// the only surface that should).
++///
++/// Requires compositor support for `zcosmic_layer_surface_visibility` version 2;
++/// on older compositors the request is silently ignored.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub enum LayerTransition {
++    /// Slide the whole surface in/out from its anchored screen edge.
++    Slide,
++    /// Fade in/out with a subtle upward slide (the default for non-edge-anchored
++    /// surfaces) — the agentos-panel popover animation.
++    Fade,
++    /// The design's `fluidReveal` / `fluidDismiss`: rises further than [`Self::Fade`]
++    /// and overshoots on the way in, accelerates away on the way out.
++    ///
++    /// Ask for this when the surface has a BACKDROP BLUR that has to travel with
++    /// it. A client animating its own pixels cannot move the blur — that belongs
++    /// to the surface, and stays behind as a rectangle.
++    FluidReveal,
++    /// From here on, what the surface is: the compositor's theme picks its motion.
++    Popover,
++    Panel,
++    ControlPanel,
++    Launcher,
++    Spotlight,
++    Notification,
++    ContextMenu,
++    Modal,
++}
++
++/// layershell settings to create a new layershell surface
++#[derive(Debug, Clone, PartialEq)]
++pub struct NewLayerShellSettings {
++    /// the size of the layershell, optional.
++    pub size: Option<(u32, u32)>,
++    pub layer: Layer,
++    pub anchor: Anchor,
++    pub exclusive_zone: Option<i32>,
++    pub margin: Option<(i32, i32, i32, i32)>,
++    pub keyboard_interactivity: KeyboardInteractivity,
++    /// follow the last output of the activated surface, used to create some thing like mako, who
++    /// will show on the same window, only when the notifications is cleared, it will change the
++    /// wl_output.
++    pub output_option: OutputOption,
++    pub events_transparent: bool,
++    pub namespace: Option<String>,
++    /// Request blur effect for this surface (requires compositor support)
++    pub blur: bool,
++    /// Custom blur radius in pixels. When `blur` is true and this is `Some(r)`,
++    /// the compositor applies a blur with radius `r` instead of the default.
++    /// Requires compositor support for org_kde_kwin_blur version 2.
++    pub blur_radius: Option<f32>,
++    /// Backdrop saturation multiplier for the blur (CSS `saturate(x)` semantics).
++    /// When `blur` is true and this is `Some(s)`, the compositor saturates the
++    /// blurred backdrop by `s` (1.0 = unchanged).
++    /// Requires compositor support for org_kde_kwin_blur version 3.
++    pub blur_saturation: Option<f32>,
++    /// Frosted-glass white-tint strength for the blur. `Some(0.0)` disables the
++    /// compositor's white overlay (faithful `backdrop-filter`); `None` keeps the
++    /// compositor default. Requires org_kde_kwin_blur version 3.
++    pub blur_tint: Option<f32>,
++    /// Frosted-glass border strength (alpha) for the blur. `Some(0.0)` disables
++    /// the compositor's 1px white border; `None` keeps the compositor default.
++    /// Requires org_kde_kwin_blur version 3.
++    pub blur_border: Option<f32>,
++    /// Request shadow effect for this surface (requires compositor support for layer_shadow_manager_v1)
++    pub shadow: bool,
++    /// Corner radius in pixels [top_left, top_right, bottom_right, bottom_left]
++    /// (requires compositor support for layer_corner_radius_manager_v1)
++    pub corner_radius: Option<[u32; 4]>,
++    /// Show/hide transition animation for this surface (via the
++    /// `layer_surface_visibility` protocol).  Takes precedence over the global
++    /// transition set on the [`WindowState`]; `None` falls back to that global
++    /// (and ultimately to the compositor's anchor-based heuristic).  Requires
++    /// `zcosmic_layer_surface_visibility` version 2.
++    pub transition: Option<LayerTransition>,
++    /// Auto-size the surface to fit content after first layout.
++    /// When true, the initial size is used as a maximum, and the surface will be resized
++    /// to match the actual content size after the first render.
++    pub auto_size: bool,
++    /// Start the surface hidden (using layer_surface_visibility protocol).
++    /// The compositor will not render or give focus to the surface until
++    /// `ShowWindow` is sent.  Useful for daemon-mode GPU warm-up where the
++    /// first frame should never be visible.
++    pub start_hidden: bool,
++    /// Whether that initial hide should skip the hide ANIMATION.
++    ///
++    /// Only meaningful alongside `start_hidden`, and only honoured by a
++    /// compositor implementing `layer_surface_visibility` v4.
++    ///
++    /// A surface mapped hidden has nothing on screen to animate away, but the
++    /// compositor sees the same request either way and plays the transition —
++    /// so the surface appears for the length of it purely in order to disappear.
++    /// Set this for a surface that maps hidden and STAYS hidden.
++    ///
++    /// Leave it false for one that maps hidden and is shown a moment later: the
++    /// hide animation still in flight is what the show animates out of, and
++    /// skipping it loses that. A hover preview created per hover wants the
++    /// default; a chat input waiting to be summoned wants this.
++    pub start_hidden_without_animating: bool,
++}
++
++/// be used to create a new popup
++
++#[derive(Debug, PartialEq, Eq, Clone, Default)]
++pub struct NewXdgWindowSettings {
++    /// Start maximized
++    pub maximized: bool,
++    /// the size of the popup
++    pub title: Option<String>,
++    pub size: Option<(u32, u32)>,
++    /// xdg-shell app_id — used by compositors for the SSD titlebar icon, taskbar
++    /// grouping, and `.desktop` matching. `None` leaves it unset.
++    pub app_id: Option<String>,
++}
++
++/// input panel settings to create a new input panel surface
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub struct NewInputPanelSettings {
++    pub size: (u32, u32),
++    /// set the surface type as a keyboard
++    pub keyboard: bool,
++    /// follow the last output of the activated surface, used to create some thing like mako, who
++    /// will show on the same window, only when the notifications is cleared, it will change the
++    /// wl_output.
++    pub use_last_output: bool,
++}
++
++impl Default for NewLayerShellSettings {
++    fn default() -> Self {
++        NewLayerShellSettings {
++            anchor: Anchor::Bottom | Anchor::Left | Anchor::Right,
++            layer: Layer::Top,
++            exclusive_zone: None,
++            size: None,
++            margin: Some((0, 0, 0, 0)),
++            keyboard_interactivity: KeyboardInteractivity::OnDemand,
++            output_option: OutputOption::None,
++            events_transparent: false,
++            namespace: None,
++            blur: false,
++            blur_radius: None,
++            blur_saturation: None,
++            blur_tint: None,
++            blur_border: None,
++            shadow: false,
++            corner_radius: None,
++            transition: None,
++            auto_size: false,
++            start_hidden: false,
++            start_hidden_without_animating: false,
++        }
++    }
++}
++
++// Manual Eq impl: f32 doesn't derive Eq, but blur_radius is a hint value
++// and doesn't affect identity semantics.
++impl Eq for NewLayerShellSettings {}
++
++/// The logical geometry of one output, in the compositor's global logical
++/// coordinate space (xdg_output). Used by consumers that need the full monitor
++/// layout — e.g. to drag a layer surface across monitors.
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub struct OutputLayoutItem {
++    pub name: String,
++    pub x: i32,
++    pub y: i32,
++    pub width: i32,
++    pub height: i32,
++}
++
++/// Describes a scroll along one axis
++
++/// Define the way layershell program is start
++#[derive(Debug, Clone, Default, PartialEq, Eq)]
++pub enum StartMode {
++    /// default is use the activated display, in layershell, the param is `None`
++    #[default]
++    Active,
++    /// be started as background program, be used with some programs like xdg-desktop-portal
++    Background,
++    /// listen on the create event of display, always shown on all screens
++    AllScreens,
++    /// only shown on target screen
++    TargetScreen(String),
++}
++
++impl StartMode {
++    pub fn is_active(&self) -> bool {
++        matches!(self, Self::Active)
++    }
++    pub fn is_background(&self) -> bool {
++        matches!(self, Self::Background)
++    }
++    pub fn is_allscreens(&self) -> bool {
++        matches!(self, Self::AllScreens)
++    }
++    pub fn is_with_target(&self) -> bool {
++        matches!(self, Self::TargetScreen(_))
++    }
++}

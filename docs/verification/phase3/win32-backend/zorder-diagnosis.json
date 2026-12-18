@@ -1,0 +1,116 @@
+{
+  "note": "Read-only window query on the test PC desktop (2026-12-18), the overlay not running: every visible topmost top-level window, top first. Classes of other programs are written as app; no titles.",
+  "target": {
+    "hwnd": "0x5607b2",
+    "exists": true,
+    "visible": true,
+    "class": "ThumbnailDeviceHelperWnd"
+  },
+  "topmost_visible": [
+    {
+      "z": 3,
+      "hwnd": "0x59700e2",
+      "class": "ThumbnailDeviceHelperWnd",
+      "process": "explorer",
+      "rect": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ex_style": "0x8280088",
+      "style": "0x94000000",
+      "cloaked": 1,
+      "layered_attrs": null,
+      "owner": "0x0"
+    },
+    {
+      "z": 7,
+      "hwnd": "0x48006e",
+      "class": "ThumbnailDeviceHelperWnd",
+      "process": "explorer",
+      "rect": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ex_style": "0x8280088",
+      "style": "0x94000000",
+      "cloaked": 1,
+      "layered_attrs": null,
+      "owner": "0x0"
+    },
+    {
+      "z": 8,
+      "hwnd": "0x5607b2",
+      "class": "ThumbnailDeviceHelperWnd",
+      "process": "explorer",
+      "rect": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ex_style": "0x8280088",
+      "style": "0x94000000",
+      "cloaked": 1,
+      "layered_attrs": null,
+      "owner": "0x0"
+    },
+    {
+      "z": 9,
+      "hwnd": "-",
+      "class": "app",
+      "process": "-",
+      "rect": [
+        2070,
+        27,
+        124,
+        37
+      ],
+      "ex_style": "0x80088",
+      "style": "0x96000000",
+      "cloaked": 0,
+      "layered_attrs": {
+        "alpha": 255,
+        "flags": 2
+      },
+      "owner": "0x0"
+    },
+    {
+      "z": 10,
+      "hwnd": "0x10200",
+      "class": "Shell_TrayWnd",
+      "process": "explorer",
+      "rect": [
+        0,
+        1186,
+        2194,
+        48
+      ],
+      "ex_style": "0x88",
+      "style": "0x96000000",
+      "cloaked": 0,
+      "layered_attrs": null,
+      "owner": "0x0"
+    },
+    {
+      "z": 11,
+      "hwnd": "0x10218",
+      "class": "Shell_SecondaryTrayWnd",
+      "process": "explorer",
+      "rect": [
+        3840,
+        1392,
+        2560,
+        48
+      ],
+      "ex_style": "0x88",
+      "style": "0x96000000",
+      "cloaked": 0,
+      "layered_attrs": null,
+      "owner": "0x0"
+    }
+  ]
+}

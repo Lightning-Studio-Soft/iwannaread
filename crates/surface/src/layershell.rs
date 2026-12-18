@@ -152,10 +152,7 @@ pub fn host(
     match backend {
         Backend::WaylandLayerShell => Ok(iced_layershell::Backend::LayerShell),
         Backend::X11 => Ok(iced_layershell::Backend::X11(x11)),
-        Backend::Win32 => Err(SurfaceError::NotAvailable {
-            backend,
-            phase: "Phase 3",
-        }),
+        Backend::Win32 => Ok(iced_layershell::Backend::Win32),
         Backend::AppKit => Err(SurfaceError::NotAvailable {
             backend,
             phase: "Phase 4",
@@ -225,12 +222,15 @@ mod tests {
     #[test]
     fn a_refused_spec_never_becomes_a_request() {
         let spec = OverlaySurfaceSpec::translator_overlay(OutputSelector::Active);
-        let err = new_surface(&crate::Win32, &spec, &outs()).unwrap_err();
+        let err = new_surface(&crate::AppKit, &spec, &outs()).unwrap_err();
         assert!(matches!(err, SurfaceError::NotAvailable { .. }));
         let mut bad = spec;
         bad.namespace.clear();
         assert!(new_surface(&LayerShell, &bad, &outs()).is_err());
-        assert!(host(Backend::Win32, Default::default()).is_err());
+        assert!(matches!(
+            host(Backend::Win32, Default::default()),
+            Ok(iced_layershell::Backend::Win32)
+        ));
         assert!(host(Backend::AppKit, Default::default()).is_err());
         assert!(matches!(
             host(Backend::X11, Default::default()),

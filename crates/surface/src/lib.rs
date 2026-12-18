@@ -14,18 +14,25 @@
 //! reports what it achieved. Every backend is hosted by iced_layershell's
 //! daemon; [`layershell`] builds its requests from specs. Rectangles follow
 //! the coordinate contract in [`output`]. Backends, in order: Wayland
-//! layer-shell and X11 (built), Win32 (Phase 3) and AppKit (Phase 4), which
-//! are stubs that refuse every spec.
+//! layer-shell and X11 (built), Win32 (built in Phase 3) and AppKit (Phase
+//! 4), a stub that refuses every spec.
 
 pub mod backend;
 pub mod detect;
-#[cfg(target_os = "linux")]
 pub mod layershell;
 pub mod output;
 pub mod placement;
 pub mod spec;
 #[cfg(target_os = "linux")]
 pub mod wayland;
+#[cfg(windows)]
+pub mod win32_version;
+// The Win32 backend's z-order rules live in the vendored iced_layershell,
+// whose own tests do not build outside its repository. They have no Win32
+// calls, so they are tested here, on every platform.
+#[cfg(test)]
+#[path = "../../../third_party/iced_layershell/src/win32/cover.rs"]
+mod win32_cover;
 
 pub use backend::{
     AppKit, Capabilities, CaptureExclusion, InputRegionSupport, LayerShell, ReservedAreas,
@@ -62,10 +69,11 @@ impl Backend {
         }
     }
 
-    /// Whether this build has the backend (layer-shell, and X11 since Phase
-    /// 2); agrees with [`SurfaceBackend::capabilities`]`.available`.
+    /// Whether this build has the backend (layer-shell, X11 since Phase 2,
+    /// Win32 since Phase 3); agrees with
+    /// [`SurfaceBackend::capabilities`]`.available`.
     pub const fn implemented(self) -> bool {
-        matches!(self, Self::WaylandLayerShell | Self::X11)
+        matches!(self, Self::WaylandLayerShell | Self::X11 | Self::Win32)
     }
 }
 

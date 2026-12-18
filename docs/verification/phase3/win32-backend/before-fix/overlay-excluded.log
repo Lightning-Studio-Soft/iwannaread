@@ -1,0 +1,27 @@
+2026-12-18T17:50:51.116729Z  WARN iwannaread::overlay: IWR_FONT_BOLD is not set or unreadable; falling back to system fonts
+2026-12-18T17:50:51.127324Z  WARN calloop::sources::ping::iocp: ping was not registered with the event loop
+2026-12-18T17:50:51.133446Z  WARN calloop::sources::ping::iocp: ping was not registered with the event loop
+2026-12-18T17:50:51.133504Z  WARN calloop::sources::ping::iocp: ping was not registered with the event loop
+2026-12-18T17:50:51.133799Z  INFO iwannaread::overlay: control socket listening path=\\.\pipe\iwannaread-USER
+2026-12-18T17:50:51.137301Z  WARN calloop::sources::ping::iocp: ping was not registered with the event loop
+2026-12-18T17:50:51.148820Z  WARN calloop::sources::ping::iocp: ping was not registered with the event loop
+2026-12-18T17:50:51.165361Z  WARN calloop::sources::ping::iocp: ping was not registered with the event loop
+2026-12-18T17:50:51.166870Z  WARN fontdb: Failed to load a font face 0 from 'C:\WINDOWS\Fonts\mstmc.ttf' cause malformed font.
+2026-12-18T17:50:51.181851Z  WARN calloop::sources::ping::iocp: ping was not registered with the event loop
+2026-12-18T17:50:51.198430Z  WARN calloop::sources::ping::iocp: ping was not registered with the event loop
+2026-12-18T17:50:51.199343Z  INFO iced_layershell::win32: win32 output device="\\\\.\\DISPLAY2" rect=(3840, 0, 6400, 1440) work=(3840, 0, 6400, 1392) dpi=96 primary=false logical=(3840.0, 0.0, 2560.0, 1440.0)
+2026-12-18T17:50:51.199400Z  INFO iced_layershell::win32: win32 output device="\\\\.\\DISPLAY1" rect=(0, 0, 3840, 2160) work=(0, 0, 3840, 2076) dpi=168 primary=true logical=(0.0, 0.0, 2194.285714285714, 1234.2857142857142)
+2026-12-18T17:50:51.199510Z  WARN calloop::sources::ping::iocp: ping was not registered with the event loop
+2026-12-18T17:50:51.199532Z  INFO iced_layershell::win32: win32 backend started dpi_aware=true foreground_hook=true outputs=2
+2026-12-18T17:50:53.529195Z  INFO iced_layershell::win32: win32 graphics gpu="Dx12 NVIDIA GeForce RTX 4080 SUPER (DiscreteGpu), Bgra8UnormSrgb, premultiplied alpha, DxgiFromVisual"
+2026-12-18T17:50:53.568929Z  INFO iced_layershell::win32: win32 window opened hwnd="0x340074a" namespace="iwannaread-overlay" role=Overlay x=0 y=0 width=3840 height=2160 output="\\\\.\\DISPLAY1" scale=1.75 topmost=true affinity=Some(17) gpu="Dx12 NVIDIA GeForce RTX 4080 SUPER (DiscreteGpu), Bgra8UnormSrgb, premultiplied alpha, DxgiFromVisual"
+2026-12-18T17:50:54.618971Z  INFO iced_layershell::win32: win32 z-order check: covered, raising hwnd="0x340074a" covered_by="0x5607b2"
+2026-12-18T17:50:55.631253Z  INFO iced_layershell::win32: win32 z-order check: covered, raising hwnd="0x340074a" covered_by="0x5607b2"
+2026-12-18T17:50:56.631354Z  INFO iced_layershell::win32: win32 z-order check: covered, raising hwnd="0x340074a" covered_by="0x5607b2"
+2026-12-18T17:50:57.635424Z  INFO iced_layershell::win32: win32 z-order check: covered, raising hwnd="0x340074a" covered_by="0x5607b2"
+2026-12-18T17:50:58.649917Z  INFO iced_layershell::win32: win32 z-order check: covered, raising hwnd="0x340074a" covered_by="0x5607b2"
+2026-12-18T17:50:59.661943Z  INFO iced_layershell::win32: win32 z-order check: covered, raising hwnd="0x340074a" covered_by="0x5607b2"
+2026-12-18T17:51:00.674781Z  INFO iced_layershell::win32: win32 z-order check: covered, raising hwnd="0x340074a" covered_by="0x5607b2"
+2026-12-18T17:51:01.689765Z  INFO iced_layershell::win32: win32 z-order check: covered, raising hwnd="0x340074a" covered_by="0x5607b2"
+2026-12-18T17:51:02.690252Z  INFO iced_layershell::win32: win32 z-order check: covered, raising hwnd="0x340074a" covered_by="0x5607b2"
+2026-12-18T17:51:02.832589Z  INFO iced_layershell::win32: win32 window closed hwnd="0x340074a"

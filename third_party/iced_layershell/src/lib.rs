@@ -1,16 +1,26 @@
 #![doc = include_str!("../README.md")]
+// iwannaread patch 0006: off Linux, the helpers only the Wayland and X11
+// backends call are unused.
+#![cfg_attr(not(target_os = "linux"), allow(dead_code))]
 pub mod actions;
 pub mod build_pattern;
 mod clipboard;
+#[cfg(target_os = "linux")]
 mod conversion;
 mod error;
 pub mod event;
+#[cfg(target_os = "linux")]
 mod multi_window;
 mod proxy;
+#[cfg(target_os = "linux")]
 pub mod session_hold;
 mod user_interface;
 // iwannaread patch 0004: the X11 backend.
+#[cfg(target_os = "linux")]
 mod x11;
+// iwannaread patch 0006: the Win32 backend; Wayland and X11 only on Linux.
+#[cfg(windows)]
+mod win32;
 
 pub mod settings;
 
@@ -34,11 +44,13 @@ pub mod reexport {
     pub use iced_runtime::Task;
 
     /// Wayland xdg_popup support
+    #[cfg(target_os = "linux")]
     pub mod popup {
         pub use iced_runtime::platform_specific::wayland::popup::*;
     }
 }
 
+#[cfg(target_os = "linux")]
 mod ime_preedit;
 
 pub use iced_layershell_macros::to_layer_message;

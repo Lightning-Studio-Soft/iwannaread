@@ -375,6 +375,7 @@ impl Step {
 /// shows it before it comes, and on a window-listing backend asks the user
 /// to click the game window after "Start".
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))] // X11 and Compositor are detected on Linux
 pub enum CaptureAsk {
     /// The desktop's screen-sharing dialog (xdg-desktop-portal), where the
     /// user picks the game's window.
@@ -1412,11 +1413,14 @@ impl SettingsForm {
         };
         // The way out, first: the overlay never has the keyboard, so Alt+F4
         // cannot close it (the real-card PC).
+        // Only where the app puts up a tray icon (shell.rs).
+        let quit_note = if cfg!(target_os = "linux") {
+            "Closes the app; the tray icon has Quit too."
+        } else {
+            "Closes the app."
+        };
         let quit = row![
-            text("Closes the app; the tray icon has Quit too.")
-                .size(12)
-                .color(c.muted)
-                .width(Length::Fill),
+            text(quit_note).size(12).color(c.muted).width(Length::Fill),
             button(text("Quit iwannaread").size(13))
                 .padding([6.0, 12.0])
                 .style(sheet::button_style(c, false))

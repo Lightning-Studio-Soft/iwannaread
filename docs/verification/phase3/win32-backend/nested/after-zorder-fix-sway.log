@@ -1,0 +1,70 @@
+loadavg before: 41.71 66.17 70.23 45/12959 3787688
+warning: Git tree '<branch worktree>' is dirty
+sway ready: WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/tmp/iwr-1000/iwr-rt156 
+game size: 1280.0x800.0
+panel: 295,369 689x110
+PASS backend_is_layer_shell
+PASS starts_in_reading_mode
+PASS panel_hugs_within_wrap_width
+PASS reading_input_region_is_only_the_grip
+luma: game=148 panel=18 beside-panel=82
+PASS game_visible_through_overlay
+PASS panel_backplate_drawn
+PASS reading_click_reaches_game
+PASS reading_click_not_seen_by_overlay
+PASS keys_reach_game_while_reading
+PASS overlay_gets_no_keys_while_reading
+PASS grip_click_enters_arrange
+PASS grip_click_not_seen_by_game
+PASS arrange_input_region_is_the_whole_surface
+PASS arrange_click_taken_by_overlay
+PASS arrange_click_not_seen_by_game
+panel after drag: 475.03598,489.59998 (was 295,369)
+PASS drag_moved_panel_x
+PASS drag_moved_panel_y
+PASS drag_not_seen_by_game
+PASS corner_handle_narrows_panel
+PASS keys_reach_game_while_arranging
+PASS overlay_gets_no_keys_while_arranging
+PASS outside_click_leaves_arrange
+PASS six_idle_seconds_leave_arrange
+PASS streamed_deltas_append
+PASS line_not_complete_before_done
+PASS done_marks_complete
+PASS no_deltas_after_done
+PASS short_line_panel_hugs_text
+PASS no_blur_region_without_protocol
+PASS frame_blur_under_the_bar
+PASS tint_over_blur_light_or_hiding
+PASS drawn_tint_at_least_the_tint
+PASS no_compositor_blur_under_frame_blur
+PASS grid_top_right_cell
+PASS bar_sits_just_above_dialogue_box
+PASS over_source_covers_dialogue_box
+PASS over_source_sets_cover_anchor
+PASS nudge_moves_panel
+PASS follow_anchor_tracks_the_game_window
+PASS cover_has_frame_blur
+PASS cover_tint
+PASS cover_drawn_tint_at_least
+japanese line stddev: game=62.4772 cover=4.18721
+PASS japanese_line_has_text_to_hide
+PASS cover_hides_original_text
+PASS reading_again_click_reaches_game
+PASS settings_window_opens
+settings sheet: 520x800+760+0
+PASS settings_sheet_is_full_height
+sheet probe at 1020,400: game=85 sheet=39
+PASS settings_sheet_drawn_over_game
+PASS game_stays_fullscreen_under_settings
+PASS theme_switches
+PASS ten_builtin_themes_offered
+sheet background probe at 768,400: default=17 sakura=248
+PASS sakura_sheet_is_light
+PASS default_sheet_is_dark
+PASS unknown_theme_refused
+PASS theme_saved
+PASS escape_closes_settings
+results: <branch worktree>/.cache/nested/fix2-sway/results.json (fail=0)
+exit 0
+loadavg after: 45.84 63.99 69.31 26/12871 3789933

@@ -1,4 +1,5 @@
 use iced_core::clipboard::{Content, Error, Kind};
+#[cfg(target_os = "linux")]
 use layershellev::WindowWrapper;
 
 pub struct LayerShellClipboard {
@@ -12,6 +13,7 @@ enum State {
 
 impl LayerShellClipboard {
     /// Creates a new [`Clipboard`] for the given window.
+    #[cfg(target_os = "linux")]
     pub fn connect(window: &WindowWrapper) -> Self {
         #[allow(unsafe_code)]
         let state = unsafe { window_clipboard::Clipboard::connect(window) }

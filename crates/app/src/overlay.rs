@@ -139,7 +139,7 @@ pub fn compositor_blur(detection: &Detection) -> Option<String> {
 /// compositor advertises it (blurring now or not), KDE's protocol is not in
 /// use, and `IWR_BLUR=frame` does not force our own blur.
 pub fn watch_blur(detection: &Detection) -> bool {
-    let ext = iwr_surface::wayland::EXT_BLUR;
+    let ext = iwr_surface::detect::EXT_BLUR;
     std::env::var("IWR_BLUR").as_deref() != Ok("frame")
         && (detection.blur.as_deref() == Some(ext) || detection.blur_unused.is_some())
 }
@@ -187,6 +187,7 @@ impl Options {
 
 /// What the pipeline sends the overlay in the same process: the same commands
 /// as the control socket, plus raw frames (no file round trip).
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))] // used by `run` (Linux-only for now)
 #[derive(Debug, Clone)]
 pub enum OverlayInput {
     Command(Command),
@@ -831,7 +832,7 @@ struct Overlay {
     /// reported drawn (`overlay_presented` debug event, L3 tests).
     presented: (u64, u64),
     /// The tray's Pause checkbox, kept in step with every pause.
-    tray: Option<iwr_bus::tray::TrayPause>,
+    tray: Option<crate::shell::TrayPause>,
 }
 
 fn color4(c: [f32; 4]) -> Color {
@@ -3011,7 +3012,7 @@ impl Overlay {
                 Task::none()
             }
             Message::CompositorBlur(blurs) => {
-                let now = blurs.then(|| iwr_surface::wayland::EXT_BLUR.to_owned());
+                let now = blurs.then(|| iwr_surface::detect::EXT_BLUR.to_owned());
                 if now == self.compositor_blur {
                     return Task::none();
                 }
@@ -5387,6 +5388,10 @@ fn heartbeat_stream() -> impl futures::Stream<Item = Message> {
 /// thread with its own Wayland connection (`iwr_surface::wayland::watch_ext_blur`).
 fn blur_watch_stream() -> impl futures::Stream<Item = Message> {
     let (tx, rx) = futures::channel::mpsc::unbounded::<Message>();
+    // No Wayland off Linux: `watch_blur` is false there, and the stream ends.
+    #[cfg(not(target_os = "linux"))]
+    drop(tx);
+    #[cfg(target_os = "linux")]
     if let Err(err) = iwr_surface::wayland::watch_ext_blur(move |blurs| {
         tracing::info!(blurs, "compositor blur capability");
         tx.unbounded_send(Message::CompositorBlur(blurs)).is_ok()
@@ -5505,6 +5510,7 @@ fn surface_backend() -> &'static dyn SurfaceBackend {
 
 /// Whether the backend keeps the translation overlay out of screen captures,
 /// which the pipeline's self-OCR guard reads ([`iwr_surface::overlay_in_capture`]).
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))] // used by `run` (Linux-only for now)
 pub fn overlay_hidden_from_capture() -> bool {
     let spec = OverlaySurfaceSpec::translator_overlay(OutputSelector::Active);
     !iwr_surface::overlay_in_capture(false, surface_backend().capture_exclusion(&spec))

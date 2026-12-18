@@ -1,0 +1,15 @@
+2026-12-18T19:08:06.351702Z  WARN iwannaread::overlay: IWR_FONT_BOLD is not set or unreadable; falling back to system fonts
+2026-12-18T19:08:06.357118Z  WARN calloop::sources::ping::iocp: ping was not registered with the event loop
+2026-12-18T19:08:06.357256Z  WARN calloop::sources::ping::iocp: ping was not registered with the event loop
+2026-12-18T19:08:06.357303Z  WARN calloop::sources::ping::iocp: ping was not registered with the event loop
+2026-12-18T19:08:06.357354Z  WARN calloop::sources::ping::iocp: ping was not registered with the event loop
+2026-12-18T19:08:06.357491Z  INFO iwannaread::overlay: control socket listening path=\\.\pipe\iwannaread-USER
+2026-12-18T19:08:06.369367Z  WARN fontdb: Failed to load a font face 0 from 'C:\WINDOWS\Fonts\mstmc.ttf' cause malformed font.
+2026-12-18T19:08:06.373468Z  WARN calloop::sources::ping::iocp: ping was not registered with the event loop
+2026-12-18T19:08:06.376336Z  INFO iced_layershell::win32: win32 output device="\\\\.\\DISPLAY2" rect=(3840, 0, 6400, 1440) work=(3840, 0, 6400, 1392) dpi=96 primary=false logical=(3840.0, 0.0, 2560.0, 1440.0)
+2026-12-18T19:08:06.376372Z  INFO iced_layershell::win32: win32 output device="\\\\.\\DISPLAY1" rect=(0, 0, 3840, 2160) work=(0, 0, 3840, 2076) dpi=168 primary=true logical=(0.0, 0.0, 2194.285714285714, 1234.2857142857142)
+2026-12-18T19:08:06.376410Z  INFO iced_layershell::win32: win32 backend started dpi_aware=true foreground_hook=true outputs=2
+2026-12-18T19:08:06.376460Z  WARN calloop::sources::ping::iocp: ping was not registered with the event loop
+2026-12-18T19:08:07.790310Z  INFO iced_layershell::win32: win32 graphics gpu="Dx12 NVIDIA GeForce RTX 4080 SUPER (DiscreteGpu), Bgra8UnormSrgb, premultiplied alpha, DxgiFromVisual"
+2026-12-18T19:08:07.803130Z  INFO iced_layershell::win32: win32 window opened hwnd="0xc7067a" namespace="iwannaread-overlay" role=Overlay x=0 y=0 width=3840 height=2160 output="\\\\.\\DISPLAY1" scale=1.75 topmost=true affinity=Some(17) gpu="Dx12 NVIDIA GeForce RTX 4080 SUPER (DiscreteGpu), Bgra8UnormSrgb, premultiplied alpha, DxgiFromVisual"
+2026-12-18T19:08:09.498863Z  INFO iced_layershell::win32: win32 window closed hwnd="0xc7067a"
