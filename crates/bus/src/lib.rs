@@ -4,9 +4,11 @@
 //!   not a debug feature: on COSMIC, wlroots compositors and niri there is no
 //!   GlobalShortcuts portal, so users bind these verbs in their compositor
 //!   config. Tests drive the overlay the same way.
-//! - [`hotkey`] and, on Linux, [`portal`] and [`x11`]: global hotkeys (portal
-//!   GlobalShortcuts, `XGrabKey` on an X11 session, falling back to CLI verbs).
-//! - [`tray`] (Linux): the StatusNotifierItem with Arrange, Settings, Pause, Quit.
+//! - [`hotkey`], and [`portal`] and [`x11`] on Linux, `winhotkey` on Windows: global hotkeys (portal
+//!   GlobalShortcuts, `XGrabKey` on an X11 session, `RegisterHotKey` on Windows,
+//!   falling back to CLI verbs).
+//! - [`tray`] (Linux, Windows): the StatusNotifierItem or the notification-area
+//!   icon, with Arrange, Settings, Pause, Quit.
 //! - [`hooked`]: exact text from Textractor and LunaTranslator over WebSocket.
 //! - [`debug_events`]: pipeline stage events for the L3 end-to-end tests,
 //!   stamped with [`clock::monotonic_ns`].
@@ -19,8 +21,10 @@ pub mod hotkey;
 #[cfg(target_os = "linux")]
 pub mod portal;
 pub mod press;
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", windows))]
 pub mod tray;
+#[cfg(windows)]
+pub mod winhotkey;
 #[cfg(target_os = "linux")]
 pub mod x11;
 
@@ -35,7 +39,9 @@ pub use hotkey::{
 };
 #[cfg(target_os = "linux")]
 pub use portal::{Activation, PortalHotkeys};
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", windows))]
 pub use tray::{TrayAction, TrayIcon, TrayOptions};
+#[cfg(windows)]
+pub use winhotkey::WindowsHotkeys;
 #[cfg(target_os = "linux")]
 pub use x11::X11Hotkeys;

@@ -1,26 +1,31 @@
 //! The tray item: one of the routes into Arrange (design report, "Every input
 //! device gets a route into Arrange").
 //!
-//! A StatusNotifierItem (KDE/freedesktop SNI) with a `com.canonical.dbusmenu`
-//! menu, through the `ksni` crate. Hosts: Plasma's system tray, waybar,
-//! the GNOME AppIndicator extension, COSMIC's applet, and others that run a
-//! `org.kde.StatusNotifierWatcher`.
+//! - Linux ([`linux`]): a StatusNotifierItem (KDE/freedesktop SNI) with a
+//!   `com.canonical.dbusmenu` menu, through the `ksni` crate. Hosts: Plasma's
+//!   system tray, waybar, the GNOME AppIndicator extension, COSMIC's applet,
+//!   and others that run a `org.kde.StatusNotifierWatcher`.
+//! - Windows (`windows`): a notification-area icon (`Shell_NotifyIcon`) and a
+//!   popup menu, on a thread of its own with a hidden window and a message
+//!   loop.
 //!
 //! Left click (`Activate`) and each menu item are delivered to a callback the
 //! app supplies, as [`TrayAction`]s; the app maps them onto its own messages
-//! (`Activate` and `Arrange` both mean "enter Arrange").
-//!
-//! The tray runs on its own thread with a single-threaded tokio runtime, and
-//! connects to the session bus named by `DBUS_SESSION_BUS_ADDRESS` (ksni has no
-//! other way to choose a bus).
+//! (`Activate` and `Arrange` both mean "enter Arrange"). Both platforms have
+//! the same API: [`TrayIcon::spawn`], [`TrayIcon::set_paused`],
+//! [`TrayIcon::pause_handle`], and dropping the icon removes the item.
 
-use std::sync::Arc;
-use std::sync::mpsc as std_mpsc;
-use std::thread::JoinHandle;
 use std::time::Duration;
 
-use ksni::TrayMethods;
-use ksni::menu::{CheckmarkItem, MenuItem, StandardItem};
+#[cfg(target_os = "linux")]
+mod linux;
+#[cfg(windows)]
+mod windows;
+
+#[cfg(target_os = "linux")]
+pub use linux::{TrayIcon, TrayPause, icon};
+#[cfg(windows)]
+pub use windows::{TrayIcon, TrayPause};
 
 /// What the user did with the tray item.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -66,90 +71,10 @@ pub enum TrayError {
     Timeout(Duration),
 }
 
-type Callback = Arc<dyn Fn(TrayAction) + Send + Sync>;
-
-struct IwrTray {
-    options: TrayOptions,
-    paused: bool,
-    on_action: Callback,
-}
-
-impl IwrTray {
-    fn fire(&self, action: TrayAction) {
-        (self.on_action)(action);
-    }
-}
-
-impl ksni::Tray for IwrTray {
-    fn id(&self) -> String {
-        self.options.id.clone()
-    }
-
-    fn title(&self) -> String {
-        self.options.title.clone()
-    }
-
-    fn category(&self) -> ksni::Category {
-        ksni::Category::ApplicationStatus
-    }
-
-    fn icon_pixmap(&self) -> Vec<ksni::Icon> {
-        [16, 22, 24, 32, 48, 64]
-            .into_iter()
-            .map(|s| icon(s, self.paused))
-            .collect()
-    }
-
-    fn tool_tip(&self) -> ksni::ToolTip {
-        ksni::ToolTip {
-            title: self.options.title.clone(),
-            description: if self.paused { "Paused" } else { "Translating" }.into(),
-            ..Default::default()
-        }
-    }
-
-    fn activate(&mut self, _x: i32, _y: i32) {
-        self.fire(TrayAction::Activate);
-    }
-
-    fn menu(&self) -> Vec<MenuItem<Self>> {
-        vec![
-            StandardItem {
-                label: "Arrange".into(),
-                activate: Box::new(|t: &mut Self| t.fire(TrayAction::Arrange)),
-                ..Default::default()
-            }
-            .into(),
-            StandardItem {
-                label: "Settings".into(),
-                activate: Box::new(|t: &mut Self| t.fire(TrayAction::Settings)),
-                ..Default::default()
-            }
-            .into(),
-            CheckmarkItem {
-                label: "Pause".into(),
-                checked: self.paused,
-                activate: Box::new(|t: &mut Self| {
-                    t.paused = !t.paused;
-                    t.fire(TrayAction::Pause { paused: t.paused });
-                }),
-                ..Default::default()
-            }
-            .into(),
-            MenuItem::Separator,
-            StandardItem {
-                label: "Quit".into(),
-                activate: Box::new(|t: &mut Self| t.fire(TrayAction::Quit)),
-                ..Default::default()
-            }
-            .into(),
-        ]
-    }
-}
-
-/// The icon at `size` px: a rounded blue tile with three white "text lines"
-/// (grey when paused). ARGB32, network byte order, as SNI wants.
-pub fn icon(size: i32, paused: bool) -> ksni::Icon {
+/// The icon's pixels at `size` px: a rounded blue tile with three white "text
+/// lines" (grey when paused), as ARGB32 bytes (`[a, r, g, b]` per pixel, rows
+/// top to bottom). The same drawing on every platform.
+pub(crate) fn icon_argb(size: i32, paused: bool) -> Vec<u8> {
     let n = size.max(1);
     let s = n as f32;
     let (r, g, b) = if paused {
@@ -180,137 +105,7 @@ pub fn icon(size: i32, paused: bool) -> ksni::Icon {
             data.extend_from_slice(&[(alpha * 255.0).round() as u8, pr, pg, pb]);
         }
     }
-    ksni::Icon {
-        width: n,
-        height: n,
-        data,
-    }
-}
-
-enum Ctl {
-    SetPaused(bool),
-    Shutdown,
-}
-
-/// A running tray item. Dropping it removes the item.
-pub struct TrayIcon {
-    ctl: tokio::sync::mpsc::UnboundedSender<Ctl>,
-    thread: Option<JoinHandle<()>>,
-}
-
-impl std::fmt::Debug for TrayIcon {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("TrayIcon").finish_non_exhaustive()
-    }
-}
-
-impl TrayIcon {
-    /// Register the item with the StatusNotifierWatcher on the session bus.
-    /// `on_action` runs on the tray thread; keep it short (send to a channel).
-    ///
-    /// Fails if there is no session bus or no watcher; a desktop without a
-    /// tray host simply has no tray route into Arrange.
-    pub fn spawn(
-        options: TrayOptions,
-        on_action: impl Fn(TrayAction) + Send + Sync + 'static,
-    ) -> Result<Self, TrayError> {
-        const START_TIMEOUT: Duration = Duration::from_secs(10);
-        let (ready_tx, ready_rx) = std_mpsc::channel::<Result<(), String>>();
-        let (ctl_tx, mut ctl_rx) = tokio::sync::mpsc::unbounded_channel();
-        let tray = IwrTray {
-            paused: options.paused,
-            options,
-            on_action: Arc::new(on_action),
-        };
-        let thread = std::thread::Builder::new()
-            .name("iwr-tray".into())
-            .spawn(move || {
-                let rt = match tokio::runtime::Builder::new_current_thread()
-                    .enable_all()
-                    .build()
-                {
-                    Ok(rt) => rt,
-                    Err(e) => {
-                        let _ = ready_tx.send(Err(e.to_string()));
-                        return;
-                    }
-                };
-                rt.block_on(async move {
-                    let handle = match tray.spawn().await {
-                        Ok(h) => h,
-                        Err(e) => {
-                            let _ = ready_tx.send(Err(e.to_string()));
-                            return;
-                        }
-                    };
-                    let _ = ready_tx.send(Ok(()));
-                    while let Some(msg) = ctl_rx.recv().await {
-                        match msg {
-                            Ctl::SetPaused(p) => {
-                                handle.update(|t| t.paused = p).await;
-                            }
-                            Ctl::Shutdown => break,
-                        }
-                    }
-                    handle.shutdown().await;
-                });
-            })
-            .map_err(|e| TrayError::Start(e.to_string()))?;
-        match ready_rx.recv_timeout(START_TIMEOUT) {
-            Ok(Ok(())) => Ok(Self {
-                ctl: ctl_tx,
-                thread: Some(thread),
-            }),
-            Ok(Err(e)) => {
-                let _ = thread.join();
-                Err(TrayError::Start(e))
-            }
-            Err(_) => Err(TrayError::Timeout(START_TIMEOUT)),
-        }
-    }
-
-    /// Reflect a pause that came from elsewhere (hotkey, CLI) in the checkbox.
-    pub fn set_paused(&self, paused: bool) {
-        let _ = self.ctl.send(Ctl::SetPaused(paused));
-    }
-
-    /// A handle for [`TrayIcon::set_paused`] that another thread can keep
-    /// (the overlay's). It does not keep the item alive: once the icon is
-    /// dropped, its calls do nothing.
-    pub fn pause_handle(&self) -> TrayPause {
-        TrayPause {
-            ctl: self.ctl.clone(),
-        }
-    }
-}
-
-/// Sets the tray's "Pause" checkbox and icon from elsewhere
-/// ([`TrayIcon::pause_handle`]).
-#[derive(Clone)]
-pub struct TrayPause {
-    ctl: tokio::sync::mpsc::UnboundedSender<Ctl>,
-}
-
-impl std::fmt::Debug for TrayPause {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("TrayPause").finish_non_exhaustive()
-    }
-}
-
-impl TrayPause {
-    /// Show the tray as paused or translating.
-    pub fn set_paused(&self, paused: bool) {
-        let _ = self.ctl.send(Ctl::SetPaused(paused));
-    }
-}
-
-impl Drop for TrayIcon {
-    fn drop(&mut self) {
-        let _ = self.ctl.send(Ctl::Shutdown);
-        if let Some(t) = self.thread.take() {
-            let _ = t.join();
-        }
-    }
+    data
 }
 
 #[cfg(test)]
@@ -318,16 +113,16 @@ mod tests {
     use super::*;
 
     #[test]
-    fn icon_is_argb32_with_a_transparent_corner_and_opaque_centre() {
-        let i = icon(32, false);
-        assert_eq!(i.data.len(), 32 * 32 * 4);
-        let px = |x: usize, y: usize| &i.data[(y * 32 + x) * 4..(y * 32 + x) * 4 + 4];
+    fn icon_pixels_are_argb_with_a_transparent_corner_and_opaque_centre() {
+        let d = icon_argb(32, false);
+        assert_eq!(d.len(), 32 * 32 * 4);
+        let px = |x: usize, y: usize| &d[(y * 32 + x) * 4..(y * 32 + x) * 4 + 4];
         assert_eq!(px(0, 0)[0], 0, "corner is transparent");
         assert_eq!(px(16, 4), &[255, 37, 99, 235], "tile is opaque blue");
         assert_eq!(px(12, 10), &[255, 255, 255, 255], "first text bar is white");
-        let grey = icon(32, true);
+        let grey = icon_argb(32, true);
         assert_eq!(
-            &grey.data[(4 * 32 + 16) * 4..(4 * 32 + 16) * 4 + 4],
+            &grey[(4 * 32 + 16) * 4..(4 * 32 + 16) * 4 + 4],
             &[255, 110, 110, 120]
         );
     }
