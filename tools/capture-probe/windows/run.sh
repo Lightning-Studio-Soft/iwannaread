@@ -50,7 +50,8 @@ if [ "${WINCAP_FETCH_ONLY:-}" != 1 ]; then
       fi
     done
   fi
-  ssh_ "powershell -NoProfile -Command \"New-Item -ItemType Directory -Force '$run\\bin' | Out-Null; Copy-Item -Force '$tree\\target\\debug\\iwr-capture-probe.exe','$tree\\spikes\\s7-win32-iced\\target\\debug\\iwr-s7-overlay.exe','$tree\\spikes\\win32-overlay\\target\\debug\\iwr-w32-game.exe','$tree\\spikes\\win32-overlay\\target\\debug\\iwr-w32-probe.exe' '$run\\bin\\'; Copy-Item -Force '$tree\\tools\\capture-probe\\windows\\desktop.ps1' '$run\\'; Get-FileHash '$run\\bin\\*.exe' -Algorithm SHA256 | ForEach-Object { \$_.Hash.ToLower() + '  ' + (Split-Path -Leaf \$_.Path) }\"" |
+  # The PC's copy is shared: start from an empty run folder, never an older run's files.
+  ssh_ "powershell -NoProfile -Command \"Remove-Item -Recurse -Force -ErrorAction SilentlyContinue '$run'; New-Item -ItemType Directory -Force '$run\\bin' | Out-Null; Copy-Item -Force '$tree\\target\\debug\\iwr-capture-probe.exe','$tree\\spikes\\s7-win32-iced\\target\\debug\\iwr-s7-overlay.exe','$tree\\spikes\\win32-overlay\\target\\debug\\iwr-w32-game.exe','$tree\\spikes\\win32-overlay\\target\\debug\\iwr-w32-probe.exe' '$run\\bin\\'; Copy-Item -Force '$tree\\tools\\capture-probe\\windows\\desktop.ps1' '$run\\'; Get-FileHash '$run\\bin\\*.exe' -Algorithm SHA256 | ForEach-Object { \$_.Hash.ToLower() + '  ' + (Split-Path -Leaf \$_.Path) }\"" |
     tr -d '\r' | sed 's/^/  /' | tee -a "$summary"
   args="-Run $run"
   [ "${WINCAP_FORCE:-}" = 1 ] && args+=" -Force"
@@ -67,8 +68,14 @@ scp -q -r "$host:iwannaread-test/.cache/wincap/*" "$out/run/" 2>/dev/null
 r=$out/run
 rm -rf "$r/bin" "$r/launch.vbs" "$r/desktop.ps1"
 for f in "$r"/*.txt "$r"/*.log "$r"/*.json "$r"/*.jsonl "$r"/*.err; do
-  [ -f "$f" ] && tr -d '\r' <"$f" | sed '1s/^\xEF\xBB\xBF//' >"$f.tmp" && mv "$f.tmp" "$f"
+  # CRLF and BOM off; the PC user's folder becomes %USERPROFILE% (paths in
+  # logs and JSON name the account).
+  [ -f "$f" ] && tr -d '\r' <"$f" | sed -E '1s/^\xEF\xBB\xBF//; s#[A-Za-z]:\\+Users\\+[^\\"]+#%USERPROFILE%#g' >"$f.tmp" && mv "$f.tmp" "$f"
 done
+if grep -l -i -E '[A-Za-z]:\\+Users\\+[^%]' "$r"/* 2>/dev/null; then
+  note "FATAL a user folder survived the redaction"
+  exit 1
+fi
 # Only the test's windows may be named (the probes print others as
 # placeholders already; this enforces it).
 redact='walk(if type == "object" and has("title") and has("class")

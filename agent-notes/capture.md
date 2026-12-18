@@ -1,5 +1,5 @@
 # Capture and portals
-Read before working on iwr-capture, X11 capture, capture cards (V4L2), the console path, ScreenCast or GlobalShortcuts portals, or headless GNOME.
+Read before working on iwr-capture, X11 capture, Windows capture (WGC, DXGI), capture cards (V4L2), the console path, ScreenCast or GlobalShortcuts portals, or headless GNOME.
 
 ## Capture tests
 
@@ -146,3 +146,14 @@ Hyprland: `j/monitors` gives `width`/`height` as the mode, unrotated, and `x`/`y
 - It gives XWayland on `DISPLAY=:110`, `WAYLAND_DISPLAY=wayland-iwr`, private buses, and an audit that refuses any session reaching outside its runtime dir. Each session uses displays N and N+1.
 - Probe with `scripts/gnome/{windows,eval,shot,scale,input}.sh`. `input.sh` drives Mutter's own virtual devices; XTEST only reaches X clients.
 - GNOME 48/49/51 recipes are in `spikes/x11-overlay/scripts/run-matrix.sh`.
+
+## Windows capture
+
+`crates/capture/src/windows/`, report `docs/phase3/capture.md`. `default_backend()` on Windows is `WindowsCapture`: Windows.Graphics.Capture (`wgc.rs`) for a window (`CaptureTarget::Window`, handle `0x…` from `list_windows`) or a monitor (`Output { name }`: `\\.\DISPLAYn`, empty for the primary), DXGI desktop duplication (`dxgi.rs`) for a monitor when WGC is missing or refuses.
+- **Units.** Every query runs Per-Monitor V2 aware on its thread (`win32::DpiAware`), so window and monitor rectangles are physical pixels. Logical: a monitor's origin is its physical origin over the smallest scale of all monitors, its size its pixels over its own scale (`maths::logical_layout`, the X11 rule). A window converts with its monitor's own scale (`maths::to_logical`, the same formula as `iwr_surface::output::physical_to_logical`). The Win32 overlay backend must use the same monitor origins, or boxes land offset on a mixed-DPI desktop.
+- **Window frames are content-only.** A WGC window frame shows `DWMWA_EXTENDED_FRAME_BOUNDS` (title bar and borders, no shadow) from pixel 0,0; the client area is cut out on the GPU (`maths::client_in_frame`, `d3d::Staging::read` copies only that box), as ext-image-copy-capture gives on Linux. Borderless games: the whole frame.
+- **Damage is exact:** each read is compared with the last frame (`maths::changed_rect`), so a game redrawing a still picture yields only idle frames.
+- **Geometry** comes from user32 and DWM on the frame path (microseconds), not from a thread: `Win32WindowProvider`, and the WGC session polls the window every 50 ms while it waits, returning an idle frame with the new geometry after a move, a resize, a monitor change or a minimise (geometry `None` while minimised). Monitor frames carry the monitor's logical rectangle, provider `output`.
+- **Overlays:** `excludes_overlays()` is true for windows and monitors, because the overlay sets `WDA_EXCLUDEFROMCAPTURE`, which WGC and DXGI honour (S7). A Win32 overlay that doesn't set it would be read by OCR in monitor captures.
+- **Clock:** WGC's `SystemRelativeTime` is 100 ns QPC ticks and DXGI's `LastPresentTime` raw QPC (`clock::qpc_ticks`); both land on `clock::monotonic_now`.
+- **Tests:** `maths.rs` holds the platform-free half and is compiled on every OS (`windows_maths` in lib.rs), so `cargo test -p iwr-capture` runs it on Linux; WGC needs a desktop session, so nothing opens a capture in unit tests (session 0 over SSH and Wine have none). Real runs: `IWR_WIN_HOST=… nix develop -c tools/capture-probe/windows/run.sh <out>` (builds the probe, the S6 game and the S7 overlay, runs `tools/capture-probe/windows/desktop.ps1` on the desktop through `windows-session.ps1`; agent-notes/machines.md "Windows test machine" applies). `iwr-capture-probe list` names only windows titled `GAME…`; `output` writes a PNG only of a `--crop`.

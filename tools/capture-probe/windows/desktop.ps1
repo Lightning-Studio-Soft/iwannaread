@@ -12,7 +12,7 @@
 #           a yes for that run from the person whose desktop it is)
 #
 # This runs on a person's desktop. Window captures show only the game's own
-# window. The overlay part covers the primary monitor with the test game for
+# window. The overlay part covers one monitor (the first where nothing else shows over it) with the test game for
 # about a minute; monitor captures write PNGs only of crops that
 # `iwr-w32-probe covered` found showing only the test's windows, and read
 # single pixels otherwise. Every click goes through `iwr-w32-probe input`,
@@ -23,6 +23,7 @@
 # RUN\overlay.jsonl, RUN\game-*.jsonl, RUN\shots\*.png, RUN\done.txt.
 param([Parameter(Mandatory)][string]$Run, [switch]$Force)
 $ErrorActionPreference = 'Continue'
+# PowerShell variables ignore case: $f (a frame) and $FI (the monitor index) must never share a name.
 $env:IWR_PROBE_OURS = 'iwr-s7,iwr-capture-probe'
 $bin = "$Run\bin"
 $probeExe = "$bin\iwr-w32-probe.exe"
@@ -171,7 +172,7 @@ Check 'window capture: the logical rectangle is the client area converted with t
 Check 'window capture: the game''s colour at the centre (40,120,200 exactly)' { Near $w.points[0].rgb $GAMEC 0 }
 Check 'window capture: pixel (5,5) is the game''s dark strip (10,20,40): the frame starts at the client area''s corner' { Near $w.points[1].rgb $STRIP 0 }
 Check 'window capture: the strip holds the game''s white status text' { $w.white_in_top_strip -gt 20 }
-Check 'window capture: the frame was presented less than a second before delivery (QPC clock)' { $f.age_ms -ge 0 -and $f.age_ms -lt 1000 }
+Check 'window capture: the first frame was presented less than a second before delivery (QPC clock; idle repeats keep their content''s time)' { $w.frames[0].age_ms -ge 0 -and $w.frames[0].age_ms -lt 1000 }
 
 # 2. The geometry follows the window: move, resize, minimise, restore, the other monitor.
 $steps = "move 200 120; size 800 500; min; restore"
@@ -207,31 +208,44 @@ Check 'follow: every frame''s centre is the game''s colour (the capture never lo
 Stop-Process -Id $game.Id -Force -ErrorAction SilentlyContinue
 Start-Sleep 1
 
-# 3. A fullscreen game on the primary monitor: monitor capture, then the overlay.
-$glog = "$Run\game-fullscreen.jsonl"
-$game = Spawn "$bin\iwr-w32-game.exe" "--log `"$glog`" --title GAME --fullscreen --monitor $A --color 40,120,200"
-if (-not (WaitFor 30 'game window' { Select-String -Quiet -SimpleMatch 'window_created' $glog })) { Fatal 'the fullscreen game did not start' }
-$cx = $MAR[0] + [int]($MAR[2] / 2); $cy = $MAR[1] + [int]($MAR[3] / 2)
-$park = @(($MAR[0] + $MAR[2] - 40), ($MAR[1] + $MAR[3] - 40))
-if (-not (WaitFor 8 'the game covers the primary monitor' { Covered $MAW })) { Fatal "a window that is not the test's covers monitor $A; no monitor capture was taken" }
+# 3. A fullscreen game: monitor capture, then the overlay. On the first
+# monitor (the non-primary one first) where the game is all that shows: a
+# window that is not the test's may stay over it, and is left alone.
+$FI = -1
+$order = @(); if ($B -ge 0) { $order += $B }; $order += $A
+foreach ($cand in $order) {
+  $MCW = $mons.monitors[$cand].work
+  $glog = "$Run\game-fullscreen-$cand.jsonl"
+  $game = Spawn "$bin\iwr-w32-game.exe" "--log `"$glog`" --title GAME --fullscreen --monitor $cand --color 40,120,200"
+  if (-not (WaitFor 30 'game window' { Select-String -Quiet -SimpleMatch 'window_created' $glog })) { Fatal 'the fullscreen game did not start' }
+  if (WaitFor 8 "the game covers monitor $cand" { Covered $MCW }) { $FI = $cand; break }
+  Info "monitor $cand`: a window that is not the test's shows over the fullscreen game; trying another monitor"
+  Stop-Process -Id $game.Id -Force -ErrorAction SilentlyContinue
+  Start-Sleep 1
+}
+if ($FI -lt 0) { Fatal "a window that is not the test's covers every monitor; no monitor capture was taken" }
+$MF = $mons.monitors[$FI]; $MFR = $MF.rect; $MFW = $MF.work; $sF = $cm.monitors[$FI].scale
+Info "fullscreen part on monitor $FI ($($MF.device), scale $sF)"
+$cx = $MFR[0] + [int]($MFR[2] / 2); $cy = $MFR[1] + [int]($MFR[3] / 2)
+$park = @(($MFR[0] + $MFR[2] - 40), ($MFR[1] + $MFR[3] - 40))
 Check 'the fullscreen game is the foreground window (after a click on it if it could not take it)' { Activate GAME $cx $cy }
 Inject "move $($park[0]) $($park[1])" | Out-Null
 Start-Sleep 1
-$crop = @(($cx - $MAR[0] - 200), ($cy - $MAR[1] - 120), 400, 240)
+$crop = @(($cx - $MFR[0] - 200), ($cy - $MFR[1] - 120), 400, 240)
 $scrop = @(($cx - 200), ($cy - 120), 400, 240)
 foreach ($meth in 'wgc', 'dxgi') {
   $extra = @(); if ($meth -eq 'dxgi') { $extra = @('--dxgi') }
   $pngArgs = @(); if (Covered $scrop) { $pngArgs = @('--png', "$Run\shots\02-monitor-$meth.png", '--crop', (J $crop)) }
-  $o = Cap "monitor-$meth" output --name $MA.device --frames 2 --screen-points "$cx,$cy;$($MAR[0] + 5),$($MAR[1] + 5)" @extra @pngArgs
+  $o = Cap "monitor-$meth" output --name $MF.device --frames 2 --screen-points "$cx,$cy;$($MFR[0] + 5),$($MFR[1] + 5)" @extra @pngArgs
   $f = $o.frames[-1]
   Info "monitor capture ($meth): backend $($o.backend), size [$(J $f.size)], geometry logical [$($f.geometry.logical.x),$($f.geometry.logical.y),$($f.geometry.logical.width),$($f.geometry.logical.height)] scale $($f.geometry.scale_x), first frame after $($o.stats.first_frame_ms) ms"
   Check "monitor capture ($meth): backend $meth, source output, frame = the monitor's physical size, geometry = its logical rectangle" {
-    ($o.backend -eq $meth) -and ($o.source_kind -eq 'output') -and ($f.size[0] -eq $MAR[2]) -and ($f.size[1] -eq $MAR[3]) -and
-    (Close $f.geometry.logical.width $cm.monitors[$A].logical.width 0.01) -and (Close $f.geometry.scale_x $sA 0.01) }
+    ($o.backend -eq $meth) -and ($o.source_kind -eq 'output') -and ($f.size[0] -eq $MFR[2]) -and ($f.size[1] -eq $MFR[3]) -and
+    (Close $f.geometry.logical.width $cm.monitors[$FI].logical.width 0.01) -and (Close $f.geometry.scale_x $sF 0.01) }
   Check "monitor capture ($meth): the game's colour at the monitor's centre, its strip at the corner" { (Near $o.points[0].rgb $GAMEC 0) -and (Near $o.points[1].rgb $STRIP 0) }
 }
 
-$ovProc = Spawn $ovExe "run --log `"$ovLog`" --monitor $A"
+$ovProc = Spawn $ovExe "run --log `"$ovLog`" --monitor $FI"
 if (-not (WaitFor 60 'overlay status' { Select-String -Quiet -SimpleMatch '"why":"start"' $ovLog })) { Fatal 'the overlay did not start' }
 Inject "move $($park[0]) $($park[1])" | Out-Null
 Start-Sleep 2
@@ -241,21 +255,21 @@ foreach ($aff in 'none', 'exclude') {
   $s = Status
   $P = $s.points
   $pts = "$(J $P.transparent);$(J $P.panel_bg);$(J $P.grip);$(J $P.block_bg)"
-  $cr = Around $s.panel 40 $MAR
-  $crf = @(($cr[0] - $MAR[0]), ($cr[1] - $MAR[1]), $cr[2], $cr[3])
+  $cr = Around $s.panel 40 $MFR
+  $crf = @(($cr[0] - $MFR[0]), ($cr[1] - $MFR[1]), $cr[2], $cr[3])
   Info "overlay affinity $aff (reads $($s.affinity.value)): panel [$(J $s.panel)], points $pts"
   $res = @{}
   foreach ($meth in 'wgc', 'dxgi') {
     $extra = @(); if ($meth -eq 'dxgi') { $extra = @('--dxgi') }
     $pngArgs = @(); if (Covered $cr) { $pngArgs = @('--png', "$Run\shots\03-overlay-$aff-$meth.png", '--crop', (J $crf)) }
     else { "FAIL crop overlay-$aff-$meth skipped: a window that is not the test's shows in its rectangle" | Add-Content $checks }
-    $o = Cap "overlay-$aff-$meth" output --name $MA.device --frames 2 --screen-points $pts @extra @pngArgs
+    $o = Cap "overlay-$aff-$meth" output --name $MF.device --frames 2 --screen-points $pts @extra @pngArgs
     $res[$meth] = @($o.points | ForEach-Object { , @($_.rgb) })
     Info "affinity $aff, $meth monitor capture: transparent [$(J $res[$meth][0])] panel [$(J $res[$meth][1])] grip [$(J $res[$meth][2])] block [$(J $res[$meth][3])]"
   }
   # The window capture of the game, at the same points (the game is borderless
   # at the monitor's origin, so frame pixels are screen pixels minus it).
-  $fp = @($P.transparent, $P.panel_bg, $P.grip, $P.block_bg) | ForEach-Object { "$($_[0] - $MAR[0]),$($_[1] - $MAR[1])" }
+  $fp = @($P.transparent, $P.panel_bg, $P.grip, $P.block_bg) | ForEach-Object { "$($_[0] - $MFR[0]),$($_[1] - $MFR[1])" }
   $pngArgs = @(); if ($aff -eq 'none') { $pngArgs = @('--png', "$Run\shots\04-window-under-overlay.png") }
   $o = Cap "overlay-$aff-window" window --title GAME --frames 2 --points ($fp -join ';') @pngArgs
   $res['window'] = @($o.points | ForEach-Object { , @($_.rgb) })
