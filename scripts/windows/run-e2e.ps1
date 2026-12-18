@@ -62,10 +62,19 @@ function Check($name, [scriptblock]$cond) {
 function StopOurs { Get-Process iwannaread, iwr-stimulus, llama-server -ErrorAction SilentlyContinue | Stop-Process -Force }
 # The first-start part's own models, server and data (part 12).
 $fresh = "$(Split-Path $Run)\win-fresh"
+$fm = "$fresh\models"; $fl = "$fresh\llama"
+# Local AI's model (Hy-MT3 1.8B, about 1.1 GB) is kept between runs here, so a
+# rerun does not fetch it again; the OCR and OPUS-MT models and llama.cpp's
+# server still download from empty folders every run.
+$hfCache = "$(Split-Path $Run)\win-models-cache\hf"
 function Finish($why) {
   Log "finish: $why"
   StopOurs
   Start-Sleep -Milliseconds 800
+  if ((Test-Path "$fm\hf") -and -not (Test-Path $hfCache)) {
+    New-Item -ItemType Directory -Force (Split-Path $hfCache) | Out-Null
+    Move-Item "$fm\hf" $hfCache; Log 'kept the Local AI model for the next run'
+  }
   Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $cfgDir
   Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $fresh
   if ($cfgExisted) { Copy-Item -Recurse $cfgBackup $cfgDir; Log 'put the settings back' } else { Log 'removed the settings this run made' }
@@ -202,6 +211,37 @@ Add-Type -Namespace Iwr -Name W -MemberDefinition @'
 [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindowExW(IntPtr parent, IntPtr after, string cls, string title);
 [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr SendMessageW(IntPtr h, uint msg, IntPtr w, string l);
 [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
+[DllImport("user32.dll")] public static extern IntPtr SetThreadDpiAwarenessContext(IntPtr c);
+[StructLayout(LayoutKind.Sequential)] public struct RECT { public int L, T, R, B; }
+[StructLayout(LayoutKind.Sequential)] public struct POINT { public int X, Y; }
+[DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
+[DllImport("dwmapi.dll")] public static extern int DwmGetWindowAttribute(IntPtr h, int attr, out RECT r, int size);
+[DllImport("user32.dll")] public static extern bool ClientToScreen(IntPtr h, ref POINT p);
+public delegate bool EnumProc(IntPtr h, IntPtr l);
+[DllImport("user32.dll")] public static extern bool EnumChildWindows(IntPtr p, EnumProc f, IntPtr l);
+[DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetClassNameW(IntPtr h, System.Text.StringBuilder s, int n);
+// A dialog's window rectangle, its client area's top and its file list's
+// rectangle, in physical pixels (the probe's coordinates): "x y w h top l t r b".
+public static string DialogRects(IntPtr dlg) {
+  IntPtr old = SetThreadDpiAwarenessContext(new IntPtr(-4));
+  try {
+    // The visible frame: GetWindowRect adds invisible resize borders.
+    RECT w;
+    if (DwmGetWindowAttribute(dlg, 9, out w, Marshal.SizeOf(typeof(RECT))) != 0) GetWindowRect(dlg, out w);
+    POINT c = new POINT(); ClientToScreen(dlg, ref c);
+    IntPtr list = IntPtr.Zero;
+    EnumProc f = (h, l) => {
+      var sb = new System.Text.StringBuilder(64); GetClassNameW(h, sb, 64);
+      if (sb.ToString() == "SHELLDLL_DefView" && IsWindowVisible(h)) { list = h; return false; }
+      return true;
+    };
+    EnumChildWindows(dlg, f, IntPtr.Zero);
+    GC.KeepAlive(f);
+    if (list == IntPtr.Zero) return "";
+    RECT v; GetWindowRect(list, out v);
+    return string.Format("{0} {1} {2} {3} {4} {5} {6} {7} {8}", w.L, w.T, w.R - w.L, w.B - w.T, c.Y, v.L, v.T, v.R, v.B);
+  } finally { if (old != IntPtr.Zero) SetThreadDpiAwarenessContext(old); }
+}
 public static int CountTop(string cls) {
   int n = 0; IntPtr h = IntPtr.Zero;
   while ((h = FindWindowExW(IntPtr.Zero, h, cls, null)) != IntPtr.Zero) { if (IsWindowVisible(h)) n++; }
@@ -220,6 +260,18 @@ function ConsoleHosts($pids) {
 # The native Open dialog the app shows for "Choose a model file".
 function Chooser { [Iwr.W]::FindWindowW('#32770', 'Choose a model file') }
 function ChooserPid($h) { [uint32]$p = 0; if ($h -ne [IntPtr]::Zero) { [void][Iwr.W]::GetWindowThreadProcessId($h, [ref]$p) }; $p }
+# A capture of the Open dialog alone. What can show a person's names and
+# folders is greyed out on Linux from SHOT.grey.txt (run-e2e.sh): the address
+# bar, search box and toolbar (between the title bar and the file list) and the
+# navigation pane (Quick access, This PC: left of the file list).
+function DialogShot($name, $h) {
+  $q = [Iwr.W]::DialogRects($h)
+  Log "dialog rects ${name}: $q"
+  if (-not $q) { "FAIL screen capture $name skipped: the dialog's file list was not found, so nothing could be greyed out" | Add-Content $checks; return }
+  $x, $y, $w, $hh, $top, $l, $t, $r, $b = @($q -split ' ' | ForEach-Object { [int]$_ })
+  @("$(0) $($top - $y) $w $($t - $top)", "0 $($t - $y) $($l - $x) $($b - $t)") | Set-Content -Encoding ASCII "$Run\shots\$name.grey.txt"
+  Shot $name @($x, $y, $w, $hh)
+}
 # Types a path into the dialog's file name box and presses Open (WM_COMMAND IDOK).
 function ChooserOpen($h, $path) {
   $e = [Iwr.W]::FindWindowExW($h, [IntPtr]::Zero, 'ComboBoxEx32', [NullString]::Value)
@@ -373,8 +425,9 @@ if ((Status).settings_open) {
   $dlg = Chooser
   Check 'Choose a model file opens the system''s Open dialog, a window of the app' { $opened -and (ChooserPid $dlg) -eq $proc.Id }
   if ($opened) {
+    # No capture here: the dialog opens in the real models folder. Part 12's
+    # capture shows it in the test's own folder.
     Start-Sleep 1.5
-    Shot 05b-file-chooser @($MR[0], $MR[1], $MR[2], $MR[3])
     [void][Iwr.W]::PostMessageW($dlg, 0x0111, [UIntPtr]::new(2), [IntPtr]::Zero)
     Check 'Cancel closes the dialog' { WaitFor 10 'the chooser closed' { (Chooser) -eq [IntPtr]::Zero } }
     # A dialog left open holds the foreground and spoils every later step.
@@ -551,7 +604,6 @@ Check 'and probe, through cmd /c, prints its JSON there' { $txt -match '"backend
 # Then Settings, Local AI, "Run by iwannaread" with the smallest recommended
 # model (Hy-MT3 1.8B, made for the processor): the model and the server download,
 # Local AI reaches Ready and translates a line.
-$fm = "$fresh\models"; $fl = "$fresh\llama"
 New-Item -ItemType Directory -Force $fm, $fl | Out-Null
 $env:IWR_MODELS_DIR = $fm; $env:IWR_LLAMA_DIR = $fl
 $env:IWR_NO_SETUP = '1'; $env:IWR_NO_TRAY = '1'; $env:IWR_NO_HOTKEYS = '1'; $env:IWR_WIN32_SHOW_IN_CAPTURE = '1'
@@ -600,6 +652,8 @@ if ($fproc) { try { $fproc.ProcessorAffinity = [IntPtr]0xF } catch {} }
 Ctl settings | Out-Null
 Ctl setting engine local-ai | Out-Null
 Ctl setting local-way managed | Out-Null
+# The model from an earlier run, when kept: the download verifies it and stops.
+if (Test-Path $hfCache) { Move-Item $hfCache "$fm\hf"; Info 'Local AI model: kept from an earlier run (the download verifies its SHA-256 and does not fetch it again)' } else { Info 'Local AI model: not kept from an earlier run, downloading it' }
 Ctl setting local-get hy-mt3-1.8b | Out-Null
 $phases = New-Object System.Collections.Generic.List[string]
 $prog = $null; $dlLine = $null; $engineShot = $false; $ready = $false; $la = $null
@@ -648,7 +702,8 @@ $dlg = Chooser
 $c1 = Count $olog2 local_ai_choice
 if ($opened -and $gguf) {
   Start-Sleep 1
-  Shot 12-file-chooser-local-ai @($MR[0], $MR[1], $MR[2], $MR[3])
+  # It opens in the models folder, here the test's own (IWR_MODELS_DIR).
+  DialogShot 12-file-chooser-local-ai $dlg
   $null = ChooserOpen $dlg $gguf
 } elseif ($opened) {
   # Nothing to choose: close the dialog so the quit below is not blocked.

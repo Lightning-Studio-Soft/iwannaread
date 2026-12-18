@@ -116,6 +116,19 @@ for b in "$r"/shots/*.bmp; do
   [ -f "$b" ] || continue
   magick "$b" "${b%.bmp}.png" && rm "$b"
 done
+# Dialog captures: grey out what can show a person's names and folders (the
+# rectangles run-e2e.ps1 wrote, "x y w h" relative to the capture).
+for g in "$r"/shots/*.grey.txt; do
+  [ -f "$g" ] || continue
+  p=${g%.grey.txt}.png
+  [ -f "$p" ] || continue
+  draw=()
+  while read -r x y w h; do
+    [ "${w:-0}" -gt 0 ] && [ "${h:-0}" -gt 0 ] && draw+=(-draw "rectangle $x,$y $((x + w - 1)),$((y + h - 1))")
+  done < <(tr -d '\r' <"$g")
+  magick "$p" -fill '#808080' "${draw[@]}" "$p"
+  note "greyed out $((${#draw[@]} / 2)) regions in $(basename "$p")"
+done
 pcheck() {
   local name=$1
   shift
