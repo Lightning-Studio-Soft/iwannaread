@@ -61,7 +61,7 @@ rules='
 ^scripts/canary/                                        -
 ^scripts/nested/dbus-session\.conf$                     pkg:iwr-bus
 ^scripts/(e2e|nested|gnome|x11|vm|mac|windows|power|qa|remote|replay|evidence|secrets)/   -
-^scripts/(asan|fuzz)\.sh$                               -
+^scripts/(asan|fuzz|rt)\.sh$                            -
 ^(patches|fuzz|spikes|agent-notes|reports|research_notes)/   -
 ^(README|AGENTS|CLAUDE|CHANGELOG|CONTRIBUTING|ROADMAP|SECURITY)\.md$   docs
 ^\.gitignore$                                           -
