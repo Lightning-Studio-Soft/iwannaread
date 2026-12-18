@@ -58,6 +58,16 @@ The pipeline's area is in global coordinates, so every change of `self.area` mus
 - The Fedora VM has a USB keyboard (`1-1`) to fix for real, through the KDE prompt (password `tester`).
 - What the fix does on a real KDE desktop: agent-notes/machines.md "Real KDE desktops".
 
+## `run` on Windows
+
+`iwannaread run` and `download-models` work on Windows as on Linux (report: `docs/phase3/app-windows.md`); macOS still refuses `run` with exit 3 until its overlay backend exists (`download-models` works there). What differs:
+- Capture is `iwr_capture`'s Windows backend (WGC of the picked window, `--capture output` the monitor, DXGI as the fallback); the Linux names (`portal`, `ext`, `x11`) and capture cards refuse with a sentence (`crates/pipeline/src/capture.rs`). OCR runs on the CPU (`run.rs` `gpu_ocr_here`: the GPU probe is Linux-only).
+- `first_run::prepare` starts its `download-models` and notice children with `CREATE_NO_WINDOW`. ONNX Runtime is `onnxruntime.dll` next to the exe.
+- Tray and hotkeys: `shell.rs` spawns the Windows tray and uses `detect_provider` (the Windows provider); keys another program holds come back as sentences from `HotkeyProvider::unavailable()`, carried in `OverlayInput::HotkeysKeyless(ids, sentences)` and shown in Settings instead of the KDE hint.
+- Local AI: with no llama-server but a pinned build for this OS (`iwr_local_ai::runtime::asset()`), Settings does not block "Run by iwannaread"; it says the first start downloads the server, and shows `Manager::engine_progress()` while it does (`local_ai.rs` `engine_download_text`).
+- Not yet: "Choose a model file…" has no file dialog off Linux (type the path); a lost compositor restart is Linux-only; the exe is a console program, so a launch from Explorer shows a console window.
+- The PC run: `scripts/windows/run-e2e.sh` (+ `run-e2e.ps1`), the guarded harness of `overlay-e2e.sh`; it pins the app to 4 logical processors and records the load.
+
 ## A second run hands over
 
 When an overlay answers on the control socket, a second `iwannaread run` asks that one to open its settings and exits 0 (`main.rs`, `hand_over`); if it answers "did not answer within 2 s", the second run says so and exits 1, and still does not start. Control requests the socket gave up on are dropped by the overlay (`ReplyTo::is_expired`, logged as `control_expired`), never run late. Two `run`s in one test need two `IWR_CONTROL_SOCKET`s.

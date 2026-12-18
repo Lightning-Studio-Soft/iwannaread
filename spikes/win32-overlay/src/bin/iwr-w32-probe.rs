@@ -346,7 +346,8 @@ mod probe {
     }
 
     /// `ctrl+alt+shift+f13`: virtual keys in press order. Modifiers `ctrl`,
-    /// `alt`, `shift`, `win`; keys `a`-`z`, `0`-`9`, `f1`-`f24`, `space`.
+    /// `alt`, `shift`, `win`; keys `a`-`z`, `0`-`9`, `f1`-`f24`, `space`,
+    /// `esc`, `enter`.
     fn chord_vks(chord: &str) -> Result<Vec<u16>, String> {
         chord
             .split('+')
@@ -359,6 +360,8 @@ mod probe {
                     ("shift", _) => Ok(0x10),
                     ("win", _) => Ok(0x5B),
                     ("space", _) => Ok(0x20),
+                    ("esc" | "escape", _) => Ok(0x1B),
+                    ("enter", _) => Ok(0x0D),
                     (_, Some(n)) if (1..=24).contains(&n) => Ok(0x70 + n - 1),
                     (s, _) if s.len() == 1 && s.as_bytes()[0].is_ascii_alphanumeric() => {
                         Ok(s.as_bytes()[0].to_ascii_uppercase() as u16)

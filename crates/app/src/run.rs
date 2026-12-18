@@ -773,7 +773,15 @@ fn forward_events(
 fn gpu_ocr_here() -> bool {
     static HERE: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *HERE.get_or_init(|| {
+        #[cfg(target_os = "linux")]
         let (gpu, report) = crate::gpu::ocr_on_gpu(true);
+        // The GPU OCR path (WebGPU on Vulkan) is probed only on Linux; the
+        // ONNX Runtime shipped elsewhere is the CPU build.
+        #[cfg(not(target_os = "linux"))]
+        let (gpu, report) = (
+            false,
+            serde_json::json!({ "gpu": false, "why": "OCR runs on the CPU on this OS" }),
+        );
         tracing::info!(%report, "OCR device");
         gpu
     })
@@ -904,7 +912,9 @@ pub fn run(args: &[String]) -> ExitCode {
     let _ = forward.join();
     match result {
         Ok(()) => ExitCode::SUCCESS,
-        // The pipeline has stopped (the capture card is free again).
+        // The pipeline has stopped (the capture card is free again). A lost
+        // Wayland or X connection (Linux only).
+        #[cfg(target_os = "linux")]
         Err(iced_layershell::Error::ConnectionLost(_)) => {
             crate::start_again_after_compositor_loss()
         }

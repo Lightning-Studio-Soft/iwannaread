@@ -187,7 +187,7 @@ impl Options {
 
 /// What the pipeline sends the overlay in the same process: the same commands
 /// as the control socket, plus raw frames (no file round trip).
-#[cfg_attr(not(target_os = "linux"), allow(dead_code))] // used by `run` (Linux-only for now)
+#[cfg_attr(not(any(target_os = "linux", windows)), allow(dead_code))] // used by `run` (not on macOS yet)
 #[derive(Debug, Clone)]
 pub enum OverlayInput {
     Command(Command),
@@ -204,8 +204,9 @@ pub enum OverlayInput {
     /// The desktop has answered about the global shortcuts (bound or not),
     /// after the first-run setup (`shell::start`).
     HotkeysBound,
-    /// The shortcuts the desktop bound to no key (action ids).
-    HotkeysKeyless(Vec<String>),
+    /// The shortcuts the desktop bound to no key (action ids), and the
+    /// provider's sentences for keys another program holds (Windows, X11).
+    HotkeysKeyless(Vec<String>, Vec<String>),
 }
 
 /// What the overlay tells the pipeline.
@@ -3398,11 +3399,14 @@ impl Overlay {
             }
             // The shortcut dialog is answered: now the mirror may cover the
             // screen.
-            Message::Input(OverlayInput::HotkeysKeyless(ids)) => {
+            Message::Input(OverlayInput::HotkeysKeyless(ids, held)) => {
                 if !ids.is_empty() {
-                    self.log(serde_json::json!({ "event": "hotkeys_keyless", "ids": ids }));
+                    self.log(
+                        serde_json::json!({ "event": "hotkeys_keyless", "ids": ids, "held": held }),
+                    );
                 }
                 self.form.hotkeys_keyless = ids;
+                self.form.hotkeys_held = held;
                 Task::none()
             }
             Message::Input(OverlayInput::HotkeysBound) => {
@@ -5510,7 +5514,7 @@ fn surface_backend() -> &'static dyn SurfaceBackend {
 
 /// Whether the backend keeps the translation overlay out of screen captures,
 /// which the pipeline's self-OCR guard reads ([`iwr_surface::overlay_in_capture`]).
-#[cfg_attr(not(target_os = "linux"), allow(dead_code))] // used by `run` (Linux-only for now)
+#[cfg_attr(not(any(target_os = "linux", windows)), allow(dead_code))] // used by `run` (not on macOS yet)
 pub fn overlay_hidden_from_capture() -> bool {
     let spec = OverlaySurfaceSpec::translator_overlay(OutputSelector::Active);
     !iwr_surface::overlay_in_capture(false, surface_backend().capture_exclusion(&spec))

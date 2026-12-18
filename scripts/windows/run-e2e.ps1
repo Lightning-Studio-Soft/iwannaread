@@ -1,0 +1,411 @@
+# `iwannaread run` end to end on a real Windows desktop: the test visual novel
+# (iwr-stimulus) shows Japanese lines, the app captures its window (WGC), reads
+# them (OCR) and translates them offline (OPUS-MT) into its overlay. Driven by
+# clicks on the game, the app's hotkey, the tray's menu message and
+# `iwannaread ctl`, checked with window queries, the app's logs and screen
+# captures. Started from Linux by run-e2e.sh through
+# spikes/win32-overlay/scripts/windows-session.ps1 (programs started over SSH
+# have no desktop):
+#
+#   powershell -File run-e2e.ps1 -Run DIR
+#
+#   -Run  RUN\bin holds iwannaread.exe, iwr-stimulus.exe, iwr-w32-probe.exe,
+#         onnxruntime.dll, NotoSansCJK-Regular.ttc and pipeline-vn.txt; logs,
+#         checks and captures go to RUN
+#
+# This runs on a person's desktop, with the same guards as overlay-e2e.ps1: it
+# refuses to start if the desktop was used in the last 60 s, nothing is
+# clicked or captured until the test's windows are all that shows on the
+# monitor, and every injected click or key goes through `iwr-w32-probe input`,
+# which refuses anything but the test's own programs (IWR_PROBE_OURS). The
+# phone view listens on 127.0.0.1 only (IWR_PHONE_BIND), so no firewall prompt
+# opens. The script is ASCII (Windows PowerShell 5.1 reads a BOM-less file as
+# the ANSI code page).
+#
+# Writes RUN\checks.txt (PASS / FAIL / INFO), RUN\driver.log, RUN\pipeline.jsonl,
+# RUN\overlay.jsonl, RUN\events.jsonl, RUN\app.log, RUN\game.jsonl,
+# RUN\status-*.json, RUN\ctl.log, RUN\shots\NN-*.bmp, RUN\done.txt.
+param([Parameter(Mandatory)][string]$Run)
+$ErrorActionPreference = 'Continue'
+$env:IWR_PROBE_OURS = 'iwannaread,iwr-stimulus'
+$bin = "$Run\bin"
+$probeExe = "$bin\iwr-w32-probe.exe"
+$app = "$bin\iwannaread.exe"
+$checks = "$Run\checks.txt"
+New-Item -ItemType Directory -Force "$Run\shots" | Out-Null
+Remove-Item -Force -ErrorAction SilentlyContinue $checks, "$Run\done.txt", "$Run\*.jsonl", "$Run\*.log", "$Run\status-*.json", "$Run\shots\*", "$Run\tm.sqlite*"
+Set-Content $checks -Value $null
+$env:IWR_FONT_REGULAR = "$bin\NotoSansCJK-Regular.ttc"
+$env:IWR_FONT_BOLD = "$bin\NotoSansCJK-Regular.ttc"
+$env:RUST_LOG = 'warn,iwannaread=info,iwr_pipeline=info,iwr_capture=info,iwr_bus=info,iced_layershell=info'
+$env:NO_COLOR = '1'
+# The phone view on loopback only (no LAN, no firewall prompt).
+$env:IWR_PHONE_BIND = '127.0.0.1:0'
+# Settings and data the app saves: put back what was there before.
+$cfgDir = "$env:APPDATA\iwannaread"
+$dataDir = "$env:LOCALAPPDATA\iwannaread"
+$cfgBackup = "$Run\cfg-backup"
+Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $cfgBackup
+$cfgExisted = Test-Path $cfgDir
+if ($cfgExisted) { Copy-Item -Recurse $cfgDir $cfgBackup }
+$dataBefore = @(if (Test-Path $dataDir) { (Get-ChildItem -Force $dataDir).Name })
+
+function Log($m) { "$(Get-Date -Format 'HH:mm:ss.fff') $m" | Add-Content "$Run\driver.log" }
+function Info($m) { "INFO $m" | Add-Content $checks; Log "INFO $m" }
+function Check($name, [scriptblock]$cond) {
+  $ok = $false
+  try { $ok = [bool](& $cond) } catch { Log "check error: $_" }
+  if ($ok) { "PASS $name" | Add-Content $checks; Log "PASS $name" }
+  else { "FAIL $name" | Add-Content $checks; Log "FAIL $name" }
+}
+function StopOurs { Get-Process iwannaread, iwr-stimulus -ErrorAction SilentlyContinue | Stop-Process -Force }
+function Finish($why) {
+  Log "finish: $why"
+  StopOurs
+  Start-Sleep -Milliseconds 800
+  Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $cfgDir
+  if ($cfgExisted) { Copy-Item -Recurse $cfgBackup $cfgDir; Log 'put the settings back' } else { Log 'removed the settings this run made' }
+  if (Test-Path $dataDir) {
+    foreach ($e in (Get-ChildItem -Force $dataDir)) {
+      if ($dataBefore -notcontains $e.Name) { Remove-Item -Recurse -Force $e.FullName; Log "removed $($e.Name) from the data folder (made by this run)" }
+    }
+  }
+  "$why" | Set-Content "$Run\done.txt"
+  exit 0
+}
+function Fatal($m) { "FAIL fatal: $m" | Add-Content $checks; Log "FATAL $m"; Finish "fatal: $m" }
+function Probe {
+  $out = & $probeExe @args 2>> "$Run\probe.err"
+  $script:probeExit = $LASTEXITCODE
+  if (-not $out) { return $null }
+  try { return ($out | Out-String | ConvertFrom-Json) } catch { Log "probe output not JSON: $out"; return $null }
+}
+function Inject($steps) {
+  $r = Probe input $steps
+  if ($script:probeExit -ne 0) { Info "input refused: $($r.error)" }
+  return $r
+}
+function Spawn($exe, $argString) {
+  $psi = New-Object System.Diagnostics.ProcessStartInfo $exe, $argString
+  $psi.UseShellExecute = $false
+  [System.Diagnostics.Process]::Start($psi)
+}
+function Q($a) { $s = "$a"; if ($s -match '[\s"]' -or $s -eq '') { '"' + ($s -replace '"', '\"') + '"' } else { $s } }
+function Ctl {
+  $line = ($args | ForEach-Object { Q $_ }) -join ' '
+  $psi = New-Object System.Diagnostics.ProcessStartInfo $app, "ctl $line"
+  $psi.UseShellExecute = $false
+  $psi.CreateNoWindow = $true
+  $psi.RedirectStandardOutput = $true
+  $psi.StandardOutputEncoding = [System.Text.Encoding]::UTF8
+  $p = [System.Diagnostics.Process]::Start($psi)
+  $o = $p.StandardOutput.ReadToEnd()
+  $p.WaitForExit()
+  $script:ctlExit = $p.ExitCode
+  $short = if ($args[0] -eq 'status') { '(status)' } else { $o.Trim() }
+  "ctl $line -> $($p.ExitCode) $short" | Add-Content -Encoding UTF8 "$Run\ctl.log"
+  return $o
+}
+$script:statusN = 0
+function Status {
+  $o = Ctl status
+  if ($script:ctlExit -ne 0 -or -not $o) { return $null }
+  $script:statusN++
+  $o | Set-Content -Encoding UTF8 ("$Run\status-{0:d2}.json" -f $script:statusN)
+  try { return ($o | ConvertFrom-Json) } catch { return $null }
+}
+function WaitFor($seconds, $what, [scriptblock]$cond) {
+  $end = (Get-Date).AddSeconds($seconds)
+  while ((Get-Date) -lt $end) {
+    $ok = $false
+    try { $ok = [bool](& $cond) } catch {}
+    if ($ok) { Log "ok: $what"; return $true }
+    Start-Sleep -Milliseconds 250
+  }
+  Log "timeout ($seconds s) waiting for: $what"
+  return $false
+}
+function Lines($file) { if (Test-Path $file) { @(Get-Content -Encoding UTF8 $file) } else { @() } }
+function Events($file, $from = 1) {
+  $l = Lines $file
+  if ($l.Count -lt $from) { return @() }
+  @($l[($from - 1)..($l.Count - 1)] | ForEach-Object { try { $_ | ConvertFrom-Json } catch {} })
+}
+function LineCount($file) { (Lines $file).Count }
+function Count($file, $event) { @(Select-String -SimpleMatch "`"event`":`"$event`"" $file -ErrorAction SilentlyContinue).Count }
+function J($x) { ($x | ForEach-Object { $_ }) -join ',' }
+function Covered($r) { (Probe covered $r[0] $r[1] $r[2] $r[3]).covered -eq $true }
+function Shot($name, $r) {
+  if (-not (Covered $r)) {
+    "FAIL screen capture $name skipped: a window that is not the test's shows in its rectangle" | Add-Content $checks
+    Log "capture $name skipped: not covered by the test's windows"
+    return
+  }
+  $null = Probe capture $r[0] $r[1] $r[2] $r[3] "$Run\shots\$name.bmp"
+  Log "screen capture $name [$(J $r)]"
+}
+function Fg { (Probe fg).fg }
+function SafeTitle($w) {
+  if ($null -eq $w) { return '(none)' }
+  if ($w.title -match '^(GAME|iwannaread)') { return $w.title }
+  return '(a window that is not the test''s)'
+}
+function Load {
+  $cpu = (Get-CimInstance Win32_Processor | Measure-Object -Property LoadPercentage -Average).Average
+  $os = Get-CimInstance Win32_OperatingSystem
+  $q = try { [int](Get-Counter '\System\Processor Queue Length' -ErrorAction Stop).CounterSamples[0].CookedValue } catch { -1 }
+  "cpu $cpu%, processor queue $q, free memory $([int]($os.FreePhysicalMemory / 1024)) MB"
+}
+# Logical (the app's) to physical (the probe's) on output $id.
+function OutRect($s, $id) { foreach ($o in $s.outputs) { if ($o[0] -eq $id) { return $o[1] } }; return $null }
+function MonOf($id) { foreach ($m in $mons.monitors) { if ($m.device -eq $id) { return $m } }; return $null }
+function Phys($s, $id, $lx, $ly) {
+  $o = OutRect $s $id; $m = MonOf $id
+  $k = $m.dpi[0] / 96.0
+  @([int][math]::Round($m.rect[0] + ($lx - $o.x) * $k), [int][math]::Round($m.rect[1] + ($ly - $o.y) * $k))
+}
+function PhysRect($s, $id, $r) {
+  $a = Phys $s $id $r.x $r.y; $b = Phys $s $id ($r.x + $r.width) ($r.y + $r.height)
+  @($a[0], $a[1], ($b[0] - $a[0]), ($b[1] - $a[1]))
+}
+function Inside($r, $o, $tol) {
+  ($r.x -ge $o.x - $tol) -and ($r.y -ge $o.y - $tol) -and ($r.x + $r.width -le $o.x + $o.width + $tol) -and ($r.y + $r.height -le $o.y + $o.height + $tol)
+}
+$gameLog = "$Run\game.jsonl"
+$plog = "$Run\pipeline.jsonl"
+$olog = "$Run\overlay.jsonl"
+function GameLostFocus($from) { @(Events $gameLog $from | Where-Object { $_.event -eq 'focus' -and $_.focused -eq $false }).Count -gt 0 }
+function Translations { Count $plog translation }
+# One click on the game at $pt; returns whether its line advanced and a new
+# translation came (when $expect).
+function Advance($pt, $expect) {
+  $n0 = Count $gameLog line_shown; $t0 = Translations
+  Inject "move $($pt[0]) $($pt[1]); sleep 200; click; sleep 300" | Out-Null
+  $adv = WaitFor 10 'the game shows its next line' { (Count $gameLog line_shown) -gt $n0 }
+  if (-not $expect) { return $adv }
+  $tr = WaitFor 60 'a new translation' { (Translations) -gt $t0 }
+  Start-Sleep -Milliseconds 700
+  return ($adv -and $tr)
+}
+
+Add-Type -Namespace Iwr -Name W -MemberDefinition @'
+[DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindowW(string cls, string title);
+[DllImport("user32.dll")] public static extern bool PostMessageW(IntPtr h, uint msg, UIntPtr w, IntPtr l);
+[DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+'@
+
+# ---------------------------------------------------------------------------
+$idle = Probe idle
+Log "session $((Get-Process -Id $PID).SessionId), idle $($idle.idle_ms) ms, foreground before: $(SafeTitle $idle.fg)"
+if ($idle.idle_ms -lt 60000) { Fatal "someone used this desktop $([int]($idle.idle_ms / 1000)) s ago; not starting" }
+if (Get-Process iwannaread, llama-server -ErrorAction SilentlyContinue) { Fatal 'an iwannaread or llama-server already runs here; not starting' }
+$os = Get-CimInstance Win32_OperatingSystem
+Info "Windows: $($os.Caption) $($os.Version) build $($os.BuildNumber); CPU: $((Get-CimInstance Win32_Processor | Select-Object -First 1).Name); GPUs: $((Get-CimInstance Win32_VideoController | ForEach-Object { $_.Name }) -join '; ')"
+Info "load at the start: $(Load)"
+Info "settings folder existed before: $cfgExisted; data folder held: $($dataBefore -join ', ')"
+$mons = Probe monitors
+$mons | ConvertTo-Json -Depth 6 -Compress | Set-Content "$Run\monitors.json"
+$Monitor = 0; for ($i = 0; $i -lt $mons.monitors.Count; $i++) { if ($mons.monitors[$i].primary) { $Monitor = $i } }
+$M = $mons.monitors[$Monitor]; $MR = $M.rect
+Info "monitor: $($M.device) rect [$(J $MR)] dpi $($M.dpi[0]) (the primary; $($mons.monitors.Count) monitors)"
+
+# 1. The game: iwr-stimulus, fullscreen on the primary monitor, the VN script.
+$g = Spawn "$bin\iwr-stimulus.exe" "--fullscreen --cjk-font --title GAME-VN --script `"$bin\pipeline-vn.txt`" --log `"$gameLog`""
+if (-not (WaitFor 60 'the game shows its first line' { (Count $gameLog line_shown) -ge 1 })) { Fatal 'the game did not start' }
+Start-Sleep 2
+if (-not (WaitFor 10 'the game covers the monitor' { Covered $MR })) { Fatal "a window that is not the test's covers the monitor; nothing was clicked or captured" }
+$cx = $MR[0] + [int]($MR[2] / 2); $cy = $MR[1] + [int]($MR[3] * 0.35)
+if ((Fg).title -ne 'GAME-VN') { Inject "move $cx $cy; sleep 300; click; sleep 500" | Out-Null; Start-Sleep 1 }
+Check 'the game is the foreground window' { (Fg).title -eq 'GAME-VN' }
+$park = @(($MR[0] + $MR[2] - 40), ($MR[1] + 40))
+Inject "move $($park[0]) $($park[1])" | Out-Null
+Shot 00-game-only @($MR[0], $MR[1], $MR[2], $MR[3])
+
+# 2. iwannaread run: the game's window by title, OPUS-MT, its own translation
+# memory; tray and hotkeys on (the defaults), the first-run sheet off.
+$g_mark = (LineCount $gameLog) + 1
+$env:IWR_NO_SETUP = '1'
+$env:IWR_DEBUG_EVENTS = "file:$Run\events.jsonl"
+# The screen captures below are GDI captures of the desktop: let them see the
+# overlay (the window capture of the game never includes it anyway).
+$env:IWR_WIN32_SHOW_IN_CAPTURE = '1'
+$t_start = Get-Date
+$cmdline = "/d /c `"`"$app`" run --window GAME-VN --translator opus-mt --tm `"$Run\tm.sqlite`" --max-fps 30 --log `"$plog`" --overlay-log `"$olog`" 2> `"$Run\app.log`"`""
+$shell = Spawn "$env:ComSpec" $cmdline
+Remove-Item Env:\IWR_NO_SETUP, Env:\IWR_DEBUG_EVENTS, Env:\IWR_WIN32_SHOW_IN_CAPTURE
+if (-not (WaitFor 90 'the app answers ctl status' { $null -ne (Status) })) { Fatal 'iwannaread run did not answer ctl status within 90 s' }
+$proc = Get-Process iwannaread -ErrorAction SilentlyContinue | Select-Object -First 1
+# The 4-core laptop proxy (AGENTS.md rule 10): the app on 4 logical processors.
+try { $proc.ProcessorAffinity = [IntPtr]0xF; Info "app pinned to logical processors 0-3" } catch { Info "could not pin the app: $_" }
+Info "app pid $($proc.Id); ctl answered $([int]((Get-Date) - $t_start).TotalMilliseconds) ms after the start"
+if (-not (WaitFor 60 'capture started' { (Count $plog capture_started) -ge 1 })) { Info 'capture_started never logged' }
+$cap = @(Events $plog | Where-Object { $_.event -eq 'capture_started' }) | Select-Object -First 1
+Info "capture_started: $($cap | ConvertTo-Json -Compress -Depth 5)"
+Check 'the pipeline captures the game window with Windows.Graphics.Capture (source window)' { $cap.source -eq 'window' -and $cap.backend -match 'wgc' }
+Check 'the capture excludes the overlay (excludes_overlays true: WDA_EXCLUDEFROMCAPTURE)' { $cap.excludes_overlays -eq $true }
+Check 'the picked window is the game (GAME-VN)' { $cap.window.title -eq 'GAME-VN' }
+if (-not (WaitFor 120 'the first translation' { (Translations) -ge 1 })) { Info 'no first translation within 120 s' }
+Start-Sleep 1.5
+$s = Status
+$tr = @(Events $plog | Where-Object { $_.event -eq 'translation' }) | Select-Object -First 1
+$lf = @(Events $plog | Where-Object { $_.event -eq 'line_found' }) | Select-Object -First 1
+Info "first line read: $($lf.text) / translated: $($tr.text) (by $($tr.translator))"
+Check 'the first line on screen is read (line_found has Japanese text)' { $lf.text -match '[぀-ヿ一-鿿]' }
+Check 'and translated offline by OPUS-MT into English' { ($tr.translator -match 'opus') -and ($tr.text -match '[A-Za-z]{3,}') }
+Check 'the overlay shows that translation' { $s.text -eq $tr.text -or $s.text -like "*$($tr.text)*" }
+Check 'the overlay runs on the win32 backend, on the game''s monitor' { $s.backend -eq 'win32' -and $s.output -eq $M.device }
+$O = OutRect $s $M.device
+Info "status: mode $($s.mode), display $($s.display), anchor $($s.anchor), game $($s.game), panel [$($s.panel.x),$($s.panel.y) $($s.panel.width)x$($s.panel.height)], output [$($O.x),$($O.y) $($O.width)x$($O.height)]"
+Check 'the translation panel is over the game (inside its monitor, which the fullscreen game covers)' { Inside $s.panel $O 1 }
+Check 'the profile follows the picked game (status.game is set)' { -not [string]::IsNullOrEmpty($s.game) }
+$P = PhysRect $s $M.device $s.panel
+Shot 01-first-line @($MR[0], $MR[1], $MR[2], $MR[3])
+
+# 3. New lines: clicks on the game advance it (they are the game's, not the
+# overlay's); each new line is read and translated.
+$o0 = $s.pointer_presses
+$ok = 0; $lines = 4
+for ($i = 1; $i -le $lines; $i++) {
+  if (Advance @($cx, $cy) $true) { $ok++ }
+  if ($i -eq 1) { Shot 02-second-line @($MR[0], $MR[1], $MR[2], $MR[3]) }
+}
+Check "each of $lines clicks on the game showed a new line that was translated ($ok of $lines)" { $ok -eq $lines }
+# One click right on the translation (not its grip): Reading mode lets it through.
+$s = Status
+$P = PhysRect $s $M.device $s.panel
+$pm = @(($P[0] + [int]($P[2] * 0.3)), ($P[1] + [int]($P[3] * 0.6)))
+$w = Probe point $pm[0] $pm[1]
+Info "window under the translation's middle: $(SafeTitle $w.window)"
+Check 'a click on the translation goes through to the game (it advanced)' { Advance $pm $true }
+$s = Status
+Check 'the overlay received none of these clicks (pointer presses unchanged)' { $s.pointer_presses -eq $o0 }
+Check 'the game stayed the foreground window' { (Fg).title -eq 'GAME-VN' }
+Check 'the game never lost focus while the app ran and read lines' { -not (GameLostFocus $g_mark) }
+Inject "move $($park[0]) $($park[1])" | Out-Null
+Start-Sleep 0.5
+Shot 03-after-clicks @($MR[0], $MR[1], $MR[2], $MR[3])
+
+# 4. The hotkey: Alt+Shift+A (the default toggle-arrange) with the game focused.
+$hk = @(Select-String -SimpleMatch 'hotkey' "$Run\app.log" | ForEach-Object { $_.Line }) -join ' | '
+Info "app log, hotkeys: $hk"
+Inject 'key alt+shift+a 120' | Out-Null
+$arr = WaitFor 5 'Arrange after the hotkey' { (Status).mode -eq 'arrange' }
+Check 'the hotkey Alt+Shift+A switches the overlay to Arrange' { $arr }
+Shot 04-arrange-by-hotkey @($MR[0], $MR[1], $MR[2], $MR[3])
+if ((Fg).title -eq 'GAME-VN') { Inject 'key alt+shift+a 120' | Out-Null }
+Check 'and again back to Reading' { WaitFor 5 'Reading after the hotkey' { (Status).mode -eq 'reading' } }
+
+# 5. The tray: the menu's Settings item, as the shell sends it (WM_COMMAND to
+# the icon's window, which belongs to the app; the taskbar itself is not ours
+# to click).
+$tw = [Iwr.W]::FindWindowW('iwannaread-tray', $null)
+$tpid = 0; if ($tw -ne [IntPtr]::Zero) { [void][Iwr.W]::GetWindowThreadProcessId($tw, [ref]$tpid) }
+Check 'the tray icon''s window exists and belongs to the app' { ($tw -ne [IntPtr]::Zero) -and ($tpid -eq $proc.Id) }
+if ($tpid -eq $proc.Id) { [void][Iwr.W]::PostMessageW($tw, 0x0111, [UIntPtr]2, [IntPtr]::Zero) }
+Check 'the tray menu''s Settings opens the Settings sheet' { WaitFor 10 'Settings open' { (Status).settings_open -eq $true } }
+Start-Sleep 1.5
+$s = Status
+if ($s.settings_rect) {
+  $SR = PhysRect $s $M.device $s.settings_rect
+  Info "settings sheet [$($s.settings_rect.x),$($s.settings_rect.y) $($s.settings_rect.width)x$($s.settings_rect.height)]; foreground $(SafeTitle (Fg))"
+  Shot 05-settings-from-tray @($MR[0], $MR[1], $MR[2], $MR[3])
+}
+Check 'Settings has the keyboard (the sheet is the foreground window)' { (Fg).title -match '^iwannaread' }
+Inject 'key esc 60' | Out-Null
+Check 'Escape closes Settings' { WaitFor 5 'Settings closed' { (Status).settings_open -eq $false } }
+Start-Sleep 0.8
+Info "foreground after Settings closed: $(SafeTitle (Fg))"
+
+# 6. The first-run setup sheet, opened again by ctl.
+Ctl setup | Out-Null
+Check 'ctl setup opens the setup sheet (setup_step set)' { WaitFor 10 'setup open' { $t = Status; $t.settings_open -and $t.setup_step } }
+Start-Sleep 1.5
+$s = Status
+Info "setup step: $($s.setup_step)"
+Shot 06-setup @($MR[0], $MR[1], $MR[2], $MR[3])
+Inject 'key esc 60' | Out-Null
+Check 'Escape closes the setup sheet' { WaitFor 5 'setup closed' { (Status).settings_open -eq $false } }
+# Back to the game for the rest (a click on it, which it takes as "next line").
+Start-Sleep 0.8
+if ((Fg).title -ne 'GAME-VN') { Advance @($cx, $cy) $false | Out-Null }
+Check 'the game is the foreground window again' { (Fg).title -eq 'GAME-VN' }
+
+# 7. The area picker: ctl select, then a drag over the dialogue box (in place).
+$g_mark2 = (LineCount $gameLog) + 1
+Ctl select | Out-Null
+$pick = WaitFor 10 'the picker is open' { (Status).picking -eq $true }
+Check 'ctl select opens the area picker' { $pick }
+Start-Sleep 1
+Shot 07-picker @($MR[0], $MR[1], $MR[2], $MR[3])
+$d0 = @(($MR[0] + [int]($MR[2] * 0.07)), ($MR[1] + [int]($MR[3] * 0.72)))
+$d1 = @(($MR[0] + [int]($MR[2] * 0.93)), ($MR[1] + [int]($MR[3] * 0.93)))
+Inject "move $($d0[0]) $($d0[1]); sleep 200; down; sleep 100; move $([int](($d0[0] + $d1[0]) / 2)) $([int](($d0[1] + $d1[1]) / 2)); sleep 100; move $($d1[0]) $($d1[1]); sleep 200; up; sleep 500" | Out-Null
+$picked = WaitFor 10 'the picker closed with an area' { $t = Status; (-not $t.picking) -and $t.area }
+$s = Status
+Info "after the drag: picking $($s.picking), area $($s.area | ConvertTo-Json -Compress), display $($s.display)"
+Check 'a drag over the dialogue box picks it as the area' { $picked }
+if (-not $picked -and $s.picking) { Inject "move $cx $cy; sleep 200" | Out-Null; Ctl clear-area | Out-Null }
+if ($picked) {
+  $t0 = Count $plog blocks_done
+  Ctl display in-place | Out-Null
+  Ctl read-now | Out-Null
+  $bl = WaitFor 60 'blocks in place' { $t = Status; @($t.blocks).Count -ge 1 -and ($t.blocks | Where-Object { $_.text }) }
+  Start-Sleep 1
+  $s = Status
+  Info "in place: display $($s.display), blocks $(($s.blocks | ForEach-Object { "[$([int]$_.rect.x),$([int]$_.rect.y) $([int]$_.rect.width)x$([int]$_.rect.height)] $($_.text)" }) -join ' ')"
+  Check 'in place: the translated blocks are drawn over the game''s text (inside the picked area)' { $bl -and (@($s.blocks | Where-Object { -not (Inside $_.rect $s.area 8) }).Count -eq 0) }
+  Shot 08-in-place @($MR[0], $MR[1], $MR[2], $MR[3])
+  Ctl clear-area | Out-Null
+  Ctl display subtitle | Out-Null
+  Start-Sleep 1
+}
+Check 'the picker and the in-place step did not take the game''s focus' { -not (GameLostFocus $g_mark2) }
+
+# 8. The phone view (loopback only).
+Ctl setting phone on | Out-Null
+$ph = WaitFor 10 'the phone view' { (Status).phone_url }
+$s = Status
+$url = "$($s.phone_url)"
+Info "phone view url (host part not recorded): $($url -replace '^https?://[^/]+', 'http://HOST')"
+$page = $null
+if ($url) {
+  $u = [Uri]$url
+  try { $page = Invoke-WebRequest -UseBasicParsing -TimeoutSec 10 ("http://127.0.0.1:$($u.Port)$($u.PathAndQuery)") } catch { Info "phone view fetch: $_" }
+}
+Check 'the phone view serves its page on loopback (HTTP 200, HTML)' { $page -and $page.StatusCode -eq 200 -and $page.Content -match '<html' }
+Ctl setting phone off | Out-Null
+Check 'and stops when turned off' { WaitFor 5 'phone off' { -not (Status).phone_url } }
+
+# 9. ctl verbs: pause (a new line is not read), resume, toggle, peek, status.
+Ctl pause | Out-Null
+Start-Sleep 0.3
+$t0 = Translations
+Check 'ctl pause: status says paused' { (Status).paused -eq $true }
+Advance @($cx, $cy) $false | Out-Null
+Start-Sleep 3
+Check 'while paused a new line is not translated' { (Translations) -eq $t0 }
+Ctl resume | Out-Null
+Check 'ctl resume: the waiting line is translated' { WaitFor 60 'translation after resume' { (Translations) -gt $t0 } }
+Ctl toggle | Out-Null
+Check 'ctl toggle: Arrange' { WaitFor 5 'arrange' { (Status).mode -eq 'arrange' } }
+Ctl toggle | Out-Null
+Check 'ctl toggle: Reading again' { WaitFor 5 'reading' { (Status).mode -eq 'reading' } }
+Ctl peek on | Out-Null
+Check 'ctl peek on hides the translation' { WaitFor 5 'peeking' { (Status).peeking -eq $true } }
+Ctl peek off | Out-Null
+Check 'ctl peek off shows it again' { WaitFor 5 'not peeking' { (Status).peeking -eq $false } }
+Info "load at the end: $(Load)"
+$s = Status
+Check 'over the run the overlay never got a key or a click' { $s.key_presses -eq 0 -and $s.pointer_presses -eq $o0 }
+
+# 10. Quit: nothing left running.
+Ctl quit | Out-Null
+$gone = WaitFor 15 'the app exited' { -not (Get-Process iwannaread -ErrorAction SilentlyContinue) }
+Check 'ctl quit ends the app within 15 s' { $gone }
+Check 'no llama-server and no iwannaread process is left' { -not (Get-Process iwannaread, llama-server -ErrorAction SilentlyContinue) }
+Check 'the tray icon''s window is gone' { [Iwr.W]::FindWindowW('iwannaread-tray', $null) -eq [IntPtr]::Zero }
+Check 'after the app quit the game is the foreground window' { (Fg).title -eq 'GAME-VN' }
+$errs = @(Select-String -Pattern ' ERROR |panicked' "$Run\app.log" | ForEach-Object { $_.Line })
+Info "app log: $((Lines "$Run\app.log").Count) lines, $($errs.Count) ERROR or panic lines"
+Check 'the app logged no panic' { -not (Select-String -Quiet -SimpleMatch 'panicked' "$Run\app.log") }
+Finish 'done'

@@ -94,9 +94,29 @@ pub fn translator(engine: &Engine, legacy_url: &str) -> Result<TranslatorChoice,
             Flavour::Ollama => TranslatorChoice::Ollama { url, model },
         });
     }
+    if let Some(text) = engine_download_text(m) {
+        return Err(format!(
+            "{text} Translating with the built-in engine until then."
+        ));
+    }
     Err(m.status().waiting_text().unwrap_or_else(|| {
         "Local AI is starting… Translating with the built-in engine until then.".into()
     }))
+}
+
+/// While `Manager` downloads llama.cpp's server (Windows and macOS, first
+/// start): how far it got, in plain words.
+fn engine_download_text(m: &Manager) -> Option<String> {
+    if !matches!(m.status().phase, Phase::Starting) {
+        return None;
+    }
+    let (done, total) = m.engine_progress()?;
+    let mb = |b: u64| b.div_ceil(1_000_000);
+    Some(format!(
+        "Downloading llama.cpp's server: {} of {} MB…",
+        mb(done),
+        mb(total)
+    ))
 }
 
 /// Another engine is chosen: stop what ran.
@@ -161,6 +181,9 @@ pub fn status_line() -> String {
     let st = m.status();
     match &st.phase {
         Phase::Off => String::new(),
+        Phase::Starting if m.engine_progress().is_some() => {
+            engine_download_text(m).unwrap_or_default()
+        }
         Phase::Ready => {
             let speed = st
                 .speed
@@ -196,6 +219,9 @@ pub fn recheck_speed() {
 pub struct Found {
     /// Model files on disk: path, label, bytes.
     pub files: Vec<(String, String, u64)>,
+    /// No llama-server here yet, but this OS has a pinned build that the
+    /// first start downloads (`iwr_local_ai::runtime`): its size in bytes.
+    pub engine_download: Option<u64>,
     /// Why "iwannaread runs it" is unavailable, if it is.
     pub managed_reason: Option<String>,
     /// This PC's graphics devices, when llama-server could be asked (marks what fits).
@@ -219,7 +245,8 @@ impl Found {
 }
 
 pub fn detect(own_server: Option<&str>) -> Found {
-    let home = std::env::var_os("HOME").map(PathBuf::from);
+    // `HOME` is unset on Windows; the standard library reads the profile there.
+    let home = std::env::home_dir();
     let hf = std::env::var_os("HF_HOME").map(PathBuf::from);
     let places = iwr_local_ai::files::usual_places(
         home.as_deref(),
@@ -240,6 +267,9 @@ pub fn detect(own_server: Option<&str>) -> Found {
     let server = iwr_local_ai::server::find_server();
     let mut devices = None;
     let managed_reason = match &server {
+        // Windows and macOS: `Manager` downloads the pinned build on the
+        // first start, so a missing server is not a blocker there.
+        None if iwr_local_ai::runtime::asset().is_some() => None,
         None => Some("this install has no llama-server".to_owned()),
         Some(s) => match iwr_local_ai::devices::list(Some(s)) {
             // No usable card is not a reason: the small model runs on the processor
@@ -262,6 +292,11 @@ pub fn detect(own_server: Option<&str>) -> Found {
         .collect();
     Found {
         files,
+        engine_download: server
+            .is_none()
+            .then(iwr_local_ai::runtime::asset)
+            .flatten()
+            .map(|a| a.size),
         managed_reason,
         devices,
         hf_models: crate::hf::downloaded(),
@@ -424,7 +459,8 @@ pub fn choose_model_file() -> Option<String> {
     })
 }
 
-/// The path in a `file://` URI, percent-decoded.
+/// The path in a `file://` URI, percent-decoded (the portal answers with one).
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 fn file_uri_path(uri: &str) -> Option<String> {
     let rest = uri.strip_prefix("file://")?;
     let path = rest.find('/').map_or(rest, |i| &rest[i..]);

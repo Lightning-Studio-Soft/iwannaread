@@ -117,6 +117,8 @@ pub struct SettingsForm {
     pub card_fix_status: Option<String>,
     /// Shortcuts the desktop registered with no key (action ids).
     pub hotkeys_keyless: Vec<String>,
+    /// Why keys could not be bound, in sentences (another program holds them).
+    pub hotkeys_held: Vec<String>,
     /// When the text is read (`advanced.read_on`).
     pub read_on: iwr_store::ReadOn,
     /// Why this session cannot watch Enter and clicks (`None`: it can, an
@@ -172,6 +174,7 @@ impl Default for SettingsForm {
             card_fixing: false,
             card_fix_status: None,
             hotkeys_keyless: Vec::new(),
+            hotkeys_held: Vec::new(),
             read_on: iwr_store::ReadOn::Changes,
             presses_unavailable: iwr_bus::press::session_allows().err(),
         }
@@ -877,6 +880,7 @@ impl SettingsForm {
             card_fixing: false,
             card_fix_status: None,
             hotkeys_keyless: Vec::new(),
+            hotkeys_held: Vec::new(),
             read_on: s.advanced.read_on,
             presses_unavailable: iwr_bus::press::session_allows().err(),
         }
@@ -1372,10 +1376,15 @@ impl SettingsForm {
                 .size(12)
                 .color(c.muted),
         );
-        if !self.hotkeys_keyless.is_empty() {
+        if !self.hotkeys_held.is_empty() {
+            // Windows and X11: the provider names the keys another program
+            // holds (`HotkeyProvider::unavailable`), so say exactly that.
+            for sentence in &self.hotkeys_held {
+                shortcuts = shortcuts.push(text(sentence.clone()).size(13).color(c.accent));
+            }
+        } else if !self.hotkeys_keyless.is_empty() {
             // KDE keeps shortcuts whose first dialog was not accepted with no
-            // key, and does not ask again. On X11 a key another program holds
-            // is left keyless too (iwr_bus::x11::X11Hotkeys::held).
+            // key, and does not ask again.
             shortcuts = shortcuts.push(
                 text(
                     "These shortcuts have no key: your desktop has not given them one yet, \
@@ -1651,7 +1660,16 @@ impl SettingsForm {
                     1 => "Found 1 model on this PC.".to_owned(),
                     n => format!("Found {n} models on this PC."),
                 },
-            },
+            }
+            .to_string()
+                // Windows and macOS: the first start fetches the pinned server.
+                + &found.engine_download.map_or_else(String::new, |bytes| {
+                    format!(
+                        " The first start downloads llama.cpp's server ({} MB) from its \
+                         GitHub release.",
+                        bytes.div_ceil(1_000_000)
+                    )
+                }),
             LocalWay::Ollama => match &found.ollama {
                 None => "Ollama is not running here.".into(),
                 Some((_, m)) if m.is_empty() => {

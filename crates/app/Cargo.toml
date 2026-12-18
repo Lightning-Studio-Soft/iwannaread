@@ -20,9 +20,9 @@ iwr-store.workspace = true
 serde_json.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true
-# The overlay (`iwannaread overlay`) builds on every platform; `run`, the
-# capture side, portals, the tray and gpu.rs's Vulkan probe are Linux-only
-# for now.
+# The overlay (`iwannaread overlay`) builds on every platform, and `run` on
+# Linux and Windows (macOS waits for its overlay backend). Portals and
+# gpu.rs's Vulkan probe are Linux-only.
 iced = { workspace = true, features = ["image-without-codecs", "selector"] }
 iced_layershell.workspace = true
 futures.workspace = true
