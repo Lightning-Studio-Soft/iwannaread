@@ -51,8 +51,18 @@ fn main() {
     std::process::exit(probe::main());
 }
 
-#[cfg(not(target_os = "linux"))]
+#[cfg(windows)]
+mod win;
+
+/// Windows: `list`, `monitors`, `window`, `output`, `follow` on a real
+/// desktop (`win.rs`; the harness is `windows/desktop.ps1`).
+#[cfg(windows)]
 fn main() {
-    eprintln!("iwr-capture-probe runs only on Linux");
+    std::process::exit(win::main());
+}
+
+#[cfg(not(any(target_os = "linux", windows)))]
+fn main() {
+    eprintln!("iwr-capture-probe runs only on Linux and Windows");
     std::process::exit(2);
 }
