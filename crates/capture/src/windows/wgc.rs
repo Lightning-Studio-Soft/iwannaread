@@ -381,7 +381,9 @@ fn window_frame(
     Some((g, crop))
 }
 
-fn monitor_geometry(m: &Monitor, w: u32, h: u32) -> FrameGeometry {
+/// A whole monitor's frame: where the monitor is now and its scale. DXGI
+/// duplication uses it too.
+pub(super) fn monitor_geometry(m: &Monitor, w: u32, h: u32) -> FrameGeometry {
     let mut g = FrameGeometry::covering(m.logical, m.logical, w, h, "output");
     g.output = Some(m.px.device.clone());
     g.fullscreen = true;

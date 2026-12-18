@@ -352,12 +352,14 @@ So both backends read the monitor's place and scale again during a capture
 - WGC also when a frame of another size comes, and DXGI right after `ACCESS_LOST` (a mode
   or resolution change, where the duplication is made again with the colour space and white
   level read again);
-- when the place or scale changed, WGC sends the last picture again with the new geometry,
-  so a desktop that doesn't redraw still gets it. `monitor_changes` in both backends' stats
-  counts the changes.
+- when the place or scale changed, both backends send the last picture again at once with the
+  new geometry, and every later repeat of an unchanged picture is placed where the monitor is
+  now (`wgc::monitor_geometry`, which DXGI shares), so a desktop that doesn't redraw still
+  gets it. `monitor_changes` in both backends' stats counts the changes.
 
 Before f84fdc17 a WGC monitor capture kept the place and scale it read at start, and DXGI
-re-read them only on its own one-second tick. Unit tests:
+re-read them only on its own one-second tick; until the commit after 9f81f5af, DXGI's repeats
+of an unchanged picture kept the geometry the picture was captured with. Unit tests:
 `a_monitors_place_is_read_again_each_second_and_on_a_new_frame_size`,
 `a_scale_change_without_a_mode_change_gives_the_new_geometry`. Not run on the PC: it means
 changing the display settings of a desktop people use.

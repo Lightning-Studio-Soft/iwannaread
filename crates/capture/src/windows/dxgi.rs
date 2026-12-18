@@ -48,10 +48,11 @@ use crate::windows::d3d::{Staging, device, err};
 use crate::windows::maths::{
     PlaceWatch, ScrgbToSrgb, WhiteLevelWatch, dxgi_rotation, take_reading,
 };
+use crate::windows::wgc::monitor_geometry;
 use crate::windows::win32::{self, DpiAware, Monitor};
 use crate::{
-    CaptureCapabilities, CaptureError, CaptureSource, CaptureTarget, Frame, FrameData,
-    FrameGeometry, FramePool, Pacing, PixelFormat, PixelRect, SourceKind, Transform, WindowInfo,
+    CaptureCapabilities, CaptureError, CaptureSource, CaptureTarget, Frame, FrameData, FramePool,
+    Pacing, PixelFormat, PixelRect, SourceKind, Transform, WindowInfo,
 };
 
 /// Counters for tests and the probe.
@@ -354,8 +355,9 @@ impl Active {
 
     /// Each second: read the SDR white level again (FP16 desktops) and the
     /// monitor's place and scale, so a moved slider or a DPI change takes
-    /// effect without the duplication being made again.
-    fn refresh(&mut self, now: Instant, stats: &mut DxgiStats) {
+    /// effect without the duplication being made again. True when the
+    /// monitor's place or scale changed.
+    fn refresh(&mut self, now: Instant, stats: &mut DxgiStats) -> bool {
         if let Some(watch) = &mut self.white_watch
             && watch.due(now)
             && let Some(conv) = watch.update(now, sdr_white(&self.monitor.px.device))
@@ -368,8 +370,10 @@ impl Active {
             let read = win32::find_monitor(&self.monitor.px.device);
             if take_reading(&mut self.monitor, read) {
                 stats.monitor_changes += 1;
+                return true;
             }
         }
+        false
     }
 
     fn deliver(&mut self, mut f: Frame, now: Instant, stats: &mut DxgiStats) -> Frame {
@@ -387,9 +391,13 @@ impl Active {
         f
     }
 
+    /// The last picture again with no damage, placed where the monitor is now:
+    /// after a scale or layout change a desktop that doesn't redraw still
+    /// gets frames with the right geometry.
     fn idle_frame(&mut self, now: Instant, stats: &mut DxgiStats) -> Option<Frame> {
         let mut f = self.last.clone()?;
         f.damage.clear();
+        f.geometry = Some(monitor_geometry(&self.monitor, f.width, f.height));
         Some(self.deliver(f, now, stats))
     }
 
@@ -497,8 +505,10 @@ impl CaptureSource for DxgiCapture {
             .ok_or_else(|| CaptureError::Backend("next_frame before start".into()))?;
         loop {
             let now = Instant::now();
-            a.refresh(now, stats);
-            if a.pacer.idle_due(now)
+            // A monitor that moved or was rescaled gets the last picture again
+            // at once, with the new geometry, as WGC does.
+            let moved = a.refresh(now, stats);
+            if (moved || a.pacer.idle_due(now))
                 && let Some(f) = a.idle_frame(now, stats)
             {
                 return Ok(Some(f));
@@ -598,10 +608,7 @@ impl CaptureSource for DxgiCapture {
             if clock_source == ClockSource::Arrival {
                 stats.clock_arrival += 1;
             }
-            let mut g =
-                FrameGeometry::covering(a.monitor.logical, a.monitor.logical, w, h, "output");
-            g.output = Some(a.monitor.px.device.clone());
-            g.fullscreen = true;
+            let g = monitor_geometry(&a.monitor, w, h);
             let f = Frame {
                 width: w,
                 height: h,
