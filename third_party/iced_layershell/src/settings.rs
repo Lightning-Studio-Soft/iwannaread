@@ -77,6 +77,10 @@ pub enum Backend {
     /// become topmost, click-through windows drawn through DirectComposition;
     /// see `src/win32/`.
     Win32,
+    /// iwannaread patch 0007: AppKit panels (macOS). Layer-shell surfaces
+    /// become non-activating panels above full-screen apps, drawn through
+    /// a `CAMetalLayer`; see `src/appkit/`.
+    AppKit,
 }
 
 /// iwannaread patch 0004: options of the X11 backend.

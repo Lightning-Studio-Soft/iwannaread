@@ -21,6 +21,9 @@ mod x11;
 // iwannaread patch 0006: the Win32 backend; Wayland and X11 only on Linux.
 #[cfg(windows)]
 mod win32;
+// iwannaread patch 0007: the AppKit backend.
+#[cfg(target_os = "macos")]
+mod appkit;
 
 pub mod settings;
 

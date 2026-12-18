@@ -5471,7 +5471,7 @@ static BACKEND: std::sync::OnceLock<(iwr_surface::Backend, iced_layershell::Back
     std::sync::OnceLock::new();
 
 /// Run the overlay on `backend`. Call before [`run`]. Refuses a backend this
-/// build does not have (Win32, AppKit), with the reason.
+/// build does not have, with the reason.
 ///
 /// On X11, `IWR_X11_OVERRIDE_REDIRECT=1|0` forces the override-redirect
 /// overlay that re-raises itself over a focused fullscreen window (default:

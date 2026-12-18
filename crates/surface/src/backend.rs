@@ -310,8 +310,9 @@ fn win32_exclusion(shown_in_capture: bool, system: CaptureExclusion) -> CaptureE
     }
 }
 
-/// AppKit (Phase 4): not built. Its capabilities are the plan the S6
-/// prototype measured; `check` refuses everything.
+/// AppKit (Phase 4): the vendored iced_layershell's `appkit` module (patch
+/// 0007, `docs/phase4/appkit-backend.md`), the recipe the S6 and S8
+/// prototypes measured.
 #[derive(Debug, Clone, Copy, Default)]
 pub struct AppKit;
 
@@ -322,7 +323,7 @@ impl SurfaceBackend for AppKit {
 
     fn capabilities(&self) -> Capabilities {
         Capabilities {
-            available: false,
+            available: true,
             // NSPanel at .screenSaver level plus the full-screen-auxiliary
             // collection behaviour joins the full-screen app's Space (S6).
             stacking: Stacking::Guaranteed,
@@ -331,7 +332,8 @@ impl SurfaceBackend for AppKit {
             // canBecomeKey on the same non-activating panel (S6).
             sheet: SheetSupport::OnOverlayLayer,
             reserved_areas: ReservedAreas::Reachable,
-            // sharingType = .none, and SCContentFilter excluding ourselves.
+            // sharingType = .none on every panel (S6: out of `screencapture`
+            // on macOS 26.6); `capture_exclusion` says what this run does.
             capture_exclusion: CaptureExclusion::Excluded,
             needs_compositing_manager: false,
         }
@@ -339,19 +341,31 @@ impl SurfaceBackend for AppKit {
 
     fn check(&self, spec: &OverlaySurfaceSpec) -> Result<(), SurfaceError> {
         spec.validate()?;
-        // A non-activating panel never takes the keyboard by itself.
+        // A non-activating panel takes the keyboard only when clicked: the
+        // keys with no click (exclusive) are not promised.
         if spec.keyboard == KeyboardInteractivity::Exclusive {
             return Err(SurfaceError::Unsupported {
                 backend: Backend::AppKit,
                 field: "keyboard",
             });
         }
-        Err(SurfaceError::NotAvailable {
-            backend: Backend::AppKit,
-            phase: "Phase 4",
-        })
+        Ok(())
+    }
+
+    fn capture_exclusion(&self, spec: &OverlaySurfaceSpec) -> CaptureExclusion {
+        let shown = std::env::var_os(APPKIT_SHOW_IN_CAPTURE).is_some_and(|v| v == "1");
+        if spec.exclude_from_capture && !shown {
+            CaptureExclusion::Excluded
+        } else {
+            CaptureExclusion::NotExcluded
+        }
     }
 }
+
+/// The AppKit backend's evidence switch: `1` leaves its panels' sharing
+/// type at `.readOnly` (`third_party/iced_layershell/src/appkit/sys.rs`
+/// `shown_in_capture`), so the overlay is in every capture then.
+pub const APPKIT_SHOW_IN_CAPTURE: &str = "IWR_APPKIT_SHOW_IN_CAPTURE";
 
 /// The backend implementation for `backend`.
 pub fn for_backend(backend: Backend) -> &'static dyn SurfaceBackend {
@@ -403,15 +417,25 @@ mod tests {
     }
 
     #[test]
-    fn unbuilt_backends_refuse_everything_and_say_why() {
+    fn appkit_honours_every_surface_but_the_exclusive_picker() {
         let be = for_backend(Backend::AppKit);
-        assert!(!be.capabilities().available);
-        let err = be
-            .check(&OverlaySurfaceSpec::translator_overlay(
-                OutputSelector::Active,
-            ))
-            .unwrap_err();
-        assert!(matches!(err, SurfaceError::NotAvailable { .. }), "{err}");
+        assert!(be.capabilities().available);
+        for s in specs() {
+            let want = if s.keyboard == KeyboardInteractivity::Exclusive {
+                Err(SurfaceError::Unsupported {
+                    backend: Backend::AppKit,
+                    field: "keyboard",
+                })
+            } else {
+                Ok(())
+            };
+            assert_eq!(be.check(&s), want, "{}", s.namespace);
+        }
+        // The message an unbuilt backend would give still names its phase.
+        let err = SurfaceError::NotAvailable {
+            backend: Backend::AppKit,
+            phase: "Phase 4",
+        };
         assert!(err.to_string().contains("not built yet"), "{err}");
     }
 
@@ -484,8 +508,14 @@ mod tests {
             e != CaptureExclusion::Excluded,
             "{e:?}"
         );
+        // AppKit's sharingType = .none: excluded, unless the evidence
+        // switch is on in this environment.
+        let shown = std::env::var_os(APPKIT_SHOW_IN_CAPTURE).is_some_and(|v| v == "1");
+        let e = AppKit.capture_exclusion(&s);
+        assert_eq!(e == CaptureExclusion::Excluded, !shown, "{e:?}");
         s.exclude_from_capture = false;
         assert_eq!(Win32.capture_exclusion(&s), CaptureExclusion::NotExcluded);
+        assert_eq!(AppKit.capture_exclusion(&s), CaptureExclusion::NotExcluded);
     }
 
     #[test]
