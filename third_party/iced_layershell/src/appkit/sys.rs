@@ -296,12 +296,6 @@ pub fn screens(mtm: MainThreadMarker) -> Vec<Screen> {
         .collect()
 }
 
-/// The display of the screen with the key window, which is the one people
-/// type into ("active"); `None` when AppKit names none.
-pub fn active_display(mtm: MainThreadMarker) -> Option<u32> {
-    NSScreen::mainScreen(mtm).map(|s| display_id(&s))
-}
-
 /// The pointer in global top-left points.
 pub fn pointer(mtm: MainThreadMarker) -> (f64, f64) {
     let p = NSEvent::mouseLocation();

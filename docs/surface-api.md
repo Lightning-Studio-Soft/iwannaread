@@ -7,7 +7,7 @@ The contract between the app and each platform's overlay backend, frozen in Phas
 | Wayland layer-shell | Built | `iwr_surface::LayerShell`; iced_layershell |
 | X11, and GNOME through XWayland | Built (Phase 2) | `iwr_surface::X11`; `third_party/iced_layershell/src/x11/` |
 | Win32 | Built (Phase 3) | `iwr_surface::Win32`; `third_party/iced_layershell/src/win32/` (patch 0006) |
-| AppKit | Stub: refuses every spec with `NotAvailable` (Phase 4) | `iwr_surface::AppKit` |
+| AppKit | Built (Phase 4; checked on Linux, the Mac e2e is pending: [appkit-backend](phase4/appkit-backend.md)) | `iwr_surface::AppKit`; `third_party/iced_layershell/src/appkit/` (patch 0007) |
 
 ## Coordinates
 
@@ -70,9 +70,9 @@ Settings are a **sheet**, never a normal window: a normal window opened behind a
 
 - `capabilities()`, constant per backend:
 
-  | | Layer-shell | X11 | Win32 | AppKit (planned) |
+  | | Layer-shell | X11 | Win32 | AppKit |
   |---|---|---|---|---|
-  | `available` | yes | yes | yes | no |
+  | `available` | yes | yes | yes | yes |
   | `stacking` | `Guaranteed` | `BestEffort` (guaranteed on Mutter; elsewhere the override-redirect overlay re-raises itself) | `BestEffort` (a topmost game started later covers it) | `Guaranteed` |
   | `input_region` | `Exact` (`wl_region`) | `Exact` (XShape) | `Exact` (input windows) | `Exact` (proxy panels) |
   | `sheet` | `OnOverlayLayer` | `OnOverlayLayer` | `TopmostWindow` | `OnOverlayLayer` |
@@ -107,7 +107,7 @@ Compositor blur behind the backplates (`SetBlurRegion`) is a layer-shell extra o
 How each platform realises the spec. X11 details: [x11-overlay](phase2/x11-overlay.md), [x11-settings](phase2/x11-settings.md); Win32: [S6](spikes/S6-win32.md), [S6 on Windows](spikes/S6-win32-windows.md), [S7](spikes/S7-win32-iced.md); AppKit: [S6 AppKit](spikes/S6-appkit.md).
 
 
-| Spec | Wayland layer-shell (exists) | X11, incl. GNOME via XWayland (Phase 2: `third_party/iced_layershell/src/x11/`, ADR 0001) | Win32 (Phase 3: `third_party/iced_layershell/src/win32/`, patch 0006) | AppKit (Phase 4) |
+| Spec | Wayland layer-shell (exists) | X11, incl. GNOME via XWayland (Phase 2: `third_party/iced_layershell/src/x11/`, ADR 0001) | Win32 (Phase 3: `third_party/iced_layershell/src/win32/`, patch 0006) | AppKit (Phase 4: `third_party/iced_layershell/src/appkit/`, patch 0007) |
 |---|---|---|---|---|
 | Overlay layer | `zwlr_layer_shell_v1` layer `overlay` | ARGB window, `_NET_WM_STATE_ABOVE`, `_NET_WM_WINDOW_TYPE_UTILITY`. Openbox stacks a focused fullscreen window above ABOVE windows, so outside Mutter the overlay is override-redirect and re-raises itself when another window is mapped, restacked or activated (`X11Settings::override_redirect`, `IWR_X11_OVERRIDE_REDIRECT`; the managed control run on Openbox was covered by the game, docs/phase2/x11-overlay.md) | `WS_EX_TOPMOST`, best effort: re-raised on every foreground change **and** checked with a z-order query afterwards (the event alone lost the race, S6). A topmost game started later still covers it | `NSPanel` at level 1000 (`.screenSaver`) **plus** collection behaviour `canJoinAllSpaces \| canJoinAllApplications \| fullScreenAuxiliary \| stationary \| ignoresCycle`: the level orders windows only within a Space, so the panel must also join the full-screen app's Space (S6: the overlay with this set, shown before the app went full screen, appeared over it; a panel created on a full-screen Space showed with any flags. Keep the set) |
 | Anchors, margins, size | layer-surface anchor, margin, size | Window geometry from the RandR monitor's root rectangle: layer-shell placement (`x11/geometry.rs::place`) in logical pixels, times the scale. **On Mutter (managed) the monitor is cut to its work area** (`_GTK_WORKAREAS_D0`, else `_NET_WORKAREA`; `geometry::usable`), and that is the output the app is told: Mutter keeps undecorated managed windows inside it and moved a monitor-sized overlay 32 px down under the top bar. `_NET_WM_WINDOW_TYPE_DOCK` escapes the cut but broke pointer delivery to the game on GNOME 50, so it is not used | Window rect from the monitor's full rect (`rcMonitor`), not the work area (S6) | Frame from `NSScreen.frame` |

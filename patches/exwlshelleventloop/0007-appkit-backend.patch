@@ -236,10 +236,10 @@ index 00000000..c2285690
 +}
 diff --git a/third_party/iced_layershell/src/appkit/mod.rs b/third_party/iced_layershell/src/appkit/mod.rs
 new file mode 100644
-index 00000000..8ee59441
+index 00000000..0bc7a780
 --- /dev/null
 +++ b/third_party/iced_layershell/src/appkit/mod.rs
-@@ -0,0 +1,1503 @@
+@@ -0,0 +1,1535 @@
 +//! The AppKit backend of iced_layershell (iwannaread patch 0007).
 +//!
 +//! It runs the same daemon program as the layer-shell, X11 and Win32
@@ -671,16 +671,16 @@ index 00000000..8ee59441
 +        self.outputs.iter().find(|o| o.name == name)
 +    }
 +
-+    /// The output a new surface goes on: the named one, else the screen
-+    /// with the key window ("active"), else the primary.
++    /// The output a new surface goes on: the named one, else the primary
++    /// (`NSScreen.screens[0]`). There is no "active screen" for an app that
++    /// is never key: `NSScreen.mainScreen` follows our own key window
++    /// (docs/surface-api.md "Outputs"), so the app names the game's output.
 +    fn output_for(&self, spec: &NewLayerShellSettings) -> Option<&sys::Screen> {
 +        let named = match &spec.output_option {
 +            OutputOption::OutputName(n) => self.output_named(n),
 +            _ => None,
 +        };
-+        let active = sys::active_display(self.mtm);
 +        named
-+            .or_else(|| self.outputs.iter().find(|o| Some(o.display) == active))
 +            .or_else(|| self.outputs.iter().find(|o| o.primary))
 +            .or_else(|| self.outputs.first())
 +    }
@@ -895,7 +895,10 @@ index 00000000..8ee59441
 +        let physical_key =
 +            keyboard::key::Physical::Unidentified(keyboard::key::NativeCode::MacOS(k.code));
 +        let location = keyboard::Location::Standard;
-+        let (key, modified_key, text) = if let Some(named) = named_key(k.code) {
++        let (key, modified_key, text) = if let Some(named) = named_key(k.code)
++            .or_else(|| named_char(&k.text))
++            .or_else(|| named_char(&k.plain))
++        {
 +            let text = (named == keyboard::key::Named::Space && k.down)
 +                .then(|| iced_core::SmolStr::new(" "));
 +            (
@@ -1322,6 +1325,7 @@ index 00000000..8ee59441
 +            topmost,
 +            level = panel.level(),
 +            sharing_type = panel.sharingType().0,
++            collection = panel.collectionBehavior().0,
 +            ignores_mouse = panel.ignoresMouseEvents(),
 +            can_become_key = panel.canBecomeKeyWindow(),
 +            gpu = self.gpu.as_ref().map_or("", |g| g.info.as_str()),
@@ -1683,6 +1687,25 @@ index 00000000..8ee59441
 +    !c.is_control() && !('\u{f700}'..='\u{f8ff}').contains(&c)
 +}
 +
++/// The named key a control character stands for, for key events that carry
++/// a character and no key code (events posted with a Unicode string, as test
++/// drivers and some input methods post them).
++fn named_char(plain: &str) -> Option<keyboard::key::Named> {
++    use keyboard::key::Named as N;
++    let mut chars = plain.chars();
++    let c = chars.next()?;
++    if chars.next().is_some() {
++        return None;
++    }
++    Some(match c {
++        '\u{1b}' => N::Escape,
++        '\r' | '\u{3}' => N::Enter,
++        '\t' => N::Tab,
++        '\u{8}' | '\u{7f}' => N::Backspace,
++        _ => return None,
++    })
++}
++
 +/// macOS virtual key codes (`kVK_*`) of the keys iced names.
 +fn named_key(code: u16) -> Option<keyboard::key::Named> {
 +    use keyboard::key::Named as N;
@@ -1736,6 +1759,15 @@ index 00000000..8ee59441
 +    }
 +
 +    #[test]
++    fn control_characters_name_their_keys() {
++        use keyboard::key::Named as N;
++        assert_eq!(named_char("\u{1b}"), Some(N::Escape));
++        assert_eq!(named_char("\r"), Some(N::Enter));
++        assert_eq!(named_char("a"), None);
++        assert_eq!(named_key(53), Some(N::Escape));
++    }
++
++    #[test]
 +    fn levels_keep_inputs_above_overlays_and_sheets_on_top() {
 +        assert_eq!(level(Role::Overlay, true), 1000);
 +        assert!(level(Role::Input, true) > level(Role::Overlay, true));
@@ -1745,10 +1777,10 @@ index 00000000..8ee59441
 +}
 diff --git a/third_party/iced_layershell/src/appkit/sys.rs b/third_party/iced_layershell/src/appkit/sys.rs
 new file mode 100644
-index 00000000..ceb20374
+index 00000000..e51f8ba6
 --- /dev/null
 +++ b/third_party/iced_layershell/src/appkit/sys.rs
-@@ -0,0 +1,697 @@
+@@ -0,0 +1,691 @@
 +//! AppKit calls of the AppKit backend (iwannaread patch 0007): the panel and
 +//! view classes, the queue that carries their events to the backend, screens,
 +//! the wake-up from other threads and the Metal layer.
@@ -2045,12 +2077,6 @@ index 00000000..ceb20374
 +            }
 +        })
 +        .collect()
-+}
-+
-+/// The display of the screen with the key window, which is the one people
-+/// type into ("active"); `None` when AppKit names none.
-+pub fn active_display(mtm: MainThreadMarker) -> Option<u32> {
-+    NSScreen::mainScreen(mtm).map(|s| display_id(&s))
 +}
 +
 +/// The pointer in global top-left points.
