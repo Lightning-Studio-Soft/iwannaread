@@ -2,7 +2,22 @@
 
 Written 2026-12-17 on `lane/ci`. The method is the one the studio's Zig engine repository uses (a classifier of the changed paths, gate jobs as the required checks, the merge queue running everything, caches saved by branch runs and restored by pull requests); the code is this repository's own, for a Rust and Nix workspace.
 
-**Nothing here has run on GitHub.** The Actions jobs of this repository do not start: every run since 2026-12-06 ends in three seconds with the annotation "The job was not started because recent account payments have failed or your spending limit needs to be increased" (owner task: the organisation's *Billing & plans*). So every real CI timing below is either the last run that did start (2026-12-06, cold caches) or an estimate, and says so. What was checked here is in "Checked locally, and what only GitHub can prove" at the end.
+**Since 2026-12-17 it runs on GitHub.** The repository is public, so GitHub-hosted runners cost nothing and the minute multipliers below (Windows 2x, macOS 10x) applied only while it was private; the classifier still saves wall-clock time. The first fully green run is in "Measured on GitHub". Before that, no job of this repository started after 2026-12-06 (the organisation's Actions billing), so the "before" and "after" figures further down are the last run that did start (cold caches) and a model, and say so.
+
+## Measured on GitHub
+
+Run 50177555541 (2026-12-17, the pull request that made CI pass on the public repository), everything run because the change touched the workflow. The caches were cold: pull requests restore caches but only pushes to `main` save them, and none had run yet.
+
+| Job | Wall time |
+|---|---|
+| `changes` | 41 s |
+| `linux` (fmt, clippy, the workspace tests, deny, licences, notices, Wine, cross-checks) | 36 min 28 s |
+| `quality` | 14 min 9 s |
+| `native (windows-2025)` (ONNX Runtime, build, core tests) | 19 min 2 s |
+| `native (macos-26)` (the same) | 12 min 40 s |
+| the whole run, `changes` to `ci` | about 57 min, plus the macOS rerun below |
+
+GitHub sometimes finds no macOS arm64 runner: twice in the first nine runs the job was cancelled after 15 minutes with "The job was not acquired by Runner of type hosted even after multiple attempts" and a notice about capacity. Rerun that job (`gh run rerun <id> --failed`); a merge-queue entry it hits drops out of the queue and has to be added again.
 
 ## What was wrong
 
@@ -22,13 +37,13 @@ Written 2026-12-17 on `lane/ci`. The method is the one the studio's Zig engine r
 |---|---|
 | Pull request | `changes` classifies the paths; then only the jobs the change needs. A new push to the pull request cancels the old run. |
 | Merge queue (`merge_group`) | everything: Linux (whole workspace, deny, notices, Wine, cross-checks), Windows and macOS, quality. Never cancelled. |
-| Push to `main` or `phase-2` | everything, unless the merge queue already ran everything on this very tree (`scripts/ci/tree-verified.sh`: a squash of a queue entry lands the tree the queue checked); then every job is skipped and the run says which queue run vouches for it. Never cancelled. |
+| Push to `main` | everything, unless the merge queue already ran everything on this very tree (`scripts/ci/tree-verified.sh`: a squash of a queue entry lands the tree the queue checked); then every job is skipped and the run says which queue run vouches for it. Never cancelled. |
 | `workflow_dispatch` | everything. |
 | Nightly (03:17 UTC) | `nightly.yml`: only if the commit differs from the one the last green scheduled run checked (`scripts/ci/since-last-run.sh`; a failed last run runs again): the e2e matrix, the L0 checks (fuzz, Miri, ASan, fault injection) and the criterion benchmarks. It repeats no test of `ci.yml`. |
 | Weekly (Monday) | `weekly.yml`: the model canary with downloads. It now holds the HEAD checks too: the daily HEAD-only canary the nightly ran was a subset of it. |
 | `rerecord.yml` | by hand, as before. |
 
-`ci` is the one required check. It is green when every job under it passed or was skipped on purpose, red when any failed or was cancelled or when the classifier did not finish (`scripts/ci/gate.sh`, `gate_test.sh`). It reports on `merge_group` too. `scripts/github/ruleset-main.json` lists it; `apply-rules.sh` leaves it out until run with `REQUIRE_CI=1` (a required check that never reports would block every merge, and nothing reports today).
+`ci` is the one required check. It is green when every job under it passed or was skipped on purpose, red when any failed or was cancelled or when the classifier did not finish (`scripts/ci/gate.sh`, `gate_test.sh`). It reports on `merge_group` too. `scripts/github/ruleset-main.json` lists it; `apply-rules.sh` leaves it out unless run with `REQUIRE_CI=1` (a required check that never reports would block every merge); it has been required here since 2026-12-18.
 
 Concurrency: a pull request's group is its ref and cancels superseded runs; every other event has a group of its own (the run id), so no main or merge-queue run is cancelled or held behind another.
 
@@ -56,7 +71,7 @@ Derived decisions, each a list of the affected packages intersected with the one
 
 **Quality** (`quality` job) runs steps, not a block: the OCR models, the synthetic set and the CER gates when `iwr-vision`, `iwr-models`, `models.toml`, OCR data or the OCR scripts changed (the package's own files, not its dependents'); the mini games' OCR when `iwr-minigames`, `iwr-ui`, `iwr-vision` or `iwr-models` changed; the MT eval when `iwr-translate`, `iwr-local-ai`, `eval/mt` or `tools/mt-eval` changed. The merge queue runs all of it, so a distant effect is caught before it lands. The criterion benchmarks (no gate, report only) moved to the nightly.
 
-**Native Windows and macOS** (macOS costs 10x a Linux minute, Windows 2x, on a private repository) run on the merge queue, a push to `main`/`phase-2` that the queue did not check, and by hand; on a pull request only when `native` is true: a changed file of a package they build that has a platform `cfg` (`windows`, `target_os`, `unix`, `macos`…), a name that says a platform, a crate manifest or a build script. Everything else is type-checked for both targets and, for Windows, run under Wine, on Linux. They also wait for the Linux job (`needs`), so a change that fails clippy never pays for them. This is the one place the rule is a judgement: widen it by editing `platform_re` and `native_pkgs` in `changes.sh`.
+**Native Windows and macOS** (macOS costs 10x a Linux minute, Windows 2x, on a private repository) run on the merge queue, a push to `main` that the queue did not check, and by hand; on a pull request only when `native` is true: a changed file of a package they build that has a platform `cfg` (`windows`, `target_os`, `unix`, `macos`…), a name that says a platform, a crate manifest or a build script. Everything else is type-checked for both targets and, for Windows, run under Wine, on Linux. They also wait for the Linux job (`needs`), so a change that fails clippy never pays for them. This is the one place the rule is a judgement: widen it by editing `platform_re` and `native_pkgs` in `changes.sh`.
 
 ## Jobs
 
@@ -76,7 +91,7 @@ Every artifact has a retention (7 to 30 days), every action is pinned to a commi
 
 - **The Nix store: cache.nixos.org alone.** The default shell is 5.7 GB (589 store paths); the Windows shell 4.9 GB; the nightly one 4.8 GB. In the last nightly that ran, fetching 558 paths and unpacking the flake inputs took 72 s before the first `Compiling`. A GitHub-cache copy of it would take about as long to restore, would eat a fifth or more of the 10 GB the repository gets, and the only action that offered it failed on every run. The FlakeHub and Cachix routes need an account and a secret (CI has none). So no Nix cache action; the Nix installer is pinned at v16, the version that ran.
 - **Cargo**: `Swatinem/rust-cache` per job (`linux`, `quality`, `l0`, `native-<os>`), keyed on `Cargo.lock` by the action and on `flake.lock` by us (the toolchain is Nix's, which the action cannot see). Saved only by a push or a run by hand, restored by pull requests and the nightly (`save-if`). The nightly e2e job restores the `linux` cache (a dev build of the same dependencies), the benchmark job the `quality` one. `CARGO_INCREMENTAL=0` and `CARGO_PROFILE_DEV_DEBUG=line-tables-only` keep the caches and the disk small; the dependencies build at `opt-level = 2`, which is what makes a cold build slow.
-- **A caveat that is GitHub's**: a pull request reads its base branch's caches, but a merge-queue run reads only the default branch's. While `main` is the Phase 0 branch and `phase-2` the working one, queue runs and pull requests into `phase-2` start from what a push to `phase-2` saved only for the pull requests; once the working branch is the default one this goes away.
+- **Cache scope**: a pull request reads its base branch's caches, and a merge-queue run only the default branch's. Both are `main`, so both start from what a push to `main` saved.
 - **Models and fonts**: `actions/cache` for the OCR models (keyed on `dev-models.tsv`) and the synthetic-set fonts (keyed on `fetch-fonts.sh`), as before, now only for the steps that read them.
 - **What defeats a cache across runners**: nothing in the repository sets `target-cpu` or `RUSTFLAGS`; the workspace path is the same on every GitHub runner of an OS; the Windows MinGW flag names a Nix store path that changes only with `flake.lock`, which is in the key. Verified by `git grep`, not by a run.
 - **Disk**: a bare runner has about 14 GB free. `scripts/ci/free-disk.sh` deletes the preinstalled Android, .NET, Haskell, Boost and CodeQL toolchains in the background (about 25 GB) in the jobs that build.
@@ -144,19 +159,14 @@ Read it with its limits: "before" is one run per commit (the old workflow ran tw
 
 ## What is not measured
 
-- Every timing on GitHub after 2026-12-06: no run has started. The "after" columns are a model, not a measurement.
+- Warm-cache timings: the one measured run (above) was cold, so the "after" columns are still a model, not a measurement.
 - Whether `Swatinem/rust-cache` restores across the `linux` and nightly jobs the way it should, and how large the caches get against the 10 GB limit (the `linux` cache holds the dev-profile dependencies and the MinGW target; if GitHub evicts it, the Wine step is the first to split into its own job).
-- The cache scope while `main` is not the working branch (above).
-- The native jobs on a hosted runner. `scripts/ci/ort.sh` ran for Linux and, with the portable crates built and tested, for macOS on the test Mac (arm64; the runner image differs in its Xcode and its caches). The Windows branch (`cygpath`, the DLL directory on `PATH`) follows the working PC script and has not run anywhere.
 - `act`: not run; it needs Docker images pulled from the network and cannot run the Nix, Windows or macOS jobs anyway. The workflow logic is covered by `actionlint`, `shellcheck` and the script tests instead.
 - The Nix installer action v16 is what ran last; newer majors exist and are untested here.
 
 ## Owner tasks
 
-- Fix the organisation's Actions billing (*Billing & plans*: the payment or the spending limit). Until then no job starts, on any workflow.
-- A schedule runs the default branch's workflows: `main` still holds the Phase 0 `nightly-e2e`, which fails every night (disk space, now billing). It stops when `phase-2` reaches `main`, or if someone with admin rights disables that workflow.
-- When a `ci` run has reported on a pull request, run `REQUIRE_CI=1 scripts/github/apply-rules.sh Lightning-Studio-Soft/iwannaread` so the merge queue waits on it.
-- If the repository goes public, standard GitHub-hosted runners are free there, which changes the arithmetic above (the minute multipliers apply to private repositories only); the classifier would still save the wall-clock time.
+None open. Done: the repository went public on 2026-12-17 (its jobs start, on free runners), `main` holds the current workflows (a schedule runs the default branch's files), and `ci` has been a required check since 2026-12-18 (`REQUIRE_CI=1 scripts/github/apply-rules.sh Lightning-Studio-Soft/iwannaread`, after the first green run).
 
 ## Checked locally, and what only GitHub can prove
 
@@ -175,3 +185,5 @@ Run on this branch with the workflow's commands, on a machine at load 50 to 95 (
 | warm one-package runs (touch one file, then clippy and test of that package) | `iwr-wl-input`: 32 s and 34 s; the store set: clippy 31 s |
 
 **Only GitHub can prove**: that a runner starts at all (the billing block); the caches (their restore across jobs, their size against the 10 GB limit, the merge-queue scope); the Nix installer action on a fresh runner; `native` on a hosted Windows runner (`ort.sh win-x64` with PowerShell or `unzip`, the DLL on `PATH`) and on a hosted macOS image; the real minutes behind every "after" figure; the gate and the concurrency rules (they need events); the `ci` check name appearing in the ruleset (`REQUIRE_CI=1`).
+
+**Proven on GitHub since** (run 50177555541): a runner starts; the Nix installer on a fresh runner; `native` on hosted Windows and macOS, after the fixes the first runs needed (`ort.sh` reading its checksum from stdin and unpacking under a `.zip` name on Windows, LF checkouts through `.gitattributes`, a hotkey test that no longer depends on timing); the gate; `ci` in the ruleset. Still open: the caches and the warm-cache minutes.
