@@ -574,10 +574,14 @@ while ((Get-Date) -lt $end) {
     if ($kind -eq 'notice overlay') { $notice = $true }
   }
   $hosts += @(ConsoleHosts @($ps | ForEach-Object { $_.ProcessId })).Count
-  if ($seen['notice overlay'] -and -not $noticeShot) {
-    Start-Sleep 1.5
-    Shot 09-download-notice @($MR[0], $MR[1], $MR[2], $MR[3])
-    $noticeShot = $true
+  # The download takes seconds: capture the notice as soon as it shows its text.
+  if ($notice -and -not $noticeShot) {
+    $ns = Status
+    if ($ns -and "$($ns.text)" -match 'ownload') {
+      Shot 09-download-notice @($MR[0], $MR[1], $MR[2], $MR[3])
+      $noticeShot = $true
+      Info "the notice overlay's text: $($ns.text)"
+    }
   }
   # The notice overlay answers ctl too: wait for it to go and for `run`'s own log.
   if (-not $dl -and -not $notice -and $seen['download-models'] -and (Test-Path $plog2) -and $null -ne (Status)) { $up = $true; break }
