@@ -44,7 +44,7 @@ mkdir -p "$out"
 rm -f "$out/$part"-* 2>/dev/null
 
 e2e_start
-case "$XDG_RUNTIME_DIR" in /tmp/claude-1000/iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
+case "$XDG_RUNTIME_DIR" in */iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
 app_pid=; game_pid=
 finish() {
   if [ -n "$app_pid" ]; then

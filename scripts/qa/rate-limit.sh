@@ -27,7 +27,7 @@ main=$(cd "$root" && git rev-parse --path-format=absolute --git-common-dir 2>/de
 cache=${IWR_DEV_MODELS:-$(dirname "${main:-$root/.git}")/.cache/models}
 py=$(nix build --builders "" --inputs-from "$root" --no-link --print-out-paths nixpkgs#python3)/bin/python3
 e2e_start
-case "$XDG_RUNTIME_DIR" in /tmp/claude-1000/iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
+case "$XDG_RUNTIME_DIR" in */iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
 export IWR_NO_HOTKEYS=1 IWR_NO_SETUP=1 IWR_NO_TRAY=1
 export HTTPS_PROXY=http://127.0.0.1:1 https_proxy=http://127.0.0.1:1 NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost
 ctl() { "$app" ctl "$@"; }

@@ -48,7 +48,7 @@ trap cleanup EXIT
 "$pp/portals.sh" start cosmic "$state" "$persist" >>"$work/harness.log" 2>&1 || { note "FATAL portal stack did not start"; exit 1; }
 # shellcheck disable=SC1091
 source "$state/env"; source "$state/portal-env"
-case "$XDG_RUNTIME_DIR" in /tmp/claude-1000/iwr-rt"$num") ;; *) note "FATAL refusing XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR"; exit 2 ;; esac
+case "$XDG_RUNTIME_DIR" in */iwr-rt"$num") ;; *) note "FATAL refusing XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR"; exit 2 ;; esac
 case "$DBUS_SESSION_BUS_ADDRESS" in "" | *"/run/user/"*) note "FATAL refusing session bus"; exit 2 ;; esac
 note "session: XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR DBUS_SESSION_BUS_ADDRESS=$DBUS_SESSION_BUS_ADDRESS DBUS_SYSTEM_BUS_ADDRESS=$DBUS_SYSTEM_BUS_ADDRESS"
 sed 's/^/  /' "$state/portal-versions.txt" >>"$summary"
@@ -76,7 +76,7 @@ check "the driver exits 0" test "$rc" -eq 0
 
 cleanup; trap - EXIT
 sleep 1
-if left=$("$repo/scripts/e2e/leftovers.sh" "/tmp/claude-1000/iwr-rt$num"); then
+if left=$("$repo/scripts/e2e/leftovers.sh" "$XDG_RUNTIME_DIR"); then
   note "PASS no process left in the session"
 else
   note "FAIL processes left: $left"; fails=$((fails + 1))

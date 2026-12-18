@@ -43,7 +43,7 @@ trap cleanup EXIT
 "$root/scripts/gnome/session.sh" start "$disp" "$st" >"$out/$p-harness.log" 2>&1 || { echo "gnome failed"; tail "$out/$p-harness.log"; exit 1; }
 # shellcheck disable=SC1091
 source "$st/env"
-case "$XDG_RUNTIME_DIR" in /tmp/claude-1000/iwr-rt*) ;; *) echo "refusing $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
+case "$XDG_RUNTIME_DIR" in */iwr-rt*) ;; *) echo "refusing $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
 case "${DBUS_SESSION_BUS_ADDRESS:-}" in "" | */run/user/*) echo "refusing the bus" >&2; exit 2 ;; esac
 "$root/spikes/capture/portal-persist/scripts/portals.sh" start gnome "$st" "$st/persist" >>"$out/$p-harness.log" 2>&1 \
   || { echo "portals failed"; exit 1; }

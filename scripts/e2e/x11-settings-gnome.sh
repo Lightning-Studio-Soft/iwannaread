@@ -47,7 +47,7 @@ cat /proc/loadavg >"$out/loadavg.txt"
 "$G/session.sh" start "$disp" "$state" || exit 1
 # shellcheck disable=SC1091
 source "$state/env"
-case "$XDG_RUNTIME_DIR" in /tmp/claude-1000/iwr-rt*) ;; *) echo "not an isolated runtime dir" >&2; exit 2 ;; esac
+case "$XDG_RUNTIME_DIR" in */iwr-rt*) ;; *) echo "not an isolated runtime dir" >&2; exit 2 ;; esac
 work=$state/work; mkdir -p "$work" "$state/app-config" "$state/app-data"
 export XDG_CONFIG_HOME=$state/app-config XDG_DATA_HOME=$state/app-data
 export IWR_CONTROL_SOCKET=$XDG_RUNTIME_DIR/iwannaread.sock IWR_NO_SETUP=1 IWR_NO_HOTKEYS=1

@@ -18,6 +18,8 @@
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")/../.." && pwd)
+# shellcheck source=/dev/null
+source "$root/scripts/rt.sh"
 app=com.lightningstudiosoft.iwannaread
 manifest=$root/packaging/flatpak/$app.yml
 cache=$root/.cache/packaging
@@ -34,8 +36,8 @@ export TMPDIR=$root/.cache/tmp
 # and ignore the user's git config: its LFS filter needs a git-lfs binary that
 # is not installed, and cargo (libgit2) never runs LFS either.
 export XDG_CACHE_HOME=$cache/xdg-cache GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
-rt=/tmp/claude-1000/iwr-rt${IWR_FP_RT:-249}
-mkdir -p "$(dirname "$rt")"; [ -d "$rt" ] || mkdir -m 700 "$rt"
+rt=$(iwr_rt_dir "${IWR_FP_RT:-249}") || exit 1
+[ -d "$rt" ] || mkdir -m 700 "$rt"
 export XDG_RUNTIME_DIR=$rt
 
 flathub=https://dl.flathub.org/repo/flathub.flatpakrepo

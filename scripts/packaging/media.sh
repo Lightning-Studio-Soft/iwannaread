@@ -16,7 +16,7 @@
 #
 # The screenshots at 1280x800 are `shot` PNGs (oxipng them after). The store shots in
 # packaging/screenshots are scripts/packaging/screenshots.sh. Displays 336-339,
-# runtime dirs /tmp/claude-1000/iwr-rt336..339.
+# runtime dirs $IWR_RT_BASE/iwr-rt336..339.
 #
 # Needs: cargo build --release -p iwannaread -p iwr-minigames --bins and
 # cargo build -p iwr-wl-input; the dev shell (sway, grim, ffmpeg); wf-recorder from
@@ -64,7 +64,7 @@ cat /proc/loadavg >"$out/$part-loadavg-start.txt"
 bin=$dbgbin  # lib.sh's input tool is the debug build
 e2e_start
 bin=$rel
-case "$XDG_RUNTIME_DIR" in /tmp/claude-1000/iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
+case "$XDG_RUNTIME_DIR" in */iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
 mkdir -p "$state/config/iwannaread" "$state/data" "$state/cache"
 export XDG_CONFIG_HOME=$state/config XDG_DATA_HOME=$state/data XDG_CACHE_HOME=$state/cache
 app_pid=; game_pid=; rec_pid=

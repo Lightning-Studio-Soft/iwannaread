@@ -4,6 +4,8 @@
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 bin=$root/target/debug
+# shellcheck source=/dev/null
+source "$root/scripts/rt.sh"
 mkdir -p "$out"; out=$(cd "$out" && pwd)
 state=$root/.cache/sessions/e2e-$(basename "$0" .sh)-$comp-$disp
 rm -rf "$state"

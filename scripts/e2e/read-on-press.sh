@@ -55,7 +55,7 @@ trap 'exit 1' TERM INT
 if [ "$comp" = sway ]; then
   e2e_start
 else
-  rt=/tmp/claude-1000/iwr-rt$disp
+  rt=$(iwr_rt_dir "$disp") || exit 1
   rm -rf "$rt"; mkdir -p "$rt"; chmod 700 "$rt"
   unset WAYLAND_DISPLAY
   export DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/system_bus_socket
@@ -74,7 +74,7 @@ else
   use_wl_input=0
   shot() { import -window root "$out/$1"; }
 fi
-case "$XDG_RUNTIME_DIR" in /tmp/claude-1000/iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
+case "$XDG_RUNTIME_DIR" in */iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
 export IWR_CONTROL_SOCKET=$XDG_RUNTIME_DIR/iwannaread.sock
 bin=$rel
 wait_until() { local n=$1 i; shift; for i in $(seq "$n"); do "$@" && return 0; sleep 0.1; done; return 1; }

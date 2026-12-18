@@ -20,7 +20,10 @@ cd "$repo" || exit 1
 # The display number must parse and must not be 0 (:0, :0.0, 00, ...).
 case $num in ''|*[!0-9]*) echo "not a display number: $num" >&2; exit 1 ;; esac
 [ $((10#$num)) -eq 0 ] && { echo "refusing the live display" >&2; exit 1; }
-export XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt$num
+# shellcheck source=/dev/null
+source "$repo/scripts/rt.sh"
+XDG_RUNTIME_DIR=$(iwr_rt_dir "$num") || exit 1
+export XDG_RUNTIME_DIR
 mkdir -p "$XDG_RUNTIME_DIR" "$out"
 log="$out/xdotool-run.txt"
 : >"$log"

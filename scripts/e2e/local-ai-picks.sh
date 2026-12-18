@@ -13,7 +13,7 @@
 # Build first: cargo build -p iwannaread -p iwr-wl-input -p iwr-minigames --bins --examples && cargo build -p iwr-local-ai --examples
 # Environment: IWR_MODELS_DIR is made per run (OCR models linked from .cache/models), IWR_LLAMA_SERVER (default: the survey's
 # llama.cpp b13007), IWR_PICKS_FILE (the real Hy-MT3 1.8B file for the mirror).
-# Displays 320-323; runtime dirs /tmp/claude-1000/iwr-rt320..323.
+# Displays 320-323; runtime dirs $IWR_RT_BASE/iwr-rt320..323.
 set -uo pipefail
 # Big downloads (models, mirrors, Ollama) go under IWR_BIG_DIR: point it at a disk with room.
 big=${IWR_BIG_DIR:-$(cd "$(dirname "$0")/../.." && pwd)/.cache/big}
@@ -36,7 +36,7 @@ cat /proc/loadavg >"$out/$part-loadavg-start.txt"
 pgrep -x iwannaread >/dev/null && echo "note: another iwannaread is running (loadavg $(cat /proc/loadavg))"
 
 e2e_start
-case "$XDG_RUNTIME_DIR" in /tmp/claude-1000/iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
+case "$XDG_RUNTIME_DIR" in */iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
 mkdir -p "$state/config/iwannaread" "$state/data" "$state/cache"
 export XDG_CONFIG_HOME=$state/config XDG_DATA_HOME=$state/data XDG_CACHE_HOME=$state/cache
 : "${IWR_LLAMA_SERVER:=$big/model-survey/llama/b13007/llama-b13007/llama-server}"

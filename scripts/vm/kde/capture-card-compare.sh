@@ -11,11 +11,13 @@
 set -euo pipefail
 dir=${1:?capture-card output dir}
 root=$(cd "$(dirname "$0")/../../.." && pwd)
+# shellcheck source=/dev/null
+source "$root/scripts/rt.sh"
 bin=${IWR_BIN:-$root/target/release}
 ref=$dir/ref
 "$bin/iwr-hdmi-sim" --png-out "$ref/vn" >/dev/null
 "$bin/iwr-hdmi-sim" --png-out "$ref/rhythm" --scene rhythm >/dev/null
-rt=/tmp/claude-1000/iwr-rt-compare
+rt=$(iwr_rt_dir compare) || exit 1
 mkdir -p "$rt"
 probe() {
   env -u DBUS_SESSION_BUS_ADDRESS -u DISPLAY -u WAYLAND_DISPLAY XDG_RUNTIME_DIR="$rt" "$bin/iwr-capture-probe" "$@"

@@ -28,7 +28,7 @@
 # IWR_E2E_TRANSLATOR (echo, default; opus-mt for real translations),
 # IWR_E2E_TASKSET (CPUs to pin the app alone to, e.g. 0-3), IWR_SPAN_LOG (span
 # timings, scripts/e2e/latency.sh).
-# Displays 256-259; runtime dirs /tmp/claude-1000/iwr-rt256..259.
+# Displays 256-259; runtime dirs $IWR_RT_BASE/iwr-rt256..259.
 set -uo pipefail
 
 part=${1:?all, novel-subtitle, novel-area, rhythm-area or novel-default}
@@ -62,7 +62,7 @@ done
 rm -f "$out/$part"-* 2>/dev/null
 
 e2e_start
-case "$XDG_RUNTIME_DIR" in /tmp/claude-1000/iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
+case "$XDG_RUNTIME_DIR" in */iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
 app_pid=; game_pid=; poll_pid=
 finish() {
   [ -n "$poll_pid" ] && kill "$poll_pid" 2>/dev/null

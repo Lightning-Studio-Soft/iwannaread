@@ -92,7 +92,7 @@ if [ "$comp" = kde ]; then
   "$pp/kwin-virtual.sh" start "$disp" "$state" >>"$out/$p-harness.log" 2>&1 || { echo "kwin failed"; tail "$out/$p-harness.log"; exit 1; }
   # shellcheck disable=SC1091
   source "$state/env"
-  case "$XDG_RUNTIME_DIR" in /tmp/claude-1000/iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
+  case "$XDG_RUNTIME_DIR" in */iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
   "$pp/portals.sh" start kde "$state" "$persist" >>"$out/$p-harness.log" 2>&1 || { echo "portal stack failed"; exit 1; }
   # shellcheck disable=SC1091
   source "$state/portal-env"
@@ -114,7 +114,7 @@ else
   cleanup() { stop_app; e2e_cleanup; }
 fi
 trap cleanup EXIT
-case "$XDG_RUNTIME_DIR" in /tmp/claude-1000/iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
+case "$XDG_RUNTIME_DIR" in */iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
 export IWR_NO_HOTKEYS=1 IWR_NO_SETUP=1
 
 # ---- how to run the packaged app

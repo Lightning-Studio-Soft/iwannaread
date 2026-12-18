@@ -24,7 +24,7 @@
 # The engine is the built-in one (OPUS-MT). Build first:
 #   cargo build --release -p iwannaread -p iwr-minigames --bins
 #   cargo build -p iwr-wl-input
-# Displays 300-304; runtime dirs /tmp/claude-1000/iwr-rt300..304.
+# Displays 300-304; runtime dirs $IWR_RT_BASE/iwr-rt300..304.
 #
 # KDE only, IWR_FR_WINDOW (docs/phase2/kde-box.md):
 #   windowed (default), maximized, fullscreen  the game's window state
@@ -139,7 +139,7 @@ elif [ "$comp" = kde ]; then
     rm -rf "$d"
   }
 else
-  rt=/tmp/claude-1000/iwr-rt$disp
+  rt=$(iwr_rt_dir "$disp") || exit 1
   rm -rf "$rt"; mkdir -p "$rt"; chmod 700 "$rt"
   unset WAYLAND_DISPLAY
   export DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/system_bus_socket
@@ -169,7 +169,7 @@ shot() {
   shot_s=$(awk -v s="$shot_s" -v a="$a" -v b="$(date +%s.%N)" 'BEGIN { printf "%.2f", s + b - a }')
 }
 if [ "$comp" != kde ]; then
-  case "$XDG_RUNTIME_DIR" in /tmp/claude-1000/iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
+  case "$XDG_RUNTIME_DIR" in */iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
   export IWR_CONTROL_SOCKET=$XDG_RUNTIME_DIR/iwannaread.sock
 fi
 park() { move 1275 6; }

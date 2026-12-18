@@ -28,7 +28,7 @@
 #                       for the compositor, XWayland and gsd-xsettings.
 #
 # Isolation, and why each piece exists:
-#   * Own XDG_RUNTIME_DIR (/tmp/claude-1000/iwr-rt<N>), scratch XDG_* dirs and HOME,
+#   * Own XDG_RUNTIME_DIR ($IWR_RT_BASE/iwr-rt<N>, default /tmp/iwr-<uid>), scratch XDG_* dirs and HOME,
 #     GSETTINGS_BACKEND=keyfile: the user's dconf and config are never read or written.
 #   * Own session bus and own (empty) "system" bus, both from bus.conf: GNOME
 #     Shell cannot reach logind, the real session bus or any system service.
@@ -57,6 +57,8 @@
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
+# shellcheck source=/dev/null
+source "$here/../rt.sh"
 cmd=${1:?usage: session.sh start|stop ...}
 
 wait_for() { # wait_for <seconds> <test command...>
@@ -77,7 +79,7 @@ start)
   state=$(cd "$state" && pwd)
   rm -rf "${state:?}"/{cfg,data,state,cache,home,log}
   mkdir -p "$state"/{cfg/glib-2.0/settings,data,state,cache,home,log}
-  rt=/tmp/claude-1000/iwr-rt$disp # short: Unix socket paths are limited to 108 bytes
+  rt=$(iwr_rt_dir "$disp") # short: Unix socket paths are limited to 108 bytes
   rm -rf "$rt"; mkdir -p -m 700 "$rt"
   echo "$rt" >"$state/rt"
 

@@ -7,7 +7,7 @@ pub fn require_isolated_session() {
     let rt = std::env::var("XDG_RUNTIME_DIR").unwrap_or_default();
     let bus = std::env::var("DBUS_SESSION_BUS_ADDRESS").unwrap_or_default();
     let sys = std::env::var("DBUS_SYSTEM_BUS_ADDRESS").unwrap_or_default();
-    let ok_rt = rt.starts_with("/tmp/claude-1000/iwr-rt");
+    let ok_rt = rt.contains("/iwr-rt");
     let ok_bus = !bus.is_empty() && !bus.contains("/run/user/");
     // No system bus, or scripts/gnome/session.sh's empty private one.
     let ok_sys =

@@ -8,7 +8,10 @@ set -uo pipefail
 
 ROOT=$(git rev-parse --show-toplevel)
 OUT=$ROOT/docs/verification/phase1/store-models
-SCRATCH=/tmp/claude-$(id -u)/iwr-evidence-store-models
+# shellcheck source=/dev/null
+source "$ROOT/scripts/rt.sh"
+SCRATCH=$(iwr_rt_base) || exit 1
+SCRATCH=$SCRATCH/iwr-evidence-store-models
 mkdir -p "$OUT"
 cd "$ROOT" || exit 1
 what=${1:-all}

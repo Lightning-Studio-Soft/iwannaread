@@ -7,7 +7,7 @@
 #
 #   scripts/e2e/capture-all.sh [out-dir]     # default docs/verification/phase1/capture
 #
-# Displays 180-188 (runtime dirs /tmp/claude-1000/iwr-rt18N). About 20 minutes.
+# Displays 180-188 (runtime dirs $IWR_RT_BASE/iwr-rt18N). About 20 minutes.
 # Sequential on purpose: latency and frame-rate numbers are not shared with
 # another test's GPU load (the machine itself is shared; loadavg is recorded).
 set -uo pipefail

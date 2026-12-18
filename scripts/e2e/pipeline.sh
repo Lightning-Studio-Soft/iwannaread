@@ -97,7 +97,7 @@ if [ "$comp" = kde ]; then
     >"$persist/data/applications/$appid.desktop"
   # shellcheck disable=SC1091
   source "$state/env"
-  case "$XDG_RUNTIME_DIR" in /tmp/claude-1000/iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
+  case "$XDG_RUNTIME_DIR" in */iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
   "$pp/portals.sh" start kde "$state" "$persist" >>"$out/harness.log" 2>&1 || { echo "portal stack failed"; exit 1; }
   # shellcheck disable=SC1091
   source "$state/portal-env"
@@ -112,7 +112,7 @@ else
   e2e_start
   trap 'stop_app; e2e_cleanup' EXIT
 fi
-case "$XDG_RUNTIME_DIR" in /tmp/claude-1000/iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
+case "$XDG_RUNTIME_DIR" in */iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
 
 events=$out/events.jsonl
 plog=$out/pipeline.jsonl
