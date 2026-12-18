@@ -55,6 +55,8 @@ deps)
   in_build flatpak --user install -y --noninteractive flathub \
     org.freedesktop.Sdk//26.08 org.freedesktop.Platform//26.08 \
     org.freedesktop.Sdk.Extension.rust-stable//26.08 org.freedesktop.Sdk.Extension.llvm22//26.08
+  # flathub-lint runs Flathub's own linter from this app.
+  in_build flatpak --user install -y --noninteractive flathub org.flatpak.Builder
   in_build flatpak --user list --columns=application,version,branch,active
   ;;
 sources)
