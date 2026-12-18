@@ -466,7 +466,9 @@ mod tests {
     /// A provider that only has `poll`, as the older ones: `wait` still works.
     #[test]
     fn the_default_wait_sits_on_poll() {
-        struct Late(std::time::Instant);
+        // Fires on its fifth poll. Counting polls instead of time: a busy
+        // machine can oversleep a 10 ms wait by tens of milliseconds.
+        struct Late(u32);
         impl HotkeyProvider for Late {
             fn id(&self) -> &'static str {
                 "late"
@@ -475,12 +477,17 @@ mod tests {
                 Ok(Vec::new())
             }
             fn poll(&mut self) -> Option<String> {
-                (self.0.elapsed() >= Duration::from_millis(60)).then(|| "toggle".to_owned())
+                self.0 += 1;
+                (self.0 >= 5).then(|| "toggle".to_owned())
             }
         }
-        let mut p = Late(std::time::Instant::now());
+        let mut p = Late(0);
+        // Polls on entry and once after its only sleep, then times out.
         assert_eq!(p.wait(Duration::from_millis(10)), None, "times out first");
+        assert!(p.0 <= 2, "{} polls in a 10 ms wait", p.0);
+        // Keeps polling across sleeps until the provider fires, then stops.
         assert_eq!(p.wait(Duration::from_secs(5)).as_deref(), Some("toggle"));
+        assert_eq!(p.0, 5);
         let mut cli = CliVerbHotkeys;
         let t = std::time::Instant::now();
         assert_eq!(cli.wait(Duration::from_millis(50)), None);

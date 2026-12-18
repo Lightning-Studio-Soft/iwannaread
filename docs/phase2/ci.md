@@ -64,7 +64,7 @@ Derived decisions, each a list of the affected packages intersected with the one
 |---|---|---|---|
 | `changes` | always | 10 min | the classifier, its tests, the packaging checks (no Nix), the tree check on pushes |
 | `linux` | a Rust, deny, licence or notices change | 75 min | one Nix install and one cache for fmt, clippy, tests, deny, licences, notices, Wine, cross-checks; each step has its own condition; `fmt` is cheap, clippy before tests |
-| `native` (Windows, macOS) | as above, after `linux` | 60 / 45 min | `fail-fast: true`: a red Windows build cancels macOS, the dear one |
+| `native` (Windows, macOS) | as above, after `linux` | 60 / 45 min | `fail-fast: false` and `cargo test --no-fail-fast`: each platform reports every failing crate in one run (the repository is public, so neither runner costs anything) |
 | `quality` | as above, after `linux` | 60 min | |
 | `ci` | always | 5 min | the gate |
 | nightly `decide`, `e2e`, `l0`, `bench` | | 5, 60, 60, 45 min | `decide` is one minute that skips about 120 on a night nothing moved |

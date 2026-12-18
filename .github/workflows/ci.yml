@@ -181,14 +181,16 @@ jobs:
             nix develop -c cargo check --target "$t" "${pkgs[@]}"
           done
 
-  # The platform builds, on the runners that cost more per minute (Windows 2x, macOS 10x):
+  # The platform builds, on the runners a private repository pays more for (Windows 2x, macOS 10x):
   # for platform code on a pull request, always in the merge queue, on main and by hand, and
   # only once the Linux job is green, so a change that already fails clippy costs nothing here.
   native:
     needs: [changes, linux]
     if: ${{ !cancelled() && needs.changes.outputs.native == 'true' && needs.linux.result == 'success' }}
     strategy:
-      fail-fast: true
+      # Each platform reports its own failures: on a public repository a minute on either
+      # costs nothing, and a cancelled job hides what the other one found.
+      fail-fast: false
       matrix:
         os: [windows-2025, macos-26]
     runs-on: ${{ matrix.os }}
@@ -219,7 +221,7 @@ jobs:
           -p iwr-bus -p iwr-surface -p iwr-ui -p iwannaread -p iwr-store -p iwr-models
       - name: Core unit tests
         run: >
-          cargo test -p iwr-core -p iwr-capture -p iwr-vision -p iwr-translate
+          cargo test --no-fail-fast -p iwr-core -p iwr-capture -p iwr-vision -p iwr-translate
           -p iwr-bus -p iwr-surface -p iwr-store -p iwr-models
 
   # Quality gates (docs/phase2/quality.md), each for the change that feeds it: OCR CER per

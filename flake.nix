@@ -266,9 +266,14 @@
             CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER = "x86_64-w64-mingw32-gcc";
             CARGO_TARGET_X86_64_PC_WINDOWS_GNU_RUSTFLAGS = "-L native=${mingw.windows.pthreads}/lib";
             CARGO_TARGET_X86_64_PC_WINDOWS_GNU_RUNNER = "wine";
-            # Keep Wine's prefix out of the user's home.
-            WINEPREFIX = "/tmp/claude-1000/iwr-wineprefix";
             WINEDEBUG = "-all";
+            # Keep Wine's prefix out of the user's home: a per-user directory
+            # under /tmp (IWR_WINEPREFIX picks another), made here because Wine
+            # needs its parent to exist.
+            shellHook = ''
+              export WINEPREFIX="''${IWR_WINEPREFIX:-/tmp/iwr-wineprefix-$(id -u)}"
+              mkdir -p "$WINEPREFIX"
+            '';
             # Never let Wine open windows (setup dialogs) on the live desktop.
             DISPLAY = "";
             WAYLAND_DISPLAY = "";

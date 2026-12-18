@@ -1,0 +1,12 @@
+# Text files check out with LF on every OS. Without this, a Windows checkout with
+# core.autocrlf=true (GitHub's Windows runners set it) turns the golden files into CRLF,
+# and the tests that compare them byte for byte fail.
+* text=auto eol=lf
+
+# Byte-exact data is never converted: HTTP header fixtures keep their CRLF, fuzz seeds
+# and recorded evidence stay as captured, and the notices match cargo-about's output.
+**/tests/fixtures/** -text
+**/tests/data/** -text
+fuzz/seeds/** -text
+docs/verification/** -text
+THIRD-PARTY-NOTICES -text
