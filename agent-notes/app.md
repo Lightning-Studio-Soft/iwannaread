@@ -65,7 +65,9 @@ The pipeline's area is in global coordinates, so every change of `self.area` mus
 - `first_run::prepare` starts its `download-models` and notice children with `CREATE_NO_WINDOW`. ONNX Runtime is `onnxruntime.dll` next to the exe.
 - Tray and hotkeys: `shell.rs` spawns the Windows tray and uses `detect_provider` (the Windows provider); keys another program holds come back as sentences from `HotkeyProvider::unavailable()`, carried in `OverlayInput::HotkeysKeyless(ids, sentences)` and shown in Settings instead of the KDE hint.
 - Local AI: with no llama-server but a pinned build for this OS (`iwr_local_ai::runtime::asset()`), Settings does not block "Run by iwannaread"; it says the first start downloads the server, and shows `Manager::engine_progress()` while it does (`local_ai.rs` `engine_download_text`).
-- Not yet: "Choose a model file…" has no file dialog off Linux (type the path); a lost compositor restart is Linux-only; the exe is a console program, so a launch from Explorer shows a console window.
+- The exe is a Windows GUI program (`windows_subsystem`, not for test builds), so Explorer opens no console; `console.rs` attaches to the parent's console, so `probe`, `ctl`, `--version` print in cmd or PowerShell (they don't wait for a GUI program: in scripts use `cmd /c`, `Start-Process -Wait` or capture the output). Every child it starts that is a console program needs `CREATE_NO_WINDOW` (first_run.rs, local-ai's server.rs).
+- "Choose a model file…" is rfd's Open dialog, owned by the settings sheet's `IwrLayerSheet` window (unowned, it opens under the topmost sheet); `ctl setting local-choose x` presses it. `ctl status`'s `local_ai` has `engine_progress` and `engine_download` while the server downloads.
+- Not yet: a lost compositor restart is Linux-only; macOS has no file dialog (type the path).
 - The PC run: `scripts/windows/run-e2e.sh` (+ `run-e2e.ps1`), the guarded harness of `overlay-e2e.sh`; it pins the app to 4 logical processors and records the load.
 
 ## A second run hands over
