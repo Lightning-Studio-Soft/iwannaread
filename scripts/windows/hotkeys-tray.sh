@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Hotkeys and tray on the real Windows PC, driven from Linux. From the repo root:
 #
-#   IWR_WIN_HOST=user@host scripts/windows/hotkeys-tray.sh [out-dir]
+#   IWR_WIN_HOST=user@host nix develop --builders "" -c scripts/windows/hotkeys-tray.sh [out-dir]
+#
+# (the dev shell has jq and ImageMagick, which the last step needs)
 #
 # Hold the PC lock around it (docs/phase3/hotkeys-tray.md "How to run").
 # 1. syncs the tree and builds the `win_hotkeys_probe` example natively
@@ -65,3 +67,7 @@ if [ -n "$left" ]; then
 fi
 note "checks: $(grep -c '^PASS' "$r/checks.txt") passed, $(grep -c '^FAIL' "$r/checks.txt") failed"
 grep '^FAIL' "$r/checks.txt" | tee -a "$summary"
+for b in "$r"/shots/*.bmp; do
+  [ -f "$b" ] || continue
+  magick "$b" "${b%.bmp}.png" && rm "$b"
+done

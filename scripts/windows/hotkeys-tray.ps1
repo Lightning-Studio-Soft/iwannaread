@@ -73,7 +73,7 @@ function Events($file, $from = 1) {
 # Game key events (WM_KEYDOWN) with this virtual key since line $from.
 function GameKeys($vk, $from) { @(Events $gameLog $from | Where-Object { $_.event -eq 'key' -and $_.vk -eq $vk }).Count }
 function HkEvents($name) { @(Events $hk | Where-Object { $_.event -eq $name }) }
-function Activations($id) { @(Events $hk | Where-Object { $_.event -eq 'activated' -and $_.id -eq $id }) }
+function Activations($want) { @(Events $hk | Where-Object { $_.event -eq 'activated' -and $_.id -eq $want }) }
 
 $idle = Probe idle
 Log "session $((Get-Process -Id $PID).SessionId), idle $($idle.idle_ms) ms"
@@ -112,7 +112,7 @@ Check 'the game is still the foreground window' { (Probe fg).fg.title -eq 'GAME'
 # 3. Injected key combinations, the game in the foreground.
 $n1 = (Lines $gameLog).Count
 $null = Inject "key ctrl+shift+f13; sleep 500"
-Check 'Ctrl+Shift+F13 fires Activated(toggle-arrange) while the game has focus' { (Activations 'toggle-arrange').Count -eq 1 }
+Check 'Ctrl+Shift+F13 fires Activated(toggle-arrange) while the game has focus' { @(Activations 'toggle-arrange').Count -eq 1 }
 Check 'and the game does not receive the bound combination (no F13 WM_KEYDOWN)' { (GameKeys 124 ($n1 + 1)) -eq 0 }
 Info "keys the game did get during that press (Ctrl 17, Shift 16, F13 124): $((Events $gameLog ($n1 + 1) | Where-Object { $_.event -eq 'key' } | ForEach-Object { $_.vk }) -join ',')"
 
@@ -129,15 +129,18 @@ Check 'a held Ctrl+Shift+F15 fires hold-peek, then hold-peek:released when it is
 
 $n3 = (Lines $gameLog).Count
 $null = Inject "key ctrl+alt+shift+f16; sleep 500"
-Check 'Ctrl+Alt+Shift+F16 fires Activated(snapshot) and the game gets no F16' { (Activations 'snapshot').Count -eq 1 -and (GameKeys 127 ($n3 + 1)) -eq 0 }
+Check 'Ctrl+Alt+Shift+F16 fires Activated(snapshot) and the game gets no F16' { @(Activations 'snapshot').Count -eq 1 -and (GameKeys 127 ($n3 + 1)) -eq 0 }
 Check 'the game is still the foreground window after all of it' { (Probe fg).fg.title -eq 'GAME' }
 
 # 4. The tray's own checks (the probe posted the shell's click and menu messages).
-$added = (HkEvents 'tray_added')
+$added = @(HkEvents 'tray_added')
 if ($added.Count -eq 1) {
   Info "tray icon rectangle (Shell_NotifyIconGetRect): $($added[0].icon_rect -join ',')"
   Info "notification-area toolbar buttons before / while: $((HkEvents 'start')[0].tray_buttons_before | ConvertTo-Json -Compress) / $($added[0].tray_buttons | ConvertTo-Json -Compress)"
   Check 'the shell reports a rectangle for the added icon' { $added[0].icon_rect.Count -eq 4 -and $added[0].icon_rect[2] -gt $added[0].icon_rect[0] }
+  $r = $added[0].icon_rect
+  New-Item -ItemType Directory -Force "$Run\shots" | Out-Null
+  $null = Probe capture $r[0] $r[1] ($r[2] - $r[0]) ($r[3] - $r[1]) "$Run\shots\01-icon-present.bmp"
   $acts = @(HkEvents 'tray_action')
   Check 'the tray delivered Activate, Arrange, Settings, Pause (on), Pause (off) and Quit for the click and menu messages' { $acts.Count -eq 6 -and @($acts | Where-Object { -not $_.ok }).Count -eq 0 }
 } else { Info "tray: $((HkEvents 'tray_error') | ForEach-Object { $_.error })"; Check 'the tray icon was added' { $false } }
@@ -145,8 +148,12 @@ if ($added.Count -eq 1) {
 # 5. Shut the probe down: the icon goes, the keys are free again.
 New-Item -ItemType File -Force $stop | Out-Null
 if (-not (WaitFor 30 'the probe finishes' { Select-String -Quiet -SimpleMatch '"event":"done"' $hk })) { Info 'the probe did not finish' }
-$rem = (HkEvents 'tray_removed')
-if ($rem.Count -eq 1) { Info "notification-area toolbar buttons after: $($rem[0].tray_buttons | ConvertTo-Json -Compress)" }
+$rem = @(HkEvents 'tray_removed')
+if ($rem.Count -eq 1) {
+  Info "Shell_NotifyIconGetRect for the icon's window and id, before the drop: $($rem[0].shell_before | ConvertTo-Json -Compress); after: $($rem[0].shell_after | ConvertTo-Json -Compress)"
+  Check 'the shell answers for the icon while it is up (S_OK) and fails once the icon is dropped' { $rem[0].shell_before.hr -eq 0 -and $rem[0].shell_after.hr -ne 0 }
+  if ($added.Count -eq 1) { $r = $added[0].icon_rect; $null = Probe capture $r[0] $r[1] ($r[2] - $r[0]) ($r[3] - $r[1]) "$Run\shots\02-icon-removed.bmp" }
+}
 $after = (HkEvents 'after_drop')[0]
 Check 'after the provider is dropped the three combinations can be bound again (nothing was left registered)' { $after.held.Count -eq 0 -and $after.bound -notmatch '""' }
 Check 'no hotkey process is left running' { Start-Sleep -Seconds 1; -not (Get-Process win_hotkeys_probe -ErrorAction SilentlyContinue) }

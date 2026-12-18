@@ -177,6 +177,13 @@ impl TrayIcon {
         }
     }
 
+    /// The tray window's handle (0 once it is gone). For tests that ask the
+    /// shell about the icon after it was dropped.
+    #[doc(hidden)]
+    pub fn window_handle(&self) -> isize {
+        self.hwnd.load(Ordering::Acquire)
+    }
+
     /// The icon's screen rectangle `(left, top, right, bottom)` as the shell
     /// reports it, or `None` when the shell does not show the icon (gone, or
     /// Explorer is not running). Test evidence that the icon is in the

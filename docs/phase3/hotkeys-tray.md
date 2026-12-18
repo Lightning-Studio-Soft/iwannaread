@@ -1,0 +1,149 @@
+# Global hotkeys and the tray icon on Windows
+
+Phase 3 work item: iwannaread's global hotkeys and tray item on Windows, matching what Linux has (the
+GlobalShortcuts portal and `XGrabKey` providers; the StatusNotifierItem tray). The code is in `crates/bus`:
+`src/winhotkey.rs`, `src/tray/windows.rs`, `Trigger::to_windows` in `src/hotkey.rs`. The wiring in `crates/app` is
+not done here: [What `crates/app` must call](#what-cratesapp-must-call).
+
+## What was built
+
+**Hotkeys: `iwr_bus::winhotkey::WindowsHotkeys`** (a `HotkeyProvider`; id `windows-registerhotkey`).
+
+- One thread with a message queue and no window. `RegisterHotKey` with a null window posts `WM_HOTKEY` to the
+  registering thread, so registering, unregistering and receiving all happen there. `register` posts a thread message
+  and waits (5 s at most) for the answer; `wait` blocks on a channel the thread feeds, as the X11 provider does.
+- Every key carries `MOD_NOREPEAT`: holding it fires once. `register` replaces what an earlier call bound, dropping the
+  provider unregisters everything and joins the thread.
+- **A held key** (`hold-` ids, `hotkey::HOLD_PREFIX`): `RegisterHotKey` only says a key went down. After a `hold-` id
+  fires, the thread polls `GetAsyncKeyState` every 10 ms and reports `hold-peek:released` (`hotkey::released`) when the
+  key is up, like the portal's `Deactivated` and X11's key release.
+- **A combination another program holds** (`ERROR_HOTKEY_ALREADY_REGISTERED`, or `ERROR_ACCESS_DENIED` for keys Windows
+  keeps): handled as the X11 provider does. The call succeeds with the other keys bound, that key comes back with an
+  empty trigger (the app shows it as keyless), and `WindowsHotkeys::held()` gives one plain sentence each, for example
+  `Ctrl+Shift+F13 (for other) is held by another program`. A trigger asked for twice in one call is
+  `HotkeyError::Conflict`; an invalid trigger is `InvalidTrigger`.
+- **No desktop** (a service or an SSH shell: `ERROR_REQUIRES_INTERACTIVE_WINDOWSTATION`, 1459):
+  `HotkeyError::Unavailable`.
+- `hotkey::default_provider()` and `detect_provider()` return it on Windows (`Rung::Windows`) instead of `StubHotkeys`;
+  when it cannot start they return `CliVerbHotkeys` (`Rung::CliVerbs`, reason says so), so the `iwannaread ctl <verb>`
+  message stays. macOS still gets the stub.
+- `Trigger::to_windows()` maps the portable syntax to `MOD_ALT 1 | MOD_CONTROL 2 | MOD_SHIFT 4 | MOD_WIN 8` and a
+  virtual key: letters and digits are their ASCII codes (the key that types the letter on the active layout), `F1` to
+  `F24` are 0x70 to 0x87, and the named keys their `VK_*`. It is pure and tested on every OS.
+
+**Choice: `windows-sys` directly, not `global-hotkey`.** `windows-sys` is already a dependency of `iwr-bus` (0.61), so
+this adds nothing to `cargo deny`. `global-hotkey` delivers through one process-wide channel (the app, its tests and
+the tools each want their own provider), needs the event loop of the thread that made its manager (the app's is iced's),
+and has no way to report that a held key was let go, which `hold-peek` needs. The direct code is about 250 lines.
+
+**Tray: `iwr_bus::tray::{TrayIcon, TrayPause, TrayAction, TrayOptions}`** now exist on Windows with the Linux API.
+`tray.rs` keeps the shared types and the icon drawing (`icon_argb`, one picture for both); `tray/linux.rs` is the old
+ksni code, moved (`git mv`) without behaviour changes; `tray/windows.rs` is new.
+
+- A thread makes a hidden top-level window (message-only windows do not get the `TaskbarCreated` broadcast, which says
+  Explorer restarted and the icon must be added again) and runs its message loop. `Shell_NotifyIconW(NIM_ADD)` adds the
+  icon with the `NOTIFYICON_VERSION_4` callbacks; `NIM_DELETE` runs when the window is destroyed.
+- Left click or Enter on the icon is `NIN_SELECT` / `NIN_KEYSELECT` and gives `TrayAction::Activate`;
+  `WM_CONTEXTMENU` opens a popup menu (`TrackPopupMenu`) with Arrange, Settings, Pause (checked when paused), a
+  separator and Quit, the Linux items in the Linux order. Pause toggles the checkmark, turns the icon grey and the
+  tooltip to "Paused", and fires `TrayAction::Pause { paused }`.
+- `TrayIcon::set_paused` and `TrayPause::set_paused` post a message to the window, so any thread may call them, and do
+  nothing once the icon is dropped. Dropping the `TrayIcon` closes the window (the icon is removed) and joins the thread.
+- `spawn` returns `TrayError::Start` with a sentence when the shell does not take the icon (no Explorer), as Linux
+  does without a tray host.
+- I used no `tray-icon` crate: it would bring `muda` and its own loop in for one window class, one `Shell_NotifyIconW`
+  call and one `TrackPopupMenu`.
+- The icon is the same procedural drawing the Linux tray sends (a rounded blue tile with three white text lines, grey
+  when paused), at the system's small-icon size (`SM_CXSMICON`). `packaging/icons/` holds only the SVG, which the Linux
+  tray does not use either.
+
+## What `crates/app` must call
+
+Nothing new in the signatures: it is the code `crates/app/src/shell.rs` already has, with `cfg(target_os = "linux")`
+lifted for these two calls.
+
+1. **Tray:** `TrayIcon::spawn(TrayOptions::default(), |action| ...)` and keep the `TrayIcon` (dropping it removes the
+   icon); `TrayIcon::pause_handle()` for the overlay's pause state; map `TrayAction` as on Linux. `iwr_bus::tray` is
+   now compiled on Linux and Windows (`cfg(any(target_os = "linux", windows))`).
+2. **Hotkeys:** `detect_provider(&PortalOptions::new(APP_ID))` now returns the Windows provider on Windows (the options
+   are ignored). Then the same `register(&keys)` and `wait(500 ms)` loop as for the other providers.
+   `with_x11_fallback` is a no-op there. Differences the app should handle:
+   - `run_hotkeys` takes `detected.provider.id() == "cli-verbs"` to mean "show the verb". On Windows a key that came back
+     with an empty `how` is one another program holds; the log line "the desktop bound this shortcut to no key" is
+     then wrong. `iwr_bus::winhotkey::WindowsHotkeys::held()` has the sentence, but the provider is boxed: either keep a
+     typed handle on Windows (as the X11 fallback does) or show `iwannaread ctl <verb>` for every keyless id there.
+   - `register` can return `HotkeyError::Unavailable` (no desktop); the app logs "hotkeys unavailable" and returns,
+     which leaves the CLI verbs as the only route. A Windows launcher can bind `iwannaread ctl toggle` the same way.
+   - The `hold-peek` and `hold-peek:released` ids work as on Linux.
+3. Default triggers: Windows keeps `Alt+Shift+T`-style combinations free for apps; games bind plain keys, and
+   `RegisterHotKey` takes the key away from the focused program, so the defaults in Settings are what decide whether a
+   game loses a key. Nothing to change in `bus`.
+
+## Tests
+
+| What | Where | Result |
+|---|---|---|
+| Key parsing and the mapping to `MOD_*` and `VK_*` (`triggers_map_to_windows_modifiers_and_virtual_keys`, plus the existing parser tests), the entries and the twice-asked check, the menu items, the icon pixels and the `HICON` at 16 to 48 px | `cargo test -p iwr-bus --lib` on Linux | 46 passed (all `crates/bus` tests pass) |
+| The same, as Windows binaries | `nix develop .#windows -c cargo test --target x86_64-pc-windows-gnu -p iwr-bus --lib -- hotkey tray winhotkey` (Wine) | 13 passed, including the real `RegisterHotKey` taken-combination test |
+| The same, natively | `scripts/windows/sync.sh test -p iwr-bus` on the PC (4 test threads) | 44 passed. Over SSH there is no desktop: the real-registration test skips itself on error 1459 and the tray test takes the "no Explorer" branch |
+| The desktop run below | `scripts/windows/hotkeys-tray.sh` | 17 checks passed, 0 failed |
+
+## The run on the Windows PC
+
+Windows 11 Home build 26300, the logged-in session, through the guarded harness. The commands:
+
+```sh
+flock -w 10800 ~/.cache/lanes/locks/winpc.lock bash -c \
+  '<clean-remote.sh win> && IWR_WIN_HOST=user@host nix develop --builders "" -c scripts/windows/hotkeys-tray.sh'
+```
+
+`scripts/windows/hotkeys-tray.sh` builds the example `crates/bus/examples/win_hotkeys_probe.rs` natively, builds the
+S6 spike (the test game `iwr-w32-game` and `iwr-w32-probe`), and runs `scripts/windows/hotkeys-tray.ps1` on the desktop
+through `windows-session.ps1`. It refuses to start when the desktop was used in the last minute (no `-Force` exists in
+it). The test game is a small window; the keys are injected by `iwr-w32-probe input` with a new step,
+`key CHORD [HOLD_MS]` (virtual-key events, for example `key ctrl+shift+f13 500`; `type` sends Unicode events, which
+hotkeys do not see), refused unless one of the test's own windows is in the foreground. The probe example registers
+`toggle-arrange` on Ctrl+Shift+F13, `hold-peek` on Ctrl+Shift+F15 and `snapshot` on Ctrl+Alt+Shift+F16, asks for the first
+again from a second provider, adds the tray icon, posts the tray's own click and menu messages to its window (the
+shell's clicks are not ours to inject), and logs every event as a JSON line. After the run nothing was left: no
+process, no scheduled task, no registered hotkey.
+
+Evidence in `docs/verification/phase3/hotkeys-tray/`: `checks.txt` (every check, plus INFO lines), `hotkeys.jsonl` (the
+provider and tray events), `game-GAME.jsonl` (what the game received), `driver.log`.
+
+What it proves:
+
+- **Fires with the game focused.** The game is the foreground window (checked with `fg` before and after). Injected
+  Ctrl+Shift+F13 gives `activated toggle-arrange`; Ctrl+Alt+Shift+F16 gives `activated snapshot`.
+- **The game does not get the bound combination.** The control press, with nothing registered, shows the game receiving
+  F13 (`WM_KEYDOWN` vk 124). With the provider up, the same press leaves the game with only Ctrl and Shift
+  (`INFO keys the game did get ...: 17,16`), no F13, and no F16 for the Alt chord. After the probe exits, F13 reaches
+  the game again.
+- **An unbound key is left alone.** F14 reaches the game and fires nothing.
+- **Held key.** Ctrl+Shift+F15 held for 500 ms gives `hold-peek`, then `hold-peek:released` 517 ms later.
+- **A taken combination.** A second provider asking for Ctrl+Shift+F13 gets it back keyless and
+  `held()` says `Ctrl+Shift+F13 (for other) is held by another program`.
+- **Unregister on drop.** After the provider is dropped, a new one binds all three combinations with nothing held.
+- **Tray, added and removed.** `Shell_NotifyIconGetRect` for the icon's window and id returns S_OK and the rectangle
+  (3467,2076,3523,2160) while the icon is up, and fails (`0x80004005`) once the `TrayIcon` is dropped. The same click,
+  menu and pause messages the shell sends gave `Activate`, `Arrange`, `Settings`, `Pause { paused: true }`,
+  `Pause { paused: false }` and `Quit` to the callback.
+
+The screenshot, `01-notification-area-icon-rect.png`, is a capture of that rectangle and nothing else, **and it does
+not show the icon**: Windows 11 puts a new notification-area icon into the overflow flyout, so the rectangle the shell
+gives is the overflow button's (the chevron). The same capture after the drop is pixel-identical, so it proves only
+where the shell put the icon. The icon's own pixels were not captured (opening the flyout means clicking the person's
+taskbar, which the harness does not allow); the drawing is covered by the pixel test and the `HICON` test. The
+`TB_BUTTONCOUNT` probes of the classic toolbar return nothing on this Windows build, because Windows 11's taskbar has no
+such toolbar; they are logged as `null`, not used as evidence.
+
+## Not checked
+
+- A real click on the tray icon and on the popup menu (the shell's clicks are not injected on the person's desktop). The
+  window procedure's code for `NIN_SELECT` and `WM_COMMAND` ran from posted messages; `WM_CONTEXTMENU` and
+  `TrackPopupMenu` itself did not run. Needs the maintainer's say-so, or a person pressing it once.
+- Explorer restarting (`TaskbarCreated` re-adds the icon): coded, not run.
+- A game that reads `WM_SYSKEYDOWN`: an Alt chord reaches a game as `WM_SYSKEYDOWN`, which the test game does not log.
+  The Alt chord (F16) was proven to fire and not to come through as a plain `WM_KEYDOWN`; the unit test covers `MOD_ALT`.
+- Other keyboard layouts: letters and digits use the ASCII virtual keys, as `RegisterHotKey` users do.
+- macOS: untouched (`StubHotkeys`, no tray).

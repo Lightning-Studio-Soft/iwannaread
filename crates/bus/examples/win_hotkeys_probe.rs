@@ -96,6 +96,22 @@ mod probe {
         }
     }
 
+    /// What the shell says about the icon `(hwnd, 1)`: `Shell_NotifyIconGetRect`'s
+    /// HRESULT (0 is S_OK) and rectangle.
+    fn shell_rect(hwnd: isize) -> Value {
+        use windows_sys::Win32::UI::Shell::{NOTIFYICONIDENTIFIER, Shell_NotifyIconGetRect};
+        // SAFETY: zeroed plain-data structs, filled in below.
+        unsafe {
+            let mut id: NOTIFYICONIDENTIFIER = std::mem::zeroed();
+            id.cbSize = std::mem::size_of::<NOTIFYICONIDENTIFIER>() as u32;
+            id.hWnd = hwnd as HWND;
+            id.uID = 1;
+            let mut r: windows_sys::Win32::Foundation::RECT = std::mem::zeroed();
+            let hr = Shell_NotifyIconGetRect(&id, &mut r);
+            json!({"hr": hr, "rect": [r.left, r.top, r.right, r.bottom]})
+        }
+    }
+
     fn keys() -> Vec<Hotkey> {
         vec![
             Hotkey::new("toggle-arrange", "Arrange", "Ctrl+Shift+F13"),
@@ -193,9 +209,14 @@ mod probe {
         }
 
         // Teardown: the icon goes, the keys are free again.
+        let hwnd = tray.as_ref().map_or(0, |t| t.window_handle());
+        let shell_before = shell_rect(hwnd);
         drop(tray);
         std::thread::sleep(Duration::from_millis(300));
-        log.line(json!({"event": "tray_removed", "tray_buttons": tray_buttons()}));
+        log.line(
+            json!({"event": "tray_removed", "shell_before": shell_before,
+            "shell_after": shell_rect(hwnd), "tray_buttons": tray_buttons()}),
+        );
         drop(provider);
         let mut again = WindowsHotkeys::new().expect("third provider");
         let bound = again.register(&keys());

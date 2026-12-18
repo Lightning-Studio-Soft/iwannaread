@@ -1,0 +1,30 @@
+10:38:15.305 session 1, idle 80078 ms
+10:38:15.515 INFO Windows: Microsoft Windows 11 Home 10.0.26300 build 26300
+10:38:15.843 ok: game window
+10:38:16.893 PASS the test game is the foreground window
+10:38:17.629 PASS control, nothing registered: the game receives Ctrl+Shift+F13 (WM_KEYDOWN F13)
+10:38:18.629 ok: the probe is ready
+10:38:18.645 INFO provider: windows-registerhotkey; bound: Ok([("toggle-arrange", "Ctrl+Shift+F13"), ("hold-peek", "Ctrl+Shift+F15"), ("snapshot", "Ctrl+Alt+Shift+F16")]); held: 
+10:38:18.653 PASS the provider is RegisterHotKey and all three combinations are bound
+10:38:18.663 INFO a second registration of the same combination: Ok([("other", "")]); held: Ctrl+Shift+F13 (for other) is held by another program
+10:38:18.667 PASS a combination that is taken comes back keyless with a plain sentence
+10:38:18.687 PASS the game is still the foreground window
+10:38:19.397 PASS Ctrl+Shift+F13 fires Activated(toggle-arrange) while the game has focus
+10:38:19.412 PASS and the game does not receive the bound combination (no F13 WM_KEYDOWN)
+10:38:19.419 INFO keys the game did get during that press (Ctrl 17, Shift 16, F13 124): 17,16
+10:38:19.931 PASS an unbound key (F14) reaches the game and fires nothing
+10:38:21.074 INFO hold-peek events: hold-peek@283638216ms hold-peek:released@283638733ms
+10:38:21.083 PASS a held Ctrl+Shift+F15 fires hold-peek, then hold-peek:released when it is let go (about 500 ms later)
+10:38:21.821 PASS Ctrl+Alt+Shift+F16 fires Activated(snapshot) and the game gets no F16
+10:38:21.836 PASS the game is still the foreground window after all of it
+10:38:21.844 INFO tray icon rectangle (Shell_NotifyIconGetRect): 3467,2076,3523,2160
+10:38:21.866 INFO notification-area toolbar buttons before / while: {"notification_area":null,"overflow":null} / {"notification_area":null,"overflow":null}
+10:38:21.883 PASS the shell reports a rectangle for the added icon
+10:38:21.942 PASS the tray delivered Activate, Arrange, Settings, Pause (on), Pause (off) and Quit for the click and menu messages
+10:38:22.374 ok: the probe finishes
+10:38:22.383 INFO Shell_NotifyIconGetRect for the icon's window and id, before the drop: {"hr":0,"rect":[3467,2076,3523,2160]}; after: {"hr":-2147467259,"rect":[0,0,0,0]}
+10:38:22.396 PASS the shell answers for the icon while it is up (S_OK) and fails once the icon is dropped
+10:38:22.428 PASS after the provider is dropped the three combinations can be bound again (nothing was left registered)
+10:38:23.470 PASS no hotkey process is left running
+10:38:24.049 PASS after the probe exited, the game receives Ctrl+Shift+F13 again
+10:38:24.051 finish: done
