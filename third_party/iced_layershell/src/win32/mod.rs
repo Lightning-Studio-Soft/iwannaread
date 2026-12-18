@@ -31,7 +31,8 @@
 //!     activates on a click like a sheet.
 //!
 //!   When it is activated it remembers the window that lost the foreground
-//!   (`WM_ACTIVATE`). When it closes, it hands the foreground back to that
+//!   (`WM_ACTIVATE`, or the last other-process window the foreground hook
+//!   saw: Windows gives no handle across processes). When it closes, it hands the foreground back to that
 //!   window only if it is still the foreground window itself: if the person
 //!   switched to another window meanwhile, nothing is taken from that window;
 //! - topmost surfaces are re-raised when another process's window comes to
@@ -265,6 +266,7 @@ where
         checks: Vec::new(),
         cover: cover::Backoff::default(),
         high_surrogate: None,
+        last_foreign_fg: Some(sys::foreground()).filter(|h| !h.is_null()),
     };
     for font in std::mem::take(&mut backend.fonts) {
         load_font(font);
@@ -378,6 +380,9 @@ where
     cover: cover::Backoff,
     /// The first half of a UTF-16 pair from `WM_CHAR`.
     high_surrogate: Option<u16>,
+    /// The last window of another process that had the foreground: where
+    /// a keyboard surface hands the foreground back.
+    last_foreign_fg: Option<HWND>,
 }
 
 impl<P> Backend<P>
@@ -632,6 +637,7 @@ where
                 if self.ours(raw.hwnd) {
                     return Ok(());
                 }
+                self.last_foreign_fg = Some(raw.hwnd);
                 self.raise_all("foreground");
                 let now = Instant::now();
                 self.checks.extend(RAISE_CHECKS.iter().map(|d| now + *d));
@@ -754,10 +760,19 @@ where
                 };
                 let other = raw.lp as HWND;
                 let active = (raw.wp & 0xffff) as u32 != WA_INACTIVE;
-                let ours = self.ours(other);
+                // Windows passes no handle when the window losing the
+                // foreground belongs to another process (the game: seen on
+                // Windows 11), so fall back to the last other-process window
+                // the foreground hook saw.
+                let from = if !other.is_null() && !self.ours(other) {
+                    Some(other)
+                } else {
+                    self.last_foreign_fg
+                        .filter(|h| !self.ours(*h) && sys::alive(*h))
+                };
                 if let Some(w) = self.windows.get_mut(&id) {
-                    if active && !other.is_null() && !ours {
-                        w.focus_from = Some(other);
+                    if active && from.is_some() {
+                        w.focus_from = from;
                     }
                     tracing::info!(
                         hwnd = format!("{:#x}", raw.hwnd as usize),
