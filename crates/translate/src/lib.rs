@@ -41,7 +41,7 @@ pub mod deepl;
 pub mod fallback;
 mod http;
 pub mod openai;
-#[cfg(all(feature = "opus-mt", target_os = "linux"))]
+#[cfg(feature = "opus-mt")]
 pub mod opus_mt;
 pub mod prompt;
 pub mod session;

@@ -81,11 +81,13 @@ pub fn list(server: Option<&Path>) -> Result<Vec<GpuDevice>, String> {
         return Ok(parse_list_devices(&text));
     }
     let server = server.ok_or("llama-server was not found")?;
-    let mut child = Command::new(server)
-        .arg("--list-devices")
+    let mut cmd = Command::new(server);
+    cmd.arg("--list-devices")
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
+        .stderr(Stdio::piped());
+    crate::server::no_window(&mut cmd);
+    let mut child = cmd
         .spawn()
         .map_err(|e| format!("cannot run {}: {e}", server.display()))?;
     let deadline = Instant::now() + Duration::from_secs(30);

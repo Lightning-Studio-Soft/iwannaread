@@ -104,15 +104,7 @@ fn lock<T>(m: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
 
 /// Where tier 0's model is, when it is installed.
 fn tier0_dir(config: &PipelineConfig) -> Option<PathBuf> {
-    #[cfg(target_os = "linux")]
-    {
-        models::resolve(config.models_dir.as_deref()).ok()?.opus_mt
-    }
-    #[cfg(not(target_os = "linux"))]
-    {
-        let _ = (config, models::candidate_roots(None));
-        None
-    }
+    models::resolve(config.models_dir.as_deref()).ok()?.opus_mt
 }
 
 /// Where tier 0 stands in for an online engine: only when the target is
@@ -146,28 +138,20 @@ fn built_in_notice(config: &PipelineConfig) -> Option<String> {
 
 /// Load tier 0 from `dir` (seconds: on a blocking thread).
 fn load_tier0(shared: &Shared, dir: &Path) -> Option<Arc<dyn Translator>> {
-    #[cfg(target_os = "linux")]
-    {
-        use iwr_translate::opus_mt::{OpusMtConfig, OpusMtTranslator};
-        let t = Instant::now();
-        match OpusMtTranslator::load(dir, &OpusMtConfig::default()) {
-            Ok(m) => {
-                shared.log.write(json!({"event": "tier0_loaded", "dir": dir,
-                    "ms": t.elapsed().as_secs_f64() * 1000.0}));
-                Some(Arc::new(m))
-            }
-            Err(e) => {
-                shared.log.write(
-                    json!({"event": "warning", "message": format!("OPUS-MT did not load: {e}")}),
-                );
-                None
-            }
+    use iwr_translate::opus_mt::{OpusMtConfig, OpusMtTranslator};
+    let t = Instant::now();
+    match OpusMtTranslator::load(dir, &OpusMtConfig::default()) {
+        Ok(m) => {
+            shared.log.write(json!({"event": "tier0_loaded", "dir": dir,
+                "ms": t.elapsed().as_secs_f64() * 1000.0}));
+            Some(Arc::new(m))
         }
-    }
-    #[cfg(not(target_os = "linux"))]
-    {
-        let _ = (shared, dir);
-        None
+        Err(e) => {
+            shared.log.write(
+                json!({"event": "warning", "message": format!("OPUS-MT did not load: {e}")}),
+            );
+            None
+        }
     }
 }
 

@@ -21,9 +21,18 @@ sha2 = "0.10"
 reqwest = { version = "0.13.5", default-features = false, features = ["rustls-no-provider", "http2", "system-proxy"] }
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
 tokio = { version = "1.53", features = ["rt", "time", "net", "fs"] }
+dirs = "7"
+# The Windows and macOS runtime asset (src/runtime.rs): a zip and a tar.gz.
+zip = { version = "9", default-features = false, features = ["deflate"] }
+tar = { version = "0.4", default-features = false }
+flate2 = "1"
 
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"
+
+# A job object that ends llama-server with the app (src/server.rs).
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_Storage_FileSystem"] }
 
 [dev-dependencies]
 tempfile = "3.27"
