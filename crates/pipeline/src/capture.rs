@@ -10,20 +10,18 @@ use iwr_bus::debug_events::{self, Stage};
 use iwr_bus::press::Press;
 use iwr_bus::{Command, Display};
 use iwr_capture::clock::monotonic_now;
-use iwr_capture::{CaptureError, CaptureSource, FrameGeometry, WindowInfo};
-// Window and screen capture, and capture cards, exist on Linux only so far
-// (Win32 is phase 3).
+use iwr_capture::geometry::WindowQuery;
+use iwr_capture::{CaptureError, CaptureSource, CaptureTarget, FrameGeometry, WindowInfo};
+// The Wayland backends and capture cards exist on Linux only; elsewhere the
+// platform's `default_backend` (Windows.Graphics.Capture on Windows) feeds
+// the same loop.
 #[cfg(target_os = "linux")]
-use iwr_capture::{
-    CaptureTarget, ExtImageCopyCapture, FileTokenStore, PortalCapture, PortalOptions,
-    geometry::WindowQuery,
-};
+use iwr_capture::{ExtImageCopyCapture, FileTokenStore, PortalCapture, PortalOptions};
 use iwr_core::Rect;
 use iwr_store::ReadOn;
 use iwr_vision::gate::{ChangeGate, Damage, GateConfig, GateDecision};
 use serde_json::json;
 
-#[cfg(target_os = "linux")]
 use crate::WindowTarget;
 use crate::frame::{CapturedFrame, clip, geometry_or_default};
 use crate::ocr::{Job, Put, SlotSender};
@@ -93,7 +91,6 @@ fn gate_for(config: &PipelineConfig, mode: &Mode) -> ChangeGate<Arc<CapturedFram
     })
 }
 
-#[cfg(target_os = "linux")]
 fn find_window(c: &mut dyn CaptureSource, target: &WindowTarget) -> Result<WindowInfo, String> {
     let deadline = Instant::now() + Duration::from_secs(30);
     loop {
@@ -154,7 +151,15 @@ pub fn window_at(x: f32, y: f32, skip_app_id: &str) -> Result<Option<(WindowInfo
     Ok(best)
 }
 
-#[cfg(not(target_os = "linux"))]
+/// Windows: the top-level window under the point (`WindowFromPoint`, its
+/// root), never this process's own, and its client area.
+#[cfg(windows)]
+pub fn window_at(x: f32, y: f32, skip_app_id: &str) -> Result<Option<(WindowInfo, Rect)>, String> {
+    let c = iwr_capture::WindowsCapture::new();
+    Ok(c.window_at(x, y).filter(|(w, _)| w.app_id != skip_app_id))
+}
+
+#[cfg(not(any(target_os = "linux", windows)))]
 pub fn window_at(
     _x: f32,
     _y: f32,
@@ -293,20 +298,65 @@ fn open_x11(
     Ok((Box::new(c), w.ok()))
 }
 
-/// Elsewhere only a capture card could be opened, and capture cards are read
-/// on Linux only so far too (`open_card`).
+/// Elsewhere the platform's own backend (`iwr_capture::default_backend`):
+/// on Windows, Windows.Graphics.Capture of the game window (`auto`), or of
+/// the monitor it is on (`output`), with DXGI desktop duplication for a
+/// monitor where WGC is missing. The Linux backends' names are refused.
+/// Capture cards are read on Linux only so far (`open_card`).
 #[cfg(not(target_os = "linux"))]
 fn open(
     shared: &Shared,
     config: &PipelineConfig,
 ) -> Result<(Box<dyn CaptureSource>, Option<WindowInfo>), String> {
-    match (config.capture, config.card_device.clone()) {
-        (CaptureChoice::Card, Some(device)) => open_card(shared, config, device),
-        _ => Err(
-            iwr_core::NotYetImplemented::on_current_platform("window and screen capture")
-                .to_string(),
-        ),
+    let backend =
+        || iwr_capture::default_backend(Box::new(iwr_capture::MemoryTokenStore::default()));
+    match config.capture {
+        CaptureChoice::Card => {
+            let device = config
+                .card_device
+                .clone()
+                .ok_or("no capture card chosen: pick one in Settings")?;
+            open_card(shared, config, device)
+        }
+        CaptureChoice::Auto => open_source(backend(), config, false),
+        CaptureChoice::Output => open_source(backend(), config, true),
+        other => Err(format!(
+            "{other:?} capture exists on Linux only; use auto or output here"
+        )),
     }
+}
+
+/// Start `c` on the configured window, or with `output` on the monitor
+/// that window is on (the primary when there is none), and return it with
+/// the window.
+#[cfg(not(target_os = "linux"))]
+fn open_source(
+    mut c: Box<dyn CaptureSource>,
+    config: &PipelineConfig,
+    output: bool,
+) -> Result<(Box<dyn CaptureSource>, Option<WindowInfo>), String> {
+    let w = find_window(c.as_mut(), &config.window);
+    let target = if output {
+        use iwr_capture::geometry::GeometryProvider as _;
+        let name = w
+            .as_ref()
+            .ok()
+            .and_then(|w| {
+                iwr_capture::geometry::detect_provider()
+                    .window_geometry(&WindowQuery::from(w))
+                    .ok()
+                    .flatten()
+            })
+            .and_then(|g| g.output)
+            .unwrap_or_default();
+        CaptureTarget::Output { name }
+    } else {
+        CaptureTarget::Window {
+            handle: w.clone()?.handle,
+        }
+    };
+    c.start(target, config.max_fps).map_err(|e| e.to_string())?;
+    Ok((c, w.ok()))
 }
 
 /// A card's changed frames, at most this many a second: the mirror shows

@@ -1,0 +1,609 @@
+//! Windows.Graphics.Capture of one window (`CreateForWindow`) or one monitor
+//! (`CreateForMonitor`), the way spike S7's `iwr-s7-capture` first grabbed
+//! frames: a free-threaded frame pool of two BGRA8 buffers, no cursor, no
+//! yellow border where Windows allows dropping it.
+//!
+//! - `FrameArrived` only signals a channel; frames are read on the caller's
+//!   thread in [`next_frame`](CaptureSource::next_frame), so nothing is copied
+//!   that the caller never asks for: the latest frame replaces older ones.
+//! - Window frames show the window's visible bounds, title bar included.
+//!   The client area is cut out on the GPU (`CopySubresourceRegion` of just
+//!   that box into a staging texture), so frames are content-only, as with
+//!   ext-image-copy-capture on Linux, and only the crop crosses to the CPU.
+//! - Damage is exact: each frame is compared with the previous one
+//!   (`maths::changed_rect`), so a game redrawing the same picture 60 times a
+//!   second yields no frames, only the idle repeats.
+//! - A move changes no pixels and brings no frame, so the session looks at
+//!   where the window is every 50 ms while it waits, and returns an idle
+//!   frame with the new geometry when it moved, was resized, minimised or
+//!   changed monitor (and with it, scale).
+
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::mpsc::{Receiver, RecvTimeoutError, sync_channel};
+use std::time::{Duration, Instant};
+
+use iwr_core::Rect;
+use windows::Foundation::TypedEventHandler;
+use windows::Graphics::Capture::{
+    Direct3D11CaptureFrame, Direct3D11CaptureFramePool, GraphicsCaptureItem, GraphicsCaptureSession,
+};
+use windows::Graphics::DirectX::Direct3D11::IDirect3DDevice;
+use windows::Graphics::DirectX::DirectXPixelFormat;
+use windows::Graphics::SizeInt32;
+use windows::Win32::Foundation::HWND;
+use windows::Win32::Graphics::Direct3D11::{ID3D11Device, ID3D11DeviceContext, ID3D11Texture2D};
+use windows::Win32::Graphics::Dxgi::IDXGIDevice;
+use windows::Win32::Graphics::Gdi::HMONITOR;
+use windows::Win32::System::WinRT::Direct3D11::{
+    CreateDirect3D11DeviceFromDXGIDevice, IDirect3DDxgiInterfaceAccess,
+};
+use windows::Win32::System::WinRT::Graphics::Capture::IGraphicsCaptureItemInterop;
+use windows::Win32::System::WinRT::{RO_INIT_MULTITHREADED, RoInitialize};
+use windows::core::Interface;
+
+use crate::clock;
+use crate::pacing::Pacer;
+use crate::windows::d3d::{Staging, device, err};
+use crate::windows::maths::{client_in_frame, parse_handle, region_in, system_relative_time};
+use crate::windows::win32::{self, GEOMETRY_POLL, Monitor, PROVIDER_ID};
+use crate::{
+    CaptureCapabilities, CaptureError, CaptureSource, CaptureTarget, Frame, FrameData,
+    FrameGeometry, FramePool, Pacing, PixelFormat, PixelRect, SourceKind, WindowInfo,
+};
+
+/// Windows.Graphics.Capture exists here (Windows 10 1903 and later, and a
+/// session with a desktop: not session 0).
+pub fn wgc_available() -> bool {
+    // SAFETY: plain WinRT initialisation for this thread; a thread already
+    // initialised another way keeps it (the error is ignored).
+    let _ = unsafe { RoInitialize(RO_INIT_MULTITHREADED) };
+    GraphicsCaptureSession::IsSupported().unwrap_or(false)
+}
+
+/// Counters for tests and the probe.
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct WgcStats {
+    /// `FrameArrived` frames taken from the pool (older ones replaced by a
+    /// newer one before a read count too).
+    pub frames_arrived: u64,
+    /// Frames read back to the CPU.
+    pub frames_read: u64,
+    /// Read frames identical to the previous one, so not delivered.
+    pub unchanged: u64,
+    pub frames_delivered: u64,
+    pub idle_delivered: u64,
+    /// Idle frames sent because the window moved, resized or changed monitor.
+    pub geometry_changes: u64,
+    /// Frame pool re-creations after a size change.
+    pub pool_recreated: u64,
+    pub cursor_off: bool,
+    pub border_off: bool,
+    /// From `StartCapture` to the first delivered frame.
+    pub first_frame_ms: Option<f64>,
+    /// The last frame's `ContentSize`.
+    pub content_size: (u32, u32),
+}
+
+enum Target {
+    Window { hwnd: isize, region: Option<Rect> },
+    Monitor(Monitor),
+}
+
+/// `IDirect3DDevice` is a WinRT wrapper of a free-threaded D3D11 device; the
+/// windows crate does not mark it `Send`.
+struct WinRtDevice(IDirect3DDevice);
+// SAFETY: the object is agile (it wraps a D3D11 device created without
+// D3D11_CREATE_DEVICE_SINGLETHREADED) and is only used through `&mut self`.
+unsafe impl Send for WinRtDevice {}
+
+struct Active {
+    target: Target,
+    _item: GraphicsCaptureItem,
+    pool: Direct3D11CaptureFramePool,
+    session: GraphicsCaptureSession,
+    d3d: WinRtDevice,
+    dev: ID3D11Device,
+    ctx: ID3D11DeviceContext,
+    staging: Staging,
+    pool_size: SizeInt32,
+    arrived: Receiver<()>,
+    closed: Arc<AtomicBool>,
+    pending: Option<Direct3D11CaptureFrame>,
+    pacer: Pacer,
+    sequence: u64,
+    last: Option<Frame>,
+    frames: FramePool,
+    /// The window's latest geometry for the last frame's size (window targets).
+    geometry: Option<FrameGeometry>,
+    next_geometry_poll: Instant,
+    started: Instant,
+}
+
+impl Drop for Active {
+    fn drop(&mut self) {
+        if let Some(f) = self.pending.take() {
+            let _ = f.Close();
+        }
+        let _ = self.session.Close();
+        let _ = self.pool.Close();
+    }
+}
+
+/// Windows.Graphics.Capture of a window or a monitor (see the module docs).
+pub struct WgcCapture {
+    pacing: Pacing,
+    active: Option<Active>,
+    stats: WgcStats,
+}
+
+impl Default for WgcCapture {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl WgcCapture {
+    pub fn new() -> Self {
+        Self::with_pacing(Pacing::default())
+    }
+
+    pub fn with_pacing(pacing: Pacing) -> Self {
+        Self {
+            pacing,
+            active: None,
+            stats: WgcStats::default(),
+        }
+    }
+
+    pub fn stats(&self) -> &WgcStats {
+        &self.stats
+    }
+
+    fn open(&mut self, target: &CaptureTarget) -> Result<(), CaptureError> {
+        if !wgc_available() {
+            return Err(CaptureError::Unsupported(
+                "Windows.Graphics.Capture is not available in this session".into(),
+            ));
+        }
+        let interop = windows::core::factory::<GraphicsCaptureItem, IGraphicsCaptureItemInterop>()
+            .map_err(|e| err("IGraphicsCaptureItemInterop", e))?;
+        let (target, item) = match target {
+            CaptureTarget::Window { handle } | CaptureTarget::WindowRegion { handle, .. } => {
+                let hwnd = parse_handle(handle)
+                    .filter(|&h| win32::window_alive(h))
+                    .ok_or_else(|| CaptureError::TargetNotFound(handle.clone()))?;
+                // SAFETY: a live top-level window handle.
+                let item: GraphicsCaptureItem =
+                    unsafe { interop.CreateForWindow(HWND(hwnd as *mut _)) }
+                        .map_err(|e| err("CreateForWindow", e))?;
+                let region = match target {
+                    CaptureTarget::WindowRegion { region, .. } => Some(*region),
+                    _ => None,
+                };
+                (Target::Window { hwnd, region }, item)
+            }
+            CaptureTarget::Output { name } => {
+                let mon = win32::find_monitor(name)
+                    .ok_or_else(|| CaptureError::TargetNotFound(format!("monitor {name:?}")))?;
+                // SAFETY: a live monitor handle from EnumDisplayMonitors.
+                let item: GraphicsCaptureItem =
+                    unsafe { interop.CreateForMonitor(HMONITOR(mon.handle as *mut _)) }
+                        .map_err(|e| err("CreateForMonitor", e))?;
+                (Target::Monitor(mon), item)
+            }
+            CaptureTarget::Picked { .. } | CaptureTarget::Device { .. } => {
+                return Err(CaptureError::Unsupported(
+                    "Windows.Graphics.Capture takes a window or a monitor".into(),
+                ));
+            }
+        };
+        let (dev, ctx) = device(None)?;
+        let dxgi: IDXGIDevice = dev.cast().map_err(|e| err("IDXGIDevice", e))?;
+        // SAFETY: a live DXGI device.
+        let d3d: IDirect3DDevice = unsafe { CreateDirect3D11DeviceFromDXGIDevice(&dxgi) }
+            .and_then(|i| i.cast())
+            .map_err(|e| err("CreateDirect3D11DeviceFromDXGIDevice", e))?;
+        let size = item
+            .Size()
+            .map_err(|e| err("GraphicsCaptureItem::Size", e))?;
+        let pool = Direct3D11CaptureFramePool::CreateFreeThreaded(
+            &d3d,
+            DirectXPixelFormat::B8G8R8A8UIntNormalized,
+            2,
+            size,
+        )
+        .map_err(|e| err("CreateFreeThreaded", e))?;
+        let (tx, arrived) = sync_channel(1);
+        pool.FrameArrived(&TypedEventHandler::new(move |_, _| {
+            // Full means a wake-up is already waiting: nothing is lost.
+            let _ = tx.try_send(());
+            Ok(())
+        }))
+        .map_err(|e| err("FrameArrived", e))?;
+        let closed = Arc::new(AtomicBool::new(false));
+        let flag = closed.clone();
+        item.Closed(&TypedEventHandler::new(move |_, _| {
+            flag.store(true, Ordering::Release);
+            Ok(())
+        }))
+        .map_err(|e| err("GraphicsCaptureItem::Closed", e))?;
+        let session = pool
+            .CreateCaptureSession(&item)
+            .map_err(|e| err("CreateCaptureSession", e))?;
+        self.stats.cursor_off = session.SetIsCursorCaptureEnabled(false).is_ok();
+        // Windows 11 lets an unpackaged program drop the yellow border; where
+        // it refuses, the border shows around the captured window.
+        self.stats.border_off = session.SetIsBorderRequired(false).is_ok();
+        session.StartCapture().map_err(|e| err("StartCapture", e))?;
+        let now = Instant::now();
+        self.active = Some(Active {
+            target,
+            _item: item,
+            pool,
+            session,
+            d3d: WinRtDevice(d3d),
+            dev,
+            ctx,
+            staging: Staging::default(),
+            pool_size: size,
+            arrived,
+            closed,
+            pending: None,
+            pacer: Pacer::new(self.pacing),
+            sequence: 0,
+            last: None,
+            frames: FramePool::default(),
+            geometry: None,
+            next_geometry_poll: now,
+            started: now,
+        });
+        Ok(())
+    }
+}
+
+/// Two geometries put the frame in the same place.
+fn same_place(a: &Option<FrameGeometry>, b: &Option<FrameGeometry>) -> bool {
+    match (a, b) {
+        (None, None) => true,
+        (Some(a), Some(b)) => {
+            a.logical == b.logical
+                && a.content == b.content
+                && a.output == b.output
+                && a.fullscreen == b.fullscreen
+        }
+        _ => false,
+    }
+}
+
+/// Where a window's frame of `w`×`h` pixels lies: the content area (or the
+/// region in it), its monitor, the frame's pixels per logical unit. `None`
+/// while it is minimised or gone. Also returns the crop in the WGC frame
+/// for a frame of `content` pixels.
+fn window_frame(
+    hwnd: isize,
+    region: Option<&Rect>,
+    content: (u32, u32),
+) -> Option<(FrameGeometry, PixelRect)> {
+    let (wg, place) = win32::window_geometry(hwnd)?;
+    let mut crop = client_in_frame(&place.bounds, &place.client, content)?;
+    let content_logical = wg.global();
+    let mut g = FrameGeometry::covering(
+        content_logical,
+        content_logical,
+        crop.width,
+        crop.height,
+        PROVIDER_ID,
+    );
+    if let Some(r) = region {
+        let inner = region_in(crop, r)?;
+        let r_px = Rect::new(
+            (inner.x - crop.x) as f32,
+            (inner.y - crop.y) as f32,
+            inner.width as f32,
+            inner.height as f32,
+        );
+        let logical = g.frame_to_logical(&r_px);
+        g = FrameGeometry::covering(
+            logical,
+            content_logical,
+            inner.width,
+            inner.height,
+            PROVIDER_ID,
+        );
+        crop = inner;
+    }
+    g.output = wg.output.clone();
+    g.fullscreen = wg.fullscreen;
+    Some((g, crop))
+}
+
+fn monitor_geometry(m: &Monitor, w: u32, h: u32) -> FrameGeometry {
+    let mut g = FrameGeometry::covering(m.logical, m.logical, w, h, "output");
+    g.output = Some(m.px.device.clone());
+    g.fullscreen = true;
+    g
+}
+
+impl Active {
+    fn kind(&self) -> SourceKind {
+        match self.target {
+            Target::Window { .. } => SourceKind::Window,
+            Target::Monitor(_) => SourceKind::Output,
+        }
+    }
+
+    fn deliver(&mut self, mut f: Frame, now: Instant, stats: &mut WgcStats) -> Frame {
+        f.sequence = self.sequence;
+        self.sequence += 1;
+        self.pacer.on_deliver(now);
+        stats.frames_delivered += 1;
+        if f.damage.is_empty() {
+            stats.idle_delivered += 1;
+        }
+        if stats.first_frame_ms.is_none() {
+            stats.first_frame_ms = Some(self.started.elapsed().as_secs_f64() * 1000.0);
+        }
+        self.frames.keep_last(&mut self.last, &f);
+        f
+    }
+
+    fn idle_frame(&mut self, now: Instant, stats: &mut WgcStats) -> Option<Frame> {
+        let mut f = self.last.clone()?;
+        f.damage.clear();
+        if matches!(self.target, Target::Window { .. }) {
+            f.geometry = self.geometry.clone();
+        }
+        Some(self.deliver(f, now, stats))
+    }
+
+    /// Read `frame` back (the crop only), compare it with the last one, and
+    /// return it when it changed or an idle frame is due.
+    fn process(
+        &mut self,
+        frame: Direct3D11CaptureFrame,
+        now: Instant,
+        stats: &mut WgcStats,
+    ) -> Result<Option<Frame>, CaptureError> {
+        let content = frame.ContentSize().map_err(|e| err("ContentSize", e))?;
+        stats.content_size = (content.Width.max(0) as u32, content.Height.max(0) as u32);
+        if content.Width != self.pool_size.Width || content.Height != self.pool_size.Height {
+            // The item changed size: buffers of the new size from the next
+            // frame on; this one still has the old buffer size.
+            if content.Width > 0 && content.Height > 0 {
+                self.pool
+                    .Recreate(
+                        &self.d3d.0,
+                        DirectXPixelFormat::B8G8R8A8UIntNormalized,
+                        2,
+                        content,
+                    )
+                    .map_err(|e| err("Recreate", e))?;
+                stats.pool_recreated += 1;
+            }
+        }
+        // The usable picture: the content, within the buffer it came in.
+        let usable = (
+            content.Width.min(self.pool_size.Width).max(0) as u32,
+            content.Height.min(self.pool_size.Height).max(0) as u32,
+        );
+        self.pool_size = content;
+        let (geometry, crop) = match &self.target {
+            Target::Window { hwnd, region } => match window_frame(*hwnd, region.as_ref(), usable) {
+                Some((g, c)) => (Some(g), c),
+                // Minimised or gone: nothing to read.
+                None => {
+                    let _ = frame.Close();
+                    return Ok(None);
+                }
+            },
+            Target::Monitor(m) => (
+                Some(monitor_geometry(m, usable.0, usable.1)),
+                PixelRect::whole(usable.0, usable.1),
+            ),
+        };
+        if crop.width == 0 || crop.height == 0 {
+            let _ = frame.Close();
+            return Ok(None);
+        }
+        let raw_time = frame
+            .SystemRelativeTime()
+            .ok()
+            .and_then(|t| system_relative_time(t.Duration));
+        let surface = frame.Surface().map_err(|e| err("Surface", e))?;
+        let access: IDirect3DDxgiInterfaceAccess = surface
+            .cast()
+            .map_err(|e| err("IDirect3DDxgiInterfaceAccess", e))?;
+        // SAFETY: the surface is a live D3D11 texture.
+        let tex: ID3D11Texture2D =
+            unsafe { access.GetInterface() }.map_err(|e| err("GetInterface", e))?;
+        let mut buf = self.frames.take(crop.byte_len());
+        let read = self
+            .staging
+            .read(&self.dev, &self.ctx, &tex, crop, &mut buf);
+        let _ = frame.Close();
+        read?;
+        stats.frames_read += 1;
+        let (w, h) = (crop.width, crop.height);
+        let damage = match &self.last {
+            Some(l) if l.width == w && l.height == h => {
+                crate::windows::maths::changed_rect(&l.data, &buf, w, h, w * 4)
+                    .into_iter()
+                    .collect()
+            }
+            _ => vec![Rect::new(0.0, 0.0, w as f32, h as f32)],
+        };
+        if matches!(self.target, Target::Window { .. }) {
+            self.geometry = geometry.clone();
+        }
+        if damage.is_empty() && !self.pacer.should_deliver(now, false) {
+            stats.unchanged += 1;
+            self.frames.give_vec(buf);
+            return Ok(None);
+        }
+        let (timestamp, _) =
+            clock::normalise(raw_time, clock::monotonic_now(), clock::realtime_now());
+        let f = Frame {
+            width: w,
+            height: h,
+            stride: w * 4,
+            format: PixelFormat::Bgrx8,
+            data: FrameData::from(buf),
+            damage,
+            damage_exact: true,
+            timestamp,
+            sequence: 0,
+            source: self.kind(),
+            geometry,
+        };
+        Ok(Some(self.deliver(f, now, stats)))
+    }
+
+    /// Look at where the window is; `true` when its geometry changed.
+    fn poll_geometry(&mut self) -> Result<bool, CaptureError> {
+        let Target::Window { hwnd, region } = &self.target else {
+            return Ok(false);
+        };
+        if !win32::window_alive(*hwnd) {
+            return Err(CaptureError::Stopped("the window closed".into()));
+        }
+        let Some(last) = &self.last else {
+            return Ok(false);
+        };
+        let size = (
+            self.pool_size.Width.max(0) as u32,
+            self.pool_size.Height.max(0) as u32,
+        );
+        let now = window_frame(*hwnd, region.as_ref(), size).map(|(mut g, crop)| {
+            // Scale against the delivered frame's size until a new frame
+            // brings the new size.
+            if (crop.width, crop.height) != (last.width, last.height) {
+                g = FrameGeometry {
+                    scale_x: last.width as f32 / g.logical.width.max(1.0),
+                    scale_y: last.height as f32 / g.logical.height.max(1.0),
+                    ..g
+                };
+            }
+            g
+        });
+        if same_place(&self.geometry, &now) {
+            return Ok(false);
+        }
+        self.geometry = now;
+        Ok(true)
+    }
+}
+
+impl CaptureSource for WgcCapture {
+    fn id(&self) -> &'static str {
+        "wgc"
+    }
+
+    fn capabilities(&self) -> CaptureCapabilities {
+        CaptureCapabilities {
+            window_capture: true,
+            needs_user_consent_dialog: false,
+            reports_damage: true,
+            // WDA_EXCLUDEFROMCAPTURE on the overlay keeps it out of window
+            // and monitor captures alike (spike S7).
+            excludes_overlay: true,
+            lists_windows: true,
+        }
+    }
+
+    fn list_windows(&mut self) -> Result<Vec<WindowInfo>, CaptureError> {
+        Ok(win32::list_windows())
+    }
+
+    fn start(&mut self, target: CaptureTarget, max_fps: u32) -> Result<(), CaptureError> {
+        self.stop();
+        if max_fps > 0 {
+            self.pacing.max_fps = max_fps;
+        }
+        self.stats = WgcStats::default();
+        self.open(&target)
+    }
+
+    fn next_frame(&mut self, timeout: Duration) -> Result<Option<Frame>, CaptureError> {
+        let deadline = Instant::now() + timeout;
+        let stats = &mut self.stats;
+        let a = self
+            .active
+            .as_mut()
+            .ok_or_else(|| CaptureError::Backend("next_frame before start".into()))?;
+        loop {
+            let now = Instant::now();
+            if a.closed.load(Ordering::Acquire) {
+                return Err(CaptureError::Stopped(match a.target {
+                    Target::Window { .. } => "the window closed".into(),
+                    Target::Monitor(_) => "the monitor went away".into(),
+                }));
+            }
+            if matches!(a.target, Target::Window { .. }) && now >= a.next_geometry_poll {
+                a.next_geometry_poll = now + GEOMETRY_POLL;
+                if a.poll_geometry()? {
+                    stats.geometry_changes += 1;
+                    if let Some(f) = a.idle_frame(now, stats) {
+                        return Ok(Some(f));
+                    }
+                }
+            }
+            while let Ok(f) = a.pool.TryGetNextFrame() {
+                stats.frames_arrived += 1;
+                if let Some(old) = a.pending.replace(f) {
+                    let _ = old.Close();
+                }
+            }
+            if a.pending.is_some() && now >= a.pacer.next_request_at(now) {
+                a.pacer.on_request(now);
+                if let Some(f) = a.pending.take()
+                    && let Some(frame) = a.process(f, now, stats)?
+                {
+                    return Ok(Some(frame));
+                }
+                continue;
+            }
+            if a.pacer.idle_due(now)
+                && let Some(f) = a.idle_frame(now, stats)
+            {
+                return Ok(Some(f));
+            }
+            if now >= deadline {
+                return Ok(None);
+            }
+            let mut wake = deadline;
+            if matches!(a.target, Target::Window { .. }) {
+                wake = wake.min(a.next_geometry_poll);
+            }
+            if a.pending.is_some() {
+                wake = wake.min(a.pacer.next_request_at(now));
+            }
+            if let Some(t) = a.pacer.idle_due_at() {
+                wake = wake.min(t);
+            }
+            match a.arrived.recv_timeout(wake.saturating_duration_since(now)) {
+                Ok(()) | Err(RecvTimeoutError::Timeout) => {}
+                Err(RecvTimeoutError::Disconnected) => {
+                    // The handler is gone with the pool: wait by time only.
+                    std::thread::sleep(wake.saturating_duration_since(now));
+                }
+            }
+        }
+    }
+
+    fn stop(&mut self) {
+        self.active = None;
+    }
+
+    fn source_kind(&self) -> Option<SourceKind> {
+        self.active.as_ref().map(Active::kind)
+    }
+
+    /// True for windows and monitors alike: the overlay sets
+    /// `WDA_EXCLUDEFROMCAPTURE`, which keeps it out of Windows.Graphics.Capture
+    /// monitor frames (spike S7, "PresentMon and capture exclusion"), and a
+    /// window item never shows other windows.
+    fn excludes_overlays(&self) -> bool {
+        self.active.is_some()
+    }
+}

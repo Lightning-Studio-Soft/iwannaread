@@ -2974,6 +2974,7 @@ dependencies = [
  "wayland-client",
  "wayland-protocols",
  "wayland-scanner",
+ "windows",
  "windows-sys 0.61.2",
  "x11rb 0.14.0",
  "zbus",
