@@ -144,7 +144,18 @@ fn phase_id(p: &Phase) -> &'static str {
 
 /// For `ctl status`.
 pub fn status_json() -> Option<serde_json::Value> {
-    Some(status_to_json(&MANAGER.get()?.status()))
+    let m = MANAGER.get()?;
+    let mut v = status_to_json(&m.status());
+    // The server's first-start download (Windows, macOS): bytes so far and
+    // in all, and the line Settings shows for it.
+    if let Some(o) = v.as_object_mut() {
+        o.insert(
+            "engine_progress".into(),
+            m.engine_progress().map(|(d, t)| [d, t]).into(),
+        );
+        o.insert("engine_download".into(), engine_download_text(m).into());
+    }
+    Some(v)
 }
 
 fn status_to_json(st: &iwr_local_ai::Status) -> serde_json::Value {
@@ -429,10 +440,91 @@ mod tests {
 /// "Choose a model file…": the file chooser portal (it works in a Flatpak
 /// too). `None` when the user cancels or there is no portal. Blocking: run it
 /// off the UI thread.
-#[cfg(not(target_os = "linux"))]
+#[cfg(not(any(target_os = "linux", windows)))]
 pub fn choose_model_file() -> Option<String> {
-    // No file chooser off Linux yet: the path can be typed in.
+    // No file chooser on macOS yet: the path can be typed in.
     None
+}
+
+/// "Choose a model file…" on Windows: the system's Open dialog
+/// (IFileOpenDialog, through rfd). `None` when the user cancels.
+#[cfg(windows)]
+pub fn choose_model_file() -> Option<String> {
+    let mut dialog = rfd::FileDialog::new()
+        .set_title("Choose a model file")
+        .add_filter("Model files", &["gguf"]);
+    // Where the recommended models are downloaded to, when it exists.
+    if let Some(start) = iwr_models::default_models_dir().filter(|d| d.is_dir()) {
+        dialog = dialog.set_directory(start);
+    }
+    // Owned by the settings sheet, which is topmost: an unowned dialog would
+    // open under it.
+    if let Some(sheet) = win_sheet::find() {
+        dialog = dialog.set_parent(&sheet);
+    }
+    let path = dialog.pick_file()?;
+    path.to_str().map(str::to_owned)
+}
+
+/// This process's visible settings sheet (the Win32 backend's
+/// `IwrLayerSheet` window), as a parent for a dialog.
+#[cfg(windows)]
+mod win_sheet {
+    use raw_window_handle::{
+        DisplayHandle, HandleError, HasDisplayHandle, HasWindowHandle, RawWindowHandle,
+        Win32WindowHandle, WindowHandle,
+    };
+    use windows_sys::Win32::System::Threading::GetCurrentProcessId;
+    use windows_sys::Win32::UI::WindowsAndMessaging::{
+        FindWindowExW, GetWindowThreadProcessId, IsWindowVisible,
+    };
+
+    pub struct Sheet(std::num::NonZeroIsize);
+
+    pub fn find() -> Option<Sheet> {
+        let class: Vec<u16> = "IwrLayerSheet\0".encode_utf16().collect();
+        // SAFETY: takes nothing.
+        let me = unsafe { GetCurrentProcessId() };
+        let mut after = std::ptr::null_mut();
+        loop {
+            // SAFETY: top-level windows (null parent), after the last one
+            // found; `class` is NUL-terminated.
+            let h = unsafe {
+                FindWindowExW(
+                    std::ptr::null_mut(),
+                    after,
+                    class.as_ptr(),
+                    std::ptr::null(),
+                )
+            };
+            if h.is_null() {
+                return None;
+            }
+            let mut pid = 0u32;
+            // SAFETY: `h` is a window handle FindWindowExW returned; `pid` is ours.
+            unsafe { GetWindowThreadProcessId(h, &mut pid) };
+            // SAFETY: as above.
+            if pid == me && unsafe { IsWindowVisible(h) } != 0 {
+                return std::num::NonZeroIsize::new(h as isize).map(Sheet);
+            }
+            after = h;
+        }
+    }
+
+    impl HasWindowHandle for Sheet {
+        fn window_handle(&self) -> Result<WindowHandle<'_>, HandleError> {
+            let raw = RawWindowHandle::Win32(Win32WindowHandle::new(self.0));
+            // SAFETY: the sheet lives while Settings is open, which is while
+            // its "Choose a model file…" button can be pressed.
+            Ok(unsafe { WindowHandle::borrow_raw(raw) })
+        }
+    }
+
+    impl HasDisplayHandle for Sheet {
+        fn display_handle(&self) -> Result<DisplayHandle<'_>, HandleError> {
+            Ok(DisplayHandle::windows())
+        }
+    }
 }
 
 /// "Choose a model file…" on Linux.

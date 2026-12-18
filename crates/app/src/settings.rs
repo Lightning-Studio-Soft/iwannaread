@@ -1037,6 +1037,8 @@ impl SettingsForm {
             "local-refresh" => SettingsMsg::LocalRefresh,
             "local-retry" => SettingsMsg::LocalRetry,
             "local-file" => SettingsMsg::LocalChosen(Some(value.to_owned())),
+            // The "Choose a model file…" button: opens the file chooser.
+            "local-choose" => SettingsMsg::LocalChoose,
             "local-advanced" => SettingsMsg::LocalAdvanced,
             "local-get" => SettingsMsg::LocalGet(value.to_owned()),
             "hf-open" => SettingsMsg::HfToggle,

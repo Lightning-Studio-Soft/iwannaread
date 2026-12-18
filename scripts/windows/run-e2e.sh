@@ -77,7 +77,7 @@ scp -q "$repo/scripts/windows/run-e2e.ps1" "$repo/spikes/win32-overlay/scripts/w
   "$host:iwannaread-test/.cache/win-run-e2e/" 2> >(quiet)
 
 # 3. Run on the desktop.
-ssh_ "powershell -NoProfile -ExecutionPolicy Bypass -File \"$run\\windows-session.ps1\" -Script \"$run\\run-e2e.ps1\" -Done \"$run\\done.txt\" -Timeout 1200 -ScriptArgs \"-Run $run\"" |
+ssh_ "powershell -NoProfile -ExecutionPolicy Bypass -File \"$run\\windows-session.ps1\" -Script \"$run\\run-e2e.ps1\" -Done \"$run\\done.txt\" -Timeout 3600 -ScriptArgs \"-Run $run\"" |
   tr -d '\r' | sed 's/^/session: /' | tee -a "$summary"
 sleep 3
 ssh_ 'tasklist /fi "imagename eq iwannaread.exe" /fo csv /nh & tasklist /fi "imagename eq iwr-stimulus.exe" /fo csv /nh & tasklist /fi "imagename eq llama-server.exe" /fo csv /nh' |

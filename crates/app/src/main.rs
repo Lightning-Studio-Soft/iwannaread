@@ -12,9 +12,16 @@
 //! iwannaread probe
 //! iwannaread --version | --licence | --credits   (the GPL's notices; about.rs)
 //! ```
+//!
+//! On Windows the exe is a GUI program, so a start from Explorer opens no
+//! console window; started from a terminal it writes there (console.rs).
+// Not for test builds: the test harness prints to the console.
+#![cfg_attr(all(windows, not(test)), windows_subsystem = "windows")]
 
 mod about;
 mod cards;
+#[cfg(windows)]
+mod console;
 // `run` and what only it uses are built where the overlay is (not on macOS
 // until its AppKit backend exists).
 #[cfg_attr(not(any(target_os = "linux", windows)), allow(dead_code))]
@@ -57,6 +64,9 @@ fn usage() -> ExitCode {
 }
 
 fn main() -> ExitCode {
+    // Windows: print to the terminal this was started from, if any.
+    #[cfg(windows)]
+    console::attach_parent();
     #[cfg(target_os = "linux")]
     STARTED.get_or_init(std::time::Instant::now);
     {

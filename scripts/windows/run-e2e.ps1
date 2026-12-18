@@ -58,12 +58,16 @@ function Check($name, [scriptblock]$cond) {
   if ($ok) { "PASS $name" | Add-Content $checks; Log "PASS $name" }
   else { "FAIL $name" | Add-Content $checks; Log "FAIL $name" }
 }
-function StopOurs { Get-Process iwannaread, iwr-stimulus -ErrorAction SilentlyContinue | Stop-Process -Force }
+# llama-server too: the start refuses when one runs, so any one is the test's.
+function StopOurs { Get-Process iwannaread, iwr-stimulus, llama-server -ErrorAction SilentlyContinue | Stop-Process -Force }
+# The first-start part's own models, server and data (part 12).
+$fresh = "$(Split-Path $Run)\win-fresh"
 function Finish($why) {
   Log "finish: $why"
   StopOurs
   Start-Sleep -Milliseconds 800
   Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $cfgDir
+  Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $fresh
   if ($cfgExisted) { Copy-Item -Recurse $cfgBackup $cfgDir; Log 'put the settings back' } else { Log 'removed the settings this run made' }
   if (Test-Path $dataDir) {
     foreach ($e in (Get-ChildItem -Force $dataDir)) {
@@ -192,7 +196,36 @@ Add-Type -Namespace Iwr -Name W -MemberDefinition @'
 [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindowW(string cls, string title);
 [DllImport("user32.dll")] public static extern bool PostMessageW(IntPtr h, uint msg, UIntPtr w, IntPtr l);
 [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+[DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindowExW(IntPtr parent, IntPtr after, string cls, string title);
+[DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr SendMessageW(IntPtr h, uint msg, IntPtr w, string l);
+[DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
+public static int CountTop(string cls) {
+  int n = 0; IntPtr h = IntPtr.Zero;
+  while ((h = FindWindowExW(IntPtr.Zero, h, cls, null)) != IntPtr.Zero) { if (IsWindowVisible(h)) n++; }
+  return n;
+}
 '@
+# Console windows on the desktop: the classic console host's and Windows
+# Terminal's.
+function ConsoleWindows { [Iwr.W]::CountTop('ConsoleWindowClass') + [Iwr.W]::CountTop('CASCADIA_HOSTING_WINDOW_CLASS') }
+# Console hosts started for these processes (a console program gets one as
+# its child, even when Windows Terminal then shows it).
+function ConsoleHosts($pids) {
+  @(Get-CimInstance Win32_Process | Where-Object { ($pids -contains $_.ParentProcessId) -and ($_.Name -in 'conhost.exe', 'OpenConsole.exe') })
+}
+# The native Open dialog the app shows for "Choose a model file".
+function Chooser { [Iwr.W]::FindWindowW('#32770', 'Choose a model file') }
+function ChooserPid($h) { [uint32]$p = 0; if ($h -ne [IntPtr]::Zero) { [void][Iwr.W]::GetWindowThreadProcessId($h, [ref]$p) }; $p }
+# Types a path into the dialog's file name box and presses Open (WM_COMMAND IDOK).
+function ChooserOpen($h, $path) {
+  $e = [Iwr.W]::FindWindowExW($h, [IntPtr]::Zero, 'ComboBoxEx32', [NullString]::Value)
+  if ($e -ne [IntPtr]::Zero) { $e = [Iwr.W]::FindWindowExW($e, [IntPtr]::Zero, 'ComboBox', [NullString]::Value) }
+  if ($e -ne [IntPtr]::Zero) { $e = [Iwr.W]::FindWindowExW($e, [IntPtr]::Zero, 'Edit', [NullString]::Value) }
+  if ($e -eq [IntPtr]::Zero) { Log 'no file name box in the dialog'; return $false }
+  [void][Iwr.W]::SendMessageW($e, 0x000C, [IntPtr]::Zero, $path)
+  [void][Iwr.W]::PostMessageW($h, 0x0111, [UIntPtr]1, [IntPtr]::Zero)
+  return $true
+}
 
 # ---------------------------------------------------------------------------
 $idle = Probe idle
@@ -324,6 +357,19 @@ Check 'the tray menu''s Settings opens the Settings sheet' { WaitFor 10 'Setting
 Start-Sleep 1.5
 if ((Status).settings_open) {
   Shot 05-settings-from-tray @($MR[0], $MR[1], $MR[2], $MR[3])
+  # Settings' "Choose a model file" (ctl setting local-choose is the button):
+  # the system's Open dialog, above the sheet, then Cancel.
+  Ctl setting local-choose x | Out-Null
+  $opened = WaitFor 15 'the file chooser' { (Chooser) -ne [IntPtr]::Zero }
+  $dlg = Chooser
+  Check 'Choose a model file opens the system''s Open dialog, a window of the app' { $opened -and (ChooserPid $dlg) -eq $proc.Id }
+  if ($opened) {
+    Start-Sleep 1.5
+    Shot 05b-file-chooser @($MR[0], $MR[1], $MR[2], $MR[3])
+    [void][Iwr.W]::PostMessageW($dlg, 0x0111, [UIntPtr]2, [IntPtr]::Zero)
+    Check 'Cancel closes the dialog' { WaitFor 10 'the chooser closed' { (Chooser) -eq [IntPtr]::Zero } }
+    Check 'after Cancel the app answers and no model was chosen' { (Status).settings_open -and (Count $olog local_ai_choice) -eq 0 }
+  }
   CloseSheet 'the Settings sheet'
 }
 
@@ -426,4 +472,145 @@ Check 'after the app quit the game is the foreground window' { (Fg).title -eq 'G
 $errs = @(Select-String -Pattern ' ERROR |panicked' "$Run\app.log" | ForEach-Object { $_.Line })
 Info "app log: $((Lines "$Run\app.log").Count) lines, $($errs.Count) ERROR or panic lines"
 Check 'the app logged no panic' { -not (Select-String -Quiet -SimpleMatch 'panicked' "$Run\app.log") }
+
+# 11. The exe is a Windows GUI program, so a start from Explorer opens no
+# console window; started from a terminal it still prints there.
+$bytes = [IO.File]::ReadAllBytes($app)
+$sub = [BitConverter]::ToUInt16($bytes, [BitConverter]::ToInt32($bytes, 0x3C) + 0x5C)
+$bytes = $null
+Info "PE subsystem of iwannaread.exe: $sub (2 = Windows GUI, 3 = console)"
+Check 'iwannaread.exe is a Windows GUI program (PE subsystem 2)' { $sub -eq 2 }
+# Control: a console program started the way Explorer starts programs
+# (ShellExecute) gets a console host, which the check below would see.
+$ctrl = Start-Process cmd.exe -ArgumentList '/d /c ping -n 4 127.0.0.1 >nul' -WindowStyle Minimized -PassThru
+Start-Sleep 1.5
+$ch = ConsoleHosts @($ctrl.Id)
+Info "control: cmd.exe started with ShellExecute has $($ch.Count) console host(s)"
+Check 'control: the console check sees the console a console program gets' { $ch.Count -ge 1 }
+$null = $ctrl.WaitForExit(15000)
+# From a terminal: PowerShell in a classic console runs --version (PowerShell
+# does not wait for a GUI program) and `cmd /c ... probe`, then copies its
+# screen to console.txt.
+$cc = "$Run\console-check.ps1"
+@'
+param([string]$App, [string]$Out)
+& $App --version
+Start-Sleep 2
+cmd /d /c $App probe
+Start-Sleep 2
+$raw = $Host.UI.RawUI
+$y = $raw.CursorPosition.Y; $w = $raw.BufferSize.Width
+$cells = $raw.GetBufferContents((New-Object System.Management.Automation.Host.Rectangle 0, 0, ($w - 1), $y))
+$lines = for ($r = 0; $r -le $y; $r++) { -join (0..($w - 1) | ForEach-Object { $cells[$r, $_].Character }) }
+$lines | ForEach-Object { $_.TrimEnd() } | Set-Content -Encoding UTF8 $Out
+'@ | Set-Content -Encoding ASCII $cc
+$ct = "$Run\console.txt"
+$term = Start-Process conhost.exe -ArgumentList "powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$cc`" -App `"$app`" -Out `"$ct`"" -WindowStyle Minimized -PassThru
+$null = WaitFor 60 'the terminal check wrote its screen' { Test-Path $ct }
+$null = $term.WaitForExit(15000)
+$txt = (Lines $ct) -join "`n"
+Check 'started from a terminal (PowerShell in a console), --version prints there' { $txt -match 'iwannaread \d' }
+Check 'and probe, through cmd /c, prints its JSON there' { $txt -match '"backend"' }
+
+# 12. A first start the way Explorer starts it (ShellExecute, no terminal), with
+# an empty models folder and no llama.cpp server: the models download in a
+# child process under the notice overlay, with no console window anywhere.
+# Then Settings, Local AI, "Run by iwannaread" with the smallest catalogue
+# model: the model and the server download, and Local AI reaches Ready.
+$fm = "$fresh\models"; $fl = "$fresh\llama"
+New-Item -ItemType Directory -Force $fm, $fl | Out-Null
+$env:IWR_MODELS_DIR = $fm; $env:IWR_LLAMA_DIR = $fl
+$env:IWR_NO_SETUP = '1'; $env:IWR_NO_TRAY = '1'; $env:IWR_NO_HOTKEYS = '1'; $env:IWR_WIN32_SHOW_IN_CAPTURE = '1'
+$plog2 = "$Run\pipeline-fresh.jsonl"; $olog2 = "$Run\overlay-fresh.jsonl"
+$c0 = ConsoleWindows
+$t_fresh = Get-Date
+$fp = Start-Process -FilePath $app -ArgumentList "run --window GAME-VN --translator opus-mt --tm `"$fresh\tm.sqlite`" --log `"$plog2`" --overlay-log `"$olog2`"" -PassThru
+Remove-Item Env:\IWR_NO_SETUP, Env:\IWR_NO_TRAY, Env:\IWR_NO_HOTKEYS, Env:\IWR_WIN32_SHOW_IN_CAPTURE
+$seen = @{}; $hosts = 0; $most = 0; $noticeShot = $false; $up = $false
+$end = (Get-Date).AddSeconds(900)
+while ((Get-Date) -lt $end) {
+  $ps = @(Get-CimInstance Win32_Process -Filter "Name='iwannaread.exe'")
+  $most = [math]::Max($most, $ps.Count)
+  $dl = $false
+  foreach ($q in $ps) {
+    $c = "$($q.CommandLine)"
+    $kind = if ($c -match ' download-models') { 'download-models' } elseif ($c -match ' overlay ') { 'notice overlay' } elseif ($c -match ' run ') { 'run' } else { 'ctl' }
+    $seen[$kind] = $true
+    if ($kind -eq 'download-models') { $dl = $true }
+  }
+  $hosts += (ConsoleHosts @($ps | ForEach-Object { $_.ProcessId })).Count
+  if ($seen['notice overlay'] -and -not $noticeShot) {
+    Start-Sleep 1.5
+    Shot 09-download-notice @($MR[0], $MR[1], $MR[2], $MR[3])
+    $noticeShot = $true
+  }
+  if (-not $dl -and $seen['download-models'] -and $null -ne (Status)) { $up = $true; break }
+  if ($fp.HasExited) { break }
+  Start-Sleep 1
+}
+Info "fresh start: answered $up after $([int]((Get-Date) - $t_fresh).TotalSeconds) s; processes seen: $($seen.Keys -join ', '); at most $most iwannaread processes; console hosts seen $hosts; console windows $c0 before, $(ConsoleWindows) after"
+Info "models downloaded: $((Get-ChildItem -Directory $fm -ErrorAction SilentlyContinue).Name -join ', ')"
+Check 'from an empty models folder the first start downloaded the OCR and OPUS-MT models' { @(Get-ChildItem -Directory $fm).Count -ge 3 }
+Check 'the download ran as a download-models child beside the notice overlay' { $seen['download-models'] -and $seen['notice overlay'] }
+Check 'started as Explorer starts it, neither the app nor its children opened a console' { $up -and $hosts -eq 0 -and (ConsoleWindows) -le $c0 }
+Check 'the freshly started app translates the game''s line' { WaitFor 90 'a translation' { (Count $plog2 translation) -ge 1 } }
+$fproc = Get-Process -Id $fp.Id -ErrorAction SilentlyContinue
+if ($fproc) { try { $fproc.ProcessorAffinity = [IntPtr]0xF } catch {} }
+
+Ctl settings | Out-Null
+Ctl setting engine local-ai | Out-Null
+Ctl setting local-way managed | Out-Null
+Ctl setting local-get qwen3-0.6b | Out-Null
+$phases = New-Object System.Collections.Generic.List[string]
+$prog = $null; $dlLine = $null; $engineShot = $false; $ready = $false; $la = $null
+$end = (Get-Date).AddSeconds(1500)
+while ((Get-Date) -lt $end) {
+  $s = Status
+  $la = $s.local_ai
+  if ($la) {
+    if ($phases.Count -eq 0 -or $phases[$phases.Count - 1] -ne $la.phase) { $phases.Add("$($la.phase)"); Log "local ai: $($la | ConvertTo-Json -Compress)" }
+    if ($la.engine_progress) { $prog = $la.engine_progress }
+    if ($la.engine_download) {
+      $dlLine = $la.engine_download
+      if (-not $engineShot -and $prog -and $prog[0] -gt 0) { Shot 10-engine-download @($MR[0], $MR[1], $MR[2], $MR[3]); $engineShot = $true }
+    }
+    if ($la.phase -eq 'ready') { $ready = $true; break }
+    if ($la.phase -eq 'failed') { break }
+  }
+  Start-Sleep 2
+}
+Info "local ai phases: $($phases -join ' > '); server download $(J $prog) bytes; line: $dlLine; last: $($la | ConvertTo-Json -Compress)"
+Info "load after Local AI: $(Load)"
+Check 'Local AI downloads llama.cpp''s server, with its progress in status and Settings' { $prog -and $prog[0] -gt 0 -and $dlLine -match 'Downloading llama.cpp' }
+Check 'Local AI reaches Ready with the smallest catalogue model' { $ready }
+$srv = @(Get-CimInstance Win32_Process -Filter "Name='llama-server.exe'")
+Info "llama-server: $($srv.Count) process(es), parent $(J ($srv | ForEach-Object { $_.ParentProcessId })), the app $($fp.Id)"
+Check 'llama-server runs as a child of the app with no console' { $srv.Count -ge 1 -and (ConsoleHosts @($srv | ForEach-Object { $_.ProcessId })).Count -eq 0 -and (ConsoleWindows) -le $c0 }
+if ($ready) {
+  Start-Sleep 1
+  Shot 11-local-ai-ready @($MR[0], $MR[1], $MR[2], $MR[3])
+}
+# The file chooser again, this time pointed at the downloaded model.
+$gguf = (Get-ChildItem -Recurse -File -Filter *.gguf $fm -ErrorAction SilentlyContinue | Select-Object -First 1).FullName
+Info "downloaded model file: $(if ($gguf) { $gguf.Substring($fresh.Length) } else { '(none)' })"
+if ((Status).settings_open -ne $true) { Ctl settings | Out-Null; Start-Sleep 1 }
+Ctl setting local-choose x | Out-Null
+$opened = WaitFor 15 'the file chooser' { (Chooser) -ne [IntPtr]::Zero }
+$dlg = Chooser
+$c1 = Count $olog2 local_ai_choice
+if ($opened -and $gguf) {
+  Start-Sleep 1
+  Shot 12-file-chooser-local-ai @($MR[0], $MR[1], $MR[2], $MR[3])
+  $null = ChooserOpen $dlg $gguf
+}
+Check 'the Open dialog takes a typed path: the downloaded model becomes the Local AI model' {
+  (WaitFor 10 'the chooser closed' { (Chooser) -eq [IntPtr]::Zero }) -and
+  (WaitFor 10 'a local_ai_choice' { (Count $olog2 local_ai_choice) -gt $c1 }) -and
+  ((Events $olog2 | Where-Object { $_.event -eq 'local_ai_choice' } | Select-Object -Last 1).model -eq $gguf)
+}
+Check 'and Local AI is Ready on it' { WaitFor 120 'ready again' { $t = (Status).local_ai; $t.phase -eq 'ready' -and $t.model -eq $gguf } }
+Ctl quit | Out-Null
+$gone = WaitFor 20 'the fresh app exited' { -not (Get-Process iwannaread -ErrorAction SilentlyContinue) }
+Check 'ctl quit ends the fresh app, and no llama-server is left' { $gone -and (WaitFor 10 'no llama-server' { -not (Get-Process llama-server -ErrorAction SilentlyContinue) }) }
+Remove-Item Env:\IWR_MODELS_DIR, Env:\IWR_LLAMA_DIR
 Finish 'done'
