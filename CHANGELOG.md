@@ -5,7 +5,7 @@ Each release lists what it contains, checked against the ticked items of
 is tagged (`scripts/packaging/release-date.sh`, docs/phase2/packaging.md
 "Release steps").
 
-## 0.1.0 (RELEASE_DATE)
+## 0.1.0 (2026-12-18)
 
 The first public release, for Linux. Licensed GPL-3.0-or-later
 ([ADR 0003](docs/decisions/0003-app-licence-gpl-3.0-or-later.md)).
