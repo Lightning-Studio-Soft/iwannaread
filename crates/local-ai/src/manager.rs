@@ -174,7 +174,8 @@ impl Manager {
     }
 
     /// While Local AI downloads its own llama-server (the first start on Windows and macOS):
-    /// bytes done and in all. The status is `Starting`
+    /// bytes done and in all. The status is `Starting` meanwhile, and a [`Notice::Changed`]
+    /// comes with each step of about a megabyte.
     pub fn engine_progress(&self) -> Option<(u64, u64)> {
         self.lock().engine
     }
