@@ -24,8 +24,19 @@ tokio-tungstenite = { version = "0.30", default-features = false, features = ["c
 rustix = { version = "1.1", features = ["time"] }
 
 [target.'cfg(windows)'.dependencies]
-# QueryPerformanceCounter for debug-event timestamps.
-windows-sys = { version = "0.61", features = ["Win32_System_Performance"] }
+# QueryPerformanceCounter for debug-event timestamps; RegisterHotKey and the
+# notification-area icon on their own message-loop threads (src/winhotkey.rs,
+# src/tray/windows.rs).
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Gdi",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Performance",
+  "Win32_System_Threading",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_Shell",
+  "Win32_UI_WindowsAndMessaging",
+] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 # xdg-desktop-portal GlobalShortcuts (hotkey rung 2).

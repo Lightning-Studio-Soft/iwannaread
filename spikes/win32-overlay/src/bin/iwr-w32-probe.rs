@@ -20,12 +20,13 @@
 //! whether `WDA_EXCLUDEFROMCAPTURE` hides the overlay from it.
 //!
 //! `input` steps, run in order in one process so their timing is exact:
-//! `move X Y` (absolute, physical pixels), `click`, `down`, `up`, `type TEXT`
+//! `move X Y` (absolute, physical pixels), `click`, `down`, `up`, `key CHORD [HOLD_MS]`
+//! (virtual-key events: `key ctrl+shift+f13 300`), `type TEXT`
 //! (Unicode key events), `sleep MS`. It is for a real Windows desktop, which a
 //! person uses: **every `click` and `down` is refused unless the window under
 //! the pointer belongs to one of the spike's own programs (`iwr-w32-*.exe`, plus
 //! the prefixes in `$IWR_PROBE_OURS`),
-//! and `type` unless the foreground window does.** A refusal stops the steps
+//! and `type` and `key` unless the foreground window does.** A refusal stops the steps
 //! and exits 1. The Wine harness uses xdotool instead.
 
 #[cfg(not(windows))]
@@ -325,6 +326,49 @@ mod probe {
         ))
     }
 
+    /// A virtual-key event (not a Unicode one: hotkeys see only these).
+    fn vk_event(vk: u16, up: bool) -> windows_sys::Win32::UI::Input::KeyboardAndMouse::INPUT {
+        use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
+            INPUT, INPUT_0, INPUT_KEYBOARD, KEYBDINPUT, KEYEVENTF_KEYUP,
+        };
+        INPUT {
+            r#type: INPUT_KEYBOARD,
+            Anonymous: INPUT_0 {
+                ki: KEYBDINPUT {
+                    wVk: vk,
+                    wScan: 0,
+                    dwFlags: if up { KEYEVENTF_KEYUP } else { 0 },
+                    time: 0,
+                    dwExtraInfo: 0,
+                },
+            },
+        }
+    }
+
+    /// `ctrl+alt+shift+f13`: virtual keys in press order. Modifiers `ctrl`,
+    /// `alt`, `shift`, `win`; keys `a`-`z`, `0`-`9`, `f1`-`f24`, `space`.
+    fn chord_vks(chord: &str) -> Result<Vec<u16>, String> {
+        chord
+            .split('+')
+            .map(|k| {
+                let k = k.to_ascii_lowercase();
+                let f = k.strip_prefix('f').and_then(|n| n.parse::<u16>().ok());
+                match (k.as_str(), f) {
+                    ("ctrl", _) => Ok(0x11),
+                    ("alt", _) => Ok(0x12),
+                    ("shift", _) => Ok(0x10),
+                    ("win", _) => Ok(0x5B),
+                    ("space", _) => Ok(0x20),
+                    (_, Some(n)) if (1..=24).contains(&n) => Ok(0x70 + n - 1),
+                    (s, _) if s.len() == 1 && s.as_bytes()[0].is_ascii_alphanumeric() => {
+                        Ok(s.as_bytes()[0].to_ascii_uppercase() as u16)
+                    }
+                    _ => Err(format!("unknown key {k:?} in the chord {chord:?}")),
+                }
+            })
+            .collect()
+    }
+
     fn input(script: &str) -> Result<String, String> {
         use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
             MOUSEEVENTF_LEFTDOWN, MOUSEEVENTF_LEFTUP,
@@ -371,6 +415,33 @@ mod probe {
                     format!(
                         "{{\"step\":\"type\",\"text\":{},\"fg\":{}}}",
                         iwr_w32_overlay::json_str(text),
+                        window_json(fg)
+                    )
+                }
+                ["key", chord, rest @ ..] => {
+                    // SAFETY: plain query.
+                    let fg = unsafe { GetForegroundWindow() };
+                    if !ours(fg) {
+                        return Err(fail(
+                            &done,
+                            "guard: refused a key chord: the foreground window is not one of the spike's programs"
+                                .into(),
+                        ));
+                    }
+                    let vks = chord_vks(chord).map_err(|e| fail(&done, e))?;
+                    let hold = rest.first().map_or(Ok(40), |ms| n(ms))?.max(0) as u64;
+                    for vk in &vks {
+                        send(&[vk_event(*vk, false)]);
+                        std::thread::sleep(std::time::Duration::from_millis(15));
+                    }
+                    std::thread::sleep(std::time::Duration::from_millis(hold));
+                    for vk in vks.iter().rev() {
+                        send(&[vk_event(*vk, true)]);
+                        std::thread::sleep(std::time::Duration::from_millis(15));
+                    }
+                    format!(
+                        "{{\"step\":\"key\",\"chord\":{},\"hold_ms\":{hold},\"fg\":{}}}",
+                        iwr_w32_overlay::json_str(chord),
                         window_json(fg)
                     )
                 }
