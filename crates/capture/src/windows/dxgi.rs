@@ -547,6 +547,9 @@ impl CaptureSource for DxgiCapture {
                     stats.access_lost += 1;
                     a.lost_in_a_row += 1;
                     a.dup = None;
+                    // A mode change: read the monitor's place and scale again
+                    // on the next pass, not a second later.
+                    a.next_monitor_check = now;
                     continue;
                 }
                 Err(e) => return Err(err("AcquireNextFrame", e)),
