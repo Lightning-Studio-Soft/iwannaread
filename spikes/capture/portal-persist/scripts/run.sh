@@ -31,6 +31,8 @@ unset XDG_SESSION_ID XDG_SEAT XDG_VTNR XDG_SESSION_CLASS
 desk=${1:?usage: run.sh <kde|cosmic|gnome> <number> [out-dir]}; num=${2:?number}
 here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/../../../.." && pwd)
+# shellcheck source=../../../../scripts/rt.sh
+source "$repo/scripts/rt.sh"
 cd "$repo"
 out=${3:-$repo/docs/verification/phase0/capture/portal-persist/$desk}
 mkdir -p "$out"; out=$(cd "$out" && pwd)
@@ -66,7 +68,7 @@ gnome) W=1920; H=1080 ;;
 esac
 
 guard() { # the env of every client must be this harness session's
-  case "$XDG_RUNTIME_DIR" in "/tmp/claude-1000/iwr-rt$num") ;; *) echo "refusing: XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
+  case "$XDG_RUNTIME_DIR" in */iwr-rt"$num") ;; *) echo "refusing: XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
   case "${DBUS_SESSION_BUS_ADDRESS:-}" in "" | *"/run/user/"*) echo "refusing: live session bus" >&2; exit 2 ;; esac
 }
 comp_start() {
@@ -318,7 +320,7 @@ phase() { # phase <tag>
   pstore "$out/$P-$tag-permission-store.txt"
 }
 
-note "# portal window persistence on $desk, $(date -Is), runtime dir /tmp/claude-1000/iwr-rt$num"
+note "# portal window persistence on $desk, $(date -Is), runtime dir $IWR_RT_BASE/iwr-rt$num"
 note "# command: $0 $*"
 t_begin=$(date '+%Y-%m-%d %H:%M:%S')
 if [ "$variant" = desktop-file ]; then
@@ -372,12 +374,12 @@ cp "$state/log/compositor.log" "$work/compositor.log" 2>/dev/null
 } >"$out/$P-matrix.csv"
 note "# matrix"; sed 's/^/  /' "$out/$P-matrix.csv" | tee -a "$summary"
 sleep 1
-# Every process this run started carries XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt$num.
+# Every process this run started carries XDG_RUNTIME_DIR=$IWR_RT_BASE/iwr-rt$num.
 left=""
 for e in /proc/[0-9]*/environ; do
   p=${e#/proc/}; p=${p%/environ}
   [ "$p" = $$ ] && continue
   env_of=$(tr "\0" "\n" 2>/dev/null <"$e") || continue
-  grep -qx "XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt$num" <<<"$env_of" && left="$left $p($(cat "/proc/$p/comm" 2>/dev/null))"
+  grep -qx "XDG_RUNTIME_DIR=$IWR_RT_BASE/iwr-rt$num" <<<"$env_of" && left="$left $p($(cat "/proc/$p/comm" 2>/dev/null))"
 done
 note "# processes left with this run's runtime dir: ${left:- none}"

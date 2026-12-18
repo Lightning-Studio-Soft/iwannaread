@@ -36,7 +36,7 @@ start)
   # shellcheck disable=SC1091
   source "$state/env"
   # Refuse anything that looks like the live session.
-  case "$XDG_RUNTIME_DIR" in /tmp/claude-1000/iwr-rt*) ;; *) echo "refusing: XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
+  case "$XDG_RUNTIME_DIR" in */iwr-rt*) ;; *) echo "refusing: XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
   case "$DBUS_SESSION_BUS_ADDRESS" in *"$XDG_RUNTIME_DIR"* | *unix:path=/tmp/* | *unix:abstract=/tmp/*) ;; *) echo "refusing: DBUS_SESSION_BUS_ADDRESS=$DBUS_SESSION_BUS_ADDRESS" >&2; exit 2 ;; esac
   case "$DBUS_SESSION_BUS_ADDRESS" in *"/run/user/"*) echo "refusing: live session bus" >&2; exit 2 ;; esac
   case "$DBUS_SYSTEM_BUS_ADDRESS" in */nonexistent/* | *"$XDG_RUNTIME_DIR"/system_bus) ;; *) echo "refusing: DBUS_SYSTEM_BUS_ADDRESS=$DBUS_SYSTEM_BUS_ADDRESS" >&2; exit 2 ;; esac

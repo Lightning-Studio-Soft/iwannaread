@@ -27,7 +27,7 @@ cleanup() {
 trap cleanup EXIT
 (
   source "$state/env"
-  case "$XDG_RUNTIME_DIR" in "/tmp/claude-1000/iwr-rt$num") ;; *) exit 2 ;; esac
+  case "$XDG_RUNTIME_DIR" in */iwr-rt"$num") ;; *) exit 2 ;; esac
   exec "$repo/target/debug/iwr-stimulus" --title "Stimulus VN" --size 800x500 >"$work/game.log" 2>&1 </dev/null
 ) &
 game=$!
@@ -35,7 +35,7 @@ sleep 3
 "$here/portals.sh" start kde "$state" "$work/persist" >>"$work/harness.log" 2>&1 || { echo "portal stack did not start" >&2; exit 1; }
 (
   source "$state/env"; source "$state/portal-env"
-  case "$XDG_RUNTIME_DIR" in "/tmp/claude-1000/iwr-rt$num") ;; *) exit 2 ;; esac
+  case "$XDG_RUNTIME_DIR" in */iwr-rt"$num") ;; *) exit 2 ;; esac
   {
     echo "# $(date -Is): KWin from scripts/nested/session.sh (x11-windowed backend on Xvfb :$num)"
     echo "# org.kde.KWin.supportInformation, compositing lines:"

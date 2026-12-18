@@ -26,6 +26,8 @@ iwr_rt_base() {
     echo "runtime base $IWR_RT_BASE is missing or not yours (set IWR_RT_BASE)" >&2
     return 1
   fi
+  # A base that already existed keeps no wider access than one made here.
+  chmod 700 "$IWR_RT_BASE" || return 1
   printf '%s\n' "$IWR_RT_BASE"
 }
 
