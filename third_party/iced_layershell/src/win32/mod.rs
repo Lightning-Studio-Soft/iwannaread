@@ -35,7 +35,8 @@
 //!   divided by the smallest scale, sizes by their own);
 //! - every window is excluded from screen capture
 //!   (`WDA_EXCLUDEFROMCAPTURE`; `WDA_MONITOR` before Windows 10 2004), and the
-//!   result is logged per window;
+//!   result is logged per window. `IWR_WIN32_SHOW_IN_CAPTURE=1` leaves them
+//!   visible to captures, for evidence runs only;
 //! - `HideWindow` and `ShowWindow` keep the composition content.
 
 #[allow(dead_code)]

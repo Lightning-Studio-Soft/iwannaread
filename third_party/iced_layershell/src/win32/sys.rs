@@ -288,6 +288,12 @@ pub fn covered_by(hwnd: HWND, ours: &dyn Fn(HWND) -> bool) -> Option<HWND> {
 /// `WDA_MONITOR` (blacked out) where Windows is older than 10 2004. `None`
 /// when neither call succeeds (Wine 11 has a stub that fails).
 pub fn exclude_from_capture(hwnd: HWND) -> Option<u32> {
+    // Tests only: `IWR_WIN32_SHOW_IN_CAPTURE=1` leaves the window visible to
+    // screen captures (affinity `WDA_NONE`), so an evidence run can capture
+    // what DWM composes. Logged as affinity `Some(0)`.
+    if std::env::var_os("IWR_WIN32_SHOW_IN_CAPTURE").is_some_and(|v| v == "1") {
+        return Some(0);
+    }
     for v in [WDA_EXCLUDEFROMCAPTURE, WDA_MONITOR] {
         // SAFETY: our own window.
         if unsafe { SetWindowDisplayAffinity(hwnd, v) } != 0 {

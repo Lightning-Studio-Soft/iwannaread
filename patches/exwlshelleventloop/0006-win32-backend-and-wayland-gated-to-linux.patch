@@ -561,10 +561,10 @@ index 00000000..a8bbcadd
 +}
 diff --git a/third_party/iced_layershell/src/win32/mod.rs b/third_party/iced_layershell/src/win32/mod.rs
 new file mode 100644
-index 00000000..219aa2c2
+index 00000000..ee8173a8
 --- /dev/null
 +++ b/third_party/iced_layershell/src/win32/mod.rs
-@@ -0,0 +1,1733 @@
+@@ -0,0 +1,1734 @@
 +//! The Win32 backend of iced_layershell (iwannaread patch 0006).
 +//!
 +//! It runs the same daemon program as the layer-shell and X11 backends and
@@ -602,7 +602,8 @@ index 00000000..219aa2c2
 +//!   divided by the smallest scale, sizes by their own);
 +//! - every window is excluded from screen capture
 +//!   (`WDA_EXCLUDEFROMCAPTURE`; `WDA_MONITOR` before Windows 10 2004), and the
-+//!   result is logged per window;
++//!   result is logged per window. `IWR_WIN32_SHOW_IN_CAPTURE=1` leaves them
++//!   visible to captures, for evidence runs only;
 +//! - `HideWindow` and `ShowWindow` keep the composition content.
 +
 +#[allow(dead_code)]
@@ -2300,10 +2301,10 @@ index 00000000..219aa2c2
 +}
 diff --git a/third_party/iced_layershell/src/win32/sys.rs b/third_party/iced_layershell/src/win32/sys.rs
 new file mode 100644
-index 00000000..0c968e44
+index 00000000..daf27ecc
 --- /dev/null
 +++ b/third_party/iced_layershell/src/win32/sys.rs
-@@ -0,0 +1,577 @@
+@@ -0,0 +1,583 @@
 +//! Win32 calls of the Win32 backend (iwannaread patch 0006): window classes
 +//! and procedures, the queue that carries window messages to the backend,
 +//! monitors, stacking and display affinity.
@@ -2594,6 +2595,12 @@ index 00000000..0c968e44
 +/// `WDA_MONITOR` (blacked out) where Windows is older than 10 2004. `None`
 +/// when neither call succeeds (Wine 11 has a stub that fails).
 +pub fn exclude_from_capture(hwnd: HWND) -> Option<u32> {
++    // Tests only: `IWR_WIN32_SHOW_IN_CAPTURE=1` leaves the window visible to
++    // screen captures (affinity `WDA_NONE`), so an evidence run can capture
++    // what DWM composes. Logged as affinity `Some(0)`.
++    if std::env::var_os("IWR_WIN32_SHOW_IN_CAPTURE").is_some_and(|v| v == "1") {
++        return Some(0);
++    }
 +    for v in [WDA_EXCLUDEFROMCAPTURE, WDA_MONITOR] {
 +        // SAFETY: our own window.
 +        if unsafe { SetWindowDisplayAffinity(hwnd, v) } != 0 {
