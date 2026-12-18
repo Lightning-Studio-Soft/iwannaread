@@ -59,9 +59,16 @@ if [ "${WINCAP_FETCH_ONLY:-}" != 1 ]; then
   [ -n "${WINCAP_MONITOR:-}" ] && args+=" -Monitor $WINCAP_MONITOR"
   ssh_ "powershell -NoProfile -ExecutionPolicy Bypass -File \"$tree\\spikes\\win32-overlay\\scripts\\windows-session.ps1\" -Script \"$run\\desktop.ps1\" -Done \"$run\\done.txt\" -Timeout 600 -ScriptArgs \"$args\"" |
     tr -d '\r' | sed 's/^/session: /' | tee -a "$summary"
-  sleep 3
-  ssh_ 'tasklist /fo csv /nh' | tr -d '\r' | grep -i -E '^"iwr-[a-z0-9-]+\.exe"' | cut -d, -f1 |
-    sed 's/^/still running: /' | tee -a "$summary" | grep -q . && note "WARNING test programs still running on the PC"
+  # A test program can take a few seconds to leave the process list after
+  # it quit (the overlay did, 3 s after the done file): look again up to 30 s.
+  left=""
+  for _ in 1 2 3 4 5 6; do
+    sleep 5
+    left=$(ssh_ 'tasklist /fo csv /nh' | tr -d '\r' | grep -i -E '^"iwr-[a-z0-9-]+\.exe"' | cut -d, -f1)
+    [ -z "$left" ] && break
+  done
+  [ -n "$left" ] && echo "$left" | sed 's/^/still running: /' | tee -a "$summary" >/dev/null &&
+    note "WARNING test programs still running on the PC 30 s after the run"
 fi
 
 rm -rf "$out/run"
