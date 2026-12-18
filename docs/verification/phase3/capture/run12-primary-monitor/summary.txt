@@ -1,0 +1,67 @@
+# phase 3 capture on Windows 2026-12-18T11:17:38-05:00
+commit 8340d045
+built -p iwr-capture-probe:     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.58s
+built --manifest-path spikes/win32-overlay/Cargo.toml:     Finished `dev` profile [unoptimized] target(s) in 2.47s
+built --manifest-path spikes/s7-win32-iced/Cargo.toml:     Finished `dev` profile [unoptimized] target(s) in 1m 13s
+  8b6da793cfa66e3d31bfff4f9daca840a997d6c17cc48b6dfb8b126f0c804067  iwr-capture-probe.exe
+  b20c26b02851c4f1c358af176dd85217db4a06a040c650c451bf5fb3a56db9f1  iwr-s7-overlay.exe
+  2f050d953772f866635d5673d80cf5bd35549d2137c71b3753ab5fac52d23e27  iwr-w32-game.exe
+  69bc1978c558576cd3db1137bdc88e6fbca03fc7cbc1afd6f1c89f66bb365df9  iwr-w32-probe.exe
+session: done
+INFO Windows: Microsoft Windows 11 Home 10.0.26300 build 26300; GPUs: AMD Radeon(TM) Graphics (2560x1440 at 143 Hz); NVIDIA GeForce RTX 4080 SUPER (3840x2160 at 60 Hz)
+PASS iwr-capture lists the same monitors as the S6 probe, and Windows.Graphics.Capture is available
+INFO monitor 0: \\.\DISPLAY2 physical [3840,0,2560,1440] scale 1.0 primary False logical [3840.0,0.0,2560.0,1440.0]
+INFO monitor 1: \\.\DISPLAY1 physical [0,0,3840,2160] scale 1.75 primary True logical [0.0,0.0,2194.28564453125,1234.2857666015625]
+PASS the picker list has the test game (program iwr-w32-game), and names no other window
+INFO picker: 1 test window(s), 5 other window(s) (not named)
+INFO window capture: backend wgc, 3 frames, size [936,536], client [132,172,936,536], window [120,120,960,600], geometry logical [75.42857360839844,98.28571319580078,534.8571166992188,306.28570556640625] scale 1.7500001192092896 output \\.\DISPLAY1, first frame after 8.9795 ms
+INFO window capture timing (ms after StartCapture): first FrameArrived 6.8642, first frame presented 8.975699961185455, delivered 8.9795 (slowest read-back 1.933); frame 0 timestamp 286147395.8548, arrival 286147395.92480004, capture start 286147386.8791 (QPC ms); times replaced by arrival: 0
+PASS window capture: backend wgc, source window, excludes overlays
+PASS window capture: the frame is the client area's size in physical pixels (no title bar, no border)
+PASS window capture: geometry scale is the monitor's (DPI / 96), and logical size x scale = frame size
+PASS window capture: geometry names the primary monitor and is not fullscreen
+PASS window capture: the logical rectangle is the client area converted with the monitor's scale
+PASS window capture: the game's colour at the centre (40,120,200 exactly)
+PASS window capture: pixel (5,5) is the game's dark strip (10,20,40): the frame starts at the client area's corner
+PASS window capture: the strip holds the game's white status text
+PASS window capture: frame times are on the QPC clock: the first frame was presented after StartCapture and before the probe got it, and no time was replaced by the arrival time
+INFO follow: first frame 106.6655 ms after start (the steps wait for it); first FrameArrived 12.570599999999999 ms, first present 15.111499965190887 ms, slowest read-back 4.0081 ms
+INFO follow 'move 200 120': 2 frames, first new geometry after 46.7953 ms (the call itself 1.8 ms); size [936,536], client [332,292,936,536], logical [189.7142791748047,166.85714721679688,534.8571166992188,306.28570556640625] scale 1.7500001192092896 on \\.\DISPLAY1
+INFO follow 'size 800 500': 3 frames, first new geometry after 7.052099999999882 ms (the call itself 1.6 ms); size [776,436], client [332,292,776,436], logical [189.7142791748047,166.85714721679688,443.4285583496094,249.14285278320312] scale 1.75 on \\.\DISPLAY1
+INFO follow 'min': 2 frames, first new geometry after 30.692000000000007 ms (the call itself 2.7 ms); size [776,436], client [-32000,-32000,0,0], logical none (minimised)
+INFO follow 'restore': 2 frames, first new geometry after 96.69959999999992 ms (the call itself 10.2 ms); size [776,436], client [332,292,776,436], logical [189.7142791748047,166.85714721679688,443.4285583496094,249.14285278320312] scale 1.75 on \\.\DISPLAY1
+INFO follow 'to 3960 120': 3 frames, first new geometry after 11.619700000000194 ms (the call itself 3.2 ms); size [784,461], client [3968,151,784,461], logical [3968.0,151.0,784.0,461.0] scale 1.0 on \\.\DISPLAY2
+INFO follow 'to 120 120': 2 frames, first new geometry after 11.111800000000585 ms (the call itself 1.8 ms); size [776,436], client [132,172,776,436], logical [75.42857360839844,98.28571319580078,443.4285583496094,249.14285278320312] scale 1.75 on \\.\DISPLAY1
+PASS follow: a move by 200,120 physical px moves the logical rectangle by 200/scale,120/scale, within 500 ms
+PASS follow: after a resize the frames have the new client size and the geometry its logical size
+PASS follow: a minimised window gets frames with no geometry
+PASS follow: restored, the geometry is back at the same place and size
+PASS follow: on the other monitor the geometry names it and takes its scale (1.0), and the pixels are still the game's
+PASS follow: every frame's centre is the game's colour (the capture never lost the window)
+INFO fullscreen part on monitor 1 (\\.\DISPLAY1, scale 1.75)
+PASS the fullscreen game is the foreground window (after a click on it if it could not take it)
+INFO monitor capture (wgc): backend wgc, size [3840,2160], geometry logical [0.0,0.0,2194.28564453125,1234.2857666015625] scale 1.75, first frame after 16.1695 ms
+PASS monitor capture (wgc): backend wgc, source output, frame = the monitor's physical size, geometry = its logical rectangle
+PASS monitor capture (wgc): the game's colour at the monitor's centre, its strip at the corner
+INFO monitor capture (dxgi): backend dxgi, size [3840,2160], geometry logical [0.0,0.0,2194.28564453125,1234.2857666015625] scale 1.75, first frame after 404.4027 ms
+INFO monitor capture (dxgi): output colour space 12 RGB_FULL_G2084_NONE_P2020 (HDR10), 10 bits, peak 455.523193359375 nits, advanced colour True; DuplicateOutput1 hands back R16G16B16A16_FLOAT (10), slowest read-back 395.53729999999996 ms; SDR white 3.0 x 80 = 240 nits
+PASS monitor capture (dxgi): an HDR output is duplicated in FP16 and converted at its SDR white level, an SDR one in BGRA8
+PASS monitor capture (dxgi): backend dxgi, source output, frame = the monitor's physical size, geometry = its logical rectangle
+PASS monitor capture (dxgi): the game's colour at the monitor's centre, its strip at the corner
+INFO overlay affinity none (reads 0): panel [695,1689,2450,298], points 1920,1251;730,1952;740,1734;474,498
+INFO affinity none, wgc monitor capture: transparent [40,120,200] panel [24,54,92] grip [234,138,20] block [244,246,243]
+INFO affinity none, dxgi monitor capture: transparent [40,120,200] panel [21,50,86] grip [234,138,20] block [239,241,240]
+INFO affinity none, window capture: transparent [40,120,200] panel [40,120,200] grip [40,120,200] block [40,120,200]
+PASS affinity none (control): the wgc monitor capture shows the overlay (grip 234,138,20 +-1, panel blend +-3)
+PASS affinity none (control): the dxgi monitor capture shows the overlay (grip 234,138,20 +-1, panel blend +-3)
+PASS affinity none: the window capture shows only the game under the overlay (40,120,200 exactly at all four points)
+INFO overlay affinity exclude (reads 17): panel [695,1689,2450,298], points 1920,1251;730,1952;740,1734;474,498
+INFO affinity exclude, wgc monitor capture: transparent [40,120,200] panel [40,120,200] grip [40,120,200] block [40,120,200]
+INFO affinity exclude, dxgi monitor capture: transparent [40,120,200] panel [40,120,200] grip [40,120,200] block [40,120,200]
+INFO affinity exclude, window capture: transparent [40,120,200] panel [40,120,200] grip [40,120,200] block [40,120,200]
+PASS WDA_EXCLUDEFROMCAPTURE: the wgc monitor capture shows only the game at the panel, grip and block (40,120,200 exactly)
+PASS WDA_EXCLUDEFROMCAPTURE: the dxgi monitor capture shows only the game at the panel, grip and block (40,120,200 exactly)
+PASS affinity exclude: the window capture shows only the game under the overlay (40,120,200 exactly at all four points)
+PASS the game kept the foreground through the captures
+PASS the overlay process exited after quit
+checks: 31 passed, 0 failed

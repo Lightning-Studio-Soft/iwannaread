@@ -1,0 +1,3 @@
+ctl affinity none -> 0
+ctl affinity exclude -> 0
+ctl quit -> 0
