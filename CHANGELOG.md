@@ -5,6 +5,12 @@ Each release lists what it contains, checked against the ticked items of
 is tagged (`scripts/packaging/release-date.sh`, docs/phase2/packaging.md
 "Release steps").
 
+## Unreleased
+
+- The Hugging Face sign-in reads the browser's answer whole even when it
+  arrives in several pieces. Before, it could take the answer for an empty
+  request, ignore it, and wait until the sign-in timed out.
+
 ## 0.1.0 (2026-12-18)
 
 The first public release, for Linux. Licensed GPL-3.0-or-later
