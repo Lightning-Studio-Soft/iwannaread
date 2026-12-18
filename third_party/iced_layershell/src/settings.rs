@@ -73,6 +73,10 @@ pub enum Backend {
     /// X11 windows (an X11 session, or GNOME through XWayland). Layer-shell
     /// surfaces become ARGB windows kept above others; see `src/x11/`.
     X11(X11Settings),
+    /// iwannaread patch 0006: Win32 windows (Windows). Layer-shell surfaces
+    /// become topmost, click-through windows drawn through DirectComposition;
+    /// see `src/win32/`.
+    Win32,
 }
 
 /// iwannaread patch 0004: options of the X11 backend.

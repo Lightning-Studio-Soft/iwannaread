@@ -375,6 +375,7 @@ impl Step {
 /// shows it before it comes, and on a window-listing backend asks the user
 /// to click the game window after "Start".
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))] // X11 and Compositor are detected on Linux
 pub enum CaptureAsk {
     /// The desktop's screen-sharing dialog (xdg-desktop-portal), where the
     /// user picks the game's window.

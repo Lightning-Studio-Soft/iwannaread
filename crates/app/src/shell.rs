@@ -17,7 +17,10 @@ use std::time::Duration;
 
 use iwr_bus::Command;
 use iwr_bus::hotkey::{DetectedProvider, Hotkey, PortalOptions, detect_provider};
-use iwr_bus::tray::{TrayAction, TrayIcon, TrayOptions, TrayPause};
+#[cfg(target_os = "linux")]
+pub use iwr_bus::tray::TrayPause;
+#[cfg(target_os = "linux")]
+use iwr_bus::tray::{TrayAction, TrayIcon, TrayOptions};
 
 use crate::overlay::OverlayInput;
 
@@ -31,18 +34,36 @@ pub static OVERLAY_GONE: std::sync::atomic::AtomicBool = std::sync::atomic::Atom
 
 /// Keeps the tray alive for as long as it is held.
 pub struct Shell {
+    #[cfg(target_os = "linux")]
     tray: Option<TrayIcon>,
+}
+
+/// The tray's Pause checkbox. Off Linux there is no tray yet, so there is
+/// never one.
+#[cfg(not(target_os = "linux"))]
+#[derive(Debug, Clone)]
+pub enum TrayPause {}
+
+#[cfg(not(target_os = "linux"))]
+impl TrayPause {
+    pub fn set_paused(&self, _paused: bool) {
+        match *self {}
+    }
 }
 
 impl Shell {
     /// What keeps the tray's Pause checkbox in step with pauses from
     /// elsewhere (`ctl pause`, the phone): `None` without a tray.
     pub fn tray_pause(&self) -> Option<TrayPause> {
-        self.tray.as_ref().map(TrayIcon::pause_handle)
+        #[cfg(target_os = "linux")]
+        return self.tray.as_ref().map(TrayIcon::pause_handle);
+        #[cfg(not(target_os = "linux"))]
+        None
     }
 }
 
 /// What a tray action asks the overlay to do.
+#[cfg(target_os = "linux")]
 pub fn tray_command(action: TrayAction) -> Command {
     match action {
         TrayAction::Activate => Command::Toggle,
@@ -101,6 +122,7 @@ pub fn start(
     hotkeys: &BTreeMap<String, String>,
     after: Option<mpsc::Receiver<()>>,
 ) -> Shell {
+    #[cfg(target_os = "linux")]
     let tray = if off("IWR_NO_TRAY") {
         None
     } else {
@@ -155,7 +177,10 @@ pub fn start(
             tracing::warn!(%e, "cannot start the hotkey thread");
         }
     }
-    Shell { tray }
+    Shell {
+        #[cfg(target_os = "linux")]
+        tray,
+    }
 }
 
 /// How long translating waits after the setup for the desktop's shortcut
@@ -268,12 +293,15 @@ mod tests {
 
     #[test]
     fn tray_and_hotkeys_map_to_overlay_commands() {
-        assert_eq!(tray_command(TrayAction::Activate), Command::Toggle);
-        assert_eq!(tray_command(TrayAction::Settings), Command::OpenSettings);
-        assert_eq!(
-            tray_command(TrayAction::Pause { paused: true }),
-            Command::Pause { paused: true }
-        );
+        #[cfg(target_os = "linux")]
+        {
+            assert_eq!(tray_command(TrayAction::Activate), Command::Toggle);
+            assert_eq!(tray_command(TrayAction::Settings), Command::OpenSettings);
+            assert_eq!(
+                tray_command(TrayAction::Pause { paused: true }),
+                Command::Pause { paused: true }
+            );
+        }
         assert_eq!(hotkey_command("toggle-arrange"), Some(Command::Toggle));
         assert_eq!(hotkey_command("snapshot"), Some(Command::Select));
         assert_eq!(hotkey_command("retranslate"), Some(Command::ReadNow));

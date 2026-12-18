@@ -394,6 +394,14 @@ mod tests {
 /// "Choose a model file…": the file chooser portal (it works in a Flatpak
 /// too). `None` when the user cancels or there is no portal. Blocking: run it
 /// off the UI thread.
+#[cfg(not(target_os = "linux"))]
+pub fn choose_model_file() -> Option<String> {
+    // No file chooser off Linux yet: the path can be typed in.
+    None
+}
+
+/// "Choose a model file…" on Linux.
+#[cfg(target_os = "linux")]
 pub fn choose_model_file() -> Option<String> {
     use ashpd::desktop::file_chooser::{FileFilter, SelectedFiles};
     let rt = tokio::runtime::Builder::new_current_thread()

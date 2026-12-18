@@ -1,0 +1,17 @@
+{"t":291580721.860,"pid":39848,"event":"activateapp","active":true}
+{"t":291580722.219,"pid":39848,"event":"ncactivate","active":false}
+{"t":291580722.715,"pid":39848,"event":"activate","state":"active","other":null}
+{"t":291580732.944,"pid":39848,"event":"setfocus","from":null}
+{"t":291580733.575,"pid":39848,"event":"window_created","hwnd":"0xa1076a","title":"GAME-M2","rect":[3840,0,2560,1440],"fullscreen":true,"ex_style":[],"dpi_awareness_v2":true,"set_foreground":false,"raised":true,"color":[40,120,200],"monitors":[{"device":"\\\\.\\DISPLAY2","rect":[3840,0,2560,1440],"work":[3840,0,2560,1392],"enum_rect":[3840,0,2560,1440],"primary":false,"dpi":[96,96],"dpi_hr":"0x0"},{"device":"\\\\.\\DISPLAY1","rect":[0,0,3840,2160],"work":[0,0,3840,2076],"enum_rect":[0,0,3840,2160],"primary":true,"dpi":[168,168],"dpi_hr":"0x0"}],"arch":"x86_64"}
+{"t":291580799.158,"pid":39848,"event":"foreground","self":false,"fg":{"hwnd":"0x94010c","title":"GAME","class":"IwrW32Game","pid":5732}}
+{"t":291581731.926,"pid":39848,"event":"heartbeat","fg_samples":15,"fg_self_samples":0,"clicks":0,"keys":0}
+{"t":291582424.813,"pid":39848,"event":"ncactivate","active":true}
+{"t":291582426.064,"pid":39848,"event":"click","n":1,"x":1280,"y":240,"screen":[5120,240],"fg_self":true,"active_self":true,"focus_self":true,"fg":{"hwnd":"0xa1076a","title":"GAME-M2","class":"IwrW32Game","pid":39848}}
+{"t":291582481.353,"pid":39848,"event":"foreground","self":true,"fg":{"hwnd":"0xa1076a","title":"GAME-M2","class":"IwrW32Game","pid":39848}}
+{"t":291582732.009,"pid":39848,"event":"heartbeat","fg_samples":31,"fg_self_samples":4,"clicks":1,"keys":0}
+{"t":291582857.894,"pid":39848,"event":"ncactivate","active":true}
+{"t":291583726.509,"pid":39848,"event":"heartbeat","fg_samples":47,"fg_self_samples":20,"clicks":1,"keys":0}
+{"t":291584267.711,"pid":39848,"event":"click","n":2,"x":1045,"y":1083,"screen":[4885,1083],"fg_self":true,"active_self":true,"focus_self":true,"fg":{"hwnd":"0xa1076a","title":"GAME-M2","class":"IwrW32Game","pid":39848}}
+{"t":291584753.575,"pid":39848,"event":"heartbeat","fg_samples":63,"fg_self_samples":36,"clicks":2,"keys":0}
+{"t":291585752.743,"pid":39848,"event":"heartbeat","fg_samples":79,"fg_self_samples":52,"clicks":2,"keys":0}
+{"t":291586744.025,"pid":39848,"event":"heartbeat","fg_samples":95,"fg_self_samples":68,"clicks":2,"keys":0}

@@ -1,18 +1,31 @@
+// iwannaread patch 0006: the Wayland events build only on Linux; the output
+// channels and their subscriptions are on every platform.
+macro_rules! linux_only {
+    ($($item:item)*) => { $( #[cfg(target_os = "linux")] $item )* };
+}
+
+#[cfg(target_os = "linux")]
 use iced_core::mouse;
+#[cfg(target_os = "linux")]
 use iced_runtime::Action;
+#[cfg(target_os = "linux")]
 use layershellev::DispatchMessage;
 #[cfg(feature = "foreign-toplevel")]
 use layershellev::foreign_toplevel::ForeignToplevelEvent;
+#[cfg(target_os = "linux")]
 use layershellev::keyboard::ModifiersState;
+#[cfg(target_os = "linux")]
 use layershellev::reexport::wayland_client::{ButtonState, KeyState, WEnum, WlCompositor};
 #[cfg(feature = "screencopy")]
 pub use layershellev::screencopy::{CapturedFrame, ScreencopyEvent};
+#[cfg(target_os = "linux")]
 use layershellev::xkb_keyboard::KeyEvent as LayerShellKeyEvent;
 #[cfg(any(feature = "foreign-toplevel", feature = "screencopy"))]
 use std::sync::OnceLock;
 #[cfg(any(feature = "foreign-toplevel", feature = "screencopy"))]
 use std::sync::mpsc;
 
+#[cfg(target_os = "linux")]
 use iced_core::keyboard::Modifiers as IcedModifiers;
 
 // Global channel for foreign toplevel events
@@ -394,6 +407,8 @@ pub fn usable_area_subscription() -> iced_futures::Subscription<UsableAreaEvent>
         )
     })
 }
+
+linux_only! {
 
 /// A workspace switch, as reported by the compositor.
 pub use layershellev::workspace_transition::WorkspaceTransition;
@@ -785,6 +800,8 @@ pub enum WindowEvent {
     Workspaces(WorkspaceEvent),
 }
 
+} // linux_only!
+
 /// The logical size (logical px) of the output a layer surface is shown on.
 ///
 /// Delivered via [`output_info_subscription`]. Use it to position/size centered
@@ -822,6 +839,8 @@ pub struct UsableAreaEvent {
     pub width: i32,
     pub height: i32,
 }
+
+linux_only! {
 
 #[derive(Debug)]
 pub enum IcedLayerShellEvent<Message> {
@@ -1032,3 +1051,5 @@ impl From<&DispatchMessage> for WindowEvent {
         }
     }
 }
+
+} // linux_only!

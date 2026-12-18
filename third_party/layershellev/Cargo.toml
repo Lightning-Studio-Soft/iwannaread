@@ -3,6 +3,7 @@
 # patches/exwlshelleventloop/0001-return-error-without-layer-shell.patch
 # applied. Workspace-inherited fields are expanded to the fork's values.
 # Remove this copy once the patch lands in the fork; see ./README.iwannaread.md.
+# iwannaread patch 0006 gates the Wayland dependencies to Linux.
 [package]
 name = "layershellev"
 authors = [
@@ -25,8 +26,16 @@ screencopy = ["foreign-toplevel"]
 workspaces = ["dep:cosmic-protocols"]
 
 [dependencies]
-tempfile = "3.24.0"
 thiserror = "2.0.12"
+rwh_06 = { package = "raw-window-handle", version = "0.6", features = ["std"] }
+bitflags = "2.9.0"
+calloop = "0.14.1"
+log = "0.4.22"
+
+# iwannaread patch 0006 (portable types off Linux): the Wayland side builds only
+# on Linux; see README.iwannaread.md.
+[target.'cfg(target_os = "linux")'.dependencies]
+tempfile = "3.24.0"
 wayland-client = { version = "0.31.7" }
 wayland-protocols = { version = "0.32.5", default-features = false, features = [
   "unstable",
@@ -40,11 +49,7 @@ wayland-protocols-wlr = { version = "0.3.5", default-features = false, features 
 wayland-protocols-misc = { version = "0.3.5", features = ["client"] }
 wayland-backend = { version = "0.3.7", features = ["client_system"] }
 wayland-scanner = "0.31.5"
-rwh_06 = { package = "raw-window-handle", version = "0.6", features = ["std"] }
-bitflags = "2.9.0"
-calloop = "0.14.1"
 calloop-wayland-source = "0.4.0"
-log = "0.4.22"
 waycrate_xkbkeycode = { git = "https://github.com/playtron-os/exwlshelleventloop.git" }
 cosmic-protocols = { git = "https://github.com/playtron-os/cosmic-protocols", default-features = false, features = [
   "client",

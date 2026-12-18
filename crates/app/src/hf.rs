@@ -283,11 +283,25 @@ fn set_sign_in(f: impl FnOnce(&mut SignIn)) {
 }
 
 /// Open `url` in the browser: `IWR_BROWSER` (tests), the desktop's portal
-/// (it works in a Flatpak), then `xdg-open`.
+/// (it works in a Flatpak), then `xdg-open`; on Windows the shell's
+/// `start`, on macOS `open`.
 pub fn open_url(url: &str) -> bool {
     if let Some(p) = std::env::var_os("IWR_BROWSER").filter(|p| !p.is_empty()) {
         return std::process::Command::new(p).arg(url).spawn().is_ok();
     }
+    #[cfg(windows)]
+    return std::process::Command::new("rundll32")
+        .args(["url.dll,FileProtocolHandler", url])
+        .spawn()
+        .is_ok();
+    #[cfg(target_os = "macos")]
+    return std::process::Command::new("open").arg(url).spawn().is_ok();
+    #[cfg(target_os = "linux")]
+    open_url_linux(url)
+}
+
+#[cfg(target_os = "linux")]
+fn open_url_linux(url: &str) -> bool {
     let portal = (|| {
         let rt = tokio::runtime::Builder::new_current_thread()
             .enable_all()
