@@ -86,8 +86,8 @@ lifted for these two calls.
 | What | Where | Result |
 |---|---|---|
 | Key parsing and the mapping to `MOD_*` and `VK_*` (`triggers_map_to_windows_modifiers_and_virtual_keys`, plus the existing parser tests), the entries and the twice-asked check, the menu items, the icon pixels and the `HICON` at 16 to 48 px | `cargo test -p iwr-bus --lib` on Linux | 46 passed (all `crates/bus` tests pass) |
-| The same, as Windows binaries | `nix develop .#windows -c cargo test --target x86_64-pc-windows-gnu -p iwr-bus --lib -- hotkey tray winhotkey` (Wine) | 13 passed, including the real `RegisterHotKey` taken-combination test |
-| The same, natively | `scripts/windows/sync.sh test -p iwr-bus` on the PC (4 test threads) | 44 passed. Over SSH there is no desktop: the real-registration test skips itself on error 1459 and the tray test takes the "no Explorer" branch |
+| The same, as Windows binaries, with the Windows-only tests (the `Registrar` fake tests for timeouts, the late-answer race, taken keys and drops; the real `RegisterHotKey` taken-combination test) | `nix develop .#windows -c cargo test --target x86_64-pc-windows-gnu -p iwr-bus --lib` (Wine) | 52 passed of 53 lib tests; the one failure is `control::tests::round_trip_over_a_real_socket`, which Wine cannot run (a second named-pipe server claims the name) and CI skips |
+| The same, natively | `scripts/windows/sync.sh test -p iwr-bus` on the PC (4 test threads) | 53 passed of 53 lib tests (and the integration tests). Over SSH there is no desktop: the real-registration test skips itself on error 1459 and the tray test takes the "no Explorer" branch |
 | The desktop run below | `scripts/windows/hotkeys-tray.sh` | 17 checks passed, 0 failed |
 
 ## The run on the Windows PC
@@ -163,3 +163,10 @@ such toolbar; they are logged as `null`, not used as evidence.
 - Tests without a desktop: the Win32 calls sit behind a small `Registrar` trait with a fake that can be slow or hold a
   key, so the timeout, late-answer, taken-key and drop tests run over SSH and under Wine. The desktop run above was
   repeated after the change: 17 of 17, with the same events.
+- **Sequence numbers.** Every `register` has a number, carried in its `MSG_REGISTER` as `wParam`; the thread takes
+  from the slot only the request with that number, so the stale message of a request that timed out untaken cannot
+  take (and have undone by its old `MSG_CLEAR`) the request made right after. Test:
+  `a_retry_after_an_untaken_timeout_stays_bound` (a slow request, one that times out untaken, then a fast one): it
+  failed before the change (`register` said bound, nothing was) and passes after. A `register` whose request the
+  thread had already settled as `DONE` waits for the reply however long it takes, instead of giving up after a second
+  and returning an error with keys bound.

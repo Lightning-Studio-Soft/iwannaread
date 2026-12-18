@@ -133,6 +133,9 @@ struct Request {
     entries: Vec<Entry>,
     reply: std_mpsc::Sender<Result<Outcome, HotkeyError>>,
     state: Arc<AtomicU8>,
+    /// Carried by this request's `MSG_REGISTER` (as `wParam`): a message only
+    /// ever takes the request it was posted for, never a newer one.
+    seq: usize,
 }
 
 struct Outcome {
@@ -169,6 +172,8 @@ pub struct WindowsHotkeys {
     /// Disconnects when the thread has finished (it holds the sender).
     done: std_mpsc::Receiver<()>,
     timing: Timing,
+    /// The number of the last request made (see [`Request::seq`]).
+    last_seq: usize,
 }
 
 impl std::fmt::Debug for WindowsHotkeys {
@@ -249,6 +254,7 @@ impl WindowsHotkeys {
             thread: Some(thread),
             done: done_rx,
             timing,
+            last_seq: 0,
         })
     }
 
@@ -259,9 +265,9 @@ impl WindowsHotkeys {
         self.unavailable().into_iter().map(|(_, why)| why).collect()
     }
 
-    fn post(&self, msg: u32) -> bool {
+    fn post(&self, msg: u32, wparam: usize) -> bool {
         // SAFETY: a thread message with no pointers; the request itself is in `shared`.
-        unsafe { PostThreadMessageW(self.thread_id, msg, 0, 0) != 0 }
+        unsafe { PostThreadMessageW(self.thread_id, msg, wparam, 0) != 0 }
     }
 
     /// Take our request back if the thread has not taken it yet.
@@ -318,6 +324,8 @@ impl HotkeyProvider for WindowsHotkeys {
         let entries = entries(keys)?;
         let (reply, answer) = std_mpsc::channel();
         let state = Arc::new(AtomicU8::new(PENDING));
+        self.last_seq += 1;
+        let seq = self.last_seq;
         *self
             .shared
             .request
@@ -326,8 +334,9 @@ impl HotkeyProvider for WindowsHotkeys {
             entries,
             reply,
             state: state.clone(),
+            seq,
         });
-        if !self.post(MSG_REGISTER) {
+        if !self.post(MSG_REGISTER, seq) {
             self.withdraw(&state);
             return Err(backend("the hotkey thread is gone"));
         }
@@ -341,7 +350,7 @@ impl HotkeyProvider for WindowsHotkeys {
                     // Not answered: the thread undoes the request if it gets to
                     // it, and what an earlier call bound goes too.
                     self.withdraw(&state);
-                    self.post(MSG_CLEAR);
+                    self.post(MSG_CLEAR, seq);
                     *self
                         .held
                         .lock()
@@ -350,10 +359,14 @@ impl HotkeyProvider for WindowsHotkeys {
                         "the hotkey thread did not answer in time; nothing is bound",
                     ));
                 }
-                // The thread answered at the same moment: its reply is on the way.
+                // The thread settled the request as DONE at the same moment, so
+                // its keys are bound and its reply is certain to follow (it is
+                // sent right after the flag is set): wait for it, however long,
+                // and never return an error with keys bound. Only a dead thread
+                // (which holds no keys) ends the wait.
                 answer
-                    .recv_timeout(Duration::from_secs(1))
-                    .map_err(|_| backend("the hotkey thread did not answer"))??
+                    .recv()
+                    .map_err(|_| backend("the hotkey thread ended while answering"))??
             }
         };
         for (_, why) in &outcome.held {
@@ -406,7 +419,7 @@ impl HotkeyProvider for WindowsHotkeys {
 impl Drop for WindowsHotkeys {
     fn drop(&mut self) {
         // If the post fails the queue is gone, so is the thread: nothing to join.
-        let posted = self.post(MSG_QUIT);
+        let posted = self.post(MSG_QUIT, 0);
         if let Some(t) = self.thread.take()
             && posted
         {
@@ -495,11 +508,19 @@ fn message_loop(shared: &Shared, out: &std_mpsc::Sender<String>, ready: &std_mps
         while GetMessageW(&mut msg, std::ptr::null_mut(), 0, 0) > 0 {
             match msg.message {
                 MSG_REGISTER => {
-                    let request = shared
-                        .request
-                        .lock()
-                        .unwrap_or_else(|poisoned| poisoned.into_inner())
-                        .take();
+                    // Only the request this message was posted for: a stale message
+                    // (its request timed out and was withdrawn) must not take a
+                    // newer one, whose own message is still queued behind it.
+                    let request = {
+                        let mut slot = shared
+                            .request
+                            .lock()
+                            .unwrap_or_else(|poisoned| poisoned.into_inner());
+                        match slot.as_ref() {
+                            Some(r) if r.seq == msg.wParam => slot.take(),
+                            _ => None,
+                        }
+                    };
                     if let Some(request) = request {
                         if timer != 0 {
                             KillTimer(std::ptr::null_mut(), timer);
@@ -826,5 +847,30 @@ mod tests {
         let began = std::time::Instant::now();
         join_bounded(t, &done_rx, Duration::from_secs(5));
         assert!(began.elapsed() < Duration::from_secs(2));
+    }
+
+    /// A register that timed out before the thread took it leaves its
+    /// `MSG_REGISTER` and a `MSG_CLEAR` in the queue. A register made right
+    /// after must not be taken by the stale message and then undone by the old
+    /// clear: what `register` says is bound has to be bound.
+    #[test]
+    fn a_retry_after_an_untaken_timeout_stays_bound() {
+        let fake = Arc::new(Fake {
+            delay_ms: 1200.into(),
+            ..Fake::default()
+        });
+        let mut p = WindowsHotkeys::start(fake.clone(), timing(500, 5000)).unwrap();
+        assert!(p.register(&[key("r0", "Ctrl+Alt+F9")]).is_err());
+        assert!(p.register(&[key("a", "Ctrl+Alt+F10")]).is_err());
+        fake.delay_ms.store(0, Ordering::SeqCst);
+        let bound = p.register(&[key("b", "Ctrl+Alt+F11")]).unwrap();
+        assert_eq!(bound[0].1, "Ctrl+Alt+F11");
+        std::thread::sleep(Duration::from_millis(300));
+        let now = fake.bound.lock().unwrap().clone();
+        assert_eq!(
+            now.len(),
+            1,
+            "register(B) returned Ok, so B is bound: {now:?}"
+        );
     }
 }
