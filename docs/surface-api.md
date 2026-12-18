@@ -132,7 +132,7 @@ How each platform realises the spec. X11 details: [x11-overlay](phase2/x11-overl
 
 A `Backend::Win32` host inside iced_layershell, like X11, so the app does not change. From S6 (Wine and real Windows 11) and S7 (iced_wgpu on DirectComposition, 66/66):
 
-Built: `third_party/iced_layershell/src/win32/` (patch 0006, `third_party/layershellev/README.iwannaread.md`), with every point below except the `WH_MOUSE_LL` fallback (`Emulated` is never needed while input windows work). `iwannaread overlay` runs on it on Windows; `run` is still Linux-only. Report and evidence: [phase3/win32-backend](phase3/win32-backend.md).
+Built: `third_party/iced_layershell/src/win32/` (patch 0006, `third_party/layershellev/README.iwannaread.md`), with every point below except the `WH_MOUSE_LL` fallback (`Emulated` is never needed while input windows work). `iwannaread overlay` runs on it on Windows, verified on a Windows 11 desktop with mixed-DPI monitors (68 of 68 checks); `run` is still Linux-only. Report and evidence: [phase3/win32-backend](phase3/win32-backend.md).
 
 - **Rendering:** its own iced loop: `UserInterface::build`/`draw` and `Renderer::present` on a wgpu DX12 surface with `Dx12SwapchainKind::DxgiFromVisual` and `CompositeAlphaMode::PreMultiplied` on a `WS_EX_NOREDIRECTIONBITMAP` window. No winit, no fork patch. Fail creation if the surface does not offer premultiplied alpha.
 - **Keyboard `None`:** all of `WS_EX_NOACTIVATE`, `WM_MOUSEACTIVATE → MA_NOACTIVATE`, `SW_SHOWNOACTIVATE`, `WS_EX_TOOLWINDOW` (`WS_EX_NOACTIVATE` alone still made the clicked window its thread's active window). Refuse `OnDemand` on an overlay surface; realise a `Sheet` as a topmost window that activates on click.
