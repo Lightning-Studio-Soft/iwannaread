@@ -72,7 +72,7 @@ any monitor PNG, `iwr-w32-probe covered` must show that only the test's windows 
 monitor. The fullscreen part runs on the first monitor where no window that isn't the
 test's stays on top.
 
-Result: **30 checks passed, 0 failed**
+Result of run 3 (the second monitor): **30 checks passed, 0 failed**
 ([`checks.txt`](../verification/phase3/capture/checks.txt), the run's
 [`summary.txt`](../verification/phase3/capture/summary.txt),
 [`driver.log`](../verification/phase3/capture/driver.log)). The probe's raw output is in
@@ -101,9 +101,40 @@ names only `GAME…` windows and counts the rest).
 - **Run 2.** PowerShell variable names ignore case, so the new monitor-index variable `$F`
   was the frame variable `$f`. The script now names it `$FI`.
 
+## Run 5: the primary monitor, and a busy desktop (25 of 30)
+
+A repeat on commit 11608432 (the harness unchanged in what it checks)
+failed 5 checks
+([`run5-primary-monitor/checks.txt`](../verification/phase3/capture/run5-primary-monitor/checks.txt)).
+A window that is not the test's stayed over the second monitor, so the fullscreen part ran on
+the primary one: 3840x2160 at scale 1.75, on the other GPU.
+
+- **DXGI's colours are wrong on that monitor; WGC's are exact.** The game's 40,120,200 comes
+  back from duplication as 71,198,255, every channel about 2.7 to 3 times brighter in linear
+  light ([`03-overlay-none-dxgi.png`](../verification/phase3/capture/run5-primary-monitor/03-overlay-none-dxgi.png)
+  against [`03-overlay-none-wgc.png`](../verification/phase3/capture/run5-primary-monitor/03-overlay-none-wgc.png),
+  the same moment). That is what an HDR (advanced colour) desktop gives when its SDR content
+  is copied into BGRA8 without the SDR white level applied. The monitor's HDR setting was not
+  read, so this cause is likely, not proven. Exclusion still holds:
+  [`03-overlay-exclude-dxgi.png`](../verification/phase3/capture/run5-primary-monitor/03-overlay-exclude-dxgi.png)
+  shows no overlay, only the brighter game colour. DXGI is only the fallback when WGC fails,
+  but on such a monitor its frames would reach OCR too bright. The fix is
+  `IDXGIOutput5::DuplicateOutput1` with an FP16 format, divided by the SDR white level, or
+  refusing DXGI on an advanced-colour output. Not built.
+- **Timing checks failed while the desktop was busy.**
+  - The first window frame took 1066 ms to arrive (5 ms in run 3). It carried the content's
+    present time from 3.4 s earlier: a GDI window that hasn't repainted keeps that time.
+    The check's "under a second" bound assumes the game repainted recently. A sound check
+    would bound the age by the time since the game started.
+  - After the 200,120 move, the moved geometry came 695 ms later (63 ms in run 3), over the
+    500 ms bound, in the only frame of the 1.5 s window. Why the 50 ms poll took that long was
+    not found.
+- Every geometry, size, follow, minimise, monitor-change and exclusion check passed again.
+  The redaction in `run.sh` turned the user folder into `%USERPROFILE%` in every fetched file.
+
 ## Not checked
 
-- Rotated monitors (DXGI's `Transform` comes from unit tests only), HDR or 10-bit desktops
+- Rotated monitors (DXGI's `Transform` comes from unit tests only), HDR or 10-bit desktops through WGC (DXGI on one: run 5)
   (frames are BGRA8; WGC converts them), and exclusive-fullscreen D3D9 or DX11 games. The
   test game is a GDI window, borderless when fullscreen.
 - Windows 10. WGC needs build 1903 or later, and the borderless/cursor switches need 2004
