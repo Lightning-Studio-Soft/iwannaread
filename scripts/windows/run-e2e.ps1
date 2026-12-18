@@ -313,8 +313,8 @@ function CloseSheet($what) {
 
 # 5. The tray: the menu's Settings item, as the shell sends it (WM_COMMAND to
 # the icon's window, which belongs to the app; the taskbar itself is not ours
-# to click).
-$tw = [Iwr.W]::FindWindowW('iwannaread-tray', $null)
+# to click). [NullString]: PowerShell passes $null to a string parameter as "".
+$tw = [Iwr.W]::FindWindowW('iwannaread-tray', [NullString]::Value)
 [uint32]$tpid = 0
 if ($tw -ne [IntPtr]::Zero) { [void][Iwr.W]::GetWindowThreadProcessId($tw, [ref]$tpid) }
 Info "tray window: found $($tw -ne [IntPtr]::Zero), its process $tpid, the app $($proc.Id)"
@@ -338,12 +338,13 @@ CloseSheet 'the setup sheet'
 if ((Fg).title -ne 'GAME-VN') { Advance @($cx, $cy) $false | Out-Null }
 Check 'the game is the foreground window again' { (Fg).title -eq 'GAME-VN' }
 
-# 7. The area picker: ctl select, a click on the dialogue box it found, then
+# 7. The area picker: ctl select, a click on the dialogue's text line (the
+# picker offers detected text blocks, not the whole box), then
 # its action bar's "Translate here" (in place), as scripts/e2e/area.sh does.
 Ctl select | Out-Null
 $pick = WaitFor 10 'the picker is open' { (Status).picking -eq $true }
 Check 'ctl select opens the area picker' { $pick }
-$dx = $MR[0] + [int]($MR[2] * 0.5); $dy = $MR[1] + [int]($MR[3] * 0.82)
+$dx = $MR[0] + [int]($MR[2] * 0.2); $dy = $MR[1] + [int]($MR[3] * 0.76)
 Inject "move $dx $dy; sleep 150; move $($dx + 2) $($dy + 1); sleep 400" | Out-Null
 Start-Sleep 0.5
 Shot 07-picker @($MR[0], $MR[1], $MR[2], $MR[3])
@@ -420,7 +421,7 @@ Ctl quit | Out-Null
 $gone = WaitFor 15 'the app exited' { -not (Get-Process iwannaread -ErrorAction SilentlyContinue) }
 Check 'ctl quit ends the app within 15 s' { $gone }
 Check 'no llama-server and no iwannaread process is left' { -not (Get-Process iwannaread, llama-server -ErrorAction SilentlyContinue) }
-Check 'the tray icon''s window is gone' { [Iwr.W]::FindWindowW('iwannaread-tray', $null) -eq [IntPtr]::Zero }
+Check 'the tray icon''s window is gone' { [Iwr.W]::FindWindowW('iwannaread-tray', [NullString]::Value) -eq [IntPtr]::Zero }
 Check 'after the app quit the game is the foreground window' { (Fg).title -eq 'GAME-VN' }
 $errs = @(Select-String -Pattern ' ERROR |panicked' "$Run\app.log" | ForEach-Object { $_.Line })
 Info "app log: $((Lines "$Run\app.log").Count) lines, $($errs.Count) ERROR or panic lines"

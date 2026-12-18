@@ -1,0 +1,71 @@
+INFO Windows: Microsoft Windows 11 Home 10.0.26300 build 26300; CPU: AMD Ryzen 9 7950X3D 16-Core Processor          ; GPU: NVIDIA (the overlay's adapter, app.log)
+INFO load at the start: cpu 100%, processor queue 1, free memory 21034 MB
+INFO settings folder existed before: False; data folder held: models
+INFO monitor: \\.\DISPLAY1 rect [0,0,3840,2160] dpi 168 (the primary; 2 monitors)
+PASS the game is the foreground window
+INFO app pinned to logical processors 0-3
+INFO app pid 84948; ctl answered 3343 ms after the start
+INFO capture_started: {"backend":"wgc","event":"capture_started","excludes_overlays":true,"external":false,"source":"window","t_ns":294026523894300,"window":{"app_id":"iwr-stimulus","handle":"0x1350566","title":"GAME-VN"}}
+PASS the pipeline captures the game window with Windows.Graphics.Capture (source window)
+PASS the capture excludes the overlay (excludes_overlays true: WDA_EXCLUDEFROMCAPTURE)
+PASS the picked window is the game (GAME-VN)
+INFO first line read: ?????????????????????? / translated: It's finally stopped raining. Shall we walk along the river? (by opus-mt)
+PASS the first line on screen is read (line_found has text; run-e2e.sh checks that it is Japanese)
+PASS and translated offline by OPUS-MT into English
+PASS the overlay shows that translation
+PASS the overlay runs on the win32 backend, on the game's monitor
+INFO status: mode reading, display subtitle, anchor stay, game app:iwr-stimulus, panel [411.12347,585.4572 1371.753x167.79999], output [0.0,0.0 2194.0x1234.0]
+PASS the translation panel is over the game (inside its monitor, which the fullscreen game covers)
+PASS the profile follows the picked game (status.game is set)
+PASS each of 4 clicks on the game showed a new line that was translated (4 of 4)
+INFO window under the translation's middle: GAME-VN
+PASS a click on the translation goes through to the game (it advanced)
+PASS the overlay received none of these clicks (pointer presses unchanged)
+PASS the game stayed the foreground window
+PASS the game never lost focus while the app ran and read lines
+INFO app log, hotkeys: 2026-12-18T18:31:27.740538Z  INFO iwannaread::shell: hotkeys provider="windows-registerhotkey" reason=RegisterHotKey on a message-loop thread | 2026-12-18T18:31:27.741661Z  INFO iwannaread::shell: hotkey id=hold-peek how=Alt+Shift+P | 2026-12-18T18:31:27.741726Z  INFO iwannaread::shell: hotkey id=retranslate how=Alt+Shift+R | 2026-12-18T18:31:27.741745Z  INFO iwannaread::shell: hotkey id=snapshot how=Alt+Shift+S | 2026-12-18T18:31:27.741758Z  INFO iwannaread::shell: hotkey id=toggle-arrange how=Alt+Shift+A
+PASS the hotkey Alt+Shift+A switches the overlay to Arrange
+PASS and again back to Reading
+INFO tray window: found False, its process 0, the app 84948
+FAIL the tray icon's window exists and belongs to the app
+FAIL the tray menu's Settings opens the Settings sheet
+PASS ctl setup opens the setup sheet (setup_step set)
+INFO setup step: welcome
+INFO the setup sheet [1674,48 520x1186]; foreground before a click on it: GAME-VN
+PASS a click on the setup sheet gives it the keyboard (it is the foreground window)
+PASS Escape closes the setup sheet
+INFO foreground after the setup sheet closed: GAME-VN
+PASS the game is the foreground window again
+PASS ctl select opens the area picker
+INFO picker selection after a click on the dialogue box: ; bar 
+FAIL a click on the dialogue box selects the box the picker found there
+INFO after Translate here: picking True, area , display subtitle
+FAIL "Translate here" sets the area and shows it in place
+PASS the picker and the in-place step left the game the foreground window
+INFO phone view url (host part not recorded): http://HOST/?t=azbItzGNHnnBjyo6vu9fxA
+PASS the phone view serves its page on loopback (HTTP 200, HTML)
+PASS and stops when turned off
+PASS ctl pause: status says paused
+PASS while paused a new line is not translated
+PASS ctl resume: the waiting line is translated
+PASS ctl toggle: Arrange
+PASS ctl toggle: Reading again
+PASS ctl peek on hides the translation
+PASS ctl peek off shows it again
+INFO load at the end: cpu 17%, processor queue 0, free memory 27653 MB
+PASS over the run the overlay never got a key or a click
+PASS ctl quit ends the app within 15 s
+PASS no llama-server and no iwannaread process is left
+PASS the tray icon's window is gone
+PASS after the app quit the game is the foreground window
+INFO app log: 91 lines, 0 ERROR or panic lines
+PASS the app logged no panic
+PASS screen capture 00-game-only is a picture (more than 16 colours)
+PASS screen capture 01-first-line is a picture (more than 16 colours)
+PASS screen capture 02-second-line is a picture (more than 16 colours)
+PASS screen capture 03-after-clicks is a picture (more than 16 colours)
+PASS screen capture 04-arrange-by-hotkey is a picture (more than 16 colours)
+PASS screen capture 06-setup is a picture (more than 16 colours)
+PASS screen capture 07-picker is a picture (more than 16 colours)
+PASS the first line the pipeline read is Japanese (kana or kanji)
+PASS every translation is English by OPUS-MT or the translation memory

@@ -1,0 +1,1 @@
+line_shown to overlay_presented (ms), lines 2+: [556,553,559,664,547]; median 556.4725
