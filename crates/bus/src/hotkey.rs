@@ -1,7 +1,8 @@
 //! Global hotkeys behind one trait.
 //!
 //! The ladder from the design report:
-//! 1. `global-hotkey` on Windows, macOS and X11 (phases 2–4);
+//! 1. `RegisterHotKey` on Windows ([`crate::winhotkey::WindowsHotkeys`]) and
+//!    `XGrabKey` on X11 ([`crate::x11::X11Hotkeys`]); macOS is phase 4;
 //! 2. the xdg-desktop-portal GlobalShortcuts interface on KDE, Hyprland and
 //!    GNOME 48+ ([`crate::portal::PortalHotkeys`], Linux, phase 1);
 //! 3. CLI verbs the user binds in their compositor (COSMIC, wlroots, niri),
@@ -81,6 +82,17 @@ pub trait HotkeyProvider: Send {
     /// May block: the portal shows a confirmation dialog the first time. Call it
     /// off the UI thread.
     fn register(&mut self, keys: &[Hotkey]) -> Result<Vec<(String, String)>, HotkeyError>;
+
+    /// The actions the last `register` left without a key because another
+    /// program holds the combination (an `(action id, sentence)` pair each,
+    /// for example `("snapshot", "Alt+F7 (for snapshot) is held by another
+    /// program")`). `register` still returns `Ok` for them, with an empty
+    /// trigger; the app calls this after it to tell the user why. Empty by
+    /// default and for providers that cannot tell (the portal's dialog keeps
+    /// its own list). Per call: a clean `register` empties it.
+    fn unavailable(&self) -> Vec<(String, String)> {
+        Vec::new()
+    }
 
     /// Return the id of a hotkey that fired since the last call, if any.
     fn poll(&mut self) -> Option<String>;
@@ -193,6 +205,68 @@ impl Trigger {
     }
 }
 
+/// A [`Trigger`] as Windows wants it for `RegisterHotKey`: `MOD_*` flags
+/// (without `MOD_NOREPEAT`) and a virtual-key code.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct WindowsKey {
+    /// `MOD_ALT` 1, `MOD_CONTROL` 2, `MOD_SHIFT` 4, `MOD_WIN` 8.
+    pub modifiers: u32,
+    /// `VK_*`: `A`–`Z` and `0`–`9` are their ASCII codes, `F1`–`F24` 0x70–0x87.
+    pub vk: u32,
+}
+
+impl Trigger {
+    /// The modifiers and virtual key for `RegisterHotKey`. Letters and digits
+    /// are the keys that carry them on the active layout (`VK_A` is the key
+    /// that types `a`), as in every Windows shortcut. Pure: it runs on any OS.
+    pub fn to_windows(&self) -> Result<WindowsKey, HotkeyError> {
+        let bad = || HotkeyError::InvalidTrigger(self.describe());
+        let mut modifiers = 0;
+        for (on, flag) in [
+            (self.alt, 1),
+            (self.ctrl, 2),
+            (self.shift, 4),
+            (self.logo, 8),
+        ] {
+            if on {
+                modifiers |= flag;
+            }
+        }
+        let mut chars = self.key.chars();
+        let vk = match (chars.next(), chars.next()) {
+            (Some(c), None) if c.is_ascii_alphabetic() => c.to_ascii_uppercase() as u32,
+            (Some(c), None) if c.is_ascii_digit() => c as u32,
+            _ => {
+                let function = self
+                    .key
+                    .strip_prefix('F')
+                    .and_then(|n| n.parse::<u32>().ok())
+                    .filter(|n| (1..=24).contains(n));
+                match (function, self.key.as_str()) {
+                    (Some(n), _) => 0x70 + n - 1,
+                    (_, "BackSpace") => 0x08,
+                    (_, "Tab") => 0x09,
+                    (_, "Return") => 0x0D,
+                    (_, "Escape") => 0x1B,
+                    (_, "space") => 0x20,
+                    (_, "Prior") => 0x21,
+                    (_, "Next") => 0x22,
+                    (_, "End") => 0x23,
+                    (_, "Home") => 0x24,
+                    (_, "Left") => 0x25,
+                    (_, "Up") => 0x26,
+                    (_, "Right") => 0x27,
+                    (_, "Down") => 0x28,
+                    (_, "Insert") => 0x2D,
+                    (_, "Delete") => 0x2E,
+                    _ => return Err(bad()),
+                }
+            }
+        };
+        Ok(WindowsKey { modifiers, vk })
+    }
+}
+
 fn keysym_name(key: &str) -> Option<String> {
     let mut chars = key.chars();
     if let (Some(c), None) = (chars.next(), chars.next()) {
@@ -287,10 +361,20 @@ impl HotkeyProvider for StubHotkeys {
 /// The best provider available on this platform without touching D-Bus.
 /// [`detect_provider`] probes the portal too.
 pub fn default_provider() -> Box<dyn HotkeyProvider> {
-    if cfg!(target_os = "linux") {
-        Box::new(CliVerbHotkeys)
-    } else {
-        Box::new(StubHotkeys)
+    #[cfg(windows)]
+    {
+        match crate::winhotkey::WindowsHotkeys::new() {
+            Ok(p) => Box::new(p),
+            Err(_) => Box::new(CliVerbHotkeys),
+        }
+    }
+    #[cfg(not(windows))]
+    {
+        if cfg!(target_os = "linux") {
+            Box::new(CliVerbHotkeys)
+        } else {
+            Box::new(StubHotkeys)
+        }
     }
 }
 
@@ -332,6 +416,8 @@ pub enum Rung {
     /// the app swaps it in for `CliVerbs` (`crates/app/src/shell.rs`).
     X11,
     CliVerbs,
+    /// `RegisterHotKey` on Windows ([`crate::winhotkey::WindowsHotkeys`]).
+    Windows,
     Stub,
 }
 
@@ -378,7 +464,23 @@ pub fn detect_provider(options: &PortalOptions) -> DetectedProvider {
             },
         }
     }
-    #[cfg(not(target_os = "linux"))]
+    #[cfg(windows)]
+    {
+        let _ = options;
+        match crate::winhotkey::WindowsHotkeys::new() {
+            Ok(p) => DetectedProvider {
+                provider: Box::new(p),
+                rung: Rung::Windows,
+                reason: "RegisterHotKey on a message-loop thread".into(),
+            },
+            Err(err) => DetectedProvider {
+                provider: Box::new(CliVerbHotkeys),
+                rung: Rung::CliVerbs,
+                reason: format!("{err}; bind `iwannaread ctl <verb>` in a launcher instead"),
+            },
+        }
+    }
+    #[cfg(not(any(target_os = "linux", windows)))]
     {
         let _ = options;
         DetectedProvider {
@@ -427,6 +529,49 @@ mod tests {
                 "{portable}"
             );
         }
+    }
+
+    #[test]
+    fn triggers_map_to_windows_modifiers_and_virtual_keys() {
+        let cases = [
+            ("Alt+Shift+T", 1 | 4, 0x54),
+            ("ctrl+alt+y", 2 | 1, 0x59),
+            ("Super+F7", 8, 0x76),
+            ("Cmd+Option+7", 8 | 1, 0x37),
+            ("Control + Shift + PageDown", 2 | 4, 0x22),
+            ("Ctrl+Alt+Shift+Super+F24", 15, 0x87),
+            ("F1", 0, 0x70),
+            ("Esc", 0, 0x1B),
+            ("Shift+space", 4, 0x20),
+            ("Ctrl+Return", 2, 0x0D),
+            ("Ctrl+BackSpace", 2, 0x08),
+            ("Ctrl+Tab", 2, 0x09),
+            ("Ctrl+Delete", 2, 0x2E),
+            ("Ctrl+Insert", 2, 0x2D),
+            ("Alt+Home", 1, 0x24),
+            ("Alt+End", 1, 0x23),
+            ("Alt+PageUp", 1, 0x21),
+            ("Alt+Left", 1, 0x25),
+            ("Alt+Up", 1, 0x26),
+            ("Alt+Right", 1, 0x27),
+            ("Alt+Down", 1, 0x28),
+            ("Alt+a", 1, 0x41),
+            ("Alt+Z", 1, 0x5A),
+            ("Alt+0", 1, 0x30),
+            ("Alt+9", 1, 0x39),
+        ];
+        for (text, modifiers, vk) in cases {
+            let k = Trigger::parse(text).unwrap().to_windows().unwrap();
+            assert_eq!((k.modifiers, k.vk), (modifiers, vk), "{text}");
+        }
+        let bad = Trigger {
+            key: "NoSuchKey".into(),
+            ..Trigger::default()
+        };
+        assert!(matches!(
+            bad.to_windows(),
+            Err(HotkeyError::InvalidTrigger(_))
+        ));
     }
 
     #[test]

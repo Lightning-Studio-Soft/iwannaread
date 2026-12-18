@@ -22,6 +22,9 @@ if mac "pgrep -f '[s]cripts/mac/cargo.sh' >/dev/null"; then
   exit 1
 fi
 mac "mkdir -p $dir/.cache" || exit 1
+# Replace the old tree, keeping only the build output and .cache: extracting over
+# it left files another branch had added, and they broke the next build.
+mac "find $dir -mindepth 1 -maxdepth 1 ! -name target ! -name .cache -exec rm -rf {} +" || exit 1
 git -C "$repo" archive --format=tar HEAD | mac "tar -xf - -C $dir" || exit 1
 if ! mac "test -f $dir/.cache/models/MANIFEST.tsv"; then
   tar -C "$repo/.cache" -cf - models | mac "tar -xf - -C $dir/.cache" || exit 1

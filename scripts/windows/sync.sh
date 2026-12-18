@@ -25,6 +25,13 @@ if [ -z "$free_mb" ] || [ "$free_mb" -lt "$min_mb" ]; then
 fi
 echo "Windows PC: $free_mb MB free"
 ssh -o BatchMode=yes "$host" 'if not exist iwannaread-test mkdir iwannaread-test' 2> >(quiet) >/dev/null
+# Replace the old tree, keeping only the build output and .cache: extracting over
+# it left files another branch had added, and they broke the next build.
+# PowerShell's code goes base64-encoded (UTF-16LE): cmd's quoting would eat its quotes.
+# shellcheck disable=SC2016 # PowerShell's $ names, not the shell's
+clean='$ErrorActionPreference = "Stop"; Get-ChildItem -Force -LiteralPath iwannaread-test | Where-Object { $_.Name -notin @("target", ".cache") } | Remove-Item -Recurse -Force'
+ssh -o BatchMode=yes "$host" "powershell -NoProfile -NonInteractive -EncodedCommand $(printf '%s' "$clean" | iconv -t UTF-16LE | base64 -w0)" 2>/dev/null >/dev/null ||
+  { echo "could not clear the old tree on the Windows PC" >&2; exit 1; }
 git -C "$repo" ls-files -z -co --exclude-standard | tar -C "$repo" --null -T - -cf - |
   ssh -o BatchMode=yes "$host" 'tar -xf - -C iwannaread-test' 2> >(quiet)
 ssh -o BatchMode=yes "$host" "powershell -NoProfile -ExecutionPolicy Bypass -File iwannaread-test\\scripts\\windows\\cargo.ps1 -step $step -rest \"$*\"" 2> >(quiet) | tr -d '\r'

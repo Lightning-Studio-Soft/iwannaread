@@ -18,6 +18,7 @@ pub mod hf_get;
 pub mod http;
 pub mod known;
 pub mod manager;
+pub mod runtime;
 pub mod server;
 pub mod speed;
 

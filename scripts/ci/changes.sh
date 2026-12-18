@@ -46,6 +46,7 @@ rules='
 ^tools/synth-ocr/                                       q-cer
 ^tools/mt-eval/                                         q-mt
 ^(crates|tools)/[^/]+/.*\.md$                           docs
+^crates/local-ai/src/runtime\.rs$                      pkg:iwr-local-ai packaging
 ^(crates|tools)/                                        crate
 ^eval/ocr/                                              pkg:iwr-vision q-cer
 ^eval/mt/                                               pkg:iwr-translate pkg:iwr-local-ai q-mt
