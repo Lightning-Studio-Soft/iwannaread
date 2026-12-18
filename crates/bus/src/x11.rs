@@ -230,6 +230,11 @@ impl HotkeyProvider for X11Hotkeys {
         let mut bound = self.bound();
         self.ungrab_all();
         bound.clear();
+        // What an earlier call held goes with its grabs: an error leaves it empty.
+        self.held
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .clear();
         let mapping = self
             .conn
             .get_keyboard_mapping(

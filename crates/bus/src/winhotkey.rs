@@ -322,6 +322,12 @@ impl HotkeyProvider for WindowsHotkeys {
     /// leaves nothing bound: a request that is answered late is undone.
     fn register(&mut self, keys: &[Hotkey]) -> Result<Vec<(String, String)>, HotkeyError> {
         let entries = entries(keys)?;
+        // From here every way out replaces what an earlier call bound, so its
+        // list of held keys goes too: an error leaves it empty.
+        self.held
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .clear();
         let (reply, answer) = std_mpsc::channel();
         let state = Arc::new(AtomicU8::new(PENDING));
         self.last_seq += 1;
@@ -351,10 +357,6 @@ impl HotkeyProvider for WindowsHotkeys {
                     // it, and what an earlier call bound goes too.
                     self.withdraw(&state);
                     self.post(MSG_CLEAR, seq);
-                    *self
-                        .held
-                        .lock()
-                        .unwrap_or_else(|poisoned| poisoned.into_inner()) = Vec::new();
                     return Err(backend(
                         "the hotkey thread did not answer in time; nothing is bound",
                     ));
