@@ -474,8 +474,16 @@ mod tests {
             assert!(overlay_in_capture(false, e));
             assert!(!overlay_in_capture(true, e));
         }
-        assert!(!overlay_in_capture(false, Win32.capture_exclusion(&s)));
+        assert!(!overlay_in_capture(false, CaptureExclusion::Excluded));
         assert!(overlay_in_capture(false, CaptureExclusion::BlackedOut));
+        // What Win32 reports depends on the system (excluded from build 19041,
+        // blacked out before, not excluded under Wine); the guard follows it.
+        let e = Win32.capture_exclusion(&s);
+        assert_eq!(
+            overlay_in_capture(false, e),
+            e != CaptureExclusion::Excluded,
+            "{e:?}"
+        );
         s.exclude_from_capture = false;
         assert_eq!(Win32.capture_exclusion(&s), CaptureExclusion::NotExcluded);
     }
