@@ -50,11 +50,11 @@ from the game.
 
 ## Get it
 
-**No release is published yet.** Version 0.1.0 is planned for GitHub's release page, Flathub
-and the AUR; until then you build a package from this repository
-([how](docs/phase2/packaging.md#install-and-run)). When it is out, this section will have the
-download links. The commands for each package (Flatpak, `.deb`, AppImage, AUR, Nix, from
-source) are in the guide: [Install](docs/guide/install.md).
+**Version 0.1.0 is out** (2026-12-18): download the Flatpak bundle, the `.deb` or the AppImage
+from the [release page](https://github.com/Lightning-Studio-Soft/iwannaread/releases/latest),
+with a `SHA256SUMS` file to check them. It is not on Flathub or the AUR yet. The commands for
+each package (Flatpak, `.deb`, AppImage, AUR, Nix, from source) are in the guide:
+[Install](docs/guide/install.md).
 
 ## Quick start
 

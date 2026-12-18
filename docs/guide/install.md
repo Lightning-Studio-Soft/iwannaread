@@ -1,10 +1,11 @@
 # Install
 
-**No release is published yet.** Version 0.1.0 is planned for GitHub's release page,
-Flathub and the AUR. Until then you build a package from this repository: every build
-command is in the [packaging notes](../phase2/packaging.md#install-and-run). The commands
-below are the ones the project tests, and they assume the package file (or the
-repository) is already on your PC.
+**Version 0.1.0 is out**: the Flatpak bundle, the `.deb` and the AppImage are on the
+[release page](https://github.com/Lightning-Studio-Soft/iwannaread/releases/latest), with a
+`SHA256SUMS` file to check them (`sha256sum -c --ignore-missing SHA256SUMS`). It is not on
+Flathub or the AUR yet. To build a package yourself, every build command is in the
+[packaging notes](../phase2/packaging.md#install-and-run). The commands below are the ones
+the project tests, and they assume the package file (or the repository) is already on your PC.
 
 ## Which package?
 
