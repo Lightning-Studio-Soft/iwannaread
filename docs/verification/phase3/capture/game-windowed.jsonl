@@ -1,0 +1,24 @@
+{"t":281264845.436,"pid":21112,"event":"activateapp","active":true}
+{"t":281264845.655,"pid":21112,"event":"ncactivate","active":false}
+{"t":281264845.981,"pid":21112,"event":"activate","state":"active","other":null}
+{"t":281264853.554,"pid":21112,"event":"setfocus","from":null}
+{"t":281264854.132,"pid":21112,"event":"window_created","hwnd":"0x3b307f4","title":"GAME-capture","rect":[120,120,960,600],"fullscreen":false,"ex_style":[],"dpi_awareness_v2":true,"set_foreground":false,"raised":true,"color":[40,120,200],"monitors":[{"device":"\\\\.\\DISPLAY2","rect":[3840,0,2560,1440],"work":[3840,0,2560,1392],"enum_rect":[3840,0,2560,1440],"primary":false,"dpi":[96,96],"dpi_hr":"0x0"},{"device":"\\\\.\\DISPLAY1","rect":[0,0,3840,2160],"work":[0,0,3840,2076],"enum_rect":[0,0,3840,2160],"primary":true,"dpi":[168,168],"dpi_hr":"0x0"}],"arch":"x86_64"}
+{"t":281264918.578,"pid":21112,"event":"foreground","self":false,"fg":{"hwnd":"-","title":"(not the test's)","class":"-","pid":0}}
+{"t":281265859.937,"pid":21112,"event":"heartbeat","fg_samples":15,"fg_self_samples":0,"clicks":0,"keys":0}
+{"t":281266854.100,"pid":21112,"event":"heartbeat","fg_samples":31,"fg_self_samples":0,"clicks":0,"keys":0}
+{"t":281267866.307,"pid":21112,"event":"heartbeat","fg_samples":47,"fg_self_samples":0,"clicks":0,"keys":0}
+{"t":281268866.624,"pid":21112,"event":"heartbeat","fg_samples":63,"fg_self_samples":0,"clicks":0,"keys":0}
+{"t":281269867.738,"pid":21112,"event":"heartbeat","fg_samples":79,"fg_self_samples":0,"clicks":0,"keys":0}
+{"t":281270872.620,"pid":21112,"event":"heartbeat","fg_samples":95,"fg_self_samples":0,"clicks":0,"keys":0}
+{"t":281271878.951,"pid":21112,"event":"heartbeat","fg_samples":111,"fg_self_samples":0,"clicks":0,"keys":0}
+{"t":281272294.322,"pid":21112,"event":"ncactivate","active":false}
+{"t":281272869.305,"pid":21112,"event":"heartbeat","fg_samples":127,"fg_self_samples":0,"clicks":0,"keys":0}
+{"t":281273873.972,"pid":21112,"event":"heartbeat","fg_samples":143,"fg_self_samples":0,"clicks":0,"keys":0}
+{"t":281274204.350,"pid":21112,"event":"ncactivate","active":true}
+{"t":281274211.674,"pid":21112,"event":"activate","state":"active","other":null}
+{"t":281274261.065,"pid":21112,"event":"foreground","self":true,"fg":{"hwnd":"0x3b307f4","title":"GAME-capture","class":"IwrW32Game","pid":21112}}
+{"t":281274864.664,"pid":21112,"event":"heartbeat","fg_samples":159,"fg_self_samples":10,"clicks":0,"keys":0}
+{"t":281275868.440,"pid":21112,"event":"heartbeat","fg_samples":175,"fg_self_samples":26,"clicks":0,"keys":0}
+{"t":281276868.501,"pid":21112,"event":"heartbeat","fg_samples":191,"fg_self_samples":42,"clicks":0,"keys":0}
+{"t":281277866.102,"pid":21112,"event":"heartbeat","fg_samples":207,"fg_self_samples":58,"clicks":0,"keys":0}
+{"t":281278878.610,"pid":21112,"event":"heartbeat","fg_samples":223,"fg_self_samples":74,"clicks":0,"keys":0}

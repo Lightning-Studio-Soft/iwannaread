@@ -1,0 +1,96 @@
+   Compiling iwr-capture v0.1.0 (%USERPROFILE%\iwannaread-test\crates\capture)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.19s
+     Running unittests src\lib.rs (target\debug\deps\iwr_capture-8e6c65a8d27457e8.exe)
+
+running 75 tests
+test change::tests::noise_is_not_a_change_but_a_glyph_is ... ok
+test change::tests::sizes_and_short_buffers ... ok
+test change::tests::zero_threshold_counts_any_change ... ok
+test clock::tests::cosmic_realtime_is_converted ... ok
+test clock::tests::garbage_and_missing_become_arrival ... ok
+test clock::tests::live_clocks_are_far_apart ... ok
+test clock::tests::monotonic_passes_through ... ok
+test clock::tests::never_in_the_future ... ok
+test clock::tests::qpc_ticks_convert_to_nanoseconds ... ok
+test frame::tests::a_cloned_frame_shares_its_pixels_and_a_crop_of_the_whole_does_too ... ok
+test frame::tests::a_crop_outside_the_image_is_refused - should panic ... ok
+test frame::tests::a_pool_reuses_a_free_buffer ... ok
+test frame::tests::a_region_past_the_frame_is_an_empty_crop ... ok
+test frame::tests::a_shared_buffer_comes_back_only_when_the_other_holder_drops_it ... ok
+test frame::tests::crop_clips_damage ... ok
+test frame::tests::cropped_with_the_crops_pixels_is_crop ... ok
+test frame::tests::damage_coverage_finds_misses ... ok
+test frame::tests::flipped_180_is_a_vertical_flip ... ok
+test frame::tests::a_fused_region_read_equals_transform_then_crop ... ok
+test frame::tests::a_fused_read_of_a_big_rotated_frame_matches ... ok
+test frame::tests::geometry_maps_frame_pixels_to_global_logical ... ok
+test frame::tests::inverse_undoes_every_transform ... ok
+test frame::tests::rects_follow_their_pixels ... ok
+test frame::tests::recycling_the_same_shared_buffer_twice_parks_it_once ... ok
+test frame::tests::rgb_reads_each_format ... ok
+test frame::tests::rot90_moves_top_right_to_top_left ... ok
+test frame::tests::the_pool_keeps_the_big_buffers ... ok
+test geometry::fullscreen::tests::a_buffer_the_size_of_another_outputs_logical_size_is_not_fullscreen ... ok
+test geometry::fullscreen::tests::a_fullscreen_window_on_another_output_than_the_match_keeps_its_own ... ok
+test geometry::fullscreen::tests::a_game_windowed_at_desktop_resolution_stays_under_its_title_bar ... ok
+test frame::tests::upright_without_a_transform_reuses_the_buffer ... ok
+test geometry::fullscreen::tests::equal_outputs_need_the_compositor_to_say_which ... ok
+test geometry::fullscreen::tests::a_mode_match_on_another_output_than_the_compositors_does_not_count ... ok
+test geometry::fullscreen::tests::a_unique_mode_match_is_fullscreen_when_nothing_else_knows ... ok
+test geometry::fullscreen::tests::a_logical_match_needs_the_compositors_fullscreen_state ... ok
+test geometry::tests::chain_game_windowed_at_desktop_resolution_keeps_its_title_bar_offset ... ok
+test geometry::tests::chain_fullscreen_game_on_one_scaled_output_is_in_logical_units ... ok
+test geometry::tests::chain_drains_the_events_of_the_providers_it_did_not_ask ... ok
+test geometry::tests::chain_fullscreen_game_on_the_scaled_one_of_two_outputs ... ok
+test geometry::tests::chain_window_whose_buffer_is_another_outputs_logical_size_stays_put ... ok
+test geometry::tests::chain_takes_the_first_answer ... ok
+test geometry::tests::chain_windowed_game_on_two_outputs_keeps_the_ipc_answer ... ok
+test pacing::tests::immediate_compositor_delivers_only_changes_and_idle_frames ... ok
+test pacing::tests::no_idle_frames_when_disabled ... ok
+test geometry::tests::query_matching ... ok
+test tests::default_backend_on_windows_is_wgc_and_excludes_overlays ... ok
+test pacing::tests::rate_cap_spaces_requests ... ok
+test geometry::tests::image_search_finds_a_crop ... ok
+test pacing::tests::waiting_compositor_gets_idle_frames ... ok
+test tests::trait_is_object_safe ... ok
+test token::tests::memory_store_roundtrip ... ok
+test tests::stub_reports_not_yet_implemented ... ok
+test windows::maths::tests::a_window_converts_with_its_own_monitors_scale ... ok
+test windows::maths::tests::capture_times_are_100ns_ticks ... ok
+test windows::maths::tests::a_region_is_offset_into_the_content_crop ... ok
+test token::tests::file_store_roundtrip_and_rejects_bad_keys ... ok
+test windows::maths::tests::changed_rect_bounds_exactly_the_changed_pixels ... ok
+test windows::maths::tests::dxgi_rotations_map_to_transforms ... ok
+test windows::maths::tests::f16_decodes_normals_subnormals_and_specials ... ok
+test windows::maths::tests::fullscreen_is_the_client_area_equal_to_the_monitor ... ok
+test windows::maths::tests::handles_round_trip ... ok
+test windows::maths::tests::layout_at_one_scale_is_the_physical_layout_scaled ... ok
+test windows::maths::tests::layout_divides_origins_by_the_smallest_scale_and_sizes_by_their_own ... ok
+test windows::maths::tests::logical_points_go_back_to_physical_pixels ... ok
+test windows::maths::tests::scrgb_4k_conversion_time ... ignored
+test windows::maths::tests::the_client_area_is_cut_out_of_a_decorated_window_frame ... ok
+test yuv::tests::colour_bars_decode_within_2_every_matrix_and_range ... ok
+test windows::maths::tests::srgb_round_trips_every_byte ... ok
+test yuv::tests::limited_range_clamps_footroom_and_headroom ... ok
+test yuv::tests::nv12_bars ... ok
+test yuv::tests::mjpeg_bars_decode_with_and_without_huffman_tables ... ok
+test yuv::tests::reference_encoder_matches_published_bt709_bars ... ok
+test yuv::tests::short_buffers_and_odd_widths_are_errors_not_panics ... ok
+test windows::maths::tests::scrgb_at_the_sdr_white_level_gives_back_the_srgb_colour ... ok
+test yuv::tests::yuyv_and_uyvy_bars ... ok
+
+test result: ok. 74 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.28s
+
+     Running tests\copies.rs (target\debug\deps\copies-c009d89297b993fe.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests iwr_capture
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit 0

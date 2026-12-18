@@ -44,6 +44,8 @@ use iwr_core::Rect;
 
 use crate::{Frame, WindowInfo};
 
+#[cfg(windows)]
+pub use crate::windows::Win32WindowProvider;
 #[cfg(target_os = "linux")]
 pub(crate) use fullscreen::resolve as fullscreen_resolve;
 pub use fullscreen::{OutputInfo, OutputList};
@@ -449,12 +451,23 @@ impl ChainProvider {
 /// `$NIRI_SOCKET` (each only if its socket answers), the Wayland globals
 /// (`zcosmic_toplevel_info_v1`) and the session bus (`org.kde.KWin`), so it
 /// connects to `$WAYLAND_DISPLAY`, `$DISPLAY` and the session bus.
+///
+/// On Windows the chain is [`Win32WindowProvider`]: user32 and DWM know
+/// every window's place, in physical pixels, converted with its monitor's
+/// own scale (docs/phase3/capture.md).
 pub fn detect_provider() -> ChainProvider {
     #[cfg(target_os = "linux")]
     {
         crate::linux::geometry::detect()
     }
-    #[cfg(not(target_os = "linux"))]
+    #[cfg(windows)]
+    {
+        ChainProvider::new(
+            Compositor::Unknown,
+            vec![Box::new(crate::windows::Win32WindowProvider)],
+        )
+    }
+    #[cfg(not(any(target_os = "linux", windows)))]
     {
         ChainProvider::new(Compositor::Unknown, vec![])
     }
