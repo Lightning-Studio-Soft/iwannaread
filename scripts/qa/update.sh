@@ -17,7 +17,7 @@ source "$(dirname "$0")/../e2e/lib.sh"
 p=update
 rm -f "$out/$p"-*
 e2e_start
-case "$XDG_RUNTIME_DIR" in /tmp/claude-1000/iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
+case "$XDG_RUNTIME_DIR" in */iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
 export IWR_NO_HOTKEYS=1 IWR_NO_SETUP=1 IWR_NO_TRAY=1
 export XDG_CONFIG_HOME=$state/config XDG_DATA_HOME=$state/data
 mkdir -p "$XDG_CONFIG_HOME/iwannaread/glossaries" "$XDG_DATA_HOME"

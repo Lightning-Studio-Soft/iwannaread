@@ -86,7 +86,7 @@ The rule (AGENTS.md "Correctness bar: verify everything, keep the evidence"): ev
 
 ## Parallel jobs
 
-Each parallel job gets its own X display number, state dir and short runtime dir (`/tmp/<user>/iwr-rt<N>`: socket paths max 108 bytes), so jobs never share a compositor, a socket or a `Cargo.lock`. Pick an unused range, and add it here in the same change. Taken: 100–106 (overlay e2e), 109 (no-panic), 110 (GNOME, plus 111), 111–115 and 140–145 (ad-hoc), 120–126 (area e2e), 127 (card-trouble), 128 (compositor-restart), 129 (close), 130 (shell), 131 (mirror), 160–199 (Phase 1 crate agents; 180–189 capture), 200–219 (pipeline), 220–223 (hooked-wine), 230–235 (S6 Win32), 240–249 (packaging, with runtime dirs iwr-rt247–249), 251 (area-sync), 254–255 (geometry), 256–259 (mini games), 260–264 (geometry live), 265–267 (capture cost), 270–275 (X11 overlay), 280–285 (X11 capture), 286–287 (X11 hotkeys), 300–304 (setup and presets), 305–309 (overlay polish), 312–315 (packaging), 310–311 (quality), 328–331 (sheet overlap), 316–319 (local AI e2e), 320–323 (local AI picks), 324–327 (local AI CPU), 332–335 (app id), 336–339 (media), 340–343 (film), 344–347 (docs 2)
+Each parallel job gets its own X display number, state dir and short runtime dir (`$IWR_RT_BASE/iwr-rt<N>`, the base defaulting to `/tmp/iwr-<uid>`: socket paths max 108 bytes; `scripts/rt.sh` defines it, so every script and the Rust guards agree), so jobs never share a compositor, a socket or a `Cargo.lock`. Pick an unused range, and add it here in the same change. Taken: 100–106 (overlay e2e), 109 (no-panic), 110 (GNOME, plus 111), 111–115 and 140–145 (ad-hoc), 120–126 (area e2e), 127 (card-trouble), 128 (compositor-restart), 129 (close), 130 (shell), 131 (mirror), 160–199 (Phase 1 crate agents; 180–189 capture), 200–219 (pipeline), 220–223 (hooked-wine), 230–235 (S6 Win32), 240–249 (packaging, with runtime dirs iwr-rt247–249), 251 (area-sync), 254–255 (geometry), 256–259 (mini games), 260–264 (geometry live), 265–267 (capture cost), 270–275 (X11 overlay), 280–285 (X11 capture), 286–287 (X11 hotkeys), 300–304 (setup and presets), 305–309 (overlay polish), 312–315 (packaging), 310–311 (quality), 328–331 (sheet overlap), 316–319 (local AI e2e), 320–323 (local AI picks), 324–327 (local AI CPU), 332–335 (app id), 336–339 (media), 340–343 (film), 344–347 (docs 2)
 .
 
 ## Test in nested sessions, not on the live desktop
@@ -144,7 +144,7 @@ Headless GNOME has its own session script: agent-notes/capture.md "Headless GNOM
 - **jq 1.8 keeps number literals.** `1007.0` from serde prints as `1007.0`, so string-compare only after `map(round)`, and strip the fraction before bash arithmetic (`${game_h%.*}`): `$((800.0 - 1))` is an error that skips its `check` line without recording a failure.
 - `iwr-stimulus --scene rhythm` is a fullscreen rhythm-game screen with six text blocks. It logs their rects (window logical coordinates) as a `blocks` event on every resize, so tests can feed the overlay exactly where the text is.
 - Xvfb listens only on an abstract socket here; probe it with `xwininfo -display :N -root`.
-- Runtime dirs must be short (`/tmp/claude-1000/iwr-rt<N>`): Unix socket paths are limited to 108 bytes.
+- Runtime dirs are `$IWR_RT_BASE/iwr-rt<N>` (default `/tmp/iwr-<uid>`, made 0700; `scripts/rt.sh`) and must be short: Unix socket paths are limited to 108 bytes. A guard refuses to run unless `XDG_RUNTIME_DIR` matches `*/iwr-rt*`, never a fixed path, so the live `/run/user/<uid>` is refused on any machine. A new script that makes a runtime dir sources `scripts/rt.sh` and calls `iwr_rt_dir <N>`.
 - **Never use `ICED_BACKEND=tiny-skia` for the overlay.** softbuffer presents without alpha, so the transparent overlay paints the game black.
 - After an input-region change, a compositor sends `wl_pointer.enter` only on the next motion. Nudge the pointer before clicking (`scripts/e2e/overlay.sh` does).
 - Park the pointer before pixel probes: cursors appear in screenshots, and nested KWin draws a huge one at 0,0.
@@ -160,7 +160,7 @@ Headless GNOME has its own session script: agent-notes/capture.md "Headless GNOM
 
 ## Leftovers and stray processes
 
-- `scripts/e2e/leftovers.sh /tmp/claude-1000/iwr-rt<N>` lists processes left in a session. `pgrep -x` matches only the first 15 characters of a name.
+- `scripts/e2e/leftovers.sh $IWR_RT_BASE/iwr-rt<N>` lists processes left in a session. `pgrep -x` matches only the first 15 characters of a name.
 - Headless Chromium can outlive its driver (`ppid=2`) and keep deleted profile files open. Find it with `pgrep -f iwr-phone-view` and kill it by PID.
 
 ## `/tmp` fills up

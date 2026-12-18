@@ -31,7 +31,7 @@ export IWR_NO_HOTKEYS=1 IWR_NO_TRAY=1 IWR_NO_SETUP=1 IWR_NO_MODEL_DOWNLOAD=1
 export IWR_MODELS_DIR=${IWR_MODELS_DIR:-$root/.cache/models}
 rm -f "$out"/*.png "$out"/*.jsonl "$out"/*.json "$out"/*.stderr "$out"/*.txt 2>/dev/null
 e2e_start
-case "$XDG_RUNTIME_DIR" in /tmp/claude-1000/iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
+case "$XDG_RUNTIME_DIR" in */iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
 for b in "$bin/iwannaread" "$bin/iwr-stimulus" "$bin/iwr-hdmi-sim" "$bin/iwr-wl-input"; do
   [ -x "$b" ] || { echo "missing $b (cargo build --workspace)" >&2; exit 1; }
 done

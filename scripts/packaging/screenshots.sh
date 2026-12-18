@@ -56,7 +56,7 @@ for b in "$rel/iwannaread" "$rel/iwr-novel" "$rel/iwr-rhythm" "$bin/iwr-wl-input
 done
 rm -f "$out/$part"-* 2>/dev/null
 e2e_start
-case "$XDG_RUNTIME_DIR" in /tmp/claude-1000/iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
+case "$XDG_RUNTIME_DIR" in */iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
 if [ "$engine" = local-ai ]; then
   mkdir -p "$state/config/iwannaread" "$state/data" "$state/cache"
   export XDG_CONFIG_HOME=$state/config XDG_DATA_HOME=$state/data XDG_CACHE_HOME=$state/cache

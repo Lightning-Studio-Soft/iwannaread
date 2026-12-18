@@ -19,7 +19,10 @@ jobs=${ORT_JOBS:-16}
 # Keep flatpak away from the live session, its buses and the shared /tmp.
 unset DBUS_SESSION_BUS_ADDRESS WAYLAND_DISPLAY DISPLAY XDG_SESSION_ID XDG_SEAT XDG_VTNR
 export DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus
-export XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR_OVERRIDE:-/tmp/claude-$(id -u)/iwr-rt248}
+# shellcheck source=../../../scripts/rt.sh
+source "$repo/scripts/rt.sh"
+rt=$(iwr_rt_dir 248) || exit 1
+export XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR_OVERRIDE:-$rt}
 mkdir -p "$XDG_RUNTIME_DIR"
 chmod 700 "$XDG_RUNTIME_DIR"
 export TMPDIR="$repo/.cache/tmp"

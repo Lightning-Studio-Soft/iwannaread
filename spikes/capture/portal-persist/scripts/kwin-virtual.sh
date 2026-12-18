@@ -2,7 +2,7 @@
 # Headless KWin (virtual backend, OpenGL on the GPU render node) with the same
 # isolation as scripts/nested/session.sh. Run inside `nix develop`.
 #
-#   kwin-virtual.sh start <number> <state-dir>     # runtime dir /tmp/claude-1000/iwr-rt<number>
+#   kwin-virtual.sh start <number> <state-dir>     # runtime dir $IWR_RT_BASE/iwr-rt<number> (scripts/rt.sh)
 #   kwin-virtual.sh stop <state-dir>
 #   source <state-dir>/env                         # same variables as session.sh writes
 #
@@ -34,7 +34,9 @@ start)
   num=${2:?number}; state=${3:?state dir}
   mkdir -p "$state"/{cfg,data/applications,state,cache,log}
   state=$(cd "$state" && pwd)
-  rt=/tmp/claude-1000/iwr-rt$num
+  # shellcheck source=../../../../scripts/rt.sh
+  source "$repo/scripts/rt.sh"
+  rt=$(iwr_rt_dir "$num") || exit 1
   if [ -S "$rt/wayland-kwin" ] && WAYLAND_DISPLAY=wayland-kwin XDG_RUNTIME_DIR=$rt timeout 3 wayland-info >/dev/null 2>&1; then
     echo "$rt is in use by a running compositor; stop it or pick another number" >&2; exit 1
   fi

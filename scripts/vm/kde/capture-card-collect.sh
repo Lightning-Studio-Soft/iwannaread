@@ -7,6 +7,8 @@
 set -euo pipefail
 src=${1:?fetched capture-card dir}
 root=$(cd "$(dirname "$0")/../../.." && pwd)
+# shellcheck source=/dev/null
+source "$root/scripts/rt.sh"
 dst=$root/docs/verification/phase2/capture-card
 mkdir -p "$dst"
 # capture-card-abi.{c,txt} are made by hand (see docs/phase2/capture-card.md).
@@ -17,7 +19,7 @@ bin=${IWR_BIN:-$root/target/release}
 # Host side: list the host's video nodes from sysfs (nothing is opened;
 # serials redacted), and show the probe refusing the host's webcam nodes
 # by path, node and name, and the live session environment.
-rt=/tmp/claude-1000/iwr-rt-collect
+rt=$(iwr_rt_dir collect) || exit 1
 mkdir -p "$rt"
 iso() { env -u DBUS_SESSION_BUS_ADDRESS -u DISPLAY -u WAYLAND_DISPLAY XDG_RUNTIME_DIR="$rt" "$@"; }
 {

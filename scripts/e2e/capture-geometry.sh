@@ -36,7 +36,7 @@ else
 fi
 # shellcheck disable=SC1091
 source "$state/env"
-case "$XDG_RUNTIME_DIR" in /tmp/claude-1000/iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
+case "$XDG_RUNTIME_DIR" in */iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
 [ "${IWR_XWAYLAND_DISPLAY:-:0}" = :0 ] && IWR_XWAYLAND_DISPLAY=""
 log=$state/geo; mkdir -p "$log"
 pids=()

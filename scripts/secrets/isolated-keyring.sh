@@ -17,8 +17,10 @@ set -euo pipefail
 N=${1:-170}
 LOG=${2:-/dev/stdout}
 ROOT=$(git rev-parse --show-toplevel)
-BASE=/tmp/claude-$(id -u)
-RT=$BASE/iwr-rt$N
+# shellcheck source=/dev/null
+source "$ROOT/scripts/rt.sh"
+BASE=$(iwr_rt_base) || exit 1
+RT=$(iwr_rt_dir "$N") || exit 1
 STATE=$BASE/iwr-keyring$N
 REAL_HOME=$HOME
 # The untouched environment, for the read-only host checks at the end.

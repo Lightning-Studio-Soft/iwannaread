@@ -35,7 +35,7 @@ cat /proc/loadavg >"$out/console-loadavg-start.txt"
 bin=$dbgbin  # lib.sh's input tool is the debug build
 e2e_start
 bin=$rel
-case "$XDG_RUNTIME_DIR" in /tmp/claude-1000/iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
+case "$XDG_RUNTIME_DIR" in */iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
 mkdir -p "$state/config/iwannaread" "$state/data" "$state/cache"
 export XDG_CONFIG_HOME=$state/config XDG_DATA_HOME=$state/data XDG_CACHE_HOME=$state/cache
 app_pid=

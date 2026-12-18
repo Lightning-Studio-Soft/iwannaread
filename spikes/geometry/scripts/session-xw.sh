@@ -55,6 +55,9 @@ bwrap --dev-bind / / --tmpfs /tmp/.X11-unix -- bash "$copy" start "$comp" "$disp
 # :0, and a wrong DISPLAY would open test windows on it. Each X server (or a
 # compositor that starts XWayland lazily) writes /tmp/.X<N>-lock with its PID;
 # accept only lock files whose process carries this session's runtime dir.
+# shellcheck disable=SC1091
+rt=$(source "$state/env" && printf '%s' "$XDG_RUNTIME_DIR")
+case "$rt" in */iwr-rt"$disp") ;; *) echo "refusing: session runtime dir '$rt'" >&2; exit 2 ;; esac
 xdisp=""
 for _ in $(seq 600); do
   for lock in /tmp/.X[0-9]*-lock; do
@@ -67,7 +70,7 @@ for _ in $(seq 600); do
     # under pipefail: grep -q exits at the match, tr dies of SIGPIPE on a
     # dev-shell-sized environment, and the match counts as a failure (this is
     # why sway "started no XWayland" on 2026-12-02: it had, lazily, on :1).
-    if grep -qxz "XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt$disp" "/proc/$pid/environ" 2>/dev/null; then
+    if grep -qxz "XDG_RUNTIME_DIR=$rt" "/proc/$pid/environ" 2>/dev/null; then
       xdisp=$n; break 2
     fi
   done

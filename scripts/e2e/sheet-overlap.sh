@@ -20,7 +20,7 @@
 # the other monitor and back does, so the compositor stacks the bar above the
 # sheet: the order the cause section of the report is about).
 # IWR_APP_BIN runs another build of the app (the baseline for before/after).
-# Displays 328-331; runtime dirs /tmp/claude-1000/iwr-rt328..331.
+# Displays 328-331; runtime dirs $IWR_RT_BASE/iwr-rt328..331.
 set -uo pipefail
 comp=${1:?sway|kwin}; disp=${2:?display}; out=${3:?out dir}; size=${4:-1280x800}
 W=${size%x*}; H=${size#*x}
@@ -42,7 +42,7 @@ else
   EW=$W; EH=$H
 fi
 e2e_start "$EW" "$EH"
-case "$XDG_RUNTIME_DIR" in /tmp/claude-1000/iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
+case "$XDG_RUNTIME_DIR" in */iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
 mkdir -p "$state/config" "$state/data" "$state/cache"
 export XDG_CONFIG_HOME=$state/config XDG_DATA_HOME=$state/data XDG_CACHE_HOME=$state/cache
 if [ "$comp" = sway ]; then

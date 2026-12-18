@@ -15,7 +15,7 @@ repo=$(cd "$here/../../../.." && pwd)
 desk=${1:?desktop}; state=$(cd "${2:?state dir}" && pwd); cmd=${3:?command}
 # shellcheck disable=SC1091
 source "$state/env"
-case "$XDG_RUNTIME_DIR" in /tmp/claude-1000/iwr-rt*) ;; *) echo "refusing: XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
+case "$XDG_RUNTIME_DIR" in */iwr-rt*) ;; *) echo "refusing: XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
 fifo=$state/input.fifo
 kde_send() { [ -p "$fifo" ] || { echo "input not started" >&2; exit 1; }; echo "$*" >"$fifo"; }
 case "$desk:$cmd" in

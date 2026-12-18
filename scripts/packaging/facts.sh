@@ -6,11 +6,14 @@
 #   scripts/packaging/facts.sh > docs/verification/phase2/packaging/packaging-facts.txt
 set -uo pipefail
 root=$(cd "$(dirname "$0")/../.." && pwd)
+# shellcheck source=/dev/null
+source "$root/scripts/rt.sh"
 cache=$root/.cache/packaging
 app=com.lightningstudiosoft.iwannaread
 unset DBUS_SESSION_BUS_ADDRESS WAYLAND_DISPLAY DISPLAY
 export DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus
-export XDG_RUNTIME_DIR=/tmp/claude-1000/iwr-rt249 HOME=$cache/inspect-home XDG_CACHE_HOME=$cache/xdg-cache
+XDG_RUNTIME_DIR=$(iwr_rt_dir 249) || exit 1
+export XDG_RUNTIME_DIR HOME=$cache/inspect-home XDG_CACHE_HOME=$cache/xdg-cache
 mkdir -p "$HOME"
 fp() { FLATPAK_USER_DIR=$cache/flatpak-test-user flatpak "$@"; }
 in_app() { fp run --user --command=sh "$app" -c "$1" 2>&1; }

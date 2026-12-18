@@ -40,7 +40,7 @@ results=(); fail=0
 check() { local name=$1; shift
   if "$@" >/dev/null; then results+=("{\"check\":\"$name\",\"pass\":true}"); echo "PASS $name"
   else results+=("{\"check\":\"$name\",\"pass\":false}"); echo "FAIL $name"; fail=1; fi; }
-guard() { case "$XDG_RUNTIME_DIR" in "/tmp/claude-1000/iwr-rt$num") ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac; }
+guard() { case "$XDG_RUNTIME_DIR" in */iwr-rt"$num") ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac; }
 shot() { "$pp/shot.sh" kde "$state" "$1"; }
 windows() { "$pp/windows.sh" kde "$state" 2>/dev/null | jq -c . 2>/dev/null; }
 picker_rect() { jq -r '.[] | select(.resourceClass == "org.freedesktop.impl.portal.desktop.kde") | .geometry | map(tostring) | join(" ")' <<<"$1" | head -n1; }

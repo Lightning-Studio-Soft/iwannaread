@@ -33,7 +33,7 @@ rm -rf "$state"; rm -f "$out/$P"-*
   echo "session failed: $(cat "$out/$P-session.txt")"; exit 1; }
 # shellcheck disable=SC1091
 source "$state/env"
-case "$XDG_RUNTIME_DIR" in /tmp/claude-1000/iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
+case "$XDG_RUNTIME_DIR" in */iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
 pids=()
 cleanup() {
   for p in "${pids[@]}"; do kill "$p" 2>/dev/null; done

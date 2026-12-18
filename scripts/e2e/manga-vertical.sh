@@ -48,7 +48,7 @@ magick "${args[@]}" "$frames/page.png" || exit 2
 cp "$frames/page.png" "$p-page.png"
 
 e2e_start
-case "$XDG_RUNTIME_DIR" in /tmp/claude-1000/iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
+case "$XDG_RUNTIME_DIR" in */iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
 app_pid=
 finish() {
   if [ -n "$app_pid" ]; then ctl quit >/dev/null 2>&1; sleep 0.5; kill "$app_pid" 2>/dev/null; fi

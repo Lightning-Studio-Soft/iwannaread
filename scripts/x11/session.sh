@@ -11,6 +11,9 @@
 # `dpi` sets Xft.dpi in the root's RESOURCE_MANAGER (192 is scale 2).
 set -euo pipefail
 
+here=$(cd "$(dirname "$0")" && pwd)
+# shellcheck source=/dev/null
+source "$here/../rt.sh"
 cmd=${1:?start|stop}
 case "$cmd" in
 start)
@@ -21,7 +24,7 @@ start)
   fi
   mkdir -p "$state"
   state=$(cd "$state" && pwd)
-  rt=/tmp/claude-1000/iwr-rt$n
+  rt=$(iwr_rt_dir "$n")
   mkdir -p "$rt"; chmod 700 "$rt"
   # -noreset: Xvfb otherwise resets when its last client leaves, and a client
   # connecting during the reset fails ("Failed to open the display").

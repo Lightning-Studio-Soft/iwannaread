@@ -12,7 +12,7 @@ state=$repo/.cache/sessions/niri-probe-$num; rm -rf "$state"
 "$repo/scripts/nested/session.sh" start niri "$num" "$state" || exit 1
 trap '"$repo/scripts/nested/session.sh" stop "$state"' EXIT
 source "$state/env"
-case "$XDG_RUNTIME_DIR" in /tmp/claude-1000/iwr-rt*) ;; *) echo refusing; exit 2 ;; esac
+case "$XDG_RUNTIME_DIR" in */iwr-rt*) ;; *) echo refusing; exit 2 ;; esac
 echo "== capture-related globals"
 wayland-info 2>/dev/null | grep -oE "interface: '[a-z0-9_]+'" | grep -E 'capture|screencopy|toplevel|export_dmabuf' | sort -u
 echo "== session bus names"

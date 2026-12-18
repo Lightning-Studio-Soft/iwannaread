@@ -13,7 +13,7 @@ source "$(dirname "$0")/../e2e/lib.sh"
 set -a; . "$root/.env"; set +a
 export IWR_NO_HOTKEYS=1 IWR_NO_TRAY=1 IWR_NO_SETUP=1 IWR_MODELS_DIR=$root/.cache/models
 e2e_start
-case "$XDG_RUNTIME_DIR" in /tmp/claude-1000/iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
+case "$XDG_RUNTIME_DIR" in */iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
 export XDG_CONFIG_HOME=$state/config XDG_DATA_HOME=$state/data
 tag=$lang${model:+-$(echo "$model" | tr '/' '_')}
 p=$out/$tag

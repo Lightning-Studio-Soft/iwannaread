@@ -34,7 +34,7 @@ st=$root/.cache/sessions/qa-x11-$disp
 trap '"$root/scripts/x11/session.sh" stop "$st" >>"$out/$p-harness.log" 2>&1' EXIT
 # shellcheck disable=SC1091
 source "$st/env"
-case "$XDG_RUNTIME_DIR" in /tmp/claude-1000/iwr-rt*) ;; *) echo "refusing $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
+case "$XDG_RUNTIME_DIR" in */iwr-rt*) ;; *) echo "refusing $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
 unset WAYLAND_DISPLAY DBUS_SESSION_BUS_ADDRESS IWR_CONTROL_SOCKET
 export DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/system_bus_socket
 fphome=$st/home; mkdir -p "$fphome"

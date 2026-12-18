@@ -28,7 +28,7 @@ source "$(dirname "$0")/lib.sh"
 # IWR_X11_E2E_BIN: another build's binaries (an A/B of two commits).
 bin=${IWR_X11_E2E_BIN:-$bin}
 mkdir -p "$state/work" "$state/config" "$state/data"
-rt=/tmp/claude-1000/iwr-rt$disp
+rt=$(iwr_rt_dir "$disp") || exit 1
 xwininfo -display ":$disp" -root >/dev/null 2>&1 && { echo "display :$disp is in use" >&2; exit 2; }
 rm -rf "$rt"; mkdir -p "$rt"; chmod 700 "$rt"
 for b in iwannaread iwr-stimulus iwr-x11-probe iwr-hdmi-sim; do

@@ -63,7 +63,7 @@ cat /proc/loadavg >"$p-loadavg-start.txt"
 bin=$dbgbin  # lib.sh's input tool is the debug build
 e2e_start "$W" "$H"
 bin=$rel
-case "$XDG_RUNTIME_DIR" in /tmp/claude-1000/iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
+case "$XDG_RUNTIME_DIR" in */iwr-rt*) ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
 swaymsg output HEADLESS-1 resolution $((W * S))x$((H * S)) scale "$S" bg '#0f1117' solid_color >/dev/null
 swaymsg seat seat0 hide_cursor "${FILM_HIDE_CURSOR:-1500}" >/dev/null
 mkdir -p "$state/config/iwannaread" "$state/data" "$state/cache"

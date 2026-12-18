@@ -35,7 +35,7 @@
 //! content is when it is delivered. `--reference` counts, per frame, the
 //! pixels that differ from a reference PNG (the overlay-exclusion check).
 //!
-//! It refuses to run outside a harness runtime dir (`/tmp/claude-1000/iwr-rt*`)
+//! It refuses to run outside a harness runtime dir (a path containing `/iwr-rt`)
 //! (except in the KDE test VM with `IWR_PROBE_IN_KDE_VM=1`),
 //! on the live session bus, or on the live X display `:0`. `v4l2 info` and
 //! `v4l2 capture` never open `/dev/video0` or `/dev/video1` (a webcam on the

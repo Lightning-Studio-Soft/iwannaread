@@ -15,6 +15,8 @@
 set -uo pipefail
 outdir=${1:?out dir}
 root=$(cd "$(dirname "$0")/../.." && pwd)
+# shellcheck source=/dev/null
+source "$root/scripts/rt.sh"
 mkdir -p "$outdir"; out=$(cd "$outdir" && pwd)
 p=uninstall
 rm -f "$out/$p"-*
@@ -22,7 +24,7 @@ appid=com.lightningstudiosoft.iwannaread
 fp_user=$root/.cache/packaging/flatpak-test-user
 bundle=$root/.cache/packaging/iwannaread.flatpak
 scratch=$root/.cache/qa/uninstall; rm -rf "$scratch"; mkdir -p "$scratch/home"
-rt=/tmp/claude-1000/iwr-rt315; rm -rf "$rt"; mkdir -p "$rt"; chmod 700 "$rt"
+rt=$(iwr_rt_dir 315) || exit 1; rm -rf "$rt"; mkdir -p "$rt"; chmod 700 "$rt"
 unset WAYLAND_DISPLAY DISPLAY DBUS_SESSION_BUS_ADDRESS XDG_SESSION_ID XDG_SEAT XDG_VTNR
 export XDG_RUNTIME_DIR=$rt DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus
 fail=0; results=()

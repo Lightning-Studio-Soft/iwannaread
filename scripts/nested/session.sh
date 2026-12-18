@@ -39,6 +39,8 @@
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
+# shellcheck source=/dev/null
+source "$here/../rt.sh"
 cmd=${1:?usage: session.sh start|stop ...}
 
 wait_for() { # wait_for <seconds> <test command...>
@@ -58,8 +60,8 @@ start)
   comp=${2:?compositor}; disp=${3:?display number}; state=${4:?state dir}
   mkdir -p "$state"/{cfg,data,state,cache,log}
   state=$(cd "$state" && pwd)
-  rt=/tmp/claude-1000/iwr-rt$disp   # short: Unix socket paths are limited to 108 bytes
-  rm -rf "$rt"; mkdir -p "$(dirname "$rt")"; mkdir -m 700 "$rt"
+  rt=$(iwr_rt_dir "$disp")   # short: Unix socket paths are limited to 108 bytes
+  rm -rf "$rt"; mkdir -m 700 "$rt"
   export XDG_RUNTIME_DIR=$rt XDG_CONFIG_HOME=$state/cfg XDG_DATA_HOME=$state/data \
     XDG_STATE_HOME=$state/state XDG_CACHE_HOME=$state/cache
   unset WAYLAND_DISPLAY WAYLAND_SOCKET DISPLAY XDG_SESSION_ID XDG_SEAT XDG_VTNR

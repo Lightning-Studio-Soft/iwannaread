@@ -36,7 +36,7 @@ cleanup() { for p in "${pids[@]}"; do kill "$p" 2>/dev/null; done; "$pp/portals.
 trap cleanup EXIT
 # shellcheck disable=SC1091
 source "$state/env"
-case "$XDG_RUNTIME_DIR" in "/tmp/claude-1000/iwr-rt$num") ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
+case "$XDG_RUNTIME_DIR" in */iwr-rt"$num") ;; *) echo "refusing: $XDG_RUNTIME_DIR" >&2; exit 2 ;; esac
 dbus-send --session --print-reply --dest=org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus.ListNames |
   grep -o 'string "[^"]*"' | grep -v '":' >"$out/$P-bus-names.txt"
 appid=io.github.iwannaread.CaptureProbe
