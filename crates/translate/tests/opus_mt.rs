@@ -4,7 +4,7 @@
 //! repository (see docs/phase1/translate.md for the download). Otherwise each
 //! test prints SKIPPED and passes.
 
-#![cfg(all(feature = "opus-mt", target_os = "linux"))]
+#![cfg(feature = "opus-mt")]
 // Test helpers outside #[test] functions unwrap freely, like the tests themselves.
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 

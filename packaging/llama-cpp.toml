@@ -21,3 +21,14 @@ vulkan_x64_sha256 = "4370a434692765106f6be3f57992286e4193bd868c282ee99e82a6b2c72
 # Vulkan headers' SPIR-V companion that the Flatpak SDK lacks (Flatpak only).
 spirv_headers_tag = "vulkan-sdk-1.4.357.0"
 spirv_headers_sha256 = "4d703067a7e06331ccb37bdfed3f9b7879cc61969a2689ae95c95db34a47ff07"
+# Windows and macOS: the app fetches the official release asset itself, the first time Local AI
+# runs (crates/local-ai/src/runtime.rs, which names the same file names and hashes: `llama-pin.sh
+# check` compares them). sha256 of https://github.com/ggml-org/llama.cpp/releases/download/<tag>/<asset>;
+# the values are upstream's digests, checked by downloading each file (docs/phase3/engines.md).
+# The Vulkan build also carries the CPU backends, so it serves a PC with no usable card (the
+# app starts it with `--device none`), and there is no separate CPU asset.
+windows_vulkan_x64_asset = "llama-b13007-bin-win-vulkan-x64.zip"
+windows_vulkan_x64_sha256 = "ee8d80dd6574c042df8693a0c2a4e872eae0fa4b11f7650fe1e3d6b8782d3db0"
+# macOS arm64 is a tar.gz upstream (Metal inside; no Vulkan, no zip).
+macos_arm64_asset = "llama-b13007-bin-macos-arm64.tar.gz"
+macos_arm64_sha256 = "0b1f700ab0f40d4f147078c601a772503c4b70c02e93bff38b697917c6bbb60d"

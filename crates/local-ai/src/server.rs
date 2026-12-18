@@ -14,17 +14,17 @@ use crate::{devices, http};
 pub const SERVER_ENV: &str = "IWR_LLAMA_SERVER";
 
 /// llama-server: `$IWR_LLAMA_SERVER`, then next to the running binary and in
-/// `<prefix>/libexec/iwannaread/`, then `PATH`.
+/// `<prefix>/libexec/iwannaread/`, then the one the app downloaded
+/// ([`crate::runtime`]: Windows and macOS), then `PATH`.
 pub fn find_server() -> Option<PathBuf> {
     if let Some(p) = std::env::var_os(SERVER_ENV) {
         let p = PathBuf::from(p);
         return p.is_file().then_some(p);
     }
     let exe = std::env::current_exe().ok();
-    find_server_in(
-        exe.as_deref().and_then(Path::parent),
-        std::env::var_os("PATH").as_deref(),
-    )
+    find_server_in(exe.as_deref().and_then(Path::parent), None)
+        .or_else(crate::runtime::installed)
+        .or_else(|| find_server_in(None, std::env::var_os("PATH").as_deref()))
 }
 
 /// The search behind `find_server`: next to the binary (`exe_dir`), in
@@ -177,6 +177,8 @@ pub struct Managed {
     stop: Arc<AtomicBool>,
     child: Arc<Mutex<Option<Child>>>,
     watcher: Option<std::thread::JoinHandle<()>>,
+    #[cfg(all(unix, not(target_os = "linux")))]
+    pid_file: Option<PathBuf>,
 }
 
 fn spawn(spec: &Spec, port: u16) -> Result<Child, String> {
@@ -205,8 +207,131 @@ fn spawn(spec: &Spec, port: u16) -> Result<Child, String> {
             });
         }
     }
-    cmd.spawn()
-        .map_err(|e| format!("cannot start {}: {e}", spec.binary.display()))
+    no_window(&mut cmd);
+    let child = cmd
+        .spawn()
+        .map_err(|e| format!("cannot start {}: {e}", spec.binary.display()))?;
+    #[cfg(windows)]
+    if let Err(e) = job::adopt(&child) {
+        tracing::warn!("llama-server is not tied to this process: {e}");
+    }
+    #[cfg(all(unix, not(target_os = "linux")))]
+    {
+        let _ = std::fs::write(pid_file(spec), format!("{}\n", child.id()));
+    }
+    Ok(child)
+}
+
+/// No console window for a child on Windows (the app has none, so the child
+/// would open one).
+pub(crate) fn no_window(cmd: &mut Command) {
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+        cmd.creation_flags(CREATE_NO_WINDOW);
+    }
+    #[cfg(not(windows))]
+    let _ = cmd;
+}
+
+/// Windows: the server lives in a job object that ends it when this process
+/// does, however this one ends (what `PR_SET_PDEATHSIG` does on Linux).
+#[cfg(windows)]
+mod job {
+    use std::os::windows::io::AsRawHandle;
+    use std::sync::OnceLock;
+
+    use windows_sys::Win32::Foundation::HANDLE;
+    use windows_sys::Win32::System::JobObjects::{
+        AssignProcessToJobObject, CreateJobObjectW, JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE,
+        JOBOBJECT_EXTENDED_LIMIT_INFORMATION, JobObjectExtendedLimitInformation,
+        SetInformationJobObject,
+    };
+
+    struct Job(HANDLE);
+    // SAFETY: a job handle is a process-wide kernel handle, usable from any thread.
+    unsafe impl Send for Job {}
+    // SAFETY: as above; it is only passed by value to Win32 calls.
+    unsafe impl Sync for Job {}
+
+    static JOB: OnceLock<Result<Job, String>> = OnceLock::new();
+
+    fn make() -> Result<Job, String> {
+        // SAFETY: plain Win32 calls; `info` is zeroed plain data of the size the call is told,
+        // and Windows closes the handle when this process ends (that is the point).
+        unsafe {
+            let h = CreateJobObjectW(std::ptr::null(), std::ptr::null());
+            if h.is_null() {
+                return Err(format!(
+                    "CreateJobObject: {}",
+                    std::io::Error::last_os_error()
+                ));
+            }
+            let mut info: JOBOBJECT_EXTENDED_LIMIT_INFORMATION = std::mem::zeroed();
+            info.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+            let ok = SetInformationJobObject(
+                h,
+                JobObjectExtendedLimitInformation,
+                std::ptr::from_ref(&info).cast(),
+                u32::try_from(std::mem::size_of_val(&info)).unwrap_or(0),
+            );
+            if ok == 0 {
+                return Err(format!(
+                    "SetInformationJobObject: {}",
+                    std::io::Error::last_os_error()
+                ));
+            }
+            Ok(Job(h))
+        }
+    }
+
+    pub fn adopt(child: &std::process::Child) -> Result<(), String> {
+        let job = JOB.get_or_init(make).as_ref().map_err(Clone::clone)?;
+        // SAFETY: the job lives for the process and the child's handle is owned by `child`.
+        let ok = unsafe { AssignProcessToJobObject(job.0, child.as_raw_handle() as HANDLE) };
+        if ok == 0 {
+            return Err(format!(
+                "AssignProcessToJobObject: {}",
+                std::io::Error::last_os_error()
+            ));
+        }
+        Ok(())
+    }
+}
+
+/// Where the server's process id is kept (macOS: no parent-death signal).
+#[cfg(all(unix, not(target_os = "linux")))]
+fn pid_file(spec: &Spec) -> PathBuf {
+    spec.log.with_extension("pid")
+}
+
+/// macOS has no parent-death signal: a server left by an app that crashed is
+/// ended before the next start, when its pid file names a process that still
+/// runs this very binary.
+#[cfg(all(unix, not(target_os = "linux")))]
+fn reap_stale(spec: &Spec) {
+    let Some(pid) = std::fs::read_to_string(pid_file(spec))
+        .ok()
+        .and_then(|t| t.trim().parse::<i32>().ok())
+        .filter(|p| *p > 1)
+    else {
+        return;
+    };
+    let Ok(out) = Command::new("ps")
+        .args(["-p", &pid.to_string(), "-o", "comm="])
+        .output()
+    else {
+        return;
+    };
+    let comm = String::from_utf8_lossy(&out.stdout);
+    if Path::new(comm.trim()) == spec.binary {
+        tracing::warn!(pid, "ending a llama-server an earlier run left behind");
+        // SAFETY: kill(2) on a process just confirmed to run our own server binary.
+        unsafe { libc::kill(pid, libc::SIGTERM) };
+        std::thread::sleep(Duration::from_millis(500));
+    }
+    let _ = std::fs::remove_file(pid_file(spec));
 }
 
 /// The last lines of the log, to say why a start failed.
@@ -236,6 +361,8 @@ impl Managed {
     pub fn start(spec: Spec, on_event: impl Fn(Event) + Send + 'static) -> Result<Self, String> {
         let stop = Arc::new(AtomicBool::new(false));
         let child: Arc<Mutex<Option<Child>>> = Arc::new(Mutex::new(None));
+        #[cfg(all(unix, not(target_os = "linux")))]
+        let pid_file = Some(pid_file(&spec));
         let (s, c) = (stop.clone(), child.clone());
         let watcher = std::thread::Builder::new()
             .name("iwr-llama-watch".into())
@@ -245,6 +372,8 @@ impl Managed {
             stop,
             child,
             watcher: Some(watcher),
+            #[cfg(all(unix, not(target_os = "linux")))]
+            pid_file,
         })
     }
 
@@ -254,6 +383,10 @@ impl Managed {
         kill(&self.child);
         if let Some(w) = self.watcher.take() {
             let _ = w.join();
+        }
+        #[cfg(all(unix, not(target_os = "linux")))]
+        if let Some(p) = self.pid_file.take() {
+            let _ = std::fs::remove_file(p);
         }
     }
 
@@ -280,6 +413,8 @@ fn kill(child: &Mutex<Option<Child>>) {
 
 /// Start, wait for health, watch; one restart.
 fn watch(spec: &Spec, stop: &AtomicBool, slot: &Mutex<Option<Child>>, on_event: &dyn Fn(Event)) {
+    #[cfg(all(unix, not(target_os = "linux")))]
+    reap_stale(spec);
     let mut restarts = 0;
     loop {
         let port = match free_port() {

@@ -752,3 +752,63 @@ fn verify_reports_each_kind_of_damage() {
     assert_eq!(states[3], FileState::Missing);
     assert_eq!(states[4], FileState::Partial { bytes: 1004 });
 }
+
+#[tokio::test]
+async fn an_exact_address_downloads_resumes_and_verifies_to_the_place_asked() {
+    header("fetch_url: one address that is not the Hugging Face layout");
+    let body = content(200_000, 7);
+    let want = sha256_hex(&body);
+    let b2 = body.clone();
+    // The first answer is cut short, so the file arrives by a Range resume.
+    let server = Server::start(move |r| {
+        let reply = Reply::file(&b2, r.range.as_deref(), true);
+        if r.range.is_none() {
+            reply.cut(60_000)
+        } else {
+            reply
+        }
+    })
+    .await;
+    let dir = tempfile::tempdir().unwrap();
+    let dest = dir.path().join("out").join("asset.zip");
+    let url = format!("{}/releases/download/b1/asset.zip", server.url);
+    let dl = downloader(dir.path(), &["http://unused.invalid"]);
+    let mut ev = Events::new();
+    let got = dl
+        .fetch_url(&url, &dest, body.len() as u64, &want, &mut |p| ev.record(p))
+        .await
+        .unwrap();
+    server.print_log("server");
+    ev.print();
+    assert_eq!(got, dest);
+    assert_eq!(std::fs::read(&dest).unwrap(), body);
+    assert!(!partial_path(&dest).exists());
+    assert!(
+        server
+            .log()
+            .iter()
+            .all(|s| s.request.path.starts_with("/releases/download/b1/"))
+    );
+    // A second call finds the verified file and fetches nothing.
+    let before = server.log().len();
+    let mut ev = Events::new();
+    dl.fetch_url(&url, &dest, body.len() as u64, &want, &mut |p| ev.record(p))
+        .await
+        .unwrap();
+    assert!(ev.has(|e| matches!(e, ProgressEvent::AlreadyInstalled)));
+    assert_eq!(server.log().len(), before);
+    // The wrong hash is refused and nothing is left.
+    let other = dir.path().join("bad.zip");
+    let err = dl
+        .fetch_url(
+            &url,
+            &other,
+            body.len() as u64,
+            &sha256_hex(b"x"),
+            &mut |_| {},
+        )
+        .await
+        .unwrap_err();
+    assert!(err.is_hash_mismatch(), "{err}");
+    assert!(!other.exists() && !partial_path(&other).exists());
+}
