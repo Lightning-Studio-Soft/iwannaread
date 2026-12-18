@@ -548,8 +548,9 @@ Check 'and probe, through cmd /c, prints its JSON there' { $txt -match '"backend
 # 12. A first start the way Explorer starts it (ShellExecute, no terminal), with
 # an empty models folder and no llama.cpp server: the models download in a
 # child process under the notice overlay, with no console window anywhere.
-# Then Settings, Local AI, "Run by iwannaread" with the smallest catalogue
-# model: the model and the server download, and Local AI reaches Ready.
+# Then Settings, Local AI, "Run by iwannaread" with the smallest recommended
+# model (Hy-MT3 1.8B, made for the processor): the model and the server download,
+# Local AI reaches Ready and translates a line.
 $fm = "$fresh\models"; $fl = "$fresh\llama"
 New-Item -ItemType Directory -Force $fm, $fl | Out-Null
 $env:IWR_MODELS_DIR = $fm; $env:IWR_LLAMA_DIR = $fl
@@ -595,7 +596,7 @@ if ($fproc) { try { $fproc.ProcessorAffinity = [IntPtr]0xF } catch {} }
 Ctl settings | Out-Null
 Ctl setting engine local-ai | Out-Null
 Ctl setting local-way managed | Out-Null
-Ctl setting local-get qwen3-0.6b | Out-Null
+Ctl setting local-get hy-mt3-1.8b | Out-Null
 $phases = New-Object System.Collections.Generic.List[string]
 $prog = $null; $dlLine = $null; $engineShot = $false; $ready = $false; $la = $null
 $end = (Get-Date).AddSeconds(1500)
@@ -617,12 +618,20 @@ while ((Get-Date) -lt $end) {
 Info "local ai phases: $($phases -join ' > '); server download $(J $prog) bytes; line: $dlLine; last: $($la | ConvertTo-Json -Compress)"
 Info "load after Local AI: $(Load)"
 Check 'Local AI downloads llama.cpp''s server, with its progress in status and Settings' { $prog -and $prog[0] -gt 0 -and $dlLine -match 'Downloading llama.cpp' }
-Check 'Local AI reaches Ready with the smallest catalogue model' { $ready }
+Check 'Local AI reaches Ready with the smallest recommended model' { $ready }
 $srv = @(Get-CimInstance Win32_Process -Filter "Name='llama-server.exe'")
 Info "llama-server: $($srv.Count) process(es), parent $(J ($srv | ForEach-Object { $_.ParentProcessId })), the app $($fp.Id)"
 Check 'llama-server runs as a child of the app with no console' { $srv.Count -ge 1 -and @(ConsoleHosts @($srv | ForEach-Object { $_.ProcessId })).Count -eq 0 -and (ConsoleWindows) -le $c0 }
 if ($ready) {
-  Start-Sleep 1
+  # One line through Local AI: a click advances the game, the app reads it.
+  $t0 = Count $plog2 translation
+  Inject "move $cx $cy; sleep 200; click; sleep 300" | Out-Null
+  $byLocal = { @(Events $plog2 | Where-Object { $_.event -eq 'translation' } | Select-Object -Skip $t0 | Where-Object { $_.translator -ne 'opus-mt' -and -not $_.fallback }) }
+  $got = WaitFor 180 'a Local AI translation' { (& $byLocal).Count -ge 1 }
+  $lt = @(& $byLocal | Select-Object -First 1)
+  if ($lt.Count -gt 0) { Info "Local AI translation: translator $($lt[0].translator), $([int]$lt[0].timing.total_ms) ms: $($lt[0].raw)" }
+  Check 'Local AI translates the game''s next line (not OPUS-MT, no fallback)' { $got }
+  Start-Sleep 1.5
   Shot 11-local-ai-ready @($MR[0], $MR[1], $MR[2], $MR[3])
 }
 # The file chooser again, this time pointed at the downloaded model.
@@ -637,6 +646,9 @@ if ($opened -and $gguf) {
   Start-Sleep 1
   Shot 12-file-chooser-local-ai @($MR[0], $MR[1], $MR[2], $MR[3])
   $null = ChooserOpen $dlg $gguf
+} elseif ($opened) {
+  # Nothing to choose: close the dialog so the quit below is not blocked.
+  [void][Iwr.W]::PostMessageW($dlg, 0x0111, [UIntPtr]::new(2), [IntPtr]::Zero)
 }
 Check 'the Open dialog takes a typed path: the downloaded model becomes the Local AI model' {
   (WaitFor 10 'the chooser closed' { (Chooser) -eq [IntPtr]::Zero }) -and
