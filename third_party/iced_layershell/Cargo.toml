@@ -3,6 +3,8 @@
 # patches/exwlshelleventloop/0001-return-error-without-layer-shell.patch
 # applied. Workspace-inherited fields are expanded to the fork's values.
 # Remove this copy once the patch lands in the fork; see ../layershellev/README.iwannaread.md.
+# iwannaread patch 0006: Wayland and X11 dependencies only on Linux; a Win32
+# backend on Windows.
 [package]
 name = "iced_layershell"
 authors = [
@@ -48,18 +50,37 @@ iced_devtools = { git = "https://github.com/playtron-os/iced.git" }
 iced_layershell_macros = { git = "https://github.com/playtron-os/exwlshelleventloop.git" }
 iced_exdevtools = { git = "https://github.com/playtron-os/exwlshelleventloop.git" }
 layershellev = { git = "https://github.com/playtron-os/exwlshelleventloop.git" }
-wayland-client = { version = "0.31.7" }
-wayland-backend = { version = "0.3.7", features = ["client_system"] }
-wayland-scanner = "0.31.5"
 tracing = "0.1.40"
 thiserror = "2.0.12"
 window_clipboard = "0.5.0"
 log = "0.4.22"
 futures = "0.3.32"
 enumflags2 = "0.7.11"
-mundy = { version = "0.2.0", optional = true }
-# iwannaread patch 0004 (X11 backend, patches/exwlshelleventloop/0004-x11-backend.patch):
-# see ../layershellev/README.iwannaread.md.
-waycrate_xkbkeycode = { git = "https://github.com/playtron-os/exwlshelleventloop.git" }
 raw-window-handle = "0.6"
+
+# iwannaread patches 0004 (X11 backend) and 0006 (Win32 backend; Wayland and X11
+# only on Linux): see ../layershellev/README.iwannaread.md.
+[target.'cfg(target_os = "linux")'.dependencies]
+wayland-client = { version = "0.31.7" }
+wayland-backend = { version = "0.3.7", features = ["client_system"] }
+wayland-scanner = "0.31.5"
+mundy = { version = "0.2.0", optional = true }
+waycrate_xkbkeycode = { git = "https://github.com/playtron-os/exwlshelleventloop.git" }
 x11rb = { version = "0.14", features = ["allow-unsafe-code", "dl-libxcb", "randr", "shape", "resource_manager", "cursor", "render"] }
+
+[target.'cfg(windows)'.dependencies]
+# The Win32 backend draws with iced_wgpu on its own DX12 instance (a
+# DirectComposition swap chain), and builds the program's renderer from it.
+iced_wgpu = { git = "https://github.com/playtron-os/iced.git", default-features = false }
+iced_tiny_skia = { git = "https://github.com/playtron-os/iced.git", default-features = false }
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Dwm",
+  "Win32_Graphics_Gdi",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Threading",
+  "Win32_UI_Accessibility",
+  "Win32_UI_HiDpi",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_WindowsAndMessaging",
+] }

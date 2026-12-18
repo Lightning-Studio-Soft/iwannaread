@@ -618,13 +618,22 @@ impl<P: Program> SingleApplication<P> {
             settings.layer_settings.start_mode,
             StartMode::AllScreens | StartMode::Background
         ));
-        crate::multi_window::run(
+        // iwannaread patch 0006: layer-shell exists only on Linux.
+        #[cfg(target_os = "linux")]
+        return crate::multi_window::run(
             program,
             &self.namespace,
             settings,
             renderer_settings,
             self.automation,
-        )
+        );
+        #[cfg(not(target_os = "linux"))]
+        {
+            let _ = (program, settings, renderer_settings);
+            Err(crate::Error::WindowCreationFailed(
+                "an iced_layershell application needs Wayland layer-shell".into(),
+            ))
+        }
     }
 
     pub fn settings(self, settings: Settings) -> Self {

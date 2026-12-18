@@ -107,6 +107,22 @@
 //! }
 //! ```
 //!
+// iwannaread patch 0006: everything below speaks Wayland, so it builds only on
+// Linux. Other platforms get the platform-neutral types an iced_layershell
+// backend needs (settings, anchors, layers, output layout), from `portable.rs`.
+pub mod id;
+#[cfg(not(target_os = "linux"))]
+mod portable;
+#[cfg(not(target_os = "linux"))]
+pub use portable::*;
+
+/// Puts `#[cfg(target_os = "linux")]` on each item (iwannaread patch 0006).
+macro_rules! linux_only {
+    ($($item:item)*) => { $( #[cfg(target_os = "linux")] $item )* };
+}
+
+linux_only! {
+
 use calloop::channel::Channel;
 pub use events::LayerTransition;
 pub use events::NewInputPanelSettings;
@@ -149,7 +165,6 @@ pub mod workspace_transition;
 
 use events::DispatchMessageInner;
 
-pub mod id;
 
 pub use events::{
     AxisScroll, DispatchMessage, Ime, LayerShellEvent, OutputLayoutItem, ReturnData,
@@ -8872,3 +8887,5 @@ mod tests {
         assert!(!may_finish(2, DndAction::Copy));
     }
 }
+
+} // linux_only! (iwannaread patch 0006)

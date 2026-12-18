@@ -11,12 +11,15 @@ license.workspace = true
 iwr-core.workspace = true
 serde.workspace = true
 thiserror.workspace = true
+iced_layershell.workspace = true
 
 [target.'cfg(target_os = "linux")'.dependencies]
-iced_layershell.workspace = true
 wayland-client.workspace = true
 wayland-protocols.workspace = true
 wayland-protocols-wlr.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_System_LibraryLoader", "Win32_System_SystemInformation"] }
 
 [lints]
 workspace = true
