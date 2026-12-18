@@ -30,9 +30,6 @@ check)
     need crates/local-ai/src/runtime.rs "\"$(get ${k}_sha256)\""
   done
   need crates/local-ai/src/runtime.rs "pub const TAG: &str = \"$tag\";"
-  # Linux with no packaged server: the Ubuntu Vulkan tarball the .deb carries.
-  need crates/local-ai/src/runtime.rs "\"$(get vulkan_x64_sha256)\""
-  need crates/local-ai/src/runtime.rs "\"llama-$tag-bin-ubuntu-vulkan-x64.tar.gz\""
   [ "${commit:0:7}" ] || fail=1
   [ "$tag" = "b$number" ] || { echo "llama-pin: tag $tag is not b$number" >&2; fail=1; }
   for f in packaging/flatpak/llama-cpp.yml; do
