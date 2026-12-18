@@ -41,15 +41,19 @@ On the test PC that gives:
 
 ### Unit tests
 
-- **Linux:** `nix develop -c cargo test -p iwr-capture -p iwr-pipeline` passes. Its 11
-  `windows_maths` tests are the Windows maths, compiled for Linux.
-- **Wine:** `nix develop .#windows -c cargo test --target x86_64-pc-windows-gnu -p iwr-capture`
-  passes (71 tests). Nothing in the unit tests opens a capture: WGC needs a desktop session,
-  and neither Wine nor a session-0 SSH login has one.
-- **Natively on the Windows PC:** `IWR_WIN_HOST=… scripts/windows/sync.sh test -p iwr-capture -p iwr-pipeline`
-  passes (iwr-capture 71, iwr-pipeline 74 + 33 + 1, 1 ignored). That includes
-  `default_backend_on_windows_is_wgc_and_excludes_overlays`. Log:
-  [`native-tests.log`](../verification/phase3/capture/native-tests.log).
+- **Linux:** `nix develop -c cargo test -p iwr-capture -p iwr-pipeline` passes. Its 18
+  `windows_maths` tests (and 1 ignored, the conversion timing) are the Windows maths,
+  compiled for Linux.
+- **Natively on the Windows PC:** `IWR_WIN_HOST=… scripts/windows/sync.sh test -p iwr-capture`
+  passes at 32ae978a: 78 passed, 1 ignored
+  ([`run15-primary-monitor/native-tests.log`](../verification/phase3/capture/run15-primary-monitor/native-tests.log)).
+  That includes `default_backend_on_windows_is_wgc_and_excludes_overlays`. Nothing in the
+  unit tests opens a capture: WGC needs a desktop session, and neither Wine nor a session-0
+  SSH login has one.
+- History: before the HDR work, iwr-capture passed under Wine
+  (`nix develop .#windows -c cargo test --target x86_64-pc-windows-gnu -p iwr-capture`, 71
+  tests) and natively with iwr-pipeline (71, and 74 + 33 + 1 with 1 ignored;
+  [`native-tests.log`](../verification/phase3/capture/native-tests.log)). Wine was not run again since.
 
 ### Desktop run on a real Windows 11 PC
 
@@ -59,7 +63,7 @@ plus an NVIDIA dGPU. Command, from Linux:
 ```sh
 IWR_WIN_HOST=<user@host> nix develop -c tools/capture-probe/windows/run.sh .cache/wincap/run3
 # the fullscreen part on one monitor only (a run per monitor):
-WINCAP_MONITOR=primary IWR_WIN_HOST=<user@host> nix develop -c tools/capture-probe/windows/run.sh .cache/wincap/run12
+WINCAP_MONITOR=primary IWR_WIN_HOST=<user@host> nix develop -c tools/capture-probe/windows/run.sh .cache/wincap/run15
 ```
 
 `run.sh` builds the probe, the S6 test game (`iwr-w32-game`) and the S7 overlay on the PC. It then runs
@@ -74,7 +78,16 @@ any monitor PNG, `iwr-w32-probe covered` must show that only the test's windows 
 monitor. The fullscreen part runs on the first monitor where no window that isn't the
 test's stays on top, or only on the one `WINCAP_MONITOR` names.
 
-The latest runs, 11 and 12, are in "Runs 11 and 12" below; run 3 was the first clean one.
+The runs at the current code, 15 and 16, are in "Runs 15 and 16" below: every claim about
+how capture behaves now rests on them.
+
+#### Run 3 (history)
+
+Run 3 was the first clean run. It ran 88990eb3 with changes not yet committed, a commit that
+is gone since the branch was rebased; the code it ran has changed since (DXGI's FP16 path,
+the clock check, frames in older buffers). What it showed is repeated by runs 15 and 16, so it
+is kept as the first record, not as proof of the current code. The 0.99 scale in its follow
+row is fixed: see "Frames in an older, smaller buffer".
 
 Result of run 3 (the second monitor): **30 checks passed, 0 failed**
 ([`checks.txt`](../verification/phase3/capture/checks.txt), the run's
@@ -111,7 +124,8 @@ All three causes are found and fixed; see "HDR monitors", "The first-frame clock
 "Run 5's slow move" below. Two statements in this section were wrong and are corrected there:
 the first frame was not 3.4 s old, and the "move" time was the first frame's.
 
-A repeat on commit 11608432 (the harness unchanged in what it checks)
+History: this run is on 11608432, a commit gone since the rebase, at the state before the
+HDR work. A repeat on that commit (the harness unchanged in what it checks)
 failed 5 checks
 ([`run5-primary-monitor/checks.txt`](../verification/phase3/capture/run5-primary-monitor/checks.txt)).
 A window that is not the test's stayed over the second monitor, so the fullscreen part ran on
@@ -164,6 +178,14 @@ The fix, in `windows/dxgi.rs`:
 - Refuse rather than return wrong colours: an advanced-colour output where `DuplicateOutput1`
   fails, or where Windows reports no SDR white level, is an error, and `WindowsCapture` uses
   WGC there anyway.
+- Keep the white level current: Windows' "SDR content brightness" slider changes it while
+  the duplication goes on (it is not a mode change, so no `ACCESS_LOST` is expected). The
+  level is read again once a second (`maths::WhiteLevelWatch`) and the table rebuilt only when
+  it changed. Once a second because the slider is moved by hand and a reading is a
+  display-configuration query, too much to do on every frame of a 60 Hz stream; the
+  window-message route needs a window and a message loop the capture doesn't have. The first
+  frames after a change can be off for up to a second. `DxgiStats::sdr_white_changes` counts
+  the changes.
 
 Proof:
 
@@ -171,11 +193,16 @@ Proof:
   FP16 at white levels 1, 2.5, 3 and 6 and convert them back within 1 (the game's colour,
   its strip, white, black, the overlay's grip). Light above SDR white and negative values
   clip.
-- Run 12, the primary monitor: the DXGI check "an HDR output is duplicated in FP16 and
+- A unit test moves the level from 3.0 to 5.0 during a capture: the old table gets the
+  game's colour wrong, and the rebuilt one gives it back within 1; an unchanged or missing
+  reading keeps the old table. The slider itself was not moved on the PC: it is a setting
+  of a desktop people use, so the run on the PC shows the level read once and no change
+  ("changes seen: SDR white 0" in run 15's `checks.txt`).
+- Run 15, the primary monitor: the DXGI check "an HDR output is duplicated in FP16 and
   converted at its SDR white level" passes. The game's colour at the monitor's centre is
   40,120,200 exactly through DXGI, as through WGC. The overlay's grip reads 234,138,20 in both
-  ([`03-overlay-none-dxgi.png`](../verification/phase3/capture/run12-primary-monitor/03-overlay-none-dxgi.png) against
-  [`03-overlay-none-wgc.png`](../verification/phase3/capture/run12-primary-monitor/03-overlay-none-wgc.png); compare run
+  ([`03-overlay-none-dxgi.png`]({V}run15-primary-monitor/03-overlay-none-dxgi.png) against
+  [`03-overlay-none-wgc.png`]({V}run15-primary-monitor/03-overlay-none-wgc.png); compare run
   5's too-bright one at [`run5-primary-monitor/03-overlay-none-dxgi.png`](../verification/phase3/capture/run5-primary-monitor/03-overlay-none-dxgi.png)).
 - The half-transparent panel differs a little: DXGI reads 21,50,86 and WGC 24,54,92. An HDR
   desktop blends in linear light, and DXGI reads that blend. The check accepts either of the
@@ -185,8 +212,8 @@ Proof:
 Cost: the conversion of a 3840x2160 frame takes 7.9 ms in a release build and 316 ms in a
 debug build. That was measured on the Linux workstation with `taskset -c 0-3`, load average
 94-103 (`cargo test --release -p iwr-capture --lib scrgb_4k -- --ignored --nocapture`).
-The probe on the PC is a debug build, so its DXGI first frame on the 4K monitor took 404 ms,
-of which 396 ms was reading the frame back and converting it.
+The probe on the PC is a debug build, so its DXGI first frame on the 4K monitor took 481 ms in
+run 15, of which 471 ms was reading the frame back and converting it.
 
 ## The first-frame clock check
 
@@ -211,12 +238,12 @@ start of the capture and the frame's arrival:
 
 How long delivery takes is now reported, not bounded. WGC records the first `FrameArrived`
 (`first_arrival_ms`), the first frame's present time (`first_present_ms`) and the slowest
-read-back (`readback_ms_max`). In run 11 the first window frame was presented 14 ms after
-the start, but only reached the frame pool at 1421 ms, and its read-back took 4 ms. The
-session polls the pool every 50 ms for windows, as well as waiting on the event, so the frame
-was not in the pool before then: the delay is Windows', between composing the frame and
-handing it over, and not this code's. Runs 6, 7, 9 and 12 delivered the first frame within 7 to
-32 ms.
+read-back (`readback_ms_max`). Runs 15 and 16 delivered the first window frame 11 ms after
+the start, 2 ms after Windows presented it. In run 11 (history, at 8340d045) the first
+window frame was presented 14 ms after the start but only reached the frame pool at 1421 ms,
+and its read-back took 4 ms. The session polls the pool every 50 ms for windows, as well as
+waiting on the event, so the frame was not in the pool before then: the delay is Windows',
+between composing the frame and handing it over, and not this code's.
 
 ## Run 5's slow move
 
@@ -231,10 +258,11 @@ move. In run 5's `cap-follow.json`:
 With no frame before the step, the first frame counted as the first one with new geometry.
 The follow probe now waits up to 5 s for a first frame before the steps. It also logs how long
 `SetWindowPos` itself took (`call_ms`), because that call waits for the game to handle its
-messages. In runs 11 and 12 the moved geometry came 64 and 47 ms after the move (the call
-took 0.8 and 1.8 ms). The 50 ms poll stays: every step was seen in 6 to 97 ms.
+messages. In runs 15 and 16 the moved geometry came 62 ms after the move (the call took 1.0
+and 0.9 ms). The 50 ms poll stays: every other step was seen in 11 to 62 ms, except run 15's
+restore at 564 ms (the restore check has no time bound; that run's restore had one frame).
 
-## Runs 6 to 12
+## Runs 6 to 16
 
 | Run | Commit | Fullscreen part on | Result |
 |---|---|---|---|
@@ -244,40 +272,98 @@ took 0.8 and 1.8 ms). The 50 ms poll stays: every step was seen in 6 to 97 ms.
 | 9 | 08a7977f | primary, only | 31 of 31 |
 | 10 | 6dc0c244 | second, only | 26 of 31: the follow probe ended with an error (below) |
 | 11 | 8340d045 | second, only | **31 of 31** |
-| 12 | 8340d045 | primary, only | **31 of 31** |
+| 12 | 8340d045 | primary, only | 31 of 31 |
+| 13 | 6257b878 | second, only | 31 of 31 |
+| 14 | 6257b878 | primary, only | refused (a window that is not the test's), and the follow to the other monitor failed (below) |
+| 15 | 32ae978a | primary, only | **31 of 31** |
+| 16 | 32ae978a | second, only | **31 of 31** |
+
+Runs 6 to 14 are history: what each found is below or above, and runs 15 and 16 repeat every
+check at the current code.
 
 Run 10 found a bug. After a minimise and restore, WGC handed out a frame in the minimised
 window's 256x45 buffer after the pool had been remade for the restored size. The crop was
 computed for the size the pool was last made for, so the read failed and the capture ended
-("crop ... outside the 256x45 texture"). The crop is now bounded by the frame's own texture
-(8340d045). Runs 6 and 9 also listed the overlay as still running 3 s after the run; it was
-gone when looked at again. `run.sh` now looks for up to 30 s, and runs 11 and 12 left
+("crop ... outside the 256x45 texture"). The fix is in "Frames in an older, smaller buffer".
+Runs 6 and 9 also listed the overlay as still running 3 s after the run; it was
+gone when looked at again. `run.sh` now looks for up to 30 s, and runs 11 to 16 left
 nothing running.
 
-## Runs 11 and 12: both monitors (31 of 31 each)
+## Frames in an older, smaller buffer
 
-Commit 8340d045, the native unit tests first
-([`run11-secondary-monitor/native-tests.log`](../verification/phase3/capture/run11-secondary-monitor/native-tests.log):
-74 passed, 1 ignored, the conversion timing). Each run has its own `checks.txt`,
+After `Recreate`, the WGC pool can still hand out a frame in a buffer of an older size, with
+`ContentSize` already the new size: run 10's restored window in the minimised one's 256x45,
+and, on a move to a monitor of another DPI, the resized window's 784x461 picture in a 779x459
+buffer. Three attempts:
+
+- 8340d045 bounded the crop by the texture, but sent the frame with geometry for the whole
+  client area: about 248x14 pixels mapped over the whole window.
+- 6257b878 dropped the frame and waited for one of the new size. Run 14 showed why that is not
+  enough: the test game does not repaint after its DPI resize, so no frame of the new size
+  came, and the idle repeat stretched the frame before it, from the other monitor, over the
+  new place (scale 0.99 on a 1.0 monitor; the check failed).
+- 32ae978a, now: a window frame gives the part its buffer holds, with that part's geometry
+  (`maths::held_part`, `maths::part_geometry`); a part that is empty (run 10's: the client
+  starts below the 45th row) gives no frame. An idle repeat at the same scale covers only
+  its own pixels (`maths::idle_geometry`). A monitor frame that doesn't fit is dropped, as a
+  monitor's size changes only with its mode, and then the whole desktop is drawn again.
+  `WgcStats::stale_buffer` counts these frames (2 in runs 15 and 16), and the pool is remade at
+  the new size as before.
+
+In runs 15 and 16 the window on the second monitor gets 779x459 at scale 1.0 with
+logical rectangle 3968,151 779x459: the part of the client those pixels show. Unit tests:
+`a_cut_window_frame_gets_the_geometry_of_the_part_it_holds`,
+`an_idle_frame_keeps_its_scale_on_the_same_monitor_and_stretches_across_dpi`,
+`a_frame_in_a_smaller_older_buffer_is_not_used`.
+
+## Threads and apartments
+
+The pipeline may start a capture on one thread and poll it from another. WGC's `start` and
+`next_frame` each put their thread in the multithreaded apartment once (`join_mta`, a
+thread-local flag around `RoInitialize(RO_INIT_MULTITHREADED)`). Before, only the thread
+that called `start` did, so a polling thread was in the implicit MTA only while some other
+thread kept it alive. Everything the session keeps is agile: the capture item, the session,
+the frame pool (`CreateFreeThreaded`) and its frames (the windows crate marks only agile
+WinRT classes `Send`), and the WinRT Direct3D device over a D3D11 device made without
+`SINGLETHREADED`. DXGI uses plain COM D3D11 and DXGI objects with no apartment rules. The
+probe and the PC runs use one thread, so the cross-thread case is reasoned, not run.
+
+## DXGI after a DPI or layout change
+
+DXGI reads its monitor's place and scale again once a second during a capture
+(`DxgiStats::monitor_changes`), so a scale or arrangement change that doesn't end the
+duplication still gives the right geometry. A change of mode or resolution ends it with
+`ACCESS_LOST`: the duplication is made again (with the colour space and white level read
+again), and the monitor's place and scale are read on the next pass. Not run on the PC: it means changing
+the display settings of a desktop people use.
+
+## Runs 15 and 16: both monitors (31 of 31 each)
+
+Commit 32ae978a, the native unit tests first
+([`run15-primary-monitor/native-tests.log`](../verification/phase3/capture/run15-primary-monitor/native-tests.log):
+78 passed, 1 ignored, the conversion timing). Each run has its own `checks.txt`,
 `summary.txt`, `driver.log`, `cap-*.json` and `follow.jsonl` in
-[`run11-secondary-monitor/`](../verification/phase3/capture/run11-secondary-monitor/) and
-[`run12-primary-monitor/`](../verification/phase3/capture/run12-primary-monitor/). The windowed part (window capture,
-picker, follow across both monitors) runs on the primary monitor in both.
+[`run15-primary-monitor/`](../verification/phase3/capture/run15-primary-monitor/) and
+[`run16-secondary-monitor/`](../verification/phase3/capture/run16-secondary-monitor/). The windowed part (window capture,
+picker, follow across both monitors) runs on the primary monitor in both. Runs 11 and 12
+([`run11-secondary-monitor/`](../verification/phase3/capture/run11-secondary-monitor/),
+[`run12-primary-monitor/`](../verification/phase3/capture/run12-primary-monitor/)) are the same checks at 8340d045,
+history now.
 
 | Evidence | What it proves |
 |---|---|
-| `01-window-capture.png` ([11](../verification/phase3/capture/run11-secondary-monitor/01-window-capture.png), [12](../verification/phase3/capture/run12-primary-monitor/01-window-capture.png)) | WGC window capture: 936x536, the client area at scale 1.75, no title bar; centre 40,120,200, strip 10,20,40 at 5,5. The first frame's time lies between the start and its arrival on the QPC clock. |
-| `02-monitor-wgc.png`, `02-monitor-dxgi.png` ([11](../verification/phase3/capture/run11-secondary-monitor/02-monitor-dxgi.png), [12](../verification/phase3/capture/run12-primary-monitor/02-monitor-dxgi.png)) | A 400x240 crop of the monitor capture, the game's colour through both APIs: 2560x1440 at scale 1.0 on the second monitor (BGRA8), 3840x2160 at 1.75 on the HDR primary (FP16, converted). |
-| `03-overlay-none-*.png` ([11](../verification/phase3/capture/run11-secondary-monitor/03-overlay-none-dxgi.png), [12](../verification/phase3/capture/run12-primary-monitor/03-overlay-none-dxgi.png)) | Control: with capture affinity off, both APIs see the overlay's panel, text and grip. |
-| `03-overlay-exclude-*.png` ([11](../verification/phase3/capture/run11-secondary-monitor/03-overlay-exclude-dxgi.png), [12](../verification/phase3/capture/run12-primary-monitor/03-overlay-exclude-dxgi.png)) | With `WDA_EXCLUDEFROMCAPTURE`, only the game: 40,120,200 exactly at the panel, grip, block and a transparent point, through WGC and DXGI on both monitors. |
-| `04-window-under-overlay.png` ([11](../verification/phase3/capture/run11-secondary-monitor/04-window-under-overlay.png), [12](../verification/phase3/capture/run12-primary-monitor/04-window-under-overlay.png)) | A window capture of the fullscreen game under the overlay shows only the game. |
+| `01-window-capture.png` ([16](../verification/phase3/capture/run16-secondary-monitor/01-window-capture.png), [15](../verification/phase3/capture/run15-primary-monitor/01-window-capture.png)) | WGC window capture: 936x536, the client area at scale 1.75, no title bar; centre 40,120,200, strip 10,20,40 at 5,5. The first frame's time lies between the start and its arrival on the QPC clock. |
+| `02-monitor-wgc.png`, `02-monitor-dxgi.png` ([16](../verification/phase3/capture/run16-secondary-monitor/02-monitor-dxgi.png), [15](../verification/phase3/capture/run15-primary-monitor/02-monitor-dxgi.png)) | A 400x240 crop of the monitor capture, the game's colour through both APIs: 2560x1440 at scale 1.0 on the second monitor (BGRA8), 3840x2160 at 1.75 on the HDR primary (FP16, converted). |
+| `03-overlay-none-*.png` ([16](../verification/phase3/capture/run16-secondary-monitor/03-overlay-none-dxgi.png), [15](../verification/phase3/capture/run15-primary-monitor/03-overlay-none-dxgi.png)) | Control: with capture affinity off, both APIs see the overlay's panel, text and grip. |
+| `03-overlay-exclude-*.png` ([16](../verification/phase3/capture/run16-secondary-monitor/03-overlay-exclude-dxgi.png), [15](../verification/phase3/capture/run15-primary-monitor/03-overlay-exclude-dxgi.png)) | With `WDA_EXCLUDEFROMCAPTURE`, only the game: 40,120,200 exactly at the panel, grip, block and a transparent point, through WGC and DXGI on both monitors. |
+| `04-window-under-overlay.png` ([16](../verification/phase3/capture/run16-secondary-monitor/04-window-under-overlay.png), [15](../verification/phase3/capture/run15-primary-monitor/04-window-under-overlay.png)) | A window capture of the fullscreen game under the overlay shows only the game. |
 
 Every PNG was looked at: each shows only the test game, the S7 overlay, or a crop of them.
 
 ## Not checked
 
 - Rotated monitors (DXGI's `Transform` comes from unit tests only). HDR games: an HDR monitor
-  was tested with SDR content only (runs 7, 9, 12); an HDR game's highlights above SDR white
+  was tested with SDR content only (runs 7, 9, 12, 15); an HDR game's highlights above SDR white
   clip in DXGI's conversion, and what WGC's BGRA8 frames do with them was not looked at.
 - Exclusive-fullscreen D3D9 or DX11 games. The test game is a GDI window, borderless when
   fullscreen.
@@ -288,7 +374,15 @@ Every PNG was looked at: each shows only the test game, the S7 overlay, or a cro
   single window.
 - The full app (`iwannaread run` on Windows) was not run. The overlay backend is another
   lane's work; this report covers `iwr-capture` and the pipeline's capture path.
-- Why WGC delivered no frame at the new size within 1.5 s after the move to the other monitor: whether the test game repainted after its DPI resize was not logged.
+- Why WGC delivered no frame in a buffer of the new size within 1.5 s after the move to the
+  other monitor: whether the test game repainted after its DPI resize was not logged. The
+  frame it did deliver is now described as the part it holds ("Frames in an older, smaller
+  buffer").
+- A change of the SDR white level during a capture on the PC (unit test only: "HDR monitors").
+- DXGI geometry after a DPI or layout change during a capture (reasoned, not run: "DXGI after
+  a DPI or layout change").
+- A WGC capture polled from a thread other than the one that started it ("Threads and
+  apartments").
 
 ## Could GitHub's hosted windows-2025 runners run WGC?
 
