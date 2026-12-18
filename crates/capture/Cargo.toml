@@ -70,6 +70,23 @@ windows-sys = { version = "0.61", features = [
   "Win32_UI_WindowsAndMessaging",
 ] }
 
+
+# macOS: ScreenCaptureKit for a game window or a display, CoreGraphics for
+# window and display geometry and the Screen Recording check, CoreMedia and
+# CoreVideo for the frames' pixels (objc2 bindings, Zlib OR Apache-2.0 OR MIT),
+# and libc for mach_absolute_time, the clock ScreenCaptureKit stamps frames with.
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+block2 = "0.6"
+dispatch2 = "0.3"
+objc2-foundation = "0.3"
+objc2-core-foundation = "0.3"
+objc2-core-graphics = "0.3"
+objc2-core-media = "0.3"
+objc2-core-video = "0.3"
+objc2-screen-capture-kit = "0.3"
+libc = "0.2"
+
 [lints]
 workspace = true
 

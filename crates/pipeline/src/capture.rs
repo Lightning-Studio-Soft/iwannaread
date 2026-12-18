@@ -159,7 +159,14 @@ pub fn window_at(x: f32, y: f32, skip_app_id: &str) -> Result<Option<(WindowInfo
     Ok(c.window_at(x, y).filter(|(w, _)| w.app_id != skip_app_id))
 }
 
-#[cfg(not(any(target_os = "linux", windows)))]
+/// macOS: the frontmost normal window under the point in the window list,
+/// never this process's own, and its rectangle in points.
+#[cfg(target_os = "macos")]
+pub fn window_at(x: f32, y: f32, skip_app_id: &str) -> Result<Option<(WindowInfo, Rect)>, String> {
+    Ok(iwr_capture::window_at_macos(x, y).filter(|(w, _)| w.app_id != skip_app_id))
+}
+
+#[cfg(not(any(target_os = "linux", windows, target_os = "macos")))]
 pub fn window_at(
     _x: f32,
     _y: f32,
@@ -301,7 +308,8 @@ fn open_x11(
 /// Elsewhere the platform's own backend (`iwr_capture::default_backend`):
 /// on Windows, Windows.Graphics.Capture of the game window (`auto`), or of
 /// the monitor it is on (`output`), with DXGI desktop duplication for a
-/// monitor where WGC is missing. The Linux backends' names are refused.
+/// monitor where WGC is missing. On macOS, ScreenCaptureKit of the game
+/// window or of the display it is on. The Linux backends' names are refused.
 /// Capture cards are read on Linux only so far (`open_card`).
 #[cfg(not(target_os = "linux"))]
 fn open(

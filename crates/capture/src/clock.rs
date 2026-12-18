@@ -1,7 +1,8 @@
 //! Frame timestamps on one clock: the platform's system-wide monotonic clock
 //! ([`monotonic_now`]): `CLOCK_MONOTONIC` on Linux, `QueryPerformanceCounter`
-//! on Windows (the clock Windows.Graphics.Capture stamps frames with), and a
-//! process-local `Instant` elsewhere.
+//! on Windows (the clock Windows.Graphics.Capture stamps frames with),
+//! `CLOCK_UPTIME_RAW` on macOS (`mach_absolute_time`, ScreenCaptureKit's),
+//! and a process-local `Instant` elsewhere.
 //!
 //! Compositors report presentation times on the monotonic clock, as the
 //! protocols say, except when they don't: cosmic-comp 1.9.0 sends
@@ -66,8 +67,27 @@ fn qpc_to_nanos(count: i64, freq: i64) -> u64 {
     u64::try_from(ns).unwrap_or(u64::MAX)
 }
 
+/// macOS: `CLOCK_UPTIME_RAW`, which is `mach_absolute_time` in nanoseconds:
+/// the host time clock ScreenCaptureKit stamps frames with (system-wide, and
+/// like Linux's monotonic clock it stops while the Mac sleeps).
+#[cfg(target_os = "macos")]
+pub fn monotonic_now() -> Duration {
+    let mut ts = libc::timespec {
+        tv_sec: 0,
+        tv_nsec: 0,
+    };
+    // SAFETY: a valid out-pointer and a clock id macOS 10.12 and later know.
+    if unsafe { libc::clock_gettime(libc::CLOCK_UPTIME_RAW, &mut ts) } != 0 {
+        return Duration::ZERO;
+    }
+    Duration::new(
+        ts.tv_sec.max(0) as u64,
+        ts.tv_nsec.clamp(0, 999_999_999) as u32,
+    )
+}
+
 /// Other platforms: time since the first call (monotonic, process-local).
-#[cfg(not(any(target_os = "linux", windows)))]
+#[cfg(not(any(target_os = "linux", windows, target_os = "macos")))]
 pub fn monotonic_now() -> Duration {
     use std::sync::OnceLock;
     use std::time::Instant;
