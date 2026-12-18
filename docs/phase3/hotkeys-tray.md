@@ -19,7 +19,8 @@ not done here: [What `crates/app` must call](#what-cratesapp-must-call).
   key is up, like the portal's `Deactivated` and X11's key release.
 - **A combination another program holds** (`ERROR_HOTKEY_ALREADY_REGISTERED`, or `ERROR_ACCESS_DENIED` for keys Windows
   keeps): handled as the X11 provider does. The call succeeds with the other keys bound, that key comes back with an
-  empty trigger (the app shows it as keyless), and `WindowsHotkeys::held()` gives one plain sentence each, for example
+  empty trigger (the app shows it as keyless), and `HotkeyProvider::unavailable()` (also `WindowsHotkeys::held()`) gives an
+  `(action id, sentence)` pair each, for example
   `Ctrl+Shift+F13 (for other) is held by another program`. A trigger asked for twice in one call is
   `HotkeyError::Conflict`; an invalid trigger is `InvalidTrigger`.
 - **No desktop** (a service or an SSH shell: `ERROR_REQUIRES_INTERACTIVE_WINDOWSTATION`, 1459):
@@ -68,10 +69,11 @@ lifted for these two calls.
 2. **Hotkeys:** `detect_provider(&PortalOptions::new(APP_ID))` now returns the Windows provider on Windows (the options
    are ignored). Then the same `register(&keys)` and `wait(500 ms)` loop as for the other providers.
    `with_x11_fallback` is a no-op there. Differences the app should handle:
-   - `run_hotkeys` takes `detected.provider.id() == "cli-verbs"` to mean "show the verb". On Windows a key that came back
-     with an empty `how` is one another program holds; the log line "the desktop bound this shortcut to no key" is
-     then wrong. `iwr_bus::winhotkey::WindowsHotkeys::held()` has the sentence, but the provider is boxed: either keep a
-     typed handle on Windows (as the X11 fallback does) or show `iwannaread ctl <verb>` for every keyless id there.
+   - **Keyless ids.** `run_hotkeys` already collects the ids whose `how` is empty into `HotkeysKeyless`. Right after
+     `register`, call `detected.provider.unavailable()` (a new default method on `HotkeyProvider`, empty unless a
+     provider has something to say; implemented by the Windows and X11 providers) to get `(id, sentence)` for each key
+     another program holds, and log or show the sentence instead of the generic "the desktop bound this shortcut to no
+     key" (wrong on Windows and X11). On Windows also offer `iwannaread ctl <verb>` for those ids.
    - `register` can return `HotkeyError::Unavailable` (no desktop); the app logs "hotkeys unavailable" and returns,
      which leaves the CLI verbs as the only route. A Windows launcher can bind `iwannaread ctl toggle` the same way.
    - The `hold-peek` and `hold-peek:released` ids work as on Linux.
@@ -120,7 +122,7 @@ What it proves:
   (`INFO keys the game did get ...: 17,16`), no F13, and no F16 for the Alt chord. After the probe exits, F13 reaches
   the game again.
 - **An unbound key is left alone.** F14 reaches the game and fires nothing.
-- **Held key.** Ctrl+Shift+F15 held for 500 ms gives `hold-peek`, then `hold-peek:released` 517 ms later.
+- **Held key.** Ctrl+Shift+F15 held for 500 ms gives `hold-peek`, then `hold-peek:released` 522 ms later.
 - **A taken combination.** A second provider asking for Ctrl+Shift+F13 gets it back keyless and
   `held()` says `Ctrl+Shift+F13 (for other) is held by another program`.
 - **Unregister on drop.** After the provider is dropped, a new one binds all three combinations with nothing held.
@@ -147,3 +149,17 @@ such toolbar; they are logged as `null`, not used as evidence.
   The Alt chord (F16) was proven to fire and not to come through as a plain `WM_KEYDOWN`; the unit test covers `MOD_ALT`.
 - Other keyboard layouts: letters and digits use the ASCII virtual keys, as `RegisterHotKey` users do.
 - macOS: untouched (`StubHotkeys`, no tray).
+
+## Nothing outlives a failure (review fixes)
+
+- `TrayIcon::spawn` that times out sets a cancelled flag the tray thread checks before it makes its window, before it
+  adds the icon and after, and closes the window itself if it is already up, so a late thread never leaves an icon or
+  calls `on_action`. Both icons are destroyed when only one could be made (`make_pair`).
+- `WindowsHotkeys::new` that times out flags the thread, which returns when its queue exists (or gets a quit message if
+  it answered a moment earlier). `register` that times out cancels the request through a three-state flag that the
+  thread and the caller settle once (`PENDING`, `DONE`, `CANCELLED`): a request answered late is undone, one never taken
+  is withdrawn, and a clear message drops what an earlier call bound, so after an error nothing is bound.
+- Both `Drop`s wait at most two seconds for the thread (`join_bounded`) and leave a stuck one to finish by itself.
+- Tests without a desktop: the Win32 calls sit behind a small `Registrar` trait with a fake that can be slow or hold a
+  key, so the timeout, late-answer, taken-key and drop tests run over SSH and under Wine. The desktop run above was
+  repeated after the change: 17 of 17, with the same events.

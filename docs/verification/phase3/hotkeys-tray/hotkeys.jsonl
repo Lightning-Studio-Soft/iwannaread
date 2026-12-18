@@ -1,18 +1,18 @@
-{"event":"start","t_ns":283635988950900,"tray_buttons_before":{"notification_area":null,"overflow":null}}
-{"bound":"Ok([(\"toggle-arrange\", \"Ctrl+Shift+F13\"), (\"hold-peek\", \"Ctrl+Shift+F15\"), (\"snapshot\", \"Ctrl+Alt+Shift+F16\")])","event":"registered","held":[],"provider":"windows-registerhotkey","t_ns":283635989638800}
-{"event":"taken","held":["Ctrl+Shift+F13 (for other) is held by another program"],"result":"Ok([(\"other\", \"\")])","t_ns":283635989977600}
-{"event":"tray_added","icon_rect":[3467,2076,3523,2160],"t_ns":283636507158700,"tray_buttons":{"notification_area":null,"overflow":null}}
-{"event":"tray_action","got":"Some(Activate)","ok":true,"sent":"select","t_ns":283636637592700}
-{"event":"tray_action","got":"Some(Arrange)","ok":true,"sent":"Arrange","t_ns":283636637821400}
-{"event":"tray_action","got":"Some(Settings)","ok":true,"sent":"Settings","t_ns":283636638009000}
-{"event":"tray_action","got":"Some(Pause { paused: true })","ok":true,"sent":"Pause","t_ns":283636638787600}
-{"event":"tray_action","got":"Some(Pause { paused: false })","ok":true,"sent":"Pause","t_ns":283636640225100}
-{"event":"tray_action","got":"Some(Quit)","ok":true,"sent":"Quit","t_ns":283636640293000}
-{"event":"ready","t_ns":283636840484900}
-{"event":"activated","id":"toggle-arrange","t_ns":283636978490500}
-{"event":"activated","id":"hold-peek","t_ns":283638215612100}
-{"event":"activated","id":"hold-peek:released","t_ns":283638733069300}
-{"event":"activated","id":"snapshot","t_ns":283639385431500}
-{"event":"tray_removed","shell_after":{"hr":-2147467259,"rect":[0,0,0,0]},"shell_before":{"hr":0,"rect":[3467,2076,3523,2160]},"t_ns":283640557334100,"tray_buttons":{"notification_area":null,"overflow":null}}
-{"bound":"Ok([(\"toggle-arrange\", \"Ctrl+Shift+F13\"), (\"hold-peek\", \"Ctrl+Shift+F15\"), (\"snapshot\", \"Ctrl+Alt+Shift+F16\")])","event":"after_drop","held":[],"t_ns":283640558198400}
-{"event":"done","t_ns":283640558228700}
+{"event":"start","t_ns":285213648461400,"tray_buttons_before":{"notification_area":null,"overflow":null}}
+{"bound":"Ok([(\"toggle-arrange\", \"Ctrl+Shift+F13\"), (\"hold-peek\", \"Ctrl+Shift+F15\"), (\"snapshot\", \"Ctrl+Alt+Shift+F16\")])","event":"registered","held":[],"provider":"windows-registerhotkey","t_ns":285213648974900}
+{"event":"taken","held":["Ctrl+Shift+F13 (for other) is held by another program"],"result":"Ok([(\"other\", \"\")])","t_ns":285213649240900}
+{"event":"tray_added","icon_rect":[3467,2076,3523,2160],"t_ns":285214171096600,"tray_buttons":{"notification_area":null,"overflow":null}}
+{"event":"tray_action","got":"Some(Activate)","ok":true,"sent":"select","t_ns":285214171404600}
+{"event":"tray_action","got":"Some(Arrange)","ok":true,"sent":"Arrange","t_ns":285214171462300}
+{"event":"tray_action","got":"Some(Settings)","ok":true,"sent":"Settings","t_ns":285214171503100}
+{"event":"tray_action","got":"Some(Pause { paused: true })","ok":true,"sent":"Pause","t_ns":285214171938300}
+{"event":"tray_action","got":"Some(Pause { paused: false })","ok":true,"sent":"Pause","t_ns":285214172375100}
+{"event":"tray_action","got":"Some(Quit)","ok":true,"sent":"Quit","t_ns":285214172435700}
+{"event":"ready","t_ns":285214372760700}
+{"event":"activated","id":"toggle-arrange","t_ns":285214607706700}
+{"event":"activated","id":"hold-peek","t_ns":285215812726800}
+{"event":"activated","id":"hold-peek:released","t_ns":285216334605900}
+{"event":"activated","id":"snapshot","t_ns":285216985503600}
+{"event":"tray_removed","shell_after":{"hr":-2147467259,"rect":[0,0,0,0]},"shell_before":{"hr":0,"rect":[3467,2076,3523,2160]},"t_ns":285218164179800,"tray_buttons":{"notification_area":null,"overflow":null}}
+{"bound":"Ok([(\"toggle-arrange\", \"Ctrl+Shift+F13\"), (\"hold-peek\", \"Ctrl+Shift+F15\"), (\"snapshot\", \"Ctrl+Alt+Shift+F16\")])","event":"after_drop","held":[],"t_ns":285218164999100}
+{"event":"done","t_ns":285218165023100}

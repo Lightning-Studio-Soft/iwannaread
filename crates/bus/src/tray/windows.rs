@@ -24,7 +24,7 @@
 //! short (send to a channel).
 
 use std::cell::Cell;
-use std::sync::atomic::{AtomicIsize, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicIsize, Ordering};
 use std::sync::{Arc, mpsc as std_mpsc};
 use std::thread::JoinHandle;
 use std::time::Duration;
@@ -49,6 +49,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
 };
 
 use super::{TrayAction, TrayError, TrayOptions, icon_argb};
+use crate::winhotkey::join_bounded;
 
 /// The icon's id within its window (`NOTIFYICONDATAW::uID`).
 const ICON_ID: u32 = 1;
@@ -96,6 +97,28 @@ fn wide(s: &str) -> Vec<u16> {
 pub struct TrayIcon {
     hwnd: Arc<AtomicIsize>,
     thread: Option<JoinHandle<()>>,
+    /// Disconnects when the thread has finished (it holds the sender).
+    done: std_mpsc::Receiver<()>,
+    join_timeout: Duration,
+}
+
+/// The waits and one test hook, as fields so that tests can shorten them.
+#[derive(Clone, Copy)]
+struct Timing {
+    /// How long `spawn` waits for the icon to be added.
+    start: Duration,
+    /// How long `drop` waits for the thread to finish before leaving it.
+    join: Duration,
+    /// Test hook: the thread sleeps this long before it makes anything.
+    startup_delay: Duration,
+}
+
+impl Timing {
+    const NORMAL: Timing = Timing {
+        start: START_TIMEOUT,
+        join: Duration::from_secs(2),
+        startup_delay: Duration::ZERO,
+    };
 }
 
 impl std::fmt::Debug for TrayIcon {
@@ -140,26 +163,51 @@ impl TrayIcon {
         options: TrayOptions,
         on_action: impl Fn(TrayAction) + Send + Sync + 'static,
     ) -> Result<Self, TrayError> {
+        Self::spawn_with(options, on_action, Timing::NORMAL)
+    }
+
+    fn spawn_with(
+        options: TrayOptions,
+        on_action: impl Fn(TrayAction) + Send + Sync + 'static,
+        timing: Timing,
+    ) -> Result<Self, TrayError> {
         let published = Arc::new(AtomicIsize::new(0));
+        // Set when `spawn` gives up: the thread stops as soon as it notices.
+        let cancelled = Arc::new(AtomicBool::new(false));
         let (ready_tx, ready_rx) = std_mpsc::channel::<Result<(), String>>();
+        let (done_tx, done_rx) = std_mpsc::channel::<()>();
         let thread = std::thread::Builder::new()
             .name("iwr-tray".into())
             .spawn({
                 let published = published.clone();
+                let cancelled = cancelled.clone();
                 let on_action: Callback = Arc::new(on_action);
-                move || run(options, on_action, published, ready_tx)
+                move || {
+                    let _done = done_tx;
+                    std::thread::sleep(timing.startup_delay);
+                    run(options, on_action, published, &cancelled, ready_tx);
+                }
             })
             .map_err(|e| TrayError::Start(e.to_string()))?;
-        match ready_rx.recv_timeout(START_TIMEOUT) {
+        match ready_rx.recv_timeout(timing.start) {
             Ok(Ok(())) => Ok(Self {
                 hwnd: published,
                 thread: Some(thread),
+                done: done_rx,
+                join_timeout: timing.join,
             }),
             Ok(Err(e)) => {
-                let _ = thread.join();
+                join_bounded(thread, &done_rx, timing.join);
                 Err(TrayError::Start(e))
             }
-            Err(_) => Err(TrayError::Timeout(START_TIMEOUT)),
+            Err(_) => {
+                // Not wanted any more. The thread checks the flag before it adds
+                // the icon and once more after; if its window is already up,
+                // close it from here.
+                cancelled.store(true, Ordering::SeqCst);
+                post(&published, WM_CLOSE, 0, 0);
+                Err(TrayError::Timeout(timing.start))
+            }
         }
     }
 
@@ -226,8 +274,9 @@ impl TrayIcon {
 impl Drop for TrayIcon {
     fn drop(&mut self) {
         post(&self.hwnd, WM_CLOSE, 0, 0);
+        // Bounded: a thread stuck in a callback is left to finish by itself.
         if let Some(t) = self.thread.take() {
-            let _ = t.join();
+            join_bounded(t, &self.done, self.join_timeout);
         }
     }
 }
@@ -410,18 +459,43 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: 
     }
 }
 
+/// Make the live and the paused icon. If only one can be made, it is
+/// destroyed again, so that nothing leaks on the way to `None`.
+fn make_pair(
+    make: &mut dyn FnMut(bool) -> Option<HICON>,
+    destroy: &mut dyn FnMut(HICON),
+) -> Option<(HICON, HICON)> {
+    let live = make(false);
+    let paused = make(true);
+    match (live, paused) {
+        (Some(live), Some(paused)) => Some((live, paused)),
+        (one, other) => {
+            for icon in [one, other].into_iter().flatten() {
+                destroy(icon);
+            }
+            None
+        }
+    }
+}
+
 fn run(
     options: TrayOptions,
     on_action: Callback,
     published: Arc<AtomicIsize>,
+    cancelled: &AtomicBool,
     ready: std_mpsc::Sender<Result<(), String>>,
 ) {
     // SAFETY: Win32 calls on this thread; the leaked `State` is reclaimed
     // below once the window (the only user of the pointer) is gone.
     unsafe {
+        // `spawn` gave up before we started: make nothing.
+        if cancelled.load(Ordering::SeqCst) {
+            return;
+        }
         let size = GetSystemMetrics(SM_CXSMICON).max(16);
-        let (Some(icon_live), Some(icon_paused)) = (make_icon(size, false), make_icon(size, true))
-        else {
+        let Some((icon_live, icon_paused)) = make_pair(&mut |p| make_icon(size, p), &mut |i| {
+            DestroyIcon(i);
+        }) else {
             let _ = ready.send(Err("cannot make the icon".into()));
             return;
         };
@@ -445,7 +519,7 @@ fn run(
             || windows_sys::Win32::Foundation::GetLastError() == ERROR_CLASS_ALREADY_EXISTS;
         let title = wide(&(*state).options.title);
         // Hidden: never shown. Top level, so it gets `TaskbarCreated`.
-        let hwnd = if registered {
+        let hwnd = if registered && !cancelled.load(Ordering::SeqCst) {
             CreateWindowExW(
                 WS_EX_TOOLWINDOW,
                 class.as_ptr(),
@@ -465,6 +539,8 @@ fn run(
         };
         if hwnd.is_null() {
             let _ = ready.send(Err("cannot make the tray window".into()));
+        } else if cancelled.load(Ordering::SeqCst) {
+            DestroyWindow(hwnd);
         } else if !add_icon(hwnd, &*state) {
             // Not added: no notification area to show it in. WM_DESTROY sends a
             // harmless NIM_DELETE for the icon that was never there.
@@ -475,6 +551,11 @@ fn run(
         } else {
             published.store(hwnd as isize, Ordering::Release);
             let _ = ready.send(Ok(()));
+            // `spawn` may have given up while we added the icon, and looked at
+            // `published` before we set it: close the window ourselves then.
+            if cancelled.load(Ordering::SeqCst) {
+                PostMessageW(hwnd, WM_CLOSE, 0, 0);
+            }
             let mut msg: MSG = std::mem::zeroed();
             while GetMessageW(&mut msg, std::ptr::null_mut(), 0, 0) > 0 {
                 TranslateMessage(&msg);
@@ -557,5 +638,67 @@ mod tests {
                 }
             }
         }
+    }
+
+    fn fake_icon(n: usize) -> HICON {
+        n as HICON
+    }
+
+    /// When only one of the two icons can be made, the one that was made is
+    /// destroyed: nothing leaks on the way to `None`.
+    #[test]
+    fn a_half_made_icon_pair_destroys_what_it_made() {
+        for (live_ok, paused_ok) in [(true, false), (false, true)] {
+            let mut destroyed = Vec::new();
+            let pair = make_pair(
+                &mut |paused| {
+                    let ok = if paused { paused_ok } else { live_ok };
+                    ok.then(|| fake_icon(if paused { 2 } else { 1 }))
+                },
+                &mut |i| destroyed.push(i as usize),
+            );
+            assert!(pair.is_none());
+            assert_eq!(destroyed, [if live_ok { 1 } else { 2 }], "{live_ok}");
+        }
+        let mut destroyed = Vec::new();
+        let pair = make_pair(&mut |p| Some(fake_icon(1 + usize::from(p))), &mut |i| {
+            destroyed.push(i as usize)
+        });
+        assert_eq!(pair.map(|(a, b)| (a as usize, b as usize)), Some((1, 2)));
+        assert!(destroyed.is_empty(), "both made: nothing destroyed");
+        let mut destroyed = Vec::new();
+        assert!(make_pair(&mut |_| None, &mut |i| destroyed.push(i as usize)).is_none());
+        assert!(destroyed.is_empty());
+    }
+
+    /// A `spawn` that gave up must not leave a thread that starts later, makes
+    /// its window and icon, and calls `on_action` for ever.
+    #[test]
+    fn a_spawn_that_times_out_stops_the_thread_when_it_starts() {
+        let alive = Arc::new(());
+        let held = alive.clone();
+        let late = Timing {
+            start: Duration::from_millis(30),
+            startup_delay: Duration::from_millis(300),
+            ..Timing::NORMAL
+        };
+        let err = TrayIcon::spawn_with(
+            TrayOptions::default(),
+            move |_| {
+                let _ = &held;
+            },
+            late,
+        )
+        .unwrap_err();
+        assert!(matches!(err, TrayError::Timeout(_)), "{err}");
+        let deadline = std::time::Instant::now() + Duration::from_secs(5);
+        while Arc::strong_count(&alive) > 1 && std::time::Instant::now() < deadline {
+            std::thread::sleep(Duration::from_millis(20));
+        }
+        assert_eq!(
+            Arc::strong_count(&alive),
+            1,
+            "the late thread ended and dropped the callback"
+        );
     }
 }

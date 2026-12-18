@@ -83,6 +83,17 @@ pub trait HotkeyProvider: Send {
     /// off the UI thread.
     fn register(&mut self, keys: &[Hotkey]) -> Result<Vec<(String, String)>, HotkeyError>;
 
+    /// The actions the last `register` left without a key because another
+    /// program holds the combination (an `(action id, sentence)` pair each,
+    /// for example `("snapshot", "Alt+F7 (for snapshot) is held by another
+    /// program")`). `register` still returns `Ok` for them, with an empty
+    /// trigger; the app calls this after it to tell the user why. Empty by
+    /// default and for providers that cannot tell (the portal's dialog keeps
+    /// its own list). Per call: a clean `register` empties it.
+    fn unavailable(&self) -> Vec<(String, String)> {
+        Vec::new()
+    }
+
     /// Return the id of a hotkey that fired since the last call, if any.
     fn poll(&mut self) -> Option<String>;
 

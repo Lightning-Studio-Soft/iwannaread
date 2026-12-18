@@ -27,11 +27,15 @@
 //! - In a service or a remote shell session there is no desktop and
 //!   `RegisterHotKey` fails with error 1459: `register` returns
 //!   [`HotkeyError::Unavailable`], and the app keeps `iwannaread ctl <verb>`.
-//! - Dropping the provider unregisters everything and joins the thread.
+//! - Dropping the provider unregisters everything and joins the thread, waiting
+//!   at most two seconds for it (a stuck thread is left to finish by itself).
+//! - Nothing outlives a timeout: a `new` that gives up stops the thread when it
+//!   starts, and a `register` that gives up is undone if the thread answers late.
 //!
 //! Windows swallows a registered combination: the focused program (a game)
 //! does not receive it.
 
+use std::sync::atomic::{AtomicBool, AtomicU8, Ordering};
 use std::sync::mpsc as std_mpsc;
 use std::sync::{Arc, Mutex};
 use std::thread::JoinHandle;
@@ -58,10 +62,58 @@ const ERROR_REQUIRES_INTERACTIVE_WINDOWSTATION: u32 = 1459;
 /// Thread messages: a registration request waits in [`Shared::request`].
 const MSG_REGISTER: u32 = WM_APP + 1;
 const MSG_QUIT: u32 = WM_APP + 2;
+/// Unregister everything (a registration that timed out).
+const MSG_CLEAR: u32 = WM_APP + 3;
 /// How often a held hotkey is checked for being let go.
 const RELEASE_POLL_MS: u32 = 10;
-/// How long `register` waits for the thread to answer.
-const REGISTER_TIMEOUT: Duration = Duration::from_secs(5);
+
+/// The waits, as fields so that tests can shorten them.
+#[derive(Clone, Copy)]
+struct Timing {
+    /// How long `new` waits for the thread to start.
+    start: Duration,
+    /// How long `register` waits for the thread to answer.
+    register: Duration,
+    /// How long `drop` waits for the thread to finish before leaving it.
+    join: Duration,
+    /// Test hook: the thread sleeps this long before it starts.
+    startup_delay: Duration,
+}
+
+impl Timing {
+    const NORMAL: Timing = Timing {
+        start: Duration::from_secs(5),
+        register: Duration::from_secs(5),
+        join: Duration::from_secs(2),
+        startup_delay: Duration::ZERO,
+    };
+}
+
+/// The two Win32 calls, behind a trait so that tests run the thread with a
+/// fake and no desktop.
+trait Registrar: Send + Sync {
+    /// Bind `modifiers` + `vk` to `id` on the calling thread's queue; the
+    /// error is the Win32 error code.
+    fn register(&self, id: i32, modifiers: u32, vk: u32) -> Result<(), u32>;
+    fn unregister(&self, id: i32);
+}
+
+struct Win32;
+
+impl Registrar for Win32 {
+    fn register(&self, id: i32, modifiers: u32, vk: u32) -> Result<(), u32> {
+        // SAFETY: a null window registers for this thread's queue.
+        let ok =
+            unsafe { RegisterHotKey(std::ptr::null_mut(), id, modifiers | MOD_NOREPEAT, vk) } != 0;
+        // SAFETY: plain query.
+        ok.then_some(()).ok_or_else(|| unsafe { GetLastError() })
+    }
+
+    fn unregister(&self, id: i32) {
+        // SAFETY: registered on this thread with a null window and this id.
+        unsafe { UnregisterHotKey(std::ptr::null_mut(), id) };
+    }
+}
 
 #[derive(Debug)]
 struct Entry {
@@ -71,20 +123,30 @@ struct Entry {
     vk: u32,
 }
 
+/// A request's fate, decided once by whoever gets there first: the thread
+/// answering it (`DONE`) or the caller giving up on it (`CANCELLED`).
+const PENDING: u8 = 0;
+const DONE: u8 = 1;
+const CANCELLED: u8 = 2;
+
 struct Request {
     entries: Vec<Entry>,
     reply: std_mpsc::Sender<Result<Outcome, HotkeyError>>,
+    state: Arc<AtomicU8>,
 }
 
 struct Outcome {
     /// Ids that are bound, with the trigger in the portable syntax.
     granted: Vec<(String, String)>,
-    /// One sentence for each key another program holds.
-    held: Vec<String>,
+    /// `(id, sentence)` for each key another program holds.
+    held: Vec<(String, String)>,
 }
 
 struct Shared {
     request: Mutex<Option<Request>>,
+    registrar: Arc<dyn Registrar>,
+    /// `new` gave up waiting: the thread stops as soon as it notices.
+    abandoned: AtomicBool,
 }
 
 /// A hotkey the thread has registered.
@@ -102,8 +164,11 @@ pub struct WindowsHotkeys {
     thread_id: u32,
     shared: Arc<Shared>,
     activations: std_mpsc::Receiver<String>,
-    held: Mutex<Vec<String>>,
+    held: Mutex<Vec<(String, String)>>,
     thread: Option<JoinHandle<()>>,
+    /// Disconnects when the thread has finished (it holds the sender).
+    done: std_mpsc::Receiver<()>,
+    timing: Timing,
 }
 
 impl std::fmt::Debug for WindowsHotkeys {
@@ -116,31 +181,74 @@ fn backend(err: impl std::fmt::Display) -> HotkeyError {
     HotkeyError::Backend(err.to_string())
 }
 
+/// Wait up to `timeout` for the thread behind `done` to finish, then join it;
+/// past that, leave it running (it ends by itself once it gets to its quit
+/// message) rather than block the caller. Shared with the tray.
+pub(crate) fn join_bounded(
+    thread: JoinHandle<()>,
+    done: &std_mpsc::Receiver<()>,
+    timeout: Duration,
+) {
+    if matches!(
+        done.recv_timeout(timeout),
+        Err(std_mpsc::RecvTimeoutError::Disconnected)
+    ) {
+        let _ = thread.join();
+    }
+}
+
 impl WindowsHotkeys {
     /// Start the message-loop thread. Fails with [`HotkeyError::Unavailable`]
     /// if the thread cannot start, so the caller can fall back to CLI verbs.
+    /// A thread that starts too late to be wanted stops itself.
     pub fn new() -> Result<Self, HotkeyError> {
+        Self::start(Arc::new(Win32), Timing::NORMAL)
+    }
+
+    fn start(registrar: Arc<dyn Registrar>, timing: Timing) -> Result<Self, HotkeyError> {
         let shared = Arc::new(Shared {
             request: Mutex::new(None),
+            registrar,
+            abandoned: AtomicBool::new(false),
         });
         let (tx, rx) = std_mpsc::channel();
         let (ready_tx, ready_rx) = std_mpsc::channel();
+        let (done_tx, done_rx) = std_mpsc::channel::<()>();
         let thread = std::thread::Builder::new()
             .name("iwr-win-hotkeys".into())
             .spawn({
                 let shared = shared.clone();
-                move || message_loop(&shared, &tx, &ready_tx)
+                move || {
+                    let _done = done_tx;
+                    std::thread::sleep(timing.startup_delay);
+                    message_loop(&shared, &tx, &ready_tx);
+                }
             })
             .map_err(|e| HotkeyError::Unavailable(format!("cannot start the thread: {e}")))?;
-        let thread_id = ready_rx
-            .recv_timeout(Duration::from_secs(5))
-            .map_err(|_| HotkeyError::Unavailable("the hotkey thread did not start".into()))?;
+        let thread_id = match ready_rx.recv_timeout(timing.start) {
+            Ok(id) => id,
+            Err(_) => {
+                // Tell the thread it is not wanted: it checks the flag once its
+                // queue exists; if it got there while we were deciding, it has
+                // already answered and gets a quit message instead.
+                shared.abandoned.store(true, Ordering::SeqCst);
+                if let Ok(id) = ready_rx.try_recv() {
+                    // SAFETY: a thread message with no pointers.
+                    unsafe { PostThreadMessageW(id, MSG_QUIT, 0, 0) };
+                }
+                return Err(HotkeyError::Unavailable(
+                    "the hotkey thread did not start".into(),
+                ));
+            }
+        };
         Ok(Self {
             thread_id,
             shared,
             activations: rx,
             held: Mutex::new(Vec::new()),
             thread: Some(thread),
+            done: done_rx,
+            timing,
         })
     }
 
@@ -148,10 +256,24 @@ impl WindowsHotkeys {
     /// Windows) holds the combination, one sentence each (`Alt+F7 (for
     /// snapshot) is held by another program`). Empty when everything was bound.
     pub fn held(&self) -> Vec<String> {
-        self.held
+        self.unavailable().into_iter().map(|(_, why)| why).collect()
+    }
+
+    fn post(&self, msg: u32) -> bool {
+        // SAFETY: a thread message with no pointers; the request itself is in `shared`.
+        unsafe { PostThreadMessageW(self.thread_id, msg, 0, 0) != 0 }
+    }
+
+    /// Take our request back if the thread has not taken it yet.
+    fn withdraw(&self, state: &Arc<AtomicU8>) {
+        let mut slot = self
+            .shared
+            .request
             .lock()
-            .unwrap_or_else(|poisoned| poisoned.into_inner())
-            .clone()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
+        if slot.as_ref().is_some_and(|r| Arc::ptr_eq(&r.state, state)) {
+            *slot = None;
+        }
     }
 }
 
@@ -187,25 +309,54 @@ impl HotkeyProvider for WindowsHotkeys {
     /// Bind `keys`, replacing what an earlier call bound. Returns each id with
     /// its trigger in the portable syntax (`Alt+Shift+T`), or an empty string
     /// for an action with no trigger or whose combination another program
-    /// holds ([`WindowsHotkeys::held`] says which and why). A trigger asked
-    /// for twice in one call is [`HotkeyError::Conflict`]; an invalid trigger
-    /// or an API failure is an error, and after an error nothing is bound.
+    /// holds ([`HotkeyProvider::unavailable`] says which and why). A trigger
+    /// asked for twice in one call is [`HotkeyError::Conflict`] and an invalid
+    /// trigger is `InvalidTrigger`, both before anything changes. An API
+    /// failure, or a thread that does not answer in time, is an error and
+    /// leaves nothing bound: a request that is answered late is undone.
     fn register(&mut self, keys: &[Hotkey]) -> Result<Vec<(String, String)>, HotkeyError> {
         let entries = entries(keys)?;
         let (reply, answer) = std_mpsc::channel();
+        let state = Arc::new(AtomicU8::new(PENDING));
         *self
             .shared
             .request
             .lock()
-            .unwrap_or_else(|poisoned| poisoned.into_inner()) = Some(Request { entries, reply });
-        // SAFETY: a thread message with no pointers; the request itself is in `shared`.
-        if unsafe { PostThreadMessageW(self.thread_id, MSG_REGISTER, 0, 0) } == 0 {
+            .unwrap_or_else(|poisoned| poisoned.into_inner()) = Some(Request {
+            entries,
+            reply,
+            state: state.clone(),
+        });
+        if !self.post(MSG_REGISTER) {
+            self.withdraw(&state);
             return Err(backend("the hotkey thread is gone"));
         }
-        let outcome = answer
-            .recv_timeout(REGISTER_TIMEOUT)
-            .map_err(|_| backend("the hotkey thread did not answer"))??;
-        for why in &outcome.held {
+        let outcome = match answer.recv_timeout(self.timing.register) {
+            Ok(outcome) => outcome?,
+            Err(_) => {
+                if state
+                    .compare_exchange(PENDING, CANCELLED, Ordering::SeqCst, Ordering::SeqCst)
+                    .is_ok()
+                {
+                    // Not answered: the thread undoes the request if it gets to
+                    // it, and what an earlier call bound goes too.
+                    self.withdraw(&state);
+                    self.post(MSG_CLEAR);
+                    *self
+                        .held
+                        .lock()
+                        .unwrap_or_else(|poisoned| poisoned.into_inner()) = Vec::new();
+                    return Err(backend(
+                        "the hotkey thread did not answer in time; nothing is bound",
+                    ));
+                }
+                // The thread answered at the same moment: its reply is on the way.
+                answer
+                    .recv_timeout(Duration::from_secs(1))
+                    .map_err(|_| backend("the hotkey thread did not answer"))??
+            }
+        };
+        for (_, why) in &outcome.held {
             tracing::warn!(%why, "hotkey held by another program");
         }
         *self
@@ -224,6 +375,13 @@ impl HotkeyProvider for WindowsHotkeys {
                 (k.id.clone(), how)
             })
             .collect())
+    }
+
+    fn unavailable(&self) -> Vec<(String, String)> {
+        self.held
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .clone()
     }
 
     fn poll(&mut self) -> Option<String> {
@@ -247,62 +405,62 @@ impl HotkeyProvider for WindowsHotkeys {
 
 impl Drop for WindowsHotkeys {
     fn drop(&mut self) {
-        // SAFETY: a thread message with no pointers; if the thread is gone it fails harmlessly.
-        unsafe { PostThreadMessageW(self.thread_id, MSG_QUIT, 0, 0) };
-        if let Some(t) = self.thread.take() {
-            let _ = t.join();
+        // If the post fails the queue is gone, so is the thread: nothing to join.
+        let posted = self.post(MSG_QUIT);
+        if let Some(t) = self.thread.take()
+            && posted
+        {
+            join_bounded(t, &self.done, self.timing.join);
         }
     }
 }
 
-fn unregister_all(bound: &mut Vec<Bound>) {
+fn unregister_all(reg: &dyn Registrar, bound: &mut Vec<Bound>) {
     for b in bound.drain(..) {
-        // SAFETY: registered on this thread with a null window and this id.
-        unsafe { UnregisterHotKey(std::ptr::null_mut(), b.key_id) };
+        reg.unregister(b.key_id);
     }
 }
 
 /// Replace the registrations with `entries`.
-fn apply(bound: &mut Vec<Bound>, entries: Vec<Entry>) -> Result<Outcome, HotkeyError> {
-    unregister_all(bound);
+fn apply(
+    reg: &dyn Registrar,
+    bound: &mut Vec<Bound>,
+    entries: Vec<Entry>,
+) -> Result<Outcome, HotkeyError> {
+    unregister_all(reg, bound);
     let mut granted = Vec::new();
     let mut held = Vec::new();
     for (i, e) in entries.into_iter().enumerate() {
         let key_id = i as i32 + 1;
-        // SAFETY: a null window registers for this thread's queue.
-        let ok = unsafe {
-            RegisterHotKey(
-                std::ptr::null_mut(),
-                key_id,
-                e.modifiers | MOD_NOREPEAT,
-                e.vk,
-            )
-        } != 0;
-        if ok {
-            granted.push((e.id.clone(), e.trigger.describe()));
-            bound.push(Bound {
-                key_id,
-                id: e.id,
-                vk: e.vk,
-                down: false,
-            });
-            continue;
-        }
-        // SAFETY: plain query.
-        let code = unsafe { GetLastError() };
+        let code = match reg.register(key_id, e.modifiers, e.vk) {
+            Ok(()) => {
+                granted.push((e.id.clone(), e.trigger.describe()));
+                bound.push(Bound {
+                    key_id,
+                    id: e.id,
+                    vk: e.vk,
+                    down: false,
+                });
+                continue;
+            }
+            Err(code) => code,
+        };
         if code == ERROR_HOTKEY_ALREADY_REGISTERED || code == ERROR_ACCESS_DENIED {
-            held.push(format!(
-                "{} (for {}) is held by another program",
-                e.trigger.describe(),
-                e.id
+            held.push((
+                e.id.clone(),
+                format!(
+                    "{} (for {}) is held by another program",
+                    e.trigger.describe(),
+                    e.id
+                ),
             ));
         } else if code == ERROR_REQUIRES_INTERACTIVE_WINDOWSTATION {
-            unregister_all(bound);
+            unregister_all(reg, bound);
             return Err(HotkeyError::Unavailable(
                 "RegisterHotKey needs a desktop: this is a service or remote shell session".into(),
             ));
         } else {
-            unregister_all(bound);
+            unregister_all(reg, bound);
             return Err(backend(format!(
                 "RegisterHotKey failed for {} (needed by {}): error {code}",
                 e.trigger.describe(),
@@ -314,6 +472,7 @@ fn apply(bound: &mut Vec<Bound>, entries: Vec<Entry>) -> Result<Outcome, HotkeyE
 }
 
 fn message_loop(shared: &Shared, out: &std_mpsc::Sender<String>, ready: &std_mpsc::Sender<u32>) {
+    let reg: &dyn Registrar = &*shared.registrar;
     // SAFETY (this whole function): Win32 calls on this thread's own queue, with
     // a zeroed MSG that GetMessageW fills.
     unsafe {
@@ -326,7 +485,11 @@ fn message_loop(shared: &Shared, out: &std_mpsc::Sender<String>, ready: &std_mps
             WM_USER,
             PM_NOREMOVE,
         );
-        let _ = ready.send(GetCurrentThreadId());
+        // `new` gave up (it dropped the receiver, or flagged us right after we
+        // answered): nobody will ever ask for anything.
+        if ready.send(GetCurrentThreadId()).is_err() || shared.abandoned.load(Ordering::SeqCst) {
+            return;
+        }
         let mut bound: Vec<Bound> = Vec::new();
         let mut timer = 0usize;
         while GetMessageW(&mut msg, std::ptr::null_mut(), 0, 0) > 0 {
@@ -342,8 +505,29 @@ fn message_loop(shared: &Shared, out: &std_mpsc::Sender<String>, ready: &std_mps
                             KillTimer(std::ptr::null_mut(), timer);
                             timer = 0;
                         }
-                        let _ = request.reply.send(apply(&mut bound, request.entries));
+                        if request.state.load(Ordering::SeqCst) == CANCELLED {
+                            unregister_all(reg, &mut bound);
+                            continue;
+                        }
+                        let result = apply(reg, &mut bound, request.entries);
+                        // The caller may have given up while we applied it.
+                        if request
+                            .state
+                            .compare_exchange(PENDING, DONE, Ordering::SeqCst, Ordering::SeqCst)
+                            .is_ok()
+                        {
+                            let _ = request.reply.send(result);
+                        } else {
+                            unregister_all(reg, &mut bound);
+                        }
                     }
+                }
+                MSG_CLEAR => {
+                    if timer != 0 {
+                        KillTimer(std::ptr::null_mut(), timer);
+                        timer = 0;
+                    }
+                    unregister_all(reg, &mut bound);
                 }
                 WM_HOTKEY => {
                     let Some(b) = bound.iter_mut().find(|b| b.key_id as usize == msg.wParam) else {
@@ -380,7 +564,7 @@ fn message_loop(shared: &Shared, out: &std_mpsc::Sender<String>, ready: &std_mps
         if timer != 0 {
             KillTimer(std::ptr::null_mut(), timer);
         }
-        unregister_all(&mut bound);
+        unregister_all(reg, &mut bound);
     }
 }
 
@@ -479,5 +663,168 @@ mod tests {
         assert!(p.register(&[key("x", "Ctrl+Hyper+T")]).is_err());
         assert_eq!(p.wait(Duration::from_millis(30)), None);
         assert_eq!(p.poll(), None);
+    }
+
+    /// The thread's Win32 calls, replaced: no desktop needed, and a call can be slow.
+    #[derive(Default)]
+    struct Fake {
+        bound: Mutex<Vec<i32>>,
+        calls: std::sync::atomic::AtomicUsize,
+        /// Each `register` call sleeps this long first.
+        delay_ms: std::sync::atomic::AtomicU64,
+        /// Virtual keys that "another program" holds.
+        taken: Vec<u32>,
+    }
+
+    impl Registrar for Fake {
+        fn register(&self, id: i32, _modifiers: u32, vk: u32) -> Result<(), u32> {
+            self.calls.fetch_add(1, Ordering::SeqCst);
+            std::thread::sleep(Duration::from_millis(self.delay_ms.load(Ordering::SeqCst)));
+            if self.taken.contains(&vk) {
+                return Err(ERROR_HOTKEY_ALREADY_REGISTERED);
+            }
+            self.bound.lock().unwrap().push(id);
+            Ok(())
+        }
+
+        fn unregister(&self, id: i32) {
+            self.bound.lock().unwrap().retain(|b| *b != id);
+        }
+    }
+
+    fn timing(register_ms: u64, join_ms: u64) -> Timing {
+        Timing {
+            register: Duration::from_millis(register_ms),
+            join: Duration::from_millis(join_ms),
+            ..Timing::NORMAL
+        }
+    }
+
+    #[test]
+    fn a_taken_combination_is_reported_with_its_action_and_a_sentence() {
+        let fake = Arc::new(Fake {
+            taken: vec![0x78], // F9
+            ..Fake::default()
+        });
+        let mut p = WindowsHotkeys::start(fake.clone(), Timing::NORMAL).unwrap();
+        let bound = p
+            .register(&[key("a", "Ctrl+Alt+F9"), key("b", "Ctrl+Alt+F10")])
+            .unwrap();
+        assert_eq!(bound[0], ("a".to_owned(), String::new()));
+        assert_eq!(bound[1].1, "Ctrl+Alt+F10");
+        let un = p.unavailable();
+        assert_eq!(un.len(), 1, "{un:?}");
+        assert_eq!(un[0].0, "a");
+        assert!(un[0].1.contains("Ctrl+Alt+F9") && un[0].1.contains("held by another program"));
+        // It is per call: a clean register empties it.
+        p.register(&[key("b", "Ctrl+Alt+F10")]).unwrap();
+        assert!(p.unavailable().is_empty());
+        // The trait object reaches it too, as the app's boxed provider does.
+        let boxed: Box<dyn HotkeyProvider> = Box::new(p);
+        assert!(boxed.unavailable().is_empty());
+    }
+
+    /// A register that times out is an error and leaves nothing bound, even
+    /// though the slow thread applies it afterwards.
+    #[test]
+    fn a_register_that_times_out_leaves_nothing_bound() {
+        let fake = Arc::new(Fake {
+            delay_ms: 200.into(),
+            ..Fake::default()
+        });
+        let mut p = WindowsHotkeys::start(fake.clone(), timing(50, 5000)).unwrap();
+        let err = p
+            .register(&[key("a", "Ctrl+Alt+F9"), key("b", "Ctrl+Alt+F10")])
+            .unwrap_err();
+        assert!(
+            matches!(err, HotkeyError::Backend(ref m) if m.contains("nothing is bound")),
+            "{err}"
+        );
+        assert!(p.unavailable().is_empty());
+        // Dropping waits for the thread, which has by then applied the late
+        // request, seen it was given up, and undone it.
+        drop(p);
+        assert_eq!(fake.calls.load(Ordering::SeqCst), 2, "it did apply it late");
+        assert!(fake.bound.lock().unwrap().is_empty(), "and undid it");
+    }
+
+    /// What an earlier call bound goes too: after an error nothing is bound.
+    #[test]
+    fn a_register_that_times_out_also_drops_the_earlier_keys() {
+        let fake = Arc::new(Fake::default());
+        let mut p = WindowsHotkeys::start(fake.clone(), timing(50, 5000)).unwrap();
+        p.register(&[key("a", "Ctrl+Alt+F9")]).unwrap();
+        assert_eq!(fake.bound.lock().unwrap().len(), 1);
+        fake.delay_ms.store(300, Ordering::SeqCst);
+        assert!(p.register(&[key("b", "Ctrl+Alt+F10")]).is_err());
+        drop(p);
+        assert!(fake.bound.lock().unwrap().is_empty());
+    }
+    #[test]
+    fn dropping_never_blocks_for_a_stuck_thread() {
+        let fake = Arc::new(Fake {
+            delay_ms: 600.into(),
+            ..Fake::default()
+        });
+        let mut p = WindowsHotkeys::start(fake.clone(), timing(30, 40)).unwrap();
+        assert!(p.register(&[key("a", "Ctrl+Alt+F9")]).is_err());
+        let t = std::time::Instant::now();
+        drop(p);
+        assert!(
+            t.elapsed() < Duration::from_millis(400),
+            "drop took {:?}",
+            t.elapsed()
+        );
+        // The thread finishes by itself and leaves nothing registered.
+        let deadline = std::time::Instant::now() + Duration::from_secs(5);
+        while Arc::strong_count(&fake) > 1 && std::time::Instant::now() < deadline {
+            std::thread::sleep(Duration::from_millis(20));
+        }
+        assert_eq!(Arc::strong_count(&fake), 1, "the thread ended");
+        assert!(fake.bound.lock().unwrap().is_empty());
+    }
+
+    /// A thread that starts after `new` gave up stops at once.
+    #[test]
+    fn a_start_that_times_out_stops_the_thread_when_it_starts() {
+        let fake = Arc::new(Fake::default());
+        let late = Timing {
+            start: Duration::from_millis(30),
+            startup_delay: Duration::from_millis(300),
+            ..Timing::NORMAL
+        };
+        let err = WindowsHotkeys::start(fake.clone(), late).unwrap_err();
+        assert!(matches!(err, HotkeyError::Unavailable(_)), "{err}");
+        let deadline = std::time::Instant::now() + Duration::from_secs(5);
+        while Arc::strong_count(&fake) > 1 && std::time::Instant::now() < deadline {
+            std::thread::sleep(Duration::from_millis(20));
+        }
+        assert_eq!(
+            Arc::strong_count(&fake),
+            1,
+            "the late thread went away instead of looping"
+        );
+    }
+
+    #[test]
+    fn join_bounded_leaves_a_thread_that_does_not_finish() {
+        let (done_tx, done_rx) = std_mpsc::channel::<()>();
+        let t = std::thread::spawn(move || {
+            let _done = done_tx;
+            std::thread::sleep(Duration::from_millis(600));
+        });
+        let began = std::time::Instant::now();
+        join_bounded(t, &done_rx, Duration::from_millis(40));
+        assert!(
+            began.elapsed() < Duration::from_millis(400),
+            "{:?}",
+            began.elapsed()
+        );
+        // One that has finished is joined at once.
+        let (done_tx, done_rx) = std_mpsc::channel::<()>();
+        let t = std::thread::spawn(move || drop(done_tx));
+        let began = std::time::Instant::now();
+        join_bounded(t, &done_rx, Duration::from_secs(5));
+        assert!(began.elapsed() < Duration::from_secs(2));
     }
 }

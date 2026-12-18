@@ -10,7 +10,7 @@ PASS Ctrl+Shift+F13 fires Activated(toggle-arrange) while the game has focus
 PASS and the game does not receive the bound combination (no F13 WM_KEYDOWN)
 INFO keys the game did get during that press (Ctrl 17, Shift 16, F13 124): 17,16
 PASS an unbound key (F14) reaches the game and fires nothing
-INFO hold-peek events: hold-peek@283638216ms hold-peek:released@283638733ms
+INFO hold-peek events: hold-peek@285215813ms hold-peek:released@285216335ms
 PASS a held Ctrl+Shift+F15 fires hold-peek, then hold-peek:released when it is let go (about 500 ms later)
 PASS Ctrl+Alt+Shift+F16 fires Activated(snapshot) and the game gets no F16
 PASS the game is still the foreground window after all of it

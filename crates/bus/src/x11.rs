@@ -68,7 +68,7 @@ pub struct X11Hotkeys {
     wake: Window,
     shared: Arc<Shared>,
     /// Why the last `register` left keys ungrabbed (held by another client).
-    held: Mutex<Vec<String>>,
+    held: Mutex<Vec<(String, String)>>,
     activations: std_mpsc::Receiver<String>,
     thread: Option<JoinHandle<()>>,
 }
@@ -154,7 +154,9 @@ impl X11Hotkeys {
         self.held
             .lock()
             .unwrap_or_else(|poisoned| poisoned.into_inner())
-            .clone()
+            .iter()
+            .map(|(_, why)| why.clone())
+            .collect()
     }
 
     fn bound(&self) -> MutexGuard<'_, Vec<Bound>> {
@@ -276,7 +278,7 @@ impl HotkeyProvider for X11Hotkeys {
                 Ok(b) => grabbed.push(b),
                 Err(HotkeyError::Conflict(why)) => {
                     tracing::warn!(id = %key.id, %why, "hotkey held by another client");
-                    held_now.push(why);
+                    held_now.push((key.id.clone(), why));
                 }
                 Err(err) => {
                     self.ungrab_all();
@@ -310,6 +312,15 @@ impl HotkeyProvider for X11Hotkeys {
                 (k.id.clone(), how)
             })
             .collect())
+    }
+
+    /// The keys the last `register` could not grab, with the reason
+    /// ([`HotkeyProvider::unavailable`]).
+    fn unavailable(&self) -> Vec<(String, String)> {
+        self.held
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .clone()
     }
 
     fn poll(&mut self) -> Option<String> {
