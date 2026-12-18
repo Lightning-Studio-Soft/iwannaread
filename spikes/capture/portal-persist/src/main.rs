@@ -19,7 +19,8 @@
 //! tell when Start was sent (the picker, if any, appears after that line).
 //!
 //! Safety: refuses to run unless XDG_RUNTIME_DIR is a harness runtime dir
-//! (`/tmp/claude-1000/iwr-rt*`) and the session bus is not the live one.
+//! (a path containing `/iwr-rt`, such as `/tmp/iwr-<uid>/iwr-rt<N>`) and the
+//! session bus is not the live one.
 use ashpd::desktop::{
     PersistMode,
     screencast::{CursorMode, Screencast, SelectSourcesOptions, SourceType},

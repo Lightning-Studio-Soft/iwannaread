@@ -199,7 +199,7 @@ fn in_kde_vm() -> bool {
 
 /// Refuse to talk to the live desktop. Every test client must run inside an
 /// isolated session started by scripts/nested/session.sh (runtime dir
-/// /tmp/claude-1000/iwr-rt<N>), never against /run/user/<uid>, except in
+/// $IWR_RT_BASE/iwr-rt<N>), never against /run/user/<uid>, except in
 /// the KDE test VM ([`in_kde_vm`]).
 pub fn require_nested_session() {
     if in_kde_vm() {

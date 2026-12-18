@@ -21,7 +21,8 @@ unset DBUS_SESSION_BUS_ADDRESS WAYLAND_DISPLAY DISPLAY XDG_SESSION_ID XDG_SEAT X
 export DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/iwr-no-system-bus
 # shellcheck source=../../../scripts/rt.sh
 source "$repo/scripts/rt.sh"
-export XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR_OVERRIDE:-$(iwr_rt_dir 248)}
+rt=$(iwr_rt_dir 248) || exit 1
+export XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR_OVERRIDE:-$rt}
 mkdir -p "$XDG_RUNTIME_DIR"
 chmod 700 "$XDG_RUNTIME_DIR"
 export TMPDIR="$repo/.cache/tmp"
