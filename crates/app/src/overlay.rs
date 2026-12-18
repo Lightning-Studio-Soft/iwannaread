@@ -5325,6 +5325,12 @@ impl Overlay {
         // first surface is still being chosen.
         if self.animating() || self.surface.is_none() {
             subs.push(Subscription::run(tick_stream));
+        } else if self.settings_sheet.is_some() && self.form.engine == Engine::LocalAi {
+            // Settings' Local AI section shows a model download, the server's
+            // download and its state as they move on, and starts the model a
+            // download finished: Ticks do that, so they run while it is open
+            // even when nothing animates (an idle game gave none before).
+            subs.push(Subscription::run(settings_tick_stream));
         }
         // Hear the next redraw, which shows newly arrived text (the
         // `overlay.present` span; the debug event in L3 tests).
@@ -5373,6 +5379,18 @@ fn tick_stream() -> impl futures::Stream<Item = Message> {
     std::thread::spawn(move || {
         while tx.unbounded_send(Message::Tick).is_ok() {
             std::thread::sleep(Duration::from_millis(16));
+        }
+    });
+    rx
+}
+
+/// Ticks four times a second: enough for a progress line, without redrawing
+/// the sheet at the animation rate.
+fn settings_tick_stream() -> impl futures::Stream<Item = Message> {
+    let (tx, rx) = futures::channel::mpsc::unbounded::<Message>();
+    std::thread::spawn(move || {
+        while tx.unbounded_send(Message::Tick).is_ok() {
+            std::thread::sleep(Duration::from_millis(250));
         }
     });
     rx
