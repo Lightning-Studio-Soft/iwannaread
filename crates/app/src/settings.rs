@@ -1425,7 +1425,7 @@ impl SettingsForm {
         // The way out, first: the overlay never has the keyboard, so Alt+F4
         // cannot close it (the real-card PC).
         // Only where the app puts up a tray icon (shell.rs).
-        let quit_note = if cfg!(target_os = "linux") {
+        let quit_note = if cfg!(any(target_os = "linux", windows)) {
             "Closes the app; the tray icon has Quit too."
         } else {
             "Closes the app."
