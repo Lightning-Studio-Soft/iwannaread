@@ -24,6 +24,9 @@
 //!   [`WindowsHotkeys::held`] says why in plain words; the app falls back to
 //!   `iwannaread ctl <verb>` for it. A trigger asked for twice in one call is
 //!   [`HotkeyError::Conflict`].
+//! - In a service or a remote shell session there is no desktop and
+//!   `RegisterHotKey` fails with error 1459: `register` returns
+//!   [`HotkeyError::Unavailable`], and the app keeps `iwannaread ctl <verb>`.
 //! - Dropping the provider unregisters everything and joins the thread.
 //!
 //! Windows swallows a registered combination: the focused program (a game)
@@ -50,6 +53,8 @@ use crate::hotkey::{Hotkey, HotkeyError, HotkeyProvider, Trigger, is_hold, relea
 const MOD_NOREPEAT: u32 = 0x4000;
 const ERROR_ACCESS_DENIED: u32 = 5;
 const ERROR_HOTKEY_ALREADY_REGISTERED: u32 = 1409;
+/// A service or a remote shell: no desktop to take keys from.
+const ERROR_REQUIRES_INTERACTIVE_WINDOWSTATION: u32 = 1459;
 /// Thread messages: a registration request waits in [`Shared::request`].
 const MSG_REGISTER: u32 = WM_APP + 1;
 const MSG_QUIT: u32 = WM_APP + 2;
@@ -291,6 +296,11 @@ fn apply(bound: &mut Vec<Bound>, entries: Vec<Entry>) -> Result<Outcome, HotkeyE
                 e.trigger.describe(),
                 e.id
             ));
+        } else if code == ERROR_REQUIRES_INTERACTIVE_WINDOWSTATION {
+            unregister_all(bound);
+            return Err(HotkeyError::Unavailable(
+                "RegisterHotKey needs a desktop: this is a service or remote shell session".into(),
+            ));
         } else {
             unregister_all(bound);
             return Err(backend(format!(
@@ -409,7 +419,15 @@ mod tests {
     fn a_taken_combination_comes_back_keyless_and_is_freed_on_drop() {
         let combo = "Ctrl+Alt+Shift+F13";
         let mut first = WindowsHotkeys::new().unwrap();
-        let bound = first.register(&[key("one", combo)]).unwrap();
+        let bound = match first.register(&[key("one", combo)]) {
+            Ok(bound) => bound,
+            // A remote shell has no desktop: the desktop run covers this.
+            Err(HotkeyError::Unavailable(why)) => {
+                eprintln!("skipped: {why}");
+                return;
+            }
+            Err(e) => panic!("{e}"),
+        };
         if bound[0].1.is_empty() {
             // Another program holds it on this machine: nothing to prove here.
             assert_eq!(first.held().len(), 1);
