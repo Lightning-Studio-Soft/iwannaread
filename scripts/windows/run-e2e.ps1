@@ -192,9 +192,12 @@ function Advance($pt, $expect) {
   return ($adv -and $tr)
 }
 
+# PostMessageW's wParam is a UIntPtr: build it with [UIntPtr]::new(n). PowerShell
+# 5.1 cannot cast an Int32 to UIntPtr ([UIntPtr]2 throws), and a call with such a
+# cast never posts anything.
 Add-Type -Namespace Iwr -Name W -MemberDefinition @'
 [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindowW(string cls, string title);
-[DllImport("user32.dll")] public static extern bool PostMessageW(IntPtr h, uint msg, UIntPtr w, IntPtr l);
+[DllImport("user32.dll", SetLastError = true)] public static extern bool PostMessageW(IntPtr h, uint msg, UIntPtr w, IntPtr l);
 [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
 [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindowExW(IntPtr parent, IntPtr after, string cls, string title);
 [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr SendMessageW(IntPtr h, uint msg, IntPtr w, string l);
@@ -224,7 +227,7 @@ function ChooserOpen($h, $path) {
   if ($e -ne [IntPtr]::Zero) { $e = [Iwr.W]::FindWindowExW($e, [IntPtr]::Zero, 'Edit', [NullString]::Value) }
   if ($e -eq [IntPtr]::Zero) { Log 'no file name box in the dialog'; return $false }
   [void][Iwr.W]::SendMessageW($e, 0x000C, [IntPtr]::Zero, $path)
-  [void][Iwr.W]::PostMessageW($h, 0x0111, [UIntPtr]1, [IntPtr]::Zero)
+  [void][Iwr.W]::PostMessageW($h, 0x0111, [UIntPtr]::new(1), [IntPtr]::Zero)
   return $true
 }
 
@@ -353,8 +356,13 @@ $tw = [Iwr.W]::FindWindowW('iwannaread-tray', [NullString]::Value)
 if ($tw -ne [IntPtr]::Zero) { [void][Iwr.W]::GetWindowThreadProcessId($tw, [ref]$tpid) }
 Info "tray window: found $($tw -ne [IntPtr]::Zero), its process $tpid, the app $($proc.Id)"
 Check 'the tray icon''s window exists and belongs to the app' { ($tw -ne [IntPtr]::Zero) -and ($tpid -eq $proc.Id) }
-if ($tw -ne [IntPtr]::Zero -and $tpid -eq $proc.Id) { [void][Iwr.W]::PostMessageW($tw, 0x0111, [UIntPtr]2, [IntPtr]::Zero) }
+if ($tw -ne [IntPtr]::Zero -and $tpid -eq $proc.Id) {
+  $posted = [Iwr.W]::PostMessageW($tw, 0x0111, [UIntPtr]::new(2), [IntPtr]::Zero)
+  $err = [Runtime.InteropServices.Marshal]::GetLastWin32Error()
+  Info "WM_COMMAND 2 posted to the tray window: $posted (last error $err)"
+}
 Check 'the tray menu''s Settings opens the Settings sheet' { WaitFor 10 'Settings open' { (Status).settings_open -eq $true } }
+Info "app log, tray: $(@(Select-String -SimpleMatch 'tray' "$Run\app.log" | ForEach-Object { $_.Line }) -join ' | ')"
 Start-Sleep 1.5
 if ((Status).settings_open) {
   Shot 05-settings-from-tray @($MR[0], $MR[1], $MR[2], $MR[3])
@@ -367,8 +375,10 @@ if ((Status).settings_open) {
   if ($opened) {
     Start-Sleep 1.5
     Shot 05b-file-chooser @($MR[0], $MR[1], $MR[2], $MR[3])
-    [void][Iwr.W]::PostMessageW($dlg, 0x0111, [UIntPtr]2, [IntPtr]::Zero)
+    [void][Iwr.W]::PostMessageW($dlg, 0x0111, [UIntPtr]::new(2), [IntPtr]::Zero)
     Check 'Cancel closes the dialog' { WaitFor 10 'the chooser closed' { (Chooser) -eq [IntPtr]::Zero } }
+    # A dialog left open holds the foreground and spoils every later step.
+    if ((Chooser) -ne [IntPtr]::Zero) { [void][Iwr.W]::PostMessageW((Chooser), 0x0010, [UIntPtr]::Zero, [IntPtr]::Zero); Start-Sleep 1 }
     Check 'after Cancel the app answers and no model was chosen' { (Status).settings_open -and (Count $olog local_ai_choice) -eq 0 }
   }
   CloseSheet 'the Settings sheet'
