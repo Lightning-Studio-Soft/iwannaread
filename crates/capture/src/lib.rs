@@ -9,7 +9,7 @@
 //! | Linux, any Wayland desktop (KDE, GNOME, niri) | [`PortalCapture`]: xdg-desktop-portal ScreenCast + PipeWire, restore tokens | phase 1 |
 //! | Linux, capture cards (UVC, any V4L2 capture node) | `v4l2::V4l2Source`: a console's HDMI, [`SourceKind::External`] | phase 2 |
 //! | Linux, X11 (and XWayland windows on request) | [`X11Capture`]: Composite window pixmap or a root crop with our windows masked, MIT-SHM, Damage | phase 2 |
-//! | Windows | Windows.Graphics.Capture per window | phase 3 |
+//! | Windows | `WindowsCapture`: Windows.Graphics.Capture of a window or a monitor, DXGI desktop duplication for monitors where WGC is missing | phase 3 |
 //! | macOS | ScreenCaptureKit with app exclusion | phase 4 |
 //!
 //! Every backend delivers frames the same way (see [`CaptureSource::next_frame`]):
@@ -36,6 +36,13 @@ pub mod yuv;
 
 #[cfg(target_os = "linux")]
 mod linux;
+#[cfg(windows)]
+mod windows;
+// The Windows backends' platform-free maths, so its tests run everywhere.
+#[cfg(all(test, not(windows)))]
+#[path = "windows/maths.rs"]
+#[allow(dead_code)]
+mod windows_maths;
 
 pub use frame::{Frame, FrameData, FrameGeometry, FramePool, PixelFormat, PixelRect, Transform};
 
@@ -71,6 +78,13 @@ pub use linux::{
 pub use linux::v4l2;
 #[cfg(target_os = "linux")]
 pub use linux::v4l2::V4l2Source;
+
+#[cfg(windows)]
+pub use self::windows::{
+    DxgiCapture, DxgiStats, Monitor, MonitorBackend, MonitorPx, PxRect, WgcCapture, WgcStats,
+    Win32WindowProvider, WindowsCapture, find_monitor, list_windows as list_windows_win32,
+    monitors, wgc_available,
+};
 
 /// Capture devices (capture cards, cameras) found without opening any of
 /// them: Linux reads sysfs; other platforms list nothing yet.
@@ -263,6 +277,9 @@ impl CaptureSource for StubCapture {
 ///   GNOME, niri). This connects to `$WAYLAND_DISPLAY` to look at the globals.
 ///   On an X11 session (`DISPLAY` set, no Wayland display: [`x11_session`]),
 ///   [`X11Capture`].
+/// - Windows: `WindowsCapture`: Windows.Graphics.Capture of the window or monitor
+///   the target names, DXGI desktop duplication for a monitor where WGC is
+///   missing. Nothing is opened until `start`.
 /// - Everywhere else: the stub, until that platform's phase lands.
 pub fn default_backend(tokens: Box<dyn RestoreTokenStore>) -> Box<dyn CaptureSource> {
     #[cfg(target_os = "linux")]
@@ -275,7 +292,12 @@ pub fn default_backend(tokens: Box<dyn RestoreTokenStore>) -> Box<dyn CaptureSou
         }
         Box::new(PortalCapture::new(tokens, PortalOptions::default()))
     }
-    #[cfg(not(target_os = "linux"))]
+    #[cfg(windows)]
+    {
+        let _ = tokens;
+        Box::new(WindowsCapture::new())
+    }
+    #[cfg(not(any(target_os = "linux", windows)))]
     {
         let _ = tokens;
         Box::new(StubCapture)
@@ -302,11 +324,23 @@ mod tests {
         assert!(matches!(err, CaptureError::NotYetImplemented(_)));
     }
 
-    #[cfg(not(target_os = "linux"))]
+    #[cfg(not(any(target_os = "linux", windows)))]
     #[test]
-    fn default_backend_is_the_stub_off_linux() {
+    fn default_backend_is_the_stub_elsewhere() {
         let b = default_backend(Box::new(MemoryTokenStore::default()));
         assert_eq!(b.id(), "stub");
+    }
+
+    /// Windows: the real backend, and nothing is opened before `start`
+    /// (this runs in session 0 and under Wine, where WGC is missing).
+    #[cfg(windows)]
+    #[test]
+    fn default_backend_on_windows_is_wgc_and_excludes_overlays() {
+        let b = default_backend(Box::new(MemoryTokenStore::default()));
+        assert_eq!(b.id(), "wgc");
+        let caps = b.capabilities();
+        assert!(caps.window_capture && caps.lists_windows && caps.excludes_overlay);
+        assert_eq!(b.source_kind(), None);
     }
 
     #[test]

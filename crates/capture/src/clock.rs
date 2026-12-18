@@ -30,6 +30,17 @@ pub fn monotonic_now() -> Duration {
     Duration::from_nanos(qpc_nanos())
 }
 
+/// A raw `QueryPerformanceCounter` reading (DXGI's `LastPresentTime`) as a
+/// duration on [`monotonic_now`]'s clock; `None` for 0 (no present yet).
+#[cfg(windows)]
+pub(crate) fn qpc_ticks(count: i64) -> Option<Duration> {
+    use windows_sys::Win32::System::Performance::QueryPerformanceFrequency;
+    let mut freq = 0i64;
+    // SAFETY: a valid out-pointer; cannot fail on Windows XP and later.
+    unsafe { QueryPerformanceFrequency(&mut freq) };
+    (count > 0).then(|| Duration::from_nanos(qpc_to_nanos(count, freq)))
+}
+
 /// `QueryPerformanceCounter` in nanoseconds.
 #[cfg(windows)]
 fn qpc_nanos() -> u64 {

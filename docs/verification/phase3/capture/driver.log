@@ -1,0 +1,70 @@
+09:58:46.015 session 1, idle 123234 ms, foreground before: (a window that is not the test's)
+09:58:46.325 INFO Windows: Microsoft Windows 11 Home 10.0.26300 build 26300; GPUs: AMD Radeon(TM) Graphics (2560x1440 at 143 Hz); NVIDIA GeForce RTX 4080 SUPER (3840x2160 at 60 Hz)
+09:58:46.349 cap monitors: monitors
+09:58:46.525 PASS iwr-capture lists the same monitors as the S6 probe, and Windows.Graphics.Capture is available
+09:58:46.550 INFO monitor 0: \\.\DISPLAY2 physical [3840,0,2560,1440] scale 1.0 primary False logical [3840.0,0.0,2560.0,1440.0]
+09:58:46.557 INFO monitor 1: \\.\DISPLAY1 physical [0,0,3840,2160] scale 1.75 primary True logical [0.0,0.0,2194.28564453125,1234.2857666015625]
+09:58:46.887 ok: game window
+09:58:47.898 cap list: list
+09:58:47.926 PASS the picker list has the test game (program iwr-w32-game), and names no other window
+09:58:47.933 INFO picker: 1 test window(s), 5 other window(s) (not named)
+09:58:47.939 cap window: window --title GAME-capture --frames 3 --points 480,300;5,5 --png %USERPROFILE%\iwannaread-test\.cache\wincap\shots\01-window-capture.png
+09:58:50.384 INFO window capture: backend wgc, 3 frames, size [936,536], client [132,172,936,536], window [120,120,960,600], geometry logical [75.42857360839844,98.28571319580078,534.8571166992188,306.28570556640625] scale 1.7500001192092896 output \\.\DISPLAY1, first frame after 5.2138 ms, age 2021 ms
+09:58:50.389 PASS window capture: backend wgc, source window, excludes overlays
+09:58:50.394 PASS window capture: the frame is the client area's size in physical pixels (no title bar, no border)
+09:58:50.417 PASS window capture: geometry scale is the monitor's (DPI / 96), and logical size x scale = frame size
+09:58:50.423 PASS window capture: geometry names the primary monitor and is not fullscreen
+09:58:50.429 PASS window capture: the logical rectangle is the client area converted with the monitor's scale
+09:58:50.437 PASS window capture: the game's colour at the centre (40,120,200 exactly)
+09:58:50.442 PASS window capture: pixel (5,5) is the game's dark strip (10,20,40): the frame starts at the client area's corner
+09:58:50.448 PASS window capture: the strip holds the game's white status text
+09:58:50.454 PASS window capture: the first frame was presented less than a second before delivery (QPC clock; idle repeats keep their content's time)
+09:58:50.457 cap follow: follow --title GAME-capture --steps move 200 120; size 800 500; min; restore; to 3960 120; to 120 120 --log %USERPROFILE%\iwannaread-test\.cache\wincap\follow.jsonl
+09:59:00.611 INFO follow 'move 200 120': 2 frames, first new geometry after 63.46629999999993 ms; size [936,536], client [332,292,936,536], logical [189.7142791748047,166.85714721679688,534.8571166992188,306.28570556640625] scale 1.7500001192092896 on \\.\DISPLAY1
+09:59:00.618 INFO follow 'size 800 500': 2 frames, first new geometry after 17.002599999999347 ms; size [776,436], client [332,292,776,436], logical [189.7142791748047,166.85714721679688,443.4285583496094,249.14285278320312] scale 1.75 on \\.\DISPLAY1
+09:59:00.623 INFO follow 'min': 2 frames, first new geometry after 31.506400000000212 ms; size [776,436], client [-32000,-32000,0,0], logical none (minimised)
+09:59:00.628 INFO follow 'restore': 3 frames, first new geometry after 13.655300000000352 ms; size [776,436], client [332,292,776,436], logical [189.7142791748047,166.85714721679688,443.4285583496094,249.14285278320312] scale 1.75 on \\.\DISPLAY1
+09:59:00.661 INFO follow 'to 3960 120': 2 frames, first new geometry after 19.83300000000054 ms; size [779,459], client [3968,151,784,461], logical [3968.0,151.0,784.0,461.0] scale 0.9936224222183228 on \\.\DISPLAY2
+09:59:00.667 INFO follow 'to 120 120': 2 frames, first new geometry after 8.730600000000777 ms; size [776,436], client [132,172,776,436], logical [75.42857360839844,98.28571319580078,443.4285583496094,249.14285278320312] scale 1.75 on \\.\DISPLAY1
+09:59:00.678 PASS follow: a move by 200,120 physical px moves the logical rectangle by 200/scale,120/scale, within 500 ms
+09:59:00.683 PASS follow: after a resize the frames have the new client size and the geometry its logical size
+09:59:00.689 PASS follow: a minimised window gets frames with no geometry
+09:59:00.694 PASS follow: restored, the geometry is back at the same place and size
+09:59:00.702 PASS follow: on the other monitor the geometry names it and takes its scale (1.0), and the pixels are still the game's
+09:59:00.715 PASS follow: every frame's centre is the game's colour (the capture never lost the window)
+09:59:01.968 ok: game window
+09:59:02.063 ok: the game covers monitor 0
+09:59:02.065 INFO fullscreen part on monitor 0 (\\.\DISPLAY2, scale 1.0)
+09:59:02.926 PASS the fullscreen game is the foreground window (after a click on it if it could not take it)
+09:59:03.968 cap monitor-wgc: output --name \\.\DISPLAY2 --frames 2 --screen-points 5120,720;3845,5 --png %USERPROFILE%\iwannaread-test\.cache\wincap\shots\02-monitor-wgc.png --crop 1080,600,400,240
+09:59:05.347 INFO monitor capture (wgc): backend wgc, size [2560,1440], geometry logical [3840.0,0.0,2560.0,1440.0] scale 1.0, first frame after 15.6924 ms
+09:59:05.362 PASS monitor capture (wgc): backend wgc, source output, frame = the monitor's physical size, geometry = its logical rectangle
+09:59:05.371 PASS monitor capture (wgc): the game's colour at the monitor's centre, its strip at the corner
+09:59:05.390 cap monitor-dxgi: output --name \\.\DISPLAY2 --frames 2 --screen-points 5120,720;3845,5 --dxgi --png %USERPROFILE%\iwannaread-test\.cache\wincap\shots\02-monitor-dxgi.png --crop 1080,600,400,240
+09:59:06.672 INFO monitor capture (dxgi): backend dxgi, size [2560,1440], geometry logical [3840.0,0.0,2560.0,1440.0] scale 1.0, first frame after 18.8339 ms
+09:59:06.679 PASS monitor capture (dxgi): backend dxgi, source output, frame = the monitor's physical size, geometry = its logical rectangle
+09:59:06.685 PASS monitor capture (dxgi): the game's colour at the monitor's centre, its strip at the corner
+09:59:10.254 ok: overlay status
+09:59:13.389 INFO overlay affinity none (reads 0): panel [4420,1154,1400,170], points 5120,904;4440,1304;4446,1180;4155,313
+09:59:13.411 cap overlay-none-wgc: output --name \\.\DISPLAY2 --frames 2 --screen-points 5120,904;4440,1304;4446,1180;4155,313 --png %USERPROFILE%\iwannaread-test\.cache\wincap\shots\03-overlay-none-wgc.png --crop 540,1114,1480,250
+09:59:14.769 INFO affinity none, wgc monitor capture: transparent [40,120,200] panel [24,54,92] grip [234,138,20] block [244,246,243]
+09:59:14.789 cap overlay-none-dxgi: output --name \\.\DISPLAY2 --frames 2 --screen-points 5120,904;4440,1304;4446,1180;4155,313 --dxgi --png %USERPROFILE%\iwannaread-test\.cache\wincap\shots\03-overlay-none-dxgi.png --crop 540,1114,1480,250
+09:59:16.055 INFO affinity none, dxgi monitor capture: transparent [40,120,200] panel [24,54,92] grip [234,138,20] block [244,246,243]
+09:59:16.068 cap overlay-none-window: window --title GAME --frames 2 --points 1280,904;600,1304;606,1180;315,313 --png %USERPROFILE%\iwannaread-test\.cache\wincap\shots\04-window-under-overlay.png
+09:59:17.560 INFO affinity none, window capture: transparent [40,120,200] panel [40,120,200] grip [40,120,200] block [40,120,200]
+09:59:17.573 PASS affinity none (control): the wgc monitor capture shows the overlay (grip 234,138,20 +-1, panel blend +-3)
+09:59:17.578 PASS affinity none (control): the dxgi monitor capture shows the overlay (grip 234,138,20 +-1, panel blend +-3)
+09:59:17.589 PASS affinity none: the window capture shows only the game under the overlay (40,120,200 exactly at all four points)
+09:59:18.686 INFO overlay affinity exclude (reads 17): panel [4420,1154,1400,170], points 5120,904;4440,1304;4446,1180;4155,313
+09:59:18.705 cap overlay-exclude-wgc: output --name \\.\DISPLAY2 --frames 2 --screen-points 5120,904;4440,1304;4446,1180;4155,313 --png %USERPROFILE%\iwannaread-test\.cache\wincap\shots\03-overlay-exclude-wgc.png --crop 540,1114,1480,250
+09:59:20.044 INFO affinity exclude, wgc monitor capture: transparent [40,120,200] panel [40,120,200] grip [40,120,200] block [40,120,200]
+09:59:20.069 cap overlay-exclude-dxgi: output --name \\.\DISPLAY2 --frames 2 --screen-points 5120,904;4440,1304;4446,1180;4155,313 --dxgi --png %USERPROFILE%\iwannaread-test\.cache\wincap\shots\03-overlay-exclude-dxgi.png --crop 540,1114,1480,250
+09:59:21.336 INFO affinity exclude, dxgi monitor capture: transparent [40,120,200] panel [40,120,200] grip [40,120,200] block [40,120,200]
+09:59:21.342 cap overlay-exclude-window: window --title GAME --frames 2 --points 1280,904;600,1304;606,1180;315,313
+09:59:22.654 INFO affinity exclude, window capture: transparent [40,120,200] panel [40,120,200] grip [40,120,200] block [40,120,200]
+09:59:22.668 PASS WDA_EXCLUDEFROMCAPTURE: the wgc monitor capture shows only the game at the panel, grip and block (40,120,200 exactly)
+09:59:22.674 PASS WDA_EXCLUDEFROMCAPTURE: the dxgi monitor capture shows only the game at the panel, grip and block (40,120,200 exactly)
+09:59:22.701 PASS affinity exclude: the window capture shows only the game under the overlay (40,120,200 exactly at all four points)
+09:59:22.724 PASS the game kept the foreground through the captures
+09:59:24.830 PASS the overlay process exited after quit
+09:59:24.831 finish: done
