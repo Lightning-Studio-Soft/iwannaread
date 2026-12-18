@@ -406,12 +406,25 @@ impl Active {
                 stats.pool_recreated += 1;
             }
         }
-        // The usable picture: the content, within the buffer it came in.
-        let usable = (
-            content.Width.min(self.pool_size.Width).max(0) as u32,
-            content.Height.min(self.pool_size.Height).max(0) as u32,
-        );
         self.pool_size = content;
+        let surface = frame.Surface().map_err(|e| err("Surface", e))?;
+        let access: IDirect3DDxgiInterfaceAccess = surface
+            .cast()
+            .map_err(|e| err("IDirect3DDxgiInterfaceAccess", e))?;
+        // SAFETY: the surface is a live D3D11 texture.
+        let tex: ID3D11Texture2D =
+            unsafe { access.GetInterface() }.map_err(|e| err("GetInterface", e))?;
+        let mut desc = Default::default();
+        // SAFETY: a live texture; GetDesc only fills `desc`.
+        unsafe { tex.GetDesc(&mut desc) };
+        // The usable picture: the content, within the buffer it came in.
+        // That is the texture's own size: after a Recreate the pool can
+        // still hand out frames in buffers of an older size (a minimised
+        // window's 256x45 came after the restore in one run).
+        let usable = (
+            (content.Width.max(0) as u32).min(desc.Width),
+            (content.Height.max(0) as u32).min(desc.Height),
+        );
         let (geometry, crop) = match &self.target {
             Target::Window { hwnd, region } => match window_frame(*hwnd, region.as_ref(), usable) {
                 Some((g, c)) => (Some(g), c),
@@ -434,13 +447,6 @@ impl Active {
             .SystemRelativeTime()
             .ok()
             .and_then(|t| system_relative_time(t.Duration));
-        let surface = frame.Surface().map_err(|e| err("Surface", e))?;
-        let access: IDirect3DDxgiInterfaceAccess = surface
-            .cast()
-            .map_err(|e| err("IDirect3DDxgiInterfaceAccess", e))?;
-        // SAFETY: the surface is a live D3D11 texture.
-        let tex: ID3D11Texture2D =
-            unsafe { access.GetInterface() }.map_err(|e| err("GetInterface", e))?;
         let mut buf = self.frames.take(crop.byte_len());
         let read_from = Instant::now();
         let read = self
