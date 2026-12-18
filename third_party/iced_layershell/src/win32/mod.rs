@@ -19,14 +19,32 @@
 //!   drawn as nothing), raised explicitly and carrying the surface's display
 //!   affinity. The whole surface (no region) is one input window over all of
 //!   it;
-//! - a surface that takes the keyboard (the settings sheet) is a topmost
-//!   window that activates when clicked: nothing on Win32 lets a window take
-//!   keys while the game stays active (S6). Opening it never activates it;
-//!   closing it hands the foreground back to the window it took it from;
+//! - a surface that takes the keyboard is a topmost window that can be
+//!   activated: nothing on Win32 lets a window take keys while the game
+//!   stays active (S6). The foreground moves to it in two cases only:
+//!   - `OnDemand` (the settings sheet): opening it never activates it; a
+//!     click on it does;
+//!   - `Exclusive`: opening it shows it and calls `SetForegroundWindow`, as
+//!     it must take keys with no click. The app asks for this only for the
+//!     area picker over a capture card's mirror, where no game window wants
+//!     the keys. Windows may refuse the call (its foreground lock); then it
+//!     activates on a click like a sheet.
+//!
+//!   When it is activated it remembers the window that lost the foreground
+//!   (`WM_ACTIVATE`; Windows gives no handle across processes, so then the
+//!   newest of the last other-process windows the foreground hook saw).
+//!   When it closes, and only if it is still the foreground window itself,
+//!   it hands the foreground back to the first of those that is alive,
+//!   visible, not cloaked and not minimised. If the person switched to
+//!   another window meanwhile, nothing is taken from that window;
 //! - topmost surfaces are re-raised when another process's window comes to
-//!   the foreground, and a z-order query confirms it shortly after and once
-//!   a second (S6: the event alone lost the race). A topmost game started
-//!   later can still cover them;
+//!   the foreground, and a z-order query confirms it shortly after and every
+//!   second (S6: the event alone lost the race). Only windows a person could
+//!   see count as covering ([`cover`]: Explorer's cloaked helper windows do
+//!   not); while the same window keeps covering a surface the query backs
+//!   off up to every 32 s and logs once, and a different window or none
+//!   brings the 1 s check back at once. A topmost game started later can
+//!   still cover them;
 //! - outputs are `EnumDisplayMonitors`: `\\.\DISPLAYn` names, `rcMonitor`,
 //!   and `rcWork` for surfaces that avoid reserved areas. Per-Monitor V2 DPI:
 //!   a surface is placed in its monitor's logical units times that monitor's
@@ -45,6 +63,7 @@ mod dpi;
 #[allow(dead_code)]
 #[path = "../x11/geometry.rs"]
 mod geometry;
+mod cover;
 mod gpu;
 mod sys;
 
@@ -113,10 +132,10 @@ type PxRect = (i32, i32, i32, i32);
 
 /// The shortest gap between two presents of one window.
 const FRAME: Duration = Duration::from_millis(8);
-/// When the z-order is checked again after a foreground change, and how
-/// often while surfaces are open.
+/// When the z-order is checked again after a foreground change. While
+/// surfaces are open it is also checked every `cover::PERIOD`, less often
+/// while one window keeps covering them (`cover::Backoff`).
 const RAISE_CHECKS: [Duration; 2] = [Duration::from_millis(60), Duration::from_millis(300)];
-const RAISE_PERIOD: Duration = Duration::from_secs(1);
 
 fn failed(e: impl Into<Box<dyn std::error::Error + Send + Sync>>) -> Error {
     Error::WindowCreationFailed(e.into())
@@ -248,7 +267,12 @@ where
         modifiers: keyboard::Modifiers::empty(),
         outputs: Vec::new(),
         checks: Vec::new(),
+        cover: cover::Backoff::default(),
         high_surrogate: None,
+        foreign_fg: [sys::foreground()]
+            .into_iter()
+            .filter(|h| !h.is_null())
+            .collect(),
     };
     for font in std::mem::take(&mut backend.fonts) {
         load_font(font);
@@ -358,8 +382,14 @@ where
     outputs: Vec<Output>,
     /// When to check the z-order of the topmost surfaces.
     checks: Vec<Instant>,
+    /// Backs the check off while raising does not help (`cover`).
+    cover: cover::Backoff,
     /// The first half of a UTF-16 pair from `WM_CHAR`.
     high_surrogate: Option<u16>,
+    /// The last windows of other processes that had the foreground, newest
+    /// first (`cover::remember`): where a keyboard surface hands the
+    /// foreground back.
+    foreign_fg: Vec<HWND>,
 }
 
 impl<P> Backend<P>
@@ -614,6 +644,7 @@ where
                 if self.ours(raw.hwnd) {
                     return Ok(());
                 }
+                cover::remember(&mut self.foreign_fg, raw.hwnd);
                 self.raise_all("foreground");
                 let now = Instant::now();
                 self.checks.extend(RAISE_CHECKS.iter().map(|d| now + *d));
@@ -736,10 +767,17 @@ where
                 };
                 let other = raw.lp as HWND;
                 let active = (raw.wp & 0xffff) as u32 != WA_INACTIVE;
-                let ours = self.ours(other);
+                // Windows passes no handle when the window losing the
+                // foreground belongs to another process (the game: seen on
+                // Windows 11), so fall back to the last other-process window
+                // the foreground hook saw that can still take it.
+                let from = cover::hand_back_to(
+                    std::iter::once(other).chain(self.foreign_fg.iter().copied()),
+                    |h| !self.ours(h) && sys::can_take_foreground(h),
+                );
                 if let Some(w) = self.windows.get_mut(&id) {
-                    if active && !other.is_null() && !ours {
-                        w.focus_from = Some(other);
+                    if active && from.is_some() {
+                        w.focus_from = from;
                     }
                     tracing::info!(
                         hwnd = format!("{:#x}", raw.hwnd as usize),
@@ -894,16 +932,25 @@ where
                 }
             }
         }
+        let next = self.cover.after_check(covered.map(|(_, by)| by as usize));
         if let Some((hwnd, by)) = covered {
-            tracing::info!(
-                hwnd = format!("{:#x}", hwnd as usize),
-                covered_by = format!("{:#x}", by as usize),
-                "win32 z-order check: covered, raising"
-            );
+            if next.log {
+                tracing::info!(
+                    hwnd = format!("{:#x}", hwnd as usize),
+                    covered_by = format!("{:#x}", by as usize),
+                    class = sys::class_name(by).as_str(),
+                    "win32 z-order check: covered, raising"
+                );
+            } else if self.cover.repeats() == 1 {
+                tracing::info!(
+                    covered_by = format!("{:#x}", by as usize),
+                    "win32 z-order check: still covered after raising, checking less often"
+                );
+            }
             self.raise_all("z-order check");
         }
-        if !self.windows.is_empty() && self.checks.is_empty() {
-            self.checks.push(now + RAISE_PERIOD);
+        if !self.windows.is_empty() {
+            cover::schedule(&mut self.checks, now, next);
         }
     }
 
@@ -1375,7 +1422,7 @@ where
         }
         self.sync_inputs(id);
         if self.checks.is_empty() {
-            self.checks.push(Instant::now() + RAISE_PERIOD);
+            self.checks.push(Instant::now() + cover::PERIOD);
         }
         Ok(())
     }
@@ -1418,9 +1465,13 @@ where
         let _ = self.uis.remove(&id);
         let hwnd = w.hwnd;
         // Still in front after a click took the foreground: hand it back.
-        if let Some(from) = w.focus_from
-            && sys::foreground() == hwnd
-            && sys::alive(from)
+        // Only to a window that can take it: alive, visible, not cloaked,
+        // not minimised (else the next one the hook saw).
+        if sys::foreground() == hwnd
+            && let Some(from) = cover::hand_back_to(
+                w.focus_from.into_iter().chain(self.foreign_fg.iter().copied()),
+                |h| h != hwnd && !self.ours(h) && sys::can_take_foreground(h),
+            )
         {
             // SAFETY: a window that was in front before ours.
             let ok = unsafe { SetForegroundWindow(from) } != 0;

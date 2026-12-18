@@ -101,6 +101,9 @@ for f in "$r"/*.txt "$r"/*.log "$r"/*.tsv "$r"/*.json "$r"/*.jsonl; do
   # settings file) and the control pipe, which is named after it.
   perl -pi -e 's/([A-Za-z]:(?:\\\\|\\)Users(?:\\\\|\\))[^\\"\s\/]+/${1}USER/g;
     s/(pipe(?:\\\\|\\)iwannaread-)[A-Za-z0-9_.-]+/${1}USER/g' "$f"
+  # The backend logs the class of a window covering the overlay: keep
+  # Windows' own shell classes, write any other program's as "app".
+  perl -pi -e 's/\bclass="(?!(?:Shell_TrayWnd|Shell_SecondaryTrayWnd|ThumbnailDeviceHelperWnd|Progman|WorkerW|Windows\.UI\.Core\.CoreWindow|ApplicationFrameWindow|NotifyIconOverflowWindow|TopLevelWindowForOverflowXamlIsland|XamlExplorerHostIslandWindow|tooltips_class32|#32768|Xaml_WindowedPopupClass|Shell_InputSwitchTopLevelWindow|IwrLayerInput|IwrLayer[A-Za-z]*)")[^"]*"/class="app"/g' "$f"
 done
 # The probe lists every visible window and the logs record the foreground
 # window: keep only the test's own windows (GAME*, iwannaread*) by name.

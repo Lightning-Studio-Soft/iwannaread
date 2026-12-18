@@ -27,6 +27,12 @@ pub mod spec;
 pub mod wayland;
 #[cfg(windows)]
 pub mod win32_version;
+// The Win32 backend's z-order rules live in the vendored iced_layershell,
+// whose own tests do not build outside its repository. They have no Win32
+// calls, so they are tested here, on every platform.
+#[cfg(test)]
+#[path = "../../../third_party/iced_layershell/src/win32/cover.rs"]
+mod win32_cover;
 
 pub use backend::{
     AppKit, Capabilities, CaptureExclusion, InputRegionSupport, LayerShell, ReservedAreas,

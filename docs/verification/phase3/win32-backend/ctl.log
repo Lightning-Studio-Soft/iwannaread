@@ -1,4 +1,4 @@
-ctl status -> 0 (status)
+ctl status -> 1 (status)
 ctl status -> 0 (status)
 ctl status -> 0 (status)
 ctl status -> 0 (status)
@@ -49,6 +49,8 @@ ctl toggle -> 0 {"reply":"ok"}
 ctl arrange -> 0 {"reply":"ok"}
 ctl read -> 0 {"reply":"ok"}
 ctl status -> 0 (status)
+ctl settings -> 0 {"reply":"ok"}
+ctl status -> 0 (status)
 ctl status -> 0 (status)
 ctl game-rect 3840.0 0.0 2560.0 1440.0 -> 0 {"reply":"ok"}
 ctl move 4709 1008 -> 0 {"reply":"ok"}
@@ -65,7 +67,6 @@ ctl status -> 0 (status)
 ctl status -> 0 (status)
 ctl status -> 0 (status)
 ctl quit -> 0 {"reply":"ok"}
-ctl status -> 1 (status)
 ctl status -> 1 (status)
 ctl status -> 0 (status)
 ctl line 8 雨がやっと止んだね。 葵 -> 0 {"reply":"ok"}
