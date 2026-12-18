@@ -41,12 +41,14 @@ On the test PC that gives:
 
 ### Unit tests
 
-- **Linux:** `nix develop -c cargo test -p iwr-capture -p iwr-pipeline` passes. Its 18
+- **Linux:** `nix develop -c cargo test -p iwr-capture -p iwr-pipeline` passes. Its 20
   `windows_maths` tests (and 1 ignored, the conversion timing) are the Windows maths,
   compiled for Linux.
 - **Natively on the Windows PC:** `IWR_WIN_HOST=… scripts/windows/sync.sh test -p iwr-capture`
-  passes at 32ae978a: 78 passed, 1 ignored
-  ([`run15-primary-monitor/native-tests.log`](../verification/phase3/capture/run15-primary-monitor/native-tests.log)).
+  passes at f84fdc17: 80 passed, 1 ignored
+  ([`run19-primary-monitor/native-tests.log`](../verification/phase3/capture/run19-primary-monitor/native-tests.log), taken
+  in run 17; 78 at 32ae978a in
+  [`run15-primary-monitor/native-tests.log`](../verification/phase3/capture/run15-primary-monitor/native-tests.log)).
   That includes `default_backend_on_windows_is_wgc_and_excludes_overlays`. Nothing in the
   unit tests opens a capture: WGC needs a desktop session, and neither Wine nor a session-0
   SSH login has one.
@@ -262,7 +264,7 @@ messages. In runs 15 and 16 the moved geometry came 62 ms after the move (the ca
 and 0.9 ms). The 50 ms poll stays: every other step was seen in 11 to 62 ms, except run 15's
 restore at 564 ms (the restore check has no time bound; that run's restore had one frame).
 
-## Runs 6 to 16
+## Runs 6 to 19
 
 | Run | Commit | Fullscreen part on | Result |
 |---|---|---|---|
@@ -277,6 +279,16 @@ restore at 564 ms (the restore check has no time bound; that run's restore had o
 | 14 | 6257b878 | primary, only | refused (a window that is not the test's), and the follow to the other monitor failed (below) |
 | 15 | 32ae978a | primary, only | **31 of 31** |
 | 16 | 32ae978a | second, only | **31 of 31** |
+| 17 | f84fdc17 | primary, only | 27 of 34: a window that is not the test's came up over the game during the overlay part (crops skipped, the game lost the foreground); the native tests passed first |
+| 18 | f84fdc17 | primary, only | refused: the desktop was in use |
+| 19 | f84fdc17 | primary, only | **31 of 31** |
+
+Run 19 ([`run19-primary-monitor/`](../verification/phase3/capture/run19-primary-monitor/)) is the final code,
+f84fdc17: the monitor re-reads ("Monitor captures after a DPI or layout change") and the
+re-read after `ACCESS_LOST`, on the HDR primary; `monitor_changes` is 0 in both monitor
+captures, as nothing changed the display settings. Its eight PNGs show only the test's
+windows. The second monitor's run at the final code is run 16, at 32ae978a: f84fdc17
+changed only how the monitor's place is read again.
 
 Runs 6 to 14 are history: what each found is below or above, and runs 15 and 16 repeat every
 check at the current code.
@@ -328,14 +340,41 @@ WinRT classes `Send`), and the WinRT Direct3D device over a D3D11 device made wi
 `SINGLETHREADED`. DXGI uses plain COM D3D11 and DXGI objects with no apartment rules. The
 probe and the PC runs use one thread, so the cross-thread case is reasoned, not run.
 
-## DXGI after a DPI or layout change
+## Monitor captures after a DPI or layout change
 
-DXGI reads its monitor's place and scale again once a second during a capture
-(`DxgiStats::monitor_changes`), so a scale or arrangement change that doesn't end the
-duplication still gives the right geometry. A change of mode or resolution ends it with
-`ACCESS_LOST`: the duplication is made again (with the colour space and white level read
-again), and the monitor's place and scale are read on the next pass. Not run on the PC: it means changing
-the display settings of a desktop people use.
+A scale change without a mode change (a 3840x2160 monitor from 175 % to 150 %) keeps the
+frames 3840x2160 but moves the monitor's logical rectangle from 2194 to 2560 units wide, and
+a layout change on another monitor can move this one's origin. Neither ends the capture.
+So both backends read the monitor's place and scale again during a capture
+(`maths::PlaceWatch`, `maths::take_reading`):
+
+- once a second, as display settings change by hand and a reading enumerates the monitors;
+- WGC also when a frame of another size comes, and DXGI right after `ACCESS_LOST` (a mode
+  or resolution change, where the duplication is made again with the colour space and white
+  level read again);
+- when the place or scale changed, WGC sends the last picture again with the new geometry,
+  so a desktop that doesn't redraw still gets it. `monitor_changes` in both backends' stats
+  counts the changes.
+
+Before f84fdc17 a WGC monitor capture kept the place and scale it read at start, and DXGI
+re-read them only on its own one-second tick. Unit tests:
+`a_monitors_place_is_read_again_each_second_and_on_a_new_frame_size`,
+`a_scale_change_without_a_mode_change_gives_the_new_geometry`. Not run on the PC: it means
+changing the display settings of a desktop people use.
+
+## Known limit: a partial window frame and the read region
+
+A window frame in an older, smaller buffer ("Frames in an older, smaller buffer") holds only
+the top-left part of the window. The pipeline clips its read region to the frame
+(`crates/pipeline/src/capture.rs`, the `clip(&geom.logical_to_frame(...), &frame.bounds())`
+in `place`). When the region and the part don't overlap, for example a subtitle region at
+the bottom of the window and a part cut above it, the region is empty and reading stops
+(`observe` returns while `roi` is `None`) until a frame of the whole window arrives. A game
+that doesn't repaint may not send one for a while. The capture crate can't fill the pixels it
+was not given; the next frame in a buffer of the new size ends it. In runs 15 and 16 the part
+was 779x459 of a 784x461 client, so a region would lose at most its last 2 to 5 pixels.
+Not changed here: the fix would be in the pipeline (keep reading the last whole frame, or
+read the part of the region that is held).
 
 ## Runs 15 and 16: both monitors (31 of 31 each)
 
@@ -379,8 +418,8 @@ Every PNG was looked at: each shows only the test game, the S7 overlay, or a cro
   frame it did deliver is now described as the part it holds ("Frames in an older, smaller
   buffer").
 - A change of the SDR white level during a capture on the PC (unit test only: "HDR monitors").
-- DXGI geometry after a DPI or layout change during a capture (reasoned, not run: "DXGI after
-  a DPI or layout change").
+- A scale or layout change during a monitor capture on the PC, for WGC and for DXGI (unit
+  tests only: "Monitor captures after a DPI or layout change").
 - A WGC capture polled from a thread other than the one that started it ("Threads and
   apartments").
 
