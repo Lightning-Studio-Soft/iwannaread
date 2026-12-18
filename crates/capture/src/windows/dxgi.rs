@@ -45,7 +45,7 @@ use windows::core::Interface;
 use crate::clock::{self, ClockSource};
 use crate::pacing::Pacer;
 use crate::windows::d3d::{Staging, device, err};
-use crate::windows::maths::{ScrgbToSrgb, dxgi_rotation};
+use crate::windows::maths::{ScrgbToSrgb, WhiteLevelWatch, dxgi_rotation};
 use crate::windows::win32::{self, DpiAware, Monitor};
 use crate::{
     CaptureCapabilities, CaptureError, CaptureSource, CaptureTarget, Frame, FrameData,
@@ -88,6 +88,11 @@ pub struct DxgiStats {
     pub format: i32,
     pub format_name: String,
     pub duplicate_call: String,
+    /// SDR white level changes seen during the capture (read each second).
+    pub sdr_white_changes: u64,
+    /// Changes of the monitor's place or scale seen during the capture
+    /// (read each second).
+    pub monitor_changes: u64,
 }
 
 fn color_space_name(cs: i32) -> &'static str {
@@ -116,8 +121,13 @@ struct Active {
     ctx: ID3D11DeviceContext,
     dup: Option<IDXGIOutputDuplication>,
     rotation: Transform,
-    /// FP16 desktops: scRGB to 8-bit sRGB at the monitor's SDR white level.
+    /// FP16 desktops: scRGB to 8-bit sRGB at the monitor's SDR white level,
+    /// and the watch that keeps that level current.
     convert: Option<ScrgbToSrgb>,
+    white_watch: Option<WhiteLevelWatch>,
+    /// When the monitor's place and scale are read again (each second: a
+    /// DPI or layout change need not end the duplication).
+    next_monitor_check: Instant,
     staging: Staging,
     pacer: Pacer,
     sequence: u64,
@@ -312,6 +322,7 @@ impl Active {
         stats.format = format.0;
         stats.format_name = format_name(format).into();
         self.convert = None;
+        self.white_watch = None;
         stats.sdr_white = None;
         if format == DXGI_FORMAT_R16G16B16A16_FLOAT {
             // An SDR desktop in FP16 has its white at 1.0.
@@ -326,6 +337,7 @@ impl Active {
             };
             stats.sdr_white = Some(white);
             self.convert = Some(ScrgbToSrgb::new(white));
+            self.white_watch = Some(WhiteLevelWatch::new(white, Instant::now()));
         } else if format != DXGI_FORMAT_B8G8R8A8_UNORM {
             return Err(CaptureError::Unsupported(format!(
                 "desktop duplication in DXGI format {}",
@@ -336,6 +348,29 @@ impl Active {
         self.rotation = dxgi_rotation(desc.Rotation.0);
         self.dup = Some(dup);
         Ok(())
+    }
+
+    /// Each second: read the SDR white level again (FP16 desktops) and the
+    /// monitor's place and scale, so a moved slider or a DPI change takes
+    /// effect without the duplication being made again.
+    fn refresh(&mut self, now: Instant, stats: &mut DxgiStats) {
+        if let Some(watch) = &mut self.white_watch
+            && watch.due(now)
+            && let Some(conv) = watch.update(now, sdr_white(&self.monitor.px.device))
+        {
+            self.convert = Some(conv);
+            stats.sdr_white = Some(watch.white());
+            stats.sdr_white_changes += 1;
+        }
+        if now >= self.next_monitor_check {
+            self.next_monitor_check = now + WhiteLevelWatch::INTERVAL;
+            if let Some(m) = win32::find_monitor(&self.monitor.px.device)
+                && (m.logical != self.monitor.logical || m.px.scale != self.monitor.px.scale)
+            {
+                self.monitor = m;
+                stats.monitor_changes += 1;
+            }
+        }
     }
 
     fn deliver(&mut self, mut f: Frame, now: Instant, stats: &mut DxgiStats) -> Frame {
@@ -438,6 +473,8 @@ impl CaptureSource for DxgiCapture {
             dup: None,
             rotation: Transform::Normal,
             convert: None,
+            white_watch: None,
+            next_monitor_check: Instant::now() + WhiteLevelWatch::INTERVAL,
             staging: Staging::default(),
             pacer: Pacer::new(self.pacing),
             sequence: 0,
@@ -461,6 +498,7 @@ impl CaptureSource for DxgiCapture {
             .ok_or_else(|| CaptureError::Backend("next_frame before start".into()))?;
         loop {
             let now = Instant::now();
+            a.refresh(now, stats);
             if a.pacer.idle_due(now)
                 && let Some(f) = a.idle_frame(now, stats)
             {

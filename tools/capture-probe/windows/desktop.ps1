@@ -185,7 +185,7 @@ $steps = "move 200 120; size 800 500; min; restore"
 if ($B -ge 0) { $MBW = $mons.monitors[$B].work; $steps += "; to $($MBW[0] + 120) $($MBW[1] + 120); to $gx $gy" }
 $fo = Cap follow follow --title GAME-capture --steps $steps --log "$Run\follow.jsonl"
 $b0 = $fo.before
-Info "follow: first frame $($fo.first_frame_after_ms) ms after start (the steps wait for it); first FrameArrived $($fo.stats.first_arrival_ms) ms, first present $($fo.stats.first_present_ms) ms, slowest read-back $($fo.stats.readback_ms_max) ms"
+Info "follow: first frame $($fo.first_frame_after_ms) ms after start (the steps wait for it); first FrameArrived $($fo.stats.first_arrival_ms) ms, first present $($fo.stats.first_present_ms) ms, slowest read-back $($fo.stats.readback_ms_max) ms; frames in an older, smaller buffer dropped: $($fo.stats.stale_buffer), pool remade $($fo.stats.pool_recreated) times"
 foreach ($s in $fo.steps) {
   $g = $s.last_geometry
   Info "follow '$($s.step)': $($s.frames) frames, first new geometry after $($s.first_new_geometry_ms) ms (the call itself $([math]::Round($s.call_ms, 1)) ms); size [$(J $s.last_size)], client [$(J $s.client_px_after)], logical $(if ($g) { "[$($g.logical.x),$($g.logical.y),$($g.logical.width),$($g.logical.height)] scale $($g.scale_x) on $($g.output)" } else { 'none (minimised)' })"
@@ -250,7 +250,7 @@ foreach ($meth in 'wgc', 'dxgi') {
   $f = $o.frames[-1]
   Info "monitor capture ($meth): backend $($o.backend), size [$(J $f.size)], geometry logical [$($f.geometry.logical.x),$($f.geometry.logical.y),$($f.geometry.logical.width),$($f.geometry.logical.height)] scale $($f.geometry.scale_x), first frame after $($o.stats.first_frame_ms) ms"
   if ($meth -eq 'dxgi') {
-    Info "monitor capture (dxgi): output colour space $($o.stats.color_space) $($o.stats.color_space_name), $($o.stats.bits_per_color) bits, peak $($o.stats.max_luminance) nits, advanced colour $($o.stats.advanced_color); $($o.stats.duplicate_call) hands back $($o.stats.format_name) ($($o.stats.format)), slowest read-back $($o.stats.readback_ms_max) ms; SDR white $(if ($null -ne $o.stats.sdr_white) { "$($o.stats.sdr_white) x 80 = $([math]::Round($o.stats.sdr_white * 80)) nits" } else { 'not needed' })"
+    Info "monitor capture (dxgi): output colour space $($o.stats.color_space) $($o.stats.color_space_name), $($o.stats.bits_per_color) bits, peak $($o.stats.max_luminance) nits, advanced colour $($o.stats.advanced_color); $($o.stats.duplicate_call) hands back $($o.stats.format_name) ($($o.stats.format)), slowest read-back $($o.stats.readback_ms_max) ms; SDR white $(if ($null -ne $o.stats.sdr_white) { "$($o.stats.sdr_white) x 80 = $([math]::Round($o.stats.sdr_white * 80)) nits" } else { 'not needed' }); changes seen: SDR white $($o.stats.sdr_white_changes), monitor $($o.stats.monitor_changes)"
     Check 'monitor capture (dxgi): an HDR output is duplicated in FP16 and converted at its SDR white level, an SDR one in BGRA8' {
       if ($o.stats.advanced_color) { ($o.stats.format_name -eq 'R16G16B16A16_FLOAT') -and ($o.stats.sdr_white -gt 0) } else { $o.stats.format_name -in 'B8G8R8A8_UNORM', 'R16G16B16A16_FLOAT' } }
   }

@@ -45,7 +45,9 @@ use windows::core::Interface;
 use crate::clock::{self, ClockSource};
 use crate::pacing::Pacer;
 use crate::windows::d3d::{Staging, device, err};
-use crate::windows::maths::{client_in_frame, parse_handle, region_in, system_relative_time};
+use crate::windows::maths::{
+    client_in_frame, parse_handle, region_in, system_relative_time, usable_picture,
+};
 use crate::windows::win32::{self, GEOMETRY_POLL, Monitor, PROVIDER_ID};
 use crate::{
     CaptureCapabilities, CaptureError, CaptureSource, CaptureTarget, Frame, FrameData,
@@ -55,10 +57,33 @@ use crate::{
 /// Windows.Graphics.Capture exists here (Windows 10 1903 and later, and a
 /// session with a desktop: not session 0).
 pub fn wgc_available() -> bool {
-    // SAFETY: plain WinRT initialisation for this thread; a thread already
-    // initialised another way keeps it (the error is ignored).
-    let _ = unsafe { RoInitialize(RO_INIT_MULTITHREADED) };
+    join_mta();
     GraphicsCaptureSession::IsSupported().unwrap_or(false)
+}
+
+/// Puts the calling thread in the multithreaded apartment, once per thread.
+///
+/// The session may be started on one thread and polled from another (the
+/// pipeline's capture thread). Every WinRT object it keeps is agile: the
+/// item, the session, the frame pool (`CreateFreeThreaded`) and its frames
+/// (the windows crate marks only agile classes `Send`), and the Direct3D
+/// device wrapper over a device made without `SINGLETHREADED`. So any
+/// apartment may call them; what each thread needs is to be in one, and a
+/// thread that never initialised COM is only in the implicit MTA while some
+/// other thread keeps the MTA alive. `start` and `next_frame` call this.
+fn join_mta() {
+    thread_local! {
+        static JOINED: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+    }
+    JOINED.with(|j| {
+        if !j.get() {
+            // SAFETY: plain WinRT initialisation for this thread; a thread
+            // already initialised another way keeps it (the error is ignored,
+            // and the thread never uninitialises, so the count can't drop).
+            let _ = unsafe { RoInitialize(RO_INIT_MULTITHREADED) };
+            j.set(true);
+        }
+    });
 }
 
 /// Counters for tests and the probe.
@@ -77,6 +102,9 @@ pub struct WgcStats {
     pub geometry_changes: u64,
     /// Frame pool re-creations after a size change.
     pub pool_recreated: u64,
+    /// Frames dropped because their buffer was smaller than their content
+    /// (an older size, handed out after a `Recreate`).
+    pub stale_buffer: u64,
     pub cursor_off: bool,
     pub border_off: bool,
     /// From `StartCapture` to the first delivered frame.
@@ -417,14 +445,20 @@ impl Active {
         let mut desc = Default::default();
         // SAFETY: a live texture; GetDesc only fills `desc`.
         unsafe { tex.GetDesc(&mut desc) };
-        // The usable picture: the content, within the buffer it came in.
-        // That is the texture's own size: after a Recreate the pool can
-        // still hand out frames in buffers of an older size (a minimised
-        // window's 256x45 came after the restore in one run).
-        let usable = (
-            (content.Width.max(0) as u32).min(desc.Width),
-            (content.Height.max(0) as u32).min(desc.Height),
-        );
+        // The picture, when the frame's texture holds all of it. After a
+        // Recreate the pool can still hand out frames in buffers of an older
+        // size (a minimised window's 256x45 came after the restore in one
+        // run): such a frame is dropped, as its picture is cut and its
+        // geometry would not match; the pool is already being remade at the
+        // new size above, and the next frame comes in it.
+        let Some(usable) = usable_picture(
+            (content.Width.max(0) as u32, content.Height.max(0) as u32),
+            (desc.Width, desc.Height),
+        ) else {
+            stats.stale_buffer += 1;
+            let _ = frame.Close();
+            return Ok(None);
+        };
         let (geometry, crop) = match &self.target {
             Target::Window { hwnd, region } => match window_frame(*hwnd, region.as_ref(), usable) {
                 Some((g, c)) => (Some(g), c),
@@ -566,6 +600,7 @@ impl CaptureSource for WgcCapture {
     }
 
     fn next_frame(&mut self, timeout: Duration) -> Result<Option<Frame>, CaptureError> {
+        join_mta();
         let deadline = Instant::now() + timeout;
         let stats = &mut self.stats;
         let a = self

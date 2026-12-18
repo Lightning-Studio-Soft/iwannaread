@@ -117,6 +117,8 @@ pub fn monitors() -> Vec<Monitor> {
 }
 
 fn monitor_px(h: isize) -> Option<MonitorPx> {
+    // SAFETY: MONITORINFOEXW is plain data (integers, a RECT pair and a u16
+    // array), for which all zeros is a valid value.
     let mut info: MONITORINFOEXW = unsafe { std::mem::zeroed() };
     info.monitorInfo.cbSize = std::mem::size_of::<MONITORINFOEXW>() as u32;
     // SAFETY: a monitor handle from EnumDisplayMonitors and a sized struct.

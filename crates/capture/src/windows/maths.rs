@@ -329,6 +329,61 @@ impl ScrgbToSrgb {
     }
 }
 
+/// The part of a Windows.Graphics.Capture frame that holds the item's
+/// picture: its `ContentSize`, when the frame's texture holds all of it.
+/// `None` when the texture is smaller: after a `Recreate` the pool can still
+/// hand out a frame in a buffer of an older size (a minimised window's
+/// 256x45 after the restore), whose picture would be cut and whose geometry
+/// would not match. Such a frame is dropped; the next one comes in a buffer
+/// of the new size.
+pub fn usable_picture(content: (u32, u32), texture: (u32, u32)) -> Option<(u32, u32)> {
+    let fits = content.0 > 0 && content.1 > 0 && texture.0 >= content.0 && texture.1 >= content.1;
+    fits.then_some(content)
+}
+
+/// Keeps an HDR monitor's SDR white level current during a capture: the
+/// level is read again every [`Self::INTERVAL`], and the converter rebuilt
+/// only when it changed. Windows' SDR brightness slider changes it without
+/// a mode change, so DXGI duplication goes on without `ACCESS_LOST`.
+pub struct WhiteLevelWatch {
+    white: f32,
+    next_check: std::time::Instant,
+}
+
+impl WhiteLevelWatch {
+    /// Once a second: the slider is moved by hand, reading the level costs a
+    /// display-configuration query, and rebuilding the table under 3 ms.
+    pub const INTERVAL: std::time::Duration = std::time::Duration::from_secs(1);
+
+    pub fn new(white: f32, now: std::time::Instant) -> Self {
+        Self {
+            white,
+            next_check: now + Self::INTERVAL,
+        }
+    }
+
+    pub fn white(&self) -> f32 {
+        self.white
+    }
+
+    /// Whether the level should be read again at `now`.
+    pub fn due(&self, now: std::time::Instant) -> bool {
+        now >= self.next_check
+    }
+
+    /// Takes a fresh reading (`None`: Windows did not say, so the last level
+    /// stays) and returns a new converter when the level changed.
+    pub fn update(&mut self, now: std::time::Instant, read: Option<f32>) -> Option<ScrgbToSrgb> {
+        self.next_check = now + Self::INTERVAL;
+        let w = read.filter(|w| w.is_finite() && *w > 0.0)?;
+        if (w - self.white).abs() < 1e-3 {
+            return None;
+        }
+        self.white = w;
+        Some(ScrgbToSrgb::new(w))
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -571,6 +626,57 @@ mod tests {
         }
         println!("table {table_ms:.1} ms; 3840x2160 frame, best of 10: {best:.1} ms");
         assert!(dst.iter().any(|&b| b != 0));
+    }
+
+    #[test]
+    fn a_frame_in_a_smaller_older_buffer_is_not_used() {
+        // Run 10: the restored window's content in the minimised one's buffer.
+        assert_eq!(usable_picture((778, 488), (256, 45)), None);
+        assert_eq!(usable_picture((778, 488), (778, 45)), None);
+        assert_eq!(usable_picture((778, 488), (256, 488)), None);
+        // A grown window's first frame in the old buffer is dropped too.
+        assert_eq!(usable_picture((800, 500), (778, 488)), None);
+        // A shrunk window's picture sits in the top-left of a bigger buffer.
+        assert_eq!(usable_picture((776, 436), (778, 488)), Some((776, 436)));
+        assert_eq!(usable_picture((936, 536), (936, 536)), Some((936, 536)));
+        assert_eq!(usable_picture((0, 0), (256, 45)), None);
+    }
+
+    #[test]
+    fn the_white_level_is_read_again_each_second_and_a_change_rebuilds_the_table() {
+        let t0 = std::time::Instant::now();
+        let mut w = WhiteLevelWatch::new(3.0, t0);
+        assert!(!w.due(t0));
+        assert!(!w.due(t0 + std::time::Duration::from_millis(999)));
+        let t1 = t0 + WhiteLevelWatch::INTERVAL;
+        assert!(w.due(t1));
+        // Unchanged, or not reported: no new table, the old level stays.
+        assert!(w.update(t1, Some(3.0)).is_none());
+        assert!(!w.due(t1));
+        assert!(w.update(t1, None).is_none());
+        assert!(w.update(t1, Some(0.0)).is_none());
+        assert_eq!(w.white(), 3.0);
+        // The slider moved from 240 to 400 nits: the game's colour, composed at
+        // the new level, converts back to itself with the new table only.
+        let src: Vec<u8> = [40u8, 120, 200]
+            .iter()
+            .map(|&c| srgb_decode(c) * 5.0)
+            .chain([1.0])
+            .flat_map(|v| f32_to_f16(v).to_le_bytes())
+            .collect();
+        let mut stale = [0u8; 4];
+        ScrgbToSrgb::new(3.0).row(&src, &mut stale);
+        assert_ne!([stale[2], stale[1], stale[0]], [40, 120, 200]);
+        let t2 = t1 + WhiteLevelWatch::INTERVAL;
+        let conv = w
+            .update(t2, Some(5.0))
+            .expect("a changed level rebuilds the table");
+        assert_eq!(w.white(), 5.0);
+        let mut dst = [0u8; 4];
+        conv.row(&src, &mut dst);
+        for (got, want) in [dst[2], dst[1], dst[0]].into_iter().zip([40u8, 120, 200]) {
+            assert!(got.abs_diff(want) <= 1, "{dst:?}");
+        }
     }
 
     #[test]
