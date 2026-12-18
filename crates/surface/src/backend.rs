@@ -283,19 +283,30 @@ impl SurfaceBackend for Win32 {
 /// overlay stays in its captures. The backend logs the call's result per
 /// window (`affinity` in "win32 window opened").
 fn win32_capture_exclusion() -> CaptureExclusion {
+    let shown = std::env::var_os(WIN32_SHOW_IN_CAPTURE).is_some_and(|v| v == "1");
     #[cfg(windows)]
-    {
-        match crate::win32_version::current() {
-            Some(v) if v.wine => CaptureExclusion::NotExcluded,
-            Some(v) if v.build >= 19041 => CaptureExclusion::Excluded,
-            Some(_) => CaptureExclusion::BlackedOut,
-            None => CaptureExclusion::NotExcluded,
-        }
-    }
+    let system = match crate::win32_version::current() {
+        Some(v) if v.wine => CaptureExclusion::NotExcluded,
+        Some(v) if v.build >= 19041 => CaptureExclusion::Excluded,
+        Some(_) => CaptureExclusion::BlackedOut,
+        None => CaptureExclusion::NotExcluded,
+    };
+    // The plan, for tools that describe the backend from elsewhere.
     #[cfg(not(windows))]
-    {
-        // The plan, for tools that describe the backend from elsewhere.
-        CaptureExclusion::Excluded
+    let system = CaptureExclusion::Excluded;
+    win32_exclusion(shown, system)
+}
+
+/// The Win32 backend's evidence switch: `1` leaves its windows visible to
+/// screen captures (`third_party/iced_layershell/src/win32/sys.rs`
+/// `exclude_from_capture`), so the overlay is in every capture then.
+pub const WIN32_SHOW_IN_CAPTURE: &str = "IWR_WIN32_SHOW_IN_CAPTURE";
+
+fn win32_exclusion(shown_in_capture: bool, system: CaptureExclusion) -> CaptureExclusion {
+    if shown_in_capture {
+        CaptureExclusion::NotExcluded
+    } else {
+        system
     }
 }
 
@@ -467,6 +478,21 @@ mod tests {
         assert!(overlay_in_capture(false, CaptureExclusion::BlackedOut));
         s.exclude_from_capture = false;
         assert_eq!(Win32.capture_exclusion(&s), CaptureExclusion::NotExcluded);
+    }
+
+    #[test]
+    fn the_win32_evidence_switch_puts_the_overlay_in_captures() {
+        for system in [
+            CaptureExclusion::Excluded,
+            CaptureExclusion::BlackedOut,
+            CaptureExclusion::NotExcluded,
+        ] {
+            assert_eq!(win32_exclusion(false, system), system);
+            let shown = win32_exclusion(true, system);
+            assert_eq!(shown, CaptureExclusion::NotExcluded);
+            // The OCR guard then knows an output capture holds the overlay.
+            assert!(overlay_in_capture(false, shown));
+        }
     }
 
     #[test]

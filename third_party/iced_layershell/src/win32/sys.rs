@@ -12,9 +12,11 @@ use std::cell::{Cell, RefCell};
 use std::ptr::{null, null_mut};
 use std::sync::atomic::{AtomicBool, AtomicIsize, Ordering};
 
+use super::cover;
 use windows_sys::Win32::Foundation::{
     GetLastError, HINSTANCE, HWND, LPARAM, LRESULT, RECT, WPARAM,
 };
+use windows_sys::Win32::Graphics::Dwm::{DWMWA_CLOAKED, DwmGetWindowAttribute};
 use windows_sys::Win32::Graphics::Gdi::{
     EnumDisplayMonitors, GetMonitorInfoW, HDC, HMONITOR, MONITOR_DEFAULTTOPRIMARY, MONITORINFO,
     MONITORINFOEXW, MonitorFromWindow,
@@ -27,7 +29,9 @@ use windows_sys::Win32::UI::HiDpi::{
     MDT_EFFECTIVE_DPI, SetProcessDpiAwarenessContext,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    CreateWindowExW, DefWindowProcW, EVENT_SYSTEM_FOREGROUND, GW_HWNDPREV, GetForegroundWindow,
+    CreateWindowExW, DefWindowProcW, EVENT_SYSTEM_FOREGROUND, GW_HWNDPREV, GWL_EXSTYLE,
+    GetClassNameW, GetForegroundWindow, GetLayeredWindowAttributes, GetWindowLongW, LWA_ALPHA,
+    WS_EX_LAYERED,
     GetWindow, GetWindowRect, HCURSOR, HTCLIENT, HWND_BOTTOM, HWND_TOPMOST, IDC_ARROW, IsWindow,
     IsWindowVisible, LoadCursorW, MA_NOACTIVATE, PostMessageW, RegisterClassExW, SWP_NOACTIVATE,
     SWP_NOMOVE, SWP_NOSIZE, SetCursor, SetWindowDisplayAffinity, SetWindowPos,
@@ -260,11 +264,13 @@ pub fn restack(hwnd: HWND, top: bool) -> bool {
     }
 }
 
-/// The first visible window not ours above `hwnd` that overlaps it: the
+/// The first window above `hwnd` that really covers it ([`cover::covers`]:
+/// visible, not ours, not cloaked, not fully transparent, overlapping): the
 /// z-order query that confirms a re-raise (S6: the foreground event alone
 /// lost the race).
 pub fn covered_by(hwnd: HWND, ours: &dyn Fn(HWND) -> bool) -> Option<HWND> {
-    let me = window_rect(hwnd);
+    let r = window_rect(hwnd);
+    let me = (r.left, r.top, r.right, r.bottom);
     // SAFETY: a z-order walk; each handle comes from the previous call.
     let mut w = unsafe { GetWindow(hwnd, GW_HWNDPREV) };
     let mut steps = 0;
@@ -274,7 +280,14 @@ pub fn covered_by(hwnd: HWND, ours: &dyn Fn(HWND) -> bool) -> Option<HWND> {
         let visible = unsafe { IsWindowVisible(w) } != 0;
         if visible && !ours(w) {
             let r = window_rect(w);
-            if r.left < me.right && me.left < r.right && r.top < me.bottom && me.top < r.bottom {
+            let above = cover::Above {
+                ours: false,
+                visible,
+                cloaked: cloaked(w),
+                rect: (r.left, r.top, r.right, r.bottom),
+                layered_alpha: layered_alpha(w),
+            };
+            if cover::covers(me, &above) {
                 return Some(w);
             }
         }
@@ -282,6 +295,44 @@ pub fn covered_by(hwnd: HWND, ours: &dyn Fn(HWND) -> bool) -> Option<HWND> {
         w = unsafe { GetWindow(w, GW_HWNDPREV) };
     }
     None
+}
+
+/// DWM does not draw the window (`DWMWA_CLOAKED`): on another virtual
+/// desktop, a suspended app, or a shell helper.
+fn cloaked(hwnd: HWND) -> bool {
+    let mut v = 0u32;
+    // SAFETY: a 4-byte out-pointer for a 4-byte attribute.
+    let hr = unsafe {
+        DwmGetWindowAttribute(
+            hwnd,
+            DWMWA_CLOAKED as u32,
+            (&mut v as *mut u32).cast(),
+            std::mem::size_of::<u32>() as u32,
+        )
+    };
+    hr == 0 && v != 0
+}
+
+/// The constant alpha of a layered window that set one with `LWA_ALPHA`.
+fn layered_alpha(hwnd: HWND) -> Option<u8> {
+    // SAFETY: plain query.
+    let ex = unsafe { GetWindowLongW(hwnd, GWL_EXSTYLE) } as u32;
+    if ex & WS_EX_LAYERED == 0 {
+        return None;
+    }
+    let (mut key, mut alpha, mut flags) = (0u32, 0u8, 0u32);
+    // SAFETY: valid out-pointers; it fails for windows drawn with
+    // UpdateLayeredWindow, which have no constant alpha.
+    let ok = unsafe { GetLayeredWindowAttributes(hwnd, &mut key, &mut alpha, &mut flags) } != 0;
+    (ok && flags & LWA_ALPHA != 0).then_some(alpha)
+}
+
+/// A window's class name, for logs (never its title).
+pub fn class_name(hwnd: HWND) -> String {
+    let mut buf = [0u16; 256];
+    // SAFETY: the buffer and its length match.
+    let n = unsafe { GetClassNameW(hwnd, buf.as_mut_ptr(), buf.len() as i32) };
+    String::from_utf16_lossy(&buf[..n.max(0) as usize])
 }
 
 /// Keep a window out of screen captures: `WDA_EXCLUDEFROMCAPTURE`, or
@@ -520,8 +571,11 @@ fn common(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM, role: Role) -> Option<LR
                 lp,
                 screen: (0, 0),
             });
-            // Let DefWindowProc see keys too (Alt+F4 and the system menu),
-            // but not on windows that never take the keyboard.
+            // Queued for the backend, then passed to DefWindowProc for every
+            // role: it keeps the default handling of focus, activation and
+            // system keys (Alt+F4 reaches WM_CLOSE below, which the app owns).
+            // Only a keyboard surface ever gets keys: overlay and input
+            // windows are never activated.
             None
         }
         // The backend lays the window out again at the new DPI, in logical

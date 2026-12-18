@@ -240,8 +240,44 @@ function Activate($title, $x, $y) {
   Inject "move $x $y; sleep 300; click; sleep 500" | Out-Null
   return ((Fg).title -eq $title)
 }
-# The z-order (top first) of the test's windows on the desktop.
-function Order { @((Probe windows).windows | ForEach-Object { $_.window.title } | Where-Object { $_ -match '^(GAME|iwannaread)' }) }
+# Windows' own shell classes, recorded by name. Any other program's window is
+# written 'app': its class would name a program installed on the PC.
+$SHELL_CLASSES = '^(Shell_TrayWnd|Shell_SecondaryTrayWnd|ThumbnailDeviceHelperWnd|Progman|WorkerW|Windows\.UI\.Core\.CoreWindow|ApplicationFrameWindow|NotifyIconOverflowWindow|TopLevelWindowForOverflowXamlIsland|XamlExplorerHostIslandWindow|tooltips_class32|#32768|Xaml_WindowedPopupClass|Shell_InputSwitchTopLevelWindow)$'
+function ForeignName($w) {
+  $c = [string]$w.window.class
+  $n = if ($c -match $SHELL_CLASSES) { "foreign $c" } else { 'foreign app' }
+  if ($w.cloaked) { $n += ' (cloaked)' }
+  $n
+}
+function Overlaps($a, $b) { ($a[0] -lt $b[0] + $b[2]) -and ($b[0] -lt $a[0] + $a[2]) -and ($a[1] -lt $b[1] + $b[3]) -and ($b[1] -lt $a[1] + $a[3]) }
+# The z-order (top first): the test's windows by title, and every other
+# visible window above the overlay as 'foreign <class>' (never its title).
+# Other programs' windows below the overlay are left out.
+function Order {
+  $out = @(); $seen = $false
+  foreach ($w in (Probe windows).windows) {
+    $t = [string]$w.window.title
+    if ($t -match '^(GAME|iwannaread)') { $out += $t; if ($t -eq 'iwannaread-overlay') { $seen = $true }; continue }
+    if (-not $seen) { $out += (ForeignName $w) }
+  }
+  $out
+}
+# Other programs' windows above the overlay that a person could see over it:
+# not cloaked, not empty, overlapping it. Each as 'foreign <class> at x,y wxh'.
+function Covering {
+  $ws = @((Probe windows).windows)
+  $ov = $ws | Where-Object { $_.window.title -eq 'iwannaread-overlay' } | Select-Object -First 1
+  if (-not $ov) { return @('no overlay window') }
+  $out = @()
+  foreach ($w in $ws) {
+    if ($w -eq $ov) { break }
+    if ([string]$w.window.title -match '^(GAME|iwannaread)') { continue }
+    $r = @($w.rect)
+    if ($w.cloaked -or $r[2] -le 0 -or $r[3] -le 0 -or -not (Overlaps $r @($ov.rect))) { continue }
+    $out += "$(ForeignName $w) at $($r[0]),$($r[1]) $($r[2])x$($r[3])"
+  }
+  $out
+}
 function Above($a, $b) {
   $o = Order; $ia = [array]::IndexOf($o, $a); $ib = [array]::IndexOf($o, $b)
   ($ia -ge 0) -and ($ib -ge 0) -and ($ia -lt $ib)
@@ -377,6 +413,9 @@ Inject "move $cx $cy; sleep 200; click; sleep 800" | Out-Null
 Info "z-order after the game was clicked: $((Order) -join ' > ')"
 Check 'after a click activates the game again the overlay is still above it' { Above 'iwannaread-overlay' 'GAME' }
 Check 'the input window is above the game too' { Above 'iwannaread-input' 'GAME' }
+$cov = @(Covering)
+Info "windows of other programs a person could see above the overlay: $(if ($cov.Count) { $cov -join '; ' } else { 'none' })"
+Check 'no window of another program that a person could see is above the overlay' { $cov.Count -eq 0 }
 Inject "move $($park[0]) $($park[1])" | Out-Null
 Start-Sleep 0.3
 Shot 03-over-the-game-after-a-click (Around $P 60 $MR)
@@ -442,6 +481,39 @@ Check "the game stayed the foreground window after each of $fgN hides, shows and
 Check 'the game never lost foreground, activation or focus since section 6 (Arrange, hide and show)' { -not (GameLostFocus $script:gameLog $g_mark) }
 Check 'the overlay never got a key' { $s.key_presses -eq 0 }
 
+# 8b. The settings sheet, the one surface that takes keys: opening it leaves
+# the game in front; a click on it takes the foreground; keys typed then go to
+# it, not the game; Escape closes it and the backend hands the foreground back
+# to the game.
+$k_mark = (LineCount $script:gameLog) + 1
+Ctl settings | Out-Null
+$sheet = $null
+WaitFor 5 'the settings sheet is on screen' { $script:sheet = @((Probe windows).windows | Where-Object { $_.window.title -eq 'iwannaread-settings' }) | Select-Object -First 1; $null -ne $script:sheet } | Out-Null
+Check 'ctl settings opens the settings sheet' { $null -ne $sheet }
+if ($sheet) {
+  $SR = @($sheet.rect)
+  Info "settings sheet at $($SR -join ',') (physical); z-order: $((Order) -join ' > ')"
+  Start-Sleep 0.5
+  Check 'opening the sheet does not take the foreground: the game is still in front' { (Fg).title -eq 'GAME' }
+  Check 'the game kept its focus while the sheet opened' { -not (GameLostFocus $script:gameLog $k_mark) }
+  $sx = $SR[0] + [int]($SR[2] / 2); $sy = $SR[1] + 14
+  Inject "move $sx $sy; sleep 300; click; sleep 600" | Out-Null
+  Check 'a click on the sheet makes it the foreground window' { (Fg).title -eq 'iwannaread-settings' }
+  $t_mark = (LineCount $script:gameLog) + 1
+  Inject "type iwr; sleep 300" | Out-Null
+  Check 'keys typed while the sheet is in front do not reach the game' { (TypedSince $script:gameLog $t_mark) -eq '' }
+  $l_mark = (LineCount "$Run\overlay-visible.log") + 1
+  Inject "escape; sleep 800" | Out-Null
+  Check 'Escape closes the sheet' { -not @((Probe windows).windows | Where-Object { $_.window.title -eq 'iwannaread-settings' }) }
+  $hb = @(Lines "$Run\overlay-visible.log" | Select-Object -Skip ($l_mark - 1) | ForEach-Object { Plain $_ } | Where-Object { $_ -match 'foreground handed back' })
+  Info "backend: $($hb -join ' | ')"
+  Check 'closing the sheet hands the foreground back to the game' { ((Fg).title -eq 'GAME') -and (@($hb | Where-Object { $_ -match 'ok=true' }).Count -eq 1) }
+  Inject "move $($park[0]) $($park[1])" | Out-Null
+}
+$s = Status
+Check 'the overlay surface got no key while the sheet was open' { $s.key_presses -eq 0 }
+$g_mark = (LineCount $script:gameLog) + 1
+
 # 9. The other monitor (another DPI here): the bar placed there moves the
 # overlay to that monitor (the app opens its surface there and closes the old
 # one), laid out at that monitor's scale; then it comes back.
@@ -504,6 +576,13 @@ Check 'over the run the overlay never got a key' { $s.key_presses -eq 0 }
 Ctl quit | Out-Null
 Start-Sleep 1.5
 Check 'the overlay exited after ctl quit' { -not (Get-Process iwannaread -ErrorAction SilentlyContinue) }
+# The backend's z-order check logs a covering window once (with its class)
+# and backs off while raising does not help.
+$zl = @(Lines "$Run\overlay-visible.log" | ForEach-Object { Plain $_ } | Where-Object { $_ -match 'z-order check' })
+Info "z-order check lines in the overlay's log: $($zl.Count)$(if ($zl.Count) { ': ' + (@($zl | ForEach-Object { ($_ -replace '^.*z-order check: ', '') }) -join ' | ') })"
+Check 'the z-order check never counted a cloaked shell helper window as covering the overlay' { @($zl | Where-Object { $_ -match 'ThumbnailDeviceHelperWnd' }).Count -eq 0 }
+Check 'the z-order check logged at most two lines per covering window' {
+  $zl.Count -le 2 * [math]::Max(1, @($zl | ForEach-Object { if ($_ -match 'covered_by="?(0x[0-9a-f]+)') { $Matches[1] } } | Sort-Object -Unique).Count) }
 
 # 10. The product default: excluded from screen capture.
 Activate GAME $cx $cy | Out-Null

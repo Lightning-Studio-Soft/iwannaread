@@ -353,6 +353,221 @@ index cc1c57a1..c3585771 100644
  }
  
  /// iwannaread patch 0004: options of the X11 backend.
+diff --git a/third_party/iced_layershell/src/win32/cover.rs b/third_party/iced_layershell/src/win32/cover.rs
+new file mode 100644
+index 00000000..11806fac
+--- /dev/null
++++ b/third_party/iced_layershell/src/win32/cover.rs
+@@ -0,0 +1,209 @@
++//! The z-order check's rules (iwannaread patch 0006), kept free of Win32
++//! calls so they are unit-tested on every platform (`crates/surface`
++//! includes this file in its tests).
++//!
++//! A window above an overlay counts as covering it only if a person could
++//! see it there. On a Windows 11 desktop, Explorer keeps topmost
++//! `ThumbnailDeviceHelperWnd` windows that `IsWindowVisible` reports as
++//! visible: 1×1 pixel at the primary monitor's origin, cloaked by DWM
++//! (`DWMWA_CLOAKED`), layered and never activated. Raising over one never
++//! works, so before this filter the check raised and logged every second for
++//! a whole run (docs/phase3/win32-backend.md "The z-order check").
++
++use std::time::Duration;
++
++/// What the check reads about a window above the overlay.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub struct Above {
++    /// One of this process's windows (a surface or an input window).
++    pub ours: bool,
++    pub visible: bool,
++    /// `DWMWA_CLOAKED` is non-zero: DWM does not draw it.
++    pub cloaked: bool,
++    /// left, top, right, bottom in screen pixels.
++    pub rect: (i32, i32, i32, i32),
++    /// The constant alpha of a layered window that set one
++    /// (`GetLayeredWindowAttributes` with `LWA_ALPHA`), else `None`.
++    pub layered_alpha: Option<u8>,
++}
++
++/// Whether `w` really covers an overlay at `me` (left, top, right, bottom).
++pub fn covers(me: (i32, i32, i32, i32), w: &Above) -> bool {
++    if w.ours || !w.visible || w.cloaked || w.layered_alpha == Some(0) {
++        return false;
++    }
++    let (l, t, r, b) = w.rect;
++    if r <= l || b <= t {
++        return false;
++    }
++    l < me.2 && me.0 < r && t < me.3 && me.1 < b
++}
++
++/// The check's period while nothing covers an overlay.
++pub const PERIOD: Duration = Duration::from_secs(1);
++/// The longest gap between checks while one window keeps covering it.
++pub const MAX_PERIOD: Duration = Duration::from_secs(32);
++
++/// What to do after one check.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub struct Next {
++    /// Log this check: the first time a window covers the overlay, or a
++    /// different window than the last.
++    pub log: bool,
++    /// When to check again.
++    pub after: Duration,
++}
++
++/// Backs off while raising does not help: the same window still covers the
++/// overlay at the next check. The gap doubles up to [`MAX_PERIOD`] and the
++/// log line is written once per covering window, not every check.
++#[derive(Debug, Default)]
++pub struct Backoff {
++    last: Option<usize>,
++    repeats: u32,
++}
++
++impl Backoff {
++    /// `by`: the window covering an overlay at this check, if any.
++    pub fn after_check(&mut self, by: Option<usize>) -> Next {
++        match by {
++            None => {
++                self.last = None;
++                self.repeats = 0;
++                Next {
++                    log: false,
++                    after: PERIOD,
++                }
++            }
++            Some(h) if self.last == Some(h) => {
++                self.repeats = self.repeats.saturating_add(1);
++                let after = PERIOD
++                    .saturating_mul(1 << self.repeats.min(6))
++                    .min(MAX_PERIOD);
++                Next { log: false, after }
++            }
++            Some(h) => {
++                self.last = Some(h);
++                self.repeats = 0;
++                Next {
++                    log: true,
++                    after: PERIOD,
++                }
++            }
++        }
++    }
++
++    /// How many checks in a row found the same window (0: the first).
++    pub fn repeats(&self) -> u32 {
++        self.repeats
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    const ME: (i32, i32, i32, i32) = (0, 0, 1920, 1080);
++
++    fn window(rect: (i32, i32, i32, i32)) -> Above {
++        Above {
++            ours: false,
++            visible: true,
++            cloaked: false,
++            rect,
++            layered_alpha: None,
++        }
++    }
++
++    #[test]
++    fn a_visible_overlapping_window_covers() {
++        assert!(covers(ME, &window((100, 100, 500, 400))));
++        assert!(covers(ME, &window((-50, -50, 1, 1))));
++        assert!(covers(
++            ME,
++            &Above {
++                layered_alpha: Some(1),
++                ..window((0, 0, 10, 10))
++            }
++        ));
++    }
++
++    #[test]
++    fn the_explorer_helper_window_does_not_cover() {
++        // ThumbnailDeviceHelperWnd as found on the test PC: 1x1 at the
++        // origin, topmost, layered with no constant alpha, cloaked.
++        let helper = Above {
++            cloaked: true,
++            ..window((0, 0, 1, 1))
++        };
++        assert!(!covers(ME, &helper));
++        assert!(covers(
++            ME,
++            &Above {
++                cloaked: false,
++                ..helper
++            }
++        ));
++    }
++
++    #[test]
++    fn invisible_ours_transparent_empty_or_elsewhere_do_not_cover() {
++        let w = window((10, 10, 200, 200));
++        assert!(!covers(ME, &Above { ours: true, ..w }));
++        assert!(!covers(
++            ME,
++            &Above {
++                visible: false,
++                ..w
++            }
++        ));
++        assert!(!covers(
++            ME,
++            &Above {
++                layered_alpha: Some(0),
++                ..w
++            }
++        ));
++        assert!(!covers(ME, &window((10, 10, 10, 200))));
++        assert!(!covers(ME, &window((10, 10, 0, 0))));
++        // Edge to edge is not overlapping.
++        assert!(!covers(ME, &window((1920, 0, 2560, 1080))));
++        assert!(!covers(ME, &window((0, -100, 1920, 0))));
++    }
++
++    #[test]
++    fn backoff_logs_once_and_doubles_while_the_same_window_covers() {
++        let mut b = Backoff::default();
++        let first = b.after_check(Some(7));
++        assert_eq!(
++            first,
++            Next {
++                log: true,
++                after: PERIOD
++            }
++        );
++        let gaps: Vec<Next> = (0..8).map(|_| b.after_check(Some(7))).collect();
++        assert!(gaps.iter().all(|n| !n.log));
++        let secs: Vec<u64> = gaps.iter().map(|n| n.after.as_secs()).collect();
++        assert_eq!(secs, [2, 4, 8, 16, 32, 32, 32, 32]);
++        // Another window: logged, back to the short period.
++        assert_eq!(
++            b.after_check(Some(9)),
++            Next {
++                log: true,
++                after: PERIOD
++            }
++        );
++        // Nothing covers: quiet, short period, and the next cover logs again.
++        b.after_check(Some(9));
++        assert_eq!(
++            b.after_check(None),
++            Next {
++                log: false,
++                after: PERIOD
++            }
++        );
++        assert_eq!(b.repeats(), 0);
++        assert!(b.after_check(Some(9)).log);
++    }
++}
 diff --git a/third_party/iced_layershell/src/win32/gpu.rs b/third_party/iced_layershell/src/win32/gpu.rs
 new file mode 100644
 index 00000000..a8bbcadd
@@ -561,10 +776,10 @@ index 00000000..a8bbcadd
 +}
 diff --git a/third_party/iced_layershell/src/win32/mod.rs b/third_party/iced_layershell/src/win32/mod.rs
 new file mode 100644
-index 00000000..ee8173a8
+index 00000000..45d66249
 --- /dev/null
 +++ b/third_party/iced_layershell/src/win32/mod.rs
-@@ -0,0 +1,1734 @@
+@@ -0,0 +1,1761 @@
 +//! The Win32 backend of iced_layershell (iwannaread patch 0006).
 +//!
 +//! It runs the same daemon program as the layer-shell and X11 backends and
@@ -586,14 +801,28 @@ index 00000000..ee8173a8
 +//!   drawn as nothing), raised explicitly and carrying the surface's display
 +//!   affinity. The whole surface (no region) is one input window over all of
 +//!   it;
-+//! - a surface that takes the keyboard (the settings sheet) is a topmost
-+//!   window that activates when clicked: nothing on Win32 lets a window take
-+//!   keys while the game stays active (S6). Opening it never activates it;
-+//!   closing it hands the foreground back to the window it took it from;
++//! - a surface that takes the keyboard is a topmost window that can be
++//!   activated: nothing on Win32 lets a window take keys while the game
++//!   stays active (S6). The foreground moves to it in two cases only:
++//!   - `OnDemand` (the settings sheet): opening it never activates it; a
++//!     click on it does;
++//!   - `Exclusive`: opening it shows it and calls `SetForegroundWindow`, as
++//!     it must take keys with no click. The app asks for this only for the
++//!     area picker over a capture card's mirror, where no game window wants
++//!     the keys. Windows may refuse the call (its foreground lock); then it
++//!     activates on a click like a sheet.
++//!
++//!   When it is activated it remembers the window that lost the foreground
++//!   (`WM_ACTIVATE`). When it closes, it hands the foreground back to that
++//!   window only if it is still the foreground window itself: if the person
++//!   switched to another window meanwhile, nothing is taken from that window;
 +//! - topmost surfaces are re-raised when another process's window comes to
-+//!   the foreground, and a z-order query confirms it shortly after and once
-+//!   a second (S6: the event alone lost the race). A topmost game started
-+//!   later can still cover them;
++//!   the foreground, and a z-order query confirms it shortly after and every
++//!   second (S6: the event alone lost the race). Only windows a person could
++//!   see count as covering ([`cover`]: Explorer's cloaked helper windows do
++//!   not); while one window keeps covering a surface the query backs off to
++//!   every 32 s and logs once. A topmost game started later can still cover
++//!   them;
 +//! - outputs are `EnumDisplayMonitors`: `\\.\DISPLAYn` names, `rcMonitor`,
 +//!   and `rcWork` for surfaces that avoid reserved areas. Per-Monitor V2 DPI:
 +//!   a surface is placed in its monitor's logical units times that monitor's
@@ -612,6 +841,7 @@ index 00000000..ee8173a8
 +#[allow(dead_code)]
 +#[path = "../x11/geometry.rs"]
 +mod geometry;
++mod cover;
 +mod gpu;
 +mod sys;
 +
@@ -680,10 +910,10 @@ index 00000000..ee8173a8
 +
 +/// The shortest gap between two presents of one window.
 +const FRAME: Duration = Duration::from_millis(8);
-+/// When the z-order is checked again after a foreground change, and how
-+/// often while surfaces are open.
++/// When the z-order is checked again after a foreground change. While
++/// surfaces are open it is also checked every `cover::PERIOD`, less often
++/// while one window keeps covering them (`cover::Backoff`).
 +const RAISE_CHECKS: [Duration; 2] = [Duration::from_millis(60), Duration::from_millis(300)];
-+const RAISE_PERIOD: Duration = Duration::from_secs(1);
 +
 +fn failed(e: impl Into<Box<dyn std::error::Error + Send + Sync>>) -> Error {
 +    Error::WindowCreationFailed(e.into())
@@ -815,6 +1045,7 @@ index 00000000..ee8173a8
 +        modifiers: keyboard::Modifiers::empty(),
 +        outputs: Vec::new(),
 +        checks: Vec::new(),
++        cover: cover::Backoff::default(),
 +        high_surrogate: None,
 +    };
 +    for font in std::mem::take(&mut backend.fonts) {
@@ -925,6 +1156,8 @@ index 00000000..ee8173a8
 +    outputs: Vec<Output>,
 +    /// When to check the z-order of the topmost surfaces.
 +    checks: Vec<Instant>,
++    /// Backs the check off while raising does not help (`cover`).
++    cover: cover::Backoff,
 +    /// The first half of a UTF-16 pair from `WM_CHAR`.
 +    high_surrogate: Option<u16>,
 +}
@@ -1461,16 +1694,25 @@ index 00000000..ee8173a8
 +                }
 +            }
 +        }
++        let next = self.cover.after_check(covered.map(|(_, by)| by as usize));
 +        if let Some((hwnd, by)) = covered {
-+            tracing::info!(
-+                hwnd = format!("{:#x}", hwnd as usize),
-+                covered_by = format!("{:#x}", by as usize),
-+                "win32 z-order check: covered, raising"
-+            );
++            if next.log {
++                tracing::info!(
++                    hwnd = format!("{:#x}", hwnd as usize),
++                    covered_by = format!("{:#x}", by as usize),
++                    class = sys::class_name(by).as_str(),
++                    "win32 z-order check: covered, raising"
++                );
++            } else if self.cover.repeats() == 1 {
++                tracing::info!(
++                    covered_by = format!("{:#x}", by as usize),
++                    "win32 z-order check: still covered after raising, checking less often"
++                );
++            }
 +            self.raise_all("z-order check");
 +        }
 +        if !self.windows.is_empty() && self.checks.is_empty() {
-+            self.checks.push(now + RAISE_PERIOD);
++            self.checks.push(now + next.after);
 +        }
 +    }
 +
@@ -1942,7 +2184,7 @@ index 00000000..ee8173a8
 +        }
 +        self.sync_inputs(id);
 +        if self.checks.is_empty() {
-+            self.checks.push(Instant::now() + RAISE_PERIOD);
++            self.checks.push(Instant::now() + cover::PERIOD);
 +        }
 +        Ok(())
 +    }
@@ -2301,10 +2543,10 @@ index 00000000..ee8173a8
 +}
 diff --git a/third_party/iced_layershell/src/win32/sys.rs b/third_party/iced_layershell/src/win32/sys.rs
 new file mode 100644
-index 00000000..daf27ecc
+index 00000000..3e4363ab
 --- /dev/null
 +++ b/third_party/iced_layershell/src/win32/sys.rs
-@@ -0,0 +1,583 @@
+@@ -0,0 +1,637 @@
 +//! Win32 calls of the Win32 backend (iwannaread patch 0006): window classes
 +//! and procedures, the queue that carries window messages to the backend,
 +//! monitors, stacking and display affinity.
@@ -2319,9 +2561,11 @@ index 00000000..daf27ecc
 +use std::ptr::{null, null_mut};
 +use std::sync::atomic::{AtomicBool, AtomicIsize, Ordering};
 +
++use super::cover;
 +use windows_sys::Win32::Foundation::{
 +    GetLastError, HINSTANCE, HWND, LPARAM, LRESULT, RECT, WPARAM,
 +};
++use windows_sys::Win32::Graphics::Dwm::{DWMWA_CLOAKED, DwmGetWindowAttribute};
 +use windows_sys::Win32::Graphics::Gdi::{
 +    EnumDisplayMonitors, GetMonitorInfoW, HDC, HMONITOR, MONITOR_DEFAULTTOPRIMARY, MONITORINFO,
 +    MONITORINFOEXW, MonitorFromWindow,
@@ -2334,7 +2578,9 @@ index 00000000..daf27ecc
 +    MDT_EFFECTIVE_DPI, SetProcessDpiAwarenessContext,
 +};
 +use windows_sys::Win32::UI::WindowsAndMessaging::{
-+    CreateWindowExW, DefWindowProcW, EVENT_SYSTEM_FOREGROUND, GW_HWNDPREV, GetForegroundWindow,
++    CreateWindowExW, DefWindowProcW, EVENT_SYSTEM_FOREGROUND, GW_HWNDPREV, GWL_EXSTYLE,
++    GetClassNameW, GetForegroundWindow, GetLayeredWindowAttributes, GetWindowLongW, LWA_ALPHA,
++    WS_EX_LAYERED,
 +    GetWindow, GetWindowRect, HCURSOR, HTCLIENT, HWND_BOTTOM, HWND_TOPMOST, IDC_ARROW, IsWindow,
 +    IsWindowVisible, LoadCursorW, MA_NOACTIVATE, PostMessageW, RegisterClassExW, SWP_NOACTIVATE,
 +    SWP_NOMOVE, SWP_NOSIZE, SetCursor, SetWindowDisplayAffinity, SetWindowPos,
@@ -2567,11 +2813,13 @@ index 00000000..daf27ecc
 +    }
 +}
 +
-+/// The first visible window not ours above `hwnd` that overlaps it: the
++/// The first window above `hwnd` that really covers it ([`cover::covers`]:
++/// visible, not ours, not cloaked, not fully transparent, overlapping): the
 +/// z-order query that confirms a re-raise (S6: the foreground event alone
 +/// lost the race).
 +pub fn covered_by(hwnd: HWND, ours: &dyn Fn(HWND) -> bool) -> Option<HWND> {
-+    let me = window_rect(hwnd);
++    let r = window_rect(hwnd);
++    let me = (r.left, r.top, r.right, r.bottom);
 +    // SAFETY: a z-order walk; each handle comes from the previous call.
 +    let mut w = unsafe { GetWindow(hwnd, GW_HWNDPREV) };
 +    let mut steps = 0;
@@ -2581,7 +2829,14 @@ index 00000000..daf27ecc
 +        let visible = unsafe { IsWindowVisible(w) } != 0;
 +        if visible && !ours(w) {
 +            let r = window_rect(w);
-+            if r.left < me.right && me.left < r.right && r.top < me.bottom && me.top < r.bottom {
++            let above = cover::Above {
++                ours: false,
++                visible,
++                cloaked: cloaked(w),
++                rect: (r.left, r.top, r.right, r.bottom),
++                layered_alpha: layered_alpha(w),
++            };
++            if cover::covers(me, &above) {
 +                return Some(w);
 +            }
 +        }
@@ -2589,6 +2844,44 @@ index 00000000..daf27ecc
 +        w = unsafe { GetWindow(w, GW_HWNDPREV) };
 +    }
 +    None
++}
++
++/// DWM does not draw the window (`DWMWA_CLOAKED`): on another virtual
++/// desktop, a suspended app, or a shell helper.
++fn cloaked(hwnd: HWND) -> bool {
++    let mut v = 0u32;
++    // SAFETY: a 4-byte out-pointer for a 4-byte attribute.
++    let hr = unsafe {
++        DwmGetWindowAttribute(
++            hwnd,
++            DWMWA_CLOAKED as u32,
++            (&mut v as *mut u32).cast(),
++            std::mem::size_of::<u32>() as u32,
++        )
++    };
++    hr == 0 && v != 0
++}
++
++/// The constant alpha of a layered window that set one with `LWA_ALPHA`.
++fn layered_alpha(hwnd: HWND) -> Option<u8> {
++    // SAFETY: plain query.
++    let ex = unsafe { GetWindowLongW(hwnd, GWL_EXSTYLE) } as u32;
++    if ex & WS_EX_LAYERED == 0 {
++        return None;
++    }
++    let (mut key, mut alpha, mut flags) = (0u32, 0u8, 0u32);
++    // SAFETY: valid out-pointers; it fails for windows drawn with
++    // UpdateLayeredWindow, which have no constant alpha.
++    let ok = unsafe { GetLayeredWindowAttributes(hwnd, &mut key, &mut alpha, &mut flags) } != 0;
++    (ok && flags & LWA_ALPHA != 0).then_some(alpha)
++}
++
++/// A window's class name, for logs (never its title).
++pub fn class_name(hwnd: HWND) -> String {
++    let mut buf = [0u16; 256];
++    // SAFETY: the buffer and its length match.
++    let n = unsafe { GetClassNameW(hwnd, buf.as_mut_ptr(), buf.len() as i32) };
++    String::from_utf16_lossy(&buf[..n.max(0) as usize])
 +}
 +
 +/// Keep a window out of screen captures: `WDA_EXCLUDEFROMCAPTURE`, or
@@ -2827,8 +3120,11 @@ index 00000000..daf27ecc
 +                lp,
 +                screen: (0, 0),
 +            });
-+            // Let DefWindowProc see keys too (Alt+F4 and the system menu),
-+            // but not on windows that never take the keyboard.
++            // Queued for the backend, then passed to DefWindowProc for every
++            // role: it keeps the default handling of focus, activation and
++            // system keys (Alt+F4 reaches WM_CLOSE below, which the app owns).
++            // Only a keyboard surface ever gets keys: overlay and input
++            // windows are never activated.
 +            None
 +        }
 +        // The backend lays the window out again at the new DPI, in logical
