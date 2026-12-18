@@ -1,4 +1,4 @@
-# magick compare -metric AE -fuzz 2%: branch sway run before the z-order fix vs after it (display 155)
+# magick compare -metric AE -fuzz 2%: the branch's sway run before the z-order fix vs at b80de0f6 (display 156)
 00-game-only.png 0 (0)
 01-reading-overlay-above-fullscreen-game.png 0 (0)
 02-arrange-mode-chrome.png 0 (0)

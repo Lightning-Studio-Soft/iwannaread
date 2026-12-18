@@ -1,10 +1,12 @@
-# win32 overlay e2e 2026-12-18T13:55:30-05:00
-commit baa66a78
-free memory: Available Physical Memory: 23,378 MB
-  1e526c33ba4be4c3b8bc67f734bfecd5eb012214c6d181f4443e14d84a3eaca6  iwannaread.exe
+# win32 overlay e2e 2026-12-18T14:06:32-05:00
+commit b80de0f6
+free memory: Available Physical Memory: 32,667 MB
+built -p iwannaread:     Finished `dev` profile [unoptimized + debuginfo] target(s) in 20.40s
+built --manifest-path spikes/win32-overlay/Cargo.toml --target-dir target/w32-spike:     Finished `dev` profile [unoptimized] target(s) in 0.02s
+  0b0cb0695b409a9a5257d350394f101b773e50d0d8ea5f91a0978031dcc80d79  iwannaread.exe
   c8d6ed04f66c0aa204561188005e6aaa7a790c99e6c46fe672d6db1b1a546827  iwr-w32-game.exe
   7eafc84d33b885a8b6280ca56827fbcb174228daeb1ca8b92f09ca0224b42342  iwr-w32-probe.exe
   b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a  NotoSansCJK-Regular.ttc
 font: NotoSansCJK-Regular.ttc (b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a)
 session: done
-checks: 79 passed, 0 failed
+checks: 81 passed, 0 failed

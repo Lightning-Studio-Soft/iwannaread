@@ -1,6 +1,6 @@
-loadavg before: 79.51 91.42 97.88 60/13247 3614185
+loadavg before: 41.71 66.17 70.23 45/12959 3787688
 warning: Git tree '<branch worktree>' is dirty
-sway ready: WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/tmp/iwr-1000/iwr-rt155 
+sway ready: WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/tmp/iwr-1000/iwr-rt156 
 game size: 1280.0x800.0
 panel: 295,369 689x110
 PASS backend_is_layer_shell
@@ -65,6 +65,6 @@ PASS default_sheet_is_dark
 PASS unknown_theme_refused
 PASS theme_saved
 PASS escape_closes_settings
-results: <branch worktree>/.cache/nested/fix-sway/results.json (fail=0)
+results: <branch worktree>/.cache/nested/fix2-sway/results.json (fail=0)
 exit 0
-loadavg after: 75.70 88.45 96.53 85/13472 3623857
+loadavg after: 45.84 63.99 69.31 26/12871 3789933
