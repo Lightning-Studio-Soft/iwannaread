@@ -462,6 +462,28 @@ Info "load at the end: $(Load)"
 $s = Status
 Check 'over the run the overlay never got a key or a click' { $s.key_presses -eq 0 -and $s.pointer_presses -eq $o0 }
 
+# 9b. Read on press (Raw Input, crates/bus/src/winpress.rs): Enter in the game
+# reads the line it brings, and the game still gets the key; then a click.
+function Trig($from) { @(Events $plog | Where-Object { $_.event -eq 'trigger' -and $_.from -eq $from }).Count }
+$p0 = (LineCount $plog) + 1
+Ctl setting read-on presses | Out-Null
+$null = WaitFor 30 'the press watcher' { @(Events $plog $p0 | Where-Object { $_.event -eq 'press_watch' }).Count -ge 1 }
+$w0 = Events $plog $p0 | Where-Object { $_.event -eq 'press_watch' } | Select-Object -Last 1
+Info "press watch: $($w0 | ConvertTo-Json -Compress)"
+Check 'read on press: the pipeline watches presses with Raw Input' { $w0 -and $w0.watching -eq $true -and $w0.backend -eq 'windows-rawinput' }
+Start-Sleep 3
+if ((Fg).title -ne 'GAME-VN') { Advance @($cx, $cy) $false | Out-Null; Start-Sleep 3 }
+$n0 = Count $gameLog line_shown; $t0 = Translations; $k0 = Trig 'key'
+Inject 'key enter 60' | Out-Null
+Check 'Enter in the game: the game shows its next line (the key still reached it)' { WaitFor 10 'the next line' { (Count $gameLog line_shown) -gt $n0 } }
+Check 'and the app reads that line on the press (a trigger from a key, then its translation)' { (WaitFor 30 'a key trigger' { (Trig 'key') -gt $k0 }) -and (WaitFor 60 'its translation' { (Translations) -gt $t0 }) }
+Start-Sleep 2
+$c0 = Trig 'click'
+Check 'a click in the game reads the next line too (a trigger from a click)' { (Advance @($cx, $cy) $true) -and (Trig 'click') -gt $c0 }
+Info "triggers: key $(Trig 'key'), click $(Trig 'click')"
+Ctl setting read-on changes | Out-Null
+Inject "move $($park[0]) $($park[1])" | Out-Null
+
 # 10. Quit: nothing left running.
 Ctl quit | Out-Null
 $gone = WaitFor 15 'the app exited' { -not (Get-Process iwannaread -ErrorAction SilentlyContinue) }

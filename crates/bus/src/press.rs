@@ -14,10 +14,12 @@
 //!   honest alternative (it goes through the hotkey providers).
 //! - **Capture card:** the console's controller never reaches this computer:
 //!   frames only ([`Unavailable::CaptureCard`]); the change gate decides.
-//! - **Windows (Phase 3):** Raw Input with `RIDEV_INPUTSINK` (or a
-//!   `WH_KEYBOARD_LL` / `WH_MOUSE_LL` hook) sees presses for every window
-//!   without admin rights; the focus test is `GetForegroundWindow` against
-//!   the game's `HWND`. Not built yet: [`Unavailable::NotYet`].
+//! - **Windows:** Raw Input with `RIDEV_INPUTSINK` on a message-only window
+//!   (`crate::winpress`), for the captured game window (its `HWND`). Raw
+//!   Input is a copy posted after the fact, so the game's input is never
+//!   held up or swallowed; low-level hooks would sit in the input path, and
+//!   some anti-cheat software dislikes them. No admin rights. The focus test
+//!   is `GetForegroundWindow` (keys) and `WindowFromPoint` (clicks).
 //! - **macOS:** a `CGEventTap` listening only needs the Input Monitoring
 //!   permission, which the user grants in System Settings. Not built yet.
 //!
@@ -59,9 +61,10 @@ pub enum Unavailable {
     Wayland,
     /// The game comes through a capture card.
     CaptureCard,
-    /// The captured window is not an X11 window (a portal stream, a screen).
+    /// The capture is not of a window this platform can watch (a portal
+    /// stream, a whole screen).
     NotAWindow,
-    /// This platform's watcher is not built yet (Windows, macOS).
+    /// This platform's watcher is not built yet (macOS).
     NotYet,
 }
 
@@ -76,7 +79,7 @@ impl Unavailable {
                 "A capture card sends pictures only: the controller's presses never reach this computer. The text is read when it changes, or on the read-now shortcut."
             }
             Unavailable::NotAWindow => {
-                "Enter and clicks can be watched only for a game window read directly on X11. The text is read when it changes, or on the read-now shortcut."
+                "Enter and clicks can be watched only for a game window read directly (on Windows, or on X11 under Linux). The text is read when it changes, or on the read-now shortcut."
             }
             Unavailable::NotYet => {
                 "Watching Enter and clicks isn't built for this system yet. Use the read-now shortcut instead."
@@ -97,7 +100,11 @@ pub fn session_allows() -> Result<(), Unavailable> {
             Err(Unavailable::Wayland)
         }
     }
-    #[cfg(not(target_os = "linux"))]
+    #[cfg(windows)]
+    {
+        Ok(())
+    }
+    #[cfg(not(any(target_os = "linux", windows)))]
     {
         Err(Unavailable::NotYet)
     }
@@ -139,7 +146,16 @@ pub fn watch(
         let w = X11PressWatch::start(None, window, sink).map_err(PressError::Backend)?;
         Ok(Box::new(w))
     }
-    #[cfg(not(target_os = "linux"))]
+    // Any window capture (WGC, or GDI's fallback): the handle is the HWND.
+    #[cfg(windows)]
+    {
+        let _ = backend;
+        let game = crate::winpress::parse_hwnd(handle)
+            .ok_or(PressError::Unavailable(Unavailable::NotAWindow))?;
+        let w = crate::winpress::WinPressWatch::start(game, sink).map_err(PressError::Backend)?;
+        Ok(Box::new(w))
+    }
+    #[cfg(not(any(target_os = "linux", windows)))]
     {
         let _ = (backend, handle, sink);
         Err(PressError::Unavailable(Unavailable::NotYet))
