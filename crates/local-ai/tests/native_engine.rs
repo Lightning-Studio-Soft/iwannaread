@@ -60,56 +60,18 @@ fn the_real_engine_downloads_starts_translates_and_stops() {
         .build()
         .unwrap();
 
-    // 1. llama-server, through the app's own download, from nothing.
+    // 1. Nothing installed: no packaged server, no downloaded one.
     let base = runtime::base_dir().expect("a folder for the engine");
-    let _ = std::fs::remove_dir_all(runtime::install_dir(&base));
+    let _ = std::fs::remove_dir_all(&base);
     assert!(runtime::installed().is_none());
+    assert!(
+        server::find_server().is_none(),
+        "this machine already has a llama-server"
+    );
     say(&format!(
-        "asset {} from {}",
+        "no llama-server installed; the pin for this machine is {} from {}",
         asset.name,
         runtime::url(&asset)
-    ));
-    let t = Instant::now();
-    let mut last = 0u64;
-    let bin = rt
-        .block_on(runtime::ensure(&mut |done, total| {
-            if done / (16 << 20) != last / (16 << 20) || done == total {
-                say(&format!("llama-server download {done}/{total}"));
-            }
-            last = done;
-        }))
-        .expect("llama-server downloaded");
-    say(&format!(
-        "llama-server at {} after {:.1} s",
-        bin.display(),
-        t.elapsed().as_secs_f64()
-    ));
-    assert!(bin.is_file());
-    assert_eq!(
-        server::find_server().as_deref(),
-        Some(bin.as_path()),
-        "find_server finds it"
-    );
-    let v = Command::new(&bin).arg("--version").output().unwrap();
-    let version = format!(
-        "{}{}",
-        String::from_utf8_lossy(&v.stdout),
-        String::from_utf8_lossy(&v.stderr)
-    );
-    say(&format!(
-        "llama-server --version: {}",
-        version.trim().replace('\n', " | ")
-    ));
-    assert!(version.contains("13007"), "{version}");
-    // The second call finds it and downloads nothing.
-    let t = Instant::now();
-    let again = rt
-        .block_on(runtime::ensure(&mut |_, _| panic!("downloaded twice")))
-        .unwrap();
-    assert_eq!(again, bin);
-    say(&format!(
-        "second ensure: {:.3} s",
-        t.elapsed().as_secs_f64()
     ));
 
     // 2. The smallest model the catalogue offers.
@@ -146,7 +108,8 @@ fn the_real_engine_downloads_starts_translates_and_stops() {
     ));
     assert!(Path::new(&file).is_file());
 
-    // 3. Start it the way the app does, and wait for it.
+    // 3. Start it the way the app does: `Manager` finds no llama-server, so it downloads one
+    // (`Manager::bring_up_managed` -> `runtime::ensure`), then starts it on the model.
     let logs = model_dir.join("logs");
     let m = Manager::new(logs.clone(), |_| {});
     m.activate(Way::Managed {
@@ -155,8 +118,17 @@ fn the_real_engine_downloads_starts_translates_and_stops() {
     let t = Instant::now();
     let deadline = Instant::now() + Duration::from_secs(900);
     let mut seen = String::new();
+    let mut last_engine = 0u64;
+    let mut downloaded = false;
     loop {
         let st = m.status();
+        if let Some((done, total)) = m.engine_progress() {
+            downloaded = true;
+            if done / (16 << 20) != last_engine / (16 << 20) || done == total {
+                say(&format!("llama-server download {done}/{total}"));
+            }
+            last_engine = done;
+        }
         let now = format!("{:?}", st.phase);
         if now != seen {
             say(&format!(
@@ -174,15 +146,36 @@ fn the_real_engine_downloads_starts_translates_and_stops() {
             _ => {}
         }
         assert!(Instant::now() < deadline, "not ready in 900 s");
-        std::thread::sleep(Duration::from_millis(200));
+        std::thread::sleep(Duration::from_millis(20));
     }
+    assert!(downloaded, "the manager reported the engine download");
     let st = m.status();
     let pid = st.pid.expect("a server process");
     say(&format!(
-        "ready after {:.1} s, pid {pid}",
+        "ready after {:.1} s (engine download included), pid {pid}",
         t.elapsed().as_secs_f64()
     ));
     assert!(alive(pid));
+    let bin = runtime::installed().expect("the engine was installed by the manager");
+    assert_eq!(server::find_server().as_deref(), Some(bin.as_path()));
+    say(&format!("llama-server at {}", bin.display()));
+    let v = Command::new(&bin).arg("--version").output().unwrap();
+    let version = format!(
+        "{}{}",
+        String::from_utf8_lossy(&v.stdout),
+        String::from_utf8_lossy(&v.stderr)
+    );
+    say(&format!(
+        "llama-server --version: {}",
+        version.trim().replace('\n', " | ")
+    ));
+    assert!(version.contains("13007"), "{version}");
+    // A second `ensure` finds it and downloads nothing.
+    let again = rt
+        .block_on(runtime::ensure(&mut |_, _| panic!("downloaded twice")))
+        .unwrap();
+    assert_eq!(again, bin);
+
     if let Some(r) = &st.speed {
         say(&format!("speed check: {}", r.summary()));
     }

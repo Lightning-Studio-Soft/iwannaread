@@ -1,13 +1,16 @@
-//! llama-server on Windows and macOS: llama.cpp's official release asset,
+//! llama-server from llama.cpp's official release asset (Windows, macOS, and Linux with none installed),
 //! fetched once into the data directory and unpacked there.
 //!
-//! The Linux packages carry llama-server themselves (agent-notes/packaging.md
-//! "llama-server in every package"). A Windows or macOS install does not ship
-//! the 17 to 39 MB runtime inside the app: the first time Local AI runs
-//! iwannaread's own server, [`ensure`] downloads the asset for this OS, checks
-//! its SHA-256 against the pin below, and unpacks it to
-//! `<data dir>/iwannaread/llama/<tag>/`. [`crate::server::find_server`] looks
-//! there after the folder of the running binary and before `PATH`.
+//! The packages carry llama-server themselves where they can (the Linux ones:
+//! agent-notes/packaging.md "llama-server in every package"). A Windows or macOS
+//! install does not ship the 17 to 39 MB runtime inside the app: the first time
+//! Local AI runs iwannaread's own server and no server is installed,
+//! `Manager` (`bring_up_managed`) calls [`ensure`], which downloads the asset for
+//! this OS, checks its SHA-256 against the pin below, and unpacks it to
+//! `<data dir>/iwannaread/llama/<tag>/`. A Linux install that has no server
+//! (a build run from a checkout, say) gets the official Ubuntu Vulkan build the
+//! same way. [`crate::server::find_server`] looks there after the folder of the
+//! running binary and before `PATH`.
 //!
 //! The release is named once in `packaging/llama-cpp.toml`;
 //! `scripts/packaging/llama-pin.sh check` fails when this file names another
@@ -58,12 +61,22 @@ pub const MACOS_ARM64: Asset = Asset {
     kind: Kind::TarGz,
 };
 
-/// The asset for an OS and architecture (`std::env::consts` names), when the
+/// Linux x64: the Ubuntu Vulkan build the .deb and the AppImage carry
+/// (`vulkan_x64_sha256` in the pin).
+pub const LINUX_VULKAN_X64: Asset = Asset {
+    name: "llama-b13007-bin-ubuntu-vulkan-x64.tar.gz",
+    sha256: "4370a434692765106f6be3f57992286e4193bd868c282ee99e82a6b2c7275379",
+    size: 36_524_330,
+    kind: Kind::TarGz,
+};
+
+/// The asset for an OS and architecture (`std::env::consts` names), when there is one.
 /// app fetches one. Linux gets llama-server from its package.
 pub fn asset_for(os: &str, arch: &str) -> Option<Asset> {
     match (os, arch) {
         ("windows", "x86_64") => Some(WINDOWS_VULKAN_X64),
         ("macos", "aarch64") => Some(MACOS_ARM64),
+        ("linux", "x86_64") => Some(LINUX_VULKAN_X64),
         _ => None,
     }
 }
@@ -116,10 +129,10 @@ pub type OnProgress<'a> = &'a mut (dyn FnMut(u64, u64) + Send);
 
 /// llama-server for this OS: the installed one, or the download, check and
 /// unpacking of the pinned asset. Errors are in plain words, for the settings
-/// page. `Err` at once on an OS whose package carries the server.
+/// page. `Err` at once when there is no asset for this machine (`asset()` is `None`).
 pub async fn ensure(on_progress: OnProgress<'_>) -> Result<PathBuf, String> {
     let base = base_dir().ok_or("this PC has no folder to keep the Local AI engine in")?;
-    let asset = asset().ok_or("this install gets llama-server from its package")?;
+    let asset = asset().ok_or("there is no llama-server download for this kind of PC")?;
     fetch_into(&base, &asset, &url(&asset), on_progress).await
 }
 
@@ -288,16 +301,17 @@ mod tests {
     }
 
     #[test]
-    fn the_pin_names_an_asset_per_os_and_none_for_linux() {
+    fn the_pin_names_an_asset_per_os() {
         assert_eq!(asset_for("windows", "x86_64"), Some(WINDOWS_VULKAN_X64));
         assert_eq!(asset_for("macos", "aarch64"), Some(MACOS_ARM64));
-        assert_eq!(asset_for("linux", "x86_64"), None);
+        assert_eq!(asset_for("linux", "x86_64"), Some(LINUX_VULKAN_X64));
+        assert_eq!(asset_for("linux", "aarch64"), None);
         assert_eq!(asset_for("macos", "x86_64"), None);
         assert_eq!(
             url(&WINDOWS_VULKAN_X64),
             "https://github.com/ggml-org/llama.cpp/releases/download/b13007/llama-b13007-bin-win-vulkan-x64.zip"
         );
-        for a in [WINDOWS_VULKAN_X64, MACOS_ARM64] {
+        for a in [WINDOWS_VULKAN_X64, MACOS_ARM64, LINUX_VULKAN_X64] {
             assert!(a.name.contains(TAG), "{}", a.name);
             assert_eq!(a.sha256.len(), 64);
         }
