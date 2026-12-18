@@ -9,7 +9,7 @@ PASS the overlay opens on the game's monitor (\\.\DISPLAY1)
 PASS every monitor is an output (outputs = 2)
 PASS the surface covers its output (logical size = monitor pixels / scale)
 PASS starts in Reading mode
-INFO backend: 2026-12-18T17:50:18.725119Z  INFO iced_layershell::win32: win32 window opened hwnd="0x85072a" namespace="iwannaread-overlay" role=Overlay x=0 y=0 width=3840 height=2160 output="\\\\.\\DISPLAY1" scale=1.75 topmost=true affinity=Some(0) gpu="Dx12 NVIDIA GeForce RTX 4080 SUPER (DiscreteGpu), Bgra8UnormSrgb, premultiplied alpha, DxgiFromVisual"
+INFO backend: 2026-12-18T18:55:40.755210Z  INFO iced_layershell::win32: win32 window opened hwnd="0x520cac" namespace="iwannaread-overlay" role=Overlay x=0 y=0 width=3840 height=2160 output="\\\\.\\DISPLAY1" scale=1.75 topmost=true affinity=Some(0) gpu="Dx12 NVIDIA GeForce RTX 4080 SUPER (DiscreteGpu), Bgra8UnormSrgb, premultiplied alpha, DxgiFromVisual"
 PASS the overlay loaded the bundled CJK font (no "IWR_FONT_REGULAR ... falling back to system fonts" warning)
 PASS the streamed line is the translation, complete
 INFO panel logical [686.24646,713.205 821.507x138.795] physical [1201,1248,1438,243]; input region [1085.0,713.205 24.0x24.0]
@@ -28,11 +28,13 @@ PASS keys typed with the pointer over the panel reach the game
 INFO WindowFromPoint at the grip: iwannaread-input (class IwrLayerInput)
 PASS Reading mode: the window at the grip is the overlay's input window
 PASS from the overlay's start to here the game never lost foreground, activation or focus
-INFO z-order: iwannaread-input > iwannaread-overlay > GAME
+INFO z-order: foreign ThumbnailDeviceHelperWnd (cloaked) > foreign ThumbnailDeviceHelperWnd (cloaked) > foreign ThumbnailDeviceHelperWnd (cloaked) > iwannaread-input > iwannaread-overlay > GAME
 PASS the overlay is above the fullscreen game in the z-order
-INFO z-order after the game was clicked: iwannaread-input > iwannaread-overlay > GAME
+INFO z-order after the game was clicked: foreign ThumbnailDeviceHelperWnd (cloaked) > foreign ThumbnailDeviceHelperWnd (cloaked) > foreign ThumbnailDeviceHelperWnd (cloaked) > iwannaread-input > iwannaread-overlay > GAME
 PASS after a click activates the game again the overlay is still above it
 PASS the input window is above the game too
+INFO windows of other programs a person could see above the overlay: none
+PASS no window of another program that a person could see is above the overlay
 PASS a click on the grip enters Arrange and is not seen by the game
 PASS Arrange mode: the mode is arrange and the input region covers the surface
 INFO toolbar: [686,946 660x44]
@@ -46,7 +48,17 @@ PASS the text is unchanged after hide and show
 PASS the game stayed the foreground window after each of 18 hides, shows and mode changes
 PASS the game never lost foreground, activation or focus since section 6 (Arrange, hide and show)
 PASS the overlay never got a key
-INFO after ctl move onto \\.\DISPLAY2: output \\.\DISPLAY2, surface 2560.0x1440.0; backend: 2026-12-18T17:50:44.739851Z  INFO iced_layershell::win32: win32 window opened hwnd="0x18b0d0c" namespace="iwannaread-overlay" role=Overlay x=3840 y=0 width=2560 height=1440 output="\\\\.\\DISPLAY2" scale=1.0 topmost=true affinity=Some(0) gpu="Dx12 NVIDIA GeForce RTX 4080 SUPER (DiscreteGpu), Bgra8UnormSrgb, premultiplied alpha, DxgiFromVisual" | 2026-12-18T17:50:44.755553Z  INFO iced_layershell::win32: win32 window closed hwnd="0x85072a"
+PASS ctl settings opens the settings sheet
+INFO settings sheet at 0,0,910,2076 (physical); z-order: foreign ThumbnailDeviceHelperWnd (cloaked) > foreign ThumbnailDeviceHelperWnd (cloaked) > foreign ThumbnailDeviceHelperWnd (cloaked) > iwannaread-settings > iwannaread-input > iwannaread-overlay > GAME
+PASS opening the sheet does not take the foreground: the game is still in front
+PASS the game kept its focus while the sheet opened
+PASS a click on the sheet makes it the foreground window
+PASS keys typed while the sheet is in front do not reach the game
+PASS Escape closes the sheet
+INFO backend: 2026-12-18T18:56:05.995346Z  INFO iced_layershell::win32: win32 foreground handed back to="0x21e075a" ok=true
+PASS closing the sheet hands the foreground back to the game
+PASS the overlay surface got no key while the sheet was open
+INFO after ctl move onto \\.\DISPLAY2: output \\.\DISPLAY2, surface 2560.0x1440.0; backend: 2026-12-18T18:56:09.459754Z  INFO iced_layershell::win32: win32 window opened hwnd="0x7005e0" namespace="iwannaread-overlay" role=Overlay x=3840 y=0 width=2560 height=1440 output="\\\\.\\DISPLAY2" scale=1.0 topmost=true affinity=Some(0) gpu="Dx12 NVIDIA GeForce RTX 4080 SUPER (DiscreteGpu), Bgra8UnormSrgb, premultiplied alpha, DxgiFromVisual" | 2026-12-18T18:56:09.473231Z  INFO iced_layershell::win32: win32 window closed hwnd="0x520cac"
 PASS the bar placed on \\.\DISPLAY2 moves the overlay there
 PASS on \\.\DISPLAY2 the surface is that monitor's logical size (2560x1440 px at 96 DPI)
 PASS the backend opened the window on \\.\DISPLAY2 at scale 1
@@ -59,7 +71,10 @@ PASS other monitor: the game there kept the foreground
 PASS back on \\.\DISPLAY1: the surface is that monitor's logical size again and the bar its old physical size
 PASS over the run the overlay never got a key
 PASS the overlay exited after ctl quit
-INFO backend: 2026-12-18T17:50:53.568929Z  INFO iced_layershell::win32: win32 window opened hwnd="0x340074a" namespace="iwannaread-overlay" role=Overlay x=0 y=0 width=3840 height=2160 output="\\\\.\\DISPLAY1" scale=1.75 topmost=true affinity=Some(17) gpu="Dx12 NVIDIA GeForce RTX 4080 SUPER (DiscreteGpu), Bgra8UnormSrgb, premultiplied alpha, DxgiFromVisual"
+INFO z-order check lines in the overlay's log: 0
+PASS the z-order check never counted a cloaked shell helper window as covering the overlay
+PASS the z-order check logged at most two lines per covering window
+INFO backend: 2026-12-18T18:56:18.067132Z  INFO iced_layershell::win32: win32 window opened hwnd="0x8b06f2" namespace="iwannaread-overlay" role=Overlay x=0 y=0 width=3840 height=2160 output="\\\\.\\DISPLAY1" scale=1.75 topmost=true affinity=Some(17) gpu="Dx12 NVIDIA GeForce RTX 4080 SUPER (DiscreteGpu), Bgra8UnormSrgb, premultiplied alpha, DxgiFromVisual"
 PASS every window reports affinity WDA_EXCLUDEFROMCAPTURE (17)
 INFO GDI pixels with exclusion: panel edge 40,120,200/40,120,200, panel middle 40,120,200/40,120,200, grip 40,120,200/40,120,200
 PASS a GDI capture (BitBlt, with and without CAPTUREBLT) shows only the game at the panel and the grip

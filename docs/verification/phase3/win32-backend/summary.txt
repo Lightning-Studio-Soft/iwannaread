@@ -1,10 +1,10 @@
-# win32 overlay e2e 2026-12-18T12:50:09-05:00
-commit 8bbf8a67+dirty
-free memory: Available Physical Memory: 38,428 MB
-  b18045c4dfc4e893636f4f8928b2472435a294401edf9d3087e5cfd2ba413919  iwannaread.exe
-  44387cf152822c7c8143ef9251d94f2dcb900b56fb056706b470a0b3667031e4  iwr-w32-game.exe
-  2c3216ff5ddb178a40f6ebd084c72eb4ff84fee5140e632001c0d8d8b74d296c  iwr-w32-probe.exe
+# win32 overlay e2e 2026-12-18T13:55:30-05:00
+commit baa66a78
+free memory: Available Physical Memory: 23,378 MB
+  1e526c33ba4be4c3b8bc67f734bfecd5eb012214c6d181f4443e14d84a3eaca6  iwannaread.exe
+  c8d6ed04f66c0aa204561188005e6aaa7a790c99e6c46fe672d6db1b1a546827  iwr-w32-game.exe
+  7eafc84d33b885a8b6280ca56827fbcb174228daeb1ca8b92f09ca0224b42342  iwr-w32-probe.exe
   b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a  NotoSansCJK-Regular.ttc
 font: NotoSansCJK-Regular.ttc (b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a)
 session: done
-checks: 68 passed, 0 failed
+checks: 79 passed, 0 failed
