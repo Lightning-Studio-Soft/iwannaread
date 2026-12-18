@@ -1,93 +1,6 @@
-    Updating crates.io index
- Downloading crates ...
-  Downloaded tar v0.4.47
-  Downloaded zip v9.10.0
-   Compiling proc-macro2 v1.0.107
-   Compiling quote v1.0.47
-   Compiling unicode-ident v1.0.26
-   Compiling libc v0.2.190
-   Compiling cfg-if v1.0.5
-   Compiling memchr v2.8.3
-   Compiling autocfg v1.5.1
-   Compiling bitflags v2.13.2
-   Compiling once_cell v1.21.4
-   Compiling pin-project-lite v0.2.17
-   Compiling stable_deref_trait v1.2.1
-   Compiling serde_core v1.0.229
-   Compiling itoa v1.0.18
-   Compiling libm v0.2.16
-   Compiling smallvec v1.16.2
-   Compiling num-traits v0.2.19
-   Compiling log v0.4.34
-   Compiling serde v1.0.229
-   Compiling syn v3.0.6
-   Compiling syn v2.0.119
-   Compiling bytes v1.12.1
-   Compiling futures-core v0.3.34
-   Compiling tracing-core v0.1.36
-   Compiling thiserror v2.0.21
-   Compiling fnv v1.0.7
-   Compiling futures-sink v0.3.34
-   Compiling shlex v2.0.1
-   Compiling core-foundation-sys v0.8.7
-   Compiling rand_core v0.10.1
-   Compiling find-msvc-tools v0.1.14
-   Compiling getrandom v0.4.3
-   Compiling mio v1.2.4
-   Compiling cc v1.6.0
-   Compiling socket2 v0.6.5
-   Compiling synstructure v0.14.0
-   Compiling foldhash v0.2.0
-   Compiling hashbrown v0.17.1
-   Compiling slab v0.4.12
-   Compiling futures-channel v0.3.34
-   Compiling http v1.5.0
-   Compiling futures-io v0.3.34
-   Compiling zmij v1.0.23
-   Compiling futures-task v0.3.34
-   Compiling num-integer v0.1.47
-   Compiling equivalent v1.0.2
-   Compiling serde_json v1.0.157
-   Compiling httparse v1.10.1
-   Compiling indexmap v2.14.2
-   Compiling writeable v0.6.4
-   Compiling litemap v0.8.3
-   Compiling core-foundation v0.10.1
-   Compiling security-framework-sys v2.17.0
-   Compiling utf8_iter v1.0.4
-   Compiling icu_normalizer_data v2.3.0
-   Compiling icu_properties_data v2.3.0
-   Compiling percent-encoding v2.3.2
-   Compiling security-framework v3.7.0
-   Compiling http-body v1.1.0
-   Compiling version_check v0.9.5
-   Compiling bytemuck v1.25.2
-   Compiling system-configuration-sys v0.6.0
-   Compiling rustix v1.1.6
-   Compiling tower-service v0.3.3
-   Compiling try-lock v0.2.5
-   Compiling atomic-waker v1.1.2
-   Compiling want v0.3.2
-   Compiling core-foundation v0.9.4
-   Compiling errno v0.3.14
-   Compiling typenum v1.20.1
-   Compiling system-configuration v0.7.0
-   Compiling num-complex v0.4.6
-   Compiling form_urlencoded v1.2.3
-   Compiling base64 v0.23.1
-   Compiling ipnet v2.12.2
-   Compiling sync_wrapper v1.0.2
-   Compiling tower-layer v0.3.3
-   Compiling fastrand v2.5.0
-   Compiling tempfile v3.27.0
-   Compiling http-body-util v0.1.5
-   Compiling matrixmultiply v0.3.11
-   Compiling ryu v1.0.23
-   Compiling rawpointer v0.2.1
-   Compiling glob v0.3.4
-   Compiling ring v0.17.14
-   Compiling aho-corasick v1.1.5
    Compiling ort-sys v2.0.0-rc.13 (~/iwannaread-phase0/current/third_party/ort-sys)
+   Compiling iwr-core v0.1.0 (~/iwannaread-phase0/current/crates/core)
+   Compiling iwr-models v0.1.0 (~/iwannaread-phase0/current/crates/models)
 warning: variant `Pyke` is never constructed
   --> third_party/ort-sys/build/static_link/mod.rs:14:2
    |
@@ -99,296 +12,25 @@ warning: variant `Pyke` is never constructed
    = note: `BinariesSource` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
 
-   Compiling regex-syntax v0.8.11
+   Compiling iwr-store v0.1.0 (~/iwannaread-phase0/current/crates/store)
+   Compiling iwr-bus v0.1.0 (~/iwannaread-phase0/current/crates/bus)
+   Compiling iwr-capture v0.1.0 (~/iwannaread-phase0/current/crates/capture)
 warning: `ort-sys` (build script) generated 1 warning
 warning: ort-sys@2.0.0-rc.13: [ort-sys] [WARN] can't do xcframework linking for target 'aarch64-apple-darwin'
-   Compiling native-tls v0.2.18
-   Compiling regex-automata v0.4.18
-   Compiling ndarray v0.17.2
-   Compiling getrandom v0.2.17
-   Compiling untrusted v0.9.0
-   Compiling generic-array v0.14.7
-   Compiling tracing-attributes v0.1.31
-   Compiling zeroize_derive v1.5.0
-   Compiling simd-adler32 v0.3.10
-   Compiling rustls v0.23.46
-   Compiling serde_derive v1.0.229
-   Compiling zerofrom-derive v0.1.8
-   Compiling thiserror-impl v2.0.21
-   Compiling yoke-derive v0.8.4
-   Compiling tracing v0.1.44
-   Compiling tokio-macros v2.7.2
-   Compiling zerovec-derive v0.11.6
-   Compiling displaydoc v0.2.7
-   Compiling zerofrom v0.1.8
-   Compiling futures-macro v0.3.34
-   Compiling zeroize v1.9.1
-   Compiling tokio v1.54.1
-   Compiling rustls-pki-types v1.15.1
-   Compiling yoke v0.8.3
-   Compiling iwr-core v0.1.0 (~/iwannaread-phase0/current/crates/core)
    Compiling ort v2.0.0-rc.13
-   Compiling tinyvec v1.13.3
-   Compiling unicode-normalization v0.1.25
-   Compiling zerotrie v0.2.5
-   Compiling rustls-webpki v0.103.17
-   Compiling zerovec v0.11.8
-   Compiling tinystr v0.8.4
-   Compiling icu_locale_core v2.3.0
-   Compiling potential_utf v0.1.6
-   Compiling icu_collections v2.3.0
-   Compiling icu_provider v2.3.1
-   Compiling tokio-util v0.7.19
-   Compiling h2 v0.4.20
-   Compiling futures-util v0.3.34
-   Compiling icu_properties v2.3.0
-   Compiling icu_normalizer v2.3.0
-   Compiling hyper v1.12.0
-   Compiling idna_adapter v1.2.2
-   Compiling idna v1.1.0
-   Compiling url v2.5.9
-   Compiling hyper-util v0.1.21
-   Compiling tower v0.5.3
-   Compiling futures-executor v0.3.34
-   Compiling tower-http v0.6.11
-   Compiling futures v0.3.34
-   Compiling tokio-native-tls v0.3.1
-   Compiling subtle v2.6.1
-   Compiling hyper-tls v0.6.0
-   Compiling serde_urlencoded v0.7.1
-   Compiling base64 v0.22.1
-   Compiling rustversion v1.0.23
-   Compiling winnow v1.0.4
-   Compiling reqwest v0.12.28
-   Compiling crc32fast v1.5.2
-   Compiling adler2 v2.0.1
-   Compiling option-ext v0.2.0
-   Compiling dirs-sys v0.5.0
-   Compiling toml_parser v1.1.5+spec-1.1.0
-   Compiling block-buffer v0.10.4
-   Compiling crypto-common v0.1.7
-   Compiling toml_datetime v1.1.2+spec-1.1.0
-   Compiling serde_spanned v1.1.2
-   Compiling toml_writer v1.1.3+spec-1.1.0
-   Compiling lazy_static v1.5.1
-   Compiling sharded-slab v0.1.7
-   Compiling toml v1.1.8+spec-1.1.0
    Compiling iwr-translate v0.1.0 (~/iwannaread-phase0/current/crates/translate)
-   Compiling digest v0.10.7
-   Compiling dirs v7.0.0
-   Compiling tokio-rustls v0.26.6
-   Compiling hyper-rustls v0.27.10
-   Compiling rustls-platform-verifier v0.7.1
-   Compiling matchers v0.2.0
-   Compiling tracing-log v0.2.0
-   Compiling cpufeatures v0.2.17
-   Compiling thread_local v1.1.10
-   Compiling nu-ansi-term v0.50.3
-   Compiling getrandom v0.3.4
-   Compiling tracing-subscriber v0.3.23
-   Compiling sha2 v0.10.9
-   Compiling reqwest v0.13.5
-   Compiling miniz_oxide v0.9.1
-   Compiling zlib-rs v0.6.8
-   Compiling zerocopy v0.8.62
-   Compiling crossbeam-utils v0.8.23
-   Compiling iwr-models v0.1.0 (~/iwannaread-phase0/current/crates/models)
-   Compiling flate2 v1.1.10
-   Compiling zerocopy-derive v0.8.62
-   Compiling either v1.19.0
-   Compiling crossbeam-epoch v0.9.21
-   Compiling crossbeam-deque v0.8.8
-   Compiling rayon-core v1.13.0
-   Compiling strsim v0.11.1
-   Compiling ident_case v1.0.1
-   Compiling pkg-config v0.3.34
-   Compiling equator-macro v0.4.2
-   Compiling num-bigint v0.4.8
-   Compiling paste v1.0.15
-   Compiling equator v0.4.2
-   Compiling num-rational v0.4.2
-   Compiling rayon v1.12.0
-   Compiling anyhow v1.0.104
-   Compiling aligned-vec v0.6.4
-   Compiling arrayvec v0.7.8
-   Compiling v_frame v0.3.9
-   Compiling darling_core v0.20.11
-   Compiling itertools v0.14.0
-   Compiling chacha20 v0.10.2
-   Compiling as-slice v0.2.1
-   Compiling av-scenechange v0.14.1
-   Compiling built v0.8.1
-   Compiling aligned v0.4.3
-   Compiling rand v0.10.3
-   Compiling profiling-procmacros v1.0.18
-   Compiling arg_enum_proc_macro v0.3.4
-   Compiling rav1e v0.8.1
-   Compiling pulp v0.22.3
-   Compiling no_std_io2 v0.9.4
-   Compiling nom v8.0.0
-   Compiling y4m v0.8.0
-   Compiling zune-core v0.5.3
-   Compiling quick-error v2.0.1
-   Compiling pastey v0.1.1
-   Compiling zune-jpeg v0.5.15
-   Compiling av1-grain v0.2.5
-   Compiling profiling v1.0.18
-   Compiling half v2.7.1
-   Compiling bitstream-io v4.10.0
-   Compiling maybe-rayon v0.1.1
-   Compiling onig_sys v69.9.3
-   Compiling miniz_oxide v0.8.9
-   Compiling num-derive v0.4.2
-   Compiling hybrid-array v0.4.15
-   Compiling simd_helpers v0.1.0
-   Compiling strength_reduce v0.2.4
-   Compiling new_debug_unreachable v1.0.6
-   Compiling imgref v1.12.3
-   Compiling pulp-wasm-simd-flag v0.1.1
-   Compiling reborrow v0.5.5
-   Compiling portable-atomic v1.15.0
-   Compiling noop_proc_macro v0.3.0
-   Compiling weezl v0.1.12
-   Compiling loop9 v0.1.5
-   Compiling transpose v0.2.3
-   Compiling ppv-lite86 v0.2.21
-   Compiling avif-serialize v0.8.9
-   Compiling darling_core v0.24.1
-   Compiling rand_core v0.9.5
-   Compiling fdeflate v0.3.7
-   Compiling zune-inflate v0.2.54
-   Compiling ahash v0.8.12
-   Compiling wide v1.7.1
-   Compiling primal-check v0.3.4
-   Compiling approx v0.5.1
-   Compiling rgb v0.8.53
-   Compiling byteorder-lite v0.1.0
-   Compiling lebe v0.5.3
-   Compiling ttf-parser v0.25.1
-   Compiling esaxx-rs v0.1.10
-   Compiling color_quant v1.1.0
-   Compiling unicode-width v0.2.2
-   Compiling pxfm v0.1.30
-   Compiling darling_macro v0.20.11
-   Compiling minimal-lexical v0.2.1
-   Compiling fax v0.2.7
-   Compiling bit_field v0.10.3
-   Compiling exr v1.74.2
-   Compiling darling v0.20.11
-   Compiling derive_builder_core v0.20.2
-   Compiling tiff v0.11.3
-   Compiling nom v7.1.3
-   Compiling moxcms v0.8.1
-   Compiling simba v0.10.2
-   Compiling console v0.16.6
-   Compiling gif v0.14.2
-   Compiling owned_ttf_parser v0.25.1
-   Compiling ravif v0.13.0
-   Compiling image-webp v0.2.4
-   Compiling derive_builder_macro v0.20.2
-   Compiling rustfft v6.4.1
-   Compiling darling_macro v0.24.1
-   Compiling png v0.18.1
-   Compiling rand_chacha v0.9.0
-   Compiling crypto-common v0.2.2
-   Compiling block-buffer v0.12.1
-   Compiling castaway v0.2.4
-   Compiling nalgebra-macros v0.3.0
-   Compiling monostate-impl v0.1.18
-   Compiling regex v1.13.1
-   Compiling qoi v0.4.1
-   Compiling num-iter v0.1.46
-   Compiling base64 v0.13.1
-   Compiling unicode-segmentation v1.13.3
-   Compiling vcpkg v0.2.15
-   Compiling const-oid v0.10.2
-   Compiling static_assertions v1.1.0
-   Compiling pastey v0.2.3
-   Compiling unit-prefix v0.5.2
-   Compiling macro_rules_attribute-proc_macro v0.2.3
-   Compiling cfg_aliases v0.2.2
-   Compiling ab_glyph_rasterizer v0.1.10
-   Compiling ab_glyph v0.2.32
-   Compiling macro_rules_attribute v0.2.3
-   Compiling nix v0.30.1
-   Compiling libsqlite3-sys v0.39.1
-   Compiling nalgebra v0.35.0
-   Compiling indicatif v0.18.6
-   Compiling compact_str v0.9.1
-   Compiling digest v0.11.3
-   Compiling spm_precompiled v0.1.4
-   Compiling num v0.4.3
-   Compiling monostate v0.1.18
-   Compiling image v0.25.10
-   Compiling darling v0.24.1
-   Compiling rand v0.9.5
-   Compiling rustdct v0.7.1
-   Compiling derive_builder v0.20.2
-   Compiling onig v6.5.3
-   Compiling rand_distr v0.6.0
-   Compiling rayon-cond v0.4.0
-   Compiling constant_time_eq v0.6.2
-   Compiling dary_heap v0.3.9
-   Compiling cpufeatures v0.3.1
-   Compiling unicode-normalization-alignments v0.1.12
-   Compiling daachorse v3.0.3
-   Compiling unicode_categories v0.1.1
-   Compiling filetime v0.2.30
-   Compiling tokenizers v0.23.2
-   Compiling sha1 v0.11.0
-   Compiling imageproc v0.27.0
-   Compiling oar-ocr-derive v0.10.0
-   Compiling itertools v0.15.0
-   Compiling clipper2-rust v1.2.0
-   Compiling bumpalo v3.20.3
-   Compiling data-encoding v2.11.1
-   Compiling tungstenite v0.30.0
-   Compiling zopfli v0.8.4
    Compiling oar-ocr-core v0.10.0
-   Compiling alloca v0.4.0
-   Compiling hashlink v0.12.2
-   Compiling keyring-core v1.0.0
-   Compiling fallible-iterator v0.3.0
-   Compiling ciborium-io v0.2.2
-   Compiling clap_lex v1.1.2
-   Compiling fallible-streaming-iterator v0.1.9
-   Compiling typed-path v0.13.0
-   Compiling anstyle v1.0.14
-   Compiling unsafe-libyaml v0.2.11
-   Compiling serde_yaml_ng v0.10.0
-   Compiling clap_builder v4.6.10
-   Compiling zip v9.10.0
-   Compiling oar-ocr v0.10.0
-   Compiling rusqlite v0.41.1
-   Compiling ciborium-ll v0.2.2
-   Compiling apple-native-keyring-store v1.0.2
-   Compiling tar v0.4.47
-   Compiling tokio-tungstenite v0.30.0
-   Compiling itertools v0.13.0
-   Compiling cast v0.3.0
-   Compiling same-file v1.0.6
-   Compiling walkdir v2.5.0
-   Compiling iwr-bus v0.1.0 (~/iwannaread-phase0/current/crates/bus)
-   Compiling criterion-plot v0.8.2
-   Compiling iwr-store v0.1.0 (~/iwannaread-phase0/current/crates/store)
-   Compiling ciborium v0.2.2
-   Compiling iwr-vision v0.1.0 (~/iwannaread-phase0/current/crates/vision)
-   Compiling clap v4.6.10
-   Compiling iwr-capture v0.1.0 (~/iwannaread-phase0/current/crates/capture)
-   Compiling tinytemplate v1.2.1
-   Compiling page_size v0.6.0
-   Compiling anes v0.1.6
-   Compiling oorandom v11.1.5
-   Compiling criterion v0.8.2
    Compiling iwr-local-ai v0.1.0 (~/iwannaread-phase0/current/crates/local-ai)
+   Compiling oar-ocr v0.10.0
+   Compiling iwr-vision v0.1.0 (~/iwannaread-phase0/current/crates/vision)
    Compiling iwr-pipeline v0.1.0 (~/iwannaread-phase0/current/crates/pipeline)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 10s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 20.38s
      Running unittests src/lib.rs (target/debug/deps/iwr_local_ai-f31a040fa546436c)
 
 running 41 tests
 test detect::tests::openai_model_lists ... ok
-test devices::tests::no_card_and_software_only_have_their_own_reasons ... ok
 test detect::tests::ollama_addresses ... ok
+test devices::tests::no_card_and_software_only_have_their_own_reasons ... ok
 test detect::tests::ollama_tags ... ok
 test devices::tests::the_processor_keeps_a_core_free ... ok
 test devices::tests::other_cards_and_noise ... ok
@@ -404,8 +46,8 @@ test hf_auth::tests::the_authorize_url_asks_for_what_the_owner_registered ... ok
 test hf_auth::tests::the_callback_is_checked ... ok
 test hf_auth::tests::the_client_id_is_built_in_unless_the_settings_change_it ... ok
 test hf_auth::tests::the_pkce_challenge_is_the_rfcs ... ok
-test devices::tests::no_card_runs_the_small_model_on_the_processor_and_refuses_the_rest ... ok
 test hf_auth::tests::tokens_never_print ... ok
+test devices::tests::no_card_runs_the_small_model_on_the_processor_and_refuses_the_rest ... ok
 test hf_get::tests::a_manifest_line_cannot_point_outside_the_models_folder ... ok
 test hf_get::tests::the_disk_check_keeps_two_gigabytes_free ... ok
 test http::tests::urls_are_taken_apart ... ok
@@ -417,7 +59,7 @@ test files::tests::the_places_and_the_scan ... ok
 test hf_get::tests::remove_deletes_the_files_and_the_manifest_line_and_nothing_else ... ok
 test runtime::tests::a_zip_entry_that_climbs_out_is_refused ... ok
 test runtime::tests::an_archive_without_the_server_installs_nothing ... ok
-test runtime::tests::the_pin_names_an_asset_per_os_and_none_for_linux ... ok
+test runtime::tests::the_pin_names_an_asset_per_os ... ok
 test server::tests::on_the_processor_it_gets_no_device_no_layers_and_some_threads ... ok
 test server::tests::the_arguments_are_the_measured_ones ... ok
 test runtime::tests::a_flat_zip_and_a_folder_in_a_tarball_both_install_the_server_folder_whole ... ok
@@ -429,6 +71,13 @@ test hf::tests::a_token_never_prints ... ok
 test runtime::tests::ensure_downloads_checks_unpacks_and_the_next_call_downloads_nothing ... ok
 
 test result: ok. 41 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/engine_download.rs (target/debug/deps/engine_download-6081ffa967e430fe)
+
+running 1 test
+test no_server_installed_means_the_manager_downloads_one_and_goes_on ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.96s
 
      Running tests/hf.rs (target/debug/deps/hf-8c0b7cecb906bd23)
 
@@ -444,14 +93,14 @@ test a_cut_download_resumes_from_where_it_stopped ... ok
 test the_rate_limit_is_waited_out ... ok
 test the_device_code_flow_polls_until_approved ... ok
 
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.42s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.40s
 
      Running tests/manager.rs (target/debug/deps/manager-fdd0c2fec917f405)
 
 running 1 test
 test the_three_ways_and_their_edges ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.40s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.35s
 
      Running tests/native_engine.rs (target/debug/deps/native_engine-e6359992ed5f9892)
 
@@ -463,12 +112,12 @@ test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; fini
      Running tests/recommend.rs (target/debug/deps/recommend-da2cb0c6b287c23a)
 
 running 4 tests
+test ollama_tags_follow_the_memory_tiers ... ok
 test an_8gb_card_with_a_desktop_open_falls_to_the_small_model_by_the_rule ... ok
 test no_card_offers_only_the_small_model_and_refuses_the_others ... ok
-test ollama_tags_follow_the_memory_tiers ... ok
 test each_tier_gets_the_reports_model ... ok
 
-test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
 
      Running tests/server_lifecycle.rs (target/debug/deps/server_lifecycle-92c6f9b081482c82)
 
@@ -480,15 +129,15 @@ test it_comes_up_answers_and_leaves_no_child ... ok
 test a_crash_is_restarted_once_and_it_comes_back ... ok
 test a_server_that_never_answers_health_is_killed_and_retried_once ... ok
 
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.16s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.19s
 
      Running unittests src/lib.rs (target/debug/deps/iwr_models-24cf550cafc80feb)
 
 running 14 tests
-test download::tests::content_range_parsing ... ok
-test download::tests::rate_limits_back_off_exponentially_with_jitter_and_a_cap ... ok
-test download::tests::ordinary_failures_back_off_exponentially_three_tries ... ok
 test download::tests::retry_after_is_honoured_floored_and_bounded ... ok
+test download::tests::ordinary_failures_back_off_exponentially_three_tries ... ok
+test download::tests::rate_limits_back_off_exponentially_with_jitter_and_a_cap ... ok
+test download::tests::content_range_parsing ... ok
 test download::tests::retry_after_parsing ... ok
 test download::tests::total_waiting_is_bounded ... ok
 test licence::tests::spdx_classification ... ok
@@ -519,15 +168,15 @@ test verify_with_nothing_installed ... ok
 test fetch_then_verify_then_corrupt ... ok
 test fetch_offline_fails_with_a_clear_message ... ok
 
-test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.82s
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.92s
 
      Running tests/fault_injection.rs (target/debug/deps/fault_injection-e574a1c4e4fe6c2a)
 
 running 22 tests
 test a_second_process_cannot_download_the_same_model ... ok
 test corrupted_byte_is_rejected_and_removed ... ok
-test corrupted_installed_file_is_downloaded_again ... ok
 test corrupted_source_falls_back_to_a_good_mirror ... ok
+test corrupted_installed_file_is_downloaded_again ... ok
 test an_exact_address_downloads_resumes_and_verifies_to_the_place_asked ... ok
 test dependencies_are_fetched_first ... ok
 test not_found_moves_to_the_mirror_at_once ... ok
@@ -538,16 +187,16 @@ test server_500_fails_over_to_mirror ... ok
 test server_that_always_truncates_without_range_gives_up ... ok
 test server_without_range_support_restarts_cleanly ... ok
 test server_without_range_support_survives_a_truncated_transfer ... ok
-test transient_500_recovers_on_the_same_endpoint ... ok
 test rate_limit_that_does_not_end_gives_up_without_spinning ... ok
+test transient_500_recovers_on_the_same_endpoint ... ok
 test verify_reports_each_kind_of_damage ... ok
 test wrong_content_range_starts_over ... ok
-test truncated_response_resumes_with_range ... ok
 test wrong_size_and_oversized_bodies_are_rejected ... ok
+test truncated_response_resumes_with_range ... ok
 test rate_limit_without_retry_after_backs_off_exponentially_then_succeeds ... ok
 test rate_limit_with_retry_after_waits_as_asked_then_succeeds ... ok
 
-test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.15s
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.16s
 
      Running tests/live_hf.rs (target/debug/deps/live_hf-11fc0faf4e074331)
 
@@ -563,17 +212,17 @@ test an_unknown_revision_is_a_failure ... ok
 test flags_every_kind_of_mismatch ... ok
 test a_card_without_a_licence_answers_to_its_base_model ... ok
 
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 
      Running unittests src/lib.rs (target/debug/deps/iwr_pipeline-eb64386cb8801cc5)
 
 running 74 tests
 test capture::pool_tests::changes_are_always_read_presses_only_inside_the_window ... ok
+test capture::pool_tests::clearing_the_pool_frees_what_the_overlay_does_not_hold ... ok
 test capture::pool_tests::a_picture_still_held_is_never_written_over ... ok
 test capture::pool_tests::a_picture_the_overlay_let_go_is_written_again ... ok
-test capture::pool_tests::a_picture_of_another_size_drops_the_old_buffers ... ok
-test capture::pool_tests::clearing_the_pool_frees_what_the_overlay_does_not_hold ... ok
 test capture::pool_tests::the_pool_is_bounded_when_the_overlay_holds_everything ... ok
+test capture::pool_tests::a_picture_of_another_size_drops_the_old_buffers ... ok
 test frame::tests::a_geometry_the_frame_has_is_borrowed ... ok
 test frame::tests::crop_into_a_reused_buffer_equals_a_fresh_crop ... ok
 test layout::tests::a_bordered_plate_on_a_wall_of_its_colour_is_found ... ok
@@ -643,7 +292,7 @@ test capture::settle_tests::the_area_gate_waits_out_a_late_frame_in_a_typing_pau
 test ocr::slot_tests::a_waiting_reader_wakes_for_a_job_and_either_end_closes ... ok
 test translate::tests::a_busy_translation_memory_does_not_stall_the_runtime ... ok
 
-test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
+test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
 
      Running tests/fake_capture.rs (target/debug/deps/fake_capture-e86eeb29e57f90cd)
 
@@ -683,7 +332,7 @@ test the_area_moves_with_the_game_window ... ok
 test ui_labels_and_an_empty_region_are_not_lines ... ok
 test visual_novel_lines_become_streamed_translations ... ok
 
-test result: ok. 33 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 26.20s
+test result: ok. 33 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 26.24s
 
      Running tests/spans.rs (target/debug/deps/spans-4522f2db373b6b72)
 
@@ -706,9 +355,9 @@ test clean::tests::a_latin_name_before_corner_brackets_is_an_echoed_label ... ok
 test clean::tests::a_closing_quote_nothing_opened_is_dropped ... ok
 test clean::tests::a_translated_name_before_a_colon_goes_only_on_a_spoken_line ... ok
 test clean::tests::a_full_stop_after_a_short_label_is_dropped ... ok
+test clean::tests::a_quote_that_was_opened_stays ... ok
 test clean::tests::a_full_stop_that_belongs_to_the_text_stays ... ok
 test clean::tests::declining_a_misread_is_commentary ... ok
-test clean::tests::a_quote_that_was_opened_stays ... ok
 test clean::tests::label_wait_is_short ... ok
 test clean::tests::leading_whitespace_and_newlines ... ok
 test clean::tests::learned_labels_are_held_for ... ok
@@ -728,8 +377,8 @@ test context::tests::scene_block_rendering ... ok
 test clean::tests::s3_speaker_echo_forms_are_stripped ... ok
 test context::tests::glossary_terms_are_injected_only_when_they_appear ... ok
 test context::tests::requests_are_pure_appends_between_rebases ... ok
-test context::tests::summary_refresh_is_deferred_to_the_next_rebase ... ok
 test deepl::tests::language_codes ... ok
+test context::tests::summary_refresh_is_deferred_to_the_next_rebase ... ok
 test http::tests::api_key_never_prints ... ok
 test context::tests::the_rest_of_the_screen_is_a_note_before_the_line ... ok
 test openai::tests::openrouter_settings_follow_the_model ... ok
@@ -737,8 +386,8 @@ test opus_mt::as_is_tests::text_without_japanese_is_shown_as_it_is ... ok
 test http::tests::redacted_hides_secret_headers ... ok
 test context::tests::system_prompt_has_no_eval_names ... ok
 test opus_mt::glossary_tests::names_go_in_before_the_model_reads_the_line ... ok
-test opus_mt::glossary_tests::near_misses_of_names_are_corrected_word_by_word ... ok
 test opus_mt::spm::tests::decode_skips_specials_and_unescapes ... ok
+test opus_mt::glossary_tests::near_misses_of_names_are_corrected_word_by_word ... ok
 test opus_mt::tests::loop_detection ... ok
 test opus_mt::spm::tests::nfkc_and_whitespace_rules ... ok
 test opus_mt::spm::tests::unknown_runs_merge_into_one_unk ... ok
@@ -794,8 +443,8 @@ test a_primary_failure_before_the_first_token_falls_back_at_once ... ok
 test a_slow_primary_falls_back_without_mixing ... ok
 test a_newer_generation_cancels_the_older_stream ... ok
 test a_stale_request_never_reaches_the_backend ... ok
-test an_error_after_the_first_token_is_not_papered_over ... ok
 test an_empty_primary_answer_falls_back ... ok
+test an_error_after_the_first_token_is_not_papered_over ... ok
 test both_failing_is_an_error ... ok
 test superseding_a_fallback_line_cancels_both_sides ... ok
 test the_primary_still_wins_a_race_after_the_deadline ... ok
@@ -825,14 +474,14 @@ test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; fini
 running 1 test
 test every_cassette_replays_through_the_session ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
 
      Running tests/opus_mt.rs (target/debug/deps/opus_mt-d50ec08960566d80)
 
 running 3 tests
-test is_the_fallback_when_the_primary_is_silent ... ok
-test glossary_names_survive_translation ... ok
 test streams_tokens_and_matches_the_direct_call ... ok
+test glossary_names_survive_translation ... ok
+test is_the_fallback_when_the_primary_is_silent ... ok
 
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 

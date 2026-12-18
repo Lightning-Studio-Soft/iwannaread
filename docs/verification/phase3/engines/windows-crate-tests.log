@@ -1,13 +1,3 @@
-    Updating crates.io index
- Downloading crates ...
-  Downloaded constant_time_eq v0.6.2
-  Downloaded filetime v0.2.30
-  Downloaded tar v0.4.47
-  Downloaded typed-path v0.13.0
-  Downloaded zip v9.10.0
-  Downloaded zopfli v0.8.4
-   Compiling windows-sys v0.61.2
-   Compiling syn v2.0.119
 warning: variant `Pyke` is never constructed
   --> third_party\ort-sys\build\static_link\mod.rs:14:2
    |
@@ -20,102 +10,11 @@ warning: variant `Pyke` is never constructed
    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
 
 warning: `ort-sys` (build script) generated 1 warning
-   Compiling zlib-rs v0.6.8
-   Compiling constant_time_eq v0.6.2
-   Compiling filetime v0.2.30
-   Compiling bumpalo v3.20.3
-   Compiling typed-path v0.13.0
-   Compiling zopfli v0.8.4
-   Compiling tar v0.4.47
-   Compiling flate2 v1.1.10
-   Compiling png v0.18.1
-   Compiling darling_core v0.20.11
-   Compiling mio v1.2.4
-   Compiling socket2 v0.6.5
-   Compiling schannel v0.1.29
-   Compiling tokio v1.54.1
-   Compiling native-tls v0.2.18
-   Compiling dirs-sys v0.5.0
-   Compiling nu-ansi-term v0.50.3
-   Compiling dirs v7.0.0
-   Compiling tempfile v3.27.0
-   Compiling tracing-attributes v0.1.31
-   Compiling zeroize_derive v1.5.0
-   Compiling zerocopy-derive v0.8.62
-   Compiling equator-macro v0.4.2
-   Compiling tokio-util v0.7.19
-   Compiling tower v0.5.3
-   Compiling tower-http v0.6.11
-   Compiling tokio-native-tls v0.3.1
-   Compiling darling_macro v0.20.11
-   Compiling profiling-procmacros v1.0.18
-   Compiling zeroize v1.9.1
-   Compiling arg_enum_proc_macro v0.3.4
-   Compiling rustls-pki-types v1.15.1
-   Compiling equator v0.4.2
-   Compiling aligned-vec v0.6.4
-   Compiling rustls-webpki v0.103.17
-   Compiling rustls v0.23.46
-   Compiling v_frame v0.3.9
-   Compiling profiling v1.0.18
-   Compiling av1-grain v0.2.5
-   Compiling darling v0.20.11
-   Compiling num-derive v0.4.2
-   Compiling derive_builder_core v0.20.2
-   Compiling tokio-rustls v0.26.6
-   Compiling rustls-platform-verifier v0.7.1
-   Compiling av-scenechange v0.14.1
-   Compiling nalgebra-macros v0.3.0
-   Compiling tracing v0.1.44
-   Compiling h2 v0.4.20
-   Compiling ort v2.0.0-rc.13
-   Compiling tracing-subscriber v0.3.23
-   Compiling rav1e v0.8.1
-   Compiling hyper v1.12.0
-   Compiling zerocopy v0.8.62
-   Compiling hyper-util v0.1.21
-   Compiling half v2.7.1
-   Compiling hyper-tls v0.6.0
-   Compiling reqwest v0.12.28
-   Compiling hyper-rustls v0.27.10
-   Compiling ppv-lite86 v0.2.21
-   Compiling reqwest v0.13.5
-   Compiling rand_chacha v0.9.0
-   Compiling derive_builder_macro v0.20.2
-   Compiling iwr-translate v0.1.0 (%USERPROFILE%\iwannaread-test\crates\translate)
-   Compiling tiff v0.11.3
-   Compiling iwr-models v0.1.0 (%USERPROFILE%\iwannaread-test\crates\models)
-   Compiling exr v1.74.2
-   Compiling ravif v0.13.0
-   Compiling monostate-impl v0.1.18
-   Compiling console v0.16.6
-   Compiling monostate v0.1.18
-   Compiling indicatif v0.18.6
-   Compiling image v0.25.10
-   Compiling derive_builder v0.20.2
-   Compiling rand v0.9.5
-   Compiling ahash v0.8.12
-   Compiling nalgebra v0.35.0
-   Compiling tokenizers v0.23.2
-   Compiling winapi-util v0.1.11
-   Compiling same-file v1.0.6
-   Compiling ciborium-ll v0.2.2
-   Compiling zip v9.10.0
-   Compiling imageproc v0.27.0
-   Compiling windows-native-keyring-store v1.1.0
-   Compiling oar-ocr-core v0.10.0
-   Compiling tokio-tungstenite v0.30.0
-   Compiling iwr-bus v0.1.0 (%USERPROFILE%\iwannaread-test\crates\bus)
-   Compiling oar-ocr v0.10.0
-   Compiling iwr-vision v0.1.0 (%USERPROFILE%\iwannaread-test\crates\vision)
-   Compiling iwr-store v0.1.0 (%USERPROFILE%\iwannaread-test\crates\store)
-   Compiling ciborium v0.2.2
-   Compiling walkdir v2.5.0
-   Compiling iwr-capture v0.1.0 (%USERPROFILE%\iwannaread-test\crates\capture)
-   Compiling criterion v0.8.2
    Compiling iwr-local-ai v0.1.0 (%USERPROFILE%\iwannaread-test\crates\local-ai)
+   Compiling iwr-models v0.1.0 (%USERPROFILE%\iwannaread-test\crates\models)
    Compiling iwr-pipeline v0.1.0 (%USERPROFILE%\iwannaread-test\crates\pipeline)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 09s
+   Compiling iwr-translate v0.1.0 (%USERPROFILE%\iwannaread-test\crates\translate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 16.46s
      Running unittests src\lib.rs (target\debug\deps\iwr_local_ai-b30b7c57cea020ad.exe)
 
 running 41 tests
@@ -123,21 +22,21 @@ test detect::tests::ollama_addresses ... ok
 test detect::tests::openai_model_lists ... ok
 test detect::tests::ollama_tags ... ok
 test devices::tests::no_card_and_software_only_have_their_own_reasons ... ok
-test devices::tests::the_processor_keeps_a_core_free ... ok
 test devices::tests::other_cards_and_noise ... ok
+test devices::tests::the_processor_keeps_a_core_free ... ok
 test devices::tests::this_workstations_igpu_is_parsed ... ok
 test hf::tests::fit_follows_the_devices_check ... ok
-test hf::tests::labels_come_from_the_quantisation ... ok
 test hf::tests::a_token_never_prints ... ok
+test hf::tests::labels_come_from_the_quantisation ... ok
 test hf::tests::nothing_from_the_network_can_leave_its_folder ... ok
-test devices::tests::no_card_runs_the_small_model_on_the_processor_and_refuses_the_rest ... ok
 test hf::tests::projectors_are_left_out_and_split_models_are_one_choice ... ok
 test hf::tests::sizes_are_plain ... ok
+test devices::tests::no_card_runs_the_small_model_on_the_processor_and_refuses_the_rest ... ok
 test hf_auth::tests::base64url_and_percent_coding ... ok
+test hf::tests::the_recorded_repo_lists_its_files_by_size ... ok
 test hf_auth::tests::the_authorize_url_asks_for_what_the_owner_registered ... ok
 test hf_auth::tests::the_callback_is_checked ... ok
 test hf_auth::tests::the_client_id_is_built_in_unless_the_settings_change_it ... ok
-test hf::tests::the_recorded_repo_lists_its_files_by_size ... ok
 test hf_auth::tests::the_pkce_challenge_is_the_rfcs ... ok
 test hf_auth::tests::tokens_never_print ... ok
 test hf_get::tests::the_disk_check_keeps_two_gigabytes_free ... ok
@@ -150,10 +49,10 @@ test hf_get::tests::a_manifest_line_cannot_point_outside_the_models_folder ... o
 test files::tests::the_places_and_the_scan ... ok
 test runtime::tests::a_zip_entry_that_climbs_out_is_refused ... ok
 test hf_get::tests::remove_deletes_the_files_and_the_manifest_line_and_nothing_else ... ok
-test runtime::tests::the_pin_names_an_asset_per_os_and_none_for_linux ... ok
+test runtime::tests::an_archive_without_the_server_installs_nothing ... ok
+test runtime::tests::the_pin_names_an_asset_per_os ... ok
 test server::tests::on_the_processor_it_gets_no_device_no_layers_and_some_threads ... ok
 test server::tests::the_arguments_are_the_measured_ones ... ok
-test runtime::tests::an_archive_without_the_server_installs_nothing ... ok
 test speed::tests::a_very_fast_first_text_is_not_zero_seconds ... ok
 test speed::tests::every_line_is_from_the_cc0_evaluation_set ... ok
 test speed::tests::percentiles_and_the_slow_verdict ... ok
@@ -162,6 +61,13 @@ test server::tests::the_server_is_found_next_to_the_binary_then_in_libexec_then_
 test runtime::tests::ensure_downloads_checks_unpacks_and_the_next_call_downloads_nothing ... ok
 
 test result: ok. 41 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\engine_download.rs (target\debug\deps\engine_download-bdc50a513fdb7689.exe)
+
+running 1 test
+test no_server_installed_means_the_manager_downloads_one_and_goes_on ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.74s
 
      Running tests\hf.rs (target\debug\deps\hf-7f14695c681cd680.exe)
 
@@ -182,10 +88,10 @@ test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
      Running tests\manager.rs (target\debug\deps\manager-3565ea4b9453c601.exe)
 
 running 1 test
-SUCCESS: The process with PID 25500 has been terminated.
+SUCCESS: The process with PID 38076 has been terminated.
 test the_three_ways_and_their_edges ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.44s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.52s
 
      Running tests\native_engine.rs (target\debug\deps\native_engine-9e1e86d13e309c1e.exe)
 
@@ -202,36 +108,36 @@ test no_card_offers_only_the_small_model_and_refuses_the_others ... ok
 test ollama_tags_follow_the_memory_tiers ... ok
 test each_tier_gets_the_reports_model ... ok
 
-test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
 
      Running tests\server_lifecycle.rs (target\debug\deps\server_lifecycle-cfe85eb75cd9a3ed.exe)
 
 running 6 tests
 test a_missing_binary_fails_at_once_with_the_path ... ok
 test dropping_it_kills_the_child_too ... ok
-test dying_twice_gives_up ... ok
 test it_comes_up_answers_and_leaves_no_child ... ok
+test dying_twice_gives_up ... ok
 test a_crash_is_restarted_once_and_it_comes_back ... ok
 test a_server_that_never_answers_health_is_killed_and_retried_once ... ok
 
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.06s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.23s
 
      Running unittests src\lib.rs (target\debug\deps\iwr_models-b7bc3f139ae0f534.exe)
 
 running 14 tests
 test download::tests::content_range_parsing ... ok
 test download::tests::ordinary_failures_back_off_exponentially_three_tries ... ok
-test download::tests::retry_after_is_honoured_floored_and_bounded ... ok
 test download::tests::rate_limits_back_off_exponentially_with_jitter_and_a_cap ... ok
+test download::tests::retry_after_is_honoured_floored_and_bounded ... ok
 test download::tests::retry_after_parsing ... ok
 test download::tests::total_waiting_is_bounded ... ok
 test licence::tests::spdx_classification ... ok
 test licence::tests::contradictory_flags_fail_even_for_optional_models ... ok
-test licence::tests::builtin_manifest_passes_with_lgpl_warnings ... ok
 test licence::tests::dependencies_of_default_models_are_gated_too ... ok
+test licence::tests::builtin_manifest_passes_with_lgpl_warnings ... ok
+test manifest::tests::resolve_puts_dependencies_first_once ... ok
 test manifest::tests::builtin_manifest_is_valid_and_has_the_phase0_models ... ok
 test manifest::tests::validation_collects_every_problem ... ok
-test manifest::tests::resolve_puts_dependencies_first_once ... ok
 test manifest::tests::unknown_fields_are_rejected ... ok
 
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
@@ -253,7 +159,7 @@ test verify_with_nothing_installed ... ok
 test fetch_then_verify_then_corrupt ... ok
 test fetch_offline_fails_with_a_clear_message ... ok
 
-test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.85s
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.63s
 
      Running tests\fault_injection.rs (target\debug\deps\fault_injection-3243ca11b9c5791a.exe)
 
@@ -281,7 +187,7 @@ test rate_limit_without_retry_after_backs_off_exponentially_then_succeeds ... ok
 test rate_limit_with_retry_after_waits_as_asked_then_succeeds ... ok
 test offline_is_reported_as_offline ... ok
 
-test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.24s
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.21s
 
      Running tests\live_hf.rs (target\debug\deps\live_hf-7a7a1a3c91fc76b6.exe)
 
@@ -302,21 +208,21 @@ test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
      Running unittests src\lib.rs (target\debug\deps\iwr_pipeline-31824f01cb62fd70.exe)
 
 running 74 tests
-test capture::pool_tests::changes_are_always_read_presses_only_inside_the_window ... ok
 test capture::pool_tests::a_picture_the_overlay_let_go_is_written_again ... ok
-test capture::pool_tests::a_picture_of_another_size_drops_the_old_buffers ... ok
 test capture::pool_tests::a_picture_still_held_is_never_written_over ... ok
-test capture::pool_tests::clearing_the_pool_frees_what_the_overlay_does_not_hold ... ok
+test capture::pool_tests::changes_are_always_read_presses_only_inside_the_window ... ok
+test capture::pool_tests::a_picture_of_another_size_drops_the_old_buffers ... ok
 test capture::pool_tests::the_pool_is_bounded_when_the_overlay_holds_everything ... ok
 test frame::tests::a_geometry_the_frame_has_is_borrowed ... ok
+test capture::pool_tests::clearing_the_pool_frees_what_the_overlay_does_not_hold ... ok
 test frame::tests::crop_into_a_reused_buffer_equals_a_fresh_crop ... ok
 test layout::tests::a_bordered_plate_on_a_wall_of_its_colour_is_found ... ok
 test layout::tests::a_fragment_of_a_line_does_not_cut_its_room ... ok
 test layout::tests::a_lines_room_stops_below_the_speakers_name ... ok
 test layout::tests::a_name_box_above_a_line_is_its_speaker ... ok
-test layout::tests::a_block_is_never_shorter_than_its_glyphs ... ok
 test layout::tests::a_name_plate_and_its_line_are_two_texts ... ok
 test layout::tests::a_read_with_no_japanese_is_all_dialogue ... ok
+test layout::tests::a_block_is_never_shorter_than_its_glyphs ... ok
 test layout::tests::a_row_of_english_labels_is_not_part_of_the_line ... ok
 test layout::tests::a_textured_plate_around_a_name_is_found ... ok
 test layout::tests::a_tight_box_on_a_small_chip_takes_the_chip_colour ... ok
@@ -345,8 +251,8 @@ test ocr::backdrop_tests::a_picture_of_an_older_region_is_dropped_not_sent ... o
 test ocr::backdrop_tests::a_scene_that_cut_under_the_same_line_is_sent_by_the_timer ... ok
 test ocr::backdrop_tests::repeats_keep_their_picture_until_the_last_is_two_seconds_old ... ok
 test ocr::backdrop_tests::the_first_read_has_no_picture_yet_so_it_sends_one ... ok
-test layout::tests::a_block_does_not_grow_over_artwork_beside_its_plate ... ok
 test ocr::backdrop_tests::the_newest_skipped_frame_is_the_one_kept ... ok
+test layout::tests::a_block_does_not_grow_over_artwork_beside_its_plate ... ok
 test models::tests::opus_mt_is_found_where_the_downloader_installs_it ... ok
 test ocr::text_tests::a_hyphen_beside_a_kanji_is_the_kanji_one ... ok
 test ocr::text_tests::a_lone_digit_or_letter_is_too_little_for_a_line ... ok
@@ -357,6 +263,7 @@ test probe::tests::a_watch_reports_a_gone_block_once ... ok
 test probe::tests::another_line_has_changed ... ok
 test probe::tests::no_text_has_changed ... ok
 test probe::tests::the_same_text_under_noise_has_not_changed ... ok
+test ocr::slot_tests::capture_never_waits_and_ocr_reads_the_newest_job ... ok
 test span_log::tests::writes_one_line_per_pipeline_span ... ok
 test track::tests::a_block_one_read_missed_stays_for_that_read_only ... ok
 test track::tests::a_block_whose_text_went_is_not_kept ... ok
@@ -367,7 +274,6 @@ test track::tests::a_new_screen_drops_everything_old_at_once ... ok
 test track::tests::new_text_in_the_same_place_replaces_the_old ... ok
 test track::tests::noise_is_one_edit_in_three ... ok
 test track::tests::similar_text_elsewhere_is_another_block ... ok
-test ocr::slot_tests::capture_never_waits_and_ocr_reads_the_newest_job ... ok
 test translate::tests::a_label_gets_the_rest_of_the_screen_but_its_speaker ... ok
 test translate::tests::a_name_box_matches_its_glossary_entry_however_it_is_spaced ... ok
 test translate::tests::a_name_box_one_character_off_gets_the_one_close_name ... ok
@@ -377,17 +283,17 @@ test ocr::slot_tests::a_waiting_reader_wakes_for_a_job_and_either_end_closes ...
 test capture::settle_tests::the_area_gate_waits_out_a_late_frame_in_a_typing_pause ... ok
 test translate::tests::a_busy_translation_memory_does_not_stall_the_runtime ... ok
 
-test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s
+test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
 
      Running tests\fake_capture.rs (target\debug\deps\fake_capture-5b5f40b23b3a3ccf.exe)
 
 running 34 tests
-test a_comment_on_the_task_is_asked_again_without_the_screen ... ok
-test a_card_s_picture_reaches_the_mirror_without_text ... ok
-test a_card_that_is_busy_then_unplugged_comes_back_by_itself ... ok
 test a_block_without_japanese_is_left_as_the_game_shows_it ... ok
-test a_failed_block_is_asked_again_on_a_static_screen ... ok
+test a_card_s_picture_reaches_the_mirror_without_text ... ok
+test a_comment_on_the_task_is_asked_again_without_the_screen ... ok
+test a_card_that_is_busy_then_unplugged_comes_back_by_itself ... ok
 test a_line_read_while_pausing_is_translated_after_the_resume ... ok
+test a_failed_block_is_asked_again_on_a_static_screen ... ok
 test a_lesser_engine_s_translation_is_asked_again_and_replaced ... ok
 test a_line_typing_out_is_translated_once_whole ... ok
 test a_name_plate_is_its_own_block_and_survives_a_dimmed_screen ... ok
@@ -402,20 +308,20 @@ test an_unplaced_window_can_be_shown_as_a_translated_copy_until_it_is_placed ...
 test area_blocks_are_read_in_place_with_their_colours ... ok
 test candidates_follow_a_late_first_frame ... ok
 test capture_card_frames_become_a_translated_mirror ... ok
+test drawn_text_is_dropped_only_when_the_capture_can_see_the_overlay ... ok
 test glossary_names_and_speakers_in_area_mode ... ok
 test live_glossary_names_with_claude ... ignored, live: needs OPENROUTER_API_KEY and costs about $0.001
-test drawn_text_is_dropped_only_when_the_capture_can_see_the_overlay ... ok
 test in_place_is_refused_when_the_capture_sees_the_overlay ... ok
 test lines_do_not_wait_for_a_stand_in_still_loading ... ok
 test opus_mt_loads_while_lines_are_translated ... ok
 test nothing_is_placed_before_the_window_geometry_and_the_area_lands_on_the_window ... ok
-test tategaki_columns_are_one_block_read_right_to_left ... ok
 test ocr_stops_while_capture_is_stuck ... ok
+test tategaki_columns_are_one_block_read_right_to_left ... ok
 test the_area_moves_with_the_game_window ... ok
 test the_slow_notice_goes_when_its_stand_in_leaves_the_screen ... ok
 test translation_does_not_wait_for_the_engine_s_pre_warm ... ok
-test visual_novel_lines_become_streamed_translations ... ok
 test ui_labels_and_an_empty_region_are_not_lines ... ok
+test visual_novel_lines_become_streamed_translations ... ok
 
 test result: ok. 33 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.02s
 
@@ -424,7 +330,7 @@ test result: ok. 33 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; fin
 running 1 test
 test every_captured_frame_opens_the_capture_frame_span ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
 
      Running tests\tier0_native.rs (target\debug\deps\tier0_native-fa035ec0f143a38c.exe)
 
@@ -436,26 +342,26 @@ test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; fini
      Running unittests src\lib.rs (target\debug\deps\iwr_translate-2a0f6363db878daa.exe)
 
 running 54 tests
+test clean::tests::a_latin_name_before_corner_brackets_is_an_echoed_label ... ok
 test clean::tests::a_closing_quote_nothing_opened_is_dropped ... ok
 test clean::tests::a_full_stop_after_a_short_label_is_dropped ... ok
 test clean::tests::a_full_stop_that_belongs_to_the_text_stays ... ok
 test clean::tests::a_translated_name_before_a_colon_goes_only_on_a_spoken_line ... ok
 test clean::tests::declining_a_misread_is_commentary ... ok
-test clean::tests::label_wait_is_short ... ok
 test clean::tests::a_quote_that_was_opened_stays ... ok
+test clean::tests::label_wait_is_short ... ok
 test clean::tests::leading_whitespace_and_newlines ... ok
 test clean::tests::learned_labels_are_held_for ... ok
 test clean::tests::only_the_first_line_is_shown ... ok
-test clean::tests::a_latin_name_before_corner_brackets_is_an_echoed_label ... ok
 test clean::tests::validate_flags_unclean_text ... ok
 test clean::tests::wrapping_quotes_and_inner_quotes ... ok
 test clean::tests::the_quotes_of_other_languages_wrap_like_the_english_ones ... ok
 test clean::tests::real_text_is_left_alone ... ok
-test clean::tests::s3_speaker_echo_forms_are_stripped ... ok
 test context::tests::a_cancelled_line_does_not_introduce_its_terms ... ok
-test context::tests::a_truncated_answer_is_not_recorded ... ok
+test clean::tests::s3_speaker_echo_forms_are_stripped ... ok
 test context::tests::a_source_note_follows_the_system_prompt_and_can_be_cleared ... ok
 test context::tests::begin_scene_resets_turns_and_sets_summary ... ok
+test context::tests::a_truncated_answer_is_not_recorded ... ok
 test context::tests::echoed_labels_are_learned_per_speaker ... ok
 test context::tests::block_d_drops_in_batches ... ok
 test context::tests::empty_answers_are_not_recorded_and_history_is_clean ... ok
@@ -467,11 +373,11 @@ test context::tests::system_prompt_has_no_eval_names ... ok
 test deepl::tests::language_codes ... ok
 test context::tests::the_rest_of_the_screen_is_a_note_before_the_line ... ok
 test http::tests::api_key_never_prints ... ok
-test http::tests::redacted_hides_secret_headers ... ok
 test openai::tests::openrouter_settings_follow_the_model ... ok
+test http::tests::redacted_hides_secret_headers ... ok
 test opus_mt::as_is_tests::text_without_japanese_is_shown_as_it_is ... ok
-test opus_mt::glossary_tests::names_go_in_before_the_model_reads_the_line ... ok
 test opus_mt::glossary_tests::near_misses_of_names_are_corrected_word_by_word ... ok
+test opus_mt::glossary_tests::names_go_in_before_the_model_reads_the_line ... ok
 test opus_mt::spm::tests::decode_skips_specials_and_unescapes ... ok
 test opus_mt::spm::tests::nfkc_and_whitespace_rules ... ok
 test opus_mt::spm::tests::unknown_runs_merge_into_one_unk ... ok
@@ -479,17 +385,17 @@ test opus_mt::tests::loop_detection ... ok
 test opus_mt::spm::tests::viterbi_prefers_the_best_path ... ok
 test prompt::tests::an_unlisted_tag_still_asks_for_that_language ... ok
 test prompt::tests::glossary_names_keep_latin_spellings_except_in_russian ... ok
+test prompt::tests::the_english_prompt_is_byte_identical_to_the_original ... ok
 test prompt::tests::each_language_has_its_own_register_rules_and_examples ... ok
 test sse::tests::byte_by_byte_and_crlf_split_across_chunks ... ok
-test prompt::tests::the_english_prompt_is_byte_identical_to_the_original ... ok
 test sse::tests::event_without_data_is_not_dispatched ... ok
-test prompt::tests::no_prompt_carries_eval_names ... ok
 test sse::tests::named_events_and_comments ... ok
+test prompt::tests::no_prompt_carries_eval_names ... ok
 test sse::tests::utf8_split_inside_a_character ... ok
 test tests::default_context_uses_default_system_prompt ... ok
-test prompt::tests::every_target_gets_a_prompt_in_its_language_and_never_asks_for_english ... ok
 test tests::echo_streams_append_only_deltas ... ok
 test tests::stand_ins_rank_below_machine_translation_below_models ... ok
+test prompt::tests::every_target_gets_a_prompt_in_its_language_and_never_asks_for_english ... ok
 
 test result: ok. 54 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 
@@ -506,15 +412,15 @@ test anthropic_request_shape ... ok
 test anthropic_thinking_and_effort_are_configurable ... ok
 test anthropic_cache_usage_and_ttft ... ok
 test deepl_request_shape ... ok
-test anthropic_thinking_is_never_shown ... ok
 test anthropic_speaker_echo_is_cleaned_while_streaming ... ok
 test llama_cpp_request_shape ... ok
-test openai_error_chunk_and_summary ... ok
+test anthropic_thinking_is_never_shown ... ok
 test deepl_round_trip_and_quota_error ... ok
+test openai_error_chunk_and_summary ... ok
 test openrouter_request_shape ... ok
 test openrouter_recorded_stream ... ok
-test wire_requests_are_append_only ... ok
 test retries_a_connection_dropped_before_the_response ... ok
+test wire_requests_are_append_only ... ok
 test llama_server_recorded_stream ... ok
 test a_timeout_is_not_retried ... ok
 
@@ -523,11 +429,11 @@ test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
      Running tests\cancel_fallback.rs (target\debug\deps\cancel_fallback-0ccbef68f3f8312e.exe)
 
 running 13 tests
-test a_fast_primary_never_starts_tier0 ... ok
-test a_newer_generation_cancels_the_older_stream ... ok
 test a_primary_failure_before_the_first_token_falls_back_at_once ... ok
-test a_stale_request_never_reaches_the_backend ... ok
+test a_fast_primary_never_starts_tier0 ... ok
 test a_slow_primary_falls_back_without_mixing ... ok
+test a_newer_generation_cancels_the_older_stream ... ok
+test a_stale_request_never_reaches_the_backend ... ok
 test an_empty_primary_answer_falls_back ... ok
 test an_error_after_the_first_token_is_not_papered_over ... ok
 test both_failing_is_an_error ... ok
@@ -537,7 +443,7 @@ test the_primary_still_wins_a_race_after_the_deadline ... ok
 test waiting_for_a_first_token_is_interrupted ... ok
 test superseding_closes_the_http_connection ... ok
 
-test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.00s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.99s
 
      Running tests\live_openrouter.rs (target\debug\deps\live_openrouter-ff3750189df97fa7.exe)
 
@@ -559,13 +465,13 @@ test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; fini
 running 1 test
 test every_cassette_replays_through_the_session ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.17s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.20s
 
      Running tests\opus_mt.rs (target\debug\deps\opus_mt-a2a34d4843cbc38e.exe)
 
 running 3 tests
-test is_the_fallback_when_the_primary_is_silent ... ok
 test glossary_names_survive_translation ... ok
+test is_the_fallback_when_the_primary_is_silent ... ok
 test streams_tokens_and_matches_the_direct_call ... ok
 
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
@@ -582,13 +488,13 @@ test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
      Running tests\target_language.rs (target\debug\deps\target_language-73486fe7b23aa3a4.exe)
 
 running 5 tests
-test the_prewarm_carries_the_target_too ... ok
 test switching_the_target_rewrites_block_a_and_clears_the_old_turns ... ok
+test the_prewarm_carries_the_target_too ... ok
 test the_prompt_is_stable_for_a_target_and_differs_between_targets ... ok
 test a_request_with_no_context_still_follows_its_target ... ok
 test the_session_target_is_in_every_engines_system_prompt ... ok
 
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
    Doc-tests iwr_local_ai
 

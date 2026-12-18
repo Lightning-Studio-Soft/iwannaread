@@ -1,2 +1,2 @@
-tasklist /FI "IMAGENAME eq llama-server.exe" after the run:
+tasklist /FI IMAGENAME eq llama-server.exe after the run:
 INFO: No tasks are running which match the specified criteria.

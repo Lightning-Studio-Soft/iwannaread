@@ -11,7 +11,7 @@ the user's home folder replaced by `%USERPROFILE%` or `~`.
 |---|---|
 | OPUS-MT | `ort` (and `ndarray`) are plain dependencies of `iwr-translate` on every OS, as `iwr-vision`'s already was; the `opus_mt` module and its tests are no longer Linux-only. `crates/pipeline/src/translate.rs` builds tier 0 on every OS. ONNX Runtime 1.27.1 is found the way `iwr-vision` finds it: linked dynamically through `ORT_LIB_LOCATION` at build time (`scripts/ci/ort.sh`, `scripts/windows/cargo.ps1`, `scripts/mac/cargo.sh`), and at run time `onnxruntime.dll` next to the exe (Windows loader order) or `libonnxruntime.dylib` through the rpath. |
 | llama.cpp pin | `packaging/llama-cpp.toml` also names the b13007 Windows Vulkan x64 zip and macOS arm64 tar.gz with their SHA-256. Both hashes equal upstream's published digests **and** were checked by downloading the files (`sha256sum`: Vulkan zip `ee8d80dd...`, macOS `0b1f700a...`). `scripts/packaging/llama-pin.sh check` now requires both entries and that `crates/local-ai/src/runtime.rs` names the same files, hashes and tag. |
-| Local AI runtime | New `iwr_local_ai::runtime`: `ensure()` downloads the asset for this OS, checks its hash, unpacks it into `<data dir>/iwannaread/llama/b13007/` (`$IWR_LLAMA_DIR` overrides), and `server::find_server()` finds it there (order: `$IWR_LLAMA_SERVER`, next to the exe, the downloaded one, `PATH`). Linux gets `None` from `runtime::asset()`: its packages carry the server. |
+| Local AI runtime | New `iwr_local_ai::runtime`: `ensure()` downloads the asset for this OS, checks its hash, unpacks it into `<data dir>/iwannaread/llama/b13007/` (`$IWR_LLAMA_DIR` overrides), and `server::find_server()` finds it there (order: `$IWR_LLAMA_SERVER`, next to the exe, the downloaded one, `PATH`). **`Manager::bring_up_managed` calls it** when `find_server()` finds nothing, on Windows, macOS and a Linux with no packaged server (the Ubuntu Vulkan build the .deb carries): the status stays `Starting`, `Manager::engine_progress()` gives bytes done and in all and each step sends a `Notice::Changed`; a failure is a plain sentence in `Phase::Failed` with Try again allowed. A server named by `$IWR_LLAMA_SERVER` that is missing is never replaced by a download. |
 | Starting and stopping | Windows: no console window for the server or `--list-devices`; the server joins a kill-on-close job object, so it ends with the app however the app ends (what `PR_SET_PDEATHSIG` does on Linux). macOS: no parent-death signal exists, so the server's pid is kept in a file next to its log, and a server left by a crashed run is ended (only if the process still runs this very binary) before the next start. `Managed::stop` and `Drop` already killed and waited on every OS. |
 | Model download | `iwr-models` paths already follow `dirs` (`%LOCALAPPDATA%\iwannaread\models`, `~/Library/Application Support/iwannaread/models`, the same base as `iwr-store`'s data directory). New `Downloader::fetch_url` fetches one exact address to a chosen file with the same resume, size check and SHA-256 as a model file (and never sends the Hugging Face token); `runtime::ensure` uses it for GitHub's release asset. `hf_get::free_bytes` (the free-disk check before a model download) works on Windows; before, it returned "unknown" and the check was skipped. |
 
@@ -32,14 +32,21 @@ Commands are run from the repo root; the PC and the Mac each under their lock, w
 | Local AI natively: `cargo test -p iwr-local-ai --test native_engine -- --ignored --nocapture` | `windows-local-ai.log` | `macos-local-ai.log` |
 | No process left | `windows-llama-server-after.txt` (`tasklist`: none) | `macos-llama-server-after.txt` (`pgrep -x`: none) |
 
-The Local AI test runs the app's own code end to end, from nothing: `runtime::ensure()` downloads llama-server for
-the OS (Windows 38.6 MB in 1.2 s; macOS 17.1 MB in 0.8 s), verifies it, and `llama-server --version` reports build 13007
-(commit 8f50b1db9); a second `ensure` downloads nothing. The model is the smallest the app offers
-(`known::cpu_models()`: Hy-MT3 1.8B Q4_K_M, 1.35 GB, pinned by commit and SHA-256), downloaded with `hf_get::download`.
-The `Manager` starts the server (Starting, Checking, Ready: Windows 3.8 s, macOS 9.6 s after the model was in place;
-it is on the graphics card, Vulkan and Metal), runs its own speed check, and one line "うるさいな。" comes back as
-"Ugh, this is so annoying!" through `OpenAiCompatTranslator`. `Manager::deactivate` then ends the server, and the test
-checks the pid is gone (`tasklist` on Windows, `ps` on macOS).
+The Local AI test runs the app's own code end to end, from an empty runtime folder, **through `Manager`**: no
+llama-server is installed (the test asserts `find_server()` is `None`), the model is downloaded with
+`hf_get::download` (the smallest the app offers, `known::cpu_models()`: Hy-MT3 1.8B Q4_K_M, 1.35 GB, pinned by
+commit and SHA-256), then `Manager::activate(Way::Managed)` finds no server, downloads the pinned asset
+(`runtime::ensure`: Windows 38.6 MB, macOS 17.1 MB; the log shows `engine_progress` counting up), verifies and
+unpacks it, starts it (Starting, Checking, Ready, on the graphics card: Vulkan and Metal; Ready 7.1 s and 6.0 s after the
+model was in place, the engine download included), runs its speed check, and the line "うるさいな。" comes back as
+"Ugh, this is so annoying!" through `OpenAiCompatTranslator`. `llama-server --version` reports build 13007 (commit
+8f50b1db9); a second `ensure` downloads nothing. `Manager::deactivate` then ends the server, and the test checks the pid
+is gone (`tasklist` on Windows, `ps` on macOS).
+
+The same path has a unit-level test that runs on every OS (`tests/engine_download.rs`, a zip holding the fake server
+served from a local port): download, install, Ready; a second start downloads nothing; a wrong hash fails with a
+sentence and installs nothing; a missing `$IWR_LLAMA_SERVER` is never answered with a download. It passed on Linux,
+on the PC and on the Mac (`*-crate-tests.log`).
 
 Linux unchanged: `cargo fmt --check`, `cargo clippy --workspace --all-targets -D warnings`, the four crates' tests,
 `cargo deny check`, `llama-pin.sh check`, and `nix develop .#windows -c cargo check --workspace --all-targets --target
@@ -58,19 +65,21 @@ Not run: a full `cargo test --workspace` on Linux (the four crates only).
   when `mod first_run` and the `download-models` and `run` arms in `main.rs` (`:20`, `:114-126`, `:241`) lose their
   `cfg(target_os = "linux")`, and the child start gets `CREATE_NO_WINDOW` on Windows
   (`iwr_local_ai::server::no_window` is `pub(crate)`; copy the five lines).
-- **Local AI in the app**: the settings and setup code must call `iwr_local_ai::runtime::asset()` and, when it is
-  `Some` and `server::find_server()` is `None`, offer the download (the size is `asset.size`) and call
-  `runtime::ensure(&mut |done, total| ...)` on a runtime before activating `Way::Managed`. Its error strings are for the
-  user.
+- **Local AI in the app** (`crates/app`, not touched here): nothing is needed to make the download happen, since
+  `Manager` does it on the first start. The settings and setup code can show the wait: while `Status.phase` is
+  `Starting`, `Manager::engine_progress()` is `Some((done, total))` during the download. `runtime::asset()` gives the
+  size beforehand (`asset.size`) for a consent line. Errors are plain sentences in `Phase::Failed`.
 - **`.github/`**: the Windows and macOS native jobs already install ONNX Runtime with `scripts/ci/ort.sh`, so
   `iwr-translate`'s opus-mt tests (skipped without a model) now compile there; no change needed. `scripts/ci/changes.sh`
-  does not treat `crates/local-ai/src/runtime.rs` as a packaging file, so a hash drift there is only caught when a
-  packaging file changes too (a one-line rule would fix it; `scripts/ci/changes_test.sh` could not be run here, it
-  fails on `main` in this checkout too).
+  now classifies `crates/local-ai/src/runtime.rs` as packaging, so `llama-pin.sh check` runs on a pull request that
+  changes only that file (`changes_test.sh --live` in the dev shell: 240 checks pass; outside the dev shell it fails
+  only because `jq` is missing).
 - **Packages (wave 3)**: the Windows installer must put `onnxruntime.dll` next to `iwannaread.exe`, and the macOS app
   `libonnxruntime.dylib` where the rpath finds it; a Windows machine can also have an old `onnxruntime.dll` in
   `System32`, which the exe's own folder shadows only if ours is there. Licence notice for the downloaded llama.cpp
   (MIT) is `packaging/notices/llama-cpp.txt`; the first-run text should say where it is from.
+  `llama-server.exe` (the downloaded Vulkan build) needs `VCRUNTIME140.dll`, so the Windows installer must ship or check the
+  VC++ runtime.
 - **Not tried**: Windows on a PC with no Vulkan driver (the server should fall back to the CPU backends; untested),
   macOS Gatekeeper on a download through a browser (the app's own download carries no quarantine flag and ran), an
   Ollama on Windows or macOS (the detection is plain HTTP on 127.0.0.1:11434, covered by the platform-neutral unit tests,
