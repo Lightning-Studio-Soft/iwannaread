@@ -99,9 +99,140 @@ impl Backoff {
     }
 }
 
+/// Puts the next periodic check into `pending` (the times checks are due)
+/// after a check at `now` decided `next`. Generic over the clock so tests
+/// use a fake one. While nothing covers the overlay, or a different window
+/// than last time does, a long back-off check still waiting is dropped and
+/// the next check comes within [`PERIOD`]: the back-off holds only while the
+/// same window keeps covering it.
+pub fn schedule<T>(pending: &mut Vec<T>, now: T, next: Next)
+where
+    T: Copy + Ord + std::ops::Add<Duration, Output = T>,
+{
+    if next.after <= PERIOD {
+        let soon = now + PERIOD;
+        pending.retain(|t| *t <= soon);
+    }
+    if pending.is_empty() {
+        pending.push(now + next.after);
+    }
+}
+
+/// How many windows of other processes that had the foreground are kept,
+/// newest first, for handing the foreground back.
+pub const HISTORY: usize = 8;
+
+/// Records a window of another process that took the foreground.
+pub fn remember<H: Copy + PartialEq>(history: &mut Vec<H>, h: H) {
+    history.retain(|x| *x != h);
+    history.insert(0, h);
+    history.truncate(HISTORY);
+}
+
+/// The window to hand the foreground back to: the first of `candidates`
+/// (the one the surface took it from, then the history, newest first) that
+/// `usable` accepts: alive, visible, not cloaked, not minimised, not ours.
+pub fn hand_back_to<H: Copy>(
+    candidates: impl IntoIterator<Item = H>,
+    usable: impl Fn(H) -> bool,
+) -> Option<H> {
+    candidates.into_iter().find(|h| usable(*h))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Runs every check due by `now` on a fake clock (a `Duration` since
+    /// the start), with `by` covering the overlay at each.
+    fn run_due(
+        pending: &mut Vec<Duration>,
+        b: &mut Backoff,
+        now: Duration,
+        by: Option<usize>,
+    ) -> u32 {
+        let mut ran = 0;
+        if pending.iter().any(|t| *t <= now) {
+            pending.retain(|t| *t > now);
+            schedule(pending, now, b.after_check(by));
+            ran += 1;
+        }
+        ran
+    }
+
+    #[test]
+    fn a_new_covering_window_drops_the_long_back_off_check() {
+        let mut b = Backoff::default();
+        let mut pending = vec![Duration::ZERO];
+        let mut now = Duration::ZERO;
+        // Window 7 keeps covering: the gap grows to 32 s.
+        while now < Duration::from_secs(120) {
+            run_due(&mut pending, &mut b, now, Some(7));
+            now = *pending.iter().min().unwrap();
+        }
+        assert_eq!(pending.len(), 1);
+        assert_eq!(pending[0] - now, Duration::ZERO);
+        run_due(&mut pending, &mut b, now, Some(7));
+        assert_eq!(pending, vec![now + MAX_PERIOD]);
+        // A foreground change 2 s later adds the quick checks; at +60 ms
+        // window 9 covers the overlay.
+        let fg = now + Duration::from_secs(2);
+        pending.extend([
+            fg + Duration::from_millis(60),
+            fg + Duration::from_millis(300),
+        ]);
+        let at = fg + Duration::from_millis(60);
+        assert_eq!(run_due(&mut pending, &mut b, at, Some(9)), 1);
+        assert!(
+            pending.iter().all(|t| *t <= at + PERIOD),
+            "the 32 s check is gone: {pending:?}"
+        );
+        // The +300 ms check runs, and after it the next one is within 1 s.
+        let at = fg + Duration::from_millis(300);
+        run_due(&mut pending, &mut b, at, Some(9));
+        assert_eq!(pending, vec![at + 2 * PERIOD]);
+        // Window 9 is gone: back to every second, the long check dropped.
+        let at = at + 2 * PERIOD;
+        run_due(&mut pending, &mut b, at, None);
+        assert_eq!(pending, vec![at + PERIOD]);
+    }
+
+    #[test]
+    fn nothing_covering_is_checked_every_second() {
+        let mut b = Backoff::default();
+        let mut pending = vec![Duration::ZERO];
+        for s in 0..5 {
+            let now = Duration::from_secs(s);
+            assert_eq!(run_due(&mut pending, &mut b, now, None), 1);
+            assert_eq!(pending, vec![now + PERIOD]);
+        }
+        // Quick checks after a foreground change stay; the periodic one is
+        // added once they have run.
+        let now = Duration::from_millis(4_500);
+        pending.extend([now + Duration::from_millis(60)]);
+        assert_eq!(pending.len(), 2);
+    }
+
+    #[test]
+    fn the_hand_back_skips_windows_that_cannot_take_the_foreground() {
+        let mut history = Vec::new();
+        for h in [1, 2, 3, 2] {
+            remember(&mut history, h);
+        }
+        assert_eq!(history, vec![2, 3, 1]);
+        for h in 10..30 {
+            remember(&mut history, h);
+        }
+        assert_eq!(history.len(), HISTORY);
+        assert_eq!(history[0], 29);
+        // 5: the window the sheet took the foreground from, now hidden or
+        // minimised; 29 and 28 closed: the first usable one is 27.
+        let usable = |h: i32| h != 5 && h != 29 && h != 28;
+        let to = hand_back_to(std::iter::once(5).chain(history.iter().copied()), usable);
+        assert_eq!(to, Some(27));
+        assert_eq!(hand_back_to(std::iter::once(5), usable), None);
+        assert_eq!(hand_back_to([4, 5], usable), Some(4));
+    }
 
     const ME: (i32, i32, i32, i32) = (0, 0, 1920, 1080);
 

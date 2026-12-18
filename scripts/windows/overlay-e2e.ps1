@@ -499,6 +499,7 @@ if ($sheet) {
   $sx = $SR[0] + [int]($SR[2] / 2); $sy = $SR[1] + 14
   Inject "move $sx $sy; sleep 300; click; sleep 600" | Out-Null
   Check 'a click on the sheet makes it the foreground window' { (Fg).title -eq 'iwannaread-settings' }
+  Shot 08b-settings-sheet (Around $SR 60 $MR)
   $t_mark = (LineCount $script:gameLog) + 1
   Inject "type iwr; sleep 300" | Out-Null
   Check 'keys typed while the sheet is in front do not reach the game' { (TypedSince $script:gameLog $t_mark) -eq '' }

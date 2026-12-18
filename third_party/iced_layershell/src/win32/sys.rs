@@ -30,7 +30,8 @@ use windows_sys::Win32::UI::HiDpi::{
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     CreateWindowExW, DefWindowProcW, EVENT_SYSTEM_FOREGROUND, GW_HWNDPREV, GWL_EXSTYLE,
-    GetClassNameW, GetForegroundWindow, GetLayeredWindowAttributes, GetWindowLongW, LWA_ALPHA,
+    GetClassNameW, GetForegroundWindow, GetLayeredWindowAttributes, GetWindowLongW, IsIconic,
+    LWA_ALPHA,
     WS_EX_LAYERED,
     GetWindow, GetWindowRect, HCURSOR, HTCLIENT, HWND_BOTTOM, HWND_TOPMOST, IDC_ARROW, IsWindow,
     IsWindowVisible, LoadCursorW, MA_NOACTIVATE, PostMessageW, RegisterClassExW, SWP_NOACTIVATE,
@@ -362,6 +363,16 @@ pub fn foreground() -> HWND {
 pub fn alive(hwnd: HWND) -> bool {
     // SAFETY: plain query; any value is allowed.
     !hwnd.is_null() && unsafe { IsWindow(hwnd) } != 0
+}
+
+/// A window the foreground can be handed to: alive, visible, not cloaked by
+/// DWM and not minimised.
+pub fn can_take_foreground(hwnd: HWND) -> bool {
+    // SAFETY: plain queries on a live handle.
+    alive(hwnd)
+        && unsafe { IsWindowVisible(hwnd) } != 0
+        && unsafe { IsIconic(hwnd) } == 0
+        && !cloaked(hwnd)
 }
 
 pub fn dpi_of(hwnd: HWND) -> u32 {

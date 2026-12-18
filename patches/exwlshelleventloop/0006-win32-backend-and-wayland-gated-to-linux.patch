@@ -355,10 +355,10 @@ index cc1c57a1..c3585771 100644
  /// iwannaread patch 0004: options of the X11 backend.
 diff --git a/third_party/iced_layershell/src/win32/cover.rs b/third_party/iced_layershell/src/win32/cover.rs
 new file mode 100644
-index 00000000..11806fac
+index 00000000..e65e37ed
 --- /dev/null
 +++ b/third_party/iced_layershell/src/win32/cover.rs
-@@ -0,0 +1,209 @@
+@@ -0,0 +1,340 @@
 +//! The z-order check's rules (iwannaread patch 0006), kept free of Win32
 +//! calls so they are unit-tested on every platform (`crates/surface`
 +//! includes this file in its tests).
@@ -460,9 +460,140 @@ index 00000000..11806fac
 +    }
 +}
 +
++/// Puts the next periodic check into `pending` (the times checks are due)
++/// after a check at `now` decided `next`. Generic over the clock so tests
++/// use a fake one. While nothing covers the overlay, or a different window
++/// than last time does, a long back-off check still waiting is dropped and
++/// the next check comes within [`PERIOD`]: the back-off holds only while the
++/// same window keeps covering it.
++pub fn schedule<T>(pending: &mut Vec<T>, now: T, next: Next)
++where
++    T: Copy + Ord + std::ops::Add<Duration, Output = T>,
++{
++    if next.after <= PERIOD {
++        let soon = now + PERIOD;
++        pending.retain(|t| *t <= soon);
++    }
++    if pending.is_empty() {
++        pending.push(now + next.after);
++    }
++}
++
++/// How many windows of other processes that had the foreground are kept,
++/// newest first, for handing the foreground back.
++pub const HISTORY: usize = 8;
++
++/// Records a window of another process that took the foreground.
++pub fn remember<H: Copy + PartialEq>(history: &mut Vec<H>, h: H) {
++    history.retain(|x| *x != h);
++    history.insert(0, h);
++    history.truncate(HISTORY);
++}
++
++/// The window to hand the foreground back to: the first of `candidates`
++/// (the one the surface took it from, then the history, newest first) that
++/// `usable` accepts: alive, visible, not cloaked, not minimised, not ours.
++pub fn hand_back_to<H: Copy>(
++    candidates: impl IntoIterator<Item = H>,
++    usable: impl Fn(H) -> bool,
++) -> Option<H> {
++    candidates.into_iter().find(|h| usable(*h))
++}
++
 +#[cfg(test)]
 +mod tests {
 +    use super::*;
++
++    /// Runs every check due by `now` on a fake clock (a `Duration` since
++    /// the start), with `by` covering the overlay at each.
++    fn run_due(
++        pending: &mut Vec<Duration>,
++        b: &mut Backoff,
++        now: Duration,
++        by: Option<usize>,
++    ) -> u32 {
++        let mut ran = 0;
++        if pending.iter().any(|t| *t <= now) {
++            pending.retain(|t| *t > now);
++            schedule(pending, now, b.after_check(by));
++            ran += 1;
++        }
++        ran
++    }
++
++    #[test]
++    fn a_new_covering_window_drops_the_long_back_off_check() {
++        let mut b = Backoff::default();
++        let mut pending = vec![Duration::ZERO];
++        let mut now = Duration::ZERO;
++        // Window 7 keeps covering: the gap grows to 32 s.
++        while now < Duration::from_secs(120) {
++            run_due(&mut pending, &mut b, now, Some(7));
++            now = *pending.iter().min().unwrap();
++        }
++        assert_eq!(pending.len(), 1);
++        assert_eq!(pending[0] - now, Duration::ZERO);
++        run_due(&mut pending, &mut b, now, Some(7));
++        assert_eq!(pending, vec![now + MAX_PERIOD]);
++        // A foreground change 2 s later adds the quick checks; at +60 ms
++        // window 9 covers the overlay.
++        let fg = now + Duration::from_secs(2);
++        pending.extend([
++            fg + Duration::from_millis(60),
++            fg + Duration::from_millis(300),
++        ]);
++        let at = fg + Duration::from_millis(60);
++        assert_eq!(run_due(&mut pending, &mut b, at, Some(9)), 1);
++        assert!(
++            pending.iter().all(|t| *t <= at + PERIOD),
++            "the 32 s check is gone: {pending:?}"
++        );
++        // The +300 ms check runs, and after it the next one is within 1 s.
++        let at = fg + Duration::from_millis(300);
++        run_due(&mut pending, &mut b, at, Some(9));
++        assert_eq!(pending, vec![at + 2 * PERIOD]);
++        // Window 9 is gone: back to every second, the long check dropped.
++        let at = at + 2 * PERIOD;
++        run_due(&mut pending, &mut b, at, None);
++        assert_eq!(pending, vec![at + PERIOD]);
++    }
++
++    #[test]
++    fn nothing_covering_is_checked_every_second() {
++        let mut b = Backoff::default();
++        let mut pending = vec![Duration::ZERO];
++        for s in 0..5 {
++            let now = Duration::from_secs(s);
++            assert_eq!(run_due(&mut pending, &mut b, now, None), 1);
++            assert_eq!(pending, vec![now + PERIOD]);
++        }
++        // Quick checks after a foreground change stay; the periodic one is
++        // added once they have run.
++        let now = Duration::from_millis(4_500);
++        pending.extend([now + Duration::from_millis(60)]);
++        assert_eq!(pending.len(), 2);
++    }
++
++    #[test]
++    fn the_hand_back_skips_windows_that_cannot_take_the_foreground() {
++        let mut history = Vec::new();
++        for h in [1, 2, 3, 2] {
++            remember(&mut history, h);
++        }
++        assert_eq!(history, vec![2, 3, 1]);
++        for h in 10..30 {
++            remember(&mut history, h);
++        }
++        assert_eq!(history.len(), HISTORY);
++        assert_eq!(history[0], 29);
++        // 5: the window the sheet took the foreground from, now hidden or
++        // minimised; 29 and 28 closed: the first usable one is 27.
++        let usable = |h: i32| h != 5 && h != 29 && h != 28;
++        let to = hand_back_to(std::iter::once(5).chain(history.iter().copied()), usable);
++        assert_eq!(to, Some(27));
++        assert_eq!(hand_back_to(std::iter::once(5), usable), None);
++        assert_eq!(hand_back_to([4, 5], usable), Some(4));
++    }
 +
 +    const ME: (i32, i32, i32, i32) = (0, 0, 1920, 1080);
 +
@@ -776,10 +907,10 @@ index 00000000..a8bbcadd
 +}
 diff --git a/third_party/iced_layershell/src/win32/mod.rs b/third_party/iced_layershell/src/win32/mod.rs
 new file mode 100644
-index 00000000..eea5f903
+index 00000000..2a8bfa63
 --- /dev/null
 +++ b/third_party/iced_layershell/src/win32/mod.rs
-@@ -0,0 +1,1776 @@
+@@ -0,0 +1,1785 @@
 +//! The Win32 backend of iced_layershell (iwannaread patch 0006).
 +//!
 +//! It runs the same daemon program as the layer-shell and X11 backends and
@@ -813,17 +944,20 @@ index 00000000..eea5f903
 +//!     activates on a click like a sheet.
 +//!
 +//!   When it is activated it remembers the window that lost the foreground
-+//!   (`WM_ACTIVATE`, or the last other-process window the foreground hook
-+//!   saw: Windows gives no handle across processes). When it closes, it hands the foreground back to that
-+//!   window only if it is still the foreground window itself: if the person
-+//!   switched to another window meanwhile, nothing is taken from that window;
++//!   (`WM_ACTIVATE`; Windows gives no handle across processes, so then the
++//!   newest of the last other-process windows the foreground hook saw).
++//!   When it closes, and only if it is still the foreground window itself,
++//!   it hands the foreground back to the first of those that is alive,
++//!   visible, not cloaked and not minimised. If the person switched to
++//!   another window meanwhile, nothing is taken from that window;
 +//! - topmost surfaces are re-raised when another process's window comes to
 +//!   the foreground, and a z-order query confirms it shortly after and every
 +//!   second (S6: the event alone lost the race). Only windows a person could
 +//!   see count as covering ([`cover`]: Explorer's cloaked helper windows do
-+//!   not); while one window keeps covering a surface the query backs off to
-+//!   every 32 s and logs once. A topmost game started later can still cover
-+//!   them;
++//!   not); while the same window keeps covering a surface the query backs
++//!   off up to every 32 s and logs once, and a different window or none
++//!   brings the 1 s check back at once. A topmost game started later can
++//!   still cover them;
 +//! - outputs are `EnumDisplayMonitors`: `\\.\DISPLAYn` names, `rcMonitor`,
 +//!   and `rcWork` for surfaces that avoid reserved areas. Per-Monitor V2 DPI:
 +//!   a surface is placed in its monitor's logical units times that monitor's
@@ -1048,7 +1182,10 @@ index 00000000..eea5f903
 +        checks: Vec::new(),
 +        cover: cover::Backoff::default(),
 +        high_surrogate: None,
-+        last_foreign_fg: Some(sys::foreground()).filter(|h| !h.is_null()),
++        foreign_fg: [sys::foreground()]
++            .into_iter()
++            .filter(|h| !h.is_null())
++            .collect(),
 +    };
 +    for font in std::mem::take(&mut backend.fonts) {
 +        load_font(font);
@@ -1162,9 +1299,10 @@ index 00000000..eea5f903
 +    cover: cover::Backoff,
 +    /// The first half of a UTF-16 pair from `WM_CHAR`.
 +    high_surrogate: Option<u16>,
-+    /// The last window of another process that had the foreground: where
-+    /// a keyboard surface hands the foreground back.
-+    last_foreign_fg: Option<HWND>,
++    /// The last windows of other processes that had the foreground, newest
++    /// first (`cover::remember`): where a keyboard surface hands the
++    /// foreground back.
++    foreign_fg: Vec<HWND>,
 +}
 +
 +impl<P> Backend<P>
@@ -1419,7 +1557,7 @@ index 00000000..eea5f903
 +                if self.ours(raw.hwnd) {
 +                    return Ok(());
 +                }
-+                self.last_foreign_fg = Some(raw.hwnd);
++                cover::remember(&mut self.foreign_fg, raw.hwnd);
 +                self.raise_all("foreground");
 +                let now = Instant::now();
 +                self.checks.extend(RAISE_CHECKS.iter().map(|d| now + *d));
@@ -1545,13 +1683,11 @@ index 00000000..eea5f903
 +                // Windows passes no handle when the window losing the
 +                // foreground belongs to another process (the game: seen on
 +                // Windows 11), so fall back to the last other-process window
-+                // the foreground hook saw.
-+                let from = if !other.is_null() && !self.ours(other) {
-+                    Some(other)
-+                } else {
-+                    self.last_foreign_fg
-+                        .filter(|h| !self.ours(*h) && sys::alive(*h))
-+                };
++                // the foreground hook saw that can still take it.
++                let from = cover::hand_back_to(
++                    std::iter::once(other).chain(self.foreign_fg.iter().copied()),
++                    |h| !self.ours(h) && sys::can_take_foreground(h),
++                );
 +                if let Some(w) = self.windows.get_mut(&id) {
 +                    if active && from.is_some() {
 +                        w.focus_from = from;
@@ -1726,8 +1862,8 @@ index 00000000..eea5f903
 +            }
 +            self.raise_all("z-order check");
 +        }
-+        if !self.windows.is_empty() && self.checks.is_empty() {
-+            self.checks.push(now + next.after);
++        if !self.windows.is_empty() {
++            cover::schedule(&mut self.checks, now, next);
 +        }
 +    }
 +
@@ -2242,9 +2378,13 @@ index 00000000..eea5f903
 +        let _ = self.uis.remove(&id);
 +        let hwnd = w.hwnd;
 +        // Still in front after a click took the foreground: hand it back.
-+        if let Some(from) = w.focus_from
-+            && sys::foreground() == hwnd
-+            && sys::alive(from)
++        // Only to a window that can take it: alive, visible, not cloaked,
++        // not minimised (else the next one the hook saw).
++        if sys::foreground() == hwnd
++            && let Some(from) = cover::hand_back_to(
++                w.focus_from.into_iter().chain(self.foreign_fg.iter().copied()),
++                |h| h != hwnd && !self.ours(h) && sys::can_take_foreground(h),
++            )
 +        {
 +            // SAFETY: a window that was in front before ours.
 +            let ok = unsafe { SetForegroundWindow(from) } != 0;
@@ -2558,10 +2698,10 @@ index 00000000..eea5f903
 +}
 diff --git a/third_party/iced_layershell/src/win32/sys.rs b/third_party/iced_layershell/src/win32/sys.rs
 new file mode 100644
-index 00000000..3e4363ab
+index 00000000..199d01dd
 --- /dev/null
 +++ b/third_party/iced_layershell/src/win32/sys.rs
-@@ -0,0 +1,637 @@
+@@ -0,0 +1,648 @@
 +//! Win32 calls of the Win32 backend (iwannaread patch 0006): window classes
 +//! and procedures, the queue that carries window messages to the backend,
 +//! monitors, stacking and display affinity.
@@ -2594,7 +2734,8 @@ index 00000000..3e4363ab
 +};
 +use windows_sys::Win32::UI::WindowsAndMessaging::{
 +    CreateWindowExW, DefWindowProcW, EVENT_SYSTEM_FOREGROUND, GW_HWNDPREV, GWL_EXSTYLE,
-+    GetClassNameW, GetForegroundWindow, GetLayeredWindowAttributes, GetWindowLongW, LWA_ALPHA,
++    GetClassNameW, GetForegroundWindow, GetLayeredWindowAttributes, GetWindowLongW, IsIconic,
++    LWA_ALPHA,
 +    WS_EX_LAYERED,
 +    GetWindow, GetWindowRect, HCURSOR, HTCLIENT, HWND_BOTTOM, HWND_TOPMOST, IDC_ARROW, IsWindow,
 +    IsWindowVisible, LoadCursorW, MA_NOACTIVATE, PostMessageW, RegisterClassExW, SWP_NOACTIVATE,
@@ -2926,6 +3067,16 @@ index 00000000..3e4363ab
 +pub fn alive(hwnd: HWND) -> bool {
 +    // SAFETY: plain query; any value is allowed.
 +    !hwnd.is_null() && unsafe { IsWindow(hwnd) } != 0
++}
++
++/// A window the foreground can be handed to: alive, visible, not cloaked by
++/// DWM and not minimised.
++pub fn can_take_foreground(hwnd: HWND) -> bool {
++    // SAFETY: plain queries on a live handle.
++    alive(hwnd)
++        && unsafe { IsWindowVisible(hwnd) } != 0
++        && unsafe { IsIconic(hwnd) } == 0
++        && !cloaked(hwnd)
 +}
 +
 +pub fn dpi_of(hwnd: HWND) -> u32 {
