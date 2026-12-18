@@ -544,6 +544,35 @@ mod tests {
         }
     }
 
+    /// How long a 4K FP16 frame's conversion takes (a measurement, not a
+    /// check): `cargo test --release -p iwr-capture --lib scrgb_4k --
+    /// --ignored --nocapture` (docs/phase3/capture.md "HDR monitors").
+    #[test]
+    #[ignore]
+    fn scrgb_4k_conversion_time() {
+        let (w, h) = (3840usize, 2160usize);
+        let src: Vec<u8> = (0..w * h * 4)
+            .flat_map(|i| f32_to_f16((i % 997) as f32 / 300.0).to_le_bytes())
+            .collect();
+        let mut dst = vec![0u8; w * h * 4];
+        let t = std::time::Instant::now();
+        let conv = ScrgbToSrgb::new(3.0);
+        let table_ms = t.elapsed().as_secs_f64() * 1000.0;
+        let mut best = f64::MAX;
+        for _ in 0..10 {
+            let t = std::time::Instant::now();
+            for y in 0..h {
+                conv.row(
+                    &src[y * w * 8..(y + 1) * w * 8],
+                    &mut dst[y * w * 4..(y + 1) * w * 4],
+                );
+            }
+            best = best.min(t.elapsed().as_secs_f64() * 1000.0);
+        }
+        println!("table {table_ms:.1} ms; 3840x2160 frame, best of 10: {best:.1} ms");
+        assert!(dst.iter().any(|&b| b != 0));
+    }
+
     #[test]
     fn srgb_round_trips_every_byte() {
         for v in 0..=255u8 {

@@ -16,7 +16,8 @@
 # The PC is a person's desktop (agent-notes/machines.md "Windows test machine"):
 # desktop.ps1 will not start if the desktop was used in the last minute
 # (WINCAP_FORCE=1 passes -Force: only with a yes for that run from the person whose desktop it is).
-# Env: WINCAP_SKIP_BUILD=1, WINCAP_FETCH_ONLY=1.
+# Env: WINCAP_SKIP_BUILD=1, WINCAP_FETCH_ONLY=1, WINCAP_MONITOR=primary|secondary
+# (the fullscreen part on that monitor only; default: the first one free).
 set -uo pipefail
 host=${IWR_WIN_HOST:?set IWR_WIN_HOST=user@host (agent-notes/machines.md "Windows test machine")}
 repo=$(cd "$(dirname "$0")/../../.." && pwd)
@@ -55,6 +56,7 @@ if [ "${WINCAP_FETCH_ONLY:-}" != 1 ]; then
     tr -d '\r' | sed 's/^/  /' | tee -a "$summary"
   args="-Run $run"
   [ "${WINCAP_FORCE:-}" = 1 ] && args+=" -Force"
+  [ -n "${WINCAP_MONITOR:-}" ] && args+=" -Monitor $WINCAP_MONITOR"
   ssh_ "powershell -NoProfile -ExecutionPolicy Bypass -File \"$tree\\spikes\\win32-overlay\\scripts\\windows-session.ps1\" -Script \"$run\\desktop.ps1\" -Done \"$run\\done.txt\" -Timeout 600 -ScriptArgs \"$args\"" |
     tr -d '\r' | sed 's/^/session: /' | tee -a "$summary"
   sleep 3

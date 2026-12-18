@@ -21,7 +21,7 @@
 #
 # Writes RUN\checks.txt, RUN\driver.log, RUN\cap-*.json, RUN\follow.jsonl,
 # RUN\overlay.jsonl, RUN\game-*.jsonl, RUN\shots\*.png, RUN\done.txt.
-param([Parameter(Mandatory)][string]$Run, [switch]$Force)
+param([Parameter(Mandatory)][string]$Run, [switch]$Force, [ValidateSet('auto', 'primary', 'secondary')][string]$Monitor = 'auto')
 $ErrorActionPreference = 'Continue'
 # PowerShell variables ignore case: $f (a frame) and $FI (the monitor index) must never share a name.
 $env:IWR_PROBE_OURS = 'iwr-s7,iwr-capture-probe'
@@ -218,8 +218,11 @@ Start-Sleep 1
 # 3. A fullscreen game: monitor capture, then the overlay. On the first
 # monitor (the non-primary one first) where the game is all that shows: a
 # window that is not the test's may stay over it, and is left alone.
+# -Monitor primary or secondary takes only that one (a run per monitor).
 $FI = -1
 $order = @(); if ($B -ge 0) { $order += $B }; $order += $A
+if ($Monitor -eq 'primary') { $order = @($A) }
+if ($Monitor -eq 'secondary') { $order = @($B) | Where-Object { $_ -ge 0 } }
 foreach ($cand in $order) {
   $MCW = $mons.monitors[$cand].work
   $glog = "$Run\game-fullscreen-$cand.jsonl"
@@ -230,7 +233,7 @@ foreach ($cand in $order) {
   Stop-Process -Id $game.Id -Force -ErrorAction SilentlyContinue
   Start-Sleep 1
 }
-if ($FI -lt 0) { Fatal "a window that is not the test's covers every monitor; no monitor capture was taken" }
+if ($FI -lt 0) { Fatal "a window that is not the test's covers every monitor tried; no monitor capture was taken" }
 $MF = $mons.monitors[$FI]; $MFR = $MF.rect; $MFW = $MF.work; $sF = $cm.monitors[$FI].scale
 Info "fullscreen part on monitor $FI ($($MF.device), scale $sF)"
 $cx = $MFR[0] + [int]($MFR[2] / 2); $cy = $MFR[1] + [int]($MFR[3] / 2)
@@ -247,7 +250,7 @@ foreach ($meth in 'wgc', 'dxgi') {
   $f = $o.frames[-1]
   Info "monitor capture ($meth): backend $($o.backend), size [$(J $f.size)], geometry logical [$($f.geometry.logical.x),$($f.geometry.logical.y),$($f.geometry.logical.width),$($f.geometry.logical.height)] scale $($f.geometry.scale_x), first frame after $($o.stats.first_frame_ms) ms"
   if ($meth -eq 'dxgi') {
-    Info "monitor capture (dxgi): output colour space $($o.stats.color_space) $($o.stats.color_space_name), $($o.stats.bits_per_color) bits, peak $($o.stats.max_luminance) nits, advanced colour $($o.stats.advanced_color); $($o.stats.duplicate_call) hands back $($o.stats.format_name) ($($o.stats.format)), SDR white $(if ($null -ne $o.stats.sdr_white) { "$($o.stats.sdr_white) x 80 = $([math]::Round($o.stats.sdr_white * 80)) nits" } else { 'not needed' })"
+    Info "monitor capture (dxgi): output colour space $($o.stats.color_space) $($o.stats.color_space_name), $($o.stats.bits_per_color) bits, peak $($o.stats.max_luminance) nits, advanced colour $($o.stats.advanced_color); $($o.stats.duplicate_call) hands back $($o.stats.format_name) ($($o.stats.format)), slowest read-back $($o.stats.readback_ms_max) ms; SDR white $(if ($null -ne $o.stats.sdr_white) { "$($o.stats.sdr_white) x 80 = $([math]::Round($o.stats.sdr_white * 80)) nits" } else { 'not needed' })"
     Check 'monitor capture (dxgi): an HDR output is duplicated in FP16 and converted at its SDR white level, an SDR one in BGRA8' {
       if ($o.stats.advanced_color) { ($o.stats.format_name -eq 'R16G16B16A16_FLOAT') -and ($o.stats.sdr_white -gt 0) } else { $o.stats.format_name -in 'B8G8R8A8_UNORM', 'R16G16B16A16_FLOAT' } }
   }

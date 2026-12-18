@@ -64,6 +64,8 @@ pub struct DxgiStats {
     pub access_lost: u64,
     pub rotation: i32,
     pub first_frame_ms: Option<f64>,
+    /// The longest read of a frame to the CPU, FP16 conversion included.
+    pub readback_ms_max: f64,
     /// [`clock::monotonic_now`] when the duplication started, in ms: frame
     /// timestamps are on this clock (QueryPerformanceCounter).
     pub start_timestamp_ms: f64,
@@ -519,7 +521,14 @@ impl CaptureSource for DxgiCapture {
                     stats.pointer_only += 1;
                     None
                 }
-                (Some(r), _) => Some(a.read(r)),
+                (Some(r), _) => {
+                    let from = Instant::now();
+                    let read = a.read(r);
+                    stats.readback_ms_max = stats
+                        .readback_ms_max
+                        .max(from.elapsed().as_secs_f64() * 1000.0);
+                    Some(read)
+                }
                 (None, _) => None,
             };
             // SAFETY: a frame was acquired above.
