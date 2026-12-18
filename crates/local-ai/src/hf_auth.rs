@@ -326,6 +326,33 @@ fn reply(mut s: TcpStream, code: &str, body: &str) {
     );
 }
 
+/// The first line of a request to the callback listener. A client may send it
+/// in several pieces, so this reads until a line ends, the buffer fills, the
+/// client stops sending, or 2 s have passed in all; one read could return
+/// just `GET `, which would be answered as an empty request.
+fn request_line(s: &mut TcpStream) -> String {
+    let end = Instant::now() + Duration::from_secs(2);
+    let mut buf = [0u8; 4096];
+    let mut n = 0;
+    while n < buf.len() && !buf[..n].contains(&b'\n') {
+        let left = end.saturating_duration_since(Instant::now());
+        if left.is_zero() || s.set_read_timeout(Some(left)).is_err() {
+            break;
+        }
+        match s.read(&mut buf[n..]) {
+            Ok(0) => break,
+            Ok(k) => n += k,
+            Err(e) if e.kind() == std::io::ErrorKind::Interrupted => {}
+            Err(_) => break,
+        }
+    }
+    String::from_utf8_lossy(&buf[..n])
+        .lines()
+        .next()
+        .unwrap_or("")
+        .to_owned()
+}
+
 /// The `code` of a callback request line, `Ok(None)` for anything that is not
 /// the callback (a favicon, a probe), `Err` when the callback says no.
 fn parse_callback(line: &str, state: &str) -> Result<Option<String>, String> {
@@ -376,12 +403,8 @@ impl Pending {
                 continue;
             };
             let _ = s.set_nonblocking(false);
-            let _ = s.set_read_timeout(Some(Duration::from_secs(2)));
-            let mut buf = [0u8; 4096];
-            let n = s.read(&mut buf).unwrap_or(0);
-            let text = String::from_utf8_lossy(&buf[..n]).into_owned();
-            let line = text.lines().next().unwrap_or("");
-            match parse_callback(line, &self.state) {
+            let line = request_line(&mut s);
+            match parse_callback(&line, &self.state) {
                 Ok(None) => reply(s, "404 Not Found", ""),
                 Ok(Some(code)) => {
                     reply(s, "200 OK", DONE_PAGE);
@@ -541,6 +564,31 @@ mod tests {
         assert!(parse_callback("GET /callback?code=x HTTP/1.1", "S").is_err());
         let denied = parse_callback("GET /callback?error=access_denied&state=S HTTP/1.1", "S");
         assert_eq!(denied, Err("Signing in was cancelled.".into()));
+    }
+
+    /// A request line that arrives in pieces is read whole. Read once, the
+    /// listener saw only `GET `, answered 404 and waited out its timeout.
+    #[test]
+    fn a_request_line_sent_in_pieces_is_read_whole() {
+        let p = begin("http://127.0.0.1:9", "cid").unwrap();
+        let port = p.listener.local_addr().unwrap().port();
+        let w =
+            std::thread::spawn(move || p.wait(Duration::from_secs(10), &AtomicBool::new(false)));
+        let mut s = TcpStream::connect(("127.0.0.1", port)).unwrap();
+        s.set_nodelay(true).unwrap();
+        let pieces = [
+            "GET ",
+            "/callback?code=x&state=forged",
+            " HTTP/1.1\r\n",
+            "host: x\r\n\r\n",
+        ];
+        for piece in pieces {
+            // The listener may answer and close before the last piece.
+            let _ = s.write_all(piece.as_bytes());
+            std::thread::sleep(Duration::from_millis(100));
+        }
+        let err = w.join().unwrap().unwrap_err();
+        assert!(err.contains("did not match"), "{err}");
     }
 
     #[test]

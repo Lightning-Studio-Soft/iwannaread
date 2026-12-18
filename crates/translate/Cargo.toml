@@ -9,9 +9,9 @@ license.workspace = true
 
 [features]
 default = ["opus-mt"]
-# Tier 0 offline fallback: OPUS-MT ja->en on ONNX Runtime. Linux only for now:
-# `ort` links the dev shell's ONNX Runtime 1.27.1 (see AGENTS.md), which the
-# Windows and macOS builds don't ship yet. On those targets the feature is a no-op.
+# Tier 0 offline fallback: OPUS-MT ja->en on ONNX Runtime, on every OS. `ort` links the
+# ONNX Runtime 1.27.1 the dev shell (Linux), scripts/windows/cargo.ps1 and scripts/mac/cargo.sh
+# (scripts/ci/ort.sh) provide, as iwr-vision does; the app ships the library next to its binary.
 opus-mt = ["dep:ort", "dep:ndarray"]
 
 [dependencies]
@@ -23,6 +23,10 @@ thiserror.workspace = true
 tracing.workspace = true
 tokio = { version = "1.53", features = ["rt", "sync", "time", "macros"] }
 unicode-normalization = "0.1.25"
+# ort 2.0.0-rc.13 targets ONNX Runtime 1.28; `api-27` makes it request the C API
+# version that ONNX Runtime 1.27.1 provides (AGENTS.md "Dev environment").
+ort = { version = "=2.0.0-rc.13", default-features = false, features = ["std", "ndarray", "api-27"], optional = true }
+ndarray = { version = "0.17.2", optional = true }
 
 # TLS: rustls on Linux. Elsewhere the platform's own TLS (SChannel, Security
 # framework): rustls' `ring` needs a C toolchain for the target, which would
@@ -33,10 +37,6 @@ reqwest = { version = "0.12.28", default-features = false, features = ["json", "
 
 [target.'cfg(target_os = "linux")'.dependencies]
 reqwest = { version = "0.12.28", default-features = false, features = ["json", "stream", "rustls-tls", "http2"] }
-# ort 2.0.0-rc.13 targets ONNX Runtime 1.28; `api-27` makes it request the C API
-# version that the nixpkgs onnxruntime 1.27.1 in the dev shell provides.
-ort = { version = "=2.0.0-rc.13", default-features = false, features = ["std", "ndarray", "api-27"], optional = true }
-ndarray = { version = "0.17.2", optional = true }
 
 [dev-dependencies]
 tokio = { version = "1.53", features = ["rt-multi-thread", "macros", "net", "io-util", "time", "test-util"] }

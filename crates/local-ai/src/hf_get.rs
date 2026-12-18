@@ -105,7 +105,31 @@ pub fn free_bytes(path: &Path) -> Option<u64> {
     }
 }
 
-#[cfg(not(unix))]
+/// Free bytes on the disk that holds `path` (or its nearest folder that exists).
+#[cfg(windows)]
+pub fn free_bytes(path: &Path) -> Option<u64> {
+    use std::os::windows::ffi::OsStrExt;
+    use windows_sys::Win32::Storage::FileSystem::GetDiskFreeSpaceExW;
+    let mut p = path;
+    while !p.exists() {
+        p = p.parent()?;
+    }
+    let wide: Vec<u16> = p.as_os_str().encode_wide().chain(Some(0)).collect();
+    let mut free = 0u64;
+    // SAFETY: `wide` is NUL-terminated and outlives the call; the two pointers we do not want
+    // are null, which the function allows; `free` is plain data written on success.
+    let ok = unsafe {
+        GetDiskFreeSpaceExW(
+            wide.as_ptr(),
+            &mut free,
+            std::ptr::null_mut(),
+            std::ptr::null_mut(),
+        )
+    };
+    (ok != 0).then_some(free)
+}
+
+#[cfg(not(any(unix, windows)))]
 pub fn free_bytes(_path: &Path) -> Option<u64> {
     None
 }

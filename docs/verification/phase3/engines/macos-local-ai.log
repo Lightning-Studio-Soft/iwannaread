@@ -1,0 +1,53 @@
+   Compiling ort-sys v2.0.0-rc.13 (~/iwannaread-phase0/current/third_party/ort-sys)
+   Compiling iwr-core v0.1.0 (~/iwannaread-phase0/current/crates/core)
+   Compiling iwr-models v0.1.0 (~/iwannaread-phase0/current/crates/models)
+warning: variant `Pyke` is never constructed
+  --> third_party/ort-sys/build/static_link/mod.rs:14:2
+   |
+13 | pub enum BinariesSource {
+   |          -------------- variant in this enum
+14 |     Pyke { feature_set: HashSet<&'static str> },
+   |     ^^^^
+   |
+   = note: `BinariesSource` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `ort-sys` (build script) generated 1 warning
+warning: ort-sys@2.0.0-rc.13: [ort-sys] [WARN] can't do xcframework linking for target 'aarch64-apple-darwin'
+   Compiling ort v2.0.0-rc.13
+   Compiling iwr-translate v0.1.0 (~/iwannaread-phase0/current/crates/translate)
+   Compiling iwr-local-ai v0.1.0 (~/iwannaread-phase0/current/crates/local-ai)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.38s
+     Running tests/native_engine.rs (target/debug/deps/native_engine-a8e6b921a3e4e137)
+
+running 1 test
+[    0.00 s] no llama-server installed; the pin for this machine is llama-b13007-bin-macos-arm64.tar.gz from https://github.com/ggml-org/llama.cpp/releases/download/b13007/llama-b13007-bin-macos-arm64.tar.gz
+[    0.00 s] model Hy-MT3-1.8B-Q4_K_M.gguf (1348432160 bytes)
+[    6.13 s] model download 268448417/1348432160
+[   11.53 s] model download 536883215/1348432160
+[   17.22 s] model download 805307398/1348432160
+[   23.17 s] model download 1073742196/1348432160
+[   28.83 s] model download 1342179298/1348432160
+[   28.96 s] model download 1348432160/1348432160
+[   28.99 s] model download 1348432160/1348432160
+[   28.99 s] model at ~/iwannaread-phase0/current/crates/local-ai/../../.cache/native-engine/models/hf/tencent--Hy-MT3-1.8B-GGUF/02969629feae5b30a9c084179517a5de188f8862/Hy-MT3-1.8B-Q4_K_M.gguf after 29.0 s
+[   28.99 s] phase Starting (on the processor: false)
+[   29.75 s] llama-server download 17078784/17078784
+[   29.78 s] llama-server download 17078784/17078784
+[   29.81 s] llama-server download 17078784/17078784
+[   29.84 s] llama-server download 17078784/17078784
+[   29.86 s] llama-server download 17078784/17078784
+[   29.89 s] llama-server download 17078784/17078784
+[   32.47 s] phase Checking (on the processor: false)
+[   34.97 s] phase Ready (on the processor: false)
+[   34.97 s] ready after 6.0 s (engine download included), pid 70411
+[   34.97 s] llama-server at ~/iwannaread-phase0/current/crates/local-ai/../../.cache/native-engine/llama/b13007/llama-server
+[   34.98 s] llama-server --version: version: 1.1.1-dev (build 13007, commit 8f50b1db9) | built with AppleClang 21.0.0.21000101 for Darwin arm64
+[   34.98 s] speed check: A line takes 0.3 s on this PC (the first text in 0.1 s).
+[   35.11 s] TRANSLATION うるさいな。 -> Ugh, this is so annoying!
+[   35.36 s] after deactivate: pid 70411 alive = false
+test the_real_engine_downloads_starts_translates_and_stops ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 35.36s
+
+exit 0

@@ -7,6 +7,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::Duration;
 
+use crate::runtime;
 use crate::server::{self, Managed};
 use crate::speed::{self, Flavour, Report};
 use crate::{detect, devices};
@@ -133,6 +134,8 @@ struct Inner {
     status: Status,
     server: Option<Managed>,
     watching: Option<Arc<AtomicBool>>,
+    /// Bytes of llama-server's own download so far and in all, while it runs.
+    engine: Option<(u64, u64)>,
 }
 
 /// Cheap to clone.
@@ -141,6 +144,9 @@ pub struct Manager {
     inner: Arc<Mutex<Inner>>,
     notify: Arc<dyn Fn(Notice) + Send + Sync>,
     log_dir: PathBuf,
+    /// Where the engine comes from when none is installed: the pin for this machine unless a
+    /// test names a small archive ([`Manager::with_engine_source`]).
+    engine_source: Option<(runtime::Asset, String)>,
 }
 
 impl Manager {
@@ -151,10 +157,27 @@ impl Manager {
                 status: Status::off(),
                 server: None,
                 watching: None,
+                engine: None,
             })),
             notify: Arc::new(notify),
             log_dir,
+            engine_source: None,
         }
+    }
+
+    /// Download llama-server from `url` (an archive of `asset`'s kind, hash and size) instead of
+    /// the pinned release: for tests.
+    #[must_use]
+    pub fn with_engine_source(mut self, asset: runtime::Asset, url: String) -> Self {
+        self.engine_source = Some((asset, url));
+        self
+    }
+
+    /// While Local AI downloads its own llama-server (the first start on Windows and macOS):
+    /// bytes done and in all. The status is `Starting` meanwhile, and a [`Notice::Changed`]
+    /// comes with each step of about a megabyte.
+    pub fn engine_progress(&self) -> Option<(u64, u64)> {
+        self.lock().engine
     }
 
     fn lock(&self) -> MutexGuard<'_, Inner> {
@@ -198,6 +221,7 @@ impl Manager {
             let mut g = self.lock();
             g.epoch += 1;
             g.status = Status::off();
+            g.engine = None;
             (g.server.take(), g.watching.take())
         };
         if let Some(w) = watching {
@@ -271,6 +295,58 @@ impl Manager {
         }
     }
 
+    /// No llama-server is installed: download the one for this machine ([`runtime::ensure`]),
+    /// keeping `engine_progress` and the notices current. `Ok(None)`: a newer activation
+    /// replaced this one while it downloaded. `Err`: the sentence for the user, and whether
+    /// trying again can help.
+    fn download_engine(&self, epoch: u64) -> Result<Option<PathBuf>, (String, bool)> {
+        let (asset, url) = match &self.engine_source {
+            Some((a, u)) => (*a, u.clone()),
+            None => match runtime::asset() {
+                Some(a) => (a, runtime::url(&a)),
+                None => return Err(("this install has no llama-server".into(), false)),
+            },
+        };
+        let base = runtime::base_dir().ok_or_else(|| {
+            (
+                "this PC has no folder to keep the Local AI engine in".to_owned(),
+                false,
+            )
+        })?;
+        tracing::info!(asset = asset.name, "local AI: downloading llama-server");
+        self.set(epoch, |s| s.phase = Phase::Starting);
+        let rt = tokio::runtime::Builder::new_current_thread()
+            .enable_all()
+            .build()
+            .map_err(|e| (format!("cannot start the download: {e}"), true))?;
+        let mut notified = 0u64;
+        let found = rt.block_on(runtime::fetch_into(
+            &base,
+            &asset,
+            &url,
+            &mut |done, total| {
+                let step = done / (1 << 20);
+                if step != notified || done == total {
+                    notified = step;
+                    let mut g = self.lock();
+                    if g.epoch == epoch {
+                        g.engine = Some((done, total));
+                        drop(g);
+                        (self.notify)(Notice::Changed);
+                    }
+                }
+            },
+        ));
+        let mut g = self.lock();
+        if g.epoch != epoch {
+            return Ok(None);
+        }
+        g.engine = None;
+        drop(g);
+        (self.notify)(Notice::Changed);
+        found.map(Some).map_err(|why| (why, true))
+    }
+
     fn bring_up_managed(&self, epoch: u64, model: PathBuf) {
         let size = match std::fs::metadata(&model) {
             Ok(m) => m.len(),
@@ -287,8 +363,17 @@ impl Manager {
                 format!("{} is not a model file iwannaread can run", model.display()),
             );
         }
-        let Some(binary) = server::find_server() else {
-            return self.fail_final(epoch, "this install has no llama-server".into());
+        let binary = match server::find_server() {
+            Some(b) => b,
+            // A server named by the environment that is not there is the person's mistake: no download.
+            None if std::env::var_os(server::SERVER_ENV).is_some() => {
+                return self.fail_final(epoch, "this install has no llama-server".into());
+            }
+            None => match self.download_engine(epoch) {
+                Ok(Some(b)) => b,
+                Ok(None) => return, // another start took over meanwhile
+                Err((why, retry_helps)) => return self.fail_with(epoch, why, retry_helps),
+            },
         };
         let found = match devices::list(Some(&binary)) {
             Ok(d) => d,

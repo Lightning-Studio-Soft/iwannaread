@@ -59,9 +59,9 @@ NixOS module:
 There is no Flathub release yet. Build and install a bundle:
 
 ```sh
-nix develop .#flatpak -c scripts/packaging/flatpak.sh deps      # once: SDK, rust-stable, llvm22 into .cache/packaging/flatpak-build-user
+nix develop .#flatpak -c scripts/packaging/flatpak.sh deps      # once: SDK, rust-stable, llvm22 and the Flathub linter into .cache/packaging/flatpak-build-user
 nix develop .#flatpak -c scripts/packaging/flatpak.sh build     # flatpak-builder → .cache/packaging/repo (about 10 min; 2 min once ONNX Runtime is cached)
-nix develop .#flatpak -c scripts/packaging/flatpak.sh bundle    # → .cache/packaging/iwannaread.flatpak (41 MB)
+nix develop .#flatpak -c scripts/packaging/flatpak.sh bundle    # → .cache/packaging/iwannaread.flatpak (41 MB when first measured; 0.1.0's is 58.7 MB)
 flatpak install --user iwannaread.flatpak                       # on the target machine; fetches org.freedesktop.Platform//26.08 from Flathub
 flatpak run com.lightningstudiosoft.iwannaread                       # = iwannaread run; the menu entry does the same
 ```
@@ -81,7 +81,7 @@ Flatpak unsets `WAYLAND_DISPLAY` when its own socket is not granted, so the laun
 
 ### `.deb`, AppImage, AUR
 
-No release is published. Build them in an Ubuntu 22.04 VM (glibc 2.35, the oldest baseline the PipeWire bindings build on), then install where you like:
+0.1.0's are on the [release page](https://github.com/Lightning-Studio-Soft/iwannaread/releases/tag/v0.1.0): the `.deb` is 37.1 MB and the AppImage 86.4 MB, both carrying llama.cpp for Local AI, so they are larger than the sizes measured in the table above. To build them yourself, use an Ubuntu 22.04 VM (glibc 2.35, the oldest baseline the PipeWire bindings build on), then install where you like:
 
 ```sh
 scripts/vm/distro/run.sh jammy image                 # once: Ubuntu's cloud image, checked against its SHA256SUMS
@@ -239,7 +239,7 @@ The two warnings need an answer in the submission. `finish-args-flatpak-spawn-ac
 **Waiting on the maintainer before a submission:**
 
 1. **The app licence:** decided 2026-12-04, GPL-3.0-or-later ([ADR 0003](../decisions/0003-app-licence-gpl-3.0-or-later.md)). It is in the metainfo, `packaging/deb/copyright`, the PKGBUILD, `Cargo.toml` and `LICENSE`.
-2. **The repository public, and the `v0.1.0` tag pushed**, its commit in the manifest's `commit:`. Until then the linter's app-id URL check, the screenshot URLs and the AUR source all fail.
+2. **The repository public, and the `v0.1.0` tag pushed** (both done: public 2026-12-17, the tag 2026-12-18, and `flathub-lint` passes against them apart from the two expected warnings). Left: the tag's commit in the manifest's `commit:` (release steps, step 7).
 3. **The submission itself** (a pull request to `flathub/flathub`), an outward action.
 
 **ONNX Runtime's GitHub repository answers 404** (since 2026-12-02 here): the release tarballs and `ort-source`'s source archive cannot be fetched. Every package now takes ONNX Runtime from Microsoft's `onnxruntime-webgpu` 1.27.0 wheel on PyPI (sha256 `fe5e49e0…`). If Flathub asks for a source build, `ort-source` needs another source for ONNX Runtime 1.27.1.
@@ -372,8 +372,8 @@ The app id changed from `<old-app-id>` to `com.lightningstudiosoft.iwannaread` b
 
 Each step that publishes something needs the maintainer's yes for that step (AGENTS.md studio rule 2). In order:
 
-1. **Gates on the release commit**: AGENTS.md "Build and test", `nix develop -c scripts/notices.sh --check`, and `nix develop .#flatpak -c scripts/packaging/flatpak.sh flathub-build` then `flathub-lint`.
-2. **Set the date** that the tag will carry, everywhere it is written, and commit it:
+1. **Gates on the release commit**: AGENTS.md "Build and test", `nix develop -c scripts/notices.sh --check`, and `nix develop .#flatpak -c scripts/packaging/flatpak.sh flathub-build` then `flathub-lint`. `flathub-lint` runs Flathub's linter from `org.flatpak.Builder`, which `flatpak.sh deps` installs. Done for 0.1.0 on the tag (2026-12-18): the Rust gates in the merge queue, `notices.sh --check`, and `flathub-lint`, clean once the tag was on GitHub apart from the two expected warnings.
+2. **Set the date** (done 2026-12-18, pull request #4) that the tag will carry, everywhere it is written, and commit it:
    ```sh
    scripts/packaging/release-date.sh 0.1.0 YYYY-MM-DD    # metainfo <release> (removes the RELEASE_DATE marker), CHANGELOG.md, packaging/deb/changelog
    scripts/packaging/release-date.sh --check 0.1.0
@@ -384,18 +384,19 @@ Each step that publishes something needs the maintainer's yes for that step (AGE
 4. **Make the repository public** (done 2026-12-17, as one fresh commit) (`Lightning-Studio-Soft/iwannaread`, GitHub settings, or `gh repo edit Lightning-Studio-Soft/iwannaread --visibility public --accept-visibility-change-consequences`), with the release commit on the default branch.
 4a. **Apply the GitHub rules** right after it is public: `scripts/github/apply-rules.sh Lightning-Studio-Soft/iwannaread` (an admin's `gh` login; run it once, it updates by name when run again). It sets squash-only merges (title and message from the pull request, branches deleted on merge) and two rulesets, `scripts/github/ruleset-main.json` (a pull request is required, no force push or deletion, a **merge queue** with squash, admins bypass only through a pull request) and `ruleset-tags.json` (`v*` tags can't be moved or deleted). GitHub refuses rulesets and merge queues on this repository while it is private (Free plan), which is why this waits for step 4. **The required check is `ci`**, the one gate job of `.github/workflows/ci.yml` (green when every job under it passed or was skipped on purpose; it reports on `merge_group` too: [`docs/phase2/ci.md`](ci.md)). `ruleset-main.json` lists it, but the script leaves it out unless you run it with `REQUIRE_CI=1`, because a required check that never reports would block every merge. Done: the rules on 2026-12-17, and `REQUIRE_CI=1` on 2026-12-18 after the first green `ci` run, so the merge queue waits on `ci`.
 5. **Turn on private vulnerability reporting** (done 2026-12-17) right after it is public (Settings, Code security, Private vulnerability reporting; or `gh api -X PUT repos/Lightning-Studio-Soft/iwannaread/private-vulnerability-reporting`). SECURITY.md tells reporters to use it, so it must be on before the first release is announced.
-6. **Tag and push the tag**: `git tag -a v0.1.0 -m "iwannaread 0.1.0" <commit> && git push origin v0.1.0`. The metainfo's screenshot URLs and the AUR source point at this tag.
+6. **Tag and push the tag** (done 2026-12-18, on the commit of pull request #4): `git tag -a v0.1.0 -m "iwannaread 0.1.0" <commit> && git push origin v0.1.0`. The metainfo's screenshot URLs and the AUR source point at this tag.
 7. **Flathub pull request**: set `commit:` in `packaging/flathub/com.lightningstudiosoft.iwannaread.yml` to the tag's commit (`RELEASE_COMMIT` until then), run `flatpak.sh flathub-tree` and `flathub-lint` again (the URL checks pass once the repository is public), then open the pull request against `flathub/flathub`'s `new-pr` branch with `.cache/packaging/flathub`'s files, answering the two expected warnings ([Flathub](#flathub)).
 8. **AUR upload**: in a clone of `ssh://aur@aur.archlinux.org/iwannaread.git`, copy `packaging/aur/PKGBUILD`, run `makepkg --printsrcinfo > .SRCINFO`, build once with `makepkg -si` from the public tag, commit both files and push (the maintainer's AUR account and SSH key).
-9. **GitHub release with the artifacts**, built from the tag:
+9. **GitHub release with the artifacts** (done 2026-12-18: [v0.1.0](https://github.com/Lightning-Studio-Soft/iwannaread/releases/tag/v0.1.0), the `.deb` 37.1 MB, the AppImage 86.4 MB, the Flatpak bundle 58.7 MB), built from the tag in a worktree checked out at it. Write the notes from the version's CHANGELOG.md section with its links made absolute (`https://github.com/Lightning-Studio-Soft/iwannaread/blob/<tag>/…`; relative links don't resolve on a release page), and add a short table of which file suits which desktop:
    ```sh
+   scripts/vm/distro/run.sh jammy image   # once: native.sh up needs the Ubuntu image
    scripts/packaging/native.sh up && scripts/packaging/native.sh all && scripts/packaging/native.sh down   # .deb and AppImage, .cache/packaging/native/
    nix develop .#flatpak -c scripts/packaging/flatpak.sh build && nix develop .#flatpak -c scripts/packaging/flatpak.sh bundle   # .cache/packaging/iwannaread.flatpak
    sha256sum iwannaread_0.1.0_amd64.deb iwannaread-0.1.0-x86_64.AppImage iwannaread.flatpak > SHA256SUMS
    gh release create v0.1.0 --title "iwannaread 0.1.0" --notes-file <the 0.1.0 section of CHANGELOG.md> \
      iwannaread_0.1.0_amd64.deb iwannaread-0.1.0-x86_64.AppImage iwannaread.flatpak SHA256SUMS
    ```
-10. **Afterwards**: the README's "No release is published yet" paragraph, ROADMAP's Packaging items, and `~/dev/docs/STUDIO.md` and the workspace AGENTS.md row (stage: released), as studio rule 7 asks.
+10. **Afterwards** (done 2026-12-18 for 0.1.0; Flathub and the AUR, steps 7 and 8, are still open): the README's "No release is published yet" paragraph, ROADMAP's Packaging items, and `~/dev/docs/STUDIO.md` and the workspace AGENTS.md row (stage: released), as studio rule 7 asks.
 
 ## What was not tested
 

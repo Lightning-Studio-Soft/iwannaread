@@ -567,6 +567,8 @@ struct FileCtx<'a, 'p> {
     model: &'a ModelEntry,
     file: &'a FileEntry,
     index: usize,
+    /// Set by [`Downloader::fetch_url`]: the one address, and where the file goes.
+    direct: Option<(&'a str, &'a Path)>,
     progress: &'a mut (dyn FnMut(&Progress<'_>) + Send + 'p),
 }
 
@@ -667,6 +669,7 @@ impl Downloader {
                 model,
                 file,
                 index,
+                direct: None,
                 progress: &mut *progress,
             };
             paths.push(self.fetch_file(&mut ctx).await?);
@@ -675,9 +678,54 @@ impl Downloader {
         Ok(paths)
     }
 
+    /// Fetch one file from an exact address (not the manifest's Hugging Face layout),
+    /// to `dest`: resumed, size-checked and verified against `sha256` like a model
+    /// file. The Hugging Face token is not sent. Used for what is not a model, such as
+    /// llama.cpp's release asset (`iwr-local-ai`'s `runtime`).
+    pub async fn fetch_url(
+        &self,
+        url: &str,
+        dest: &Path,
+        size: u64,
+        sha256: &str,
+        progress: &mut (dyn FnMut(&Progress<'_>) + Send),
+    ) -> Result<PathBuf, DownloadError> {
+        let name = dest.file_name().map_or_else(
+            || "download".to_owned(),
+            |n| n.to_string_lossy().into_owned(),
+        );
+        let model = ModelEntry {
+            id: name.clone(),
+            repo: String::new(),
+            revision: String::new(),
+            license: String::new(),
+            commercial_use: false,
+            default_download: false,
+            purpose: crate::manifest::Purpose::Translate,
+            requires: Vec::new(),
+            description: String::new(),
+            files: vec![FileEntry {
+                path: name,
+                size,
+                sha256: sha256.to_owned(),
+            }],
+        };
+        let mut ctx = FileCtx {
+            model: &model,
+            file: &model.files[0],
+            index: 0,
+            direct: Some((url, dest)),
+            progress,
+        };
+        self.fetch_file(&mut ctx).await
+    }
+
     async fn fetch_file(&self, ctx: &mut FileCtx<'_, '_>) -> Result<PathBuf, DownloadError> {
         let (model, file) = (ctx.model, ctx.file);
-        let final_path = file_path(&self.root, model, file);
+        let final_path = match ctx.direct {
+            Some((_, dest)) => dest.to_owned(),
+            None => file_path(&self.root, model, file),
+        };
         let partial = partial_path(&final_path);
         if let Some(dir) = final_path.parent() {
             tokio::fs::create_dir_all(dir).await.map_err(io_err(dir))?;
@@ -704,11 +752,19 @@ impl Downloader {
         }
 
         let mut attempts: Vec<(String, AttemptError)> = Vec::new();
-        for endpoint in &self.endpoints {
-            let url = format!(
-                "{endpoint}/{}/resolve/{}/{}",
-                model.repo, model.revision, file.path
-            );
+        let direct_endpoint = ctx.direct.map(|(url, _)| url_origin(url));
+        let endpoints = match &direct_endpoint {
+            Some(e) => std::slice::from_ref(e),
+            None => self.endpoints.as_slice(),
+        };
+        for endpoint in endpoints {
+            let url = match ctx.direct {
+                Some((url, _)) => url.to_owned(),
+                None => format!(
+                    "{endpoint}/{}/resolve/{}/{}",
+                    model.repo, model.revision, file.path
+                ),
+            };
             let mut retry = RetryState::default();
             let mut best = file_len(&partial).await?;
             for attempt in 1..=MAX_ATTEMPTS_PER_ENDPOINT {
@@ -860,7 +916,7 @@ impl Downloader {
             range_from: (have > 0).then_some(have),
         });
         let mut req = self.client.get(url);
-        if let Some(t) = &self.bearer {
+        if let Some(t) = self.bearer.as_ref().filter(|_| ctx.direct.is_none()) {
             req = req.bearer_auth(&t.0);
         }
         if have > 0 {
@@ -977,6 +1033,14 @@ impl Downloader {
         }
         Ok(Ok(hasher))
     }
+}
+
+/// `scheme://host` of `url`, to name where a direct download came from.
+fn url_origin(url: &str) -> String {
+    let rest = url.split_once("//").map_or(url, |(_, r)| r);
+    let host = rest.split(['/', '?']).next().unwrap_or(rest);
+    let scheme = url.split_once("//").map_or("https:", |(s, _)| s);
+    format!("{scheme}//{host}")
 }
 
 fn classify(e: &reqwest::Error) -> AttemptError {
