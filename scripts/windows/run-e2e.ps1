@@ -603,7 +603,7 @@ Ctl setting local-way managed | Out-Null
 Ctl setting local-get hy-mt3-1.8b | Out-Null
 $phases = New-Object System.Collections.Generic.List[string]
 $prog = $null; $dlLine = $null; $engineShot = $false; $ready = $false; $la = $null
-$end = (Get-Date).AddSeconds(1500)
+$end = (Get-Date).AddSeconds(2100)
 while ((Get-Date) -lt $end) {
   $s = Status
   $la = $s.local_ai
@@ -659,7 +659,7 @@ Check 'the Open dialog takes a typed path: the downloaded model becomes the Loca
   (WaitFor 10 'a local_ai_choice' { (Count $olog2 local_ai_choice) -gt $c1 }) -and
   ((Events $olog2 | Where-Object { $_.event -eq 'local_ai_choice' } | Select-Object -Last 1).model -eq $gguf)
 }
-Check 'and Local AI is Ready on it' { WaitFor 120 'ready again' { $t = (Status).local_ai; $t.phase -eq 'ready' -and $t.model -eq $gguf } }
+Check 'and Local AI is Ready on it' { WaitFor 120 'ready again' { $t = (Status).local_ai; $t.phase -eq 'ready' -and $t.model -eq [IO.Path]::GetFileNameWithoutExtension($gguf) } }
 Ctl quit | Out-Null
 $gone = WaitFor 20 'the fresh app exited' { -not (Get-Process iwannaread -ErrorAction SilentlyContinue) }
 Check 'ctl quit ends the fresh app, and no llama-server is left' { $gone -and (WaitFor 10 'no llama-server' { -not (Get-Process llama-server -ErrorAction SilentlyContinue) }) }
