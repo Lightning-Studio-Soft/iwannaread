@@ -83,10 +83,7 @@
   </supports>
   <content_rating type="oars-1.1"/>
   <releases>
-    <!-- RELEASE_DATE: a stand-in until the tag. The tagging step sets it to the
-         tag's date with scripts/packaging/release-date.sh (docs/phase2/packaging.md
-         "Release steps"). -->
-    <release version="0.1.0" date="2026-12-04" type="stable">
+    <release version="0.1.0" date="2026-12-18" type="stable">
       <url type="details">https://github.com/Lightning-Studio-Soft/iwannaread/blob/v0.1.0/CHANGELOG.md</url>
       <description>
         <p>The first public release, for Linux.</p>
