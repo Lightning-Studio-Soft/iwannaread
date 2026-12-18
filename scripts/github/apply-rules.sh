@@ -13,10 +13,10 @@
 #   - tags v*: no deletion, no moving.
 # The required status check is `ci`, the gate job of .github/workflows/ci.yml (docs/phase2/ci.md): green when every
 # job under it passed or was skipped on purpose, and it reports on merge_group too, so the merge queue can use it.
-# It waits until CI can run: the jobs don't start yet (the organisation's Actions billing needs fixing by an org
-# admin), and a required check that never reports would block every merge. So this script leaves the
-# `required_status_checks` rule of ruleset-main.json out unless you run it with REQUIRE_CI=1, once a `ci` run has
-# reported on a pull request:   REQUIRE_CI=1 scripts/github/apply-rules.sh <owner/repo>
+# A required check that never reports would block every merge, so this script leaves the `required_status_checks`
+# rule of ruleset-main.json out unless you run it with REQUIRE_CI=1, once a `ci` run has reported on a pull
+# request:   REQUIRE_CI=1 scripts/github/apply-rules.sh <owner/repo>
+# Lightning-Studio-Soft/iwannaread has required `ci` since 2026-12-18, so run it there with REQUIRE_CI=1.
 # Running it again updates the rulesets by name instead of adding copies.
 set -euo pipefail
 repo="${1:?usage: apply-rules.sh <owner/repo>}"

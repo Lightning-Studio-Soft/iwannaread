@@ -3,14 +3,14 @@
 #     crates and the crates that depend on them, and the checks a changed packaging or notices
 #     file feeds), the Windows and macOS builds only for platform code, the quality job only for
 #     OCR, models and MT data;
-#   - the merge queue, a push to main or phase-2 (unless the queue already checked that tree), and
+#   - the merge queue, a push to main (unless the queue already checked that tree), and
 #     a run by hand run everything, native builds and quality gates included.
 # `ci` is the one required check: green when every job passed or was skipped on purpose.
 name: ci
 
 on:
   push:
-    branches: [main, phase-2]
+    branches: [main]
   pull_request:
   merge_group:
   workflow_dispatch:
