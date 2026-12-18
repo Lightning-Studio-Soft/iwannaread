@@ -209,7 +209,8 @@ public static int CountTop(string cls) {
 # Terminal's.
 function ConsoleWindows { [Iwr.W]::CountTop('ConsoleWindowClass') + [Iwr.W]::CountTop('CASCADIA_HOSTING_WINDOW_CLASS') }
 # Console hosts started for these processes (a console program gets one as
-# its child, even when Windows Terminal then shows it).
+# its child, even when Windows Terminal then shows it). Call it inside @():
+# PowerShell 5.1 gives one CimInstance no Count.
 function ConsoleHosts($pids) {
   @(Get-CimInstance Win32_Process | Where-Object { ($pids -contains $_.ParentProcessId) -and ($_.Name -in 'conhost.exe', 'OpenConsole.exe') })
 }
@@ -506,7 +507,7 @@ Check 'iwannaread.exe is a Windows GUI program (PE subsystem 2)' { $sub -eq 2 }
 # (ShellExecute) gets a console host, which the check below would see.
 $ctrl = Start-Process cmd.exe -ArgumentList '/d /c ping -n 4 127.0.0.1 >nul' -WindowStyle Minimized -PassThru
 Start-Sleep 1.5
-$ch = ConsoleHosts @($ctrl.Id)
+$ch = @(ConsoleHosts @($ctrl.Id))
 Info "control: cmd.exe started with ShellExecute has $($ch.Count) console host(s)"
 Check 'control: the console check sees the console a console program gets' { $ch.Count -ge 1 }
 $null = $ctrl.WaitForExit(15000)
@@ -553,20 +554,22 @@ $end = (Get-Date).AddSeconds(900)
 while ((Get-Date) -lt $end) {
   $ps = @(Get-CimInstance Win32_Process -Filter "Name='iwannaread.exe'")
   $most = [math]::Max($most, $ps.Count)
-  $dl = $false
+  $dl = $false; $notice = $false
   foreach ($q in $ps) {
     $c = "$($q.CommandLine)"
     $kind = if ($c -match ' download-models') { 'download-models' } elseif ($c -match ' overlay ') { 'notice overlay' } elseif ($c -match ' run ') { 'run' } else { 'ctl' }
     $seen[$kind] = $true
     if ($kind -eq 'download-models') { $dl = $true }
+    if ($kind -eq 'notice overlay') { $notice = $true }
   }
-  $hosts += (ConsoleHosts @($ps | ForEach-Object { $_.ProcessId })).Count
+  $hosts += @(ConsoleHosts @($ps | ForEach-Object { $_.ProcessId })).Count
   if ($seen['notice overlay'] -and -not $noticeShot) {
     Start-Sleep 1.5
     Shot 09-download-notice @($MR[0], $MR[1], $MR[2], $MR[3])
     $noticeShot = $true
   }
-  if (-not $dl -and $seen['download-models'] -and $null -ne (Status)) { $up = $true; break }
+  # The notice overlay answers ctl too: wait for it to go and for `run`'s own log.
+  if (-not $dl -and -not $notice -and $seen['download-models'] -and (Test-Path $plog2) -and $null -ne (Status)) { $up = $true; break }
   if ($fp.HasExited) { break }
   Start-Sleep 1
 }
@@ -607,7 +610,7 @@ Check 'Local AI downloads llama.cpp''s server, with its progress in status and S
 Check 'Local AI reaches Ready with the smallest catalogue model' { $ready }
 $srv = @(Get-CimInstance Win32_Process -Filter "Name='llama-server.exe'")
 Info "llama-server: $($srv.Count) process(es), parent $(J ($srv | ForEach-Object { $_.ParentProcessId })), the app $($fp.Id)"
-Check 'llama-server runs as a child of the app with no console' { $srv.Count -ge 1 -and (ConsoleHosts @($srv | ForEach-Object { $_.ProcessId })).Count -eq 0 -and (ConsoleWindows) -le $c0 }
+Check 'llama-server runs as a child of the app with no console' { $srv.Count -ge 1 -and @(ConsoleHosts @($srv | ForEach-Object { $_.ProcessId })).Count -eq 0 -and (ConsoleWindows) -le $c0 }
 if ($ready) {
   Start-Sleep 1
   Shot 11-local-ai-ready @($MR[0], $MR[1], $MR[2], $MR[3])
