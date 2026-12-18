@@ -4,12 +4,12 @@
 //! the catalogue offers, starts the server, translates a line and stops it.
 //! Needs the network and 1.4 GB, so it is `#[ignore]`d:
 //!
-//!   IWR_TEST_MODEL_DIR=<dir> IWR_LLAMA_DIR=<dir> cargo test -p iwr-local-ai \
-//!       --test native_engine -- --ignored --nocapture
+//!   cargo test -p iwr-local-ai --test native_engine -- --ignored --nocapture
 //!
-//! `IWR_TEST_MODEL_DIR` is where the model is kept (a second run reuses it);
-//! `IWR_LLAMA_DIR` replaces the runtime's folder, which the test empties first so
-//! that the download is the one under test.
+//! The model is kept in `<repo>/.cache/native-engine/models` (`IWR_TEST_MODEL_DIR` replaces it; a
+//! second run reuses it) and the runtime in `.../llama` (`IWR_LLAMA_DIR`), which the test empties
+//! first so that the download is the one under test. Both are git-ignored, so a run leaves
+//! nothing in the user's own folders.
 
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -39,15 +39,22 @@ fn alive(pid: u32) -> bool {
 }
 
 fn say(what: &str) {
-    println!("[{:?}] {what}", std::time::SystemTime::now());
+    static START: std::sync::OnceLock<Instant> = std::sync::OnceLock::new();
+    let t = START.get_or_init(Instant::now).elapsed().as_secs_f64();
+    println!("[{t:8.2} s] {what}");
 }
 
 #[test]
 #[ignore = "downloads llama-server and a 1.35 GB model; run by hand on Windows and macOS"]
 fn the_real_engine_downloads_starts_translates_and_stops() {
     let asset = runtime::asset().expect("this test is for Windows x64 and macOS arm64");
+    let work = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../.cache/native-engine");
     let model_dir =
-        PathBuf::from(std::env::var_os("IWR_TEST_MODEL_DIR").expect("IWR_TEST_MODEL_DIR"));
+        std::env::var_os("IWR_TEST_MODEL_DIR").map_or_else(|| work.join("models"), PathBuf::from);
+    if std::env::var_os(runtime::DIR_ENV).is_none() {
+        // SAFETY: nothing else has started yet in this process (the only test of this binary).
+        unsafe { std::env::set_var(runtime::DIR_ENV, work.join("llama")) };
+    }
     let rt = tokio::runtime::Builder::new_multi_thread()
         .enable_all()
         .build()
@@ -66,7 +73,7 @@ fn the_real_engine_downloads_starts_translates_and_stops() {
     let mut last = 0u64;
     let bin = rt
         .block_on(runtime::ensure(&mut |done, total| {
-            if done / (8 << 20) != last / (8 << 20) || done == total {
+            if done / (16 << 20) != last / (16 << 20) || done == total {
                 say(&format!("llama-server download {done}/{total}"));
             }
             last = done;
@@ -115,6 +122,7 @@ fn the_real_engine_downloads_starts_translates_and_stops() {
     let (repo, choice) = small.to_repo().unwrap();
     let hub = hf::Hub::new("https://huggingface.co", None).unwrap();
     let t = Instant::now();
+    let mut last_model = 0u64;
     let file = rt
         .block_on(hf_get::download(
             &hub,
@@ -123,9 +131,10 @@ fn the_real_engine_downloads_starts_translates_and_stops() {
             &repo.choices[choice],
             |e| {
                 if let hf_get::Event::Bytes { done, total } = e
-                    && (done % (256 << 20) < (1 << 20) || done == total)
+                    && (done / (256 << 20) != last_model / (256 << 20) || done == total)
                 {
                     say(&format!("model download {done}/{total}"));
+                    last_model = done;
                 }
             },
         ))
