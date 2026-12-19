@@ -78,6 +78,10 @@ function Finish($why) {
   Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $cfgDir
   Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $fresh
   if ($cfgExisted) { Copy-Item -Recurse $cfgBackup $cfgDir; Log 'put the settings back' } else { Log 'removed the settings this run made' }
+  # The app's own logs (llama-server's output among them), before they go.
+  foreach ($f in @(Get-ChildItem -File "$dataDir\logs" -ErrorAction SilentlyContinue)) {
+    if ($dataBefore -notcontains 'logs') { Copy-Item $f.FullName "$Run\data-$($f.BaseName).log" }
+  }
   if (Test-Path $dataDir) {
     foreach ($e in (Get-ChildItem -Force $dataDir)) {
       if ($dataBefore -notcontains $e.Name) { Remove-Item -Recurse -Force $e.FullName; Log "removed $($e.Name) from the data folder (made by this run)" }
@@ -658,8 +662,17 @@ Ctl setting local-get hy-mt3-1.8b | Out-Null
 $phases = New-Object System.Collections.Generic.List[string]
 $prog = $null; $dlLine = $null; $engineShot = $false; $ready = $false; $la = $null
 $end = (Get-Date).AddSeconds(2100)
+$silentSince = $null
 while ((Get-Date) -lt $end) {
   $s = Status
+  # An app that has gone, or stopped answering for a minute, will not get there.
+  if ($fp.HasExited) { Info "the fresh app exited during Local AI's start, exit code $($fp.ExitCode)"; break }
+  if ($null -eq $s) {
+    if (-not $silentSince) { $silentSince = Get-Date; Log 'the fresh app does not answer ctl status' }
+    elseif (((Get-Date) - $silentSince).TotalSeconds -gt 60) { Info "the fresh app stopped answering ctl status for 60 s during Local AI's start (still running: $(-not $fp.HasExited))"; break }
+    Start-Sleep 2; continue
+  }
+  $silentSince = $null
   $la = $s.local_ai
   if ($la) {
     if ($phases.Count -eq 0 -or $phases[$phases.Count - 1] -ne $la.phase) { $phases.Add("$($la.phase)"); Log "local ai: $($la | ConvertTo-Json -Compress)" }
