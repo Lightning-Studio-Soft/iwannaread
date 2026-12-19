@@ -425,9 +425,11 @@ pub struct OverlayStatus {
     /// configured it.
     #[serde(default)]
     pub settings_rect: Option<Rect>,
-    /// The settings sheet's text fields (`api_key`, `model`), global logical
-    /// coordinates, as last measured (each `status` measures again), so
-    /// tests click the real fields.
+    /// The settings sheet's text fields (`api_key`, `model`) and Local AI's
+    /// status line and buttons (`local_line`, `local_buttons`), global
+    /// logical coordinates, the part that shows, as last measured (each
+    /// `status` measures again), so tests click the real fields and scroll
+    /// to the line. Absent: not in the sheet, or scrolled out of sight.
     #[serde(default)]
     pub settings_fields: std::collections::BTreeMap<String, Rect>,
     /// How many characters the API-key field holds (never the key), and the

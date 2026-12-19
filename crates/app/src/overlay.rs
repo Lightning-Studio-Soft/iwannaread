@@ -3955,8 +3955,9 @@ impl Overlay {
 
     /// The settings sheet in global logical coordinates, once configured.
     /// Panels' exclusive zones are assumed to be at the top.
-    /// Measure the sheet's text fields (`ctl status` reports the last
-    /// measurement), so tests click the real fields on any backend.
+    /// Measure the sheet's text fields and Local AI's line and buttons
+    /// (`ctl status` reports the last measurement, only what shows), so tests
+    /// click the real fields and scroll to the line on any backend.
     fn measure_settings_fields(&self) -> Task<Message> {
         if self.settings_window.is_none() {
             return Task::none();
@@ -3970,6 +3971,8 @@ impl Overlay {
         Task::batch([
             find("api_key", crate::settings::API_KEY_FIELD),
             find("model", crate::settings::MODEL_FIELD),
+            find("local_line", crate::settings::LOCAL_LINE),
+            find("local_buttons", crate::settings::LOCAL_BUTTONS),
         ])
     }
 

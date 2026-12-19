@@ -20,10 +20,11 @@
 //! whether `WDA_EXCLUDEFROMCAPTURE` hides the overlay from it.
 //!
 //! `input` steps, run in order in one process so their timing is exact:
-//! `move X Y` (absolute, physical pixels), `click`, `down`, `up`, `key CHORD [HOLD_MS]`
+//! `move X Y` (absolute, physical pixels), `click`, `down`, `up`, `wheel NOTCHES`
+//! (negative scrolls down), `key CHORD [HOLD_MS]`
 //! (virtual-key events: `key ctrl+shift+f13 300`), `type TEXT`
 //! (Unicode key events), `sleep MS`. It is for a real Windows desktop, which a
-//! person uses: **every `click` and `down` is refused unless the window under
+//! person uses: **every `click`, `down` and `wheel` is refused unless the window under
 //! the pointer belongs to one of the spike's own programs (`iwr-w32-*.exe`, plus
 //! the prefixes in `$IWR_PROBE_OURS`),
 //! and `type` and `key` unless the foreground window does.** A refusal stops the steps
@@ -396,7 +397,7 @@ mod probe {
 
     fn input(script: &str) -> Result<String, String> {
         use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
-            MOUSEEVENTF_LEFTDOWN, MOUSEEVENTF_LEFTUP,
+            MOUSEEVENTF_LEFTDOWN, MOUSEEVENTF_LEFTUP, MOUSEEVENTF_WHEEL,
         };
         let mut done = Vec::new();
         for step in script.split(';').map(str::trim).filter(|s| !s.is_empty()) {
@@ -422,6 +423,15 @@ mod probe {
                 ["down"] => {
                     let g = guard_point("down").map_err(|e| fail(&done, e))?;
                     send(&[mouse(MOUSEEVENTF_LEFTDOWN, 0, 0)]);
+                    g
+                }
+                ["wheel", notches] => {
+                    let g = guard_point("wheel").map_err(|e| fail(&done, e))?;
+                    let mut ev = mouse(MOUSEEVENTF_WHEEL, 0, 0);
+                    // A notch is WHEEL_DELTA (120); mouseData is a DWORD
+                    // that holds a signed amount.
+                    ev.Anonymous.mi.mouseData = (n(notches)? * 120) as u32;
+                    send(&[ev]);
                     g
                 }
                 ["up"] => {

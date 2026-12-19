@@ -9,7 +9,8 @@
 #
 #   powershell -File run-e2e.ps1 -Run DIR
 #
-#   -Run  RUN\bin holds iwannaread.exe, iwr-stimulus.exe, iwr-w32-probe.exe,
+#   -Run  RUN\bin holds iwannaread.exe, iwannaread.com (the console launcher),
+#         iwr-stimulus.exe, iwr-w32-probe.exe,
 #         onnxruntime.dll, NotoSansCJK-Regular.ttc and pipeline-vn.txt; logs,
 #         checks and captures go to RUN
 #
@@ -289,6 +290,27 @@ function DialogShot($name, $h) {
   @("$(0) $($top - $y) $w $($t - $top)", "0 $($t - $y) $($l - $x) $($b - $t)") | Set-Content -Encoding ASCII "$Run\shots\$name.grey.txt"
   Shot $name @($x, $y, $w, $hh)
 }
+# Scrolls the open Settings sheet down with the mouse wheel until the widget
+# $field of ctl status's settings_fields shows, with its bottom at least
+# $margin logical pixels above the sheet's (room for a line that appears above
+# it). Each status measures again, so its answer is one status late: ask twice.
+function Rj($r) { if ($r) { "[$([int]$r.x),$([int]$r.y) $([int]$r.width)x$([int]$r.height)]" } else { '(none)' } }
+function ScrollSettingsTo($field, $margin = 0, $tries = 40) {
+  for ($i = 0; $i -le $tries; $i++) {
+    $null = Status; Start-Sleep -Milliseconds 300
+    $s = Status
+    if (-not $s -or -not $s.settings_rect) { Log "settings: no sheet to scroll to $field"; return $false }
+    $r = $s.settings_rect; $f = $s.settings_fields.$field
+    if ($f -and $f.height -ge 8 -and (Inside $f $r 1) -and ($f.y + $f.height -le $r.y + $r.height - $margin)) {
+      Log "settings: $field shows at $(Rj $f) in the sheet $(Rj $r) after $i wheel steps"; return $true
+    }
+    if ($i -eq $tries) { break }
+    $q = Phys $s $M.device ($r.x + $r.width / 2) ($r.y + $r.height * 0.6)
+    Inject "move $($q[0]) $($q[1]); sleep 100; wheel -1; sleep 250" | Out-Null
+  }
+  Log "settings: $field did not show after $tries wheel steps (last: $(Rj $f))"
+  return $false
+}
 # Types a path into the dialog's file name box and presses Open (WM_COMMAND IDOK).
 function ChooserOpen($h, $path) {
   $e = [Iwr.W]::FindWindowExW($h, [IntPtr]::Zero, 'ComboBoxEx32', [NullString]::Value)
@@ -565,6 +587,64 @@ Info "triggers: key $(Trig 'key'), click $(Trig 'click')"
 Ctl setting read-on changes | Out-Null
 Inject "move $($park[0]) $($park[1])" | Out-Null
 
+# 9c. The console launcher (crates/cli): iwannaread.com beside iwannaread.exe.
+# Typed as `iwannaread` at a prompt, cmd and PowerShell pick .com before .exe
+# (PATHEXT); it runs the GUI exe, waits for it and gives its exit code. Run in
+# a classic console like a person's prompt, with the app still running so
+# `ctl status` answers; the screen goes to console-launcher.txt.
+$com = "$bin\iwannaread.com"
+$bytes = [IO.File]::ReadAllBytes($com)
+$csub = [BitConverter]::ToUInt16($bytes, [BitConverter]::ToInt32($bytes, 0x3C) + 0x5C)
+$bytes = $null
+Info "PE subsystem of iwannaread.com: $csub (2 = Windows GUI, 3 = console)"
+Check 'iwannaread.com is a console program (PE subsystem 3)' { $csub -eq 3 }
+$lc = "$Run\console-launcher.ps1"
+@'
+param([string]$Bin, [string]$Out)
+$env:PATH = "$Bin;$env:PATH"
+"resolved: $((Get-Command iwannaread).Name)"
+iwannaread --version
+"ps version exit $LASTEXITCODE"
+iwannaread probe
+"ps probe exit $LASTEXITCODE"
+iwannaread ctl status
+"ps status exit $LASTEXITCODE"
+iwannaread ctl no-such-verb
+"ps bad verb exit $LASTEXITCODE"
+cmd /d /v:on /c "iwannaread --version & echo cmd version errorlevel !ERRORLEVEL!"
+cmd /d /v:on /c "iwannaread ctl status & echo cmd status errorlevel !ERRORLEVEL!"
+cmd /d /v:on /c "iwannaread ctl no-such-verb & echo cmd bad verb errorlevel !ERRORLEVEL!"
+# Control: the GUI exe itself. PowerShell does not wait for it and leaves
+# $LASTEXITCODE as it was.
+$global:LASTEXITCODE = 77
+& "$Bin\iwannaread.exe" ctl no-such-verb
+"ps gui exe exit $LASTEXITCODE"
+Start-Sleep 2
+$raw = $Host.UI.RawUI
+$y = $raw.CursorPosition.Y; $w = $raw.BufferSize.Width
+$cells = $raw.GetBufferContents((New-Object System.Management.Automation.Host.Rectangle 0, 0, ($w - 1), $y))
+$lines = for ($r = 0; $r -le $y; $r++) { -join (0..($w - 1) | ForEach-Object { $cells[$r, $_].Character }) }
+$lines | ForEach-Object { $_.TrimEnd() } | Set-Content -Encoding UTF8 $Out
+'@ | Set-Content -Encoding ASCII $lc
+$lt = "$Run\console-launcher.txt"
+Remove-Item -Force -ErrorAction SilentlyContinue $lt
+$c0l = ConsoleWindows
+$term = Start-Process conhost.exe -ArgumentList "powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$lc`" -Bin `"$bin`" -Out `"$lt`"" -WindowStyle Minimized -PassThru
+$null = WaitFor 90 'the launcher check wrote its screen' { Test-Path $lt }
+$null = $term.WaitForExit(15000)
+$ll = @(Lines $lt)
+function At($pat) { for ($k = 0; $k -lt $ll.Count; $k++) { if ($ll[$k] -match $pat) { return $k } }; return -1 }
+Info "launcher console: $($ll.Count) lines; $((@($ll | Where-Object { $_ -match 'exit|errorlevel|resolved' })) -join ' | ')"
+Check 'typed as iwannaread, PowerShell runs iwannaread.com (PATHEXT picks .com)' { (At '^resolved: iwannaread\.com$') -ge 0 }
+Check 'iwannaread.com --version prints, is waited for, and sets $LASTEXITCODE 0' { $v = At 'iwannaread \d'; $v -ge 0 -and $v -lt (At '^ps version exit 0$') }
+Check 'iwannaread.com probe prints its JSON, is waited for, and sets $LASTEXITCODE 0' { $v = At '"backend"'; $v -ge 0 -and $v -lt (At '^ps probe exit 0$') }
+Check 'iwannaread.com ctl status prints the reply, is waited for, and sets $LASTEXITCODE 0' { $v = At '"mode":'; $v -ge 0 -and $v -lt (At '^ps status exit 0$') }
+Check 'iwannaread.com ctl with a bad verb prints the usage and sets $LASTEXITCODE 2' { $v = At '^usage:'; $v -ge 0 -and $v -lt (At '^ps bad verb exit 2$') }
+Check 'in cmd, iwannaread --version and ctl status give %ERRORLEVEL% 0' { (At '^cmd version errorlevel 0$') -ge 0 -and (At '^cmd status errorlevel 0$') -ge 0 }
+Check 'in cmd, iwannaread ctl with a bad verb gives %ERRORLEVEL% 2' { (At '^cmd bad verb errorlevel 2$') -ge 0 }
+Info "control, the GUI exe typed with its path: $(($ll | Where-Object { $_ -match '^ps gui exe exit' }) -join ' ') (77 = PowerShell did not wait and set no exit code)"
+Check 'the launcher left no iwannaread process but the running app' { @(Get-Process iwannaread -ErrorAction SilentlyContinue).Count -eq 1 }
+
 # 10. Quit: nothing left running.
 Ctl quit | Out-Null
 $gone = WaitFor 15 'the app exited' { -not (Get-Process iwannaread -ErrorAction SilentlyContinue) }
@@ -676,11 +756,15 @@ if ($fproc) { try { $fproc.ProcessorAffinity = [IntPtr]0xF } catch {} }
 Ctl settings | Out-Null
 Ctl setting engine local-ai | Out-Null
 Ctl setting local-way managed | Out-Null
+# Settings scrolled to Local AI's line, so the shot during the server's
+# download shows its progress there (the line appears above these buttons).
+$scrolled = ScrollSettingsTo 'local_buttons' 160
+Info "Settings scrolled to Local AI's buttons before the download: $scrolled"
 # The model from an earlier run, when kept: the download verifies it and stops.
 if (Test-Path $hfCache) { Move-Item $hfCache "$fm\hf"; Info 'Local AI model: kept from an earlier run (the download verifies its SHA-256 and does not fetch it again)' } else { Info 'Local AI model: not kept from an earlier run, downloading it' }
 Ctl setting local-get hy-mt3-1.8b | Out-Null
 $phases = New-Object System.Collections.Generic.List[string]
-$prog = $null; $dlLine = $null; $engineShot = $false; $ready = $false; $la = $null
+$prog = $null; $dlLine = $null; $engineShot = $false; $ready = $false; $la = $null; $lineShown = $null
 $end = (Get-Date).AddSeconds(2100)
 $silentSince = $null
 while ((Get-Date) -lt $end) {
@@ -699,7 +783,17 @@ while ((Get-Date) -lt $end) {
     if ($la.engine_progress) { $prog = $la.engine_progress }
     if ($la.engine_download) {
       $dlLine = $la.engine_download
-      if (-not $engineShot -and $prog -and $prog[0] -gt 0) { Shot 10-engine-download @($MR[0], $MR[1], $MR[2], $MR[3]); $engineShot = $true }
+      if (-not $engineShot -and $prog -and $prog[0] -gt 0) {
+        # Settings' Local AI line in view while the server downloads: only
+        # then the shot, and the check that Settings shows the progress.
+        $f = $s.settings_fields.local_line
+        if (-not ($f -and $s.settings_rect -and (Inside $f $s.settings_rect 1))) { $null = ScrollSettingsTo 'local_line' 0 6; $s = Status }
+        $f = $s.settings_fields.local_line
+        if ($s -and $s.local_ai.engine_download -and $f -and $s.settings_rect -and (Inside $f $s.settings_rect 1)) {
+          $lineShown = "at $(Rj $f) in the sheet $(Rj $s.settings_rect) while status said: $($s.local_ai.engine_download)"
+          Shot 10-engine-download @($MR[0], $MR[1], $MR[2], $MR[3]); $engineShot = $true
+        }
+      }
     }
     if ($la.phase -eq 'ready') { $ready = $true; break }
     if ($la.phase -eq 'failed') { break }
@@ -708,7 +802,9 @@ while ((Get-Date) -lt $end) {
 }
 Info "local ai phases: $($phases -join ' > '); server download $(J $prog) bytes; line: $dlLine; last: $($la | ConvertTo-Json -Compress)"
 Info "load after Local AI: $(Load)"
-Check 'Local AI downloads llama.cpp''s server, with its progress in status and Settings' { $prog -and $prog[0] -gt 0 -and $dlLine -match 'Downloading llama.cpp' }
+Check 'Local AI downloads llama.cpp''s server, with its progress in ctl status' { $prog -and $prog[0] -gt 0 -and $dlLine -match 'Downloading llama.cpp' }
+Info "Settings' Local AI line during the server's download: $(if ($lineShown) { $lineShown } else { 'never in view' })"
+Check 'Settings shows the download''s progress: its Local AI line is in view while the server downloads (shot 10)' { [bool]$lineShown }
 Check 'Local AI reaches Ready with the smallest recommended model' { $ready }
 $srv = @(Get-CimInstance Win32_Process -Filter "Name='llama-server.exe'")
 Info "llama-server: $($srv.Count) process(es), parent $(J ($srv | ForEach-Object { $_.ParentProcessId })), the app $($fp.Id)"

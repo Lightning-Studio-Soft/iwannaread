@@ -35,6 +35,11 @@ macro_rules! styled_list {
 pub const API_KEY_FIELD: &str = "settings-api-key";
 pub const MODEL_FIELD: &str = "settings-model";
 pub const LOCAL_FIELD: &str = "settings-local";
+/// Ids of Local AI's status line (the server's download progress, Ready) and
+/// of the buttons under it, which are always there: `ctl status` reports
+/// where they show, so tests scroll the sheet to them.
+pub const LOCAL_LINE: &str = "settings-local-line";
+pub const LOCAL_BUTTONS: &str = "settings-local-buttons";
 
 pub const SHEET_WIDTH: u32 = 520;
 
@@ -1812,7 +1817,8 @@ impl SettingsForm {
         }
         // Said once: when this PC cannot run a model, the line above has the reason.
         if !self.local_line.is_empty() && !blocked {
-            col = col.push(text(&self.local_line).size(13).color(c.muted));
+            col =
+                col.push(container(text(&self.local_line).size(13).color(c.muted)).id(LOCAL_LINE));
         }
         let mut buttons = row![
             button(text("Look again").size(13))
@@ -1841,7 +1847,7 @@ impl SettingsForm {
                     .on_press(SettingsMsg::LocalRetry),
             );
         }
-        col.push(buttons)
+        col.push(container(buttons).id(LOCAL_BUTTONS))
     }
 
     /// The engine, what it means, and for Claude the key and whether one is
