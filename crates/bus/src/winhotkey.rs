@@ -24,6 +24,10 @@
 //!   [`WindowsHotkeys::held`] says why in plain words; the app falls back to
 //!   `iwannaread ctl <verb>` for it. A trigger asked for twice in one call is
 //!   [`HotkeyError::Conflict`].
+//! - Any other refusal of one combination (an invalid parameter, say) is
+//!   treated the same: that key is keyless with a sentence naming the
+//!   combination, the action and the error (`Ctrl+F24 (for snapshot) was
+//!   refused by Windows: error 87`), and the others stay bound.
 //! - In a service or a remote shell session there is no desktop and
 //!   `RegisterHotKey` fails with error 1459: `register` returns
 //!   [`HotkeyError::Unavailable`], and the app keeps `iwannaread ctl <verb>`.
@@ -259,8 +263,10 @@ impl WindowsHotkeys {
     }
 
     /// What the last `register` could not bind because another program (or
-    /// Windows) holds the combination, one sentence each (`Alt+F7 (for
-    /// snapshot) is held by another program`). Empty when everything was bound.
+    /// Windows) holds the combination or refuses it, one sentence each
+    /// (`Alt+F7 (for snapshot) is held by another program`, `Ctrl+F24 (for
+    /// snapshot) was refused by Windows: error 87`). Empty when everything was
+    /// bound.
     pub fn held(&self) -> Vec<String> {
         self.unavailable().into_iter().map(|(_, why)| why).collect()
     }
@@ -315,11 +321,12 @@ impl HotkeyProvider for WindowsHotkeys {
     /// Bind `keys`, replacing what an earlier call bound. Returns each id with
     /// its trigger in the portable syntax (`Alt+Shift+T`), or an empty string
     /// for an action with no trigger or whose combination another program
-    /// holds ([`HotkeyProvider::unavailable`] says which and why). A trigger
-    /// asked for twice in one call is [`HotkeyError::Conflict`] and an invalid
-    /// trigger is `InvalidTrigger`, both before anything changes. An API
-    /// failure, or a thread that does not answer in time, is an error and
-    /// leaves nothing bound: a request that is answered late is undone.
+    /// holds or Windows refuses ([`HotkeyProvider::unavailable`] says which and
+    /// why). A trigger asked for twice in one call is [`HotkeyError::Conflict`]
+    /// and an invalid trigger is `InvalidTrigger`, both before anything
+    /// changes. A missing desktop ([`HotkeyError::Unavailable`]), or a thread
+    /// that does not answer in time, is an error and leaves nothing bound: a
+    /// request that is answered late is undone.
     fn register(&mut self, keys: &[Hotkey]) -> Result<Vec<(String, String)>, HotkeyError> {
         let entries = entries(keys)?;
         // From here every way out replaces what an earlier call bound, so its
@@ -372,7 +379,7 @@ impl HotkeyProvider for WindowsHotkeys {
             }
         };
         for (_, why) in &outcome.held {
-            tracing::warn!(%why, "hotkey held by another program");
+            tracing::warn!(%why, "hotkey left unbound");
         }
         *self
             .held
@@ -436,7 +443,18 @@ fn unregister_all(reg: &dyn Registrar, bound: &mut Vec<Bound>) {
     }
 }
 
-/// Replace the registrations with `entries`.
+/// The sentence for a combination `RegisterHotKey` refused with `code`.
+fn refusal(trigger: &str, id: &str, code: u32) -> String {
+    if code == ERROR_HOTKEY_ALREADY_REGISTERED || code == ERROR_ACCESS_DENIED {
+        format!("{trigger} (for {id}) is held by another program")
+    } else {
+        format!("{trigger} (for {id}) was refused by Windows: error {code}")
+    }
+}
+
+/// Replace the registrations with `entries`. A combination Windows refuses
+/// is left keyless (in `held`, with a sentence); only a missing desktop is an
+/// error, and then nothing stays bound.
 fn apply(
     reg: &dyn Registrar,
     bound: &mut Vec<Bound>,
@@ -460,28 +478,16 @@ fn apply(
             }
             Err(code) => code,
         };
-        if code == ERROR_HOTKEY_ALREADY_REGISTERED || code == ERROR_ACCESS_DENIED {
-            held.push((
-                e.id.clone(),
-                format!(
-                    "{} (for {}) is held by another program",
-                    e.trigger.describe(),
-                    e.id
-                ),
-            ));
-        } else if code == ERROR_REQUIRES_INTERACTIVE_WINDOWSTATION {
+        if code == ERROR_REQUIRES_INTERACTIVE_WINDOWSTATION {
+            // No desktop: no key can be bound, so the whole provider is out.
             unregister_all(reg, bound);
             return Err(HotkeyError::Unavailable(
                 "RegisterHotKey needs a desktop: this is a service or remote shell session".into(),
             ));
-        } else {
-            unregister_all(reg, bound);
-            return Err(backend(format!(
-                "RegisterHotKey failed for {} (needed by {}): error {code}",
-                e.trigger.describe(),
-                e.id
-            )));
         }
+        // Any other refusal is about this combination only: it stays keyless
+        // and the others stay bound.
+        held.push((e.id.clone(), refusal(&e.trigger.describe(), &e.id, code)));
     }
     Ok(Outcome { granted, held })
 }
@@ -697,6 +703,8 @@ mod tests {
         delay_ms: std::sync::atomic::AtomicU64,
         /// Virtual keys that "another program" holds.
         taken: Vec<u32>,
+        /// Virtual keys `RegisterHotKey` refuses with the given error code.
+        failing: Vec<(u32, u32)>,
     }
 
     impl Registrar for Fake {
@@ -705,6 +713,9 @@ mod tests {
             std::thread::sleep(Duration::from_millis(self.delay_ms.load(Ordering::SeqCst)));
             if self.taken.contains(&vk) {
                 return Err(ERROR_HOTKEY_ALREADY_REGISTERED);
+            }
+            if let Some((_, code)) = self.failing.iter().find(|(v, _)| *v == vk) {
+                return Err(*code);
             }
             self.bound.lock().unwrap().push(id);
             Ok(())
@@ -745,6 +756,60 @@ mod tests {
         // The trait object reaches it too, as the app's boxed provider does.
         let boxed: Box<dyn HotkeyProvider> = Box::new(p);
         assert!(boxed.unavailable().is_empty());
+    }
+
+    /// An error that is about one combination (error 87, say) leaves only that
+    /// key keyless, with a sentence; the others stay bound.
+    #[test]
+    fn an_unknown_error_on_one_key_leaves_the_others_bound() {
+        let fake = Arc::new(Fake {
+            failing: vec![(0x87, 87)], // F24
+            ..Fake::default()
+        });
+        let mut p = WindowsHotkeys::start(fake.clone(), Timing::NORMAL).unwrap();
+        let bound = p
+            .register(&[
+                key("a", "Ctrl+Alt+F9"),
+                key("snapshot", "Ctrl+F24"),
+                key("b", "Ctrl+Alt+F10"),
+            ])
+            .unwrap();
+        assert_eq!(bound[0].1, "Ctrl+Alt+F9");
+        assert_eq!(bound[1], ("snapshot".to_owned(), String::new()));
+        assert_eq!(bound[2].1, "Ctrl+Alt+F10");
+        assert_eq!(fake.bound.lock().unwrap().len(), 2);
+        assert_eq!(
+            p.unavailable(),
+            vec![(
+                "snapshot".to_owned(),
+                "Ctrl+F24 (for snapshot) was refused by Windows: error 87".to_owned()
+            )]
+        );
+    }
+
+    /// No desktop is a failure of the whole mechanism: an error, nothing bound.
+    #[test]
+    fn no_desktop_fails_the_whole_provider_and_leaves_nothing_bound() {
+        let fake = Arc::new(Fake {
+            taken: vec![0x78], // F9: held by "another program"
+            failing: vec![(0x79, ERROR_REQUIRES_INTERACTIVE_WINDOWSTATION)], // F10
+            ..Fake::default()
+        });
+        let mut p = WindowsHotkeys::start(fake.clone(), Timing::NORMAL).unwrap();
+        // A first call that leaves one key held, so the list is not empty.
+        p.register(&[key("a", "Ctrl+Alt+F9"), key("c", "Ctrl+Alt+F11")])
+            .unwrap();
+        assert_eq!(p.unavailable().len(), 1);
+        assert_eq!(fake.bound.lock().unwrap().len(), 1);
+        let err = p
+            .register(&[key("a", "Ctrl+Alt+F9"), key("b", "Ctrl+Alt+F10")])
+            .unwrap_err();
+        assert!(matches!(err, HotkeyError::Unavailable(_)), "{err}");
+        assert!(fake.bound.lock().unwrap().is_empty());
+        assert!(
+            p.unavailable().is_empty(),
+            "the failed call cleared the list"
+        );
     }
 
     /// A register that times out is an error and leaves nothing bound, even
