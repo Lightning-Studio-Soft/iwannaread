@@ -1,0 +1,2 @@
+magick compare -metric AE -fuzz 2% <this run>/05-streamed-line.png docs/verification/phase3/win32-backend/nested/sway-05-streamed-line.png
+05-streamed-line.png: AE 0

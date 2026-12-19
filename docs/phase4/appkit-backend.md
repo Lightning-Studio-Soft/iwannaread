@@ -31,6 +31,12 @@ scripts/notices.sh --check; scripts/packaging/flatpak-sources-check.sh
 
 `crates/app` cannot be cross-checked for macOS from Linux because its C dependencies need the macOS SDK, so the overlay binary is first built on the Mac. The backend's unit tests (`appkit::tests`: the modifier map, control characters, the level order) cannot run on Linux. iced_layershell's own test target does not build on any platform (its `src/user_interface/tests.rs` uses `iced`, which is not a dev-dependency), so those tests also wait for that to be fixed.
 
+The full gates ran at c724c455 and passed; the backend edits after it (7f227cb3: key names, a log field, the primary screen for `Active`) are macOS-only and passed the darwin clippy, fmt and the patch check again. The gates: fmt, clippy, build, `cargo test --workspace`, `cargo deny check`, and `cargo check --workspace --all-targets --target x86_64-pc-windows-gnu` in `.#windows`.
+
+### Linux: the nested overlay e2e
+
+`scripts/e2e/overlay.sh sway 170 <out>` on this branch (built with `cargo build --workspace`; load average 97.07 126.20 117.24 at the start, on a shared machine): 56 passed, 0 failed, the same count as `main` in [the Win32 report's run](../phase3/win32-backend.md#linux-the-nested-overlay-e2e-on-this-branch-and-on-main). `main` was not built again for this run: its streamed-line screenshot from that report is pixel-identical to this run's (`magick compare -metric AE -fuzz 2%`: 0). Evidence: [`nested/`](../verification/phase4/appkit-backend/nested/).
+
 ## The Mac e2e (to run)
 
 `scripts/mac/overlay-e2e.sh` starts `scripts/mac/overlay-e2e-scenario.sh` inside the S6 runner app (`spikes/appkit-overlay/harness/Runner.swift`, started with `open`, so its two grants apply), with the S6 test app as the game. Every click is guarded: the runner refuses a click unless the topmost window under the point is the expected test window.
