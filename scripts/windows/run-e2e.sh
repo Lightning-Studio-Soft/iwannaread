@@ -22,7 +22,9 @@
 # (agent-notes/machines.md "Windows test machine"): run-e2e.ps1 will not start
 # if the desktop was used in the last minute, and every injected click or key
 # lands only on the test's own windows. Env: W32E_SKIP_BUILD=1, W32E_PROFILE=release
-# (the app and the game; the default is debug).
+# (the app and the game; the default is debug), W32E_CARGO_EXTRA (more cargo
+# arguments for the app's build, e.g. `--config profile.release.debug=1` for a
+# release build whose crash stacks in crash.log have function names and lines).
 set -uo pipefail
 host=${IWR_WIN_HOST:?set IWR_WIN_HOST=user@host (agent-notes/machines.md "Windows test machine")}
 repo=$(cd "$(dirname "$0")/../.." && pwd)
@@ -51,7 +53,7 @@ prof=${W32E_PROFILE:-debug}
 rel=; [ "$prof" = release ] && rel="--release "
 note "profile: $prof"
 if [ "${W32E_SKIP_BUILD:-}" != 1 ]; then
-  for m in "$rel-p iwannaread -p iwr-stimulus" "--manifest-path spikes/win32-overlay/Cargo.toml --target-dir target/w32-spike --bin iwr-w32-probe"; do
+  for m in "$rel${W32E_CARGO_EXTRA:+$W32E_CARGO_EXTRA }-p iwannaread -p iwr-stimulus" "--manifest-path spikes/win32-overlay/Cargo.toml --target-dir target/w32-spike --bin iwr-w32-probe"; do
     if "$repo/scripts/windows/sync.sh" run "build -j 8 $m" >/dev/null; then
       note "built $m: $(grep -E '^ *Finished' "$repo/.cache/windows/win-run.log" | tr -d '\r')"
     else

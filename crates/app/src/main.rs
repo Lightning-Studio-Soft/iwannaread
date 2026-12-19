@@ -22,6 +22,8 @@ mod about;
 mod cards;
 #[cfg(windows)]
 mod console;
+#[cfg(windows)]
+mod crash_log;
 // `run` and what only it uses are built where the overlay is (not on macOS
 // until its AppKit backend exists).
 #[cfg_attr(not(any(target_os = "linux", windows)), allow(dead_code))]
@@ -67,6 +69,9 @@ fn main() -> ExitCode {
     // Windows: print to the terminal this was started from, if any.
     #[cfg(windows)]
     console::attach_parent();
+    // Test runs: a native crash's stack to IWR_CRASH_LOG.
+    #[cfg(windows)]
+    crash_log::install();
     #[cfg(target_os = "linux")]
     STARTED.get_or_init(std::time::Instant::now);
     {

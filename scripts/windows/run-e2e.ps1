@@ -39,6 +39,10 @@ $env:IWR_FONT_REGULAR = "$bin\NotoSansCJK-Regular.ttc"
 $env:IWR_FONT_BOLD = "$bin\NotoSansCJK-Regular.ttc"
 $env:RUST_LOG = 'warn,iwannaread=info,iwr_pipeline=info,iwr_capture=info,iwr_bus=info,iced_layershell=info'
 $env:NO_COLOR = '1'
+# A native crash (access violation and the like) writes its code, address and
+# stack here (crates/app/src/crash_log.rs); with a PDB beside the build, named.
+$env:IWR_CRASH_LOG = "$Run\crash.log"
+$env:RUST_BACKTRACE = '1'
 # The phone view on loopback only (no LAN, no firewall prompt).
 $env:IWR_PHONE_BIND = '127.0.0.1:0'
 # Settings and data the app saves: put back what was there before.
