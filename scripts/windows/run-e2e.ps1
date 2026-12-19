@@ -250,6 +250,15 @@ public static string DialogRects(IntPtr dlg) {
     return string.Format("{0} {1} {2} {3} {4} {5} {6} {7} {8}", w.L, w.T, w.R - w.L, w.B - w.T, c.Y, v.L, v.T, v.R, v.B);
   } finally { if (old != IntPtr.Zero) SetThreadDpiAwarenessContext(old); }
 }
+// Visible top-level windows that belong to process `pid`.
+public static int VisibleOf(uint pid) {
+  int n = 0; IntPtr h = IntPtr.Zero;
+  while ((h = FindWindowExW(IntPtr.Zero, h, null, null)) != IntPtr.Zero) {
+    uint p = 0; GetWindowThreadProcessId(h, out p);
+    if (p == pid && IsWindowVisible(h)) n++;
+  }
+  return n;
+}
 public static int CountTop(string cls) {
   int n = 0; IntPtr h = IntPtr.Zero;
   while ((h = FindWindowExW(IntPtr.Zero, h, cls, null)) != IntPtr.Zero) { if (IsWindowVisible(h)) n++; }
@@ -620,7 +629,7 @@ $c0 = ConsoleWindows
 $t_fresh = Get-Date
 $fp = Start-Process -FilePath $app -ArgumentList "run --window GAME-VN --translator opus-mt --tm `"$fresh\tm.sqlite`" --log `"$plog2`" --overlay-log `"$olog2`"" -PassThru
 Remove-Item Env:\IWR_NO_SETUP, Env:\IWR_NO_TRAY, Env:\IWR_NO_HOTKEYS, Env:\IWR_WIN32_SHOW_IN_CAPTURE
-$seen = @{}; $hosts = 0; $most = 0; $noticeShot = $false; $up = $false
+$seen = @{}; $hosts = 0; $most = 0; $noticeShot = $false; $up = $false; $noticePid = [uint32]0
 $end = (Get-Date).AddSeconds(900)
 while ((Get-Date) -lt $end) {
   $ps = @(Get-CimInstance Win32_Process -Filter "Name='iwannaread.exe'")
@@ -631,16 +640,23 @@ while ((Get-Date) -lt $end) {
     $kind = if ($c -match ' download-models') { 'download-models' } elseif ($c -match ' overlay ') { 'notice overlay' } elseif ($c -match ' run ') { 'run' } else { 'ctl' }
     $seen[$kind] = $true
     if ($kind -eq 'download-models') { $dl = $true }
-    if ($kind -eq 'notice overlay') { $notice = $true }
+    if ($kind -eq 'notice overlay') { $notice = $true; $noticePid = [uint32]$q.ProcessId }
   }
   $hosts += @(ConsoleHosts @($ps | ForEach-Object { $_.ProcessId })).Count
-  # The download takes seconds: capture the notice as soon as it shows its text.
-  if ($notice -and -not $noticeShot) {
+  # The download takes seconds: capture the notice as soon as it shows its text
+  # in a window. It answers ctl before its window opens (the GPU's start takes
+  # seconds on some PCs), so wait for the window and give it a moment to draw.
+  if ($notice -and -not $noticeShot -and [Iwr.W]::VisibleOf($noticePid) -gt 0) {
     $ns = Status
     if ($ns -and "$($ns.text)" -match 'ownload') {
-      Shot 09-download-notice @($MR[0], $MR[1], $MR[2], $MR[3])
+      # Only the test's monitor is covered for captures: a notice on another
+      # monitor is recorded by its status alone.
+      if ("$($ns.output)" -eq "$($M.device)") {
+        Start-Sleep -Milliseconds 1200
+        Shot 09-download-notice @($MR[0], $MR[1], $MR[2], $MR[3])
+      }
       $noticeShot = $true
-      Info "the notice overlay's text: $($ns.text)"
+      Info "the notice overlay's text: $($ns.text); on $($ns.output) (the test's monitor: $($M.device)), panel $(J $ns.panel)"
     }
   }
   # The notice overlay answers ctl too: wait for it to go and for `run`'s own log.
@@ -696,13 +712,19 @@ Check 'Local AI downloads llama.cpp''s server, with its progress in status and S
 Check 'Local AI reaches Ready with the smallest recommended model' { $ready }
 $srv = @(Get-CimInstance Win32_Process -Filter "Name='llama-server.exe'")
 Info "llama-server: $($srv.Count) process(es), parent $(J ($srv | ForEach-Object { $_.ParentProcessId })), the app $($fp.Id)"
-Check 'llama-server runs as a child of the app with no console' { $srv.Count -ge 1 -and @(ConsoleHosts @($srv | ForEach-Object { $_.ProcessId })).Count -eq 0 -and (ConsoleWindows) -le $c0 }
+# A console program started with CREATE_NO_WINDOW still gets a console host,
+# one without a window: what matters is that no console window shows.
+$srvHosts = @(ConsoleHosts @($srv | ForEach-Object { $_.ProcessId }))
+$hostWins = 0; foreach ($hh in $srvHosts) { $hostWins += [Iwr.W]::VisibleOf([uint32]$hh.ProcessId) }
+Info "llama-server's console hosts: $($srvHosts.Count), their visible windows: $hostWins; console windows on the desktop: $c0 before the fresh start, $(ConsoleWindows) now"
+Check 'llama-server runs as a child of the app with no console window' { $srv.Count -ge 1 -and ($srv | Where-Object { $_.ParentProcessId -eq $fp.Id }) -and $hostWins -eq 0 -and (ConsoleWindows) -le $c0 }
 if ($ready) {
   # One line through Local AI: a click advances the game, the app reads it.
   $t0 = Count $plog2 translation
   Inject "move $cx $cy; sleep 200; click; sleep 300" | Out-Null
   $byLocal = { @(Events $plog2 | Where-Object { $_.event -eq 'translation' } | Select-Object -Skip $t0 | Where-Object { $_.translator -ne 'opus-mt' -and -not $_.fallback }) }
-  $got = WaitFor 180 'a Local AI translation' { (& $byLocal).Count -ge 1 }
+  # @(): one PSCustomObject has no Count in PowerShell 5.1.
+  $got = WaitFor 180 'a Local AI translation' { @(& $byLocal).Count -ge 1 }
   $lt = @(& $byLocal | Select-Object -First 1)
   if ($lt.Count -gt 0) { Info "Local AI translation: translator $($lt[0].translator), $([int]$lt[0].timing.total_ms) ms: $($lt[0].raw)" }
   Check 'Local AI translates the game''s next line (not OPUS-MT, no fallback)' { $got }

@@ -61,6 +61,13 @@ Native Windows runs (MSVC cargo, the Win32 overlay spikes) need a Windows PC rea
 - PowerShell 5.1 gotchas: `,` binds tighter than `-` (`@($a - 1, $b)` is an array subtraction: wrap each element in parentheses); `*>` writes UTF-16 (redirect through `cmd /c` for UTF-8 logs); a GUI-subsystem `.exe` called with `&` does not wait (use `Process.Start` and `WaitForExit`); `Start-Process` asks for `SW_SHOWNORMAL`, which applies to a program's first `ShowWindow`. `[UIntPtr]2` throws (an Int32 does not convert to UIntPtr), so a `PostMessageW` call with it never posts while the script goes on: write `[UIntPtr]::new(2)`.
 - Reports: `docs/spikes/S6-win32-windows.md`, `docs/spikes/S7-win32-iced.md`.
 
+## Crash stacks without a debugger
+
+A native crash on the PC (exit `-1073741819` = 0xC0000005, an access violation) leaves no trace: no Application Error event, no dump, and WER LocalDumps or procdump need a registry key or an install that are the machine owner's call. Instead:
+- `IWR_CRASH_LOG=FILE` makes `iwannaread` install a vectored exception handler (`crates/app/src/crash_log.rs`) that writes each fatal-looking exception to FILE: code, faulting address as `module+offset`, thread name, raw return addresses as `module+offset`, and a `Backtrace`. It is first-chance, so an exception a driver handles itself shows too: the last record before the exit is the crash. `scripts/windows/run-e2e.ps1` sets it (`crash.log` in the run).
+- The `Backtrace` names frames only when dbghelp finds the PDB; in a copied exe it often doesn't and prints export names (`onig_*`), which are wrong. Trust the `module+offset` lines: build with `W32E_CARGO_EXTRA='--config profile.release.debug=1'`, fetch `target\release\iwannaread.exe` and `.pdb` from the PC (check the exe's sha256 against the run's), and on Linux run `nix shell nixpkgs#llvmPackages.llvm -c llvm-symbolizer --obj=iwannaread.exe --relative-address --inlines 0xOFFSET`.
+- Then reproduce it in a unit test if you can, and run that on the PC (`scripts/windows/sync.sh test "-p CRATE --lib -- NAME"`): a test process that crashes ends with `exit code: 0xc0000005` in `.cache/windows/win-test.log`.
+
 ## Mac test machine
 
 Native macOS runs need a Mac reachable over SSH (`IWR_MAC_HOST=user@host`; never write an address into the repo), with rustup and Xcode, and no Nix or Homebrew needed. Work only in `~/iwannaread-phase0`.
