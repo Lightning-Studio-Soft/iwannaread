@@ -4,7 +4,7 @@ Phase 4 gives macOS what Linux and Windows have below the overlay: window and di
 tray (a menu-bar item) and read on press. The overlay itself (the AppKit backend of the surface API) and the app's
 wiring are separate work; "What `crates/app` must call" lists what the app needs.
 
-**Status: built and checked on Linux (cross-compiled for `aarch64-apple-darwin`, platform-free halves unit-tested).
+**Status: built, unit-tested on Linux (the platform-free halves) and clippy-clean in a native build on the Mac.
 Nothing has run on a Mac yet**: the test Mac's session was locked for the whole of this work, and nothing is tested
 on a locked session (agent-notes/machines.md "Mac test machine"). "Runs left on the Mac" lists the exact steps.
 
@@ -122,16 +122,14 @@ All of it is the code the app has for Linux and Windows, with the `cfg` widened 
 | Key mapping to Carbon modifiers and key codes; registration outcomes (taken, kept by macOS, a macOS shortcut, undo on failure) with a fake registrar; press filtering (keys, auto-repeat, other apps, clicks through an overlay); handles; the menu | `cargo test -p iwr-bus --lib` on Linux | 55 passed |
 | The macOS code compiles and passes clippy | `cargo clippy -p iwr-capture -p iwr-bus --lib --target aarch64-apple-darwin -- -D warnings`, `cargo clippy -p iwr-bus --all-targets --target aarch64-apple-darwin -- -D warnings`, `cargo clippy -p iwr-capture-probe --target aarch64-apple-darwin -- -D warnings` | clean |
 | Linux and Windows unchanged | `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test -p iwr-capture -p iwr-bus -p iwr-pipeline`, `.#windows` `cargo check --workspace --all-targets --target x86_64-pc-windows-gnu`, `cargo deny check`, `scripts/notices.sh --check`, `scripts/packaging/flatpak-sources-check.sh` (after regenerating `cargo-sources.json`: seven new objc2 crates, nothing else changed) | all pass |
-
-`iwr-pipeline` (rusqlite compiles C) can't be checked for darwin from Linux, so its two macOS lines are unchecked
-until the Mac builds it.
+| Native build on the Mac (compile only: its session was locked, so no test binary ran) | `scripts/mac/sync.sh run clippy -p iwr-capture -p iwr-bus -p iwr-pipeline -p iwr-capture-probe --all-targets -- -D warnings`, then `scripts/mac/sync.sh run test --no-run` for the same crates | clippy clean (only the vendored `ort-sys` build-script warning); every test binary builds |
 
 ## Runs left on the Mac
 
 Tools for them are committed: `tools/capture-probe/src/mac.rs` (a test game, `list`, `displays`, `window`, `output`)
 and `crates/bus/examples/mac_platform_probe.rs` (hotkeys, the second provider, the menu-bar item, presses).
 
-1. `scripts/mac/sync.sh test -p iwr-capture -p iwr-bus -p iwr-pipeline`: native build and unit tests.
+1. `scripts/mac/sync.sh test -p iwr-capture -p iwr-bus -p iwr-pipeline`: the unit tests (they build already).
 2. From a Runner app with Screen Recording (agent-notes/machines.md "Mac test machine", "Privacy grants"):
    `iwr-capture-probe game --script --overlay hidden &`, then `iwr-capture-probe window --title "GAME mac" --secs 12
    --out <dir>`: frame size 2x the points, centre 40,120,200, strip 10,20,40, no orange 255,128,0; geometry following
