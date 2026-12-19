@@ -234,7 +234,8 @@ fn held_sentences(held: Vec<(String, String)>) -> Vec<(String, String)> {
         .map(|(id, sentence)| {
             let sentence = match ctl_verb(&id) {
                 Some(verb) => format!(
-                    "{}. Or bind `iwannaread ctl {verb}` to a key yourself.",
+                    // Plain text on screen: quotes, not Markdown backticks.
+                    "{}. Or bind \"iwannaread ctl {verb}\" to a key yourself.",
                     sentence.trim_end().trim_end_matches('.')
                 ),
                 None => sentence,
