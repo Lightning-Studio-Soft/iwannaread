@@ -311,18 +311,38 @@ pub enum Preset {
     Anything,
 }
 
-/// The default hotkeys: action id → trigger. An empty trigger disables one.
+/// The default hotkeys on Linux and Windows: action id → trigger.
+pub const DEFAULT_HOTKEYS: [(&str, &str); 5] = [
+    ("toggle-arrange", "Alt+Shift+A"),
+    ("toggle-overlay", "Alt+Shift+H"),
+    ("retranslate", "Alt+Shift+R"),
+    ("snapshot", "Alt+Shift+S"),
+    ("hold-peek", "Alt+Shift+P"),
+];
+
+/// The default hotkeys on macOS. Option-Shift (Alt+Shift) won't do there:
+/// macOS 15 and later refuse a global shortcut whose only modifiers are
+/// Option or Option-Shift, and Control-Option is VoiceOver's modifier, so
+/// these use Control-Shift. Settings changes them; a key macOS or another app
+/// holds comes back keyless with a sentence (`iwr_bus::machotkey`).
+pub const DEFAULT_HOTKEYS_MACOS: [(&str, &str); 5] = [
+    ("toggle-arrange", "Ctrl+Shift+A"),
+    ("toggle-overlay", "Ctrl+Shift+H"),
+    ("retranslate", "Ctrl+Shift+R"),
+    ("snapshot", "Ctrl+Shift+S"),
+    ("hold-peek", "Ctrl+Shift+P"),
+];
+
+/// The default hotkeys on this OS: action id → trigger. An empty trigger
+/// disables one.
 pub fn default_hotkeys() -> BTreeMap<String, String> {
-    [
-        ("toggle-arrange", "Alt+Shift+A"),
-        ("toggle-overlay", "Alt+Shift+H"),
-        ("retranslate", "Alt+Shift+R"),
-        ("snapshot", "Alt+Shift+S"),
-        ("hold-peek", "Alt+Shift+P"),
-    ]
-    .into_iter()
-    .map(|(a, t)| (a.to_owned(), t.to_owned()))
-    .collect()
+    #[cfg(target_os = "macos")]
+    let keys = DEFAULT_HOTKEYS_MACOS;
+    #[cfg(not(target_os = "macos"))]
+    let keys = DEFAULT_HOTKEYS;
+    keys.into_iter()
+        .map(|(a, t)| (a.to_owned(), t.to_owned()))
+        .collect()
 }
 
 /// The user's settings. Every field has a default (see [`Settings::default`]).
@@ -784,6 +804,18 @@ fn migrate_v1_to_v2(t: &mut toml::Table, notes: &mut Vec<String>) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn macos_defaults_avoid_option_alone_and_voiceover() {
+        for ((a, linux), (b, mac)) in DEFAULT_HOTKEYS.iter().zip(DEFAULT_HOTKEYS_MACOS.iter()) {
+            assert_eq!(a, b, "the same actions in the same order");
+            // Same letter, Control-Shift instead of Option-Shift.
+            assert_eq!(
+                linux.strip_prefix("Alt+Shift+"),
+                mac.strip_prefix("Ctrl+Shift+")
+            );
+        }
+    }
 
     #[test]
     fn read_on_ids_round_trip_and_default_to_changes() {

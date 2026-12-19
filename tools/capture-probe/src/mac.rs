@@ -1,14 +1,17 @@
 //! macOS mode: ScreenCaptureKit checks on a real Mac desktop
 //! (docs/phase4/platform.md).
 //!
-//! - `game [--title T] [--overlay none|shown|hidden] [--script]`: the test
+//! - `game [--title T] [--overlay none|shown|hidden] [--script] [--self-capture]`: the test
 //!   game, an AppKit window of 640x400 points filled with 40,120,200 under a
 //!   10,20,40 strip 40 points high. `--overlay` adds a borderless panel over
 //!   it, an orange 255,128,0 square: `shown` with `sharingType = .readOnly`
 //!   (captures see it), `hidden` with `.none` (the overlay's setting). With
 //!   `--script` it moves by 200,120 points at 3 s, resizes to 800x500 at 5 s,
 //!   minimises at 7 s, restores at 9 s and quits at 12 s, printing each step
-//!   as a JSON line with its time on the capture clock.
+//!   as a JSON line with its time on the capture clock. With `--self-capture`
+//!   (and an overlay) it also takes a display frame from its own process 2 s
+//!   in and prints the pixel under its own panel: never orange, because a
+//!   display capture leaves its own process out.
 //! - `list`: the picker's windows; only titles starting with `GAME` are named,
 //!   the rest are counted.
 //! - `displays`: the displays and their scales.
@@ -318,6 +321,16 @@ mod game {
             p.orderFrontRegardless();
             p
         });
+        // `--self-capture`: a display capture from this process while its
+        // own overlay panel is up: the panel's centre must not be orange.
+        if flag(args, "--self-capture") && overlay.is_some() {
+            let main_height = objc2_app_kit::NSScreen::screens(mtm)
+                .firstObject()
+                .map_or(0.0, |s| s.frame().size.height);
+            // The panel's centre in Quartz points (top-left origin).
+            let centre = (460.0, main_height - 360.0);
+            std::thread::spawn(move || self_capture(centre));
+        }
         step("shown", &w);
         if flag(args, "--script") {
             schedule(&w, 3.0, |w| {
@@ -344,6 +357,49 @@ mod game {
         app.run();
         drop(overlay);
         0
+    }
+
+    /// One display frame of the main display from this process; prints the
+    /// pixel under the panel's centre and whether the capture says it
+    /// excludes overlays.
+    fn self_capture(centre: (f64, f64)) {
+        use iwr_capture::{CaptureSource, CaptureTarget, SckCapture};
+        std::thread::sleep(std::time::Duration::from_secs(2));
+        let scale = iwr_capture::displays()
+            .iter()
+            .find(|d| d.main)
+            .map_or(1.0, |d| f64::from(d.scale()));
+        let mut c = SckCapture::new();
+        let r = c
+            .start(
+                CaptureTarget::Output {
+                    name: String::new(),
+                },
+                10,
+            )
+            .map_err(|e| e.to_string())
+            .and_then(|()| {
+                (0..20)
+                    .find_map(|_| {
+                        c.next_frame(std::time::Duration::from_millis(500))
+                            .ok()
+                            .flatten()
+                    })
+                    .ok_or_else(|| "no display frame".to_string())
+            });
+        let v = match r {
+            Ok(f) => {
+                let (x, y) = ((centre.0 * scale) as u32, (centre.1 * scale) as u32);
+                let rgb = (x < f.width && y < f.height).then(|| f.rgb_at(x, y));
+                json!({"self_capture": {"panel_centre_px": [x, y], "rgb": rgb,
+                    "orange": rgb.is_some_and(|[r, g, b]| r > 230 && (100..160).contains(&g) && b < 40),
+                    "excludes_overlays": c.excludes_overlays(),
+                    "stats": serde_json::to_value(c.stats()).unwrap_or_default()}})
+            }
+            Err(e) => json!({"self_capture": {"error": e}}),
+        };
+        println!("{v}");
+        c.stop();
     }
 
     /// Run `f` on the main queue `secs` from now.

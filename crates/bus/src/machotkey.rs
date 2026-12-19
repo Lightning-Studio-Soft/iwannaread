@@ -30,6 +30,12 @@ use crate::hotkey::{Hotkey, HotkeyError, Trigger};
 pub(crate) const HOT_KEY_EXISTS: i32 = -9878;
 /// `eventHotKeyInvalidErr`: macOS keeps the combination.
 pub(crate) const HOT_KEY_INVALID: i32 = -9879;
+/// `eventInternalErr`: what macOS 15 and later answer for a combination whose
+/// only modifiers are Option or Option-Shift (refused to keep key loggers from
+/// seeing typed characters), and for other refusals.
+pub(crate) const INTERNAL: i32 = -9868;
+/// Carbon's `optionKey | shiftKey`.
+const OPTION_SHIFT: u32 = 0x800 | 0x200;
 
 /// One key to bind.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -70,7 +76,6 @@ pub(crate) trait Registrar {
     /// Bind `(modifiers, keycode)` under the hot key id `id`; the handle to
     /// unbind it, or Carbon's error status.
     fn register(&mut self, id: u32, modifiers: u32, keycode: u32) -> Result<usize, i32>;
-    fn unregister(&mut self, handle: usize);
 }
 
 /// What [`apply`] did.
@@ -85,8 +90,8 @@ pub(crate) struct Outcome {
 /// Bind `entries`, numbering them from `first_id`. `system` holds the
 /// enabled macOS shortcuts as `(modifiers, keycode)`: those are not
 /// registered (they would never fire). A combination another program holds,
-/// or one macOS refuses, is left keyless with a sentence; any other failure
-/// undoes what this call bound and is an error.
+/// or one macOS refuses for any reason, is left keyless with a sentence and
+/// the other keys stay bound.
 pub(crate) fn apply(
     entries: &[Entry],
     first_id: u32,
@@ -117,14 +122,22 @@ pub(crate) fn apply(
                 e.id.clone(),
                 format!("{key} (for {}) is kept by macOS", e.id),
             )),
-            Err(status) => {
-                for (_, _, handle, _) in out.bound.drain(..) {
-                    reg.unregister(handle);
-                }
-                return Err(HotkeyError::Backend(format!(
-                    "RegisterEventHotKey failed for {key} (status {status})"
-                )));
+            Err(INTERNAL) if e.modifiers & OPTION_SHIFT != 0 && e.modifiers & !OPTION_SHIFT == 0 => {
+                out.held.push((
+                    e.id.clone(),
+                    format!(
+                        "{key} (for {}) can't be a shortcut: macOS 15 and later refuse Option and Option-Shift alone; add Control or Command",
+                        e.id
+                    ),
+                ))
             }
+            Err(status) => out.held.push((
+                e.id.clone(),
+                format!(
+                    "{key} (for {}) was refused by macOS (status {status}); pick another key",
+                    e.id
+                ),
+            )),
         }
     }
     Ok(out)
@@ -144,11 +157,13 @@ pub use carbon::MacHotkeys;
 mod carbon {
     use std::collections::HashMap;
     use std::ffi::c_void;
+    use std::ptr::NonNull;
     use std::sync::atomic::{AtomicU8, AtomicU32, Ordering};
     use std::sync::{Arc, Mutex, mpsc};
     use std::time::Duration;
 
     use objc2::runtime::AnyObject;
+    use objc2_core_foundation::{CFArray, CFRetained};
     use objc2_foundation::{NSArray, NSDictionary, NSNumber, NSString, ns_string};
 
     use super::{Outcome, Registrar, apply, entries, symbolic_modifiers};
@@ -270,7 +285,9 @@ mod carbon {
                 Err(status)
             }
         }
+    }
 
+    impl Carbon {
         fn unregister(&mut self, handle: usize) {
             // SAFETY: a handle RegisterEventHotKey returned, on the main thread.
             unsafe { UnregisterEventHotKey(handle as Ref) };
@@ -330,14 +347,20 @@ mod carbon {
     /// The enabled macOS shortcuts as `(modifiers, keycode)`.
     fn system_shortcuts() -> Vec<(u32, u32)> {
         let mut list: *const c_void = std::ptr::null();
-        // SAFETY: a valid out-pointer; the array is owned by the system (a
-        // "Copy" function that returns a shared array, not to be released).
-        if unsafe { CopySymbolicHotKeys(&mut list) } != 0 || list.is_null() {
+        // SAFETY: a valid out-pointer.
+        if unsafe { CopySymbolicHotKeys(&mut list) } != 0 {
             return Vec::new();
         }
+        let Some(list) = NonNull::new(list.cast_mut().cast::<CFArray>()) else {
+            return Vec::new();
+        };
+        // SAFETY: a "Copy" function (the Create rule): the caller owns the
+        // array, and `CFRetained` releases it when it goes.
+        let owned: CFRetained<CFArray> = unsafe { CFRetained::from_raw(list) };
         // SAFETY: CFArray of CFDictionary is toll-free bridged with NSArray of
-        // NSDictionary; the array lives as long as the system's cache.
-        let list: &NSArray<NSDictionary<NSString, AnyObject>> = unsafe { &*list.cast() };
+        // NSDictionary; `owned` outlives the borrow.
+        let list: &NSArray<NSDictionary<NSString, AnyObject>> =
+            unsafe { &*std::ptr::from_ref::<CFArray>(&owned).cast() };
         let num = |d: &NSDictionary<NSString, AnyObject>, k: &NSString| {
             d.objectForKey(k)?.downcast::<NSNumber>().ok()
         };
@@ -580,10 +603,6 @@ mod tests {
             self.live.push(self.next);
             Ok(self.next)
         }
-
-        fn unregister(&mut self, handle: usize) {
-            self.live.retain(|&h| h != handle);
-        }
     }
 
     #[test]
@@ -633,15 +652,31 @@ mod tests {
     }
 
     #[test]
-    fn a_failed_registration_undoes_the_keys_already_bound() {
-        let e = entries(&[key("a", "Ctrl+Shift+F13"), key("b", "Ctrl+Shift+F14")]).unwrap();
+    fn a_refused_combination_leaves_only_that_key_keyless() {
+        let e = entries(&[
+            key("a", "Ctrl+Shift+F13"),
+            key("b", "Ctrl+Shift+F14"),
+            key("c", "Alt+Shift+F15"),
+            key("d", "Ctrl+Alt+F16"),
+        ])
+        .unwrap();
         let mut fake = Fake {
-            taken: vec![(0x6B, -50)],
+            // F14 refused for an unknown reason; F15 (Option-Shift) and F16
+            // (Control-Option) both answered eventInternalErr.
+            taken: vec![(0x6B, -50), (0x71, INTERNAL), (0x6A, INTERNAL)],
             ..Fake::default()
         };
-        let r = apply(&e, 1, &[], &mut fake);
-        assert!(matches!(r, Err(HotkeyError::Backend(_))));
-        assert!(fake.live.is_empty());
+        let out = apply(&e, 1, &[], &mut fake).unwrap();
+        let bound: Vec<&str> = out.bound.iter().map(|b| b.0.as_str()).collect();
+        assert_eq!(bound, ["a"]);
+        assert_eq!(fake.live.len(), 1);
+        assert!(out.held[0].1.contains("refused by macOS (status -50)"));
+        assert!(
+            out.held[1]
+                .1
+                .contains("refuse Option and Option-Shift alone")
+        );
+        assert!(out.held[2].1.contains("(status -9868)"));
     }
 
     #[test]

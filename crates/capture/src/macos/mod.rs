@@ -6,16 +6,22 @@
 //! - **Permission.** Both need Screen Recording (System Settings, Privacy &
 //!   Security). Without it the window list has no other app's titles (the
 //!   picker shows application names) and `start` fails with
-//!   [`CaptureError::PermissionDenied`] after logging [`NO_PERMISSION`].
+//!   [`CaptureError::NotAllowed`] holding [`NO_PERMISSION`], the sentence that
+//!   says what to allow and where.
 //! - **Window frames** hold the whole window as the window server draws it
 //!   (its title bar too, when it has one; no shadow, no cursor, nothing
 //!   that covers it) at its real pixel size. No public API gives another
 //!   app's content rectangle without Accessibility, so `content` equals the
 //!   window's rectangle. A borderless or full-screen game is all content.
-//! - **Overlays.** [`CaptureSource::excludes_overlays`] is true: the
-//!   overlay's window sets `sharingType = .none`, which ScreenCaptureKit
-//!   honours, and a display capture's filter also leaves out every window of
-//!   this process.
+//! - **Overlays.** A window capture shows that one window, so nothing over it
+//!   is read. A display capture leaves this process out explicitly:
+//!   ScreenCaptureKit records `sharingType = .none` windows anyway on macOS 15
+//!   and later, so that setting is not relied on. The filter excludes this app
+//!   when it is in `SCShareableContent.applications` (its later windows too),
+//!   or else each of its windows, rebuilt before a frame is handed on whenever
+//!   it has a window the filter misses (frames older than the new filter are
+//!   dropped). If the filter cannot be rebuilt,
+//!   [`CaptureSource::excludes_overlays`] turns false and a warning is logged.
 
 pub(crate) mod cg;
 pub(crate) mod maths;

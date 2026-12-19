@@ -203,17 +203,22 @@ mod tap {
             let thread = std::thread::Builder::new()
                 .name("iwr-press".into())
                 .spawn(move || {
-                    let mut ctx = Box::new(Ctx {
+                    // The callback's context: from here on reached only through
+                    // this pointer, and freed once no callback can run.
+                    let user: *mut Ctx = Box::into_raw(Box::new(Ctx {
                         game: Game {
                             window: i64::from(game),
                             pid,
                         },
                         sink,
                         tap: None,
-                    });
-                    let user: *mut Ctx = &mut *ctx;
-                    // SAFETY: a listen-only tap whose callback reads `ctx`,
-                    // which outlives the run loop below.
+                    }));
+                    // SAFETY: `user` came from `Box::into_raw` above and is freed
+                    // once, when callbacks can no longer run (they run only inside
+                    // this thread's run loop, and the tap is invalidated first).
+                    let free = |user: *mut Ctx| drop(unsafe { Box::from_raw(user) });
+                    // SAFETY: a listen-only tap whose callback reads `*user`,
+                    // which outlives the tap.
                     let tap = unsafe {
                         CGEvent::tap_create(
                             CGEventTapLocation::AnnotatedSessionEventTap,
@@ -225,18 +230,23 @@ mod tap {
                         )
                     };
                     let Some(tap) = tap else {
+                        free(user);
                         let _ = tx.send(Err("macOS refused the event tap".into()));
                         return;
                     };
+                    // SAFETY: no callback runs before this thread runs its run
+                    // loop, so nothing else reads `*user` now.
+                    unsafe { (*user).tap = Some(tap.clone()) };
                     let source = CFMachPort::new_run_loop_source(None, Some(&tap), 0);
                     let (Some(rl), Some(source)) = (CFRunLoop::current(), source) else {
+                        tap.invalidate();
+                        free(user);
                         let _ = tx.send(Err("no run loop for the event tap".into()));
                         return;
                     };
                     // SAFETY: reading an extern static mode name.
                     rl.add_source(Some(&source), unsafe { kCFRunLoopCommonModes });
                     CGEvent::tap_enable(&tap, true);
-                    ctx.tap = Some(tap.clone());
                     let _ = tx.send(Ok(()));
                     while !stopping.load(Ordering::Acquire) {
                         // SAFETY: reading an extern static mode name.
@@ -244,7 +254,8 @@ mod tap {
                         CFRunLoop::run_in_mode(mode, 0.25, false);
                     }
                     CGEvent::tap_enable(&tap, false);
-                    drop(ctx);
+                    tap.invalidate();
+                    free(user);
                 })
                 .map_err(|e| e.to_string())?;
             match rx.recv_timeout(Duration::from_secs(5)) {

@@ -6,6 +6,8 @@
 //! 1. registers `toggle-arrange` on Ctrl+Shift+F13, `hold-peek` on
 //!    Ctrl+Shift+F15 and `snapshot` on Ctrl+Alt+Shift+F16, then asks for the
 //!    first again from a second provider (it must come back held);
+//!    The five macOS default shortcuts (Control-Shift A, H, R, S, P) are
+//!    registered and released too: none may come back keyless.
 //! 2. adds the menu-bar item, reads its place and menu, sends it a click and
 //!    each menu item the way AppKit would, and sets Pause from outside;
 //! 3. with `--press cg:N`, watches presses in that window;
@@ -72,6 +74,18 @@ mod mac {
             let r = s.register(&keys[..1]);
             log(
                 json!({"event": "second_provider", "result": format!("{r:?}"), "unavailable": s.unavailable()}),
+            );
+        }
+        // The app's macOS defaults (iwr_store::settings::DEFAULT_HOTKEYS_MACOS),
+        // registered and released again: none may come back keyless.
+        if let Ok(mut d) = MacHotkeys::new() {
+            let defaults: Vec<Hotkey> = ["A", "H", "R", "S", "P"]
+                .iter()
+                .map(|l| Hotkey::new(format!("default-{l}"), "Default", format!("Ctrl+Shift+{l}")))
+                .collect();
+            let r = d.register(&defaults);
+            log(
+                json!({"event": "defaults", "result": format!("{r:?}"), "unavailable": d.unavailable()}),
             );
         }
         let (tx, rx) = mpsc::channel::<TrayAction>();

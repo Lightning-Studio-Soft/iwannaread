@@ -85,6 +85,8 @@ pub struct SckStats {
     pub status_skipped: u64,
     pub geometry_changes: u64,
     pub config_updates: u64,
+    /// Display filters rebuilt to leave a new window of this process out.
+    pub filter_updates: u64,
     pub clock_arrival: u64,
     /// The first frame's presentation time after `startCapture`, ms.
     pub first_present_ms: Option<f64>,
@@ -265,8 +267,86 @@ fn take_sample(shared: &Shared, sample: &CMSampleBuffer) {
     shared.ready.notify_all();
 }
 
+/// The error for a missing Screen Recording permission: the plain sentence.
+fn not_allowed() -> CaptureError {
+    CaptureError::NotAllowed(NO_PERMISSION.into())
+}
+
+/// How a display capture leaves this process's windows (the overlay,
+/// Settings) out. `sharingType = .none` is not enough: ScreenCaptureKit
+/// records such windows anyway on macOS 15 and later.
+#[derive(Debug, Clone, PartialEq, Eq)]
+enum Exclusion {
+    /// The filter excludes this app, so its later windows too.
+    App,
+    /// This app is not in the shareable content's applications: the filter
+    /// excludes these windows of it (sorted window numbers), and is rebuilt
+    /// when the app has another.
+    Windows(Vec<u32>),
+    /// The filter could not be rebuilt: the capture may show our windows.
+    Failed,
+}
+
+/// A display filter leaving this process out: the app when ScreenCaptureKit
+/// lists it, else each of its windows.
+fn display_filter(
+    content: &SCShareableContent,
+    display: &SCDisplay,
+    own_pid: i32,
+) -> (Retained<SCContentFilter>, Exclusion) {
+    let alloc = SCContentFilter::alloc();
+    // SAFETY: plain getters on the content ScreenCaptureKit returned.
+    let own: Vec<Retained<SCRunningApplication>> = unsafe {
+        content
+            .applications()
+            .iter()
+            .filter(|a| a.processID() == own_pid)
+            .collect()
+    };
+    if !own.is_empty() {
+        let apps = NSArray::from_retained_slice(&own);
+        let none = NSArray::<SCWindow>::new();
+        // SAFETY: a display and applications from the shareable content.
+        let f = unsafe {
+            SCContentFilter::initWithDisplay_excludingApplications_exceptingWindows(
+                alloc, display, &apps, &none,
+            )
+        };
+        return (f, Exclusion::App);
+    }
+    // SAFETY: plain getters on the content ScreenCaptureKit returned.
+    let windows: Vec<Retained<SCWindow>> = unsafe {
+        content
+            .windows()
+            .iter()
+            .filter(|w| {
+                w.owningApplication()
+                    .is_some_and(|a| a.processID() == own_pid)
+            })
+            .collect()
+    };
+    // SAFETY: getters on the windows above.
+    let mut numbers: Vec<u32> = windows.iter().map(|w| unsafe { w.windowID() }).collect();
+    numbers.sort_unstable();
+    let list = NSArray::from_retained_slice(&windows);
+    // SAFETY: a display and windows from the shareable content.
+    let f = unsafe { SCContentFilter::initWithDisplay_excludingWindows(alloc, display, &list) };
+    (f, Exclusion::Windows(numbers))
+}
+
+/// This process's windows on screen now (any layer), sorted.
+fn own_windows(own_pid: i32) -> Vec<u32> {
+    let mut v: Vec<u32> = cg::on_screen_windows()
+        .into_iter()
+        .filter(|w| w.pid == own_pid)
+        .map(|w| w.number)
+        .collect();
+    v.sort_unstable();
+    v
+}
+
 /// What ScreenCaptureKit can capture now (windows on screen or not, desktop
-/// elements left out). Fails with [`CaptureError::PermissionDenied`] when
+/// elements left out). Fails with [`CaptureError::NotAllowed`] when
 /// Screen Recording is not allowed.
 fn shareable_content() -> Result<Retained<SCShareableContent>, CaptureError> {
     let (tx, rx) =
@@ -290,10 +370,9 @@ fn shareable_content() -> Result<Retained<SCShareableContent>, CaptureError> {
     }
     match rx.recv_timeout(CALL_TIMEOUT) {
         Ok(Ok(c)) => Ok(c.0),
-        Ok(Err((USER_DECLINED, _))) => Err(CaptureError::PermissionDenied),
-        Ok(Err((_, e))) if !cg::screen_recording_allowed() => {
-            tracing::warn!(error = %e, "{NO_PERMISSION}");
-            Err(CaptureError::PermissionDenied)
+        Ok(Err((code, e))) if code == USER_DECLINED || !cg::screen_recording_allowed() => {
+            tracing::warn!(code, error = %e, "{NO_PERMISSION}");
+            Err(not_allowed())
         }
         Ok(Err((_, e))) => Err(CaptureError::Backend(format!("ScreenCaptureKit: {e}"))),
         Err(_) => Err(CaptureError::Backend(
@@ -342,6 +421,10 @@ struct Active {
     size: (u32, u32),
     started: Duration,
     next_poll: Instant,
+    /// How a display capture leaves this process out.
+    exclusion: Exclusion,
+    /// Frames presented before this (the last filter change) are dropped.
+    fresh_after: Duration,
 }
 
 /// The ScreenCaptureKit capture backend (see the module docs).
@@ -404,6 +487,8 @@ impl SckCapture {
         let content = shareable_content()?;
         let own_pid = std::process::id() as i32;
         let alloc = SCContentFilter::alloc();
+        // A window capture shows one window, so nothing of ours.
+        let mut excludes = Exclusion::Windows(Vec::new());
         let (filter, target) = match target {
             CaptureTarget::Window { handle } | CaptureTarget::WindowRegion { handle, .. } => {
                 let number = maths::parse_handle(handle)
@@ -437,25 +522,8 @@ impl SckCapture {
                     unsafe { content.displays().iter().find(|d| d.displayID() == info.id) };
                 let display = display
                     .ok_or_else(|| CaptureError::TargetNotFound(format!("display {name:?}")))?;
-                // This app's windows (the overlay, Settings) are left out of the
-                // picture, those it opens later too; the overlay's sharingType
-                // .none hides it besides.
-                // SAFETY: plain getters on the content ScreenCaptureKit returned.
-                let own: Vec<Retained<SCRunningApplication>> = unsafe {
-                    content
-                        .applications()
-                        .iter()
-                        .filter(|a| a.processID() == own_pid)
-                        .collect()
-                };
-                let apps = NSArray::from_retained_slice(&own);
-                let none = NSArray::<SCWindow>::new();
-                // SAFETY: a display and applications from the shareable content.
-                let f = unsafe {
-                    SCContentFilter::initWithDisplay_excludingApplications_exceptingWindows(
-                        alloc, &display, &apps, &none,
-                    )
-                };
+                let (f, exclusion) = display_filter(&content, &display, own_pid);
+                excludes = exclusion;
                 (f, Target::Display(info))
             }
             CaptureTarget::Picked { .. } | CaptureTarget::Device { .. } => {
@@ -519,8 +587,8 @@ impl SckCapture {
                 if cg::screen_recording_allowed() {
                     CaptureError::Backend(format!("ScreenCaptureKit did not start: {e}"))
                 } else {
-                    tracing::warn!("{NO_PERMISSION}");
-                    CaptureError::PermissionDenied
+                    tracing::warn!(error = %e, "{NO_PERMISSION}");
+                    not_allowed()
                 }
             },
         )?;
@@ -543,6 +611,8 @@ impl SckCapture {
             size,
             started,
             next_poll: Instant::now() + GEOMETRY_POLL,
+            exclusion: excludes,
+            fresh_after: Duration::ZERO,
         });
         Ok(())
     }
@@ -628,6 +698,54 @@ impl SckCapture {
         Ok(changed)
     }
 
+    /// Before a display frame is handed on: when this process has a window
+    /// the filter doesn't leave out, rebuild the filter and drop the frames
+    /// presented before it. Returns false when the filter could not be
+    /// rebuilt (the capture then says it doesn't exclude overlays). `None`
+    /// when nothing had to change.
+    fn keep_own_windows_out(a: &mut Active) -> Option<bool> {
+        let Exclusion::Windows(excluded) = &a.exclusion else {
+            return None;
+        };
+        let Target::Display(info) = &a.target else {
+            return None;
+        };
+        let own_pid = std::process::id() as i32;
+        let now = own_windows(own_pid);
+        if now.iter().all(|w| excluded.binary_search(w).is_ok()) {
+            return None;
+        }
+        let rebuilt = shareable_content().ok().and_then(|content| {
+            // SAFETY: plain getters on the content ScreenCaptureKit returned.
+            let display: Option<Retained<SCDisplay>> =
+                unsafe { content.displays().iter().find(|d| d.displayID() == info.id) };
+            let display = display?;
+            let (filter, exclusion) = display_filter(&content, &display, own_pid);
+            let stream = &a.stream.0;
+            // SAFETY: a filter for the stream's own display; the block
+            // outlives the call.
+            wait_for(|b| unsafe { stream.updateContentFilter_completionHandler(&filter, Some(b)) })
+                .map_err(|e| tracing::warn!(error = %e, "ScreenCaptureKit filter update"))
+                .ok()
+                .map(|()| exclusion)
+        });
+        a.fresh_after = monotonic_now();
+        match rebuilt {
+            Some(e) => {
+                a.exclusion = e;
+                Some(true)
+            }
+            None => {
+                tracing::warn!(
+                    "the display capture can't leave iwannaread's own windows out: \
+                     the overlay may be read"
+                );
+                a.exclusion = Exclusion::Failed;
+                Some(false)
+            }
+        }
+    }
+
     fn deliver(&mut self, mut f: Frame, now: Instant) -> Frame {
         f.sequence = self.sequence;
         self.sequence += 1;
@@ -702,8 +820,8 @@ impl CaptureSource for SckCapture {
             // macOS asks once for Screen Recording, then remembers.
             needs_user_consent_dialog: false,
             reports_damage: true,
-            // The overlay sets sharingType .none, and display captures leave
-            // this app's windows out of the filter.
+            // A window capture shows one window; a display capture leaves this
+            // process out of its filter (`excludes_overlays` says when it can't).
             excludes_overlay: true,
             lists_windows: true,
         }
@@ -765,6 +883,18 @@ impl CaptureSource for SckCapture {
             drop(slot);
             let now = Instant::now();
             if let Some(raw) = raw {
+                if let Some(a) = self.active.as_mut()
+                    && Self::keep_own_windows_out(a).is_some()
+                {
+                    self.stats.filter_updates += 1;
+                }
+                // Composed before the current filter: it may show our windows.
+                if let Some(a) = self.active.as_ref()
+                    && raw.pts.unwrap_or(raw.arrived) < a.fresh_after
+                {
+                    drop(raw);
+                    continue;
+                }
                 if let Some(f) = self.process(raw, now) {
                     return Ok(Some(f));
                 }
@@ -801,7 +931,9 @@ impl CaptureSource for SckCapture {
     }
 
     fn excludes_overlays(&self) -> bool {
-        self.active.is_some()
+        self.active
+            .as_ref()
+            .is_some_and(|a| !matches!(a.exclusion, Exclusion::Failed))
     }
 }
 

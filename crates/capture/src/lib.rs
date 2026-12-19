@@ -197,6 +197,10 @@ pub enum CaptureError {
     TargetNotFound(String),
     #[error("the user declined capture permission")]
     PermissionDenied,
+    /// Capture is not allowed, and the message says, in a plain sentence, what
+    /// to allow and where (macOS: Screen Recording in System Settings).
+    #[error("{0}")]
+    NotAllowed(String),
     #[error("not supported by this backend: {0}")]
     Unsupported(String),
     #[error("the capture source went away: {0}")]
