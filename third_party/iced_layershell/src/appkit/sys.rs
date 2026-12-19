@@ -24,12 +24,16 @@ use objc2::{
     AnyThread, ClassType, DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send,
 };
 use objc2_app_kit::{
-    NSApplication, NSApplicationDidChangeScreenParametersNotification, NSBackingStoreType, NSColor,
-    NSEvent, NSEventModifierFlags, NSEventType, NSPanel, NSResponder, NSScreen, NSTrackingArea,
-    NSTrackingAreaOptions, NSView, NSWindow, NSWindowAnimationBehavior, NSWindowCollectionBehavior,
-    NSWindowSharingType, NSWindowStyleMask,
+    NSApplication, NSApplicationActivationOptions,
+    NSApplicationDidChangeScreenParametersNotification, NSBackingStoreType, NSColor, NSEvent,
+    NSEventModifierFlags, NSEventType, NSPanel, NSResponder, NSRunningApplication, NSScreen,
+    NSTrackingArea, NSTrackingAreaOptions, NSView, NSWindow, NSWindowAnimationBehavior,
+    NSWindowCollectionBehavior, NSWindowSharingType, NSWindowStyleMask, NSWorkspace,
+    NSWorkspaceApplicationKey, NSWorkspaceDidActivateApplicationNotification,
 };
-use objc2_core_graphics::{CGColorSpace, kCGColorSpaceSRGB};
+use objc2_core_graphics::{
+    CGColorSpace, CGWindowListCopyWindowInfo, CGWindowListOption, kCGColorSpaceSRGB,
+};
 use objc2_foundation::{
     NSNotification, NSNotificationCenter, NSNumber, NSObjectProtocol, NSPoint, NSRect, NSSize,
     NSString,
@@ -302,8 +306,25 @@ pub fn pointer(mtm: MainThreadMarker) -> (f64, f64) {
     (p.x, primary_height(mtm) - p.y)
 }
 
-/// Calls `f` on every screen-parameters change; keep the token.
-pub fn observe_screens() -> Retained<ProtocolObject<dyn NSObjectProtocol>> {
+/// A notification observer that removes itself from its centre when it is
+/// dropped (dropping the token alone leaves the block registered).
+pub struct Observer {
+    center: Retained<NSNotificationCenter>,
+    token: Retained<ProtocolObject<dyn NSObjectProtocol>>,
+}
+
+impl Drop for Observer {
+    fn drop(&mut self) {
+        let token: &AnyObject = self.token.as_ref();
+        // SAFETY: the token came from this centre's
+        // `addObserverForName:object:queue:usingBlock:`.
+        unsafe { self.center.removeObserver(token) };
+    }
+}
+
+/// Queues a [`Kind::Screens`] event on every screen-parameters change, until
+/// the observer is dropped.
+pub fn observe_screens() -> Observer {
     let block = RcBlock::new(|_n: NonNull<NSNotification>| {
         push(Raw {
             panel: 0,
@@ -312,16 +333,175 @@ pub fn observe_screens() -> Retained<ProtocolObject<dyn NSObjectProtocol>> {
             modifiers: 0,
         });
     });
+    let center = NSNotificationCenter::defaultCenter();
     // SAFETY: a notification AppKit posts on the main thread; the block
     // only queues an event.
-    unsafe {
-        NSNotificationCenter::defaultCenter().addObserverForName_object_queue_usingBlock(
+    let token = unsafe {
+        center.addObserverForName_object_queue_usingBlock(
             Some(NSApplicationDidChangeScreenParametersNotification),
             None,
             None,
             &block,
         )
+    };
+    Observer { center, token }
+}
+
+// The apps that were frontmost before ours: the Win32 rule (docs/surface-
+// api.md "Keyboard"), where closing the sheet gives the foreground back to
+// the window that had it.
+
+thread_local! {
+    /// The most recently activated other apps, newest first.
+    static RECENT: RefCell<Vec<Retained<NSRunningApplication>>> = const { RefCell::new(Vec::new()) };
+}
+/// How many other apps [`RECENT`] keeps.
+const RECENT_MAX: usize = 4;
+
+fn own_pid() -> i32 {
+    std::process::id() as i32
+}
+
+fn remember(app: Retained<NSRunningApplication>) {
+    let pid = app.processIdentifier();
+    if pid <= 0 || pid == own_pid() {
+        return;
     }
+    RECENT.with(|r| {
+        let mut r = r.borrow_mut();
+        r.retain(|a| a.processIdentifier() != pid);
+        r.insert(0, app);
+        r.truncate(RECENT_MAX);
+    });
+}
+
+/// Remembers every other app that becomes active (never ours), starting
+/// with the one frontmost now, until the observer is dropped.
+pub fn observe_activations() -> Observer {
+    let ws = NSWorkspace::sharedWorkspace();
+    if let Some(a) = ws.frontmostApplication() {
+        remember(a);
+    }
+    let block = RcBlock::new(|n: NonNull<NSNotification>| {
+        // SAFETY: AppKit passes a live notification for the block's call.
+        let n = unsafe { n.as_ref() };
+        let Some(info) = n.userInfo() else {
+            return;
+        };
+        // SAFETY: a constant AppKit exports.
+        let key: &AnyObject = unsafe { NSWorkspaceApplicationKey };
+        if let Some(app) = info
+            .objectForKey(key)
+            .and_then(|o| o.downcast::<NSRunningApplication>().ok())
+        {
+            remember(app);
+        }
+    });
+    let center = ws.notificationCenter();
+    // SAFETY: NSWorkspace posts on the main thread (queue `None`: the
+    // posting thread); the block only updates a thread-local list.
+    let token = unsafe {
+        center.addObserverForName_object_queue_usingBlock(
+            Some(NSWorkspaceDidActivateApplicationNotification),
+            None,
+            None,
+            &block,
+        )
+    };
+    Observer { center, token }
+}
+
+/// The other app the keyboard goes back to: the newest remembered one that
+/// still runs and is not hidden.
+fn previous_app() -> Option<Retained<NSRunningApplication>> {
+    RECENT.with(|r| {
+        r.borrow()
+            .iter()
+            .find(|a| !a.isTerminated() && !a.isHidden())
+            .cloned()
+    })
+}
+
+/// Hands the activation back to the app that was frontmost before ours,
+/// when ours is active: a click on the sheet activates our app (S6 measured
+/// it, docs/spikes/S6-appkit.md), and closing the sheet must give the game
+/// its keyboard back, as the Win32 backend does. Returns the pid asked to
+/// activate, and whether the system accepted the request.
+///
+/// macOS 14 brought cooperative activation: an app is activated only when
+/// the active app yields to it. `activateWithOptions:` with
+/// `ActivateIgnoringOtherApps` is deprecated there and its flag ignored,
+/// and a plain `activate` request from us on the game's behalf may be
+/// refused. So the active app (ours) yields to the game with
+/// `yieldActivationToApplication:` and asks for its activation with
+/// `activateFromApplication:options:` naming ours as the source, Apple's
+/// documented hand-over. Before macOS 14 neither exists, and
+/// `activateWithOptions:` still works.
+pub fn return_activation(app: &NSApplication) -> Option<(i32, bool)> {
+    if !app.isActive() {
+        return None;
+    }
+    let target = previous_app()?;
+    let pid = target.processIdentifier();
+    let cooperative = target.respondsToSelector(objc2::sel!(activateFromApplication:options:))
+        && app.respondsToSelector(objc2::sel!(yieldActivationToApplication:));
+    let ok = if cooperative {
+        app.yieldActivationToApplication(&target);
+        target.activateFromApplication_options(
+            &NSRunningApplication::currentApplication(),
+            NSApplicationActivationOptions::empty(),
+        )
+    } else {
+        #[allow(deprecated)]
+        target.activateWithOptions(NSApplicationActivationOptions::ActivateIgnoringOtherApps)
+    };
+    Some((pid, ok))
+}
+
+/// The centre of the frontmost window of the frontmost other app (the
+/// game), in global top-left points, from `CGWindowListCopyWindowInfo`:
+/// owner pid, layer 0 and bounds, which need no Screen Recording grant.
+/// `None` when no such window is on screen.
+pub fn active_window_centre() -> Option<(f64, f64)> {
+    let pid = NSWorkspace::sharedWorkspace()
+        .frontmostApplication()
+        .map(|a| a.processIdentifier())
+        .filter(|p| *p != own_pid())
+        .or_else(|| previous_app().map(|a| a.processIdentifier()))?;
+    let list = CGWindowListCopyWindowInfo(
+        CGWindowListOption::OptionOnScreenOnly | CGWindowListOption::ExcludeDesktopElements,
+        0,
+    )?;
+    // SAFETY: a CFArray is toll-free bridged to NSArray, and this one holds
+    // CFDictionaries (NSDictionary) with the documented keys and CFNumber
+    // (NSNumber) and dictionary values. Messages are sent to live objects
+    // that `list` keeps.
+    unsafe {
+        let list = &*(&*list as *const _ as *const AnyObject);
+        let n: usize = msg_send![list, count];
+        let get = |d: &AnyObject, k: &str| -> Option<Retained<AnyObject>> {
+            let k = NSString::from_str(k);
+            msg_send![d, objectForKey: &*k]
+        };
+        let num = |d: &AnyObject, k: &str| -> Option<f64> {
+            get(d, k).map(|v| msg_send![&*v, doubleValue])
+        };
+        for i in 0..n {
+            let w: Retained<AnyObject> = msg_send![list, objectAtIndex: i];
+            if num(&w, "kCGWindowOwnerPID") != Some(f64::from(pid))
+                || num(&w, "kCGWindowLayer") != Some(0.0)
+            {
+                continue;
+            }
+            let b = get(&w, "kCGWindowBounds")?;
+            let (x, y) = (num(&b, "X")?, num(&b, "Y")?);
+            let (wd, ht) = (num(&b, "Width")?, num(&b, "Height")?);
+            if wd > 1.0 && ht > 1.0 {
+                return Some((x + wd / 2.0, y + ht / 2.0));
+            }
+        }
+    }
+    None
 }
 
 // Classes.
@@ -335,6 +515,8 @@ pub struct PanelIvars {
 define_class!(
     /// A borderless `.nonactivatingPanel`: never main, key only when it is a
     /// sheet and a click (or the app) makes it so.
+    // SAFETY: NSPanel's real superclass chain; the class adds an ivar and
+    // overrides methods with AppKit's own signatures, and no Drop.
     #[unsafe(super(NSPanel, NSWindow, NSResponder, objc2_foundation::NSObject))]
     #[thread_kind = MainThreadOnly]
     #[name = "IwrLayershellPanel"]
@@ -386,6 +568,8 @@ impl Panel {
 define_class!(
     /// The content view: a flipped, layer-hosting view for visual panels, an
     /// empty one for input proxies. It turns AppKit's events into [`Raw`].
+    // SAFETY: NSView's real superclass chain; no ivars, no Drop, and every
+    // method below has the signature AppKit declares for its selector.
     #[unsafe(super(NSView, NSResponder, objc2_foundation::NSObject))]
     #[thread_kind = MainThreadOnly]
     #[name = "IwrLayershellView"]
@@ -683,9 +867,9 @@ pub fn key_panel(app: &NSApplication) -> Option<usize> {
     app.keyWindow().map(|w| Retained::as_ptr(&w) as usize)
 }
 
-/// The process id of the frontmost app (the game, while we never activate).
+/// The process id of the frontmost app.
 pub fn frontmost_pid() -> Option<i32> {
-    objc2_app_kit::NSWorkspace::sharedWorkspace()
+    NSWorkspace::sharedWorkspace()
         .frontmostApplication()
         .map(|a| a.processIdentifier())
 }

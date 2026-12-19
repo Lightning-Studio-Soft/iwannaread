@@ -33,7 +33,10 @@ check() { # name true|false [detail-json]
 }
 record() { echo "{\"kind\":\"$1\",\"data\":$2}" >>"$RES"; say "$1 $2"; }
 tf() { if "$@" >/dev/null 2>&1; then echo true; else echo false; fi; }
-jqt() { if jq -e "$@" >/dev/null 2>&1; then echo true; else echo false; fi; }
+# jqt prints true or false for a check, and fails (status 1) when the filter
+# is false or jq cannot run it, so `jqt a || jqt b` falls back. jq's own
+# errors go to the run log.
+jqt() { if jq -e "$@" >/dev/null; then echo true; else echo false; return 1; fi; }
 wait_for() { # file jq-filter timeout-s (the filter runs on the slurped file)
     local f=$1 q=$2 end=$(($(date +%s) + ${3:-5}))
     while (($(date +%s) <= end)); do
@@ -65,7 +68,7 @@ fi
 [[ -x $IWR ]] || { say "no $IWR: build it first"; echo blocked-build >"$OUT/status"; exit 7; }
 echo running >"$OUT/status"
 { sw_vers; echo; uname -srvm; sysctl -n hw.model machdep.cpu.brand_string; echo
-  system_profiler SPDisplaysDataType | grep -v -i serial; } >"$OUT/env.txt"
+  system_profiler SPDisplaysDataType | grep -E '^\s*(Chipset Model|Type|Resolution|Main Display|UI Looks like|Display Type):'; } >"$OUT/env.txt"
 "$R" frontmost >"$OUT/frontmost-initial.json" # stays on the Mac (it names the user's app)
 MOUSE0=$("$R" mouse)
 NSCREENS=$(system_profiler SPDisplaysDataType | grep -c 'Resolution:')
@@ -85,6 +88,19 @@ export RUST_LOG=warn,iwannaread=info,iced_layershell=info
 # what bash exports on to the iwannaread it starts.
 export DYLD_LIBRARY_PATH=$REPO/.cache/ort/pkg/runtimes/osx-arm64/native
 OPID=
+# Redaction of the text evidence: display UUIDs (and any other UUID) become
+# display-1, display-2, ... in the order they first appear; the home folder
+# becomes ~. The screenshots are greyed out on the Linux side.
+redact_text() {
+    local files=() f n u script=
+    for f in "$OUT"/*.json "$OUT"/*.jsonl "$OUT"/*.log "$OUT"/*.txt; do [[ -f $f ]] && files+=("$f"); done
+    while read -r u n; do
+        script+="s/$u/display-$n/g;"
+    done < <(cat "${files[@]}" | grep -oiE '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' |
+        awk '{ k = toupper($0) } !(k in id) { id[k] = ++m } !seen[$0]++ { print $0, id[k] }')
+    script+="s#$HOME#~#g;"
+    for f in "${files[@]}"; do sed -i '' -E "$script" "$f"; done
+}
 cleanup() {
     say "cleanup"
     [[ -n $OPID ]] && { "$IWR" ctl quit >/dev/null 2>&1; sleep 0.5; kill "$OPID" 2>/dev/null; }
@@ -100,6 +116,7 @@ cleanup() {
     if [[ -n $b0 && $b0 != "$b1" && $b0 != com.apple.loginwindow ]]; then open -b "$b0"; fi
     say "done in $(($(date +%s) - T_START)) s"
     [[ $(cat "$OUT/status") == running ]] && echo "done" >"$OUT/status"
+    redact_text
 }
 trap cleanup EXIT
 
@@ -116,10 +133,15 @@ fi
 check game_frontmost_at_start "$(tf [ "$(front)" == "$TPID" ])"
 PARK_X=$((TX + TW - 30)); PARK_Y=$((TY + 40))
 "$R" warp $PARK_X $PARK_Y >/dev/null
-shot() { # name x,y,w,h|display
+# Every shot is listed in shots.tsv (name, kind, rect in points) so that
+# scripts/mac/overlay-e2e.sh greys out what is not the test's own windows:
+# the rounded corners of a window (the desktop shows there), the strip above
+# a full-screen game.
+shot() { # name x,y,w,h|display [window|sheet]
     [[ $DRY == 1 ]] && return
     if [[ $2 == display ]]; then screencapture -x -D1 "$OUT/$1.png"
     else screencapture -x -R"$2" "$OUT/$1.png"; fi
+    printf '%s\t%s\t%s\n' "$1" "${3:-$([[ $2 == display ]] && echo display || echo window)}" "$2" >>"$OUT/shots.tsv"
 }
 shot 00-game-only "$REGION"
 SCALE=1
@@ -243,7 +265,7 @@ if [[ $DRY != 1 ]]; then
     sleep 0.4
     status >"$OUT/status-03.json"
     check grip_click_enters_arrange "$(jqt '.mode == "arrange"' "$OUT/status-03.json")" "$(jq -c .mode "$OUT/status-03.json")"
-    check arrange_input_region_covers_the_surface "$(jqt '.input_region | length == 1 and .[0].width >= .surface.width - 1' "$OUT/status-03.json" 2>/dev/null || jqt '(.input_region|length) >= 1' "$OUT/status-03.json")" "$(jq -c .input_region "$OUT/status-03.json")"
+    check arrange_input_region_covers_the_surface "$(jqt '(.input_region | length) == 1 and .input_region[0].width >= .surface.width - 1 and .input_region[0].height >= .surface.height - 1' "$OUT/status-03.json")" "$(jq -c '{input_region, surface}' "$OUT/status-03.json")"
     check game_still_frontmost_after_grip_click "$(tf [ "$(front)" == "$TPID" ])"
     check game_kept_key_through_grip_click "$(game_lost_focus "$g_mark" && echo false || echo true)"
     "$R" warp $PARK_X $PARK_Y >/dev/null
@@ -281,20 +303,29 @@ if [[ $DRY != 1 ]]; then
     field() { sed -n "s/.* $1=\([0-9.-]*\).*/\1/p" <<<"$SHEET" | cut -d. -f1; }
     SX=$(field x); SY=$(field y); SW=$(field width); SH=$(field height)
     record sheet_rect "[$SX,$SY,$SW,$SH]"
+    click_mark=$(lines "$OUT/game.jsonl")
     "$R" click $((SX + SW / 2)) $((SY + 14)) --expect "$OPID" --skip "$DOCKPID" >>"$OUT/clicks.jsonl"
     sleep 0.6
-    check sheet_took_key_on_click "$(tf grep -q 'appkit key status role=Sheet key=true.*app_active=false' < <(backend_log "$l_mark"))"
-    shot 04-settings "$SX,$SY,$SW,$SH"
+    # The contract: a click makes the sheet key. S6 measured that the click
+    # also activates our app; record who is frontmost now.
+    check sheet_took_key_on_click "$(tf grep -q 'appkit key status role=Sheet key=true' < <(backend_log "$l_mark"))"
+    record frontmost_after_sheet_click "{\"pid\":$(front),\"overlay\":$OPID,\"game\":$TPID}"
+    shot 04-settings "$SX,$SY,$SW,$SH" sheet
     k0=$(lines "$OUT/game.jsonl")
-    "$R" keys "iwr" --expect-front "$TPID" >/dev/null
+    "$R" keys "iwr" --expect-front "$(front)" >/dev/null
     sleep 0.4
     check keys_while_sheet_is_key_do_not_reach_the_game "$(tf [ -z "$(game_keys "$k0")" ])" "\"$(game_keys "$k0")\""
-    "$R" keys $'\e' --expect-front "$TPID" >/dev/null
-    sleep 0.8
+    "$R" keys $'\e' --expect-front "$(front)" >/dev/null
+    sleep 1
+    close_mark=$(lines "$OUT/game.jsonl")
     check escape_closes_the_sheet "$(tf [ "$(S .settings_open)" == false ])"
     HB=$(backend_log "$l_mark" | grep 'key status handed back' | tail -1)
     record hand_back "\"$(sed 's/"/\\"/g' <<<"$HB")\""
-    check hand_back_names_the_game_frontmost "$(tf grep -q "frontmost_pid=$TPID" <<<"$HB")"
+    check after_close_the_game_is_frontmost_again "$(tf [ "$(front)" == "$TPID" ])" "{\"frontmost\":$(front)}"
+    check after_close_our_app_is_not_active "$(tf [ "$(front)" != "$OPID" ])"
+    if grep -q 'was_active=true' <<<"$HB"; then
+        check hand_back_asked_the_game_to_activate "$(tf grep -q "to_pid=$TPID accepted=true" <<<"$HB")"
+    fi
     k0=$(lines "$OUT/game.jsonl")
     "$R" keys "z" --expect-front "$TPID" >/dev/null
     sleep 0.4
@@ -366,11 +397,43 @@ if [[ -f $OUT/08-excluded-capture.png ]]; then
     q=$(px "$OUT/08-excluded-capture.png" $((PX + PW - 12)) $((PY + PH - 12)) "$TX" "$TY")
     check capture_shows_only_the_game_under_the_panel "$(near "$q" "$GAMEC" 3 && echo true || echo false)" "{\"at_panel\":$q}"
 fi
+# ScreenCaptureKit, as another app would capture: a display filter that
+# leaves no window out. Recorded as found: from macOS 15 ScreenCaptureKit is
+# said to ignore sharingType, which is why iwr_surface reports NotExcluded.
+SCK=$OUT/../bin/sck-shot
+if [[ $DRY != 1 && ! -x $SCK ]]; then
+    mkdir -p "$(dirname "$SCK")"
+    swiftc -O -o "$SCK" "$REPO/scripts/mac/sck-shot.swift" || say "sck-shot did not build"
+fi
+if [[ $DRY != 1 && -x $SCK ]]; then
+    "$SCK" "$OUT/09-sck-capture.png" "$TX" "$TY" "$TW" "$TH" 2>>"$OUT/run.log" &
+    sp=$!
+    for _ in $(seq 200); do kill -0 "$sp" 2>/dev/null || break; sleep 0.1; done
+    kill "$sp" 2>/dev/null && say "sck-shot timed out (a consent prompt?)"
+    if [[ -f $OUT/09-sck-capture.png ]]; then
+        printf '09-sck-capture\twindow\t%s\n' "$REGION" >>"$OUT/shots.tsv"
+        q=$(px "$OUT/09-sck-capture.png" $((PX + PW - 12)) $((PY + PH - 12)) "$TX" "$TY")
+        b=$(px "$OUT/09-sck-capture.png" $((PX + PW + 20)) $((PY + PH / 2)) "$TX" "$TY")
+        seen=$(darker "$q" "$GAMEC" && echo true || echo false)
+        record screencapturekit_sees_the_overlay "{\"sees\":$seen,\"at_panel\":$q,\"beside\":$b,\"macos\":\"$(sw_vers -productVersion)\"}"
+        check sck_capture_shows_the_game_beside_the_panel "$(near "$b" "$GAMEC" 3 && echo true || echo false)"
+    else
+        record screencapturekit_sees_the_overlay '"no ScreenCaptureKit capture"'
+    fi
+fi
+check surface_reports_not_excluded_on_appkit "$(tf grep -q '"capture_exclusion": *"not-excluded"' < <("$IWR" probe 2>/dev/null))"
 HIT=$("$R" hit "$GX" "$GY")
 check excluded_overlay_still_on_screen_at_the_grip "$(jqt ".pid == $OPID" <<<"$HIT")" "$HIT"
 "$IWR" ctl quit >/dev/null
 until_true 10 bash -c "! kill -0 $OPID" || true
 OPID=
 check game_frontmost_at_the_end "$(tf [ "$(front)" == "$TPID" ])"
-check game_never_lost_key_or_active_over_the_run "$(jq -s -e 'map(select(.ev=="app_inactive"))|length==0' "$OUT/game.jsonl" >/dev/null && echo true || echo false)"
+# The game may lose the activation only between the click on the sheet and
+# its close (S6: the click activates our app).
+inactive_outside_sheet() {
+    awk -v a="${click_mark:-0}" -v b="${close_mark:-0}" 'NR <= a || NR > b' "$OUT/game.jsonl" |
+        jq -s -e 'map(select(.ev=="app_inactive"))|length==0' >/dev/null
+}
+check game_never_lost_active_outside_the_sheet "$(inactive_outside_sheet && echo true || echo false)"
 jq -s '{checks: map(select(.kind=="check")) | length, failed: map(select(.kind=="check" and .pass != true) | .check)}' "$RES" >"$OUT/summary.json"
+

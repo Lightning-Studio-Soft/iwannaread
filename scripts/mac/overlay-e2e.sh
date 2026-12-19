@@ -11,8 +11,10 @@
 # The scenario (scripts/mac/overlay-e2e-scenario.sh) runs inside the runner
 # app, started through LaunchServices so its grants apply. The run's files
 # come back to .cache/mac/overlay-e2e/<name>/ (results.jsonl, summary.json,
-# run.log, the overlay's logs, the screenshots). Read every PNG before copying
-# any into docs/verification/.
+# run.log, the overlay's logs, the screenshots). The scenario replaces display
+# UUIDs and the home folder in the text before it ends; this script greys out
+# everything in the screenshots that is not a test window. Read every PNG
+# before copying any into docs/verification/.
 set -uo pipefail
 host=${IWR_MAC_HOST:?set IWR_MAC_HOST=user@host (agent-notes/machines.md "Mac test machine")}
 name=${1:?usage: overlay-e2e.sh <name>}
@@ -38,6 +40,33 @@ mkdir -p "$dst"
 # frontmost-initial.json names the person's own app: it stays on the Mac.
 mac "cd $out && COPYFILE_DISABLE=1 tar --no-xattrs --no-mac-metadata -cf - --exclude 'frontmost-*' --exclude ctl-target --exclude '*.sock' ." |
   tar -xf - -C "$dst" || exit 1
+# Grey out what is not the test's own windows (shots.tsv: name, kind, rect
+# in points): the rounded corners of the game's window and of the sheet,
+# where the desktop shows, and the strip above a full-screen game (the menu
+# bar and the notch). Pixel checks ran on the Mac before this.
+magick() { if type -P magick >/dev/null; then command magick "$@"; else nix shell nixpkgs#imagemagick -c magick "$@"; fi; }
+grey='rgb(128,128,128)'
+while IFS=$'\t' read -r shot kind rect; do
+  f=$dst/$shot.png
+  [ -f "$f" ] || continue
+  read -r iw ih < <(magick identify -format '%w %h' "$f")
+  rw=${rect#*,*,}; rw=${rw%,*}
+  case $kind in display) k=$((iw / 1512 > 0 ? iw / 1512 : 1)) ;; *) k=$((iw / rw)) ;; esac
+  [ "$k" -ge 1 ] || k=1
+  case $kind in
+    window) c=$((28 * k)) ;;
+    sheet) c=$((16 * k)) ;;
+    display) c=0 ;;
+  esac
+  if [ "$c" -gt 0 ]; then
+    magick "$f" -fill "$grey" \
+      -draw "rectangle 0,0 $((c - 1)),$((c - 1))" -draw "rectangle $((iw - c)),0 $((iw - 1)),$((c - 1))" \
+      -draw "rectangle 0,$((ih - c)) $((c - 1)),$((ih - 1))" -draw "rectangle $((iw - c)),$((ih - c)) $((iw - 1)),$((ih - 1))" "$f"
+  else
+    magick "$f" -fill "$grey" -draw "rectangle 0,0 $((iw - 1)),$((40 * iw / 1512))" "$f"
+  fi
+  echo "greyed $shot ($kind)"
+done <"$dst/shots.tsv"
 echo "evidence: .cache/mac/overlay-e2e/$name"
 jq -c . "$dst/summary.json" 2>/dev/null || echo "no summary.json: read $dst/run.log"
 jq -e '.failed | length == 0' "$dst/summary.json" >/dev/null 2>&1

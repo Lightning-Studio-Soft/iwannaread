@@ -23,12 +23,12 @@
 //!   the wrong window). The whole surface (no region) is one proxy over all
 //!   of it;
 //! - a surface that takes the keyboard (the settings sheet) is the same
-//!   panel with `canBecomeKey`: a click makes it key while the game stays
-//!   the frontmost app (S6), so keys go to it; nothing makes it key before
-//!   that. When it closes or hides, the key status goes back to the
-//!   frontmost app, which never stopped being active. `Exclusive` asks for
-//!   the keys with no click: the panel is made key when it opens, which a
-//!   non-activating panel allows without activating the app;
+//!   panel with `canBecomeKey`: nothing makes it key until it is clicked;
+//!   the click makes it key and activates our app (S6 measured it). When it
+//!   closes or hides while ours is active, the activation goes back to the
+//!   app that was frontmost before ours (an NSWorkspace observer remembers
+//!   it), the Win32 rule. `Exclusive` (refused by `iwr_surface`) makes the
+//!   panel key when it opens;
 //! - outputs are `NSScreen`s named by display UUID, in global top-left
 //!   points (AppKit's y flipped against `NSScreen.screens[0]`), which are
 //!   already logical pixels; each has an integer backing scale. A surface is
@@ -227,7 +227,8 @@ where
         load_font(font);
     }
     backend.read_outputs();
-    let screens_token = sys::observe_screens();
+    let screens = sys::observe_screens();
+    let activations = sys::observe_activations();
     tracing::info!(
         outputs = backend.outputs.len(),
         frontmost_pid = sys::frontmost_pid(),
@@ -272,7 +273,8 @@ where
         backend.remove_window(id);
     }
     backend.gpu = None;
-    drop(screens_token);
+    drop(screens);
+    drop(activations);
     result
 }
 
@@ -429,16 +431,24 @@ where
         self.outputs.iter().find(|o| o.name == name)
     }
 
-    /// The output a new surface goes on: the named one, else the primary
-    /// (`NSScreen.screens[0]`). There is no "active screen" for an app that
-    /// is never key: `NSScreen.mainScreen` follows our own key window
-    /// (docs/surface-api.md "Outputs"), so the app names the game's output.
+    /// The output a new surface goes on: the named one, else the screen of
+    /// the frontmost other app's frontmost window (the game; "active", as on
+    /// layer-shell and Win32), else the primary (`NSScreen.screens[0]`).
+    /// Not `NSScreen.mainScreen`, which follows our own key window.
     fn output_for(&self, spec: &NewLayerShellSettings) -> Option<&sys::Screen> {
         let named = match &spec.output_option {
             OutputOption::OutputName(n) => self.output_named(n),
             _ => None,
         };
+        let active = || {
+            let (x, y) = sys::active_window_centre()?;
+            self.outputs.iter().find(|o| {
+                let f = o.frame;
+                x >= f.x && x < f.x + f.width && y >= f.y && y < f.y + f.height
+            })
+        };
         named
+            .or_else(active)
             .or_else(|| self.outputs.iter().find(|o| o.primary))
             .or_else(|| self.outputs.first())
     }
@@ -563,7 +573,14 @@ where
         let p = Point::new((raw.at.0 - w.frame.x) as f32, (raw.at.1 - w.frame.y) as f32);
         match raw.kind {
             Kind::Entered | Kind::Moved | Kind::Down(_) | Kind::Up(_) | Kind::Scroll { .. } => {
-                if !w.inside.contains(&raw.panel) {
+                // A drag keeps sending a panel its events after the pointer
+                // left it (moves and the release): only these say it is in.
+                let enters = match raw.kind {
+                    Kind::Up(_) => false,
+                    Kind::Moved => w.buttons == 0,
+                    _ => true,
+                };
+                if enters && !w.inside.contains(&raw.panel) {
                     w.inside.push(raw.panel);
                 }
                 if w.cursor.is_none() {
@@ -595,7 +612,14 @@ where
                 };
                 match raw.kind {
                     Kind::Down(b) => button(b, true),
-                    Kind::Up(b) => button(b, false),
+                    Kind::Up(b) => {
+                        button(b, false);
+                        // A drag that ended outside every panel of ours.
+                        if w.buttons == 0 && w.inside.is_empty() {
+                            w.cursor = None;
+                            self.events.push((id, IcedEvent::Mouse(Mouse::CursorLeft)));
+                        }
+                    }
                     Kind::Scroll { dx, dy, precise } => {
                         let delta = if precise {
                             ScrollDelta::Pixels {
@@ -1014,10 +1038,12 @@ where
             }
             A::HideWindow => {
                 w.hidden = true;
-                let was_key = w.key;
+                // A sheet hands back even when it is no longer key: a click on it
+                // activated our app (S6), which stays active after it resigns.
+                let was_key = w.key || w.role == Role::Sheet;
                 w.panel.orderOut(None);
                 if was_key {
-                    hand_back("hidden");
+                    hand_back(&self.app, "hidden");
                 }
                 self.sync_inputs(id);
             }
@@ -1184,7 +1210,7 @@ where
         };
         self.order.retain(|o| *o != id);
         let _ = self.uis.remove(&id);
-        let was_key = w.key || w.panel.isKeyWindow();
+        let was_key = w.key || w.panel.isKeyWindow() || w.role == Role::Sheet;
         for i in &w.inputs {
             i.orderOut(None);
             i.close();
@@ -1195,7 +1221,7 @@ where
         drop(w);
         panel.close();
         if was_key {
-            hand_back("closed");
+            hand_back(&self.app, "closed");
         }
         tracing::info!("appkit window closed");
         self.runtime
@@ -1292,12 +1318,18 @@ where
     }
 }
 
-/// A key panel of ours went away. The app was never activated, so the
-/// frontmost app (the game) is still active and takes the keys back; log
-/// what the system reports so a test can check it.
-fn hand_back(why: &str) {
+/// A sheet closed or hid. A click on it activated our app (S6), so give
+/// the activation back to the app that was frontmost before ours, the Win32
+/// rule; nothing happens when ours is not active (the person already went
+/// back to the game). The log line is what the e2e checks.
+fn hand_back(app: &NSApplication, why: &str) {
+    let was_active = app.isActive();
+    let asked = sys::return_activation(app);
     tracing::info!(
         why,
+        was_active,
+        to_pid = asked.map(|a| a.0),
+        accepted = asked.map(|a| a.1),
         frontmost_pid = sys::frontmost_pid(),
         "appkit key status handed back"
     );

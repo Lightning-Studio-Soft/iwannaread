@@ -97,9 +97,10 @@ impl Output {
 /// Which output a surface goes on.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub enum OutputSelector {
-    /// Whichever output the backend picks: the compositor's focused output
-    /// on layer-shell. Platforms without an "active screen" for a surface
-    /// that is never key (AppKit) take the first output.
+    /// Whichever output the backend picks: the active app's screen. The
+    /// compositor's focused output on layer-shell, the foreground window's
+    /// monitor on Win32, and on AppKit the screen of the frontmost other
+    /// app's frontmost window (else the first screen).
     #[default]
     Active,
     /// The output whose [`Output::id`] is this.
