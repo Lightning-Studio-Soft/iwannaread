@@ -784,27 +784,31 @@ while ((Get-Date) -lt $end) {
     if ($la.engine_download) {
       $dlLine = $la.engine_download
       if (-not $engineShot -and $prog -and $prog[0] -gt 0) {
-        # Settings' Local AI line in view while the server downloads: only
-        # then the shot, and the check that Settings shows the progress.
+        # Settings' Local AI line in view and saying the download's progress
+        # (`settings_line`, what the sheet draws): only then the shot, and the
+        # check that Settings shows the progress. Asked again after the shot.
         $f = $s.settings_fields.local_line
         if (-not ($f -and $s.settings_rect -and (Inside $f $s.settings_rect 1))) { $null = ScrollSettingsTo 'local_line' 0 6; $s = Status }
         $f = $s.settings_fields.local_line
-        if ($s -and $s.local_ai.engine_download -and $f -and $s.settings_rect -and (Inside $f $s.settings_rect 1)) {
-          $lineShown = "at $(Rj $f) in the sheet $(Rj $s.settings_rect) while status said: $($s.local_ai.engine_download)"
+        if ($s -and $s.local_ai.settings_line -match 'Downloading llama.cpp' -and $f -and $s.settings_rect -and (Inside $f $s.settings_rect 1)) {
+          $before = $s.local_ai.settings_line
           Shot 10-engine-download @($MR[0], $MR[1], $MR[2], $MR[3]); $engineShot = $true
+          $after = (Status).local_ai.settings_line
+          $lineShown = "at $(Rj $f) in the sheet $(Rj $s.settings_rect); Settings' line before the shot: $before; after it: $after"
         }
       }
     }
     if ($la.phase -eq 'ready') { $ready = $true; break }
     if ($la.phase -eq 'failed') { break }
   }
-  Start-Sleep 2
+  # Often while Local AI starts, so the server's download (a few seconds) is seen.
+  if (-not $engineShot -and $la -and $la.phase -eq 'starting') { Start-Sleep -Milliseconds 150 } else { Start-Sleep 2 }
 }
 Info "local ai phases: $($phases -join ' > '); server download $(J $prog) bytes; line: $dlLine; last: $($la | ConvertTo-Json -Compress)"
 Info "load after Local AI: $(Load)"
 Check 'Local AI downloads llama.cpp''s server, with its progress in ctl status' { $prog -and $prog[0] -gt 0 -and $dlLine -match 'Downloading llama.cpp' }
 Info "Settings' Local AI line during the server's download: $(if ($lineShown) { $lineShown } else { 'never in view' })"
-Check 'Settings shows the download''s progress: its Local AI line is in view while the server downloads (shot 10)' { [bool]$lineShown }
+Check 'Settings shows the download''s progress: its Local AI line says it, in view, when shot 10 is taken' { [bool]$lineShown }
 Check 'Local AI reaches Ready with the smallest recommended model' { $ready }
 $srv = @(Get-CimInstance Win32_Process -Filter "Name='llama-server.exe'")
 Info "llama-server: $($srv.Count) process(es), parent $(J ($srv | ForEach-Object { $_.ParentProcessId })), the app $($fp.Id)"

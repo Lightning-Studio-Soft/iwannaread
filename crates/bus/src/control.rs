@@ -464,7 +464,9 @@ pub struct OverlayStatus {
     /// The first-run setup's step while it is shown (`welcome`, `source`, ...).
     #[serde(default)]
     pub setup_step: Option<String>,
-    /// Local AI: phase, way, model, address, the managed server's pid and the speed check.
+    /// Local AI: phase, way, model, address, the managed server's pid and the speed check;
+    /// the server's download (`engine_progress`, `engine_download`) and, while Settings is
+    /// open, the line it shows under Local AI (`settings_line`).
     #[serde(default)]
     pub local_ai: Option<serde_json::Value>,
     /// Hugging Face in Settings: the account, the last search, the open repository, a download. Never a token.

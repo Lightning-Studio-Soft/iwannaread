@@ -1848,7 +1848,16 @@ impl Overlay {
             unplaced: self.unplaced.clone(),
             phone_url: self.phone.as_ref().map(|p| p.link.url.clone()),
             phone_viewers: self.phone.as_ref().map_or(0, |p| p.viewers()),
-            local_ai: crate::local_ai::status_json(),
+            local_ai: crate::local_ai::status_json().map(|mut v| {
+                // The line Settings shows under Local AI right now (it follows
+                // the manager on Ticks), while the sheet is open.
+                if let Some(o) = v.as_object_mut()
+                    && self.settings_sheet.is_some()
+                {
+                    o.insert("settings_line".into(), self.form.local_line.clone().into());
+                }
+                v
+            }),
             hf: self.hf_status(),
             setup_step: self
                 .form
