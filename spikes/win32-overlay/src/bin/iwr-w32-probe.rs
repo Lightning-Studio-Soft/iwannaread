@@ -449,33 +449,6 @@ mod probe {
                         window_json(fg)
                     )
                 }
-                ["key", chord, rest @ ..] => {
-                    // SAFETY: plain query.
-                    let fg = unsafe { GetForegroundWindow() };
-                    if !ours(fg) {
-                        return Err(fail(
-                            &done,
-                            "guard: refused a key chord: the foreground window is not one of the spike's programs"
-                                .into(),
-                        ));
-                    }
-                    let vks = chord_vks(chord).map_err(|e| fail(&done, e))?;
-                    let hold = rest.first().map_or(Ok(40), |ms| n(ms))?.max(0) as u64;
-                    for vk in &vks {
-                        send(&[vk_event(*vk, false)]);
-                        std::thread::sleep(std::time::Duration::from_millis(15));
-                    }
-                    std::thread::sleep(std::time::Duration::from_millis(hold));
-                    for vk in vks.iter().rev() {
-                        send(&[vk_event(*vk, true)]);
-                        std::thread::sleep(std::time::Duration::from_millis(15));
-                    }
-                    format!(
-                        "{{\"step\":\"key\",\"chord\":{},\"hold_ms\":{hold},\"fg\":{}}}",
-                        iwr_w32_overlay::json_str(chord),
-                        window_json(fg)
-                    )
-                }
                 // The Escape key itself (a virtual key, not a character), for
                 // closing a sheet; guarded like `type`.
                 ["escape"] => {
@@ -505,6 +478,33 @@ mod probe {
                     };
                     send(&[esc(false), esc(true)]);
                     format!("{{\"step\":\"escape\",\"fg\":{}}}", window_json(fg))
+                }
+                ["key", chord, rest @ ..] => {
+                    // SAFETY: plain query.
+                    let fg = unsafe { GetForegroundWindow() };
+                    if !ours(fg) {
+                        return Err(fail(
+                            &done,
+                            "guard: refused a key chord: the foreground window is not one of the spike's programs"
+                                .into(),
+                        ));
+                    }
+                    let vks = chord_vks(chord).map_err(|e| fail(&done, e))?;
+                    let hold = rest.first().map_or(Ok(40), |ms| n(ms))?.max(0) as u64;
+                    for vk in &vks {
+                        send(&[vk_event(*vk, false)]);
+                        std::thread::sleep(std::time::Duration::from_millis(15));
+                    }
+                    std::thread::sleep(std::time::Duration::from_millis(hold));
+                    for vk in vks.iter().rev() {
+                        send(&[vk_event(*vk, true)]);
+                        std::thread::sleep(std::time::Duration::from_millis(15));
+                    }
+                    format!(
+                        "{{\"step\":\"key\",\"chord\":{},\"hold_ms\":{hold},\"fg\":{}}}",
+                        iwr_w32_overlay::json_str(chord),
+                        window_json(fg)
+                    )
                 }
                 _ => return Err(fail(&done, format!("unknown input step {step:?}"))),
             };
