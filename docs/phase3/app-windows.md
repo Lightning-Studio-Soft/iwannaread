@@ -65,7 +65,7 @@ An earlier debug-build run, before these, measured a median of 1145 ms; its fail
 
 - These AGENTS.md gates pass on this branch: fmt, workspace clippy with `-D warnings`, workspace tests, `cargo deny`, `scripts/notices.sh --check`, `scripts/packaging/flatpak-sources-check.sh`, and `cargo check --workspace --all-targets --target x86_64-pc-windows-gnu`.
 - On X11, Settings now gives the hotkey provider's sentence for a key another program holds; before-and-after shots from nested X11 sessions: [`linux/`](../verification/phase3/app-windows/linux/README.md). The other sentence this work changed (`NotAWindow`, read on press) is never shown on Linux, so it has no shot.
-- The workspace compiled and passed clippy on the Mac (Apple M5) at 4e317d45; a second check at c8141362 could not run (the Mac stopped answering SSH).
+- On the Mac (Apple M5, compile only), workspace clippy ran at 4e317d45 and exited 0; its warnings are the vendored `iced_winit`'s and `ort-sys`'s build script, none in our crates: [`mac-clippy-4e317d45.log`](../verification/phase3/app-windows/mac-clippy-4e317d45.log). It does not cover the later commits, which change shared code (0118519f, c8141362, and the sentence fix after them); a second check could not run because the Mac stopped answering SSH.
 - Nested sway, on this branch and on `main` (each on its own displays): `scripts/e2e/overlay.sh` passes 56 of 56 on both; `scripts/e2e/shell.sh` gives the same result on both, 25 checks pass and the same five `profile_*` checks fail, which is not caused by this branch. Run before the crash fix, which touches only Windows code.
 
 ## Not checked
