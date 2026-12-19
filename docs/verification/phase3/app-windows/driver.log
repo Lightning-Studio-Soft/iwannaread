@@ -1,178 +1,196 @@
-20:39:24.637 session 1, idle 1344922 ms, foreground before: (a window that is not the test's)
-20:39:26.142 INFO Windows: Microsoft Windows 11 Home 10.0.26300 build 26300; CPU: AMD Ryzen 9 7950X3D 16-Core Processor          ; GPUs: (not recorded)
-20:39:28.608 INFO load at the start: cpu 48%, processor queue 0, free memory 32476 MB
-20:39:28.613 INFO settings folder existed before: False; data folder held: models
-20:39:28.654 INFO monitor: \\.\DISPLAY1 rect [0,0,3840,2160] dpi 168 (the primary; 2 monitors)
-20:39:30.003 ok: the game shows its first line
-20:39:32.233 ok: the game covers the monitor
-20:39:32.314 PASS the game is the foreground window
-20:39:33.128 screen capture 00-game-only [0,0,3840,2160]
-20:39:35.853 ok: the app answers ctl status
-20:39:35.872 INFO app pinned to logical processors 0-3
-20:39:35.877 INFO app pid 70916; ctl answered 2738 ms after the start
-20:39:35.886 ok: capture started
-20:39:35.899 INFO capture_started: {"backend":"wgc","event":"capture_started","excludes_overlays":true,"external":false,"source":"window","t_ns":319712905463000,"window":{"app_id":"iwr-stimulus","handle":"0x2d05ec","title":"GAME-VN"}}
-20:39:35.906 PASS the pipeline captures the game window with Windows.Graphics.Capture (source window)
-20:39:35.912 PASS the capture excludes the overlay (excludes_overlays true: WDA_EXCLUDEFROMCAPTURE)
-20:39:35.918 PASS the picked window is the game (GAME-VN)
-20:39:35.921 ok: the first translation
-20:39:38.055 INFO first line read: ?????????????????????? / translated: It's finally stopped raining. Shall we walk along the river? (by opus-mt)
-20:39:38.069 PASS the first line on screen is read (line_found has text; run-e2e.sh checks that it is Japanese)
-20:39:38.081 PASS and translated offline by OPUS-MT into English
-20:39:38.090 PASS the overlay shows that translation
-20:39:38.104 PASS the overlay runs on the win32 backend, on the game's monitor
-20:39:38.120 INFO status: mode reading, display subtitle, anchor stay, game app:iwr-stimulus, panel [411.12347,585.4572 1371.753x167.79999], output [0.0,0.0 2194.0x1234.0]
-20:39:38.136 PASS the translation panel is over the game (inside its monitor, which the fullscreen game covers)
-20:39:38.145 PASS the profile follows the picked game (status.game is set)
-20:39:38.942 screen capture 01-first-line [0,0,3840,2160]
-20:39:39.493 ok: the game shows its next line
-20:39:40.298 ok: a new translation
-20:39:41.760 screen capture 02-second-line [0,0,3840,2160]
-20:39:42.292 ok: the game shows its next line
-20:39:43.108 ok: a new translation
-20:39:44.364 ok: the game shows its next line
-20:39:44.908 ok: a new translation
-20:39:46.147 ok: the game shows its next line
-20:39:46.688 ok: a new translation
-20:39:47.396 PASS each of 4 clicks on the game showed a new line that was translated (4 of 4)
-20:39:47.499 INFO window under the translation's middle: GAME-VN
-20:39:48.040 ok: the game shows its next line
-20:39:48.846 ok: a new translation
-20:39:49.561 PASS a click on the translation goes through to the game (it advanced)
-20:39:49.665 PASS the overlay received none of these clicks (pointer presses unchanged)
-20:39:49.687 PASS the game stayed the foreground window
-20:39:49.694 PASS the game never lost focus while the app ran and read lines
-20:39:50.534 screen capture 03-after-clicks [0,0,3840,2160]
-20:39:50.539 INFO app log, hotkeys: 2026-12-19T01:39:33.553798Z  INFO iwannaread::shell: hotkeys provider="windows-registerhotkey" reason=RegisterHotKey on a message-loop thread | 2026-12-19T01:39:33.555803Z  INFO iwannaread::shell: hotkey id=hold-peek how=Alt+Shift+P | 2026-12-19T01:39:33.555859Z  INFO iwannaread::shell: hotkey id=retranslate how=Alt+Shift+R | 2026-12-19T01:39:33.555872Z  INFO iwannaread::shell: hotkey id=snapshot how=Alt+Shift+S | 2026-12-19T01:39:33.555881Z  INFO iwannaread::shell: hotkey id=toggle-arrange how=Alt+Shift+A
-20:39:50.874 ok: Arrange after the hotkey
-20:39:50.877 PASS the hotkey Alt+Shift+A switches the overlay to Arrange
-20:39:51.599 screen capture 04-arrange-by-hotkey [0,0,3840,2160]
-20:39:51.936 ok: Reading after the hotkey
-20:39:51.938 PASS and again back to Reading
-20:39:51.946 INFO tray window: found True, its process 70916, the app 70916
-20:39:51.952 PASS the tray icon's window exists and belongs to the app
-20:39:51.961 INFO WM_COMMAND 2 posted to the tray window: True (last error 183)
-20:39:52.076 ok: Settings open
-20:39:52.078 PASS the tray menu's Settings opens the Settings sheet
-20:39:52.085 INFO app log, tray: 2026-12-19T01:39:33.553161Z  INFO iwannaread::shell: tray item registered | 2026-12-19T01:39:51.959289Z  INFO iwr_bus::tray::windows: tray action action=Settings
-20:39:54.935 screen capture 05-settings-from-tray [0,0,3840,2160]
-20:39:55.293 ok: the file chooser
-20:39:55.301 PASS Choose a model file opens the system's Open dialog, a window of the app
-20:39:57.576 ok: the chooser closed
-20:39:57.579 PASS Cancel closes the dialog
-20:39:57.676 PASS after Cancel the app answers and no model was chosen
-20:39:57.792 INFO the Settings sheet [1674,48 520x1186]; foreground before a click on it: iwannaread-settings
-20:39:58.428 PASS a click on the Settings sheet gives it the keyboard (it is the foreground window)
-20:39:58.637 ok: the Settings sheet closed
-20:39:58.638 PASS Escape closes the Settings sheet
-20:39:59.666 INFO foreground after the Settings sheet closed: GAME-VN
-20:39:59.853 ok: setup open
-20:39:59.855 PASS ctl setup opens the setup sheet (setup_step set)
-20:40:01.951 INFO setup step: welcome
-20:40:02.709 screen capture 06-setup [0,0,3840,2160]
-20:40:02.822 INFO the setup sheet [1674,48 520x1186]; foreground before a click on it: GAME-VN
-20:40:03.456 PASS a click on the setup sheet gives it the keyboard (it is the foreground window)
-20:40:03.667 ok: the setup sheet closed
-20:40:03.669 PASS Escape closes the setup sheet
-20:40:04.694 INFO foreground after the setup sheet closed: GAME-VN
-20:40:04.722 PASS the game is the foreground window again
-20:40:04.897 ok: the picker is open
-20:40:04.899 PASS ctl select opens the area picker
-20:40:06.221 screen capture 07-picker [0,0,3840,2160]
-20:40:06.836 INFO picker selection after a click on the dialogue box: {"x":124.57143,"y":883.42865,"width":658.2857,"height":72.571434}; bar {"x":124.57143,"y":964.00006,"width":520.0,"height":46.0}
-20:40:06.845 PASS a click on the dialogue box selects the box the picker found there
-20:40:09.340 screen capture 07b-picker-selected [0,0,3840,2160]
-20:40:10.447 ok: the picker closed with an area
-20:40:10.542 INFO after Translate here: picking False, area {"x":124.57143,"y":883.42865,"width":658.2857,"height":72.571434}, display in_place
-20:40:10.547 PASS "Translate here" sets the area and shows it in place
-20:40:10.637 ok: blocks in place
-20:40:11.750 INFO in place: blocks [125,883 570x73] I'm gonna go to school tomorrow morning.
-20:40:11.756 PASS in place: the translated blocks lie over the game's text (inside the picked area)
-20:40:12.551 screen capture 08-in-place [0,0,3840,2160]
-20:40:13.763 PASS the picker and the in-place step left the game the foreground window
-20:40:13.953 ok: the phone view
-20:40:14.048 INFO phone view url (host part not recorded): http://HOST/?t=TOKEN
-20:40:14.087 PASS the phone view serves its page on loopback (HTTP 200, HTML)
-20:40:14.284 ok: phone off
-20:40:14.285 PASS and stops when turned off
-20:40:14.467 PASS ctl pause: status says paused
-20:40:15.006 ok: the game shows its next line
-20:40:18.013 PASS while paused a new line is not translated
-20:40:19.173 ok: translation after resume
-20:40:19.175 PASS ctl resume: the waiting line is translated
-20:40:19.366 ok: arrange
-20:40:19.368 PASS ctl toggle: Arrange
-20:40:19.552 ok: reading
-20:40:19.554 PASS ctl toggle: Reading again
-20:40:19.755 ok: peeking
-20:40:19.757 PASS ctl peek on hides the translation
-20:40:19.944 ok: not peeking
-20:40:19.946 PASS ctl peek off shows it again
-20:40:22.140 INFO load at the end: cpu 45%, processor queue 0, free memory 29006 MB
-20:40:22.237 PASS over the run the overlay never got a key or a click
-20:40:22.867 ok: the press watcher
-20:40:22.875 INFO press watch: {"backend":"windows-rawinput","event":"press_watch","t_ns":319761686445800,"watching":true}
-20:40:22.884 PASS read on press: the pipeline watches presses with Raw Input
-20:40:26.077 ok: the next line
-20:40:26.079 PASS Enter in the game: the game shows its next line (the key still reached it)
-20:40:26.107 ok: a key trigger
-20:40:27.708 ok: its translation
-20:40:27.710 PASS and the app reads that line on the press (a trigger from a key, then its translation)
-20:40:30.268 ok: the game shows its next line
-20:40:30.801 ok: a new translation
-20:40:31.528 PASS a click in the game reads the next line too (a trigger from a click)
-20:40:31.591 INFO triggers: key 1, click 1
-20:40:33.060 ok: the app exited
-20:40:33.063 PASS ctl quit ends the app within 15 s
-20:40:33.077 PASS no llama-server and no iwannaread process is left
-20:40:33.084 PASS the tray icon's window is gone
-20:40:33.099 PASS after the app quit the game is the foreground window
-20:40:33.107 INFO app log: 45 lines, 0 ERROR or panic lines
-20:40:33.113 PASS the app logged no panic
-20:40:33.132 INFO PE subsystem of iwannaread.exe: 2 (2 = Windows GUI, 3 = console)
-20:40:33.139 PASS iwannaread.exe is a Windows GUI program (PE subsystem 2)
-20:40:35.331 INFO control: cmd.exe started with ShellExecute has 1 console host(s)
-20:40:35.338 PASS control: the console check sees the console a console program gets
-20:40:36.336 ok: the terminal check wrote its screen
-20:40:40.841 PASS started from a terminal (PowerShell in a console), --version prints there
-20:40:40.848 PASS and probe, through cmd /c, prints its JSON there
-20:40:43.838 INFO the notice overlay's text: Downloading the text-recognition and translation models: 23.1 MB of 134.2 MB (17%); on \\.\DISPLAY2 (the test's monitor: \\.\DISPLAY1), panel @{x=4430.557; y=1052.9; width=1378.8859; height=271.9}
-20:40:48.966 INFO fresh start: answered True after 8 s; processes seen: run, ctl, notice overlay, download-models; at most 3 iwannaread processes; console hosts seen 0; console windows 1 before, 1 after
-20:40:48.974 INFO models downloaded: opus-mt-ja-en, ppocrv6-small-rec, ppocrv6-tiny-det
-20:40:48.981 PASS from an empty models folder the first start downloaded the OCR and OPUS-MT models
-20:40:48.987 PASS the download ran as a download-models child beside the notice overlay
-20:40:48.992 PASS started as Explorer starts it, neither the app nor its children opened a console
-20:40:49.000 ok: a translation
-20:40:49.001 PASS the freshly started app translates the game's line
-20:40:49.293 INFO Local AI model: kept from an earlier run (the download verifies its SHA-256 and does not fetch it again)
-20:40:51.810 local ai: {"engine_download":"Downloading llama.cpp\u0027s server: 39 of 39 MB…","engine_progress":[38612993,38612993],"model":"Hy-MT3-1.8B-Q4_K_M","on_processor":false,"phase":"starting","pid":null,"reason":null,"retry_helps":null,"speed":null,"url":null,"way":"managed"}
-20:40:52.821 screen capture 10-engine-download [0,0,3840,2160]
-20:40:57.018 local ai: {"engine_download":null,"engine_progress":null,"model":"Hy-MT3-1.8B-Q4_K_M","on_processor":false,"phase":"checking","pid":69052,"reason":null,"retry_helps":null,"speed":null,"url":"http://HOST:60584/v1","way":"managed"}
-20:40:59.136 local ai: {"engine_download":null,"engine_progress":null,"model":"Hy-MT3-1.8B-Q4_K_M","on_processor":false,"phase":"ready","pid":69052,"reason":null,"retry_helps":null,"speed":{"cold_ms":574,"first_text_p50_ms":37,"line_p50_ms":218,"line_p95_ms":371,"loadavg":"","slow":false,"summary":"A line takes 0.2 s on this PC (the first text in under 0.1 s)."},"url":"http://HOST:60584/v1","way":"managed"}
-20:40:59.138 INFO local ai phases: starting > checking > ready; server download 38612993,38612993 bytes; line: Downloading llama.cpp's server: 39 of 39 MB…; last: {"engine_download":null,"engine_progress":null,"model":"Hy-MT3-1.8B-Q4_K_M","on_processor":false,"phase":"ready","pid":69052,"reason":null,"retry_helps":null,"speed":{"cold_ms":574,"first_text_p50_ms":37,"line_p50_ms":218,"line_p95_ms":371,"loadavg":"","slow":false,"summary":"A line takes 0.2 s on this PC (the first text in under 0.1 s)."},"url":"http://HOST:60584/v1","way":"managed"}
-20:41:01.318 INFO load after Local AI: cpu 38%, processor queue 0, free memory 28803 MB
-20:41:01.329 PASS Local AI downloads llama.cpp's server, with its progress in status and Settings
-20:41:01.339 PASS Local AI reaches Ready with the smallest recommended model
-20:41:01.423 INFO llama-server: 1 process(es), parent 39720, the app 39720
-20:41:01.586 INFO llama-server's console hosts: 1, their visible windows: 0; console windows on the desktop: 1 before the fresh start, 1 now
-20:41:01.595 PASS llama-server runs as a child of the app with no console window
-20:41:02.707 ok: a Local AI translation
-20:41:02.724 INFO Local AI translation: translator Hy-MT3-1.8B-Q4_K_M, 161 ms: I was just about to get home.
-20:41:02.732 PASS Local AI translates the game's next line (not OPUS-MT, no fallback)
-20:41:05.555 screen capture 11-local-ai-ready [0,0,3840,2160]
-20:41:05.562 INFO downloaded model file: \models\hf\tencent--Hy-MT3-1.8B-GGUF\02969629feae5b30a9c084179517a5de188f8862\Hy-MT3-1.8B-Q4_K_M.gguf
-20:41:06.007 ok: the file chooser
-20:41:07.027 dialog rects 12-file-chooser-local-ai: 10 0 1899 1070 52 292 194 1907 907
-20:41:07.267 screen capture 12-file-chooser-local-ai [10,0,1899,1070]
-20:41:07.552 ok: the chooser closed
-20:41:07.579 ok: a local_ai_choice
-20:41:07.588 PASS the Open dialog takes a typed path: the downloaded model becomes the Local AI model
-20:41:07.695 ok: ready again
-20:41:07.697 PASS and Local AI is Ready on it
-20:41:08.876 ok: the fresh app exited
-20:41:08.909 ok: no llama-server
-20:41:08.911 PASS ctl quit ends the fresh app, and no llama-server is left
-20:41:08.913 finish: done
-20:41:09.748 kept the Local AI model for the next run
-20:41:09.797 removed the settings this run made
-20:41:09.811 removed logs from the data folder (made by this run)
+21:19:12.492 session 1, idle 331250 ms, foreground before: (a window that is not the test's)
+21:19:13.747 INFO Windows: Microsoft Windows 11 Home 10.0.26300 build 26300; CPU: AMD Ryzen 9 7950X3D 16-Core Processor          ; GPUs: (not recorded)
+21:19:16.286 INFO load at the start: cpu 25%, processor queue 0, free memory 13888 MB
+21:19:16.294 INFO settings folder existed before: False; data folder held: models
+21:19:16.347 INFO monitor: \\.\DISPLAY1 rect [0,0,3840,2160] dpi 168 (the primary; 2 monitors)
+21:19:18.894 ok: the game shows its first line
+21:19:21.129 ok: the game covers the monitor
+21:19:21.166 PASS the game is the foreground window
+21:19:21.975 screen capture 00-game-only [0,0,3840,2160]
+21:19:25.191 ok: the app answers ctl status
+21:19:25.206 INFO app pinned to logical processors 0-3
+21:19:25.214 INFO app pid 71620; ctl answered 3226 ms after the start
+21:19:25.224 ok: capture started
+21:19:25.254 INFO capture_started: {"backend":"wgc","event":"capture_started","excludes_overlays":true,"external":false,"source":"window","t_ns":322101890180900,"window":{"app_id":"iwr-stimulus","handle":"0x400926","title":"GAME-VN"}}
+21:19:25.260 PASS the pipeline captures the game window with Windows.Graphics.Capture (source window)
+21:19:25.267 PASS the capture excludes the overlay (excludes_overlays true: WDA_EXCLUDEFROMCAPTURE)
+21:19:25.272 PASS the picked window is the game (GAME-VN)
+21:19:25.275 ok: the first translation
+21:19:27.383 INFO first line read: ?????????????????????? / translated: It's finally stopped raining. Shall we walk along the river? (by opus-mt)
+21:19:27.389 PASS the first line on screen is read (line_found has text; run-e2e.sh checks that it is Japanese)
+21:19:27.395 PASS and translated offline by OPUS-MT into English
+21:19:27.402 PASS the overlay shows that translation
+21:19:27.408 PASS the overlay runs on the win32 backend, on the game's monitor
+21:19:27.417 INFO status: mode reading, display subtitle, anchor stay, game app:iwr-stimulus, panel [411.12347,585.4572 1371.753x167.79999], output [0.0,0.0 2194.0x1234.0]
+21:19:27.425 PASS the translation panel is over the game (inside its monitor, which the fullscreen game covers)
+21:19:27.430 PASS the profile follows the picked game (status.game is set)
+21:19:28.072 screen capture 01-first-line [0,0,3840,2160]
+21:19:28.612 ok: the game shows its next line
+21:19:29.423 ok: a new translation
+21:19:30.766 screen capture 02-second-line [0,0,3840,2160]
+21:19:31.298 ok: the game shows its next line
+21:19:32.097 ok: a new translation
+21:19:33.337 ok: the game shows its next line
+21:19:34.142 ok: a new translation
+21:19:35.387 ok: the game shows its next line
+21:19:36.184 ok: a new translation
+21:19:36.902 PASS each of 4 clicks on the game showed a new line that was translated (4 of 4)
+21:19:37.024 INFO window under the translation's middle: GAME-VN
+21:19:37.605 ok: the game shows its next line
+21:19:38.418 ok: a new translation
+21:19:39.127 PASS a click on the translation goes through to the game (it advanced)
+21:19:39.220 PASS the overlay received none of these clicks (pointer presses unchanged)
+21:19:39.235 PASS the game stayed the foreground window
+21:19:39.241 PASS the game never lost focus while the app ran and read lines
+21:19:40.039 screen capture 03-after-clicks [0,0,3840,2160]
+21:19:40.044 INFO app log, hotkeys: 2026-12-19T02:19:22.455026Z  INFO iwannaread::shell: hotkeys provider="windows-registerhotkey" reason=RegisterHotKey on a message-loop thread | 2026-12-19T02:19:22.456539Z  INFO iwannaread::shell: hotkey id=hold-peek how=Alt+Shift+P | 2026-12-19T02:19:22.456599Z  INFO iwannaread::shell: hotkey id=retranslate how=Alt+Shift+R | 2026-12-19T02:19:22.456611Z  INFO iwannaread::shell: hotkey id=snapshot how=Alt+Shift+S | 2026-12-19T02:19:22.456621Z  INFO iwannaread::shell: hotkey id=toggle-arrange how=Alt+Shift+A
+21:19:40.367 ok: Arrange after the hotkey
+21:19:40.369 PASS the hotkey Alt+Shift+A switches the overlay to Arrange
+21:19:41.142 screen capture 04-arrange-by-hotkey [0,0,3840,2160]
+21:19:41.478 ok: Reading after the hotkey
+21:19:41.480 PASS and again back to Reading
+21:19:41.490 INFO tray window: found True, its process 71620, the app 71620
+21:19:41.496 PASS the tray icon's window exists and belongs to the app
+21:19:41.506 INFO WM_COMMAND 2 posted to the tray window: True (last error 183)
+21:19:41.649 ok: Settings open
+21:19:41.650 PASS the tray menu's Settings opens the Settings sheet
+21:19:41.657 INFO app log, tray: 2026-12-19T02:19:22.454481Z  INFO iwannaread::shell: tray item registered | 2026-12-19T02:19:41.502896Z  INFO iwr_bus::tray::windows: tray action action=Settings
+21:19:44.502 screen capture 05-settings-from-tray [0,0,3840,2160]
+21:19:44.871 ok: the file chooser
+21:19:44.893 PASS Choose a model file opens the system's Open dialog, a window of the app
+21:19:47.178 ok: the chooser closed
+21:19:47.181 PASS Cancel closes the dialog
+21:19:47.297 PASS after Cancel the app answers and no model was chosen
+21:19:47.411 INFO the Settings sheet [1674,48 520x1186]; foreground before a click on it: iwannaread-settings
+21:19:48.055 PASS a click on the Settings sheet gives it the keyboard (it is the foreground window)
+21:19:48.269 ok: the Settings sheet closed
+21:19:48.272 PASS Escape closes the Settings sheet
+21:19:49.289 INFO foreground after the Settings sheet closed: GAME-VN
+21:19:49.490 ok: setup open
+21:19:49.492 PASS ctl setup opens the setup sheet (setup_step set)
+21:19:51.622 INFO setup step: welcome
+21:19:52.471 screen capture 06-setup [0,0,3840,2160]
+21:19:52.586 INFO the setup sheet [1674,48 520x1186]; foreground before a click on it: GAME-VN
+21:19:53.229 PASS a click on the setup sheet gives it the keyboard (it is the foreground window)
+21:19:53.448 ok: the setup sheet closed
+21:19:53.450 PASS Escape closes the setup sheet
+21:19:54.475 INFO foreground after the setup sheet closed: GAME-VN
+21:19:54.506 PASS the game is the foreground window again
+21:19:54.695 ok: the picker is open
+21:19:54.699 PASS ctl select opens the area picker
+21:19:56.405 screen capture 07-picker [0,0,3840,2160]
+21:19:57.048 INFO picker selection after a click on the dialogue box: {"x":124.57143,"y":883.42865,"width":658.2857,"height":72.571434}; bar {"x":124.57143,"y":964.00006,"width":520.0,"height":46.0}
+21:19:57.061 PASS a click on the dialogue box selects the box the picker found there
+21:19:58.074 screen capture 07b-picker-selected [0,0,3840,2160]
+21:19:59.208 ok: the picker closed with an area
+21:19:59.305 INFO after Translate here: picking False, area {"x":124.57143,"y":883.42865,"width":658.2857,"height":72.571434}, display in_place
+21:19:59.312 PASS "Translate here" sets the area and shows it in place
+21:19:59.403 ok: blocks in place
+21:20:00.501 INFO in place: blocks [125,883 570x73] I'm gonna go to school tomorrow morning.
+21:20:00.509 PASS in place: the translated blocks lie over the game's text (inside the picked area)
+21:20:01.284 screen capture 08-in-place [0,0,3840,2160]
+21:20:02.509 PASS the picker and the in-place step left the game the foreground window
+21:20:02.725 ok: the phone view
+21:20:02.857 INFO phone view url (host part not recorded): http://HOST/?t=TOKEN
+21:20:02.936 PASS the phone view serves its page on loopback (HTTP 200, HTML)
+21:20:03.160 ok: phone off
+21:20:03.161 PASS and stops when turned off
+21:20:03.364 PASS ctl pause: status says paused
+21:20:03.904 ok: the game shows its next line
+21:20:06.916 PASS while paused a new line is not translated
+21:20:08.077 ok: translation after resume
+21:20:08.080 PASS ctl resume: the waiting line is translated
+21:20:08.273 ok: arrange
+21:20:08.275 PASS ctl toggle: Arrange
+21:20:08.458 ok: reading
+21:20:08.460 PASS ctl toggle: Reading again
+21:20:08.645 ok: peeking
+21:20:08.647 PASS ctl peek on hides the translation
+21:20:08.851 ok: not peeking
+21:20:08.853 PASS ctl peek off shows it again
+21:20:11.088 INFO load at the end: cpu 84%, processor queue 0, free memory 11634 MB
+21:20:11.188 PASS over the run the overlay never got a key or a click
+21:20:11.588 ok: the press watcher
+21:20:11.597 INFO press watch: {"backend":"windows-rawinput","event":"press_watch","t_ns":322150647668500,"watching":true}
+21:20:11.605 PASS read on press: the pipeline watches presses with Raw Input
+21:20:14.786 ok: the next line
+21:20:14.788 PASS Enter in the game: the game shows its next line (the key still reached it)
+21:20:14.819 ok: a key trigger
+21:20:17.466 ok: its translation
+21:20:17.469 PASS and the app reads that line on the press (a trigger from a key, then its translation)
+21:20:20.039 ok: the game shows its next line
+21:20:20.583 ok: a new translation
+21:20:21.310 PASS a click in the game reads the next line too (a trigger from a click)
+21:20:21.383 INFO triggers: key 1, click 1
+21:20:21.512 INFO PE subsystem of iwannaread.com: 3 (2 = Windows GUI, 3 = console)
+21:20:21.522 PASS iwannaread.com is a console program (PE subsystem 3)
+21:20:25.250 ok: the launcher check wrote its screen
+21:20:25.257 INFO launcher console: 93 lines; resolved: iwannaread.com | ps version exit 0 | ps probe exit 0 | ps status exit 0 | ps bad verb exit 2 | cmd version errorlevel 0 | cmd status errorlevel 0 | cmd bad verb errorlevel 2 | ps gui exe exit 77
+21:20:25.265 PASS typed as iwannaread, PowerShell runs iwannaread.com (PATHEXT picks .com)
+21:20:25.275 PASS iwannaread.com --version prints, is waited for, and sets $LASTEXITCODE 0
+21:20:25.282 PASS iwannaread.com probe prints its JSON, is waited for, and sets $LASTEXITCODE 0
+21:20:25.288 PASS iwannaread.com ctl status prints the reply, is waited for, and sets $LASTEXITCODE 0
+21:20:25.297 PASS iwannaread.com ctl with a bad verb prints the usage and sets $LASTEXITCODE 2
+21:20:25.303 PASS in cmd, iwannaread --version and ctl status give %ERRORLEVEL% 0
+21:20:25.309 PASS in cmd, iwannaread ctl with a bad verb gives %ERRORLEVEL% 2
+21:20:25.318 INFO control, the GUI exe typed with its path: ps gui exe exit 77 (77 = PowerShell did not wait and set no exit code)
+21:20:25.342 PASS the launcher left no iwannaread process but the running app
+21:20:26.844 ok: the app exited
+21:20:26.848 PASS ctl quit ends the app within 15 s
+21:20:26.862 PASS no llama-server and no iwannaread process is left
+21:20:26.871 PASS the tray icon's window is gone
+21:20:26.888 PASS after the app quit the game is the foreground window
+21:20:26.897 INFO app log: 45 lines, 0 ERROR or panic lines
+21:20:26.906 PASS the app logged no panic
+21:20:26.922 INFO PE subsystem of iwannaread.exe: 2 (2 = Windows GUI, 3 = console)
+21:20:26.930 PASS iwannaread.exe is a Windows GUI program (PE subsystem 2)
+21:20:29.143 INFO control: cmd.exe started with ShellExecute has 1 console host(s)
+21:20:29.152 PASS control: the console check sees the console a console program gets
+21:20:30.082 ok: the terminal check wrote its screen
+21:20:34.651 PASS started from a terminal (PowerShell in a console), --version prints there
+21:20:34.662 PASS and probe, through cmd /c, prints its JSON there
+21:20:39.054 INFO the notice overlay's text: Downloading the text-recognition and translation models: 22.9 MB of 134.2 MB (17%); on \\.\DISPLAY2 (the test's monitor: \\.\DISPLAY1), panel @{x=4430.557; y=1052.9; width=1378.8859; height=271.9}
+21:20:44.296 INFO fresh start: answered True after 10 s; processes seen: run, notice overlay, download-models; at most 3 iwannaread processes; console hosts seen 0; console windows 1 before, 1 after
+21:20:44.306 INFO models downloaded: opus-mt-ja-en, ppocrv6-small-rec, ppocrv6-tiny-det
+21:20:44.313 PASS from an empty models folder the first start downloaded the OCR and OPUS-MT models
+21:20:44.320 PASS the download ran as a download-models child beside the notice overlay
+21:20:44.326 PASS started as Explorer starts it, neither the app nor its children opened a console
+21:20:44.334 ok: a translation
+21:20:44.336 PASS the freshly started app translates the game's line
+21:20:52.053 settings: local_buttons shows at [32,1033 222x31] in the sheet [0,48 520x1186] after 8 wheel steps
+21:20:52.054 INFO Settings scrolled to Local AI's buttons before the download: True
+21:20:52.065 INFO Local AI model: kept from an earlier run (the download verifies its SHA-256 and does not fetch it again)
+21:20:58.541 local ai: {"engine_download":"Downloading llama.cpp\u0027s server: 7 of 39 MB…","engine_progress":[6307625,38612993],"model":"Hy-MT3-1.8B-Q4_K_M","on_processor":false,"phase":"starting","pid":null,"reason":null,"retry_helps":null,"settings_line":"Downloading llama.cpp\u0027s server: 7 of 39 MB…","speed":null,"url":null,"way":"managed"}
+21:20:59.028 settings: local_line shows at [32,1033 276x17] in the sheet [0,48 520x1186] after 0 wheel steps
+21:20:59.918 screen capture 10-engine-download [0,0,3840,2160]
+21:21:16.879 local ai: {"engine_download":null,"engine_progress":null,"model":"Hy-MT3-1.8B-Q4_K_M","on_processor":false,"phase":"checking","pid":66348,"reason":null,"retry_helps":null,"settings_line":"Local AI is starting: a short speed check… Translating with the built-in engine until then.","speed":null,"url":"http://HOST:55880/v1","way":"managed"}
+21:21:18.985 local ai: {"engine_download":null,"engine_progress":null,"model":"Hy-MT3-1.8B-Q4_K_M","on_processor":false,"phase":"ready","pid":66348,"reason":null,"retry_helps":null,"settings_line":"Ready. A line takes 0.2 s on this PC (the first text in under 0.1 s).","speed":{"cold_ms":668,"first_text_p50_ms":36,"line_p50_ms":219,"line_p95_ms":378,"loadavg":"","slow":false,"summary":"A line takes 0.2 s on this PC (the first text in under 0.1 s)."},"url":"http://HOST:55880/v1","way":"managed"}
+21:21:18.988 INFO local ai phases: starting > checking > ready; server download 37763337,38612993 bytes; line: Downloading llama.cpp's server: 38 of 39 MB…; last: {"engine_download":null,"engine_progress":null,"model":"Hy-MT3-1.8B-Q4_K_M","on_processor":false,"phase":"ready","pid":66348,"reason":null,"retry_helps":null,"settings_line":"Ready. A line takes 0.2 s on this PC (the first text in under 0.1 s).","speed":{"cold_ms":668,"first_text_p50_ms":36,"line_p50_ms":219,"line_p95_ms":378,"loadavg":"","slow":false,"summary":"A line takes 0.2 s on this PC (the first text in under 0.1 s)."},"url":"http://HOST:55880/v1","way":"managed"}
+21:21:21.202 INFO load after Local AI: cpu 31%, processor queue 0, free memory 11842 MB
+21:21:21.211 PASS Local AI downloads llama.cpp's server, with its progress in ctl status
+21:21:21.220 INFO Settings' Local AI line during the server's download: at [32,1033 276x17] in the sheet [0,48 520x1186]; Settings' line before the shot: Downloading llama.cpp's server: 9 of 39 MB…; after it: Downloading llama.cpp's server: 13 of 39 MB…
+21:21:21.230 PASS Settings shows the download's progress: its Local AI line says it, in view, when shot 10 is taken
+21:21:21.237 PASS Local AI reaches Ready with the smallest recommended model
+21:21:21.345 INFO llama-server: 1 process(es), parent 134868, the app 134868
+21:21:21.489 INFO llama-server's console hosts: 1, their visible windows: 0; console windows on the desktop: 1 before the fresh start, 1 now
+21:21:21.498 PASS llama-server runs as a child of the app with no console window
+21:21:22.589 ok: a Local AI translation
+21:21:22.615 INFO Local AI translation: translator Hy-MT3-1.8B-Q4_K_M, 200 ms: I was just about to get home.
+21:21:22.626 PASS Local AI translates the game's next line (not OPUS-MT, no fallback)
+21:21:25.419 screen capture 11-local-ai-ready [0,0,3840,2160]
+21:21:25.425 INFO downloaded model file: \models\hf\tencent--Hy-MT3-1.8B-GGUF\02969629feae5b30a9c084179517a5de188f8862\Hy-MT3-1.8B-Q4_K_M.gguf
+21:21:25.882 ok: the file chooser
+21:21:26.909 dialog rects 12-file-chooser-local-ai: 10 0 1899 1070 52 292 194 1907 907
+21:21:27.148 screen capture 12-file-chooser-local-ai [10,0,1899,1070]
+21:21:27.426 ok: the chooser closed
+21:21:27.436 ok: a local_ai_choice
+21:21:27.446 PASS the Open dialog takes a typed path: the downloaded model becomes the Local AI model
+21:21:27.554 ok: ready again
+21:21:27.556 PASS and Local AI is Ready on it
+21:21:29.034 ok: the fresh app exited
+21:21:29.053 ok: no llama-server
+21:21:29.056 PASS ctl quit ends the fresh app, and no llama-server is left
+21:21:29.058 finish: done
+21:21:29.905 kept the Local AI model for the next run
+21:21:29.957 removed the settings this run made
+21:21:29.975 removed logs from the data folder (made by this run)
