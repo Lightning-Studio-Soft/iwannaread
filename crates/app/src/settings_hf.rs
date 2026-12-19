@@ -515,6 +515,7 @@ mod tests {
         use crate::settings::SettingsForm;
         let p = |k: &str, v: &str| SettingsForm::parse_setting(k, v).unwrap();
         assert!(matches!(p("hf-open", "x"), SettingsMsg::HfToggle));
+        assert!(matches!(p("local-choose", "x"), SettingsMsg::LocalChoose));
         assert!(
             matches!(p("local-get", "hy-mt3-1.8b"), SettingsMsg::LocalGet(i) if i == "hy-mt3-1.8b")
         );

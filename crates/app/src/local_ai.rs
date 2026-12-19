@@ -94,9 +94,36 @@ pub fn translator(engine: &Engine, legacy_url: &str) -> Result<TranslatorChoice,
             Flavour::Ollama => TranslatorChoice::Ollama { url, model },
         });
     }
+    if let Some(text) = engine_download_text(m) {
+        return Err(downloading_notice(&text));
+    }
     Err(m.status().waiting_text().unwrap_or_else(|| {
         "Local AI is starting… Translating with the built-in engine until then.".into()
     }))
+}
+
+/// The overlay's notice while llama.cpp's server downloads. It starts with
+/// "Local AI" and says what translates meanwhile, so `run` shows it as it is
+/// (before, it read "Local AI is not available: Downloading llama.cpp's
+/// server: 8 of 39 MB… Translating with the built-in engine until then.
+/// Translating with the built-in engine until then.").
+pub(crate) fn downloading_notice(progress: &str) -> String {
+    format!("Local AI is starting: {progress} Translating with the built-in engine until then.")
+}
+
+/// While `Manager` downloads llama.cpp's server (Windows and macOS, first
+/// start): how far it got, in plain words.
+fn engine_download_text(m: &Manager) -> Option<String> {
+    if !matches!(m.status().phase, Phase::Starting) {
+        return None;
+    }
+    let (done, total) = m.engine_progress()?;
+    let mb = |b: u64| b.div_ceil(1_000_000);
+    Some(format!(
+        "Downloading llama.cpp's server: {} of {} MB…",
+        mb(done),
+        mb(total)
+    ))
 }
 
 /// Another engine is chosen: stop what ran.
@@ -124,7 +151,18 @@ fn phase_id(p: &Phase) -> &'static str {
 
 /// For `ctl status`.
 pub fn status_json() -> Option<serde_json::Value> {
-    Some(status_to_json(&MANAGER.get()?.status()))
+    let m = MANAGER.get()?;
+    let mut v = status_to_json(&m.status());
+    // The server's first-start download (Windows, macOS): bytes so far and
+    // in all, and the line Settings shows for it.
+    if let Some(o) = v.as_object_mut() {
+        o.insert(
+            "engine_progress".into(),
+            m.engine_progress().map(|(d, t)| [d, t]).into(),
+        );
+        o.insert("engine_download".into(), engine_download_text(m).into());
+    }
+    Some(v)
 }
 
 fn status_to_json(st: &iwr_local_ai::Status) -> serde_json::Value {
@@ -161,6 +199,9 @@ pub fn status_line() -> String {
     let st = m.status();
     match &st.phase {
         Phase::Off => String::new(),
+        Phase::Starting if m.engine_progress().is_some() => {
+            engine_download_text(m).unwrap_or_default()
+        }
         Phase::Ready => {
             let speed = st
                 .speed
@@ -196,6 +237,9 @@ pub fn recheck_speed() {
 pub struct Found {
     /// Model files on disk: path, label, bytes.
     pub files: Vec<(String, String, u64)>,
+    /// No llama-server here yet, but this OS has a pinned build that the
+    /// first start downloads (`iwr_local_ai::runtime`): its size in bytes.
+    pub engine_download: Option<u64>,
     /// Why "iwannaread runs it" is unavailable, if it is.
     pub managed_reason: Option<String>,
     /// This PC's graphics devices, when llama-server could be asked (marks what fits).
@@ -219,7 +263,8 @@ impl Found {
 }
 
 pub fn detect(own_server: Option<&str>) -> Found {
-    let home = std::env::var_os("HOME").map(PathBuf::from);
+    // `HOME` is unset on Windows; the standard library reads the profile there.
+    let home = std::env::home_dir();
     let hf = std::env::var_os("HF_HOME").map(PathBuf::from);
     let places = iwr_local_ai::files::usual_places(
         home.as_deref(),
@@ -240,6 +285,9 @@ pub fn detect(own_server: Option<&str>) -> Found {
     let server = iwr_local_ai::server::find_server();
     let mut devices = None;
     let managed_reason = match &server {
+        // Windows and macOS: `Manager` downloads the pinned build on the
+        // first start, so a missing server is not a blocker there.
+        None if iwr_local_ai::runtime::asset().is_some() => None,
         None => Some("this install has no llama-server".to_owned()),
         Some(s) => match iwr_local_ai::devices::list(Some(s)) {
             // No usable card is not a reason: the small model runs on the processor
@@ -262,6 +310,11 @@ pub fn detect(own_server: Option<&str>) -> Found {
         .collect();
     Found {
         files,
+        engine_download: server
+            .is_none()
+            .then(iwr_local_ai::runtime::asset)
+            .flatten()
+            .map(|a| a.size),
         managed_reason,
         devices,
         hf_models: crate::hf::downloaded(),
@@ -394,10 +447,91 @@ mod tests {
 /// "Choose a model file…": the file chooser portal (it works in a Flatpak
 /// too). `None` when the user cancels or there is no portal. Blocking: run it
 /// off the UI thread.
-#[cfg(not(target_os = "linux"))]
+#[cfg(not(any(target_os = "linux", windows)))]
 pub fn choose_model_file() -> Option<String> {
-    // No file chooser off Linux yet: the path can be typed in.
+    // No file chooser on macOS yet: the path can be typed in.
     None
+}
+
+/// "Choose a model file…" on Windows: the system's Open dialog
+/// (IFileOpenDialog, through rfd). `None` when the user cancels.
+#[cfg(windows)]
+pub fn choose_model_file() -> Option<String> {
+    let mut dialog = rfd::FileDialog::new()
+        .set_title("Choose a model file")
+        .add_filter("Model files", &["gguf"]);
+    // Where the recommended models are downloaded to, when it exists.
+    if let Some(start) = iwr_models::default_models_dir().filter(|d| d.is_dir()) {
+        dialog = dialog.set_directory(start);
+    }
+    // Owned by the settings sheet, which is topmost: an unowned dialog would
+    // open under it.
+    if let Some(sheet) = win_sheet::find() {
+        dialog = dialog.set_parent(&sheet);
+    }
+    let path = dialog.pick_file()?;
+    path.to_str().map(str::to_owned)
+}
+
+/// This process's visible settings sheet (the Win32 backend's
+/// `IwrLayerSheet` window), as a parent for a dialog.
+#[cfg(windows)]
+mod win_sheet {
+    use raw_window_handle::{
+        DisplayHandle, HandleError, HasDisplayHandle, HasWindowHandle, RawWindowHandle,
+        Win32WindowHandle, WindowHandle,
+    };
+    use windows_sys::Win32::System::Threading::GetCurrentProcessId;
+    use windows_sys::Win32::UI::WindowsAndMessaging::{
+        FindWindowExW, GetWindowThreadProcessId, IsWindowVisible,
+    };
+
+    pub struct Sheet(std::num::NonZeroIsize);
+
+    pub fn find() -> Option<Sheet> {
+        let class: Vec<u16> = "IwrLayerSheet\0".encode_utf16().collect();
+        // SAFETY: takes nothing.
+        let me = unsafe { GetCurrentProcessId() };
+        let mut after = std::ptr::null_mut();
+        loop {
+            // SAFETY: top-level windows (null parent), after the last one
+            // found; `class` is NUL-terminated.
+            let h = unsafe {
+                FindWindowExW(
+                    std::ptr::null_mut(),
+                    after,
+                    class.as_ptr(),
+                    std::ptr::null(),
+                )
+            };
+            if h.is_null() {
+                return None;
+            }
+            let mut pid = 0u32;
+            // SAFETY: `h` is a window handle FindWindowExW returned; `pid` is ours.
+            unsafe { GetWindowThreadProcessId(h, &mut pid) };
+            // SAFETY: as above.
+            if pid == me && unsafe { IsWindowVisible(h) } != 0 {
+                return std::num::NonZeroIsize::new(h as isize).map(Sheet);
+            }
+            after = h;
+        }
+    }
+
+    impl HasWindowHandle for Sheet {
+        fn window_handle(&self) -> Result<WindowHandle<'_>, HandleError> {
+            let raw = RawWindowHandle::Win32(Win32WindowHandle::new(self.0));
+            // SAFETY: the sheet lives while Settings is open, which is while
+            // its "Choose a model file…" button can be pressed.
+            Ok(unsafe { WindowHandle::borrow_raw(raw) })
+        }
+    }
+
+    impl HasDisplayHandle for Sheet {
+        fn display_handle(&self) -> Result<DisplayHandle<'_>, HandleError> {
+            Ok(DisplayHandle::windows())
+        }
+    }
 }
 
 /// "Choose a model file…" on Linux.
@@ -424,7 +558,8 @@ pub fn choose_model_file() -> Option<String> {
     })
 }
 
-/// The path in a `file://` URI, percent-decoded.
+/// The path in a `file://` URI, percent-decoded (the portal answers with one).
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 fn file_uri_path(uri: &str) -> Option<String> {
     let rest = uri.strip_prefix("file://")?;
     let path = rest.find('/').map_or(rest, |i| &rest[i..]);

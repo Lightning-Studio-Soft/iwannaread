@@ -352,6 +352,17 @@ WinRT classes `Send`), and the WinRT Direct3D device over a D3D11 device made wi
 `SINGLETHREADED`. DXGI uses plain COM D3D11 and DXGI objects with no apartment rules. The
 probe and the PC runs use one thread, so the cross-thread case is reasoned, not run.
 
+The MTA itself is kept for the whole process: the first `join_mta` calls
+`CoIncrementMTAUsage` and never gives the cookie back. The windows crate caches WinRT
+activation factories process-wide (`GraphicsCaptureSession::IsSupported`,
+`Direct3D11CaptureFramePool::CreateFreeThreaded`). When the last thread in the MTA ended,
+as a pipeline restart ends the old capture thread, COM tore the apartment down and
+unloaded those factories' DLLs, and the next capture thread's `IsSupported` read the
+unloaded DLL: an access violation that ended `iwannaread run` on the PC when Local AI
+restarted the pipeline (docs/phase3/app-windows.md "Bugs found and fixed"). The test
+`the_capture_check_survives_the_threads_that_made_it` (`wgc.rs`) runs the check on three
+threads in turn: on the PC it exited with 0xC0000005 before the change and passes with it.
+
 ## Monitor captures after a DPI or layout change
 
 A scale change without a mode change (a 3840x2160 monitor from 175 % to 150 %) keeps the

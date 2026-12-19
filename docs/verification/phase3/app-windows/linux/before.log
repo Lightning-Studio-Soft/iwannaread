@@ -1,0 +1,10 @@
+# 0177cf85 on X11 :160, 2026-12-19T02:10:46Z, load 72.22 77.91 80.39
+hotkeys: 2026-12-19T02:10:49.069761Z  INFO iwannaread::shell: hotkeys provider="x11-xgrabkey" reason=X11 session, no GlobalShortcuts portal (hotkey provider unavailable: no org.freedesktop.portal.Desktop: The name org.freedesktop.portal.Desktop was not provided by any .service files; bind `iwannaread ctl <verb>` in the compositor instead) 2026-12-19T02:10:49.072997Z  WARN iwr_bus::x11: hotkey held by another client id=toggle-arrange why=Alt+Shift+A (for toggle-arrange) is held by another program 2026-12-19T02:10:49.073022Z  INFO iwannaread::shell: hotkey id=hold-peek how=Alt+Shift+P 2026-12-19T02:10:49.073027Z  INFO iwannaread::shell: hotkey id=retranslate how=Alt+Shift+R 2026-12-19T02:10:49.073029Z  INFO iwannaread::shell: hotkey id=snapshot how=Alt+Shift+S 
+done
+holder: bound: [("other", "Alt+Shift+A")] 
+2026-12-19T02:10:49.069761Z  INFO iwannaread::shell: hotkeys provider="x11-xgrabkey" reason=X11 session, no GlobalShortcuts portal (hotkey provider unavailable: no org.freedesktop.portal.Desktop: The name org.freedesktop.portal.Desktop was not provided by any .service files; bind `iwannaread ctl <verb>` in the compositor instead)
+2026-12-19T02:10:49.072997Z  WARN iwr_bus::x11: hotkey held by another client id=toggle-arrange why=Alt+Shift+A (for toggle-arrange) is held by another program
+2026-12-19T02:10:49.073022Z  INFO iwannaread::shell: hotkey id=hold-peek how=Alt+Shift+P
+2026-12-19T02:10:49.073027Z  INFO iwannaread::shell: hotkey id=retranslate how=Alt+Shift+R
+2026-12-19T02:10:49.073029Z  INFO iwannaread::shell: hotkey id=snapshot how=Alt+Shift+S
+2026-12-19T02:10:49.073031Z  INFO iwannaread::shell: hotkey id=toggle-arrange how=

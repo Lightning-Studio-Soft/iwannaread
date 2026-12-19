@@ -1,0 +1,49 @@
+# try of 2026-12-18 (release build with debug=1, before the fix): the app's crash.log record (IWR_CRASH_LOG)
+== exception 0xc0000005 access violation (read of 0x7ff80030b0d8) at iwannaread.exe+0x1565ec1 (flags 0x0) on thread 134604 "iwr-capture"
+  raw  0: iwannaread.exe+0xa2bfe
+  raw  1: ntdll.dll+0xc6e06
+  raw  2: ntdll.dll+0xc65a5
+  raw  3: ntdll.dll+0x16a48e
+  raw  4: iwannaread.exe+0x1565ec1
+  raw  5: iwannaread.exe+0x1541fa4
+  raw  6: iwannaread.exe+0x1545fa4
+  raw  7: iwannaread.exe+0xd9a484
+  raw  8: iwannaread.exe+0xda60f3
+  raw  9: iwannaread.exe+0xd9cbe6
+  raw 10: iwannaread.exe+0xde72e4
+  raw 11: iwannaread.exe+0xd850a5
+  raw 12: iwannaread.exe+0x186fa83
+  raw 13: KERNEL32.DLL+0x2dda7
+  raw 14: ntdll.dll+0xc9c6c
+
+# the iwannaread.exe frames, named with the build's PDB:
+# llvm-symbolizer --obj=iwannaread.exe --relative-address --inlines OFFSET
+iwannaread.exe+0x1565ec1
+    windows::Graphics::Capture::impl$32::IsSupported::closure$0
+    <cargo registry>\windows-0.62.2\src\Windows\Graphics\Capture\mod.rs:382:0
+    <windows_core::imp::factory_cache::FactoryCache<windows::Graphics::Capture::GraphicsCaptureSession, windows::Graphics::Capture::IGraphicsCaptureSessionStatics>>::call::<bool, <windows::Graphics::Capture::GraphicsCaptureSession>::IsSupported::{closure#0}>
+    <cargo registry>\windows-core-0.62.2\src\imp\factory_cache.rs:39:0
+iwannaread.exe+0x1541fa4
+    iwr_capture::windows::wgc::wgc_available
+    <repo>\crates\capture\src\windows\wgc.rs:62:0
+    iwr_capture::windows::wgc::WgcCapture::open
+    <repo>\crates\capture\src\windows\wgc.rs:215:0
+    <iwr_capture::windows::wgc::WgcCapture as iwr_capture::CaptureSource>::start
+    <repo>\crates\capture\src\windows\wgc.rs:640:0
+iwannaread.exe+0x1545fa4
+    <iwr_capture::windows::WindowsCapture as iwr_capture::CaptureSource>::start
+    <repo>\crates\capture\src\windows\mod.rs:143:0
+iwannaread.exe+0xd9a484
+    iwr_pipeline::capture::open_source
+    <repo>\crates\pipeline\src\capture.rs:358:0
+iwannaread.exe+0xda60f3
+    iwr_pipeline::capture::open
+    <repo>\crates\pipeline\src\capture.rs:327:0
+iwannaread.exe+0xd9cbe6
+    iwr_pipeline::capture::run
+    <repo>\crates\pipeline\src\lib.rs:1:0
+iwannaread.exe+0xde72e4
+    iwr_pipeline::impl$5::start_inner::closure$1
+    <repo>\crates\pipeline\src\lib.rs:526:0
+    std::sys::backtrace::__rust_begin_short_backtrace::<<iwr_pipeline::Pipeline>::start_inner::{closure#1}, ()>
+    <rust>/library\std\src\sys\backtrace.rs:166:0

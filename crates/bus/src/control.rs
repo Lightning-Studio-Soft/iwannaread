@@ -425,9 +425,11 @@ pub struct OverlayStatus {
     /// configured it.
     #[serde(default)]
     pub settings_rect: Option<Rect>,
-    /// The settings sheet's text fields (`api_key`, `model`), global logical
-    /// coordinates, as last measured (each `status` measures again), so
-    /// tests click the real fields.
+    /// The settings sheet's text fields (`api_key`, `model`) and Local AI's
+    /// status line and buttons (`local_line`, `local_buttons`), global
+    /// logical coordinates, the part that shows, as last measured (each
+    /// `status` measures again), so tests click the real fields and scroll
+    /// to the line. Absent: not in the sheet, or scrolled out of sight.
     #[serde(default)]
     pub settings_fields: std::collections::BTreeMap<String, Rect>,
     /// How many characters the API-key field holds (never the key), and the
@@ -462,7 +464,9 @@ pub struct OverlayStatus {
     /// The first-run setup's step while it is shown (`welcome`, `source`, ...).
     #[serde(default)]
     pub setup_step: Option<String>,
-    /// Local AI: phase, way, model, address, the managed server's pid and the speed check.
+    /// Local AI: phase, way, model, address, the managed server's pid and the speed check;
+    /// the server's download (`engine_progress`, `engine_download`) and, while Settings is
+    /// open, the line it shows under Local AI (`settings_line`).
     #[serde(default)]
     pub local_ai: Option<serde_json::Value>,
     /// Hugging Face in Settings: the account, the last search, the open repository, a download. Never a token.
@@ -946,8 +950,22 @@ mod transport {
         Ok(())
     }
 
-    /// Send one command and wait for the reply.
+    /// Send one command and wait for the reply. Blocks, like the Unix `send`,
+    /// and may be called from anywhere: inside a tokio runtime (a download's
+    /// progress callback) the exchange runs on a thread of its own, because
+    /// a runtime cannot be started on a thread that drives one (it panics).
     pub fn send(path: &Path, cmd: &Command) -> Result<Reply, ControlError> {
+        if tokio::runtime::Handle::try_current().is_err() {
+            return send_here(path, cmd);
+        }
+        std::thread::scope(|s| {
+            s.spawn(|| send_here(path, cmd)).join().unwrap_or_else(|_| {
+                Err(std::io::Error::other("the control client panicked").into())
+            })
+        })
+    }
+
+    fn send_here(path: &Path, cmd: &Command) -> Result<Reply, ControlError> {
         let mut out = serde_json::to_string(cmd)?;
         out.push('\n');
         let deadline = Instant::now() + CLIENT_TIMEOUT;
@@ -1119,6 +1137,29 @@ mod tests {
         // A second server on the same path must refuse instead of stealing it.
         let (tx2, _rx2) = std::sync::mpsc::channel::<Request>();
         assert!(serve(&ep.path, tx2).is_err());
+    }
+
+    /// `send` from code a tokio runtime drives (`download-models`' progress
+    /// callback tells the notice overlay its progress) gets its reply; on
+    /// Windows it used to panic ("Cannot start a runtime from within a
+    /// runtime"), which ended a first start's model download.
+    #[cfg(any(unix, windows))]
+    #[test]
+    fn send_works_inside_a_tokio_runtime() {
+        let ep = Endpoint::new("in-runtime");
+        let (tx, rx) = std::sync::mpsc::channel::<Request>();
+        serve(&ep.path, tx).unwrap();
+        std::thread::spawn(move || {
+            while let Ok((_, reply)) = rx.recv() {
+                let _ = reply.send(Reply::Ok);
+            }
+        });
+        let rt = tokio::runtime::Builder::new_current_thread()
+            .enable_all()
+            .build()
+            .unwrap();
+        let reply = rt.block_on(async { send(&ep.path, &Command::Arrange) });
+        assert_eq!(reply.unwrap(), Reply::Ok);
     }
 
     /// A client that connects and never sends its line (an open `nc -U`, a

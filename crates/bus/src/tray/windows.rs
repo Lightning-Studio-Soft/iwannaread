@@ -351,6 +351,7 @@ fn add_icon(hwnd: HWND, state: &State) -> bool {
 }
 
 fn fire(state: &State, action: TrayAction) {
+    tracing::info!(?action, "tray action");
     (state.on_action)(action);
 }
 

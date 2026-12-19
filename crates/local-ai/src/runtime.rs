@@ -27,6 +27,21 @@ pub const RELEASE_BASE: &str = "https://github.com/ggml-org/llama.cpp/releases/d
 /// users who keep it on another disk).
 pub const DIR_ENV: &str = "IWR_LLAMA_DIR";
 
+/// Test hook: bytes a second the server's download is held to. On a fast
+/// network the 39 MB take about a second, too short for an end-to-end test
+/// to see Settings show the progress (scripts/windows/run-e2e.ps1). Unset in
+/// normal use.
+pub const PACE_ENV: &str = "IWR_LLAMA_DOWNLOAD_PACE";
+
+/// How long to wait after `done` bytes, `elapsed` into a download held to
+/// `pace` bytes a second, so it is never ahead of the pace (at most a second
+/// at a time).
+fn pace_wait(pace: u64, done: u64, elapsed: std::time::Duration) -> std::time::Duration {
+    let due = std::time::Duration::from_secs_f64(done as f64 / pace as f64);
+    due.saturating_sub(elapsed)
+        .min(std::time::Duration::from_secs(1))
+}
+
 /// How an asset is packed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Kind {
@@ -144,9 +159,18 @@ pub async fn fetch_into(
     let dl = iwr_models::Downloader::builder(base)
         .build()
         .map_err(|e| format!("Could not start the download: {e}."))?;
+    let pace = std::env::var(PACE_ENV)
+        .ok()
+        .and_then(|v| v.parse::<u64>().ok())
+        .filter(|&p| p > 0);
+    let started = std::time::Instant::now();
     dl.fetch_url(url, &archive, asset.size, asset.sha256, &mut |p| {
         if let iwr_models::ProgressEvent::Bytes { done, total } = p.event {
             on_progress(done, total);
+            if let Some(pace) = pace {
+                // Test hook only: blocks this download's thread a moment.
+                std::thread::sleep(pace_wait(pace, done, started.elapsed()));
+            }
         }
     })
     .await
@@ -288,6 +312,25 @@ mod tests {
             t.append_data(&mut h, format!("{dir}/{n}"), body).unwrap();
         }
         t.into_inner().unwrap().finish().unwrap()
+    }
+
+    #[test]
+    fn the_test_pace_waits_only_when_ahead_and_never_long() {
+        use std::time::Duration;
+        // 4 MB at 1 MB/s, 1 s in: ahead, but waits a second at most.
+        assert_eq!(
+            pace_wait(1_000_000, 4_000_000, Duration::from_secs(1)),
+            Duration::from_secs(1)
+        );
+        assert_eq!(
+            pace_wait(1_000_000, 1_500_000, Duration::from_secs(1)),
+            Duration::from_millis(500)
+        );
+        // Behind the pace: no wait.
+        assert_eq!(
+            pace_wait(1_000_000, 1_000_000, Duration::from_secs(2)),
+            Duration::ZERO
+        );
     }
 
     #[test]

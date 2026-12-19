@@ -187,7 +187,7 @@ impl Options {
 
 /// What the pipeline sends the overlay in the same process: the same commands
 /// as the control socket, plus raw frames (no file round trip).
-#[cfg_attr(not(target_os = "linux"), allow(dead_code))] // used by `run` (Linux-only for now)
+#[cfg_attr(not(any(target_os = "linux", windows)), allow(dead_code))] // used by `run` (not on macOS yet)
 #[derive(Debug, Clone)]
 pub enum OverlayInput {
     Command(Command),
@@ -204,8 +204,9 @@ pub enum OverlayInput {
     /// The desktop has answered about the global shortcuts (bound or not),
     /// after the first-run setup (`shell::start`).
     HotkeysBound,
-    /// The shortcuts the desktop bound to no key (action ids).
-    HotkeysKeyless(Vec<String>),
+    /// The shortcuts the desktop bound to no key (action ids), and the
+    /// provider's sentences for keys another program holds (Windows, X11).
+    HotkeysKeyless(Vec<String>, Vec<String>),
 }
 
 /// What the overlay tells the pipeline.
@@ -1847,7 +1848,16 @@ impl Overlay {
             unplaced: self.unplaced.clone(),
             phone_url: self.phone.as_ref().map(|p| p.link.url.clone()),
             phone_viewers: self.phone.as_ref().map_or(0, |p| p.viewers()),
-            local_ai: crate::local_ai::status_json(),
+            local_ai: crate::local_ai::status_json().map(|mut v| {
+                // The line Settings shows under Local AI right now (it follows
+                // the manager on Ticks), while the sheet is open.
+                if let Some(o) = v.as_object_mut()
+                    && self.settings_sheet.is_some()
+                {
+                    o.insert("settings_line".into(), self.form.local_line.clone().into());
+                }
+                v
+            }),
             hf: self.hf_status(),
             setup_step: self
                 .form
@@ -3398,11 +3408,14 @@ impl Overlay {
             }
             // The shortcut dialog is answered: now the mirror may cover the
             // screen.
-            Message::Input(OverlayInput::HotkeysKeyless(ids)) => {
+            Message::Input(OverlayInput::HotkeysKeyless(ids, held)) => {
                 if !ids.is_empty() {
-                    self.log(serde_json::json!({ "event": "hotkeys_keyless", "ids": ids }));
+                    self.log(
+                        serde_json::json!({ "event": "hotkeys_keyless", "ids": ids, "held": held }),
+                    );
                 }
                 self.form.hotkeys_keyless = ids;
+                self.form.hotkeys_held = held;
                 Task::none()
             }
             Message::Input(OverlayInput::HotkeysBound) => {
@@ -3951,8 +3964,9 @@ impl Overlay {
 
     /// The settings sheet in global logical coordinates, once configured.
     /// Panels' exclusive zones are assumed to be at the top.
-    /// Measure the sheet's text fields (`ctl status` reports the last
-    /// measurement), so tests click the real fields on any backend.
+    /// Measure the sheet's text fields and Local AI's line and buttons
+    /// (`ctl status` reports the last measurement, only what shows), so tests
+    /// click the real fields and scroll to the line on any backend.
     fn measure_settings_fields(&self) -> Task<Message> {
         if self.settings_window.is_none() {
             return Task::none();
@@ -3966,6 +3980,8 @@ impl Overlay {
         Task::batch([
             find("api_key", crate::settings::API_KEY_FIELD),
             find("model", crate::settings::MODEL_FIELD),
+            find("local_line", crate::settings::LOCAL_LINE),
+            find("local_buttons", crate::settings::LOCAL_BUTTONS),
         ])
     }
 
@@ -5321,6 +5337,12 @@ impl Overlay {
         // first surface is still being chosen.
         if self.animating() || self.surface.is_none() {
             subs.push(Subscription::run(tick_stream));
+        } else if self.settings_sheet.is_some() && self.form.engine == Engine::LocalAi {
+            // Settings' Local AI section shows a model download, the server's
+            // download and its state as they move on, and starts the model a
+            // download finished: Ticks do that, so they run while it is open
+            // even when nothing animates (an idle game gave none before).
+            subs.push(Subscription::run(settings_tick_stream));
         }
         // Hear the next redraw, which shows newly arrived text (the
         // `overlay.present` span; the debug event in L3 tests).
@@ -5369,6 +5391,18 @@ fn tick_stream() -> impl futures::Stream<Item = Message> {
     std::thread::spawn(move || {
         while tx.unbounded_send(Message::Tick).is_ok() {
             std::thread::sleep(Duration::from_millis(16));
+        }
+    });
+    rx
+}
+
+/// Ticks four times a second: enough for a progress line, without redrawing
+/// the sheet at the animation rate.
+fn settings_tick_stream() -> impl futures::Stream<Item = Message> {
+    let (tx, rx) = futures::channel::mpsc::unbounded::<Message>();
+    std::thread::spawn(move || {
+        while tx.unbounded_send(Message::Tick).is_ok() {
+            std::thread::sleep(Duration::from_millis(250));
         }
     });
     rx
@@ -5510,7 +5544,7 @@ fn surface_backend() -> &'static dyn SurfaceBackend {
 
 /// Whether the backend keeps the translation overlay out of screen captures,
 /// which the pipeline's self-OCR guard reads ([`iwr_surface::overlay_in_capture`]).
-#[cfg_attr(not(target_os = "linux"), allow(dead_code))] // used by `run` (Linux-only for now)
+#[cfg_attr(not(any(target_os = "linux", windows)), allow(dead_code))] // used by `run` (not on macOS yet)
 pub fn overlay_hidden_from_capture() -> bool {
     let spec = OverlaySurfaceSpec::translator_overlay(OutputSelector::Active);
     !iwr_surface::overlay_in_capture(false, surface_backend().capture_exclusion(&spec))

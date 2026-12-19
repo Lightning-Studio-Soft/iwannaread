@@ -35,6 +35,11 @@ macro_rules! styled_list {
 pub const API_KEY_FIELD: &str = "settings-api-key";
 pub const MODEL_FIELD: &str = "settings-model";
 pub const LOCAL_FIELD: &str = "settings-local";
+/// Ids of Local AI's status line (the server's download progress, Ready) and
+/// of the buttons under it, which are always there: `ctl status` reports
+/// where they show, so tests scroll the sheet to them.
+pub const LOCAL_LINE: &str = "settings-local-line";
+pub const LOCAL_BUTTONS: &str = "settings-local-buttons";
 
 pub const SHEET_WIDTH: u32 = 520;
 
@@ -117,6 +122,8 @@ pub struct SettingsForm {
     pub card_fix_status: Option<String>,
     /// Shortcuts the desktop registered with no key (action ids).
     pub hotkeys_keyless: Vec<String>,
+    /// Why keys could not be bound, in sentences (another program holds them).
+    pub hotkeys_held: Vec<String>,
     /// When the text is read (`advanced.read_on`).
     pub read_on: iwr_store::ReadOn,
     /// Why this session cannot watch Enter and clicks (`None`: it can, an
@@ -172,6 +179,7 @@ impl Default for SettingsForm {
             card_fixing: false,
             card_fix_status: None,
             hotkeys_keyless: Vec::new(),
+            hotkeys_held: Vec::new(),
             read_on: iwr_store::ReadOn::Changes,
             presses_unavailable: iwr_bus::press::session_allows().err(),
         }
@@ -877,6 +885,7 @@ impl SettingsForm {
             card_fixing: false,
             card_fix_status: None,
             hotkeys_keyless: Vec::new(),
+            hotkeys_held: Vec::new(),
             read_on: s.advanced.read_on,
             presses_unavailable: iwr_bus::press::session_allows().err(),
         }
@@ -1033,6 +1042,8 @@ impl SettingsForm {
             "local-refresh" => SettingsMsg::LocalRefresh,
             "local-retry" => SettingsMsg::LocalRetry,
             "local-file" => SettingsMsg::LocalChosen(Some(value.to_owned())),
+            // The "Choose a model file…" button: opens the file chooser.
+            "local-choose" => SettingsMsg::LocalChoose,
             "local-advanced" => SettingsMsg::LocalAdvanced,
             "local-get" => SettingsMsg::LocalGet(value.to_owned()),
             "hf-open" => SettingsMsg::HfToggle,
@@ -1372,10 +1383,15 @@ impl SettingsForm {
                 .size(12)
                 .color(c.muted),
         );
-        if !self.hotkeys_keyless.is_empty() {
+        if !self.hotkeys_held.is_empty() {
+            // Windows and X11: the provider names the keys another program
+            // holds (`HotkeyProvider::unavailable`), so say exactly that.
+            for sentence in &self.hotkeys_held {
+                shortcuts = shortcuts.push(text(sentence.clone()).size(13).color(c.accent));
+            }
+        } else if !self.hotkeys_keyless.is_empty() {
             // KDE keeps shortcuts whose first dialog was not accepted with no
-            // key, and does not ask again. On X11 a key another program holds
-            // is left keyless too (iwr_bus::x11::X11Hotkeys::held).
+            // key, and does not ask again.
             shortcuts = shortcuts.push(
                 text(
                     "These shortcuts have no key: your desktop has not given them one yet, \
@@ -1414,7 +1430,7 @@ impl SettingsForm {
         // The way out, first: the overlay never has the keyboard, so Alt+F4
         // cannot close it (the real-card PC).
         // Only where the app puts up a tray icon (shell.rs).
-        let quit_note = if cfg!(target_os = "linux") {
+        let quit_note = if cfg!(any(target_os = "linux", windows)) {
             "Closes the app; the tray icon has Quit too."
         } else {
             "Closes the app."
@@ -1654,7 +1670,16 @@ impl SettingsForm {
                     1 => "Found 1 model on this PC.".to_owned(),
                     n => format!("Found {n} models on this PC."),
                 },
-            },
+            }
+            .to_string()
+                // Windows and macOS: the first start fetches the pinned server.
+                + &found.engine_download.map_or_else(String::new, |bytes| {
+                    format!(
+                        " The first start downloads llama.cpp's server ({} MB) from its \
+                         GitHub release.",
+                        bytes.div_ceil(1_000_000)
+                    )
+                }),
             LocalWay::Ollama => match &found.ollama {
                 None => "Ollama is not running here.".into(),
                 Some((_, m)) if m.is_empty() => {
@@ -1792,7 +1817,8 @@ impl SettingsForm {
         }
         // Said once: when this PC cannot run a model, the line above has the reason.
         if !self.local_line.is_empty() && !blocked {
-            col = col.push(text(&self.local_line).size(13).color(c.muted));
+            col =
+                col.push(container(text(&self.local_line).size(13).color(c.muted)).id(LOCAL_LINE));
         }
         let mut buttons = row![
             button(text("Look again").size(13))
@@ -1821,7 +1847,7 @@ impl SettingsForm {
                     .on_press(SettingsMsg::LocalRetry),
             );
         }
-        col.push(buttons)
+        col.push(container(buttons).id(LOCAL_BUTTONS))
     }
 
     /// The engine, what it means, and for Claude the key and whether one is
