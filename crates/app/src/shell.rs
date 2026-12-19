@@ -17,9 +17,9 @@ use std::time::Duration;
 
 use iwr_bus::Command;
 use iwr_bus::hotkey::{DetectedProvider, Hotkey, PortalOptions, detect_provider};
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", windows))]
 pub use iwr_bus::tray::TrayPause;
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", windows))]
 use iwr_bus::tray::{TrayAction, TrayIcon, TrayOptions};
 
 use crate::overlay::OverlayInput;
@@ -34,17 +34,17 @@ pub static OVERLAY_GONE: std::sync::atomic::AtomicBool = std::sync::atomic::Atom
 
 /// Keeps the tray alive for as long as it is held.
 pub struct Shell {
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", windows))]
     tray: Option<TrayIcon>,
 }
 
 /// The tray's Pause checkbox. Off Linux there is no tray yet, so there is
 /// never one.
-#[cfg(not(target_os = "linux"))]
+#[cfg(not(any(target_os = "linux", windows)))]
 #[derive(Debug, Clone)]
 pub enum TrayPause {}
 
-#[cfg(not(target_os = "linux"))]
+#[cfg(not(any(target_os = "linux", windows)))]
 impl TrayPause {
     pub fn set_paused(&self, _paused: bool) {
         match *self {}
@@ -55,15 +55,15 @@ impl Shell {
     /// What keeps the tray's Pause checkbox in step with pauses from
     /// elsewhere (`ctl pause`, the phone): `None` without a tray.
     pub fn tray_pause(&self) -> Option<TrayPause> {
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", windows))]
         return self.tray.as_ref().map(TrayIcon::pause_handle);
-        #[cfg(not(target_os = "linux"))]
+        #[cfg(not(any(target_os = "linux", windows)))]
         None
     }
 }
 
 /// What a tray action asks the overlay to do.
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", windows))]
 pub fn tray_command(action: TrayAction) -> Command {
     match action {
         TrayAction::Activate => Command::Toggle,
@@ -122,7 +122,7 @@ pub fn start(
     hotkeys: &BTreeMap<String, String>,
     after: Option<mpsc::Receiver<()>>,
 ) -> Shell {
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", windows))]
     let tray = if off("IWR_NO_TRAY") {
         None
     } else {
@@ -178,7 +178,7 @@ pub fn start(
         }
     }
     Shell {
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", windows))]
         tray,
     }
 }
@@ -227,6 +227,24 @@ fn with_x11_fallback(detected: DetectedProvider) -> DetectedProvider {
     }
 }
 
+/// The provider's `(id, sentence)` for keys another program holds, each
+/// sentence followed by the `iwannaread ctl` verb that does the same.
+fn held_sentences(held: Vec<(String, String)>) -> Vec<(String, String)> {
+    held.into_iter()
+        .map(|(id, sentence)| {
+            let sentence = match ctl_verb(&id) {
+                Some(verb) => format!(
+                    // Plain text on screen: quotes, not Markdown backticks.
+                    "{}. Or bind \"iwannaread ctl {verb}\" to a key yourself.",
+                    sentence.trim_end().trim_end_matches('.')
+                ),
+                None => sentence,
+            };
+            (id, sentence)
+        })
+        .collect()
+}
+
 /// Bind the hotkeys, then forward them. `report`: tell the overlay once the
 /// desktop has answered (registering returns when its dialog is closed).
 fn run_hotkeys(tx: mpsc::Sender<OverlayInput>, keys: Vec<Hotkey>, report: bool) {
@@ -241,6 +259,9 @@ fn run_hotkeys(tx: mpsc::Sender<OverlayInput>, keys: Vec<Hotkey>, report: bool) 
     let cli = detected.provider.id() == "cli-verbs";
     match registered {
         Ok(bound) => {
+            // Keys another program holds (Windows, X11): the provider says
+            // which, in a sentence, which is shown instead of the generic one.
+            let held = held_sentences(detected.provider.unavailable());
             let mut keyless = Vec::new();
             for (id, how) in bound {
                 let how = match ctl_verb(&id) {
@@ -248,10 +269,13 @@ fn run_hotkeys(tx: mpsc::Sender<OverlayInput>, keys: Vec<Hotkey>, report: bool) 
                     _ => how,
                 };
                 tracing::info!(%id, %how, "hotkey");
-                // KDE keeps a shortcut it has seen with no key when its
-                // dialog was not accepted, and never asks again (the real-card
-                // PC).
-                if how.trim().is_empty() {
+                if let Some((_, sentence)) = held.iter().find(|(h, _)| *h == id) {
+                    tracing::warn!(%id, %sentence, "hotkey taken");
+                    keyless.push(id);
+                } else if how.trim().is_empty() {
+                    // KDE keeps a shortcut it has seen with no key when its
+                    // dialog was not accepted, and never asks again (the
+                    // real-card PC).
                     tracing::warn!(
                         %id,
                         "the desktop bound this shortcut to no key; set one in its shortcut settings"
@@ -260,7 +284,10 @@ fn run_hotkeys(tx: mpsc::Sender<OverlayInput>, keys: Vec<Hotkey>, report: bool) 
                 }
             }
             // Settings says so, and where to set them.
-            let _ = tx.send(OverlayInput::HotkeysKeyless(keyless));
+            let _ = tx.send(OverlayInput::HotkeysKeyless(
+                keyless,
+                held.into_iter().map(|(_, s)| s).collect(),
+            ));
         }
         Err(e) => {
             tracing::warn!(%e, "hotkeys unavailable");
@@ -293,7 +320,7 @@ mod tests {
 
     #[test]
     fn tray_and_hotkeys_map_to_overlay_commands() {
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", windows))]
         {
             assert_eq!(tray_command(TrayAction::Activate), Command::Toggle);
             assert_eq!(tray_command(TrayAction::Settings), Command::OpenSettings);

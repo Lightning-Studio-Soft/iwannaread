@@ -1,0 +1,93 @@
+ctl status -> 1 (status)
+ctl status -> 1 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl setting local-choose x -> 0 {"reply":"ok"}
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl setup -> 0 {"reply":"ok"}
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl select -> 0 {"reply":"ok"}
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl clear-area -> 0 {"reply":"ok"}
+ctl display subtitle -> 0 {"reply":"ok"}
+ctl setting phone on -> 0 {"reply":"ok"}
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl setting phone off -> 0 {"reply":"ok"}
+ctl status -> 0 (status)
+ctl pause -> 0 {"reply":"ok"}
+ctl status -> 0 (status)
+ctl resume -> 0 {"reply":"ok"}
+ctl toggle -> 0 {"reply":"ok"}
+ctl status -> 0 (status)
+ctl toggle -> 0 {"reply":"ok"}
+ctl status -> 0 (status)
+ctl peek on -> 0 {"reply":"ok"}
+ctl status -> 0 (status)
+ctl peek off -> 0 {"reply":"ok"}
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl setting read-on presses -> 0 {"reply":"ok"}
+ctl setting read-on changes -> 0 {"reply":"ok"}
+ctl quit -> 0 {"reply":"ok"}
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl settings -> 0 {"reply":"ok"}
+ctl setting engine local-ai -> 0 {"reply":"ok"}
+ctl setting local-way managed -> 0 {"reply":"ok"}
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl setting local-get hy-mt3-1.8b -> 0 {"reply":"ok"}
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl status -> 0 (status)
+ctl setting local-choose x -> 0 {"reply":"ok"}
+ctl status -> 0 (status)
+ctl quit -> 0 {"reply":"ok"}

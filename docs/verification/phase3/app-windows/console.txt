@@ -1,0 +1,25 @@
+iwannaread 0.1.0
+Copyright © 2026 Lightning Studio LLC
+Licence: GPL-3.0-or-later <https://www.gnu.org/licenses/gpl-3.0.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Source: https://github.com/Lightning-Studio-Soft/iwannaread
+{
+  "backend": "win32",
+  "blur": null,
+  "implemented": true,
+  "layer_shell_version": null,
+  "reason": "Windows uses the win32 backend",
+  "surface": {
+    "available": true,
+    "capture_exclusion": "excluded",
+    "input_region": "exact",
+    "needs_compositing_manager": false,
+    "reserved_areas": "reachable",
+    "sheet": "topmost-window",
+    "stacking": "best-effort"
+  },
+  "wayland_display": null,
+  "x11_display": null
+}
+

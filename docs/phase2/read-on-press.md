@@ -27,7 +27,7 @@ Both modes also read once when reading starts, so the line already on screen sho
 | Wayland (any compositor, XWayland games too) | no; read-now | No protocol lets one app see another's input. The GlobalShortcuts portal could bind Enter, but it would take Enter from the game, and `/dev/input` needs the root-equivalent `input` group. Raw X events under XWayland arrive only while an X window has focus. |
 | Portal stream, a screen | no; read-now | The captured thing is not an X11 window, so its focus can't be tested. |
 | Capture card | no; read-now | The controller's presses never reach the PC: there are frames only. The change gate decides. |
-| Windows (Phase 3) | to build | Raw Input with `RIDEV_INPUTSINK`, or `WH_KEYBOARD_LL`/`WH_MOUSE_LL`, sees presses for every window with **no admin rights**. The focus test is `GetForegroundWindow` against the game's `HWND`; the watcher goes behind `PressWatch`. |
+| Windows | built (`windows-rawinput`, `crates/bus/src/winpress.rs`) | Raw Input with `RIDEV_INPUTSINK` on a message-only window, for any window capture (the handle is the game's `HWND`). It gets a copy of each key and click after the game does, so nothing is delayed or swallowed, with **no admin rights**; low-level hooks were not used because they sit in the input path and some anti-cheat software flags them. Keys count while `GetForegroundWindow` is the game, clicks when `WindowFromPoint` is in it; a held key counts once. PC run: docs/phase3/app-windows.md. |
 | macOS | to build | A listen-only `CGEventTap` needs the user to grant Input Monitoring in System Settings. |
 
 If `presses` is saved and the session can't watch them, the pipeline reads on changes and logs `{"event":"press_watch","watching":false,"why":…}`.
@@ -78,6 +78,6 @@ In the other-window phase the game was on a choice menu, which waits for input, 
 
 ## Not done
 
-- The Windows and macOS watchers (table above).
+- The macOS watcher (table above).
 - A live run on a real X11 desktop with a commercial visual novel; the runs above use the mini game in Xvfb.
 - The setup doesn't offer the mode; Settings does.

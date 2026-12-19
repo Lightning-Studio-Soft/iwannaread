@@ -78,7 +78,7 @@ Reports: `docs/phase1/{capture,vision,translate,bus,store-models,pipeline}.md`. 
 
 `advanced.read_on` / `--read-on changes|presses|shortcut` (docs/phase2/read-on-press.md):
 - **Gating:** with `presses` or `shortcut`, `capture::Loop::settle` reads a settled change only within `PRESS_WINDOW` (3 s) of a press or `Control::ReadNow`; others log `settled_unread`. Reading also starts armed, so the line on screen is read once.
-- **The watcher** is `iwr_bus::press::watch(backend, handle, sink)`: the X11 one (`x11-xinput2`) only for the `x11` capture backend on an X11 session. Anything else logs `press_watch` `watching:false` with the reason, and reads on changes.
+- **The watcher** is `iwr_bus::press::watch(backend, handle, sink)`: the X11 one (`x11-xinput2`) only for the `x11` capture backend on an X11 session; on Windows Raw Input (`windows-rawinput`, `winpress.rs`) for any window capture (the handle is the `HWND`). Raw Input with `RIDEV_INPUTSINK` needs no hook in the input path: never switch it to `WH_*_LL` hooks. Anything else logs `press_watch` `watching:false` with the reason, and reads on changes.
 - **Read-now:** `ctl read-now`, `Command::ReadNow`, and the `retranslate` hotkey all end in `PipelineEvent::ReadNow`.
 - **Never log which key:** a press is `Press::Key` or `Press::Click`. Keep it so; `read-on-press.sh` greps the logs for keycodes.
 - **Test:** `scripts/e2e/read-on-press.sh x11 301 OUT` (start picom, or the root screenshot is black under the GL game) and `read-on-press.sh sway 302 OUT`. xdotool's XTEST presses make real raw events.
