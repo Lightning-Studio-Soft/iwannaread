@@ -280,11 +280,12 @@ enum Exclusion {
     /// The filter excludes this app, so its later windows too.
     App,
     /// This app is not in the shareable content's applications: the filter
-    /// excludes these windows of it (sorted window numbers), and is rebuilt
-    /// when the app has another.
+    /// excludes these windows of it (sorted window numbers), rebuilt when the
+    /// app has another. Best effort, never claimed: a short-lived window of
+    /// ours can be in a frame before the rebuild.
     Windows(Vec<u32>),
-    /// The filter could not be rebuilt: the capture may show our windows.
-    Failed,
+    /// A window capture: one window, nothing of ours.
+    OneWindow,
 }
 
 /// A display filter leaving this process out: the app when ScreenCaptureKit
@@ -423,6 +424,8 @@ struct Active {
     next_poll: Instant,
     /// How a display capture leaves this process out.
     exclusion: Exclusion,
+    /// Paces filter rebuilds on the per-window fallback.
+    limiter: maths::RebuildLimiter,
     /// Frames presented before this (the last filter change) are dropped.
     fresh_after: Duration,
 }
@@ -488,7 +491,7 @@ impl SckCapture {
         let own_pid = std::process::id() as i32;
         let alloc = SCContentFilter::alloc();
         // A window capture shows one window, so nothing of ours.
-        let mut excludes = Exclusion::Windows(Vec::new());
+        let mut excludes = Exclusion::OneWindow;
         let (filter, target) = match target {
             CaptureTarget::Window { handle } | CaptureTarget::WindowRegion { handle, .. } => {
                 let number = maths::parse_handle(handle)
@@ -523,6 +526,12 @@ impl SckCapture {
                 let display = display
                     .ok_or_else(|| CaptureError::TargetNotFound(format!("display {name:?}")))?;
                 let (f, exclusion) = display_filter(&content, &display, own_pid);
+                if matches!(exclusion, Exclusion::Windows(_)) {
+                    tracing::warn!(
+                        "ScreenCaptureKit does not list iwannaread, so this display capture leaves \
+                         out only the windows it knows of: the overlay may be read"
+                    );
+                }
                 excludes = exclusion;
                 (f, Target::Display(info))
             }
@@ -613,6 +622,7 @@ impl SckCapture {
             next_poll: Instant::now() + GEOMETRY_POLL,
             exclusion: excludes,
             fresh_after: Duration::ZERO,
+            limiter: maths::RebuildLimiter::new(maths::REBUILD_GAP),
         });
         Ok(())
     }
@@ -698,22 +708,26 @@ impl SckCapture {
         Ok(changed)
     }
 
-    /// Before a display frame is handed on: when this process has a window
-    /// the filter doesn't leave out, rebuild the filter and drop the frames
-    /// presented before it. Returns false when the filter could not be
-    /// rebuilt (the capture then says it doesn't exclude overlays). `None`
-    /// when nothing had to change.
-    fn keep_own_windows_out(a: &mut Active) -> Option<bool> {
+    /// On the per-window fallback, before a display frame is handed on: when
+    /// this process has a window the filter doesn't leave out, rebuild the
+    /// filter (at most once per `maths::REBUILD_GAP`) and drop the frames
+    /// presented before it. Best effort only: the window list is read when the
+    /// frame is taken, not when it was drawn, so a short-lived window of ours
+    /// can still be in a frame, and `excludes_overlays()` stays false on this
+    /// path. `true` when the filter was rebuilt.
+    fn keep_own_windows_out(a: &mut Active) -> bool {
         let Exclusion::Windows(excluded) = &a.exclusion else {
-            return None;
+            return false;
         };
         let Target::Display(info) = &a.target else {
-            return None;
+            return false;
         };
         let own_pid = std::process::id() as i32;
         let now = own_windows(own_pid);
-        if now.iter().all(|w| excluded.binary_search(w).is_ok()) {
-            return None;
+        if now.iter().all(|w| excluded.binary_search(w).is_ok())
+            || !a.limiter.allow(monotonic_now())
+        {
+            return false;
         }
         let rebuilt = shareable_content().ok().and_then(|content| {
             // SAFETY: plain getters on the content ScreenCaptureKit returned.
@@ -725,25 +739,16 @@ impl SckCapture {
             // SAFETY: a filter for the stream's own display; the block
             // outlives the call.
             wait_for(|b| unsafe { stream.updateContentFilter_completionHandler(&filter, Some(b)) })
-                .map_err(|e| tracing::warn!(error = %e, "ScreenCaptureKit filter update"))
+                .map_err(|e| tracing::debug!(error = %e, "ScreenCaptureKit filter update"))
                 .ok()
                 .map(|()| exclusion)
         });
+        let Some(e) = rebuilt else {
+            return false;
+        };
         a.fresh_after = monotonic_now();
-        match rebuilt {
-            Some(e) => {
-                a.exclusion = e;
-                Some(true)
-            }
-            None => {
-                tracing::warn!(
-                    "the display capture can't leave iwannaread's own windows out: \
-                     the overlay may be read"
-                );
-                a.exclusion = Exclusion::Failed;
-                Some(false)
-            }
-        }
+        a.exclusion = e;
+        true
     }
 
     fn deliver(&mut self, mut f: Frame, now: Instant) -> Frame {
@@ -884,7 +889,7 @@ impl CaptureSource for SckCapture {
             let now = Instant::now();
             if let Some(raw) = raw {
                 if let Some(a) = self.active.as_mut()
-                    && Self::keep_own_windows_out(a).is_some()
+                    && Self::keep_own_windows_out(a)
                 {
                     self.stats.filter_updates += 1;
                 }
@@ -933,7 +938,7 @@ impl CaptureSource for SckCapture {
     fn excludes_overlays(&self) -> bool {
         self.active
             .as_ref()
-            .is_some_and(|a| !matches!(a.exclusion, Exclusion::Failed))
+            .is_some_and(|a| matches!(a.exclusion, Exclusion::OneWindow | Exclusion::App))
     }
 }
 

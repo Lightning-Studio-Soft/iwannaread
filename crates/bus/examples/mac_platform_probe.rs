@@ -7,7 +7,8 @@
 //!    Ctrl+Shift+F15 and `snapshot` on Ctrl+Alt+Shift+F16, then asks for the
 //!    first again from a second provider (it must come back held);
 //!    The five macOS default shortcuts (Control-Shift A, H, R, S, P) are
-//!    registered and released too: none may come back keyless.
+//!    registered and released too: none may come back keyless. Option+F13
+//!    and Option+Shift+F14 are asked for to record how macOS refuses them.
 //! 2. adds the menu-bar item, reads its place and menu, sends it a click and
 //!    each menu item the way AppKit would, and sets Pause from outside;
 //! 3. with `--press cg:N`, watches presses in that window;
@@ -86,6 +87,18 @@ mod mac {
             let r = d.register(&defaults);
             log(
                 json!({"event": "defaults", "result": format!("{r:?}"), "unavailable": d.unavailable()}),
+            );
+        }
+        // Option alone and Option-Shift: macOS 15 and later refuse them. The
+        // Option sentence means eventInternalErr (-9868); any other status is
+        // in the generic sentence.
+        if let Ok(mut o) = MacHotkeys::new() {
+            let r = o.register(&[
+                Hotkey::new("option-only", "Option", "Alt+F13"),
+                Hotkey::new("option-shift", "Option-Shift", "Alt+Shift+F14"),
+            ]);
+            log(
+                json!({"event": "option_keys", "result": format!("{r:?}"), "unavailable": o.unavailable()}),
             );
         }
         let (tx, rx) = mpsc::channel::<TrayAction>();

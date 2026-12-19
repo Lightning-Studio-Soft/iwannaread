@@ -34,8 +34,16 @@ pub(crate) const HOT_KEY_INVALID: i32 = -9879;
 /// only modifiers are Option or Option-Shift (refused to keep key loggers from
 /// seeing typed characters), and for other refusals.
 pub(crate) const INTERNAL: i32 = -9868;
+/// Carbon's `optionKey`.
+const OPTION: u32 = 0x800;
 /// Carbon's `optionKey | shiftKey`.
 const OPTION_SHIFT: u32 = 0x800 | 0x200;
+
+/// Whether macOS 15 and later refuse these Carbon modifiers for a hot key:
+/// Option alone or Option-Shift (Shift alone is not this rule).
+pub(crate) fn option_only(modifiers: u32) -> bool {
+    modifiers & OPTION != 0 && modifiers & !OPTION_SHIFT == 0
+}
 
 /// One key to bind.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -122,7 +130,7 @@ pub(crate) fn apply(
                 e.id.clone(),
                 format!("{key} (for {}) is kept by macOS", e.id),
             )),
-            Err(INTERNAL) if e.modifiers & OPTION_SHIFT != 0 && e.modifiers & !OPTION_SHIFT == 0 => {
+            Err(INTERNAL) if option_only(e.modifiers) => {
                 out.held.push((
                     e.id.clone(),
                     format!(
@@ -677,6 +685,17 @@ mod tests {
                 .contains("refuse Option and Option-Shift alone")
         );
         assert!(out.held[2].1.contains("(status -9868)"));
+    }
+
+    #[test]
+    fn only_option_and_option_shift_count_as_option_only() {
+        let mods = |t: &str| entries(&[key("a", t)]).unwrap()[0].modifiers;
+        assert!(!option_only(mods("Shift+F13")));
+        assert!(option_only(mods("Alt+X")));
+        assert!(option_only(mods("Alt+Shift+X")));
+        assert!(!option_only(mods("Ctrl+Alt+X")));
+        assert!(!option_only(mods("Super+Alt+Shift+X")));
+        assert!(!option_only(mods("F13")));
     }
 
     #[test]

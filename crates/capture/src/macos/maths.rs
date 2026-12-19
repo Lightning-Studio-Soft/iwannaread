@@ -231,9 +231,50 @@ impl WindowEntry {
     }
 }
 
+/// How often a display capture on the per-window fallback may rebuild its
+/// filter for a window of ours ScreenCaptureKit hasn't listed yet.
+pub const REBUILD_GAP: Duration = Duration::from_secs(3);
+
+/// Lets a filter rebuild through at most once per `gap` on the capture
+/// clock, so a window the window list shows but ScreenCaptureKit never lists
+/// can't make every frame a rebuild (and a dropped frame).
+#[derive(Debug, Clone, Copy)]
+pub struct RebuildLimiter {
+    gap: Duration,
+    last: Option<Duration>,
+}
+
+impl RebuildLimiter {
+    pub fn new(gap: Duration) -> Self {
+        Self { gap, last: None }
+    }
+
+    /// Whether a rebuild may run at `now`; if so, it counts from `now`.
+    pub fn allow(&mut self, now: Duration) -> bool {
+        if self.last.is_some_and(|l| now < l + self.gap) {
+            return false;
+        }
+        self.last = Some(now);
+        true
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn rebuilds_come_at_most_once_per_gap() {
+        let s = Duration::from_secs;
+        let mut l = RebuildLimiter::new(s(3));
+        assert!(l.allow(s(10)));
+        // A window ScreenCaptureKit never lists: every frame asks again.
+        assert!(!l.allow(s(10)));
+        assert!(!l.allow(Duration::from_millis(12_999)));
+        assert!(l.allow(s(13)));
+        assert!(!l.allow(s(14)));
+        assert!(l.allow(s(20)));
+    }
 
     fn retina() -> DisplayInfo {
         DisplayInfo {

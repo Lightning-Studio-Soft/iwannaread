@@ -41,11 +41,15 @@ on a locked session (agent-notes/machines.md "Mac test machine"). "Runs left on 
 - **The overlay.** A window capture shows only the game's window, so nothing over it. A display capture leaves this
   process out explicitly, because `sharingType = .none` is not enough: ScreenCaptureKit records such windows anyway on
   macOS 15 and later (research_notes, "Real time screen translator design", screen_capture.md). The filter excludes
-  this app when ScreenCaptureKit lists it in `SCShareableContent.applications` (its later windows too); otherwise it
-  excludes each of the app's windows (`SCContentFilter(display:excludingWindows:)`), and before each frame is handed
-  on, a window of ours that the filter misses rebuilds it (`updateContentFilter`) and the frames presented before the
-  new filter are dropped (`sck.rs` `keep_own_windows_out`). If the filter can't be rebuilt, a warning is logged and
-  `excludes_overlays()` turns false, so the pipeline knows the overlay may be read.
+  this app when ScreenCaptureKit lists it in `SCShareableContent.applications`: its later windows too, with no gap,
+  and `excludes_overlays()` is true. Otherwise the filter excludes each of the app's windows
+  (`SCContentFilter(display:excludingWindows:)`) as a best effort only: a window of ours the filter misses rebuilds it
+  (`updateContentFilter`, at most once every 3 s, `maths::RebuildLimiter`, so a window ScreenCaptureKit never lists
+  can't make every frame a rebuild) and drops the frames presented before the new filter (`sck.rs`
+  `keep_own_windows_out`). The window list is read when a frame is taken, not when it was drawn, so a short-lived
+  window of ours (the menu-bar menu, a tooltip, Settings closing) can still be in a frame. On this path
+  `excludes_overlays()` is false and a warning is logged once when the capture starts, so the pipeline's own guard
+  against reading the overlay takes over.
 - **No permission.** Without Screen Recording, `start` fails with `CaptureError::NotAllowed(NO_PERMISSION)` (a new
   variant whose text is the sentence; Linux and Windows still use `PermissionDenied`), so the pipeline's error shows
   `iwr_capture::NO_PERMISSION` ("iwannaread may not record the screen: allow it in System Settings, Privacy &
@@ -132,8 +136,8 @@ All of it is the code the app has for Linux and Windows, with the `cfg` widened 
 
 | What | Where | Result |
 |---|---|---|
-| Capture maths: scales, display choice, pixel sizes, window and display geometry, handles, `CMTime`, frame times, frame interval, which windows are pickable | `cargo test -p iwr-capture --lib -- macos_maths` on Linux | 10 passed |
-| Key mapping to Carbon modifiers and key codes; registration outcomes (taken, kept by macOS, a macOS shortcut, Option-Shift refused, any other refusal leaving the other keys bound) with a fake registrar; press filtering (keys, auto-repeat, other apps, clicks through an overlay); handles; the menu | `cargo test -p iwr-bus --lib` on Linux | 55 passed |
+| Capture maths: scales, display choice, pixel sizes, window and display geometry, handles, `CMTime`, frame times, frame interval, which windows are pickable, the filter rebuild limiter | `cargo test -p iwr-capture --lib -- macos_maths` on Linux | 11 passed |
+| Key mapping to Carbon modifiers and key codes; registration outcomes (taken, kept by macOS, a macOS shortcut, Option and Option-Shift refused but not Shift alone, any other refusal leaving the other keys bound) with a fake registrar; press filtering (keys, auto-repeat, other apps, clicks through an overlay); handles; the menu | `cargo test -p iwr-bus --lib` on Linux | 56 passed |
 | The macOS code compiles and passes clippy | `cargo clippy -p iwr-capture -p iwr-bus --lib --target aarch64-apple-darwin -- -D warnings`, `cargo clippy -p iwr-bus --all-targets --target aarch64-apple-darwin -- -D warnings`, `cargo clippy -p iwr-capture-probe --target aarch64-apple-darwin -- -D warnings` | clean |
 | The macOS defaults are the Linux ones with Control-Shift for Option-Shift | `cargo test -p iwr-store --lib settings` on Linux | passed |
 | Linux and Windows unchanged | `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test -p iwr-capture -p iwr-bus -p iwr-pipeline -p iwr-store`, `.#windows` `cargo check --workspace --all-targets --target x86_64-pc-windows-gnu`, `cargo deny check`, `scripts/notices.sh --check`, `scripts/packaging/flatpak-sources-check.sh` (after regenerating `cargo-sources.json`: seven new objc2 crates, nothing else changed) | all pass |
@@ -143,6 +147,10 @@ All of it is the code the app has for Linux and Windows, with the `cfg` widened 
 
 Tools for them are committed: `tools/capture-probe/src/mac.rs` (a test game, `list`, `displays`, `window`, `output`)
 and `crates/bus/examples/mac_platform_probe.rs` (hotkeys, the second provider, the menu-bar item, presses).
+
+First, before the steps below: `mac_platform_probe` asks for Option+F13 and Option+Shift+F14 (its `option_keys`
+line) and records how macOS 26 refuses them. The sentence for this refusal is keyed on `eventInternalErr` (-9868), which the forum
+thread reports for macOS 15; if macOS 26 answers otherwise, change `machotkey::INTERNAL` handling to match.
 
 1. `scripts/mac/sync.sh test -p iwr-capture -p iwr-bus -p iwr-pipeline`: the unit tests (they build already).
 2. From a Runner app with Screen Recording (agent-notes/machines.md "Mac test machine", "Privacy grants"):
@@ -169,4 +177,6 @@ capture includes a title bar exactly as described, whether clicks reach a listen
 on macOS 26, whether the annotated tap's target pid is the game for keys typed into it, and how the 5 s main-thread
 timeout behaves in the real app. Also: whether ScreenCaptureKit lists iwannaread in `SCShareableContent.applications`
 (else the per-window filter is used), that a display capture from the app never shows its own overlay, and that the
-Control-Shift defaults register on macOS 26.
+Control-Shift defaults register on macOS 26. The Control-Shift defaults take Control-Shift-A, H and P (and the other two) from text fields in other
+apps while iwannaread runs: Cocoa binds Control-Shift-A to select to the start of the line, and similar; the user can
+rebind them in Settings.
