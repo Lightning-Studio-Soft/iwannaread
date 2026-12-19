@@ -15,7 +15,7 @@
 //! held down counts once, not on every auto-repeat. Every other key is
 //! dropped on its virtual-key code alone and never logged.
 
-use std::sync::mpsc;
+use std::sync::{Mutex, mpsc};
 use std::thread::JoinHandle;
 use std::time::Duration;
 
@@ -38,6 +38,49 @@ use crate::press::{Press, PressSink, PressWatch};
 const PAGE_GENERIC: u16 = 0x01;
 const USAGE_MOUSE: u16 = 0x02;
 const USAGE_KEYBOARD: u16 = 0x06;
+
+/// Which watcher holds the process's Raw Input registration. Windows keeps one
+/// registration per device type per process, and the newest replaces the
+/// target window; `RIDEV_REMOVE` removes it whoever made it. A watcher whose
+/// thread outlives `Drop`'s bounded wait would otherwise, when it finally
+/// ends, remove the registration of the watcher that replaced it. Each
+/// registration gets a generation under the lock, and only the current one
+/// removes it.
+pub(crate) struct Holder(Mutex<u64>);
+
+static HOLDER: Holder = Holder::new();
+
+impl Holder {
+    pub(crate) const fn new() -> Self {
+        Self(Mutex::new(0))
+    }
+
+    fn lock(&self) -> std::sync::MutexGuard<'_, u64> {
+        self.0.lock().unwrap_or_else(|e| e.into_inner())
+    }
+
+    /// Runs `register`; when it succeeds, this caller is the holder and gets
+    /// its generation. A failed `register` leaves the old holder in place.
+    pub(crate) fn claim(&self, register: impl FnOnce() -> bool) -> Option<u64> {
+        let mut current = self.lock();
+        if !register() {
+            return None;
+        }
+        *current += 1;
+        Some(*current)
+    }
+
+    /// Runs `unregister` only when generation `mine` still holds the
+    /// registration; returns whether it ran.
+    pub(crate) fn release(&self, mine: u64, unregister: impl FnOnce()) -> bool {
+        let current = self.lock();
+        if *current != mine {
+            return false;
+        }
+        unregister();
+        true
+    }
+}
 
 /// What one raw input report says, reduced to what [`Advance`] looks at.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -172,14 +215,16 @@ fn run(game: HWND, sink: &PressSink, ready: &mpsc::Sender<Result<u32, String>>) 
     let size = std::mem::size_of::<RAWINPUTDEVICE>() as u32;
     let on = devices(hwnd, RIDEV_INPUTSINK);
     // SAFETY: `on` holds two valid entries of `size` bytes each.
-    if unsafe { RegisterRawInputDevices(on.as_ptr(), 2, size) } == 0 {
+    let Some(generation) =
+        HOLDER.claim(|| unsafe { RegisterRawInputDevices(on.as_ptr(), 2, size) } != 0)
+    else {
         let _ = ready.send(Err(
             "Windows refused raw input for the keyboard and mouse".into()
         ));
         // SAFETY: our own window, on its own thread.
         unsafe { DestroyWindow(hwnd) };
         return;
-    }
+    };
     // SAFETY: takes nothing.
     let _ = ready.send(Ok(unsafe { GetCurrentThreadId() }));
     let mut advance = Advance::default();
@@ -198,9 +243,13 @@ fn run(game: HWND, sink: &PressSink, ready: &mpsc::Sender<Result<u32, String>>) 
         // after WM_INPUT).
         unsafe { DispatchMessageW(&msg) };
     }
+    // Only while no newer watcher has registered since (`Holder`): a newer
+    // one's registration already points at its own window.
     let off = devices(std::ptr::null_mut(), RIDEV_REMOVE);
-    // SAFETY: as above; removal takes a null target.
-    unsafe { RegisterRawInputDevices(off.as_ptr(), 2, size) };
+    HOLDER.release(generation, || {
+        // SAFETY: as above; removal takes a null target.
+        unsafe { RegisterRawInputDevices(off.as_ptr(), 2, size) };
+    });
     // SAFETY: our own window, on its own thread.
     unsafe { DestroyWindow(hwnd) };
 }
@@ -303,6 +352,36 @@ mod tests {
         assert_eq!(parse_hwnd("0"), None);
         assert_eq!(parse_hwnd(""), None);
         assert_eq!(parse_hwnd("x11:0x1a"), None);
+    }
+
+    /// An old watcher whose thread ends after a new one registered must not
+    /// remove the new one's registration; the current one still removes its own.
+    #[test]
+    fn only_the_current_registration_is_removed() {
+        let holder = Holder::new();
+        let old = holder.claim(|| true).unwrap();
+        let new = holder.claim(|| true).unwrap();
+        assert_ne!(old, new);
+        let mut removed = 0;
+        assert!(!holder.release(old, || removed += 1));
+        assert_eq!(
+            removed, 0,
+            "the old watcher removed the new one's registration"
+        );
+        assert!(holder.release(new, || removed += 1));
+        assert_eq!(removed, 1);
+    }
+
+    /// A refused registration does not take the registration: the watcher that holds
+    /// it still removes it.
+    #[test]
+    fn a_refused_registration_leaves_the_holder() {
+        let holder = Holder::new();
+        let held = holder.claim(|| true).unwrap();
+        assert_eq!(holder.claim(|| false), None);
+        let mut removed = false;
+        assert!(holder.release(held, || removed = true));
+        assert!(removed);
     }
 
     /// The watcher starts, registers, and stops within the bound (Wine runs
