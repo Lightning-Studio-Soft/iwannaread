@@ -379,7 +379,7 @@ impl HotkeyProvider for WindowsHotkeys {
             }
         };
         for (_, why) in &outcome.held {
-            tracing::warn!(%why, "hotkey held by another program");
+            tracing::warn!(%why, "hotkey left unbound");
         }
         *self
             .held
@@ -791,16 +791,25 @@ mod tests {
     #[test]
     fn no_desktop_fails_the_whole_provider_and_leaves_nothing_bound() {
         let fake = Arc::new(Fake {
+            taken: vec![0x78], // F9: held by "another program"
             failing: vec![(0x79, ERROR_REQUIRES_INTERACTIVE_WINDOWSTATION)], // F10
             ..Fake::default()
         });
         let mut p = WindowsHotkeys::start(fake.clone(), Timing::NORMAL).unwrap();
+        // A first call that leaves one key held, so the list is not empty.
+        p.register(&[key("a", "Ctrl+Alt+F9"), key("c", "Ctrl+Alt+F11")])
+            .unwrap();
+        assert_eq!(p.unavailable().len(), 1);
+        assert_eq!(fake.bound.lock().unwrap().len(), 1);
         let err = p
             .register(&[key("a", "Ctrl+Alt+F9"), key("b", "Ctrl+Alt+F10")])
             .unwrap_err();
         assert!(matches!(err, HotkeyError::Unavailable(_)), "{err}");
         assert!(fake.bound.lock().unwrap().is_empty());
-        assert!(p.unavailable().is_empty());
+        assert!(
+            p.unavailable().is_empty(),
+            "the failed call cleared the list"
+        );
     }
 
     /// A register that times out is an error and leaves nothing bound, even

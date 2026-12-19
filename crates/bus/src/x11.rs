@@ -13,8 +13,13 @@
 //!   (X reports the lock keys as modifiers, and a grab matches the exact
 //!   state). Another client holding the key gives `BadAccess`: that key comes
 //!   back with an empty trigger (keyless in the app) and the others are
-//!   grabbed anyway; [`X11Hotkeys::held`] says why. Nothing stays grabbed
-//!   after a real error.
+//!   grabbed anyway; [`X11Hotkeys::held`] says why. So does any other refusal
+//!   of one key (the keyboard has no key for it, or the server answers its
+//!   grab with another error): that key is released from all four states,
+//!   comes back keyless with a sentence, and the others stay grabbed. Only a
+//!   failure of the connection itself is an error for the whole provider, and
+//!   then nothing stays grabbed. An invalid trigger, or one asked for twice,
+//!   is refused before anything changes (earlier grabs stay).
 //! - A reader thread blocks on `wait_for_event` and sends the action id to
 //!   `wait`/`poll`. Auto-repeat is made detectable (XKB), so holding a key
 //!   fires once.
@@ -372,16 +377,51 @@ fn refusal(err: GrabError, trigger: &Trigger, id: &str) -> Result<String, Hotkey
     }
 }
 
+/// Grab one key under every lock state with `grab_one`, and when any of them
+/// fails release all of them with `ungrab_one`, so a key that is reported as
+/// unbound is never partly grabbed. A connection failure releases nothing
+/// (the caller ungrabs everything).
+fn grab_all_states(
+    mut grab_one: impl FnMut(ModMask) -> Result<(), GrabError>,
+    mut ungrab_one: impl FnMut(ModMask),
+) -> Result<(), GrabError> {
+    for lock in lock_states() {
+        match grab_one(lock) {
+            Ok(()) => {}
+            Err(err @ GrabError::Connection(_)) => return Err(err),
+            Err(err) => {
+                for l in lock_states() {
+                    ungrab_one(l);
+                }
+                return Err(err);
+            }
+        }
+    }
+    Ok(())
+}
+
 impl X11Hotkeys {
-    /// Grab `keycode` + `mods` under every Num Lock / Caps Lock state.
+    /// Grab `keycode` + `mods` under every Num Lock / Caps Lock state, all or
+    /// none for a refusal.
     fn grab(&self, keycode: Keycode, mods: ModMask) -> Result<(), GrabError> {
-        for lock in lock_states() {
+        grab_all_states(
+            |lock| self.grab_one(keycode, mods | lock),
+            |lock| {
+                if let Ok(c) = self.conn.ungrab_key(keycode, self.root, mods | lock) {
+                    let _ = c.check();
+                }
+            },
+        )
+    }
+
+    fn grab_one(&self, keycode: Keycode, mods: ModMask) -> Result<(), GrabError> {
+        {
             let cookie = self
                 .conn
                 .grab_key(
                     false,
                     self.root,
-                    mods | lock,
+                    mods,
                     keycode,
                     GrabMode::ASYNC,
                     GrabMode::ASYNC,
@@ -390,11 +430,6 @@ impl X11Hotkeys {
             match cookie.check() {
                 Ok(()) => {}
                 Err(ReplyError::X11Error(e)) if e.error_kind == ErrorKind::Access => {
-                    for l in lock_states() {
-                        if let Ok(c) = self.conn.ungrab_key(keycode, self.root, mods | l) {
-                            let _ = c.check();
-                        }
-                    }
                     return Err(GrabError::Held);
                 }
                 Err(ReplyError::X11Error(e)) => {
@@ -670,6 +705,41 @@ mod tests {
             refused.contains("Ctrl+F24 (for snapshot) was refused") && refused.contains("Value"),
             "{refused}"
         );
+    }
+
+    #[test]
+    fn a_refusal_in_a_later_lock_state_releases_every_state() {
+        let mut grabbed = Vec::new();
+        let mut released = Vec::new();
+        let states = lock_states();
+        let r = grab_all_states(
+            |m| {
+                if m == states[2] {
+                    return Err(GrabError::Refused("Value".into()));
+                }
+                grabbed.push(m);
+                Ok(())
+            },
+            |m| released.push(m),
+        );
+        assert!(matches!(r, Err(GrabError::Refused(_))));
+        assert_eq!(grabbed, states[..2]);
+        assert_eq!(
+            released, states,
+            "every state is released, even ungrabbed ones"
+        );
+        // All four granted: nothing is released.
+        let mut released = Vec::new();
+        assert!(grab_all_states(|_| Ok(()), |m| released.push(m)).is_ok());
+        assert!(released.is_empty());
+        // A dead connection leaves the cleanup to the caller.
+        let mut released = Vec::new();
+        let r = grab_all_states(
+            |_| Err(GrabError::Connection("x".into())),
+            |m| released.push(m),
+        );
+        assert!(matches!(r, Err(GrabError::Connection(_))));
+        assert!(released.is_empty());
     }
 
     #[test]
