@@ -1,14 +1,14 @@
-# iwannaread run e2e on Windows 2026-12-18T20:14:20-05:00
-commit ea22f0fa
+# iwannaread run e2e on Windows 2026-12-18T20:38:06-05:00
+commit 3f2d000f
 profile: release
-built --release -p iwannaread -p iwr-stimulus:     Finished `release` profile [optimized] target(s) in 21.43s
-built --manifest-path spikes/win32-overlay/Cargo.toml --target-dir target/w32-spike --bin iwr-w32-probe:     Finished `dev` profile [unoptimized] target(s) in 0.02s
-  52ebbdf4cc5930a5ac783459c0291615e227949f66b3dc3bbb511016f65300eb  iwannaread.exe
+built --release -p iwannaread -p iwr-stimulus:     Finished `release` profile [optimized] target(s) in 27.88s
+built --manifest-path spikes/win32-overlay/Cargo.toml --target-dir target/w32-spike --bin iwr-w32-probe:     Finished `dev` profile [unoptimized] target(s) in 0.98s
+  cd6d68a996bf4c6cd8c8a48234d01cc40cc7b1c506d1e7edc38bef1df27fd468  iwannaread.exe
   89165fc58bb6538eee7fff6f05ff9df6cb8f766799c15849b1d3ef3aaa988e59  iwr-stimulus.exe
-  2d3fef2bfdbe4a6cbbcf885c8c3fbe27f585ec5f9a6a65d80473f032032dfc67  iwr-w32-probe.exe
+  01e9a9d08295667f8e7dab528c7994c84d2a37e9006145f1d0aee0e770af86bb  iwr-w32-probe.exe
   79df49bcbefb604c019785925daef859c0348280616364e28103d73d4152f6d7  onnxruntime.dll
 models on the PC: opus-mt-ja-en ppocrv6-small-rec ppocrv6-tiny-det
 session: done
 greyed out 2 regions in 12-file-chooser-local-ai.png
-line_shown to overlay_presented (ms), lines 2+: [653,654,639,632,643,4012,2066,732]; median 654.2652
+line_shown to overlay_presented (ms), lines 2+: [638,653,610,685,647,3985,1444,653]; median 653.5027
 checks: 82 passed, 0 failed

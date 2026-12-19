@@ -56,6 +56,7 @@ ctl status -> 0 (status)
 ctl status -> 0 (status)
 ctl status -> 0 (status)
 ctl status -> 0 (status)
+ctl status -> 0 (status)
 ctl setting local-choose x -> 0 {"reply":"ok"}
 ctl status -> 0 (status)
 ctl quit -> 0 {"reply":"ok"}
