@@ -80,9 +80,9 @@ Settings are a **sheet**, never a normal window: a normal window opened behind a
   | `capture_exclusion` | `NotExcluded` | `NotExcluded` | `Excluded` (`Win32::capture_exclusion` reads the build: `BlackedOut` before Windows 10 2004, `NotExcluded` under Wine) | `NotExcluded`: `sharingType = .none` keeps the panels out of legacy CGWindowList captures only; from macOS 15 other apps' ScreenCaptureKit captures can record them. iwannaread's own capture leaves them out with its content filter |
   | `needs_compositing_manager` | no | yes | no | no |
 
-- `check(spec)`: the contract first (`Invalid { field, reason }`), then `Unsupported { backend, field }` for what the platform cannot honour (`keyboard: OnDemand` on a Win32 overlay surface; `keyboard: Exclusive` on AppKit), `MissingPermission` for a permission the user has not given (macOS), `NotAvailable` for an unbuilt backend. The app opens nothing for a refused spec and logs `surface_refused`; it never degrades silently.
+- `check(spec)`: the contract first (`Invalid { field, reason }`), then `Unsupported { backend, field }` for what the platform cannot honour (`keyboard: OnDemand` on a Win32 or AppKit overlay surface; `keyboard: Exclusive` on AppKit), `MissingPermission` for a permission the user has not given (macOS), `NotAvailable` for an unbuilt backend. The app opens nothing for a refused spec and logs `surface_refused`; it never degrades silently.
 - `capture_exclusion(spec)`: what `exclude_from_capture` achieved. The self-OCR guard treats a capture as containing the overlay unless the capture source keeps it out (window capture, a capture card) or this is `Excluded` (`overlay_in_capture`; the pipeline's `overlay_hidden_from_capture`). `BlackedOut` still hides the game text under the overlay.
-- `iwannaread probe` prints the chosen backend's capabilities as `surface`, and `implemented: false` on Windows and macOS.
+- `iwannaread probe` prints the chosen backend's capabilities as `surface`; every backend is implemented (`Backend::implemented`).
 
 ## The host: iced_layershell
 

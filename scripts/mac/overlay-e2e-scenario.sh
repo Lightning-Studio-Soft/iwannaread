@@ -312,10 +312,12 @@ if [[ $DRY != 1 ]]; then
     record frontmost_after_sheet_click "{\"pid\":$(front),\"overlay\":$OPID,\"game\":$TPID}"
     shot 04-settings "$SX,$SY,$SW,$SH" sheet
     k0=$(lines "$OUT/game.jsonl")
-    "$R" keys "iwr" --expect-front "$(front)" >/dev/null
+    # Keys go only to the test's own apps: the runner refuses when anything
+    # else is frontmost, and a refusal fails the run (no keys sent proves nothing).
+    check sheet_keys_sent_to_a_test_app "$(tf "$R" keys "iwr" --expect-front "$TPID,$OPID")"
     sleep 0.4
     check keys_while_sheet_is_key_do_not_reach_the_game "$(tf [ -z "$(game_keys "$k0")" ])" "\"$(game_keys "$k0")\""
-    "$R" keys $'\e' --expect-front "$(front)" >/dev/null
+    check escape_sent_to_a_test_app "$(tf "$R" keys $'\e' --expect-front "$TPID,$OPID")"
     sleep 1
     close_mark=$(lines "$OUT/game.jsonl")
     check escape_closes_the_sheet "$(tf [ "$(S .settings_open)" == false ])"

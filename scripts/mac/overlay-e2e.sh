@@ -40,6 +40,11 @@ mkdir -p "$dst"
 # frontmost-initial.json names the person's own app: it stays on the Mac.
 mac "cd $out && COPYFILE_DISABLE=1 tar --no-xattrs --no-mac-metadata -cf - --exclude 'frontmost-*' --exclude ctl-target --exclude '*.sock' ." |
   tar -xf - -C "$dst" || exit 1
+# runner.out and runner.err are written by `open` until the runner exits, after
+# the scenario's own redaction: replace the Mac's home folder and any UUID here.
+for f in "$dst/runner.out" "$dst/runner.err"; do
+  [[ -f $f ]] && sed -i -E 's#/Users/[^/[:space:]"]+#~#g; s/[0-9A-Fa-f]{8}(-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}/uuid/g' "$f"
+done
 # Grey out what is not the test's own windows (shots.tsv: name, kind, rect
 # in points): the rounded corners of the game's window and of the sheet,
 # where the desktop shows, and the strip above a full-screen game (the menu
