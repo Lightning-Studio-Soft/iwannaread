@@ -53,7 +53,7 @@ prof=${W32E_PROFILE:-debug}
 rel=; [ "$prof" = release ] && rel="--release "
 note "profile: $prof"
 if [ "${W32E_SKIP_BUILD:-}" != 1 ]; then
-  for m in "$rel${W32E_CARGO_EXTRA:+$W32E_CARGO_EXTRA }-p iwannaread -p iwr-stimulus" "--manifest-path spikes/win32-overlay/Cargo.toml --target-dir target/w32-spike --bin iwr-w32-probe"; do
+  for m in "$rel${W32E_CARGO_EXTRA:+$W32E_CARGO_EXTRA }-p iwannaread -p iwannaread-cli -p iwr-stimulus" "--manifest-path spikes/win32-overlay/Cargo.toml --target-dir target/w32-spike --bin iwr-w32-probe"; do
     if "$repo/scripts/windows/sync.sh" run "build -j 8 $m" >/dev/null; then
       note "built $m: $(grep -E '^ *Finished' "$repo/.cache/windows/win-run.log" | tr -d '\r')"
     else
@@ -70,9 +70,9 @@ if [ "$(ssh_ "powershell -NoProfile -Command \"if (Test-Path '$run\\bin\\NotoSan
   scp -q "$font" "$host:iwannaread-test/.cache/win-run-e2e/bin/NotoSansCJK-Regular.ttc" 2> >(quiet)
 fi
 scp -q "$repo/scripts/e2e/pipeline-vn.txt" "$host:iwannaread-test/.cache/win-run-e2e/bin/" 2> >(quiet)
-copy="Copy-Item -Force '$tree\\target\\$prof\\iwannaread.exe','$tree\\target\\$prof\\iwr-stimulus.exe','$tree\\target\\w32-spike\\debug\\iwr-w32-probe.exe','$tree\\.cache\\ort\\pkg\\runtimes\\win-x64\\native\\onnxruntime.dll' '$run\\bin\\';"
+copy="Copy-Item -Force '$tree\\target\\$prof\\iwannaread.exe','$tree\\target\\$prof\\iwr-stimulus.exe','$tree\\target\\w32-spike\\debug\\iwr-w32-probe.exe','$tree\\.cache\\ort\\pkg\\runtimes\\win-x64\\native\\onnxruntime.dll' '$run\\bin\\'; Copy-Item -Force '$tree\\target\\$prof\\iwannaread-cli.exe' '$run\\bin\\iwannaread.com';"
 [ "${W32E_SKIP_BUILD:-}" = 1 ] && copy=
-ssh_ "powershell -NoProfile -Command \"$copy Get-FileHash '$run\\bin\\*.exe','$run\\bin\\*.dll' -Algorithm SHA256 | ForEach-Object { \$_.Hash.ToLower() + '  ' + (Split-Path -Leaf \$_.Path) }\"" |
+ssh_ "powershell -NoProfile -Command \"$copy Get-FileHash '$run\\bin\\*.exe','$run\\bin\\*.com','$run\\bin\\*.dll' -Algorithm SHA256 | ForEach-Object { \$_.Hash.ToLower() + '  ' + (Split-Path -Leaf \$_.Path) }\"" |
   tr -d '\r' | sed 's/^/  /' | tee -a "$summary"
 note "models on the PC: $(ssh_ 'powershell -NoProfile -Command "if (Test-Path $env:LOCALAPPDATA\iwannaread\models) { (Get-ChildItem $env:LOCALAPPDATA\iwannaread\models -Directory).Name -join \" \" } else { \"none\" }"' | tr -d '\r')"
 scp -q "$repo/scripts/windows/run-e2e.ps1" "$repo/spikes/win32-overlay/scripts/windows-session.ps1" \
