@@ -58,13 +58,15 @@ pub fn install() {
     let Ok(file) = File::options().create(true).append(true).open(&path) else {
         return;
     };
-    let mut f = &file;
-    let _ = writeln!(
-        f,
-        "== pid {} started {:?}",
+    // One write per line: every iwannaread process of a run (ctl ones too)
+    // appends to the same file, and separate writes interleave.
+    let line = format!(
+        "== pid {} started {:?}\n",
         std::process::id(),
         std::env::args().collect::<Vec<_>>()
     );
+    let mut f = &file;
+    let _ = f.write_all(line.as_bytes());
     if LOG.set(file).is_err() {
         return;
     }
@@ -130,13 +132,13 @@ unsafe extern "system" fn handler(info: *mut EXCEPTION_POINTERS) -> i32 {
         // SAFETY: no arguments.
         let tid = unsafe { GetCurrentThreadId() };
         let thread = std::thread::current();
-        let _ = writeln!(
-            f,
-            "== exception {code:#010x} {what}{access} at {} (flags {:#x}) on thread {tid} {:?}",
+        let head = format!(
+            "== exception {code:#010x} {what}{access} at {} (flags {:#x}) on thread {tid} {:?}\n",
             module_offset(addr),
             rec.ExceptionFlags,
             thread.name().unwrap_or("(unnamed)"),
         );
+        let _ = f.write_all(head.as_bytes());
         let _ = f.flush();
         let mut frames = [std::ptr::null_mut::<core::ffi::c_void>(); 62];
         // SAFETY: the buffer's length is passed with it.
@@ -148,11 +150,14 @@ unsafe extern "system" fn handler(info: *mut EXCEPTION_POINTERS) -> i32 {
                 std::ptr::null_mut(),
             )
         } as usize;
+        let mut raw = String::new();
         for (i, ip) in frames[..n.min(frames.len())].iter().enumerate() {
-            let _ = writeln!(f, "  raw {i:2}: {}", module_offset(*ip as usize));
+            raw += &format!("  raw {i:2}: {}\n", module_offset(*ip as usize));
         }
+        let _ = f.write_all(raw.as_bytes());
         let _ = f.flush();
-        let _ = writeln!(f, "{}", std::backtrace::Backtrace::force_capture());
+        let bt = format!("{}\n", std::backtrace::Backtrace::force_capture());
+        let _ = f.write_all(bt.as_bytes());
         let _ = f.flush();
     }
     BUSY.store(false, Ordering::Release);

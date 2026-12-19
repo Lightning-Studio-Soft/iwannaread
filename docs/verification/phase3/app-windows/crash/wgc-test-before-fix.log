@@ -1,0 +1,12 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.05s
+     Running unittests src\lib.rs (target\debug\deps\iwr_capture-8e6c65a8d27457e8.exe)
+
+running 1 test
+error: test failed, to rerun pass `-p iwr-capture --lib`
+
+Caused by:
+  process didn't exit successfully: `C:\Users\USER\iwannaread-test\target\debug\deps\iwr_capture-8e6c65a8d27457e8.exe the_capture_check_survives` (exit code: 0xc0000005, STATUS_ACCESS_VIOLATION)
+note: test exited abnormally; to see the full output pass --no-capture to the harness.
+error: 1 target failed:
+    `-p iwr-capture --lib`
+exit 101

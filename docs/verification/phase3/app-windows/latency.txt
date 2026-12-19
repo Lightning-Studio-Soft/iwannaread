@@ -1,1 +1,1 @@
-line_shown to overlay_presented (ms), lines 2+: [556,553,559,664,547]; median 556.4725
+line_shown to overlay_presented (ms), lines 2+: [653,654,639,632,643,4012,2066,732]; median 654.2652
