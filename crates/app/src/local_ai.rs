@@ -95,13 +95,20 @@ pub fn translator(engine: &Engine, legacy_url: &str) -> Result<TranslatorChoice,
         });
     }
     if let Some(text) = engine_download_text(m) {
-        return Err(format!(
-            "{text} Translating with the built-in engine until then."
-        ));
+        return Err(downloading_notice(&text));
     }
     Err(m.status().waiting_text().unwrap_or_else(|| {
         "Local AI is starting… Translating with the built-in engine until then.".into()
     }))
+}
+
+/// The overlay's notice while llama.cpp's server downloads. It starts with
+/// "Local AI" and says what translates meanwhile, so `run` shows it as it is
+/// (before, it read "Local AI is not available: Downloading llama.cpp's
+/// server: 8 of 39 MB… Translating with the built-in engine until then.
+/// Translating with the built-in engine until then.").
+pub(crate) fn downloading_notice(progress: &str) -> String {
+    format!("Local AI is starting: {progress} Translating with the built-in engine until then.")
 }
 
 /// While `Manager` downloads llama.cpp's server (Windows and macOS, first

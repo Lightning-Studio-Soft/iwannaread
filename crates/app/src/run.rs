@@ -964,6 +964,28 @@ mod tests {
         );
     }
 
+    /// Local AI downloading its server: the notice says so once, in its own
+    /// words, not "is not available" with the fallback sentence twice.
+    #[test]
+    fn local_ai_downloading_its_server_is_said_once() {
+        let local = Engine::LocalAi {
+            way: iwr_store::settings::LocalWay::Managed,
+            model: "hy-mt3-1.8b".into(),
+            url: None,
+        };
+        let text =
+            crate::local_ai::downloading_notice("Downloading llama.cpp's server: 8 of 39 MB…");
+        let (t, notice) = saved_or_built_in(&local, Err(text.clone()));
+        assert_eq!(t.name(), "opus-mt");
+        let notice = notice.unwrap();
+        assert_eq!(notice, text);
+        assert!(
+            notice.starts_with("Local AI is starting: Downloading"),
+            "{notice}"
+        );
+        assert_eq!(notice.matches("until then").count(), 1, "{notice}");
+    }
+
     #[test]
     fn options_and_defaults() {
         let o = parse(
