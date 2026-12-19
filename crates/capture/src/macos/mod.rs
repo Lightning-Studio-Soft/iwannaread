@@ -18,10 +18,14 @@
 //!   ScreenCaptureKit records `sharingType = .none` windows anyway on macOS 15
 //!   and later, so that setting is not relied on. The filter excludes this app
 //!   when it is in `SCShareableContent.applications` (its later windows too),
-//!   or else each of its windows, rebuilt before a frame is handed on whenever
-//!   it has a window the filter misses (frames older than the new filter are
-//!   dropped). If the filter cannot be rebuilt,
-//!   [`CaptureSource::excludes_overlays`] turns false and a warning is logged.
+//!   and only then (or for a window capture) is
+//!   [`CaptureSource::excludes_overlays`] true. Otherwise, as a best effort, it
+//!   excludes each window of ours it knows, rebuilt at most once every 3 s when
+//!   it misses one; a short-lived window can still be in a frame, so
+//!   `excludes_overlays` is false on that path, a warning is logged once, and
+//!   the pipeline's self-OCR guard takes over. A rebuild that finds the app
+//!   listed switches to the whole-app filter (frames older than the new filter
+//!   are dropped).
 
 pub(crate) mod cg;
 pub(crate) mod maths;
