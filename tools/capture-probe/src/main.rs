@@ -61,8 +61,18 @@ fn main() {
     std::process::exit(win::main());
 }
 
-#[cfg(not(any(target_os = "linux", windows)))]
+#[cfg(target_os = "macos")]
+mod mac;
+
+/// macOS: `game`, `list`, `displays`, `window`, `output` on a real desktop
+/// (`mac.rs`; docs/phase4/platform.md).
+#[cfg(target_os = "macos")]
 fn main() {
-    eprintln!("iwr-capture-probe runs only on Linux and Windows");
+    std::process::exit(mac::main());
+}
+
+#[cfg(not(any(target_os = "linux", windows, target_os = "macos")))]
+fn main() {
+    eprintln!("iwr-capture-probe runs only on Linux, Windows and macOS");
     std::process::exit(2);
 }

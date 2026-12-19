@@ -38,6 +38,19 @@ windows-sys = { version = "0.61", features = [
   "Win32_UI_WindowsAndMessaging",
 ] }
 
+# macOS: Carbon hot keys (linked directly), the menu-bar item (AppKit), a
+# listen-only event tap for read on press (CoreGraphics, CoreFoundation run
+# loop), the main dispatch queue, and mach_absolute_time for timestamps
+# (objc2 bindings: Zlib OR Apache-2.0 OR MIT; libc: MIT OR Apache-2.0).
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+dispatch2 = "0.3"
+objc2-foundation = "0.3"
+objc2-app-kit = "0.3"
+objc2-core-foundation = "0.3"
+objc2-core-graphics = "0.3"
+libc = "0.2"
+
 [target.'cfg(target_os = "linux")'.dependencies]
 # xdg-desktop-portal GlobalShortcuts (hotkey rung 2).
 ashpd = { version = "0.13", default-features = false, features = ["tokio", "global_shortcuts"] }

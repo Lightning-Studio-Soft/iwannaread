@@ -1,0 +1,362 @@
+//! macOS mode: ScreenCaptureKit checks on a real Mac desktop
+//! (docs/phase4/platform.md).
+//!
+//! - `game [--title T] [--overlay none|shown|hidden] [--script]`: the test
+//!   game, an AppKit window of 640x400 points filled with 40,120,200 under a
+//!   10,20,40 strip 40 points high. `--overlay` adds a borderless panel over
+//!   it, an orange 255,128,0 square: `shown` with `sharingType = .readOnly`
+//!   (captures see it), `hidden` with `.none` (the overlay's setting). With
+//!   `--script` it moves by 200,120 points at 3 s, resizes to 800x500 at 5 s,
+//!   minimises at 7 s, restores at 9 s and quits at 12 s, printing each step
+//!   as a JSON line with its time on the capture clock.
+//! - `list`: the picker's windows; only titles starting with `GAME` are named,
+//!   the rest are counted.
+//! - `displays`: the displays and their scales.
+//! - `window --title T [--secs N] [--out DIR]`: capture the window for N
+//!   seconds (default 3); one JSON line per frame (size, damage, geometry,
+//!   time, centre and strip pixels); the first frame as `DIR/window.png`.
+//! - `output [--name ID] [--crop x,y,w,h] [--out PNG] [--probe x,y;...]`: one
+//!   display frame, its geometry and the probed pixels; the crop as a PNG.
+//!
+//! Captures need Screen Recording for the app that runs this (a Runner app
+//! bundle started with `open`, not an SSH shell).
+
+use std::time::{Duration, Instant};
+
+use iwr_capture::{CaptureSource, CaptureTarget, Frame, SckCapture};
+use iwr_core::Rect;
+use serde_json::{Value, json};
+
+type R<T> = Result<T, String>;
+
+fn arg(args: &[String], name: &str) -> Option<String> {
+    let i = args.iter().position(|a| a == name)?;
+    args.get(i + 1).cloned()
+}
+
+fn flag(args: &[String], name: &str) -> bool {
+    args.iter().any(|a| a == name)
+}
+
+fn ints(s: &str) -> R<Vec<i64>> {
+    s.split(',')
+        .map(|v| v.trim().parse().map_err(|_| format!("not a number: {v}")))
+        .collect()
+}
+
+fn now_ms() -> f64 {
+    iwr_capture::clock::monotonic_now().as_secs_f64() * 1000.0
+}
+
+fn frame_json(f: &Frame) -> Value {
+    let centre = f.rgb_at(f.width / 2, f.height / 2);
+    // The strip, 5 points below the top: 10 pixels at 2x.
+    let strip = f.rgb_at(f.width / 2, 10.min(f.height.saturating_sub(1)));
+    json!({
+        "seq": f.sequence,
+        "size": [f.width, f.height],
+        "source": f.source,
+        "damage": f.damage.iter().map(|d| [d.x, d.y, d.width, d.height]).collect::<Vec<_>>(),
+        "timestamp_ms": f.timestamp.as_secs_f64() * 1000.0,
+        "arrival_ms": now_ms(),
+        "geometry": f.geometry,
+        "centre": centre,
+        "strip": strip,
+    })
+}
+
+fn save_png(f: &Frame, crop: Option<Rect>, path: &str) -> R<()> {
+    let g = match crop {
+        Some(r) => f.crop(r),
+        None => f.clone(),
+    };
+    image::RgbImage::from_raw(g.width, g.height, g.to_rgb8())
+        .ok_or("bad frame size")?
+        .save(path)
+        .map_err(|e| format!("{path}: {e}"))
+}
+
+fn find(title: &str) -> R<String> {
+    iwr_capture::list_windows_macos()
+        .into_iter()
+        .find(|w| w.title == title)
+        .map(|w| w.handle)
+        .ok_or_else(|| format!("no window titled {title:?}"))
+}
+
+fn list_cmd() -> R<Value> {
+    let all = iwr_capture::list_windows_macos();
+    let ours: Vec<Value> = all
+        .iter()
+        .filter(|w| w.title.starts_with("GAME"))
+        .map(|w| json!({"handle": w.handle, "title": w.title}))
+        .collect();
+    Ok(json!({
+        "games": ours,
+        "others": all.len() - ours.len(),
+        "screen_recording": iwr_capture::screen_recording_allowed(),
+    }))
+}
+
+fn displays_cmd() -> R<Value> {
+    let ds: Vec<Value> = iwr_capture::displays()
+        .iter()
+        .map(|d| json!({"id": d.id, "bounds": d.bounds, "pixels": [d.pixel_width, d.pixel_height], "scale": d.scale(), "main": d.main}))
+        .collect();
+    Ok(json!({"displays": ds}))
+}
+
+fn window_cmd(args: &[String]) -> R<Value> {
+    let title = arg(args, "--title").unwrap_or_else(|| "GAME mac".into());
+    let secs: f64 = arg(args, "--secs")
+        .and_then(|s| s.parse().ok())
+        .unwrap_or(3.0);
+    let out = arg(args, "--out");
+    let handle = find(&title)?;
+    let mut c = SckCapture::new();
+    let started = now_ms();
+    c.start(
+        CaptureTarget::Window {
+            handle: handle.clone(),
+        },
+        30,
+    )
+    .map_err(|e| e.to_string())?;
+    let end = Instant::now() + Duration::from_secs_f64(secs);
+    let mut first = None;
+    let mut n = 0;
+    while Instant::now() < end {
+        match c.next_frame(Duration::from_millis(200)) {
+            Ok(Some(f)) => {
+                println!("{}", frame_json(&f));
+                n += 1;
+                if first.is_none() {
+                    first = Some(f);
+                }
+            }
+            Ok(None) => {}
+            Err(e) => {
+                println!("{}", json!({"error": e.to_string(), "at_ms": now_ms()}));
+                break;
+            }
+        }
+    }
+    if let (Some(dir), Some(f)) = (&out, &first) {
+        save_png(f, None, &format!("{dir}/window.png"))?;
+    }
+    let stats = serde_json::to_value(c.stats()).unwrap_or_default();
+    c.stop();
+    Ok(json!({"handle": handle, "frames": n, "started_ms": started, "stats": stats}))
+}
+
+fn output_cmd(args: &[String]) -> R<Value> {
+    let name = arg(args, "--name").unwrap_or_default();
+    let mut c = SckCapture::new();
+    c.start(CaptureTarget::Output { name }, 30)
+        .map_err(|e| e.to_string())?;
+    let deadline = Instant::now() + Duration::from_secs(5);
+    let f = loop {
+        if let Some(f) = c
+            .next_frame(Duration::from_millis(500))
+            .map_err(|e| e.to_string())?
+        {
+            break f;
+        }
+        if Instant::now() > deadline {
+            return Err("no display frame in 5 s".into());
+        }
+    };
+    let crop = arg(args, "--crop")
+        .map(|s| ints(&s))
+        .transpose()?
+        .filter(|v| v.len() == 4)
+        .map(|v| Rect::new(v[0] as f32, v[1] as f32, v[2] as f32, v[3] as f32));
+    let probes: Vec<Value> = match arg(args, "--probe") {
+        Some(s) => s
+            .split(';')
+            .map(|p| {
+                let v = ints(p)?;
+                let (x, y) = (
+                    v.first().copied().unwrap_or(0),
+                    v.get(1).copied().unwrap_or(0),
+                );
+                let px = (x >= 0 && y >= 0 && x < i64::from(f.width) && y < i64::from(f.height))
+                    .then(|| f.rgb_at(x as u32, y as u32));
+                Ok(json!({"at": [x, y], "rgb": px}))
+            })
+            .collect::<R<Vec<_>>>()?,
+        None => Vec::new(),
+    };
+    if let Some(path) = arg(args, "--out") {
+        save_png(&f, crop, &path)?;
+    }
+    let v = json!({"frame": frame_json(&f), "probes": probes, "excludes_overlays": c.excludes_overlays()});
+    c.stop();
+    Ok(v)
+}
+
+pub fn main() -> i32 {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let rest = args.get(1..).unwrap_or(&[]);
+    let r = match args.first().map(String::as_str) {
+        Some("game") => return game::run(rest),
+        Some("list") => list_cmd(),
+        Some("displays") => displays_cmd(),
+        Some("window") => window_cmd(rest),
+        Some("output") => output_cmd(rest),
+        _ => Err("usage: iwr-capture-probe game|list|displays|window|output (macOS)".into()),
+    };
+    match r {
+        Ok(v) => {
+            println!("{v}");
+            0
+        }
+        Err(e) => {
+            println!("{}", json!({"error": e}));
+            1
+        }
+    }
+}
+
+/// The test game and its overlay (AppKit, on the main thread).
+mod game {
+    use objc2::rc::Retained;
+    use objc2::{MainThreadMarker, MainThreadOnly};
+    use objc2_app_kit::{
+        NSApplication, NSApplicationActivationPolicy, NSAutoresizingMaskOptions,
+        NSBackingStoreType, NSBox, NSBoxType, NSColor, NSPanel, NSView, NSWindow,
+        NSWindowSharingType, NSWindowStyleMask,
+    };
+    use objc2_foundation::{NSPoint, NSRect, NSSize, NSString};
+    use serde_json::json;
+
+    use super::{arg, flag, now_ms};
+
+    fn colour(r: f64, g: f64, b: f64) -> Retained<NSColor> {
+        NSColor::colorWithSRGBRed_green_blue_alpha(r / 255.0, g / 255.0, b / 255.0, 1.0)
+    }
+
+    /// A borderless box filled with one colour.
+    fn fill(mtm: MainThreadMarker, frame: NSRect, c: &NSColor) -> Retained<NSBox> {
+        let b = NSBox::initWithFrame(NSBox::alloc(mtm), frame);
+        b.setBoxType(NSBoxType::Custom);
+        b.setBorderWidth(0.0);
+        b.setTitlePosition(objc2_app_kit::NSTitlePosition::NoTitle);
+        b.setFillColor(c);
+        b
+    }
+
+    fn step(name: &str, w: &NSWindow) {
+        let f = w.frame();
+        println!(
+            "{}",
+            json!({"step": name, "at_ms": now_ms(), "frame_points": [f.origin.x, f.origin.y, f.size.width, f.size.height]})
+        );
+    }
+
+    pub fn run(args: &[String]) -> i32 {
+        let Some(mtm) = MainThreadMarker::new() else {
+            return 2;
+        };
+        let title = arg(args, "--title").unwrap_or_else(|| "GAME mac".into());
+        let app = NSApplication::sharedApplication(mtm);
+        app.setActivationPolicy(NSApplicationActivationPolicy::Regular);
+        let rect = NSRect::new(NSPoint::new(200.0, 200.0), NSSize::new(640.0, 400.0));
+        // SAFETY: a plain titled window, released by us (not on close).
+        let w = unsafe {
+            let w = NSWindow::initWithContentRect_styleMask_backing_defer(
+                NSWindow::alloc(mtm),
+                rect,
+                NSWindowStyleMask::Titled
+                    | NSWindowStyleMask::Closable
+                    | NSWindowStyleMask::Miniaturizable
+                    | NSWindowStyleMask::Resizable,
+                NSBackingStoreType::Buffered,
+                false,
+            );
+            w.setReleasedWhenClosed(false);
+            w
+        };
+        w.setTitle(&NSString::from_str(&title));
+        w.setBackgroundColor(Some(&colour(40.0, 120.0, 200.0)));
+        let content = NSView::initWithFrame(
+            NSView::alloc(mtm),
+            NSRect::new(NSPoint::new(0.0, 0.0), rect.size),
+        );
+        let strip = fill(
+            mtm,
+            NSRect::new(NSPoint::new(0.0, 360.0), NSSize::new(640.0, 40.0)),
+            &colour(10.0, 20.0, 40.0),
+        );
+        strip.setAutoresizingMask(
+            NSAutoresizingMaskOptions::ViewWidthSizable | NSAutoresizingMaskOptions::ViewMinYMargin,
+        );
+        content.addSubview(&strip);
+        w.setContentView(Some(&content));
+        w.makeKeyAndOrderFront(None);
+        #[allow(deprecated)]
+        app.activateIgnoringOtherApps(true);
+        let overlay = arg(args, "--overlay").filter(|o| o != "none").map(|mode| {
+            let r = NSRect::new(NSPoint::new(400.0, 300.0), NSSize::new(120.0, 120.0));
+            // A borderless, non-activating panel over the game.
+            let p = NSPanel::initWithContentRect_styleMask_backing_defer(
+                NSPanel::alloc(mtm),
+                r,
+                NSWindowStyleMask::Borderless | NSWindowStyleMask::NonactivatingPanel,
+                NSBackingStoreType::Buffered,
+                false,
+            );
+            p.setLevel(3);
+            p.setIgnoresMouseEvents(true);
+            p.setOpaque(true);
+            p.setBackgroundColor(Some(&colour(255.0, 128.0, 0.0)));
+            p.setSharingType(if mode == "hidden" {
+                NSWindowSharingType::None
+            } else {
+                NSWindowSharingType::ReadOnly
+            });
+            p.orderFrontRegardless();
+            p
+        });
+        step("shown", &w);
+        if flag(args, "--script") {
+            schedule(&w, 3.0, |w| {
+                let f = w.frame();
+                w.setFrameOrigin(NSPoint::new(f.origin.x + 200.0, f.origin.y - 120.0));
+                step("moved", w);
+            });
+            schedule(&w, 5.0, |w| {
+                let c = w.contentRectForFrameRect(w.frame());
+                let target = NSRect::new(c.origin, NSSize::new(800.0, 500.0));
+                w.setFrame_display(w.frameRectForContentRect(target), true);
+                step("resized", w);
+            });
+            schedule(&w, 7.0, |w| {
+                w.miniaturize(None);
+                step("minimised", w);
+            });
+            schedule(&w, 9.0, |w| {
+                w.deminiaturize(None);
+                step("restored", w);
+            });
+            schedule(&w, 12.0, |_| std::process::exit(0));
+        }
+        app.run();
+        drop(overlay);
+        0
+    }
+
+    /// Run `f` on the main queue `secs` from now.
+    fn schedule(w: &Retained<NSWindow>, secs: f64, f: fn(&NSWindow)) {
+        let Some(mtm) = MainThreadMarker::new() else {
+            return;
+        };
+        let w = dispatch2::MainThreadBound::new(w.clone(), mtm);
+        let when = dispatch2::DispatchTime::NOW.time((secs * 1e9) as i64);
+        let _ = dispatch2::DispatchQueue::main().after(when, move || {
+            if let Some(mtm) = MainThreadMarker::new() {
+                f(w.get(mtm));
+            }
+        });
+    }
+}

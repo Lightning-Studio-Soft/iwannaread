@@ -2963,9 +2963,16 @@ name = "iwr-bus"
 version = "0.1.0"
 dependencies = [
  "ashpd",
+ "dispatch2",
  "futures",
  "iwr-core",
  "ksni",
+ "libc",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-core-foundation",
+ "objc2-core-graphics",
+ "objc2-foundation 0.3.2",
  "rustix 1.1.6",
  "serde",
  "serde_json",
@@ -3019,9 +3026,13 @@ dependencies = [
 name = "iwr-capture-probe"
 version = "0.1.0"
 dependencies = [
+ "dispatch2",
  "image",
  "iwr-capture",
  "iwr-core",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-foundation 0.3.2",
  "serde_json",
  "windows-sys 0.61.2",
  "x11rb 0.14.0",

@@ -267,6 +267,88 @@ impl Trigger {
     }
 }
 
+/// A [`Trigger`] as Carbon's `RegisterEventHotKey` wants it on macOS:
+/// modifier flags and a virtual key code (`kVK_*`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct MacKey {
+    /// `cmdKey` 0x100 (the logo key), `shiftKey` 0x200, `optionKey` 0x800
+    /// (Alt), `controlKey` 0x1000.
+    pub modifiers: u32,
+    /// `kVK_*`: the key's position on the keyboard (`kVK_ANSI_A` is the key
+    /// in the place of A on a US layout), `F1` to `F20`, and the named keys.
+    pub keycode: u32,
+}
+
+/// `kVK_ANSI_A` to `kVK_ANSI_Z`, in letter order.
+const MAC_LETTERS: [u32; 26] = [
+    0x00, 0x0B, 0x08, 0x02, 0x0E, 0x03, 0x05, 0x04, 0x22, 0x26, 0x28, 0x25, 0x2E, 0x2D, 0x1F, 0x23,
+    0x0C, 0x0F, 0x01, 0x11, 0x20, 0x09, 0x0D, 0x07, 0x10, 0x06,
+];
+/// `kVK_ANSI_0` to `kVK_ANSI_9`.
+const MAC_DIGITS: [u32; 10] = [0x1D, 0x12, 0x13, 0x14, 0x15, 0x17, 0x16, 0x1A, 0x1C, 0x19];
+/// `kVK_F1` to `kVK_F20` (macOS has no F21 to F24).
+const MAC_FUNCTION: [u32; 20] = [
+    0x7A, 0x78, 0x63, 0x76, 0x60, 0x61, 0x62, 0x64, 0x65, 0x6D, 0x67, 0x6F, 0x69, 0x6B, 0x71, 0x6A,
+    0x40, 0x4F, 0x50, 0x5A,
+];
+
+impl Trigger {
+    /// The modifiers and key code for `RegisterEventHotKey`. Letters and
+    /// digits are key positions (the US layout's), as in Carbon and most Mac
+    /// shortcut tools; Ctrl is Control, Alt is Option and Super is Command.
+    /// F21 to F24 do not exist on a Mac and are refused. Pure: it runs on any
+    /// OS.
+    pub fn to_macos(&self) -> Result<MacKey, HotkeyError> {
+        let bad = || HotkeyError::InvalidTrigger(self.describe());
+        let mut modifiers = 0;
+        for (on, flag) in [
+            (self.logo, 0x100),
+            (self.shift, 0x200),
+            (self.alt, 0x800),
+            (self.ctrl, 0x1000),
+        ] {
+            if on {
+                modifiers |= flag;
+            }
+        }
+        let mut chars = self.key.chars();
+        let keycode = match (chars.next(), chars.next()) {
+            (Some(c), None) if c.is_ascii_alphabetic() => {
+                MAC_LETTERS[(c.to_ascii_lowercase() as u8 - b'a') as usize]
+            }
+            (Some(c), None) if c.is_ascii_digit() => MAC_DIGITS[(c as u8 - b'0') as usize],
+            _ => {
+                let function = self
+                    .key
+                    .strip_prefix('F')
+                    .and_then(|n| n.parse::<usize>().ok())
+                    .filter(|n| (1..=20).contains(n));
+                match (function, self.key.as_str()) {
+                    (Some(n), _) => MAC_FUNCTION[n - 1],
+                    (_, "BackSpace") => 0x33,
+                    (_, "Tab") => 0x30,
+                    (_, "Return") => 0x24,
+                    (_, "Escape") => 0x35,
+                    (_, "space") => 0x31,
+                    (_, "Prior") => 0x74,
+                    (_, "Next") => 0x79,
+                    (_, "End") => 0x77,
+                    (_, "Home") => 0x73,
+                    (_, "Left") => 0x7B,
+                    (_, "Up") => 0x7E,
+                    (_, "Right") => 0x7C,
+                    (_, "Down") => 0x7D,
+                    // The Help key sits where Insert is on a PC keyboard.
+                    (_, "Insert") => 0x72,
+                    (_, "Delete") => 0x75,
+                    _ => return Err(bad()),
+                }
+            }
+        };
+        Ok(MacKey { modifiers, keycode })
+    }
+}
+
 fn keysym_name(key: &str) -> Option<String> {
     let mut chars = key.chars();
     if let (Some(c), None) = (chars.next(), chars.next()) {
@@ -368,7 +450,14 @@ pub fn default_provider() -> Box<dyn HotkeyProvider> {
             Err(_) => Box::new(CliVerbHotkeys),
         }
     }
-    #[cfg(not(windows))]
+    #[cfg(target_os = "macos")]
+    {
+        match crate::machotkey::MacHotkeys::new() {
+            Ok(p) => Box::new(p),
+            Err(_) => Box::new(CliVerbHotkeys),
+        }
+    }
+    #[cfg(not(any(windows, target_os = "macos")))]
     {
         if cfg!(target_os = "linux") {
             Box::new(CliVerbHotkeys)
@@ -418,6 +507,9 @@ pub enum Rung {
     CliVerbs,
     /// `RegisterHotKey` on Windows ([`crate::winhotkey::WindowsHotkeys`]).
     Windows,
+    /// Carbon's `RegisterEventHotKey` on macOS
+    /// ([`crate::machotkey::MacHotkeys`]).
+    Carbon,
     Stub,
 }
 
@@ -440,7 +532,8 @@ impl std::fmt::Debug for DetectedProvider {
 }
 
 /// Walk the ladder: the GlobalShortcuts portal if it is there, CLI verbs
-/// otherwise (Linux); the stub elsewhere until phases 3–4. Talks to D-Bus on
+/// otherwise (Linux); `RegisterHotKey` on Windows and `RegisterEventHotKey` on
+/// macOS, CLI verbs when those cannot start; the stub elsewhere. Talks to D-Bus on
 /// Linux, so tests must point `options.bus_address` at a private bus.
 pub fn detect_provider(options: &PortalOptions) -> DetectedProvider {
     #[cfg(target_os = "linux")]
@@ -480,7 +573,23 @@ pub fn detect_provider(options: &PortalOptions) -> DetectedProvider {
             },
         }
     }
-    #[cfg(not(any(target_os = "linux", windows)))]
+    #[cfg(target_os = "macos")]
+    {
+        let _ = options;
+        match crate::machotkey::MacHotkeys::new() {
+            Ok(p) => DetectedProvider {
+                provider: Box::new(p),
+                rung: Rung::Carbon,
+                reason: "RegisterEventHotKey on the main thread (no permission needed)".into(),
+            },
+            Err(err) => DetectedProvider {
+                provider: Box::new(CliVerbHotkeys),
+                rung: Rung::CliVerbs,
+                reason: format!("{err}; bind `iwannaread ctl <verb>` in a launcher instead"),
+            },
+        }
+    }
+    #[cfg(not(any(target_os = "linux", windows, target_os = "macos")))]
     {
         let _ = options;
         DetectedProvider {
@@ -572,6 +681,65 @@ mod tests {
             bad.to_windows(),
             Err(HotkeyError::InvalidTrigger(_))
         ));
+    }
+
+    #[test]
+    fn triggers_map_to_carbon_modifiers_and_key_codes() {
+        // cmdKey 0x100, shiftKey 0x200, optionKey 0x800, controlKey 0x1000.
+        let cases = [
+            ("Alt+Shift+T", 0x800 | 0x200, 0x11),
+            ("ctrl+alt+y", 0x1000 | 0x800, 0x10),
+            ("Super+F7", 0x100, 0x62),
+            ("Cmd+Option+7", 0x100 | 0x800, 0x1A),
+            ("Control + Shift + PageDown", 0x1000 | 0x200, 0x79),
+            ("Ctrl+Alt+Shift+Super+F20", 0x1B00, 0x5A),
+            ("F1", 0, 0x7A),
+            ("Ctrl+Shift+F13", 0x1200, 0x69),
+            ("Ctrl+Shift+F15", 0x1200, 0x71),
+            ("Ctrl+Alt+Shift+F16", 0x1A00, 0x6A),
+            ("Esc", 0, 0x35),
+            ("Shift+space", 0x200, 0x31),
+            ("Ctrl+Return", 0x1000, 0x24),
+            ("Ctrl+BackSpace", 0x1000, 0x33),
+            ("Ctrl+Tab", 0x1000, 0x30),
+            ("Ctrl+Delete", 0x1000, 0x75),
+            ("Ctrl+Insert", 0x1000, 0x72),
+            ("Alt+Home", 0x800, 0x73),
+            ("Alt+End", 0x800, 0x77),
+            ("Alt+PageUp", 0x800, 0x74),
+            ("Alt+Left", 0x800, 0x7B),
+            ("Alt+Up", 0x800, 0x7E),
+            ("Alt+Right", 0x800, 0x7C),
+            ("Alt+Down", 0x800, 0x7D),
+            ("Alt+a", 0x800, 0x00),
+            ("Alt+Q", 0x800, 0x0C),
+            ("Alt+Z", 0x800, 0x06),
+            ("Alt+0", 0x800, 0x1D),
+            ("Alt+5", 0x800, 0x17),
+            ("Alt+9", 0x800, 0x19),
+        ];
+        for (text, modifiers, keycode) in cases {
+            let k = Trigger::parse(text).unwrap().to_macos().unwrap();
+            assert_eq!((k.modifiers, k.keycode), (modifiers, keycode), "{text}");
+        }
+        // Every letter and digit has its own key.
+        let mut codes: Vec<u32> = ('a'..='z')
+            .chain('0'..='9')
+            .map(|c| {
+                let t = Trigger::parse(&format!("Ctrl+{c}")).unwrap();
+                t.to_macos().unwrap().keycode
+            })
+            .collect();
+        codes.sort_unstable();
+        codes.dedup();
+        assert_eq!(codes.len(), 36);
+        for text in ["F21", "Ctrl+F24"] {
+            let t = Trigger::parse(text).unwrap();
+            assert!(
+                matches!(t.to_macos(), Err(HotkeyError::InvalidTrigger(_))),
+                "{text}"
+            );
+        }
     }
 
     #[test]
