@@ -703,6 +703,9 @@ Check 'and probe, through cmd /c, prints its JSON there' { $txt -match '"backend
 # Local AI reaches Ready and translates a line.
 New-Item -ItemType Directory -Force $fm, $fl | Out-Null
 $env:IWR_MODELS_DIR = $fm; $env:IWR_LLAMA_DIR = $fl
+# llama.cpp's server download held to 4 MB/s (about 10 s for its 39 MB): at
+# full speed it takes about a second, too short to see Settings show it.
+$env:IWR_LLAMA_DOWNLOAD_PACE = '4000000'
 $env:IWR_NO_SETUP = '1'; $env:IWR_NO_TRAY = '1'; $env:IWR_NO_HOTKEYS = '1'; $env:IWR_WIN32_SHOW_IN_CAPTURE = '1'
 $plog2 = "$Run\pipeline-fresh.jsonl"; $olog2 = "$Run\overlay-fresh.jsonl"
 $c0 = ConsoleWindows

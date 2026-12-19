@@ -15,6 +15,8 @@
 //!
 //! On Windows the exe is a GUI program, so a start from Explorer opens no
 //! console window; started from a terminal it writes there (console.rs).
+//! At a prompt `iwannaread` runs `iwannaread.com` (crates/cli), which waits
+//! for this exe and gives its exit code.
 // Not for test builds: the test harness prints to the console.
 #![cfg_attr(all(windows, not(test)), windows_subsystem = "windows")]
 
