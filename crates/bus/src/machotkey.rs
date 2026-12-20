@@ -30,17 +30,17 @@ use crate::hotkey::{Hotkey, HotkeyError, Trigger};
 pub(crate) const HOT_KEY_EXISTS: i32 = -9878;
 /// `eventHotKeyInvalidErr`: macOS keeps the combination.
 pub(crate) const HOT_KEY_INVALID: i32 = -9879;
-/// `eventInternalErr`: what macOS 15 and later answer for a combination whose
-/// only modifiers are Option or Option-Shift (refused to keep key loggers from
-/// seeing typed characters), and for other refusals.
+/// `eventInternalErr`: what macOS 15 answers for a combination whose only
+/// modifiers are Option or Option-Shift (refused to keep key loggers from
+/// seeing typed characters), and for other refusals. macOS 26.6 accepts them.
 pub(crate) const INTERNAL: i32 = -9868;
 /// Carbon's `optionKey`.
 const OPTION: u32 = 0x800;
 /// Carbon's `optionKey | shiftKey`.
 const OPTION_SHIFT: u32 = 0x800 | 0x200;
 
-/// Whether macOS 15 and later refuse these Carbon modifiers for a hot key:
-/// Option alone or Option-Shift (Shift alone is not this rule).
+/// Whether these Carbon modifiers are the ones macOS 15 refuses for a hot
+/// key: Option alone or Option-Shift (Shift alone is not this rule).
 pub(crate) fn option_only(modifiers: u32) -> bool {
     modifiers & OPTION != 0 && modifiers & !OPTION_SHIFT == 0
 }
@@ -134,7 +134,7 @@ pub(crate) fn apply(
                 out.held.push((
                     e.id.clone(),
                     format!(
-                        "{key} (for {}) can't be a shortcut: macOS 15 and later refuse Option and Option-Shift alone; add Control or Command",
+                        "{key} (for {}) was refused by macOS: some versions refuse Option and Option-Shift alone; add Control or Command",
                         e.id
                     ),
                 ))

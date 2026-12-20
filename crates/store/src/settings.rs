@@ -321,9 +321,10 @@ pub const DEFAULT_HOTKEYS: [(&str, &str); 5] = [
 ];
 
 /// The default hotkeys on macOS. Option-Shift (Alt+Shift) won't do there:
-/// macOS 15 and later refuse a global shortcut whose only modifiers are
-/// Option or Option-Shift, and Control-Option is VoiceOver's modifier, so
-/// these use Control-Shift. Settings changes them; a key macOS or another app
+/// macOS 15 refuses a global shortcut whose only modifiers are Option or
+/// Option-Shift (macOS 26.6 takes it, but it would still take typed
+/// characters away), and Control-Option is VoiceOver's modifier, so these
+/// use Control-Shift. Settings changes them; a key macOS or another app
 /// holds comes back keyless with a sentence (`iwr_bus::machotkey`).
 pub const DEFAULT_HOTKEYS_MACOS: [(&str, &str); 5] = [
     ("toggle-arrange", "Ctrl+Shift+A"),
