@@ -2201,7 +2201,7 @@ impl Overlay {
             }
         }
         // Displays changed: keep the panel visible, maybe on another output.
-        self.keep_visible();
+        self.keep_visible_unmoved();
         self.maybe_hand_off()
     }
 
@@ -2326,6 +2326,17 @@ impl Overlay {
             self.set_active_rect(fitted);
         }
         self.keep_clear_of_sheet();
+    }
+
+    /// [`Self::keep_visible`] when the person moved nothing: an area pushed
+    /// back inside keeps its place in the game's window, and goes back there
+    /// when the window moves. macOS slides a window it minimises down to the
+    /// Dock and reports the displays changed on the way: the area came back
+    /// beside the text.
+    fn keep_visible_unmoved(&mut self) {
+        let offset = self.area_offset;
+        self.keep_visible();
+        self.area_offset = offset;
     }
 
     /// Move the surface to the output under the active rect if needed.
@@ -3001,7 +3012,7 @@ impl Overlay {
                     let gone = self.surface.take().map(|s| s.output.id);
                     self.log(serde_json::json!({ "event": "surface_closed", "output": gone }));
                     self.outputs.retain(|o| Some(&o.id) != gone.as_ref());
-                    self.keep_visible();
+                    self.keep_visible_unmoved();
                     if self.pending.is_none() {
                         let next = placement::output_for_panel(&self.outputs, &self.active_rect())
                             .or(self.outputs.first())
