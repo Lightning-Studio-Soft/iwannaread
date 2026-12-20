@@ -365,7 +365,10 @@ fn parse_ctl(args: &[String]) -> Option<Command> {
             generation: g.parse().ok()?,
         },
         ("error", [m]) => Command::Error { message: m.clone() },
-        ("game-unplaced", [m]) => Command::GameUnplaced { message: m.clone() },
+        ("game-unplaced", [m]) => Command::GameUnplaced {
+            message: m.clone(),
+            away: false,
+        },
         ("mirror-unplaced", []) => Command::MirrorUnplaced,
         ("select", []) => Command::Select,
         ("pause", []) => Command::Pause { paused: true },

@@ -22,6 +22,35 @@ use crate::settings::{Mode, Source};
 pub(super) const UNPLACED_NOTE: &str =
     "Shown here: the desktop does not say where the game's window is";
 
+/// The same while the game's window is off the screen.
+pub(super) const AWAY_NOTE: &str = "The game's window is minimised, hidden or closed";
+
+/// What to put back when the game's window is on screen again.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(super) struct Away {
+    /// The area and its offset from the window's corner, and where the bar
+    /// was: the bar shows alone meanwhile.
+    area: Option<(Rect, Option<Point>)>,
+    panel: Rect,
+    auto_place: bool,
+}
+
+impl Away {
+    /// The person cleared the area while the window was away.
+    pub(super) fn forget_area(&mut self) {
+        self.area = None;
+    }
+
+    /// The area over the window, now at `game`.
+    fn area_at(&self, game: Rect) -> Option<Rect> {
+        self.area.map(|(a, off)| {
+            off.map_or(a, |o| {
+                Rect::new(game.x + o.x, game.y + o.y, a.width, a.height)
+            })
+        })
+    }
+}
+
 /// Where the PC steps after the sheet are.
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
 pub(super) enum SetupStage {
@@ -127,7 +156,18 @@ impl Overlay {
     /// skipped, an area goes (the effective display is the subtitle bar; the
     /// chosen one stays for when the window can be placed), and the badge
     /// says why until the next line.
-    pub(super) fn game_unplaced(&mut self, message: String) -> Task<Message> {
+    ///
+    /// `away`: the window is off the screen and comes back ([`Self::game_back`]),
+    /// so the area is set aside, not dropped, and the bar stays where it is.
+    pub(super) fn game_unplaced(&mut self, message: String, away: bool) -> Task<Message> {
+        // Said again while away: what was set aside stays.
+        self.away = away.then(|| {
+            self.away.unwrap_or(Away {
+                area: self.area.map(|a| (a, self.area_offset)),
+                panel: self.panel,
+                auto_place: self.auto_place,
+            })
+        });
         let skipped = self.setup_stage == SetupStage::Area;
         if skipped {
             self.setup_stage = SetupStage::Off;
@@ -135,7 +175,8 @@ impl Overlay {
         }
         let had_area = self.area.take().is_some();
         self.log(serde_json::json!({
-            "event": "game_unplaced", "setup_area_skipped": skipped, "area_dropped": had_area,
+            "event": "game_unplaced", "setup_area_skipped": skipped,
+            "area_dropped": had_area && !away, "away": away,
         }));
         self.unplaced = Some(message.clone());
         self.badge = Some(message);
@@ -145,10 +186,31 @@ impl Overlay {
         self.blocks.clear();
         self.frame = None;
         let close = self.close_picker();
-        self.auto_place = true;
-        self.place_subtitle(self.output_rect());
+        if had_area || !away {
+            self.auto_place = true;
+            self.place_subtitle(self.output_rect());
+        }
         self.emit_area();
         Task::batch([close, self.sync_input_region()])
+    }
+
+    /// The game's window is on screen again, at `game`: the area goes back
+    /// over it, and the bar where it was.
+    pub(super) fn game_back(&mut self, game: Rect) {
+        let Some(away) = self.away.take() else {
+            return;
+        };
+        // An area set meanwhile (ctl) is newer.
+        let area = away.area_at(game).filter(|_| self.area.is_none());
+        self.log(serde_json::json!({ "event": "game_back", "area": area }));
+        if let Some(a) = area {
+            self.area = Some(a);
+            self.source_rect = Some(a);
+            self.remember_area_offset();
+            self.panel = away.panel;
+            self.auto_place = away.auto_place;
+            self.emit_area();
+        }
     }
 
     /// While the game's window cannot be placed, a short note stays on the
@@ -156,14 +218,22 @@ impl Overlay {
     /// the next line.
     pub(super) fn unplaced_note(&self) -> Option<&'static str> {
         let m = self.unplaced.as_ref()?;
-        (self.badge.as_ref() != Some(m)).then_some(UNPLACED_NOTE)
+        (self.badge.as_ref() != Some(m)).then_some(self.unplaced_words())
+    }
+
+    pub(super) fn unplaced_words(&self) -> &'static str {
+        if self.away.is_some() {
+            AWAY_NOTE
+        } else {
+            UNPLACED_NOTE
+        }
     }
 
     /// The bar's "Translated copy" (or `ctl mirror-unplaced`) while the
     /// game's window cannot be placed: the pipeline sends the frame as a
     /// capture card's, and the copy shows it translated.
     pub(super) fn mirror_unplaced(&mut self) -> Task<Message> {
-        if self.unplaced.is_none() || self.external.is_some() {
+        if self.unplaced.is_none() || self.away.is_some() || self.external.is_some() {
             return Task::none();
         }
         self.log(serde_json::json!({ "event": "mirror_unplaced" }));
@@ -280,6 +350,26 @@ mod tests {
         assert!((vn.bottom() - 650.0).abs() < 0.01);
         assert!((vn.height - 600.0 * iwr_pipeline::DIALOGUE_FRACTION).abs() < 0.01);
         assert_eq!(suggested_box(game, PresetRegion::Whole, &[]), game);
+    }
+
+    #[test]
+    fn an_area_set_aside_comes_back_at_its_place_in_the_moved_window() {
+        let area = Rect::new(300.0, 500.0, 400.0, 60.0);
+        let mut away = Away {
+            area: Some((area, Some(Point::new(100.0, 420.0)))),
+            panel: area,
+            auto_place: false,
+        };
+        assert_eq!(
+            away.area_at(Rect::new(200.0, 80.0, 1120.0, 732.0)),
+            Some(area)
+        );
+        assert_eq!(
+            away.area_at(Rect::new(250.0, 90.0, 1120.0, 732.0)),
+            Some(Rect::new(350.0, 510.0, 400.0, 60.0))
+        );
+        away.area = None;
+        assert_eq!(away.area_at(area), None);
     }
 
     #[test]

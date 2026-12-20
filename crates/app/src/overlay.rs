@@ -729,6 +729,8 @@ struct Overlay {
     /// ([`Command::GameUnplaced`]), and the words saying so: no area, no
     /// picker, the subtitle bar. A `GameRect` ends it.
     unplaced: Option<String>,
+    /// While that is because the window is off the screen: what comes back.
+    away: Option<setup_flow::Away>,
     source_rect: Option<Rect>,
 
     // Area mode.
@@ -4435,6 +4437,7 @@ impl Overlay {
                     }
                     self.log(serde_json::json!({ "event": "game_placed" }));
                 }
+                self.game_back(g);
                 // The area follows the game window.
                 match (self.area_offset, self.area) {
                     (Some(off), Some(a)) => {
@@ -4458,9 +4461,12 @@ impl Overlay {
                 )
             }
             Command::GameUnplaced { .. } if self.external.is_some() => (Task::none(), ok),
-            Command::GameUnplaced { message } => (self.game_unplaced(message), ok),
+            Command::GameUnplaced { message, away } => (self.game_unplaced(message, away), ok),
             Command::MirrorUnplaced if self.unplaced.is_none() || self.external.is_some() => {
                 err("the game's window is placed, or already shown as a copy")
+            }
+            Command::MirrorUnplaced if self.away.is_some() => {
+                err("the game's window is minimised, hidden or closed")
             }
             Command::MirrorUnplaced => (self.mirror_unplaced(), ok),
             Command::Game {
@@ -4522,6 +4528,9 @@ impl Overlay {
             }
             Command::ClearArea => {
                 self.area = None;
+                if let Some(away) = self.away.as_mut() {
+                    away.forget_area();
+                }
                 self.area_offset = None;
                 self.blocks.clear();
                 self.frame = None;
@@ -4879,7 +4888,7 @@ impl Overlay {
                     // The unplaced message speaks of the bar: the copy says
                     // only why it shows here.
                     badge: match (&self.badge, &self.unplaced) {
-                        (Some(b), Some(u)) if b == u => Some(setup_flow::UNPLACED_NOTE),
+                        (Some(b), Some(u)) if b == u => Some(self.unplaced_words()),
                         (b, _) => b.as_deref().or(self.unplaced_note()),
                     },
                     blocks: views,
@@ -5175,7 +5184,9 @@ impl Overlay {
         match self.effective_display() {
             // A window that cannot be placed: no area to pick, but its
             // frame can be shown as a translated copy.
-            Display::Subtitle if self.unplaced.is_some() && self.external.is_none() => {
+            Display::Subtitle
+                if self.unplaced.is_some() && self.away.is_none() && self.external.is_none() =>
+            {
                 iwr_ui::tool_row(
                     vec![
                         Tool::new("Translated copy", Message::MirrorUnplaced),
@@ -5640,8 +5651,11 @@ pub fn run(options: Options, pipe: Option<Pipe>) -> Result<(), iced_layershell::
     });
     let mut fonts = Vec::new();
     for var in ["IWR_FONT_REGULAR", "IWR_FONT_BOLD"] {
-        match std::env::var(var).map(std::fs::read) {
-            Ok(Ok(bytes)) => fonts.push(std::borrow::Cow::Owned(bytes)),
+        let file = std::env::var_os(var).map(std::path::PathBuf::from);
+        #[cfg(target_os = "macos")]
+        let file = file.or_else(|| crate::mac::bundled_font(&crate::mac::bundle()?, var));
+        match file.map(std::fs::read) {
+            Some(Ok(bytes)) => fonts.push(std::borrow::Cow::Owned(bytes)),
             _ => tracing::warn!("{var} is not set or unreadable; falling back to system fonts"),
         }
     }
@@ -5738,6 +5752,7 @@ pub fn run(options: Options, pipe: Option<Pipe>) -> Result<(), iced_layershell::
             blur_region: Vec::new(),
             candidates: Vec::new(),
             unplaced: None,
+            away: None,
             picker: None,
             orphans: Vec::new(),
             fit_cache: RefCell::new(HashMap::new()),

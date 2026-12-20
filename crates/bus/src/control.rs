@@ -113,9 +113,13 @@ pub enum Command {
     /// known (the desktop does not say: a portal pick it could not place).
     /// Nothing is drawn over the game, areas and their picker are off, and
     /// the subtitle bar shows the translations; `message` says so in words
-    /// for the user. A later [`Command::GameRect`] ends it.
+    /// for the user. A later [`Command::GameRect`] ends it. `away`: the desktop
+    /// does say, and the window is off the screen (minimised, hidden or
+    /// closed), so what was set up comes back with it.
     GameUnplaced {
         message: String,
+        #[serde(default)]
+        away: bool,
     },
     /// Show a game window that cannot be placed as a translated copy (the
     /// mirror of its frame) instead of in the subtitle bar
