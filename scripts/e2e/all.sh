@@ -40,25 +40,33 @@ run() { # run <name> <compositor> <display> [env...]
 }
 
 # IWR_E2E_SOFTWARE=1: no GPU at all (CI runners). Every client renders with
-# software GL and sway uses its pixman renderer.
+# software GL and sway uses its pixman renderer. All the rendering is then on the
+# CPU, so only half as many sessions as there are cores run at once (two on a
+# 4-core runner); more of them miss the overlay's own timeouts.
 names="cosmic niri kwin sway"
+max=99
+[ "${IWR_E2E_SOFTWARE:-0}" = 1 ] && max=$((($(nproc) + 1) / 2))
+start() { # run in the background once there is room
+  while [ "$(jobs -rp | wc -l)" -ge "$max" ]; do wait -n; done
+  run "$@" &
+}
 if [ "${IWR_E2E_OVERVIEW_ONLY:-0}" = 1 ]; then run() { :; }; fi
 if [ "${IWR_E2E_SOFTWARE:-0}" = 1 ]; then
   sw=(WGPU_BACKEND=gl LIBGL_ALWAYS_SOFTWARE=1)
-  run cosmic cosmic $((base + 1)) "${sw[@]}" &
-  run niri niri $((base + 2)) "${sw[@]}" &
-  run kwin kwin $((base + 3)) "${sw[@]}" &
-  run sway sway $((base + 4)) "${sw[@]}" WLR_RENDERER=pixman &
+  start cosmic cosmic $((base + 1)) "${sw[@]}"
+  start niri niri $((base + 2)) "${sw[@]}"
+  start kwin kwin $((base + 3)) "${sw[@]}"
+  start sway sway $((base + 4)) "${sw[@]}" WLR_RENDERER=pixman
 else
-  run cosmic cosmic $((base + 1)) &
-  run niri niri $((base + 2)) WGPU_BACKEND=gl LIBGL_ALWAYS_SOFTWARE=1 &
-  run kwin kwin $((base + 3)) &
-  run sway sway $((base + 4)) &
-  run hyprland hyprland $((base + 5)) &
+  start cosmic cosmic $((base + 1))
+  start niri niri $((base + 2)) WGPU_BACKEND=gl LIBGL_ALWAYS_SOFTWARE=1
+  start kwin kwin $((base + 3))
+  start sway sway $((base + 4))
+  start hyprland hyprland $((base + 5))
   names="$names hyprland"
 fi
 if [ "$test" = area ]; then
-  run sway2 sway $((base + 6)) IWR_SWAY_OUTPUTS=2 &
+  start sway2 sway $((base + 6)) IWR_SWAY_OUTPUTS=2
   names="$names sway2"
 fi
 wait

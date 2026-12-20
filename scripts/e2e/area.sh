@@ -190,6 +190,10 @@ s=$(status)
 check grip_enters_arrange_in_place test "$(jq -r .mode <<<"$s")" = arrange
 move 900 300
 shot 06-in-place-arrange.png
+# Arrange ends by itself after 6 s without input, and on a slow machine the
+# screenshot takes longer than that: enter it again for the button.
+if [ "$(jq -r .mode <<<"$(status)")" != arrange ]; then ctl arrange >/dev/null; sleep 0.5; fi
+s=$(status)
 tx=$(jq '.toolbar.x + 40 | floor' <<<"$s"); ty=$(jq '.toolbar.y + 22 | floor' <<<"$s")
 click "$tx" "$ty"
 sleep 0.8
@@ -392,6 +396,12 @@ shot 11e-mirror-picker-says-esc.png
 press_escape
 check escape_cancels_the_mirror_picker test "$(jq -r .picking <<<"$(status)")" = false
 check escape_is_logged grep -q '"by":"escape"' "$out/overlay.jsonl"
+# The game says when it has the keyboard again (software rendering on a busy
+# machine can take a second to take the picker's surface down).
+for _ in $(seq 50); do
+  [ "$(grep '"event":"focus"' "$out/game.jsonl" | tail -n1 | jq -r .focused)" = false ] || break
+  sleep 0.1
+done
 k0=$(count "$out/game.jsonl" key_press)
 type_keys rs
 check keys_return_to_the_game_after_escape test "$(count "$out/game.jsonl" key_press)" -ge $((k0 + 2))
