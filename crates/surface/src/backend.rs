@@ -310,8 +310,9 @@ fn win32_exclusion(shown_in_capture: bool, system: CaptureExclusion) -> CaptureE
     }
 }
 
-/// AppKit (Phase 4): not built. Its capabilities are the plan the S6
-/// prototype measured; `check` refuses everything.
+/// AppKit (Phase 4): the vendored iced_layershell's `appkit` module (patch
+/// 0007, `docs/phase4/appkit-backend.md`), the recipe the S6 and S8
+/// prototypes measured.
 #[derive(Debug, Clone, Copy, Default)]
 pub struct AppKit;
 
@@ -322,7 +323,7 @@ impl SurfaceBackend for AppKit {
 
     fn capabilities(&self) -> Capabilities {
         Capabilities {
-            available: false,
+            available: true,
             // NSPanel at .screenSaver level plus the full-screen-auxiliary
             // collection behaviour joins the full-screen app's Space (S6).
             stacking: Stacking::Guaranteed,
@@ -331,27 +332,48 @@ impl SurfaceBackend for AppKit {
             // canBecomeKey on the same non-activating panel (S6).
             sheet: SheetSupport::OnOverlayLayer,
             reserved_areas: ReservedAreas::Reachable,
-            // sharingType = .none, and SCContentFilter excluding ourselves.
-            capture_exclusion: CaptureExclusion::Excluded,
+            // Not promised: see `capture_exclusion`.
+            capture_exclusion: CaptureExclusion::NotExcluded,
             needs_compositing_manager: false,
         }
     }
 
     fn check(&self, spec: &OverlaySurfaceSpec) -> Result<(), SurfaceError> {
         spec.validate()?;
-        // A non-activating panel never takes the keyboard by itself.
-        if spec.keyboard == KeyboardInteractivity::Exclusive {
+        // A non-activating panel takes the keyboard only when clicked: the
+        // keys with no click (exclusive) are not promised. As on Win32, a
+        // surface that takes keys is a sheet: the overlay panel is never
+        // key-capable, so an on-demand overlay is refused, not degraded.
+        if spec.keyboard == KeyboardInteractivity::Exclusive
+            || (spec.kind == SurfaceKind::Overlay
+                && spec.keyboard == KeyboardInteractivity::OnDemand)
+        {
             return Err(SurfaceError::Unsupported {
                 backend: Backend::AppKit,
                 field: "keyboard",
             });
         }
-        Err(SurfaceError::NotAvailable {
-            backend: Backend::AppKit,
-            phase: "Phase 4",
-        })
+        Ok(())
+    }
+
+    /// Never `Excluded`: the panels keep `sharingType = .none`, and on
+    /// macOS 26.6 that kept them out of `screencapture` and of another app's
+    /// ScreenCaptureKit screenshot (docs/phase4/appkit-backend.md). But Apple
+    /// documents it for CGWindowList captures only, and ScreenCaptureKit is
+    /// reported to ignore it from macOS 15; its video streams were not
+    /// measured. So it is no promise. iwannaread's own capture leaves
+    /// our windows out with its ScreenCaptureKit content filter
+    /// (`excludingApplications`), which is the capture source's
+    /// `excludes_overlays`, not this.
+    fn capture_exclusion(&self, _spec: &OverlaySurfaceSpec) -> CaptureExclusion {
+        CaptureExclusion::NotExcluded
     }
 }
+
+/// The AppKit backend's evidence switch: `1` leaves its panels' sharing
+/// type at `.readOnly` (`third_party/iced_layershell/src/appkit/sys.rs`
+/// `shown_in_capture`), so the overlay is in legacy captures too.
+pub const APPKIT_SHOW_IN_CAPTURE: &str = "IWR_APPKIT_SHOW_IN_CAPTURE";
 
 /// The backend implementation for `backend`.
 pub fn for_backend(backend: Backend) -> &'static dyn SurfaceBackend {
@@ -403,16 +425,41 @@ mod tests {
     }
 
     #[test]
-    fn unbuilt_backends_refuse_everything_and_say_why() {
+    fn appkit_refuses_the_exclusive_picker_and_an_on_demand_overlay() {
         let be = for_backend(Backend::AppKit);
-        assert!(!be.capabilities().available);
-        let err = be
-            .check(&OverlaySurfaceSpec::translator_overlay(
-                OutputSelector::Active,
-            ))
-            .unwrap_err();
-        assert!(matches!(err, SurfaceError::NotAvailable { .. }), "{err}");
+        assert!(be.capabilities().available);
+        for s in specs() {
+            let want = if s.keyboard == KeyboardInteractivity::Exclusive
+                || (s.kind == SurfaceKind::Overlay && s.keyboard == KeyboardInteractivity::OnDemand)
+            {
+                Err(SurfaceError::Unsupported {
+                    backend: Backend::AppKit,
+                    field: "keyboard",
+                })
+            } else {
+                Ok(())
+            };
+            assert_eq!(be.check(&s), want, "{}", s.namespace);
+        }
+        // The message an unbuilt backend would give still names its phase.
+        let err = SurfaceError::NotAvailable {
+            backend: Backend::AppKit,
+            phase: "Phase 4",
+        };
         assert!(err.to_string().contains("not built yet"), "{err}");
+    }
+
+    #[test]
+    fn appkit_refuses_an_overlay_that_takes_keys_as_win32_does() {
+        let mut s = OverlaySurfaceSpec::translator_overlay(OutputSelector::Active);
+        s.keyboard = KeyboardInteractivity::OnDemand;
+        assert_eq!(
+            AppKit.check(&s),
+            Err(SurfaceError::Unsupported {
+                backend: Backend::AppKit,
+                field: "keyboard"
+            })
+        );
     }
 
     #[test]
@@ -484,8 +531,15 @@ mod tests {
             e != CaptureExclusion::Excluded,
             "{e:?}"
         );
+        // AppKit's sharingType = .none is no promise against other apps'
+        // ScreenCaptureKit captures: never reported excluded, so the guard
+        // counts on the capture source's own filter.
+        let e = AppKit.capture_exclusion(&s);
+        assert_eq!(e, CaptureExclusion::NotExcluded);
+        assert!(overlay_in_capture(false, e));
         s.exclude_from_capture = false;
         assert_eq!(Win32.capture_exclusion(&s), CaptureExclusion::NotExcluded);
+        assert_eq!(AppKit.capture_exclusion(&s), CaptureExclusion::NotExcluded);
     }
 
     #[test]

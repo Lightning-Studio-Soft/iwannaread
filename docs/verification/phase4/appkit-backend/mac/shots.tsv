@@ -1,0 +1,11 @@
+00-game-only	window	160,120,960,600
+01-reading	window	160,120,960,600
+01b-sck-control	window	160,120,960,600
+02-arrange	window	160,120,960,600
+03-dragged	window	160,120,960,600
+04-settings	sheet	1190,34,520,984
+05-hidden	window	160,120,960,600
+06-shown	window	160,120,960,600
+07-over-fullscreen	display	display
+08-excluded-capture	window	160,120,960,600
+09-sck-capture	window	160,120,960,600

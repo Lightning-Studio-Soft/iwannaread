@@ -205,8 +205,7 @@ fn hand_over() -> Option<ExitCode> {
 }
 
 /// `iwannaread overlay`: the overlay alone, on the backend detection picks
-/// (layer-shell or X11 on Linux, Win32 on Windows). macOS refuses until its
-/// AppKit backend exists.
+/// (layer-shell or X11 on Linux, Win32 on Windows, AppKit on macOS).
 fn run_overlay(args: &[String]) -> ExitCode {
     #[cfg(target_os = "linux")]
     {

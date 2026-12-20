@@ -1,0 +1,16 @@
+2026-12-20T18:54:27.524372Z  INFO iwannaread::overlay: control socket listening path=~/iwannaread-phase0/current/.cache/overlay-e2e/run4/iwannaread.sock
+2026-12-20T18:54:27.537367Z  INFO iced_layershell::appkit: appkit output name="display-1" display=1 frame=(0.0, 0.0, 1710.0, 1107.0) visible=(0.0, 34.0, 1710.0, 984.0) scale=2.0 primary=true
+2026-12-20T18:54:27.537522Z  INFO iced_layershell::appkit: appkit backend started outputs=1 frontmost_pid=59374
+2026-12-20T18:54:27.562437Z  INFO iced_layershell::appkit: appkit graphics gpu="Metal Apple M5 (IntegratedGpu), Bgra8Unorm, PostMultiplied, offered [Opaque, PostMultiplied]"
+2026-12-20T18:54:27.563136Z  INFO iced_layershell::appkit: appkit window opened namespace="iwannaread-overlay" role=Overlay x=0.0 y=0.0 width=1710.0 height=1107.0 output="display-1" scale=2.0 topmost=true level=1000 sharing_type=0 collection=262481 ignores_mouse=true can_become_key=false gpu="Metal Apple M5 (IntegratedGpu), Bgra8Unorm, PostMultiplied, offered [Opaque, PostMultiplied]"
+2026-12-20T18:54:27.566091Z  INFO iced_layershell::appkit: appkit backing properties changed
+2026-12-20T18:54:27.566195Z  INFO iced_layershell::appkit: appkit output name="display-1" display=1 frame=(0.0, 0.0, 1710.0, 1107.0) visible=(0.0, 34.0, 1710.0, 984.0) scale=2.0 primary=true
+2026-12-20T18:54:27.577580Z  INFO iced_layershell::appkit: appkit backing properties changed
+2026-12-20T18:54:27.577666Z  INFO iced_layershell::appkit: appkit output name="display-1" display=1 frame=(0.0, 0.0, 1710.0, 1107.0) visible=(0.0, 34.0, 1710.0, 984.0) scale=2.0 primary=true
+2026-12-20T18:54:29.858868Z  INFO iced_layershell::appkit: appkit window closed
+2026-12-20T18:54:29.862623Z  WARN calloop::sources::ping::pipe: Failed to write a ping: Os { code: 32, kind: BrokenPipe, message: "Broken pipe" }
+2026-12-20T18:54:29.862639Z  WARN calloop::sources::ping::pipe: Failed to write a ping: Os { code: 32, kind: BrokenPipe, message: "Broken pipe" }
+2026-12-20T18:54:29.862653Z  WARN calloop::sources::ping::pipe: Failed to write a ping: Os { code: 32, kind: BrokenPipe, message: "Broken pipe" }
+2026-12-20T18:54:29.862661Z  WARN calloop::sources::ping::pipe: Failed to write a ping: Os { code: 32, kind: BrokenPipe, message: "Broken pipe" }
+2026-12-20T18:54:29.862668Z  WARN calloop::sources::ping::pipe: Failed to write a ping: Os { code: 32, kind: BrokenPipe, message: "Broken pipe" }
+2026-12-20T18:54:29.862717Z  WARN calloop::sources::ping::pipe: Failed to write a ping: Os { code: 32, kind: BrokenPipe, message: "Broken pipe" }

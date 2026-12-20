@@ -659,7 +659,8 @@ impl<P: Program> Daemon<P> {
     pub fn run(self) -> Result
     where
         Self: 'static,
-        // iwannaread patch 0006: the Win32 backend builds the renderer itself.
+        // iwannaread patches 0006 and 0007: the Win32 and AppKit backends
+        // build the renderer themselves.
         P::Renderer: 'static,
         P::Message: std::fmt::Debug
             + Send
@@ -696,9 +697,9 @@ impl<P: Program> Daemon<P> {
                 || matches!(settings.layer_settings.start_mode, StartMode::Background),
             "Size must be specified unless start_mode is Background"
         );
-        // iwannaread patches 0004 and 0006: the same program on X11 or Win32
-        // windows; Wayland and X11 only on Linux.
-        #[cfg(any(target_os = "linux", windows))]
+        // iwannaread patches 0004, 0006 and 0007: the same program on X11,
+        // Win32 or AppKit windows; Wayland and X11 only on Linux.
+        #[cfg(any(target_os = "linux", windows, target_os = "macos"))]
         use crate::settings::Backend;
         match settings.backend.clone() {
             #[cfg(target_os = "linux")]
@@ -714,7 +715,13 @@ impl<P: Program> Daemon<P> {
                 crate::x11::run(program, &self.namespace, settings, x11, renderer_settings)
             }
             #[cfg(windows)]
-            Backend::Win32 => crate::win32::run(program, &self.namespace, settings, renderer_settings),
+            Backend::Win32 => {
+                crate::win32::run(program, &self.namespace, settings, renderer_settings)
+            }
+            #[cfg(target_os = "macos")]
+            Backend::AppKit => {
+                crate::appkit::run(program, &self.namespace, settings, renderer_settings)
+            }
             #[allow(unreachable_patterns)]
             other => {
                 let _ = (program, renderer_settings);

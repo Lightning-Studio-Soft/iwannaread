@@ -153,10 +153,7 @@ pub fn host(
         Backend::WaylandLayerShell => Ok(iced_layershell::Backend::LayerShell),
         Backend::X11 => Ok(iced_layershell::Backend::X11(x11)),
         Backend::Win32 => Ok(iced_layershell::Backend::Win32),
-        Backend::AppKit => Err(SurfaceError::NotAvailable {
-            backend,
-            phase: "Phase 4",
-        }),
+        Backend::AppKit => Ok(iced_layershell::Backend::AppKit),
     }
 }
 
@@ -221,9 +218,13 @@ mod tests {
 
     #[test]
     fn a_refused_spec_never_becomes_a_request() {
+        let picker = OverlaySurfaceSpec::picker(
+            OutputSelector::Active,
+            crate::KeyboardInteractivity::Exclusive,
+        );
+        let err = new_surface(&crate::AppKit, &picker, &outs()).unwrap_err();
+        assert!(matches!(err, SurfaceError::Unsupported { .. }));
         let spec = OverlaySurfaceSpec::translator_overlay(OutputSelector::Active);
-        let err = new_surface(&crate::AppKit, &spec, &outs()).unwrap_err();
-        assert!(matches!(err, SurfaceError::NotAvailable { .. }));
         let mut bad = spec;
         bad.namespace.clear();
         assert!(new_surface(&LayerShell, &bad, &outs()).is_err());
@@ -231,7 +232,10 @@ mod tests {
             host(Backend::Win32, Default::default()),
             Ok(iced_layershell::Backend::Win32)
         ));
-        assert!(host(Backend::AppKit, Default::default()).is_err());
+        assert!(matches!(
+            host(Backend::AppKit, Default::default()),
+            Ok(iced_layershell::Backend::AppKit)
+        ));
         assert!(matches!(
             host(Backend::X11, Default::default()),
             Ok(iced_layershell::Backend::X11(_))

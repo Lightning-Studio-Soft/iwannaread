@@ -4,7 +4,7 @@
 # applied. Workspace-inherited fields are expanded to the fork's values.
 # Remove this copy once the patch lands in the fork; see ../layershellev/README.iwannaread.md.
 # iwannaread patch 0006: Wayland and X11 dependencies only on Linux; a Win32
-# backend on Windows.
+# backend on Windows. iwannaread patch 0007: an AppKit backend on macOS.
 [package]
 name = "iced_layershell"
 authors = [
@@ -87,3 +87,18 @@ windows-sys = { version = "0.61", features = [
   "Win32_UI_Input_KeyboardAndMouse",
   "Win32_UI_WindowsAndMessaging",
 ] }
+
+# iwannaread patch 0007: the AppKit backend draws with iced_wgpu on its own
+# Metal instance (each panel's CAMetalLayer), and builds the program's
+# renderer from it.
+[target.'cfg(target_os = "macos")'.dependencies]
+iced_wgpu = { git = "https://github.com/playtron-os/iced.git", default-features = false }
+iced_tiny_skia = { git = "https://github.com/playtron-os/iced.git", default-features = false }
+# The Metal backend (the same wgpu as iced_wgpu's).
+wgpu = { git = "https://github.com/playtron-os/wgpu.git", rev = "1b9a82c33", default-features = false, features = ["metal"] }
+objc2 = "0.6"
+block2 = "0.6"
+objc2-foundation = "0.3"
+objc2-app-kit = "0.3"
+objc2-quartz-core = "0.3"
+objc2-core-graphics = "0.3"
