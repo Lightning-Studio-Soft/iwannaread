@@ -37,7 +37,8 @@
 //!   another scale re-sizes the drawable and tells the widgets
 //!   (`viewDidChangeBackingProperties`, screen-parameter changes);
 //! - every panel has `sharingType = .none`, which keeps it out of
-//!   `screencapture` and window-list captures (S6 on macOS 26.6).
+//!   `screencapture` and a ScreenCaptureKit screenshot of the display
+//!   (macOS 26.6, docs/phase4/appkit-backend.md); Apple promises neither.
 //!   `IWR_APPKIT_SHOW_IN_CAPTURE=1` leaves them in captures, for evidence
 //!   runs only;
 //! - `HideWindow` and `ShowWindow` are `orderOut` and

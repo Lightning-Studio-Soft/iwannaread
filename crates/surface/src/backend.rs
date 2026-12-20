@@ -356,11 +356,12 @@ impl SurfaceBackend for AppKit {
         Ok(())
     }
 
-    /// Never `Excluded`: the panels keep `sharingType = .none`, which keeps
-    /// them out of the legacy CGWindowList captures, but from macOS 15 other
-    /// apps' ScreenCaptureKit captures ignore it (Apple: it only affects
-    /// CGWindowList; research notes, "screen_capture.md" section 2), so
-    /// another app may record the overlay. iwannaread's own capture leaves
+    /// Never `Excluded`: the panels keep `sharingType = .none`, and on
+    /// macOS 26.6 that kept them out of `screencapture` and of another app's
+    /// ScreenCaptureKit screenshot (docs/phase4/appkit-backend.md). But Apple
+    /// documents it for CGWindowList captures only, and ScreenCaptureKit is
+    /// reported to ignore it from macOS 15; its video streams were not
+    /// measured. So it is no promise. iwannaread's own capture leaves
     /// our windows out with its ScreenCaptureKit content filter
     /// (`excludingApplications`), which is the capture source's
     /// `excludes_overlays`, not this.
@@ -530,9 +531,9 @@ mod tests {
             e != CaptureExclusion::Excluded,
             "{e:?}"
         );
-        // AppKit's sharingType = .none does not hold against other apps'
-        // ScreenCaptureKit captures (macOS 15+): never reported excluded, so
-        // the guard counts on the capture source's own filter.
+        // AppKit's sharingType = .none is no promise against other apps'
+        // ScreenCaptureKit captures: never reported excluded, so the guard
+        // counts on the capture source's own filter.
         let e = AppKit.capture_exclusion(&s);
         assert_eq!(e, CaptureExclusion::NotExcluded);
         assert!(overlay_in_capture(false, e));

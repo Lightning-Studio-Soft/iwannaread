@@ -144,6 +144,16 @@ shot() { # name x,y,w,h|display [window|sheet]
     else screencapture -x -R"$2" "$OUT/$1.png"; fi
     printf '%s\t%s\t%s\n' "$1" "${3:-$([[ $2 == display ]] && echo display || echo window)}" "$2" >>"$OUT/shots.tsv"
 }
+# The window opens with an animation that shows the desktop at its edges:
+# wait until two captures in a row are the same.
+settled() {
+    screencapture -x -R"$REGION" "$OUT/.settle-b.png"
+    cmp -s "$OUT/.settle-a.png" "$OUT/.settle-b.png" && return 0
+    mv -f "$OUT/.settle-b.png" "$OUT/.settle-a.png"
+    return 1
+}
+[[ $DRY == 1 ]] || until_true 5 settled || say "the game's window did not settle"
+rm -f "$OUT"/.settle-?.png
 shot 00-game-only "$REGION"
 SCALE=1
 [[ -f $OUT/00-game-only.png ]] && SCALE=$(( $("$R" pixel "$OUT/00-game-only.png" | jq .width) / TW ))
