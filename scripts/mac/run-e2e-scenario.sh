@@ -618,18 +618,16 @@ fresh_part() {
     sleep 1
     "$TYPE" "$gguf" --expect-front "$APID"
     sleep 1
-    IFS=, read -r x y w h <<<"$(panel_rect)"
-    [ -n "$x" ] && shot 16b-typed-path "$x,$y,$w,$h" panel
     key 0x24 "$APID"
     sleep 1.5
     info "after Return the panel is $(panel_up && echo up || echo gone)"
     IFS=, read -r x y w h <<<"$(panel_rect)"
-    [ -n "$x" ] && shot 16c-after-return "$x,$y,$w,$h" panel
-    panel_up && key 0x24 "$APID"
+    [ -n "$x" ] && shot 17-open-panel-file-chosen "$x,$y,$w,$h" panel
+    # Return there does not press the default button: click "Use this model",
+    # in the panel's bottom-right corner.
+    [ -n "$x" ] && click_app $((x + w - 82)) $((y + h - 32))
     sleep 1
-    info "after a second Return it is $(panel_up && echo up || echo gone)"
-    IFS=, read -r x y w h <<<"$(panel_rect)"
-    [ -n "$x" ] && shot 16d-after-second-return "$x,$y,$w,$h" panel
+    info "after a click on Use this model it is $(panel_up && echo up || echo gone)"
     check "a typed path chooses the model" within 10 jq -s -e --arg m "$gguf" 'map(select(.event == "local_ai_choice")) | last | .model == $m' "$OLOG"
     check "Local AI is Ready on it" within 180 is '.local_ai.phase == "ready"'
     "$IWR" ctl quit >/dev/null
