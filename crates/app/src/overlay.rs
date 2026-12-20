@@ -4349,7 +4349,7 @@ impl Overlay {
             }
             Command::OpenSettings => (self.open_settings(), ok),
             Command::Setup => {
-                self.form.wizard = Some(Step::Welcome);
+                self.form.open_setup();
                 self.log(serde_json::json!({ "event": "setup", "step": "welcome" }));
                 let open = if self.settings_window.is_some() {
                     Task::none()
@@ -5715,11 +5715,9 @@ pub fn run(options: Options, pipe: Option<Pipe>) -> Result<(), iced_layershell::
         let now = Instant::now();
         let panel = options.panel.unwrap_or(Rect::new(0.0, 0.0, 896.0, 120.0));
         let form = if options.setup {
-            SettingsForm {
-                capture_ask: crate::settings::CaptureAsk::detect(),
-                screen_recording: crate::shell::screen_recording_missing(),
-                ..SettingsForm::first_run(&stored)
-            }
+            let mut form = SettingsForm::first_run(&stored);
+            form.open_setup();
+            form
         } else {
             SettingsForm::from_store(&stored)
         };

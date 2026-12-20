@@ -403,6 +403,11 @@ pub enum CaptureAsk {
     /// The compositor lets apps capture a window (ext-image-copy-capture);
     /// nothing is asked.
     Compositor,
+    /// Windows: any app may capture a window (Windows.Graphics.Capture);
+    /// nothing is asked. The windows are listed, so the user clicks the
+    /// game's. Its own case, not `Compositor`: that one's words name a
+    /// compositor.
+    Windows,
     /// macOS: Screen Recording, once for the app, in System Settings. The
     /// windows are listed, so the user clicks the game's.
     ScreenRecording,
@@ -419,6 +424,9 @@ impl CaptureAsk {
             if iwr_capture::ext_capture_available() {
                 return CaptureAsk::Compositor;
             }
+        }
+        if cfg!(windows) {
+            return CaptureAsk::Windows;
         }
         if cfg!(target_os = "macos") {
             return CaptureAsk::ScreenRecording;
@@ -825,6 +833,17 @@ impl SettingsForm {
             form.engine = Engine::Online;
         }
         form
+    }
+
+    /// Opens the setup on its first step, with what this system asks before a
+    /// game's window can be read detected now. A form made from the stored
+    /// settings knows neither (it would show the portal's page and skip the
+    /// window click everywhere), and Screen Recording may have been allowed
+    /// since the app started. Every way into the setup goes through here.
+    pub fn open_setup(&mut self) {
+        self.wizard = Some(Step::Welcome);
+        self.capture_ask = CaptureAsk::detect();
+        self.screen_recording = crate::shell::screen_recording_missing();
     }
 
     /// The form for stored settings.
@@ -2231,6 +2250,7 @@ impl SettingsForm {
                     CaptureAsk::X11 => "X11 session: no dialog.",
                     CaptureAsk::ScreenRecording =>
                         "macOS already lets iwannaread record the screen.",
+                    CaptureAsk::Windows => "Windows lets apps read a window: no dialog.",
                     _ => "This compositor shares windows with apps: no dialog.",
                 })
                 .size(14)
@@ -2296,6 +2316,36 @@ impl SettingsForm {
         .into()
     }
 
+    /// The setup's permission step: what this system asks before a game's
+    /// window can be read, as a title and what it says.
+    fn permission_page(&self) -> (&'static str, &'static str) {
+        match self.capture_ask {
+            CaptureAsk::Portal => (
+                "Your desktop will ask",
+                "To read the game, iwannaread needs your desktop's permission. \
+                 After Start, your desktop opens its own window listing what can be \
+                 shared: pick the game's window and confirm (Share or OK).",
+            ),
+            CaptureAsk::X11 | CaptureAsk::Compositor | CaptureAsk::Windows => (
+                "Nothing to allow",
+                "On this desktop iwannaread can read a game's window without a \
+                 permission dialog. After Start you click the game's window, and \
+                 only that window is read.",
+            ),
+            CaptureAsk::ScreenRecording if self.screen_recording.is_some() => (
+                "Allow Screen Recording",
+                "To read the game, iwannaread needs macOS's permission to record the \
+                 screen. It reads only the game's window, and no picture leaves this \
+                 Mac. Press the button, then turn iwannaread on in System Settings.",
+            ),
+            CaptureAsk::ScreenRecording => (
+                "Nothing to allow",
+                "iwannaread may read a game's window here. After Start you click the \
+                 game's window, and only that window is read.",
+            ),
+        }
+    }
+
     /// One step of the first-run setup: a title, what it is for, the same
     /// controls as in Settings, and Back / Next.
     fn wizard_view<'a>(&'a self, step: Step, theme: &'a Theme) -> Element<'a, SettingsMsg> {
@@ -2311,31 +2361,7 @@ impl SettingsForm {
                 "Each choice sets what is read and how the translation shows. \
                  You can change it any time in Settings.",
             ),
-            Step::Permission => match self.capture_ask {
-                CaptureAsk::Portal => (
-                    "Your desktop will ask",
-                    "To read the game, iwannaread needs your desktop's permission. \
-                     After Start, your desktop opens its own window listing what can be \
-                     shared: pick the game's window and confirm (Share or OK).",
-                ),
-                CaptureAsk::X11 | CaptureAsk::Compositor => (
-                    "Nothing to allow",
-                    "On this desktop iwannaread can read a game's window without a \
-                     permission dialog. After Start you click the game's window, and \
-                     only that window is read.",
-                ),
-                CaptureAsk::ScreenRecording if self.screen_recording.is_some() => (
-                    "Allow Screen Recording",
-                    "To read the game, iwannaread needs macOS's permission to record the \
-                     screen. It reads only the game's window, and no picture leaves this \
-                     Mac. Press the button, then turn iwannaread on in System Settings.",
-                ),
-                CaptureAsk::ScreenRecording => (
-                    "Nothing to allow",
-                    "iwannaread may read a game's window here. After Start you click the \
-                     game's window, and only that window is read.",
-                ),
-            },
+            Step::Permission => self.permission_page(),
             Step::Source => (
                 "What are you playing on?",
                 mac_or(
@@ -2385,7 +2411,10 @@ impl SettingsForm {
                             "After Start: pick the game's window in your desktop's dialog. \
                              Then drag a box around the game's text, or keep the box \
                              iwannaread suggests.",
-                        CaptureAsk::X11 | CaptureAsk::Compositor | CaptureAsk::ScreenRecording =>
+                        CaptureAsk::X11
+                        | CaptureAsk::Compositor
+                        | CaptureAsk::Windows
+                        | CaptureAsk::ScreenRecording =>
                             "After Start: click the game's window. Then drag a box around \
                              the game's text, or keep the box iwannaread suggests.",
                     },
@@ -2766,6 +2795,69 @@ mod tests {
         ));
         assert!(SettingsForm::parse_setting("preset", "poetry").is_err());
         assert_eq!(Mode::ALL.map(Mode::preset), iwr_store::Preset::OFFERED);
+    }
+
+    #[test]
+    fn a_reopened_setup_asks_what_this_system_asks() {
+        let mut form = SettingsForm::from_store(&iwr_store::Settings::default());
+        // A stale guess on both, unlike what this system detects.
+        form.capture_ask = if CaptureAsk::detect() == CaptureAsk::Portal {
+            CaptureAsk::X11
+        } else {
+            CaptureAsk::Portal
+        };
+        form.screen_recording = match crate::shell::screen_recording_missing() {
+            Some(_) => None,
+            None => Some("stale"),
+        };
+        form.open_setup();
+        assert_eq!(form.wizard, Some(Step::Welcome));
+        assert_eq!(form.capture_ask, CaptureAsk::detect());
+        assert_eq!(
+            form.screen_recording,
+            crate::shell::screen_recording_missing()
+        );
+        #[cfg(target_os = "macos")]
+        assert_eq!(form.capture_ask, CaptureAsk::ScreenRecording);
+        #[cfg(windows)]
+        assert_eq!(form.capture_ask, CaptureAsk::Windows);
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn windows_asks_nothing_and_the_game_window_is_clicked() {
+        assert_eq!(CaptureAsk::detect(), CaptureAsk::Windows);
+        assert!(CaptureAsk::detect().click_window());
+    }
+
+    #[test]
+    fn each_capture_has_its_permission_page_and_window_click() {
+        let page = |ask, missing| {
+            SettingsForm {
+                capture_ask: ask,
+                screen_recording: missing,
+                ..SettingsForm::default()
+            }
+            .permission_page()
+            .0
+        };
+        let why = Some("not allowed");
+        for (ask, missing, title, click) in [
+            (CaptureAsk::Portal, None, "Your desktop will ask", false),
+            (CaptureAsk::X11, None, "Nothing to allow", true),
+            (CaptureAsk::Compositor, None, "Nothing to allow", true),
+            (CaptureAsk::Windows, None, "Nothing to allow", true),
+            (
+                CaptureAsk::ScreenRecording,
+                why,
+                "Allow Screen Recording",
+                true,
+            ),
+            (CaptureAsk::ScreenRecording, None, "Nothing to allow", true),
+        ] {
+            assert_eq!(page(ask, missing), title, "{ask:?} {missing:?}");
+            assert_eq!(ask.click_window(), click, "{ask:?}");
+        }
     }
 
     #[test]
