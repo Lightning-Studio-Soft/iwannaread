@@ -20,6 +20,7 @@ RES=$OUT/results.jsonl
 : >"$RES"
 PIDS=()
 finish() {
+  "$PROBE" --clear-flags >>"$OUT/flags-at-exit.jsonl"
   for p in "${PIDS[@]}"; do kill "$p" 2>/dev/null; done
   [ -n "${MOUSE0:-}" ] && "$R" warp $(jq -r '"\(.x) \(.y)"' <<<"$MOUSE0") >/dev/null
   echo "${1:-}" >"$OUT/status"
@@ -32,9 +33,8 @@ check() { # name jq-filter file [jq args]: passes when the filter is true over t
   jq -s -e "$@" "$filter" "$file" >/dev/null 2>&1 && v=true
   echo "{\"check\":\"$name\",\"pass\":$v}" | tee -a "$RES"
 }
-# An unlocked session has no CGSSessionScreenIsLocked key; the runner reads
-# absent as unlocked.
-locked() { [ "$("$R" session | jq .locked)" = true ]; }
+# Only a clear "false" from the runner counts as unlocked.
+locked() { [ "$("$R" session | jq .locked)" != false ]; }
 until_line() { # file jq-filter seconds
   local end=$((SECONDS + $3))
   while ((SECONDS <= end)); do
@@ -82,16 +82,24 @@ game game-script --script --overlay hidden
 "$CAP" window --title "GAME mac" --secs 14 --out "$OUT" >"$OUT/window.jsonl" 2>"$OUT/window.err"
 wait "$GPID"
 
-# --- display capture from the process that owns the panel, then from another
-game game-self --overlay hidden --self-capture
-until_line "$OUT/game-self.jsonl" 'any(has("self_capture"))' 20
+# --- the window going away while its app lives on: closed and released, closed
+# but kept, ordered out
+ENDS=()
+for e in close close-kept order-out; do
+  game "game-$e" --title "GAME $e" --end $e
+  "$CAP" window --title "GAME $e" --secs 9 >"$OUT/window-$e.jsonl" 2>&1 &
+  ENDS+=("$GPID" $!)
+done
+wait "${ENDS[@]}"
+
+# --- display capture from another process, then from the one that owns the panel
 for mode in hidden shown; do
   # A new game each time: while a process that has captured a display and
   # stopped is still alive, no other process of the same app can start a
   # capture (docs/phase4/platform.md "What the runs found").
-  kill "$GPID"
+  kill "$GPID" 2>/dev/null
   wait "$GPID" 2>/dev/null
-  game "game-$mode" --overlay $mode
+  game "game-$mode" --overlay $mode --self-capture-when "$OUT/go-$mode"
   B=$(settled "$GPID")
   front "$GPID" $(jq -r '"\(.[0] + 60) \(.[1] + 200)"' <<<"$B") >>"$OUT/clicks.jsonl"
   crop=$(jq -r --argjson s "$SCALE" 'map(. * $s | floor) | join(",")' <<<"$B")
@@ -100,6 +108,12 @@ for mode in hidden shown; do
     '"\((.[0] + 60) * $s | floor),\((.[1] + 200) * $s | floor);\(460 * $s | floor),\(($h - 360) * $s | floor)"' <<<"$B")
   "$CAP" output --crop "$crop" --probe "$px" --out "$OUT/output-$mode.png" >"$OUT/output-$mode.json"
 done
+# The panel shared, so only the exclusion of its own process can hide it.
+touch "$OUT/go-shown"
+until_line "$OUT/game-shown.jsonl" 'any(has("self_capture"))' 20
+kill "$GPID"
+wait "$GPID" 2>/dev/null
+game game-restart
 "$CAP" restart --rounds 5 --main-loop >"$OUT/restart-display.jsonl"
 "$CAP" restart --rounds 5 --title "GAME mac" --main-loop >"$OUT/restart-window.jsonl"
 kill "$GPID"
@@ -125,13 +139,14 @@ inject() { "$PROBE" --post "$@" >>"$OUT/inject.jsonl" 2>&1; }
 # In the game, so a key nobody took lands in no one's window.
 front "$GAME" $(jq -r '"\(.[0] + 60) \(.[1] + 200)"' <<<"$GB") >>"$OUT/clicks.jsonl"
 # Control 0x40000, Shift 0x20000, Option 0x80000, and fn 0x800000, which every
-# keyboard sets on a function key (without it no hot key fires): F13, F15
-# (held), F16, then Option+F13 and Option+Shift+F16.
-inject 0x69,0x860000 --modkeys --front "$GAME"
+# keyboard sets on a function key (the last line has it off and must fire
+# nothing): F13, F15, F16, then Option+F13 and Option+Shift+F16, all held.
+inject 0x69,0x860000 --modkeys --front "$GAME" --repeat 3
 inject 0x71,0x860000 --modkeys --front "$GAME" --repeat 3
-inject 0x6A,0x8E0000 --modkeys --front "$GAME"
-inject 0x69,0x880000 --modkeys --front "$GAME"
-inject 0x6A,0x8A0000 --modkeys --front "$GAME"
+inject 0x6A,0x8E0000 --modkeys --front "$GAME" --repeat 3
+inject 0x69,0x880000 --modkeys --front "$GAME" --repeat 3
+inject 0x6A,0x8A0000 --modkeys --front "$GAME" --repeat 3
+inject 0x69,0x060000 --modkeys --front "$GAME"
 # Return (with auto-repeat), keypad Enter, Space, and a letter.
 mark game-keys
 inject 0x24 --front "$GAME" --repeat 3
@@ -156,6 +171,7 @@ sleep 1
 MENU=$(jq '[.[] | select(.layer > 25)][0].number // empty' "$OUT/menu-windows.json")
 [ -n "$MENU" ] && screencapture -x -o -l "$MENU" "$OUT/menu.png"
 until_line "$P" 'any(.event == "done")' 15
+"$PROBE" --clear-flags >"$OUT/flags.jsonl"
 
 # --- the checks
 near='def near($a): . as $p | ($p | length) == 3 and ([range(3) | ($p[.] - $a[.]) | fabs] | max) <= 12;'
@@ -168,15 +184,27 @@ check window-resized "$near"' [.[] | select(.size == [1600,1064])] | length > 0 
 t() { jq -s "[.[] | select(.step == \"$1\")][0].at_ms" "$OUT/game-script.jsonl"; }
 check window-minimised-has-no-geometry '[.[] | select(.size) | select(.arrival_ms > $a and .arrival_ms < $b)] | length > 0 and .[-1].geometry == null' "$W" --argjson a "$(t minimised)" --argjson b "$(t restored)"
 check window-restored "$near"' [.[] | select(.size) | select(.arrival_ms > $b + 1000)] | length > 0 and (.[-1] | .size == [1600,1064] and .geometry.content.width == 800 and (.centre | near([40,120,200])))' "$W" --argjson b "$(t restored)"
-check window-close-is-an-error '[.[] | select(has("error"))] | length == 1 and .[0].at_ms > $b + 2000' "$W" --argjson b "$(t restored)"
+check window-app-quit-is-an-error '[.[] | select(has("error"))] | length == 1 and .[0].at_ms > $b + 2000' "$W" --argjson b "$(t restored)"
 check frame-times-are-in-order '(map(select(has("started_ms")))[0].started_ms) as $s | [.[] | select(.size)] | all(.timestamp_ms >= $s and .timestamp_ms <= .arrival_ms)' "$W"
-check own-process-left-out 'any(.self_capture? | .excludes_overlays == true and .orange == false)' "$OUT/game-self.jsonl"
+# at STEP NAME: when the game of that run took a step.
+at() { jq -s "[.[] | select(.step == \"$1\")][0].at_ms" "$OUT/game-$2.jsonl"; }
+check closed-and-released-ends-the-capture '[.[] | select(has("error"))] | length == 1 and .[0].at_ms > $a and .[0].at_ms < $b' "$OUT/window-close.jsonl" --argjson a "$(at closed close)" --argjson b "$(at still-alive close)"
+for e in order-out:ordered-out close-kept:closed-kept; do
+  check "${e#*:}-is-away-then-back" '(any(has("error")) | not) and ([.[] | select(.size)] | ([.[] | select(.arrival_ms > $a and .arrival_ms < $b)] | length > 0 and .[-1].geometry == null) and ([.[] | select(.arrival_ms > $b + 300)] | length > 0 and .[-1].geometry.content.width == 640))' "$OUT/window-${e%:*}.jsonl" --argjson a "$(at "${e#*:}" "${e%:*}")" --argjson b "$(at shown-again "${e%:*}")"
+done
+# The same window and shared panel: another process sees both, its own neither.
+check another-process-sees-the-window-and-panel '.[0].shares | .window > 0.95 and .panel > 0.95' "$OUT/output-shown.json"
+check own-process-left-out 'any(.self_capture? | .excludes_overlays == true and .shares.window < 0.05 and .shares.panel < 0.05)' "$OUT/game-shown.jsonl"
 check display-from-another-process "$near"' .[0].probes[0].rgb | near([40,120,200])' "$OUT/output-shown.json"
 check display-shows-a-shared-panel "$near"' .[0].probes[1].rgb | near([255,128,0])' "$OUT/output-shown.json"
 check display-leaves-out-a-sharing-none-panel "$near"' .[0].probes[1].rgb | near([40,120,200])' "$OUT/output-hidden.json"
 check restart-in-one-process 'any(.rounds == 5 and .with_a_frame == 5)' "$OUT/restart-display.jsonl"
 check restart-a-window 'any(.rounds == 5 and .with_a_frame == 5)' "$OUT/restart-window.jsonl"
 check hotkeys-fire-once '[.[] | select(.event == "hotkey") | .id] == ["toggle-arrange","hold-peek","hold-peek:released","snapshot","option-only","option-shift"]' "$P"
+check fn-less-function-key-was-posted 'any(.keycode == 105 and .flags == 393216)' "$OUT/inject.jsonl"
+check macos-shortcuts-refused 'any(.event == "system_shortcuts" and (.unavailable | length) == 2 and (.unavailable | all(.[1] | contains("is a macOS shortcut"))))' "$P"
+check no-modifier-left-set '(map(select(.event == "posted")) | length) >= 11 and all(.[] | select(.event == "posted"); .flags_left == [0,0])' "$OUT/inject.jsonl"
+check no-modifier-left-at-the-end '.[0].before == [0,0] and .[0].left == [0,0]' "$OUT/flags.jsonl"
 check held-key-refused 'any(.event == "second_provider" and (.unavailable | length) == 1)' "$P"
 check defaults-all-bound 'any(.event == "defaults" and .unavailable == [])' "$P"
 check tray-actions '[.[] | select(.event == "tray_action") | .action] == ["Activate","Arrange","Settings","Pause { paused: true }","Pause { paused: false }","Quit"]' "$P"

@@ -1,17 +1,21 @@
 //! macOS mode: ScreenCaptureKit checks on a real Mac desktop
 //! (docs/phase4/platform.md).
 //!
-//! - `game [--title T] [--at x,y] [--overlay none|shown|hidden] [--script] [--self-capture]`: the test
+//! - `game [--title T] [--at x,y] [--overlay none|shown|hidden] [--script]
+//!   [--end close|close-kept|order-out] [--self-capture-when FILE]`: the test
 //!   game, an AppKit window of 640x400 points (at 200,200 from the bottom left) filled with 40,120,200 under a
 //!   10,20,40 strip 40 points high. `--overlay` adds a borderless panel over
 //!   it, an orange 255,128,0 square: `shown` with `sharingType = .readOnly`
 //!   (captures see it), `hidden` with `.none` (the overlay's setting). With
 //!   `--script` it moves by 200,120 points at 3 s, resizes to 800x500 at 5 s,
 //!   minimises at 7 s, restores at 9 s and quits at 12 s, printing each step
-//!   as a JSON line with its time on the capture clock. With `--self-capture`
-//!   (and an overlay) it also takes a display frame from its own process 2 s
-//!   in and prints the pixel under its own panel: never orange, because a
-//!   display capture leaves its own process out.
+//!   as a JSON line with its time on the capture clock. With `--end` it
+//!   stays alive for 14 s and at 5 s closes its window and releases it
+//!   (`close`), closes it but keeps it (`close-kept`) or orders it out; the
+//!   last two show it again at 8 s. With `--self-capture-when` (and an
+//!   overlay) it takes a display frame from its own process once FILE exists
+//!   and prints how much of its window's and its panel's place has their
+//!   colour: none, because a display capture leaves its own process out.
 //! - `list`: the picker's windows; only titles starting with `GAME` are named,
 //!   the rest are counted.
 //! - `displays`: the displays and their scales.
@@ -19,7 +23,9 @@
 //!   seconds (default 3); one JSON line per frame (size, damage, geometry,
 //!   time, centre and strip pixels); the first frame as `DIR/window.png`.
 //! - `output [--name ID] [--crop x,y,w,h] [--out PNG] [--probe x,y;...]`: one
-//!   display frame, its geometry and the probed pixels; the crop as a PNG.
+//!   display frame, its geometry and the probed pixels; the crop as a PNG. `shares` is the
+//!   part of the test game's window and panel (at its default place) that has
+//!   their colour.
 //! - `restart [--title T] [--rounds N] [--hold SECS]`: start, take a frame and
 //!   stop N times (default 3) in one process, as switching source does, with
 //!   the time of each call; the display, or the window titled T. Then stay
@@ -199,6 +205,36 @@ fn restart_cmd(args: &[String]) -> R<Value> {
     Ok(json!({"done": true}))
 }
 
+/// How much of the test game's window (at its default place, the panel and the
+/// strip left out) and of its panel has their colour in a display frame.
+fn game_shares(f: &Frame) -> Value {
+    let Some(d) = iwr_capture::displays().into_iter().find(|d| d.main) else {
+        return Value::Null;
+    };
+    let (s, h) = (f64::from(d.scale()), f64::from(d.bounds.height));
+    // Rectangles in AppKit points: x, bottom, width, height.
+    let share = |r: [f64; 4], want: [u8; 3]| {
+        let (mut hit, mut all) = (0u32, 0u32);
+        for i in 0..40 {
+            for j in 0..40 {
+                let x = (r[0] + r[2] * (f64::from(i) + 0.5) / 40.0) * s;
+                let y = (h - r[1] - r[3] * (f64::from(j) + 0.5) / 40.0) * s;
+                if x < 0.0 || y < 0.0 || x >= f64::from(f.width) || y >= f64::from(f.height) {
+                    continue;
+                }
+                let got = f.rgb_at(x as u32, y as u32);
+                all += 1;
+                hit += u32::from(got.iter().zip(want).all(|(a, b)| a.abs_diff(b) <= 3));
+            }
+        }
+        f64::from(hit) / f64::from(all.max(1))
+    };
+    json!({
+        "window": share([210.0, 210.0, 170.0, 330.0], [40, 120, 200]),
+        "panel": share([410.0, 310.0, 100.0, 100.0], [255, 128, 0]),
+    })
+}
+
 fn output_cmd(args: &[String]) -> R<Value> {
     let name = arg(args, "--name").unwrap_or_default();
     let mut c = SckCapture::new();
@@ -240,7 +276,7 @@ fn output_cmd(args: &[String]) -> R<Value> {
     if let Some(path) = arg(args, "--out") {
         save_png(&f, crop, &path)?;
     }
-    let v = json!({"frame": frame_json(&f), "probes": probes, "excludes_overlays": c.excludes_overlays()});
+    let v = json!({"frame": frame_json(&f), "probes": probes, "shares": game_shares(&f), "excludes_overlays": c.excludes_overlays()});
     c.stop();
     Ok(v)
 }
@@ -288,8 +324,8 @@ mod game {
     use objc2::{MainThreadMarker, MainThreadOnly};
     use objc2_app_kit::{
         NSApplication, NSApplicationActivationPolicy, NSAutoresizingMaskOptions,
-        NSBackingStoreType, NSBox, NSBoxType, NSColor, NSPanel, NSView, NSWindow,
-        NSWindowSharingType, NSWindowStyleMask,
+        NSBackingStoreType, NSBox, NSBoxType, NSColor, NSEvent, NSEventModifierFlags, NSEventType,
+        NSPanel, NSView, NSWindow, NSWindowSharingType, NSWindowStyleMask,
     };
     use objc2_foundation::{NSPoint, NSRect, NSSize, NSString};
     use serde_json::json;
@@ -386,15 +422,8 @@ mod game {
             p.orderFrontRegardless();
             p
         });
-        // `--self-capture`: a display capture from this process while its
-        // own overlay panel is up: the panel's centre must not be orange.
-        if flag(args, "--self-capture") && overlay.is_some() {
-            let main_height = objc2_app_kit::NSScreen::screens(mtm)
-                .firstObject()
-                .map_or(0.0, |s| s.frame().size.height);
-            // The panel's centre in Quartz points (top-left origin).
-            let centre = (460.0, main_height - 360.0);
-            std::thread::spawn(move || self_capture(centre));
+        if let Some(go) = arg(args, "--self-capture-when").filter(|_| overlay.is_some()) {
+            std::thread::spawn(move || self_capture(&go));
         }
         step("shown", &w);
         if flag(args, "--script") {
@@ -419,21 +448,78 @@ mod game {
             });
             schedule(&w, 12.0, |_| std::process::exit(0));
         }
+        if let Some(end) = arg(args, "--end") {
+            end_window(mtm, w, &end);
+        }
         app.run();
         drop(overlay);
         0
     }
 
-    /// One display frame of the main display from this process; prints the
-    /// pixel under the panel's centre and whether the capture says it
-    /// excludes overlays.
-    fn self_capture(centre: (f64, f64)) {
+    /// `--end`: take the window away at 5 s and stay alive to 14 s.
+    fn end_window(mtm: MainThreadMarker, w: Retained<NSWindow>, end: &str) {
+        let again = |w: &Retained<NSWindow>| {
+            schedule(w, 8.0, |w| {
+                w.orderFrontRegardless();
+                step("shown-again", w);
+            });
+        };
+        if end == "close" {
+            // The closure owns the only reference, so the window goes with it.
+            let held = dispatch2::MainThreadBound::new(w, mtm);
+            after(5.0, move |mtm| {
+                let w = held.into_inner(mtm);
+                w.close();
+                step("closed", &w);
+            });
+        } else if end == "close-kept" {
+            schedule(&w, 5.0, |w| {
+                w.close();
+                step("closed-kept", w);
+            });
+            again(&w);
+        } else {
+            schedule(&w, 5.0, |w| {
+                w.orderOut(None);
+                step("ordered-out", w);
+            });
+            again(&w);
+        }
+        // An idle AppKit loop keeps autoreleased objects until its next event.
+        for t in [5.5, 6.0, 6.5] {
+            after(t, |mtm| {
+                let e = NSEvent::otherEventWithType_location_modifierFlags_timestamp_windowNumber_context_subtype_data1_data2(
+                    NSEventType::ApplicationDefined, NSPoint::new(0.0, 0.0), NSEventModifierFlags::empty(),
+                    0.0, 0, None, 0, 0, 0,
+                );
+                if let Some(e) = e {
+                    NSApplication::sharedApplication(mtm).postEvent_atStart(&e, false);
+                }
+            });
+        }
+        after(13.0, |_| {
+            println!("{}", json!({"step": "still-alive", "at_ms": now_ms()}));
+        });
+        after(14.0, |_| std::process::exit(0));
+    }
+
+    /// Run `f` on the main queue `secs` from now.
+    fn after(secs: f64, f: impl FnOnce(MainThreadMarker) + Send + 'static) {
+        let when = dispatch2::DispatchTime::NOW.time((secs * 1e9) as i64);
+        let _ = dispatch2::DispatchQueue::main().after(when, move || {
+            if let Some(mtm) = MainThreadMarker::new() {
+                f(mtm);
+            }
+        });
+    }
+
+    /// One display frame of the main display from this process, once the file
+    /// `go` exists; prints how much of this process's windows is in it.
+    fn self_capture(go: &str) {
         use iwr_capture::{CaptureSource, CaptureTarget, SckCapture};
-        std::thread::sleep(std::time::Duration::from_secs(2));
-        let scale = iwr_capture::displays()
-            .iter()
-            .find(|d| d.main)
-            .map_or(1.0, |d| f64::from(d.scale()));
+        while !std::path::Path::new(go).exists() {
+            std::thread::sleep(std::time::Duration::from_millis(50));
+        }
         let mut c = SckCapture::new();
         let r = c
             .start(
@@ -454,10 +540,7 @@ mod game {
             });
         let v = match r {
             Ok(f) => {
-                let (x, y) = ((centre.0 * scale) as u32, (centre.1 * scale) as u32);
-                let rgb = (x < f.width && y < f.height).then(|| f.rgb_at(x, y));
-                json!({"self_capture": {"panel_centre_px": [x, y], "rgb": rgb,
-                    "orange": rgb.is_some_and(|[r, g, b]| r > 230 && (100..160).contains(&g) && b < 40),
+                json!({"self_capture": {"shares": super::game_shares(&f),
                     "excludes_overlays": c.excludes_overlays(),
                     "stats": serde_json::to_value(c.stats()).unwrap_or_default()}})
             }
@@ -469,17 +552,12 @@ mod game {
         println!("{}", json!({"self_capture_stop_ms": now_ms() - t}));
     }
 
-    /// Run `f` on the main queue `secs` from now.
+    /// Run `f` on the window `secs` from now.
     fn schedule(w: &Retained<NSWindow>, secs: f64, f: fn(&NSWindow)) {
         let Some(mtm) = MainThreadMarker::new() else {
             return;
         };
         let w = dispatch2::MainThreadBound::new(w.clone(), mtm);
-        let when = dispatch2::DispatchTime::NOW.time((secs * 1e9) as i64);
-        let _ = dispatch2::DispatchQueue::main().after(when, move || {
-            if let Some(mtm) = MainThreadMarker::new() {
-                f(w.get(mtm));
-            }
-        });
+        after(secs, move |mtm| f(w.get(mtm)));
     }
 }
