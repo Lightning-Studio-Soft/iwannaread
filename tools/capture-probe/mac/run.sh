@@ -13,10 +13,14 @@ out=${1:?usage: run.sh <out-dir>}
 here=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$out"
 mac() { ssh -o BatchMode=yes -o ConnectTimeout=20 "$host" "$@"; }
-# Absent (an error from plutil) or false is unlocked; only "true" is locked.
-state=$(mac 'ioreg -n Root -d1 -a | plutil -extract IOConsoleUsers.0.CGSSessionScreenIsLocked raw -o - - 2>/dev/null')
-if [ "$state" = true ]; then
-  echo "the Mac is locked"
+# The key is there only while the session is locked: no key means unlocked, but
+# only when ioreg did list a console user. Anything else (ioreg or plutil
+# failing, nobody logged in, SSH down) is "unknown" or empty, never unlocked.
+# shellcheck disable=SC2016 # expands on the Mac
+locked=$(mac 'p=$(ioreg -n Root -d1 -a) && printf %s "$p" | plutil -extract IOConsoleUsers.0 xml1 -o - - >/dev/null 2>&1 || { echo unknown; exit; }
+  printf %s "$p" | plutil -extract IOConsoleUsers.0.CGSSessionScreenIsLocked raw -o - - 2>/dev/null | grep -x true || echo false' 2>/dev/null)
+if [ "$locked" != false ]; then
+  echo "the Mac's session is locked (or unknown: '$locked'): not starting"
   exit 4
 fi
 # Outside current/, which the next sync replaces.
