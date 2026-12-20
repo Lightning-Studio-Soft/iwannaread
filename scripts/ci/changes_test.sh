@@ -82,6 +82,10 @@ expect "packaging" "packaging/flatpak/com.example.yml" packaging=true rust=false
 expect "llama pin script" "scripts/packaging/llama-pin.sh" packaging=true rust=false
 expect "the runtime pin in local-ai" "crates/local-ai/src/runtime.rs" packaging=true rust=true
 expect "packaging scripts we do not run" "scripts/packaging/appimage.sh" packaging=false rust=false
+expect "the Windows installer (windows-package.yml tests it)" $'packaging/windows/iwannaread.nsi\nscripts/packaging/windows.sh' \
+    packaging=false rust=false linux=false full=false
+expect "the programs' icon and version, linked into the app too" "crates/cli/windows/resources.rs" \
+    packages="iwannaread iwannaread-cli" rust=true full=false
 expect "notice texts" "packaging/notices/x.txt" notices=true linux=true rust=false
 expect "cargo-deny config" "deny.toml" deny=true linux=true rust=false full=false
 

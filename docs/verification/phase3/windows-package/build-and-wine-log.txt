@@ -1,0 +1,21 @@
+warning: variant `Pyke` is never constructed
+warning: `ort-sys` (build script) generated 1 warning
+iwannaread:  1 --type=14 --name=1 1 --type=16 --name=1 1 --type=3 --name=1 1 --type=3 --name=2 1 --type=3 --name=3 1 --type=3 --name=4 1 --type=3 --name=5 1 --type=3 --name=6 1 --type=3 --name=7 1 --type=3 --name=8 
+iwannaread-cli:  1 --type=14 --name=1 1 --type=16 --name=1 1 --type=3 --name=1 1 --type=3 --name=2 1 --type=3 --name=3 1 --type=3 --name=4 1 --type=3 --name=5 1 --type=3 --name=6 1 --type=3 --name=7 1 --type=3 --name=8 
+iwannaread-start:  1 --type=14 --name=1 1 --type=16 --name=1 1 --type=3 --name=1 1 --type=3 --name=2 1 --type=3 --name=3 1 --type=3 --name=4 1 --type=3 --name=5 1 --type=3 --name=6 1 --type=3 --name=7 1 --type=3 --name=8 
+iwannaread-setup-helper:  1 --type=14 --name=1 1 --type=16 --name=1 1 --type=3 --name=1 1 --type=3 --name=2 1 --type=3 --name=3 1 --type=3 --name=4 1 --type=3 --name=5 1 --type=3 --name=6 1 --type=3 --name=7 1 --type=3 --name=8 
+20050760 fonts/NotoSansCJK-Bold.ttc
+19484784 fonts/NotoSansCJK-Regular.ttc
+1350436 iwannaread.com
+114416657 iwannaread.exe
+1373891 iwannaread-start.exe
+4301 licenses/LICENSE-noto-cjk.txt
+1094 licenses/onnxruntime/LICENSE.txt
+331175 licenses/onnxruntime/ThirdPartyNotices.txt
+35149 LICENSE.txt
+15383864 onnxruntime.dll
+1026 README.txt
+560086 THIRD-PARTY-NOTICES.txt
+47908667 .cache/packaging/windows/out2/iwannaread-0.1.0-x86_64-setup.exe
+47909348 .cache/packaging/windows/out2/iwannaread-0.0.9-x86_64-setup.exe
+51 of 51 checks passed

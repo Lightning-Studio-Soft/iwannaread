@@ -8,12 +8,17 @@
 //! `iwannaread` at a prompt, cmd and PowerShell pick `.com` before `.exe`
 //! (PATHEXT). It starts `iwannaread.exe` from its own folder with the same
 //! arguments and the same standard handles, waits for it, and exits with its
-//! exit code. The same pattern as Visual Studio's `devenv.com`.
+//! exit code. The same pattern as Visual Studio's `devenv.com`. It also names the
+//! fonts the Windows packages carry (fonts.rs), so a start from a prompt draws
+//! with the same font as one from the Start menu.
 //!
 //! Ctrl+C and Ctrl+Break reach every program attached to the console, the
 //! app too (it attaches to its parent's console, crates/app/src/console.rs):
 //! the app reacts to them as it would alone, and this one goes on waiting so
 //! the prompt comes back only when the app has ended, with its exit code.
+
+#[cfg_attr(not(windows), allow(dead_code))]
+mod fonts;
 
 use std::ffi::OsStr;
 use std::path::{Path, PathBuf};
@@ -69,6 +74,9 @@ fn main() {
     // `status`), so a redirect or a pipe at the prompt reaches the app.
     match Command::new(&app)
         .args(std::env::args_os().skip(1))
+        .envs(fonts::env_for(app.parent().unwrap_or(Path::new("")), |v| {
+            std::env::var_os(v)
+        }))
         .status()
     {
         // On Windows every exit has a code, a crash's NTSTATUS included.

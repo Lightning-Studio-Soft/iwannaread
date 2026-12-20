@@ -1,0 +1,25 @@
+--- vc-runtime under Wine
+exit 1
+--- silent without /NORUNTIMECHECK
+exit 3; installed: no
+--- pages
+shot 01-first: iwannaread Setup|
+shot 02-after-no: iwannaread Setup |
+shot 03: iwannaread Setup |
+shot 04: iwannaread Setup |
+shot 05: iwannaread Setup |
+shot 06-started: 
+installed: fonts iwannaread.com iwannaread.exe iwannaread-start.exe licenses LICENSE.txt onnxruntime.dll README.txt THIRD-PARTY-NOTICES.txt uninstall.exe 
+--- app processes after Finish
+C:\Programs\iwannaread\iwannaread.exe run                                                                                                                                                                                       
+C:\Programs\iwannaread\iwannaread.exe overlay --speaker iwannaread --text Downloading the text-recognition and translation models (134.2 MB)…                                                                                                                                                                                       
+C:\Programs\iwannaread\iwannaread.exe download-models                                                                                                                                                                                       
+ctl status exit 1
+{"reply":"error","message":"overlay did not answer within 2 s"}
+
+reinstall exit 0
+--- interactive uninstall
+shot 08-uninstall: iwannaread Uninstall |
+shot 09-ask: iwannaread Uninstall |iwannaread Uninstall|
+shot 10-done: iwannaread Uninstall |
+left: ls: cannot access '.cache/tmp/tmp.NVbzukyQpE/prefix/drive_c/Programs/iwannaread': No such file or directory

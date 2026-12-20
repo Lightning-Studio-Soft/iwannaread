@@ -1,0 +1,52 @@
+ok   the PATH before is 2298 characters
+ok   the old version installs silently
+ok   its extra file is there
+ok   no desktop shortcut unless asked
+ok   PATH is untouched unless asked
+ok   it installs again with both choices
+ok   the desktop shortcut is there
+ok   the folder is at the end of the PATH, and nothing is cut
+ok   the app is busy while the new version installs
+ok   the new version installs over it
+ok   the busy app was closed
+ok   the old version's extra file is gone
+ok   the user's own file in the folder is kept
+ok   installed: iwannaread.exe
+ok   installed: iwannaread.com
+ok   installed: iwannaread-start.exe
+ok   installed: onnxruntime.dll
+ok   installed: uninstall.exe
+ok   installed: LICENSE.txt
+ok   installed: THIRD-PARTY-NOTICES.txt
+ok   installed: README.txt
+ok   installed: fonts/NotoSansCJK-Regular.ttc
+ok   installed: fonts/NotoSansCJK-Bold.ttc
+ok   installed: licenses/LICENSE-noto-cjk.txt
+ok   installed: licenses/onnxruntime/LICENSE.txt
+ok   installed: licenses/onnxruntime/ThirdPartyNotices.txt
+ok   the setup helper is not installed
+ok   the Start menu entry is there
+ok   the desktop shortcut was kept
+ok   PATH has the folder once
+ok   Apps & features: name
+ok   Apps & features: version 0.1.0
+ok   Apps & features: publisher
+ok   Apps & features: folder
+ok   the settings survived the upgrade
+ok   the choices can be taken back
+ok   no desktop shortcut any more
+ok   PATH is as it was before
+ok   PATH again
+ok   the uninstaller runs silently
+ok   only the user's own file is left in the folder
+ok   its folders are gone
+ok   the Start menu entry is gone
+ok   the registry key is gone
+ok   PATH is as it was before setup ever ran
+ok   silent uninstall keeps settings and models
+ok   it installs once more, into a folder with a space
+ok   the files are there
+ok   uninstall with /REMOVEDATA
+ok   settings are gone
+ok   models are gone
+51 of 51 checks passed
