@@ -20,7 +20,9 @@
 //! `--post KEYCODE[,FLAGS] [--front PID] [--repeat N]` is the injector: it
 //! posts that key down (N more times as auto-repeat) and up, and exits. With
 //! `--front` it refuses unless that process is frontmost, so a key meant for
-//! the test game never lands in someone's window. Posting needs Accessibility
+//! the test game never lands in someone's window. It always ends with a
+//! flags-cleared event and exits 4 if a modifier is still set;
+//! `--clear-flags` reports the modifiers left and clears them. Posting needs Accessibility
 //! for the app that runs it.
 
 #[cfg(target_os = "macos")]
@@ -58,9 +60,42 @@ mod mac {
         args.get(i + 1).cloned()
     }
 
+    /// The modifiers left down in the shared event state, as a person's next
+    /// key press would carry them: Shift, Control, Option, Command and fn.
+    fn flags_left() -> [u64; 2] {
+        use objc2_core_graphics::{CGEventSource, CGEventSourceStateID};
+        [
+            CGEventSourceStateID::HIDSystemState,
+            CGEventSourceStateID::CombinedSessionState,
+        ]
+        .map(|s| CGEventSource::flags_state(s).0 & 0x9E_0000)
+    }
+
+    /// Post a flags-changed event without modifiers (Caps Lock kept as it
+    /// is). An injected event's flags stay in the shared state, whatever its
+    /// source, until a later event says otherwise.
+    fn clear_flags(source: Option<&objc2_core_graphics::CGEventSource>) {
+        use objc2_core_graphics::{
+            CGEvent, CGEventFlags, CGEventSource, CGEventSourceStateID, CGEventTapLocation,
+            CGEventType,
+        };
+        let caps = CGEventSource::flags_state(CGEventSourceStateID::HIDSystemState).0 & 0x1_0000;
+        if let Some(e) = CGEvent::new(source) {
+            CGEvent::set_type(Some(&e), CGEventType::FlagsChanged);
+            CGEvent::set_flags(Some(&e), CGEventFlags(caps));
+            CGEvent::post(CGEventTapLocation::HIDEventTap, Some(&e));
+        }
+        std::thread::sleep(Duration::from_millis(100));
+    }
+
     /// The injector (`--post`); the exit code.
     fn post(spec: &str) -> i32 {
-        use objc2_core_graphics::{CGEvent, CGEventField, CGEventFlags, CGEventTapLocation};
+        use objc2_core_graphics::{
+            CGEvent, CGEventField, CGEventFlags, CGEventSource, CGEventSourceStateID,
+            CGEventTapLocation,
+        };
+        let source = CGEventSource::new(CGEventSourceStateID::Private);
+        let source = source.as_deref();
         let mut it = spec.split(',').map(|v| {
             v.strip_prefix("0x")
                 .map_or_else(|| v.parse().ok(), |h| u64::from_str_radix(h, 16).ok())
@@ -81,7 +116,7 @@ mod mac {
         let modkeys = std::env::args().any(|a| a == "--modkeys");
         let repeats: u32 = arg("--repeat").and_then(|s| s.parse().ok()).unwrap_or(0);
         let send = |down: bool, repeat: bool| {
-            let Some(e) = CGEvent::new_keyboard_event(None, code as u16, down) else {
+            let Some(e) = CGEvent::new_keyboard_event(source, code as u16, down) else {
                 return;
             };
             CGEvent::set_flags(Some(&e), CGEventFlags(flags));
@@ -100,7 +135,7 @@ mod mac {
             .map(|(_, k)| *k)
             .collect();
         let modifier = |k: u16, down: bool| {
-            let e = CGEvent::new_keyboard_event(None, k, down);
+            let e = CGEvent::new_keyboard_event(source, k, down);
             CGEvent::post(CGEventTapLocation::HIDEventTap, e.as_deref());
             std::thread::sleep(Duration::from_millis(20));
         };
@@ -111,8 +146,12 @@ mod mac {
         }
         send(false, false);
         held.iter().rev().for_each(|k| modifier(*k, false));
-        log(json!({"event": "posted", "keycode": code, "flags": flags, "repeats": repeats}));
-        0
+        clear_flags(source);
+        let left = flags_left();
+        log(
+            json!({"event": "posted", "keycode": code, "flags": flags, "repeats": repeats, "flags_left": left}),
+        );
+        if left == [0, 0] { 0 } else { 4 }
     }
 
     fn checks() {
@@ -171,6 +210,16 @@ mod mac {
             ]);
             log(
                 json!({"event": "option_letters", "result": format!("{r:?}"), "unavailable": o.unavailable()}),
+            );
+        }
+        // Shortcuts macOS has itself (display brightness): never registered.
+        if let Ok(mut o) = MacHotkeys::new() {
+            let r = o.register(&[
+                Hotkey::new("system-f14", "System", "Alt+Shift+F14"),
+                Hotkey::new("system-f15", "System", "Alt+Shift+F15"),
+            ]);
+            log(
+                json!({"event": "system_shortcuts", "result": format!("{r:?}"), "unavailable": o.unavailable()}),
             );
         }
         let (tx, rx) = mpsc::channel::<TrayAction>();
@@ -242,6 +291,12 @@ mod mac {
         };
         if let Some(spec) = arg("--post") {
             std::process::exit(post(&spec));
+        }
+        if std::env::args().any(|a| a == "--clear-flags") {
+            let before = flags_left();
+            clear_flags(None);
+            log(json!({"event": "flags", "before": before, "left": flags_left()}));
+            return;
         }
         log(json!({
             "event": "permissions",
