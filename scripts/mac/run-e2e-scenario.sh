@@ -78,7 +78,7 @@ done
 LOGS0=$([ -e "$LOGDIR" ] && echo yes || echo no)
 [ "$LOGS0" = yes ] && mv "$LOGDIR" "$SAVED/.logs"
 
-APID= GPID= BUNDLE=
+APID="" GPID="" BUNDLE=""
 gone() { ! kill -0 "$1" 2>/dev/null; }
 stop_app() {
     [ -n "$APID" ] || return 0
@@ -124,7 +124,7 @@ export DYLD_LIBRARY_PATH=$ORT
 # --- helpers --------------------------------------------------------------------
 status() { "$IWR" ctl status 2>/dev/null; }
 S() { status | jq -c "$@"; }
-is() { status | jq -e "$1" >/dev/null; } # a jq filter true on ctl status
+is() { status | jq -e "$@" >/dev/null; } # a jq filter true on ctl status
 front() { "$R" frontmost | jq .pid; }
 front_is() { [ "$(front)" = "$1" ]; }
 n() { [ -f "$1" ] && jq -s --arg e "$2" 'map(select(.event == $e)) | length' "$1" || echo 0; }
@@ -153,12 +153,19 @@ sheet_rect() { S -r '.settings_rect | [.x,.y,.width,.height] | map(floor) | join
 sheet_window() { "$R" windows --pids "$APID" | jq -r '[.[] | select(.layer == 1002)][0].bounds // empty | map(floor) | join(",")'; }
 sheet_shown() { [ -n "$(sheet_window)" ]; }
 sheet_shot() { sleep 0.8; shot "$1" "$(sheet_window)" sheet; }
-close_sheet() { # what: a click gives it the keyboard, Escape closes it
-    local x y w h
+# A click gives a sheet the keyboard, Escape closes it. The app is an accessory
+# (no Dock icon), so macOS may go on naming the game as the frontmost app while
+# the sheet is key: the app's log says who has the keyboard.
+sheet_keys() { grep -c 'key status role=Sheet key=true' "$1"; }
+sheet_key_since() { [ "$(sheet_keys "$1")" -gt "$2" ]; }
+close_sheet() { # what app-log
+    local x y w h k0
+    k0=$(sheet_keys "$2")
     IFS=, read -r x y w h <<<"$(sheet_window)"
     click_app $((x + w / 2)) $((y + 12))
-    check "a click on $1 gives it the keyboard" within 3 front_is "$APID"
-    key 0x35 "$APID"
+    check "a click on $1 gives it the keyboard" within 3 sheet_key_since "$2" "$k0"
+    if key 0x35 "$APID"; then info "Escape posted with the app frontmost"
+    elif [ -n "$GPID" ] && key 0x35 "$GPID"; then info "Escape posted with the game still named frontmost"; fi
     check "Escape closes $1" within 5 is '.settings_open | not'
 }
 translations() { n "$PLOG" translation; }
@@ -166,12 +173,26 @@ advance() { # yes|no [x y]: one click (a key at a choice); yes = wait for its tr
     local l0 t0
     l0=$(game_lines)
     t0=$(translations)
-    if [ "$(game_screen)" = choice ]; then key 0x12 "$GPID"
-    else click "${2:-$CX}" "${3:-$CY}" "$GPID" || return 1; fi
-    within 10 more_lines "$l0" || return 1
+    [ "$(game_screen)" = choice ] || click "${2:-$CX}" "${3:-$CY}" "$GPID" || return 1
+    within 10 line_or_choice "$l0" || return 1
+    if ! more_lines "$l0"; then
+        key 0x12 "$GPID"
+        within 10 more_lines "$l0" || return 1
+    fi
     [ "$1" = yes ] || return 0
     within 60 more "$PLOG" translation "$t0" && sleep 0.7
 }
+line_or_choice() { more_lines "$1" || [ "$(game_screen)" = choice ]; }
+# Past the story's one choice, so that the next press brings a line.
+past_choice() {
+    jq -s -e 'map(select(.event == "text_complete" and .kind == "dialogue")) | last | .text | test("どうする")' "$OUT/game.jsonl" >/dev/null && advance yes
+}
+# Menu-bar items: macOS 26 draws every app's in Control Center's process, so the
+# app's own is the window that was not there before the app started.
+MENUPIDS=$(pgrep -x ControlCenter | head -1),$(pgrep -x SystemUIServer | head -1)
+menu_items() { "$R" windows --pids "$MENUPIDS${APID:+,$APID}" | jq -c '[.[] | select(.layer == 25 and .onscreen) | {number, pid, bounds}]'; }
+new_item() { jq -c --argjson old "$ITEMS0" '[.[] | select(.number as $n | $old | all(.number != $n))][0] // empty' <<<"$(menu_items)"; }
+item_shown() { [ -n "$(new_item)" ]; }
 refocus() { front_is "$GPID" || { click $((GX + GW / 2)) $((GY + 12)) "$GPID"; within 3 front_is "$GPID"; }; }
 
 start_game() {
@@ -190,7 +211,7 @@ start_game() {
 
 # --- main: the app from a terminal, over the test visual novel --------------------
 main_part() {
-    local s t0 l0 p0 ok i b x y w h A
+    local s t0 l0 p0 ok b x y w h
     PLOG=$OUT/pipeline.jsonl
     OLOG=$OUT/overlay.jsonl
     export IWR_CONTROL_SOCKET=$OUT/../app.sock
@@ -201,6 +222,7 @@ main_part() {
     click "$CX" "$CY" "$GPID"
     within 10 more_lines "$l0"
     game_shot 00-game-only
+    ITEMS0=$(menu_items)
 
     (
         export IWR_NO_SETUP=1 IWR_DEBUG_EVENTS="file:$OUT/events.jsonl" IWR_APPKIT_SHOW_IN_CAPTURE=1 IWR_PHONE_BIND=127.0.0.1:0
@@ -219,15 +241,18 @@ main_part() {
     check "it is translated offline by OPUS-MT" jq -s -e 'map(select(.event == "translation"))[0] | (.translator | test("opus")) and (.text | test("[A-Za-z]{3,}"))' "$PLOG"
     check "the overlay shows that translation" jq -e --arg t "$(jq -s -r 'map(select(.event == "translation"))[0].text' "$PLOG")" '.text | contains($t)' "$OUT/status-first.json"
     check "the overlay runs on the appkit backend" jq -e '.backend == "appkit"' "$OUT/status-first.json"
-    check "the subtitle bar is over the game's window" jq -e --argjson g "[$GX,$GY,$GW,$GH]" \
-        '.panel | .x >= $g[0] - 1 and .y >= $g[1] - 1 and .x + .width <= $g[0] + $g[2] + 1 and .y + .height <= $g[1] + $g[3] + 1' "$OUT/status-first.json"
+    # It starts centred at the bottom of the game's screen, as on every system;
+    # the desktop shows there, so it goes over the game's window for the rest.
+    check "the subtitle bar opens at the bottom of the game's screen" jq -e '.outputs[0][1] as $o | .panel | .x >= $o.x and .x + .width <= $o.x + $o.width and .y > $o.y + $o.height / 2 and .y + .height <= $o.y + $o.height and ((.x + .width / 2) - ($o.x + $o.width / 2) | fabs) <= 1' "$OUT/status-first.json"
+    "$IWR" ctl move $((GX + 80)) $((GY + TB + 300)) >/dev/null
+    check "ctl move puts it over the game's window" within 3 is ".panel | .x >= $GX and .y >= $GY and .x + .width <= $((GX + GW)) and .y + .height <= $((GY + GH))"
     check "Screen Recording is allowed and nothing asks for it" jq -e '.screen_recording == null' "$OUT/status-first.json"
     check "the app left the game frontmost" front_is "$GPID"
     game_shot 01-first-line
 
     p0=$(S .pointer_presses)
     ok=0
-    for i in 1 2 3 4 5 6; do advance yes && ok=$((ok + 1)); done
+    for _ in 1 2 3 4 5 6; do advance yes && ok=$((ok + 1)); done
     info "clicks on the game whose new line was translated: $ok of 6"
     check "each of 6 clicks on the game brought a line that was translated" [ "$ok" = 6 ]
     game_shot 02-after-clicks
@@ -245,14 +270,13 @@ main_part() {
     check "and again back to Reading" within 5 is '.mode == "reading"'
 
     # The menu-bar item, with a real click.
-    "$R" windows --pids "$APID" >"$OUT/windows.json"
-    b=$(jq -r '[.[] | select(.layer == 25)][0].bounds // empty | map(floor) | join(",")' "$OUT/windows.json")
-    info "the menu-bar item's window: ${b:-none of its own}"
-    check "the menu-bar item is in the menu bar" [ -n "$b" ]
+    b=$(new_item)
+    info "the menu-bar item's window: ${b:-none}"
+    check "the menu-bar item is in the menu bar" item_shown
     if [ -n "$b" ]; then
-        IFS=, read -r x y w h <<<"$b"
-        shot 04-menu-bar-item "$b" item
-        click_app $((x + w / 2)) $((y + h / 2))
+        IFS=, read -r x y w h <<<"$(jq -r '.bounds | map(floor) | join(",")' <<<"$b")"
+        shot 04-menu-bar-item "$x,$y,$w,$h" item
+        "$R" click $((x + w / 2)) $((y + h / 2)) --expect "$(jq .pid <<<"$b")" --skip "$DOCKPID,$APID" >>"$OUT/clicks.jsonl"
         check "a click on it switches to Arrange" within 5 is '.mode == "arrange"'
         "$IWR" ctl read >/dev/null
         within 5 is '.mode == "reading"'
@@ -270,18 +294,19 @@ main_part() {
     key 0x35 "$APID"
     check "Escape closes the panel" within 5 panel_down
     check "and no model was chosen" [ "$(n "$OLOG" local_ai_choice)" = 0 ]
-    close_sheet "the Settings sheet"
+    close_sheet "the Settings sheet" "$OUT/app.log"
     check "after it closes the game is frontmost again" within 3 front_is "$GPID"
 
     "$IWR" ctl setup >/dev/null
     check "ctl setup opens the setup sheet" within 10 is '.settings_open and .setup_step != null'
     within 5 sheet_shown
     sheet_shot 06-setup
-    close_sheet "the setup sheet"
+    close_sheet "the setup sheet" "$OUT/app.log"
+    check "and the game has the keyboard again" keys_to_game
     refocus
 
     # The picker, then "Translate here": in place.
-    [ "$(game_screen)" = choice ] && advance yes
+    past_choice
     "$IWR" ctl select >/dev/null
     check "ctl select opens the area picker" within 10 is .picking
     x=$((GX + GW / 5)); y=$((GY + TB + 700 * 74 / 100))
@@ -299,6 +324,32 @@ main_part() {
         '.area as $a | [.blocks[] | select(.text != "")] | length > 0 and all(.rect | .x >= $a.x - 8 and .y >= $a.y - 8 and .x + .width <= $a.x + $a.width + 8 and .y + .height <= $a.y + $a.height + 8)'
     sleep 1
     game_shot 09-in-place
+    "$IWR" ctl clear-area >/dev/null
+    "$IWR" ctl display subtitle >/dev/null
+    sleep 1
+    refocus
+
+    # The game minimised for 6 s (its N key), with an area shown in place.
+    "$IWR" ctl area $((GX + 100)) $((GY + TB + 500)) 700 130 in-place >/dev/null
+    check "an area is shown in place before the game is minimised" within 60 is '.display == "in_place" and (.blocks | length) > 0'
+    S .area >"$OUT/area-before.json"
+    key 0x2D "$GPID"
+    check "a minimised game: the bar says so, in plain words" within 5 is \
+        '(.unplaced // "" | test("minimised, hidden or closed")) and .badge == .unplaced and .area == null'
+    S .unplaced | tee "$OUT/minimised-message.json"
+    info "the game was away: $(jq -s -c '[.[] | select(.event == "game_unplaced")] | last | {away, after_ms}' "$PLOG")"
+    # The overlay's own window alone: the person's desktop is behind it now.
+    b=$("$R" windows --pids "$APID" | jq '[.[] | select(.layer == 1000)][0].number // empty')
+    if [ -n "$b" ] && read -r x y w h < <(S -r '.panel | [.x - 20, .y - 10, .width + 40, .height + 20] | map(. * 2 | floor) | @tsv'); then
+        screencapture -x -o -l"$b" "$OUT/10-game-minimised.png"
+        sips -c "$h" "$w" --cropOffset "$y" "$x" "$OUT/10-game-minimised.png" >/dev/null
+    fi
+    check "the game's window comes back" within 10 more "$OUT/game.jsonl" restored 0
+    check "the message goes, and the area is back in its place" within 5 is --argjson a "$(cat "$OUT/area-before.json")" \
+        '.unplaced == null and .badge == null and .area == $a and .display == "in_place"'
+    refocus
+    past_choice
+    check "and the next line is translated" advance yes
     "$IWR" ctl clear-area >/dev/null
     "$IWR" ctl display subtitle >/dev/null
     sleep 1
@@ -332,17 +383,19 @@ main_part() {
 
     # Read on press: Return in the game, then a click.
     refocus
-    [ "$(game_screen)" = choice ] && advance yes
+    past_choice
     "$IWR" ctl setting read-on presses >/dev/null
     check "read on press watches with a Quartz event tap" within 30 jq -s -e 'map(select(.event == "press_watch")) | last | .watching and .backend == "quartz-event-tap"' "$PLOG"
     info "its note: $(S .press_note)"
     sleep 2
+    past_choice
     l0=$(game_lines); t0=$(translations)
     key 0x24 "$GPID"
     check "Return still reaches the game" within 10 more_lines "$l0"
     check "and the app reads on it" within 30 jq -s -e 'any(.event == "trigger" and .from == "key")' "$PLOG"
     check "and translates the line it brought" within 60 more "$PLOG" translation "$t0"
     sleep 1
+    past_choice
     check "a click reads the next line too" advance yes
     check "the trigger was the click" jq -s -e 'any(.event == "trigger" and .from == "click")' "$PLOG"
     "$IWR" ctl setting read-on changes >/dev/null
@@ -354,6 +407,13 @@ main_part() {
     check "no iwannaread or llama-server is left" nothing_left
     check "the game is frontmost after it" within 3 front_is "$GPID"
     check "the app logged no panic" no_panic "$OUT/app.log"
+}
+# F13 does nothing in the game; its log says whether a key arrived.
+keys_to_game() {
+    local k0
+    k0=$(n "$OUT/game.jsonl" input)
+    key 0x69 "$GPID"
+    within 3 more "$OUT/game.jsonl" input "$k0"
 }
 no_panic() { ! grep -q panicked "$1"; }
 nothing_left() { ! pgrep -x iwannaread && ! pgrep -x llama-server; }
@@ -367,7 +427,7 @@ panel_down() { [ -z "$(panel_rect)" ]; }
 # Its own bundle id, so the real one's privacy entries stay untouched.
 # Nothing presses its "Ask macOS" button: that would raise macOS's prompt.
 finder_part() {
-    local pid2 log=$LOGDIR/iwannaread.log i
+    local pid2 log=$LOGDIR/iwannaread.log
     BUNDLE="$OUT/../bundle/iwannaread run test.app"
     unset IWR_CONTROL_SOCKET
     rm -rf "$BUNDLE"
@@ -402,7 +462,7 @@ P
     # 2. The setup again, visible to the captures, up to its permission step.
     finder_open
     within 20 is '.setup_step != null'
-    for i in 1 2 3 4 5 6; do
+    for _ in 1 2 3 4 5 6; do
         is '.setup_step == "permission"' && break
         [ "$(S -r .setup_step)" = source ] && "$IWR" ctl setting source pc >/dev/null
         "$IWR" ctl setting setup next >/dev/null
@@ -427,7 +487,7 @@ read_on = "presses"/' "$CFG/config.toml"
     check "read on press says why Enter is not watched" within 10 is '.press_note != null and (.press_note | test("Input Monitoring"))'
     info "what it says: $(S .press_note)"
     sheet_shot 11-finder-no-screen-recording
-    close_sheet "Settings without the permission"
+    close_sheet "Settings without the permission" "$log"
     # Opened again from Finder while it runs.
     open "$BUNDLE"
     check "opening the app again shows Settings" within 10 is .settings_open
@@ -505,7 +565,6 @@ fresh_part() {
     check "Settings shows llama.cpp's server downloading" [ $prog = yes ]
     check "Local AI gets to Ready" [ "$phase" = ready ]
     check "its server is the app's child" [ "$(ps -o ppid= -p "$(pgrep -x llama-server | head -1)" | tr -d ' ')" = "$APID" ]
-    # Scroll the sheet to Local AI with the wheel: no; its own line is the proof.
     sheet_shot 13-settings-local-ai
     t0=$(translations)
     click "$CX" "$CY" "$GPID"

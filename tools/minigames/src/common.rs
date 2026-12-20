@@ -486,6 +486,21 @@ pub enum Input {
     Focused(bool),
 }
 
+/// Minimise the game's window and bring it back after `d`.
+pub fn minimise_for(d: std::time::Duration) -> iced::Task<()> {
+    use iced::window;
+    window::latest().and_then(move |id| {
+        let (tx, rx) = futures::channel::oneshot::channel::<()>();
+        std::thread::spawn(move || {
+            std::thread::sleep(d);
+            let _ = tx.send(());
+        });
+        window::minimize(id, true)
+            .chain(iced::Task::future(rx).then(move |_| window::minimize(id, false)))
+            .chain(iced::Task::done(()))
+    })
+}
+
 /// The subscription half: iced events → [`Input`].
 pub fn input_events() -> iced::Subscription<Input> {
     use iced::event::{self, Event};
