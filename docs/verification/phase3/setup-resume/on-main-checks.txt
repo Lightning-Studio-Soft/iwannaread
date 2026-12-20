@@ -1,0 +1,12 @@
+PASS first_start_opens_the_setup
+PASS a_choice_saves_the_settings
+FAIL the_file_says_the_setup_is_not_over
+FAIL quit_setup_opens_again_at_the_next_start
+FAIL the_reopened_sheet_logs_settings_open
+PASS the_choice_made_before_is_kept
+FAIL finishing_the_setup_ends_it
+PASS the_file_no_longer_says_unfinished
+PASS finished_setup_does_not_open_again
+PASS no_settings_sheet_on_the_next_start
+PASS the_next_start_logs_no_sheet
+results: <repo>/docs/verification/phase3/setup-resume/on-main/results.json (fail=1)

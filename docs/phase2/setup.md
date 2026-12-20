@@ -4,7 +4,7 @@ What someone who is not a developer sees the first time they start iwannaread. T
 
 ## What it does
 
-- **When it opens:** `iwannaread run` with no settings file yet opens the settings sheet as a setup (eight steps on the PC path, seven for a console):
+- **When it opens:** `iwannaread run` with no settings file yet, or with `setup_complete = false` in it (a setup quit before its end), opens the settings sheet as a setup (eight steps on the PC path, seven for a console):
   1. the language to read in;
   2. a preset card: Visual novel, Game, Manga, Books & web, Learning ([`presets.md`](presets.md));
   3. a game on this PC, or a console and its capture card;
@@ -22,7 +22,7 @@ What someone who is not a developer sees the first time they start iwannaread. T
   - "Skip setup", or the sheet's close button, ends it from any step.
   - `ctl setup` (or the bus's `Setup`) opens it again later.
 - **Nothing is captured during setup.** The pipeline starts when the setup ends, reading the saved settings with the command line on top. Before, a first start on KDE opened the ScreenCast portal's window picker before the user had said they play on a console.
-- **Saving:** ending the setup saves the settings, so it does not come back. Tests opt out with `IWR_NO_SETUP=1` (`pipeline.sh`, `pipeline-live.sh`).
+- **Saving:** the setup saves as the person chooses, and writes `setup_complete = false` with the first save; it writes the key away again (absent means done) when the setup ends: the sheet's end, and on the PC path the window click and the area box (done, skipped with a right click, or not placeable). Quitting before that opens the setup again at the next start, with the choices already made; a file without the key (written by an earlier build) never does. Tests opt out with `IWR_NO_SETUP=1` (`pipeline.sh`, `pipeline-live.sh`).
 
 **Honest engine choices.** The engine buttons now say what they do:
 - **"Built in":** stored as `online`, it is the offline OPUS-MT translator; there is no keyless online engine yet.

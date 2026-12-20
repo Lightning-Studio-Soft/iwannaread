@@ -1,0 +1,6 @@
+[2m2026-12-20T21:21:27.994848Z[0m [32m INFO[0m [2miwannaread[0m[2m:[0m graphics [3mgpu[0m[2m=[0m{"nvidia":false,"overlay_backend":"default","user_backend":null}
+[2m2026-12-20T21:21:27.996379Z[0m [33m WARN[0m [2miwannaread::run[0m[2m:[0m saved engine unavailable; using the built-in one [3merror[0m[2m=[0mLocal AI is starting… Translating with the built-in engine until then.
+[2m2026-12-20T21:21:27.996592Z[0m [33m WARN[0m [2miwr_local_ai::manager[0m[2m:[0m local AI: nothing usable answers at http://127.0.0.1:18473/v1 [3mdetail[0m[2m=[0mConnection refused (os error 111)
+[2m2026-12-20T21:21:27.996606Z[0m [33m WARN[0m [2miwr_local_ai::manager[0m[2m:[0m local AI cannot run [3mwhy[0m[2m=[0mnothing usable answers at http://127.0.0.1:18473/v1
+[2m2026-12-20T21:21:28.010026Z[0m [32m INFO[0m [2miwannaread::overlay[0m[2m:[0m control socket listening [3mpath[0m[2m=[0m/tmp/claude-1000/iwr-rt77/iwannaread.sock
+[2m2026-12-20T21:21:28.191765Z[0m [33m WARN[0m [2mwgpu_hal::gles::egl[0m[2m:[0m Re-initializing Gles context due to Wayland window

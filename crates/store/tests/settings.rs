@@ -366,6 +366,7 @@ fn arb_settings() -> impl Strategy<Value = Settings> {
                 }
                 Settings {
                     version: SETTINGS_VERSION,
+                    setup_complete: true,
                     target_language: lang,
                     mode,
                     text_size: size,

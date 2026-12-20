@@ -816,13 +816,17 @@ fn start_pipeline(
     }
 }
 
+/// Whether this start opens the first-run setup: there is no settings file, or
+/// the setup saved its first choice and was quit before its end
+/// (`setup_complete = false`).
+fn setup_needed(file_exists: bool, settings: &Settings) -> bool {
+    !file_exists || !settings.setup_complete
+}
+
 pub fn run(args: &[String]) -> ExitCode {
     if let Err(e) = iwr_bus::debug_events::init_from_env() {
         eprintln!("debug events: {e}");
     }
-    // The first run: no settings yet. Tests opt out (IWR_NO_SETUP=1).
-    let first_run = iwr_store::paths::settings_file().is_some_and(|p| !p.exists())
-        && std::env::var_os("IWR_NO_SETUP").is_none();
     let settings = match Settings::load_default_location() {
         Ok(report) => report.settings,
         Err(e) => {
@@ -830,6 +834,12 @@ pub fn run(args: &[String]) -> ExitCode {
             Settings::default()
         }
     };
+    // The first run: no settings yet, or a setup quit before its end. Tests
+    // opt out (IWR_NO_SETUP=1).
+    let first_run = setup_needed(
+        iwr_store::paths::settings_file().is_none_or(|p| p.exists()),
+        &settings,
+    ) && std::env::var_os("IWR_NO_SETUP").is_none();
     // The backend first: what it hides from capture is part of the
     // pipeline's settings (`parse`).
     let detection = iwr_surface::detect::detect();
@@ -929,6 +939,25 @@ pub fn run(args: &[String]) -> ExitCode {
 mod tests {
     #![allow(clippy::unwrap_used)]
     use super::*;
+
+    #[test]
+    fn a_setup_quit_before_its_end_comes_back() {
+        let done = Settings::default();
+        let quit = Settings {
+            setup_complete: false,
+            ..Settings::default()
+        };
+        // No file: the first run. A file from before the key, or a finished
+        // setup: never again. A setup quit after its first choice: again.
+        assert!(setup_needed(false, &done));
+        assert!(!setup_needed(true, &done));
+        assert!(setup_needed(true, &quit));
+        // The key as an old file or a half-done setup writes it.
+        let old = Settings::from_toml_str("version = 2\ntarget_language = \"en\"\n").unwrap();
+        assert!(!setup_needed(true, &old.settings));
+        let half = Settings::from_toml_str("version = 2\nsetup_complete = false\n").unwrap();
+        assert!(setup_needed(true, &half.settings));
+    }
 
     fn args(s: &[&str]) -> Vec<String> {
         s.iter().map(|a| a.to_string()).collect()

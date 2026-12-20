@@ -53,6 +53,7 @@ tm.put(&key, &translation, "anthropic:claude-haiku-5-5")?;
 | Top level (8) | Default | Source |
 |---|---|---|
 | `target_language` | `en` | first run preselects the OS language |
+| `setup_complete` | absent = `true` | written only as `false` while the first-run setup is unfinished (`docs/phase2/setup.md`) |
 | `mode` | `subtitle-bar` (also `cover`, `snapshot`, `reader`, `lookup`) | ROADMAP: subtitle bar until Cover lands |
 | `text_size` | 46 px at 1080p, clamped to 18–200 | readability defaults |
 | `background_opacity` | 0.55 | 50–60% backplate |
