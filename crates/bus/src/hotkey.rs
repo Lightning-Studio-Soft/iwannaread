@@ -83,11 +83,16 @@ pub trait HotkeyProvider: Send {
     /// off the UI thread.
     fn register(&mut self, keys: &[Hotkey]) -> Result<Vec<(String, String)>, HotkeyError>;
 
-    /// The actions the last `register` left without a key because another
-    /// program holds the combination (an `(action id, sentence)` pair each,
-    /// for example `("snapshot", "Alt+F7 (for snapshot) is held by another
-    /// program")`). `register` still returns `Ok` for them, with an empty
-    /// trigger; the app calls this after it to tell the user why. Empty by
+    /// The actions the last `register` left without a key because the system
+    /// refused the combination (an `(action id, sentence)` pair each, for
+    /// example `("snapshot", "Alt+F7 (for snapshot) is held by another
+    /// program")`, or "... was refused by Windows: error 87"). The rule on
+    /// every platform: a refusal of one combination (held by another program,
+    /// no such key, an error answering that one request) leaves only that key
+    /// unbound, and `register` still returns `Ok` for it, with an empty
+    /// trigger; only a failure of the whole mechanism (no desktop, a dead
+    /// connection) is an error for the whole provider. The app calls this
+    /// after `register` to tell the user why. Empty by
     /// default and for providers that cannot tell (the portal's dialog keeps
     /// its own list). Per call: a clean `register` empties it.
     fn unavailable(&self) -> Vec<(String, String)> {

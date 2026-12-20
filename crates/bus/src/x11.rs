@@ -13,8 +13,13 @@
 //!   (X reports the lock keys as modifiers, and a grab matches the exact
 //!   state). Another client holding the key gives `BadAccess`: that key comes
 //!   back with an empty trigger (keyless in the app) and the others are
-//!   grabbed anyway; [`X11Hotkeys::held`] says why. Nothing stays grabbed
-//!   after a real error.
+//!   grabbed anyway; [`X11Hotkeys::held`] says why. So does any other refusal
+//!   of one key (the keyboard has no key for it, or the server answers its
+//!   grab with another error): that key is released from all four states,
+//!   comes back keyless with a sentence, and the others stay grabbed. Only a
+//!   failure of the connection itself is an error for the whole provider, and
+//!   then nothing stays grabbed. An invalid trigger, or one asked for twice,
+//!   is refused before anything changes (earlier grabs stay).
 //! - A reader thread blocks on `wait_for_event` and sends the action id to
 //!   `wait`/`poll`. Auto-repeat is made detectable (XKB), so holding a key
 //!   fires once.
@@ -147,9 +152,9 @@ impl X11Hotkeys {
         })
     }
 
-    /// What the last `register` could not grab because another client holds
-    /// the key, one sentence each (`F7 (for snapshot) is held by another
-    /// program`). Empty when everything was granted.
+    /// What the last `register` could not grab, one sentence each (`F7 (for
+    /// snapshot) is held by another program`; also no key on this keyboard,
+    /// or an X error). Empty when everything was granted.
     pub fn held(&self) -> Vec<String> {
         self.held
             .lock()
@@ -204,21 +209,28 @@ impl HotkeyProvider for X11Hotkeys {
     /// with its trigger in the portable syntax (`Alt+Shift+T`), or an empty
     /// string for an action with no trigger.
     ///
-    /// A trigger another client holds does not fail the call: the other keys
-    /// are grabbed, and the held one comes back with an empty trigger, which
-    /// the app shows as a keyless hotkey. Why each one was refused is in
-    /// [`X11Hotkeys::held`] and the log. A trigger asked for twice in one call
-    /// is [`HotkeyError::Conflict`], an `InvalidTrigger` or a backend failure
-    /// is an error, and after an error nothing is grabbed.
+    /// A trigger the system refuses does not fail the call: another client
+    /// holds it, the keyboard has no key for it, or the server answers its
+    /// grab with an error. The other keys are grabbed, and the refused one
+    /// comes back with an empty trigger, which the app shows as a keyless
+    /// hotkey. Why each one was refused is in [`X11Hotkeys::held`] and the
+    /// log. A trigger asked for twice in one call is
+    /// [`HotkeyError::Conflict`] and an `InvalidTrigger` is an error, both
+    /// before anything changes. A failure of the X connection itself (the
+    /// keyboard mapping, a grab request that cannot be sent) is a backend
+    /// error for the whole provider, and nothing stays grabbed.
     fn register(&mut self, keys: &[Hotkey]) -> Result<Vec<(String, String)>, HotkeyError> {
         let mut wanted = Vec::new();
         for k in keys {
             if !k.preferred_trigger.is_empty() {
-                wanted.push((k, Trigger::parse(&k.preferred_trigger)?));
+                let trigger = Trigger::parse(&k.preferred_trigger)?;
+                let keysym = keysym_value(&trigger.key)
+                    .ok_or_else(|| HotkeyError::InvalidTrigger(k.preferred_trigger.clone()))?;
+                wanted.push((k, trigger, keysym));
             }
         }
-        for (i, (a, ta)) in wanted.iter().enumerate() {
-            if let Some((b, _)) = wanted[..i].iter().find(|(_, tb)| tb == ta) {
+        for (i, (a, ta, _)) in wanted.iter().enumerate() {
+            if let Some((b, _, _)) = wanted[..i].iter().find(|(_, tb, _)| tb == ta) {
                 return Err(HotkeyError::Conflict(format!(
                     "{} is asked for by both {} and {}",
                     ta.describe(),
@@ -247,48 +259,36 @@ impl HotkeyProvider for X11Hotkeys {
         let min_keycode = self.conn.setup().min_keycode;
         let mut grabbed = Vec::new();
         let mut held_now = Vec::new();
-        for (key, trigger) in &wanted {
-            let held = (|| {
-                let keysym = keysym_value(&trigger.key)
-                    .ok_or_else(|| HotkeyError::InvalidTrigger(key.preferred_trigger.clone()))?;
+        for (key, trigger, keysym) in &wanted {
+            let outcome = (|| {
                 let keycode = keycode_for(
                     min_keycode,
                     mapping.keysyms_per_keycode,
                     &mapping.keysyms,
-                    keysym,
+                    *keysym,
                 )
-                .ok_or_else(|| {
-                    HotkeyError::Backend(format!(
-                        "this keyboard has no key for {} (needed by {})",
-                        trigger.key, key.id
-                    ))
-                })?;
+                .ok_or(GrabError::NoKey)?;
                 let mods = modifiers(trigger);
-                self.grab(keycode, mods).map_err(|err| match err {
-                    GrabError::Held => HotkeyError::Conflict(format!(
-                        "{} (for {}) is held by another program",
-                        trigger.describe(),
-                        key.id
-                    )),
-                    GrabError::Other(msg) => HotkeyError::Backend(msg),
-                })?;
-                Ok::<_, HotkeyError>(Bound {
+                self.grab(keycode, mods)?;
+                Ok::<_, GrabError>(Bound {
                     id: key.id.clone(),
                     keycode,
                     mods,
                     down: false,
                 })
             })();
-            match held {
+            match outcome {
                 Ok(b) => grabbed.push(b),
-                Err(HotkeyError::Conflict(why)) => {
-                    tracing::warn!(id = %key.id, %why, "hotkey held by another client");
-                    held_now.push((key.id.clone(), why));
-                }
-                Err(err) => {
-                    self.ungrab_all();
-                    return Err(err);
-                }
+                Err(err) => match refusal(err, trigger, &key.id) {
+                    Ok(why) => {
+                        tracing::warn!(id = %key.id, %why, "hotkey left unbound");
+                        held_now.push((key.id.clone(), why));
+                    }
+                    Err(err) => {
+                        self.ungrab_all();
+                        return Err(err);
+                    }
+                },
             }
         }
         let granted: Vec<(String, String)> = grabbed
@@ -296,8 +296,8 @@ impl HotkeyProvider for X11Hotkeys {
             .filter_map(|b| {
                 wanted
                     .iter()
-                    .find(|(w, _)| w.id == b.id)
-                    .map(|(_, t)| (b.id.clone(), t.describe()))
+                    .find(|(w, _, _)| w.id == b.id)
+                    .map(|(_, t, _)| (b.id.clone(), t.describe()))
             })
             .collect();
         *bound = grabbed;
@@ -350,35 +350,94 @@ impl HotkeyProvider for X11Hotkeys {
 enum GrabError {
     /// `BadAccess`: another client has the combination.
     Held,
-    Other(String),
+    /// The keyboard has no key for the trigger's key.
+    NoKey,
+    /// The server answered the grab with an error other than `BadAccess`:
+    /// this combination only.
+    Refused(String),
+    /// The connection itself failed: nothing can be grabbed.
+    Connection(String),
+}
+
+/// What a failed grab of one trigger means: `Ok(sentence)` leaves only that
+/// key unbound (the sentence is what [`HotkeyProvider::unavailable`] says),
+/// `Err` is a failure of the whole mechanism.
+fn refusal(err: GrabError, trigger: &Trigger, id: &str) -> Result<String, HotkeyError> {
+    let what = trigger.describe();
+    match err {
+        GrabError::Held => Ok(format!("{what} (for {id}) is held by another program")),
+        GrabError::NoKey => Ok(format!(
+            "{what} (for {id}) cannot be bound: this keyboard has no key for {}",
+            trigger.key
+        )),
+        GrabError::Refused(msg) => Ok(format!(
+            "{what} (for {id}) was refused by the X server: {msg}"
+        )),
+        GrabError::Connection(msg) => Err(backend(msg)),
+    }
+}
+
+/// Grab one key under every lock state with `grab_one`, and when any of them
+/// fails release all of them with `ungrab_one`, so a key that is reported as
+/// unbound is never partly grabbed. A connection failure releases nothing
+/// (the caller ungrabs everything).
+fn grab_all_states(
+    mut grab_one: impl FnMut(ModMask) -> Result<(), GrabError>,
+    mut ungrab_one: impl FnMut(ModMask),
+) -> Result<(), GrabError> {
+    for lock in lock_states() {
+        match grab_one(lock) {
+            Ok(()) => {}
+            Err(err @ GrabError::Connection(_)) => return Err(err),
+            Err(err) => {
+                for l in lock_states() {
+                    ungrab_one(l);
+                }
+                return Err(err);
+            }
+        }
+    }
+    Ok(())
 }
 
 impl X11Hotkeys {
-    /// Grab `keycode` + `mods` under every Num Lock / Caps Lock state.
+    /// Grab `keycode` + `mods` under every Num Lock / Caps Lock state, all or
+    /// none for a refusal.
     fn grab(&self, keycode: Keycode, mods: ModMask) -> Result<(), GrabError> {
-        for lock in lock_states() {
+        grab_all_states(
+            |lock| self.grab_one(keycode, mods | lock),
+            |lock| {
+                if let Ok(c) = self.conn.ungrab_key(keycode, self.root, mods | lock) {
+                    let _ = c.check();
+                }
+            },
+        )
+    }
+
+    fn grab_one(&self, keycode: Keycode, mods: ModMask) -> Result<(), GrabError> {
+        {
             let cookie = self
                 .conn
                 .grab_key(
                     false,
                     self.root,
-                    mods | lock,
+                    mods,
                     keycode,
                     GrabMode::ASYNC,
                     GrabMode::ASYNC,
                 )
-                .map_err(|e| GrabError::Other(e.to_string()))?;
+                .map_err(|e| GrabError::Connection(e.to_string()))?;
             match cookie.check() {
                 Ok(()) => {}
                 Err(ReplyError::X11Error(e)) if e.error_kind == ErrorKind::Access => {
-                    for l in lock_states() {
-                        if let Ok(c) = self.conn.ungrab_key(keycode, self.root, mods | l) {
-                            let _ = c.check();
-                        }
-                    }
                     return Err(GrabError::Held);
                 }
-                Err(e) => return Err(GrabError::Other(e.to_string())),
+                Err(ReplyError::X11Error(e)) => {
+                    return Err(GrabError::Refused(format!("{:?}", e.error_kind)));
+                }
+                Err(e @ ReplyError::ConnectionError(_)) => {
+                    return Err(GrabError::Connection(e.to_string()));
+                }
             }
         }
         Ok(())
@@ -629,5 +688,64 @@ mod tests {
         let both = [0x41, 0x61, 0x61, 0x41];
         assert_eq!(keycode_for(8, 2, &both, 0x61), Some(9));
         assert_eq!(keycode_for(8, 0, &both, 0x61), None);
+    }
+
+    #[test]
+    fn a_refused_grab_leaves_only_its_key_unbound() {
+        let t = Trigger::parse("Ctrl+F24").unwrap();
+        let held = refusal(GrabError::Held, &t, "snapshot").unwrap();
+        assert_eq!(held, "Ctrl+F24 (for snapshot) is held by another program");
+        let no_key = refusal(GrabError::NoKey, &t, "snapshot").unwrap();
+        assert!(
+            no_key.contains("Ctrl+F24 (for snapshot)") && no_key.contains("no key for F24"),
+            "{no_key}"
+        );
+        let refused = refusal(GrabError::Refused("Value".into()), &t, "snapshot").unwrap();
+        assert!(
+            refused.contains("Ctrl+F24 (for snapshot) was refused") && refused.contains("Value"),
+            "{refused}"
+        );
+    }
+
+    #[test]
+    fn a_refusal_in_a_later_lock_state_releases_every_state() {
+        let mut grabbed = Vec::new();
+        let mut released = Vec::new();
+        let states = lock_states();
+        let r = grab_all_states(
+            |m| {
+                if m == states[2] {
+                    return Err(GrabError::Refused("Value".into()));
+                }
+                grabbed.push(m);
+                Ok(())
+            },
+            |m| released.push(m),
+        );
+        assert!(matches!(r, Err(GrabError::Refused(_))));
+        assert_eq!(grabbed, states[..2]);
+        assert_eq!(
+            released, states,
+            "every state is released, even ungrabbed ones"
+        );
+        // All four granted: nothing is released.
+        let mut released = Vec::new();
+        assert!(grab_all_states(|_| Ok(()), |m| released.push(m)).is_ok());
+        assert!(released.is_empty());
+        // A dead connection leaves the cleanup to the caller.
+        let mut released = Vec::new();
+        let r = grab_all_states(
+            |_| Err(GrabError::Connection("x".into())),
+            |m| released.push(m),
+        );
+        assert!(matches!(r, Err(GrabError::Connection(_))));
+        assert!(released.is_empty());
+    }
+
+    #[test]
+    fn a_dead_connection_fails_the_whole_provider() {
+        let t = Trigger::parse("Ctrl+F24").unwrap();
+        let err = refusal(GrabError::Connection("broken pipe".into()), &t, "x").unwrap_err();
+        assert!(matches!(err, HotkeyError::Backend(ref m) if m.contains("broken pipe")));
     }
 }

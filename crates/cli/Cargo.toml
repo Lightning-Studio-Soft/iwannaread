@@ -1,0 +1,22 @@
+[package]
+name = "iwannaread-cli"
+description = "Windows console launcher for iwannaread (shipped as iwannaread.com)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+# Built as iwannaread-cli.exe and shipped as iwannaread.com beside the GUI
+# iwannaread.exe (agent-notes/app.md "The binary and ctl"). On other systems
+# it builds to a stub that says so.
+[[bin]]
+name = "iwannaread-cli"
+path = "src/main.rs"
+
+[target.'cfg(windows)'.dependencies]
+# Ctrl+C and Ctrl+Break: wait for the app instead of leaving it behind.
+windows-sys = { version = "0.61", features = ["Win32_System_Console"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,15 @@
+# iwannaread run e2e on Windows 2026-12-18T21:18:01-05:00
+commit c8141362
+profile: release
+built --release -p iwannaread -p iwannaread-cli -p iwr-stimulus:     Finished `release` profile [optimized] target(s) in 25.06s
+built --manifest-path spikes/win32-overlay/Cargo.toml --target-dir target/w32-spike --bin iwr-w32-probe:     Finished `dev` profile [unoptimized] target(s) in 0.01s
+  91583cb40bc69143d52e75c7f9988cab31f41995fadda1040487c66b2a58401f  iwannaread.exe
+  d269dd52a29dc4d9884609c0a922d6a671ad10ffd7108085d7365c838dfc212e  iwr-stimulus.exe
+  b62fbee5e82352afa7e3abe8652823c9e2231f4909740ff489eb17dc0641d498  iwr-w32-probe.exe
+  0d8d8f2efd61f0ae5f39b536008d082c7518b32d544f16a103ce6ce1a7faedb7  iwannaread.com
+  79df49bcbefb604c019785925daef859c0348280616364e28103d73d4152f6d7  onnxruntime.dll
+models on the PC: opus-mt-ja-en ppocrv6-small-rec ppocrv6-tiny-det
+session: done
+greyed out 2 regions in 12-file-chooser-local-ai.png
+line_shown to overlay_presented (ms), lines 2+: [625,639,705,727,833,4090,2479,673]; median 727.7427
+checks: 92 passed, 0 failed

@@ -31,6 +31,8 @@ pub mod press;
 pub mod tray;
 #[cfg(windows)]
 pub mod winhotkey;
+#[cfg(windows)]
+pub mod winpress;
 #[cfg(target_os = "linux")]
 pub mod x11;
 

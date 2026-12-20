@@ -35,6 +35,7 @@ use windows::Win32::Foundation::HWND;
 use windows::Win32::Graphics::Direct3D11::{ID3D11Device, ID3D11DeviceContext, ID3D11Texture2D};
 use windows::Win32::Graphics::Dxgi::IDXGIDevice;
 use windows::Win32::Graphics::Gdi::HMONITOR;
+use windows::Win32::System::Com::CoIncrementMTAUsage;
 use windows::Win32::System::WinRT::Direct3D11::{
     CreateDirect3D11DeviceFromDXGIDevice, IDirect3DDxgiInterfaceAccess,
 };
@@ -72,7 +73,22 @@ pub fn wgc_available() -> bool {
 /// apartment may call them; what each thread needs is to be in one, and a
 /// thread that never initialised COM is only in the implicit MTA while some
 /// other thread keeps the MTA alive. `start` and `next_frame` call this.
+///
+/// The MTA itself is kept for the whole process (`CoIncrementMTAUsage`, once):
+/// the windows crate caches WinRT factories (`IsSupported`,
+/// `CreateFreeThreaded`) process-wide, and when the last thread in the MTA
+/// ended (a pipeline restart ends its capture thread) COM tore the apartment
+/// down and unloaded their DLLs, so the next capture thread read an unloaded
+/// DLL: an access violation (test `the_capture_check_survives_the_threads_that_made_it`).
 fn join_mta() {
+    static KEPT: std::sync::Once = std::sync::Once::new();
+    KEPT.call_once(|| {
+        // SAFETY: no arguments; the cookie is never given back, so the MTA
+        // lives as long as the process.
+        if let Err(e) = unsafe { CoIncrementMTAUsage() } {
+            tracing::warn!("CoIncrementMTAUsage: {e}");
+        }
+    });
     thread_local! {
         static JOINED: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
     }
@@ -732,5 +748,28 @@ impl CaptureSource for WgcCapture {
     /// window item never shows other windows.
     fn excludes_overlays(&self) -> bool {
         self.active.is_some()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #![allow(clippy::unwrap_used)]
+
+    /// The windows crate caches `IsSupported`'s WinRT factory for the whole
+    /// process. Each pipeline start runs capture on a new thread: when the
+    /// only thread in the multithreaded apartment ended, COM tore the
+    /// apartment down and unloaded the factory's DLL, and the next capture
+    /// thread's check read the unloaded DLL. On a Windows PC that was an
+    /// access violation that ended the app when Local AI restarted the
+    /// pipeline (docs/phase3/app-windows.md "Bugs found and fixed").
+    #[test]
+    fn the_capture_check_survives_the_threads_that_made_it() {
+        for _ in 0..3 {
+            std::thread::spawn(|| {
+                let _ = super::wgc_available();
+            })
+            .join()
+            .unwrap();
+        }
     }
 }

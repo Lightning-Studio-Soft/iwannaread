@@ -1,0 +1,45 @@
+2026-12-19T02:19:22.426358Z  INFO iwannaread::run: OCR device report={"gpu":false,"why":"OCR runs on the CPU on this OS"}
+2026-12-19T02:19:22.454481Z  INFO iwannaread::shell: tray item registered
+2026-12-19T02:19:22.455026Z  INFO iwannaread::shell: hotkeys provider="windows-registerhotkey" reason=RegisterHotKey on a message-loop thread
+2026-12-19T02:19:22.456539Z  INFO iwannaread::shell: hotkey id=hold-peek how=Alt+Shift+P
+2026-12-19T02:19:22.456599Z  INFO iwannaread::shell: hotkey id=retranslate how=Alt+Shift+R
+2026-12-19T02:19:22.456611Z  INFO iwannaread::shell: hotkey id=snapshot how=Alt+Shift+S
+2026-12-19T02:19:22.456621Z  INFO iwannaread::shell: hotkey id=toggle-arrange how=Alt+Shift+A
+2026-12-19T02:19:22.458155Z  WARN calloop::sources::ping::iocp: ping was not registered with the event loop
+2026-12-19T02:19:22.458432Z  WARN calloop::sources::ping::iocp: ping was not registered with the event loop
+2026-12-19T02:19:22.458474Z  WARN calloop::sources::ping::iocp: ping was not registered with the event loop
+2026-12-19T02:19:22.458532Z  WARN calloop::sources::ping::iocp: ping was not registered with the event loop
+2026-12-19T02:19:22.458680Z  INFO iwannaread::overlay: control socket listening path=\\.\pipe\iwannaread-USER
+2026-12-19T02:19:22.474595Z  WARN calloop::sources::ping::iocp: ping was not registered with the event loop
+2026-12-19T02:19:22.479463Z  WARN fontdb: Failed to load a font face 0 from 'C:\WINDOWS\Fonts\mstmc.ttf' cause malformed font.
+2026-12-19T02:19:22.490866Z  WARN calloop::sources::ping::iocp: ping was not registered with the event loop
+2026-12-19T02:19:22.492312Z  INFO iced_layershell::win32: win32 output device="\\\\.\\DISPLAY2" rect=(3840, 0, 6400, 1440) work=(3840, 0, 6400, 1392) dpi=96 primary=false logical=(3840.0, 0.0, 2560.0, 1440.0)
+2026-12-19T02:19:22.492376Z  INFO iced_layershell::win32: win32 output device="\\\\.\\DISPLAY1" rect=(0, 0, 3840, 2160) work=(0, 0, 3840, 2076) dpi=168 primary=true logical=(0.0, 0.0, 2194.285714285714, 1234.2857142857142)
+2026-12-19T02:19:22.492418Z  INFO iced_layershell::win32: win32 backend started dpi_aware=true foreground_hook=true outputs=2
+2026-12-19T02:19:22.492436Z  WARN calloop::sources::ping::iocp: ping was not registered with the event loop
+2026-12-19T02:19:24.849782Z  INFO iced_layershell::win32: win32 graphics gpu="Dx12 NVIDIA GeForce RTX 4080 SUPER (DiscreteGpu), Bgra8UnormSrgb, premultiplied alpha, DxgiFromVisual"
+2026-12-19T02:19:24.856471Z  INFO iced_layershell::win32: win32 window opened hwnd="0x1590cd8" namespace="iwannaread-overlay" role=Overlay x=3840 y=0 width=2560 height=1440 output="\\\\.\\DISPLAY2" scale=1.0 topmost=true affinity=Some(0) gpu="Dx12 NVIDIA GeForce RTX 4080 SUPER (DiscreteGpu), Bgra8UnormSrgb, premultiplied alpha, DxgiFromVisual"
+2026-12-19T02:19:24.894914Z  INFO iced_layershell::win32: win32 window opened hwnd="0x960704" namespace="iwannaread-overlay" role=Overlay x=0 y=0 width=3840 height=2160 output="\\\\.\\DISPLAY1" scale=1.75 topmost=true affinity=Some(0) gpu="Dx12 NVIDIA GeForce RTX 4080 SUPER (DiscreteGpu), Bgra8UnormSrgb, premultiplied alpha, DxgiFromVisual"
+2026-12-19T02:19:24.910291Z  INFO iced_layershell::win32: win32 window closed hwnd="0x1590cd8"
+2026-12-19T02:19:41.502896Z  INFO iwr_bus::tray::windows: tray action action=Settings
+2026-12-19T02:19:41.517269Z  INFO iced_layershell::win32: win32 window opened hwnd="0x1ac035c" namespace="iwannaread-settings" role=Sheet x=2930 y=0 width=910 height=2076 output="\\\\.\\DISPLAY1" scale=1.75 topmost=true affinity=Some(0) gpu="Dx12 NVIDIA GeForce RTX 4080 SUPER (DiscreteGpu), Bgra8UnormSrgb, premultiplied alpha, DxgiFromVisual"
+2026-12-19T02:19:45.058903Z  INFO iced_layershell::win32: win32 z-order check: covered, raising hwnd="0x960704" covered_by="0x420710" class="#32770"
+2026-12-19T02:19:46.058874Z  INFO iced_layershell::win32: win32 z-order check: still covered after raising, checking less often covered_by="0x420710"
+2026-12-19T02:19:46.959049Z  INFO iced_layershell::win32: win32 activation hwnd="0x1ac035c" role=Sheet active=true
+2026-12-19T02:19:48.078056Z  INFO iced_layershell::win32: win32 foreground handed back to="0x400926" ok=true
+2026-12-19T02:19:48.085698Z  INFO iced_layershell::win32: win32 window closed hwnd="0x1ac035c"
+2026-12-19T02:19:49.321279Z  INFO iced_layershell::win32: win32 window opened hwnd="0x7606e0" namespace="iwannaread-settings" role=Sheet x=2930 y=0 width=910 height=2076 output="\\\\.\\DISPLAY1" scale=1.75 topmost=true affinity=Some(0) gpu="Dx12 NVIDIA GeForce RTX 4080 SUPER (DiscreteGpu), Bgra8UnormSrgb, premultiplied alpha, DxgiFromVisual"
+2026-12-19T02:19:52.813309Z  INFO iced_layershell::win32: win32 activation hwnd="0x7606e0" role=Sheet active=true
+2026-12-19T02:19:53.261476Z  INFO iwannaread::run: setup done capture=Auto translator="opus-mt"
+2026-12-19T02:19:53.264061Z  INFO iced_layershell::win32: win32 foreground handed back to="0x400926" ok=true
+2026-12-19T02:19:53.270245Z  INFO iced_layershell::win32: win32 window closed hwnd="0x7606e0"
+2026-12-19T02:19:53.457516Z  INFO iwannaread::run: translating target_language=en
+2026-12-19T02:19:54.535215Z  INFO iced_layershell::win32: win32 window opened hwnd="0x7706e0" namespace="iwannaread-picker" role=Overlay x=3840 y=0 width=2560 height=1440 output="\\\\.\\DISPLAY2" scale=1.0 topmost=true affinity=Some(0) gpu="Dx12 NVIDIA GeForce RTX 4080 SUPER (DiscreteGpu), Bgra8UnormSrgb, premultiplied alpha, DxgiFromVisual"
+2026-12-19T02:19:54.552533Z  INFO iced_layershell::win32: win32 window opened hwnd="0x6a05a8" namespace="iwannaread-picker" role=Overlay x=0 y=0 width=3840 height=2160 output="\\\\.\\DISPLAY1" scale=1.75 topmost=true affinity=Some(0) gpu="Dx12 NVIDIA GeForce RTX 4080 SUPER (DiscreteGpu), Bgra8UnormSrgb, premultiplied alpha, DxgiFromVisual"
+2026-12-19T02:19:58.336553Z  INFO iced_layershell::win32: win32 window closed hwnd="0x7706e0"
+2026-12-19T02:19:58.347288Z  INFO iced_layershell::win32: win32 window closed hwnd="0x6a05a8"
+2026-12-19T02:20:11.216385Z  INFO iwannaread::run: switching when the text is read
+2026-12-19T02:20:11.402743Z  INFO iwannaread::run: translating target_language=en
+2026-12-19T02:20:21.411808Z  INFO iwannaread::run: switching when the text is read
+2026-12-19T02:20:21.679986Z  INFO iwannaread::run: translating target_language=en
+2026-12-19T02:20:25.370038Z  INFO iced_layershell::win32: win32 window closed hwnd="0x960704"

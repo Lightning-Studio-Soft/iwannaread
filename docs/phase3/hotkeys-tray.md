@@ -23,6 +23,11 @@ not done here: [What `crates/app` must call](#what-cratesapp-must-call).
   `(action id, sentence)` pair each, for example
   `Ctrl+Shift+F13 (for other) is held by another program`. A trigger asked for twice in one call is
   `HotkeyError::Conflict`; an invalid trigger is `InvalidTrigger`.
+- **Any other `RegisterHotKey` error on one combination** (`ERROR_INVALID_PARAMETER`, 87, say) is per key too, the same on
+  every platform: that key is keyless and the others stay bound, with a sentence naming the combination, the action and
+  the error, for example `Ctrl+F24 (for snapshot) was refused by Windows: error 87`. X11 does the same for a key the
+  keyboard does not have and for a grab the server answers with an error other than `BadAccess`. Only a failure of the
+  whole mechanism is an error for the provider: no desktop here, a broken X connection there.
 - **No desktop** (a service or an SSH shell: `ERROR_REQUIRES_INTERACTIVE_WINDOWSTATION`, 1459):
   `HotkeyError::Unavailable`.
 - `hotkey::default_provider()` and `detect_provider()` return it on Windows (`Rung::Windows`) instead of `StubHotkeys`;
