@@ -331,6 +331,12 @@ pub fn default_hotkeys() -> BTreeMap<String, String> {
 pub struct Settings {
     /// Schema version; [`Settings::save`] always writes [`SETTINGS_VERSION`].
     pub version: u32,
+    /// Whether the first-run setup ran to its end. Absent means true, so a file
+    /// written before this key never opens the setup again; the setup writes
+    /// `false` as soon as it saves its first choice and `true` when it ends
+    /// (agent-notes/app.md "First-run setup"). Written only while false.
+    #[serde(skip_serializing_if = "is_true")]
+    pub setup_complete: bool,
     /// BCP 47 tag of the language to translate into, e.g. `en`.
     pub target_language: String,
     pub mode: DisplayMode,
@@ -361,6 +367,10 @@ pub struct Settings {
     pub extra: toml::Table,
 }
 
+fn is_true(b: &bool) -> bool {
+    *b
+}
+
 /// Font size floor from the readability defaults.
 pub const MIN_TEXT_SIZE: f32 = 18.0;
 pub const MAX_TEXT_SIZE: f32 = 200.0;
@@ -369,6 +379,7 @@ impl Default for Settings {
     fn default() -> Self {
         Self {
             version: SETTINGS_VERSION,
+            setup_complete: true,
             target_language: "en".to_owned(),
             mode: DisplayMode::default(),
             text_size: 46.0,
@@ -804,6 +815,35 @@ mod tests {
         assert_eq!(back.settings, s);
         assert_eq!(back.migrated_from, None);
         assert!(back.warnings.is_empty(), "{:?}", back.warnings);
+    }
+
+    #[test]
+    fn a_file_without_setup_complete_is_a_finished_setup() {
+        // Files written before the key existed: people who finished the setup
+        // never see it again.
+        let old = Settings::from_toml_str("version = 2\ntarget_language = \"en\"\n").unwrap();
+        assert!(old.settings.setup_complete);
+        assert!(Settings::default().setup_complete);
+        // Not written while true, so a finished setup leaves the file as before.
+        let text = Settings::default().to_toml_string().unwrap();
+        assert!(!text.contains("setup_complete"), "{text}");
+    }
+
+    #[test]
+    fn an_unfinished_setup_survives_a_save_and_a_load() {
+        let mut s = Settings {
+            setup_complete: false,
+            ..Settings::default()
+        };
+        let text = s.to_toml_string().unwrap();
+        assert!(text.contains("setup_complete = false"), "{text}");
+        let back = Settings::from_toml_str(&text).unwrap();
+        assert!(!back.settings.setup_complete);
+        assert_eq!(back.settings, s);
+        assert!(back.warnings.is_empty(), "{:?}", back.warnings);
+        // Finishing it drops the key again.
+        s.setup_complete = true;
+        assert!(!s.to_toml_string().unwrap().contains("setup_complete"));
     }
 
     #[test]

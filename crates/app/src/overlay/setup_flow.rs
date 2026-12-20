@@ -70,6 +70,19 @@ impl Overlay {
         Task::batch([shown, self.sync_input_region()])
     }
 
+    /// The setup is over, its window click and area steps included (done,
+    /// skipped or not possible): it never opens again by itself. Until then the
+    /// saved settings say `setup_complete = false`, so quitting in between
+    /// brings it back at the next start.
+    pub(super) fn setup_flow_done(&mut self) {
+        if self.stored.setup_complete {
+            return;
+        }
+        self.stored.setup_complete = true;
+        self.save_settings();
+        self.log(serde_json::json!({ "event": "setup_complete" }));
+    }
+
     /// Whether the setup's end asks for the click on the game window.
     pub(super) fn wants_window_click(&self) -> bool {
         self.pick_window && self.form.source == Source::Pc && self.form.capture_ask.click_window()
@@ -98,6 +111,7 @@ impl Overlay {
                 if let Some(p) = self.picker.as_mut() {
                     p.selection = Some(suggested);
                 }
+                self.setup_area_picker = true;
                 self.log(serde_json::json!({
                     "event": "setup_area", "game": game, "suggested": suggested,
                     "candidates": self.candidates.len(),
@@ -117,6 +131,7 @@ impl Overlay {
         let skipped = self.setup_stage == SetupStage::Area;
         if skipped {
             self.setup_stage = SetupStage::Off;
+            self.setup_flow_done();
         }
         let had_area = self.area.take().is_some();
         self.log(serde_json::json!({
@@ -179,6 +194,7 @@ impl Overlay {
             }
             PointerEv::Secondary => {
                 self.log(serde_json::json!({ "event": "setup_window_skip" }));
+                self.setup_flow_done();
             }
             _ => return Task::none(),
         }

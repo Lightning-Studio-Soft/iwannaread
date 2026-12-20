@@ -1,0 +1,10 @@
+{"event":"heartbeat","filled":false,"input_region":[],"live_frames":0,"mode":"reading","mono_ns":15062542653162,"outputs":[],"panel":{"height":120.0,"width":896.0,"x":0.0,"y":0.0},"presses":0,"surface":null}
+{"event":"layout","mono_ns":15062593439802,"outputs":[{"id":"HEADLESS-1","name":"HEADLESS-1","rect":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"safe_area":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0},"scale":null,"work_area":{"height":800.0,"width":1280.0,"x":0.0,"y":0.0}}]}
+{"event":"settings_open","mono_ns":15062594654584,"right":true}
+{"event":"surface_requested","mono_ns":15062594954217,"output":"HEADLESS-1"}
+{"event":"settings_saved","mono_ns":15062619118524,"path":"<repo>/.cache/sessions/e2e-setup-resume-sway-77/cfg/iwannaread/config.toml"}
+{"event":"settings_sheet","mono_ns":15063241041820,"size":{"height":800.0,"width":520.0}}
+{"event":"surface","mono_ns":15063241206709,"output":"HEADLESS-1","size":{"height":800.0,"width":1280.0}}
+{"event":"setup","mono_ns":15063267446364,"step":"preset"}
+{"event":"settings_saved","mono_ns":15063469202904,"path":"<repo>/.cache/sessions/e2e-setup-resume-sway-77/cfg/iwannaread/config.toml"}
+{"event":"preset","mono_ns":15063469829722,"preset":"game"}

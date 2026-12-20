@@ -824,6 +824,8 @@ struct Overlay {
     hotkeys_after_setup: Option<mpsc::Sender<()>>,
     /// The setup's PC steps after its sheet (`setup_flow`).
     setup_stage: SetupStage,
+    /// The setup's area picker is open: closing it ends the setup (`setup_flow_done`).
+    setup_area_picker: bool,
     /// See [`Options::pick_window`].
     pick_window: bool,
     /// The setup is over, and translating waits for the shortcut dialog's
@@ -2477,6 +2479,9 @@ impl Overlay {
     }
 
     fn close_picker(&mut self) -> Task<Message> {
+        if std::mem::take(&mut self.setup_area_picker) {
+            self.setup_flow_done();
+        }
         let Some(p) = self.picker.take() else {
             return Task::none();
         };
@@ -3920,6 +3925,8 @@ impl Overlay {
         }
         if self.pick_window && self.form.source == crate::settings::Source::Pc {
             self.setup_stage = SetupStage::Area;
+        } else {
+            self.setup_flow_done();
         }
         self.start_after_setup();
     }
@@ -5605,7 +5612,7 @@ pub fn run(options: Options, pipe: Option<Pipe>) -> Result<(), iced_layershell::
         tracing::warn!("theme: {w}");
     }
     let mut settings_unreadable = false;
-    let stored = match iwr_store::Settings::load_default_location() {
+    let mut stored = match iwr_store::Settings::load_default_location() {
         Ok(report) => {
             for w in &report.warnings {
                 tracing::warn!("settings: {w}");
@@ -5618,6 +5625,11 @@ pub fn run(options: Options, pipe: Option<Pipe>) -> Result<(), iced_layershell::
             iwr_store::Settings::default()
         }
     };
+    // The first save of a setup says it is not over: quitting before its end
+    // opens it again at the next start (`setup_flow_done` clears it).
+    if options.setup {
+        stored.setup_complete = false;
+    }
     // The tray and hotkeys live as long as the overlay runs; during the
     // first-run setup, the hotkeys wait for its end.
     let (setup_over, after_setup) = if options.setup {
@@ -5725,6 +5737,7 @@ pub fn run(options: Options, pipe: Option<Pipe>) -> Result<(), iced_layershell::
             pending_setup: options.setup,
             hotkeys_after_setup: setup_over.clone(),
             setup_stage: SetupStage::Off,
+            setup_area_picker: false,
             pick_window: options.pick_window,
             awaiting_hotkeys: false,
             presented: (0, 0),

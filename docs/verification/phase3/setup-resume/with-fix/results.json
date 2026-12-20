@@ -1,0 +1,45 @@
+{
+  "compositor": "sway",
+  "checks": [
+    {
+      "check": "first_start_opens_the_setup",
+      "pass": true
+    },
+    {
+      "check": "a_choice_saves_the_settings",
+      "pass": true
+    },
+    {
+      "check": "the_file_says_the_setup_is_not_over",
+      "pass": true
+    },
+    {
+      "check": "quit_setup_opens_again_at_the_next_start",
+      "pass": true
+    },
+    {
+      "check": "the_choice_made_before_is_kept",
+      "pass": true
+    },
+    {
+      "check": "finishing_the_setup_ends_it",
+      "pass": true
+    },
+    {
+      "check": "the_file_no_longer_says_unfinished",
+      "pass": true
+    },
+    {
+      "check": "finished_setup_does_not_open_again",
+      "pass": true
+    },
+    {
+      "check": "no_settings_sheet_on_the_next_start",
+      "pass": true
+    },
+    {
+      "check": "the_next_start_has_no_setup_event",
+      "pass": true
+    }
+  ]
+}
