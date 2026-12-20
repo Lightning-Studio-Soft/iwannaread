@@ -309,7 +309,10 @@ impl Manager {
         };
         let base = runtime::base_dir().ok_or_else(|| {
             (
-                "this PC has no folder to keep the Local AI engine in".to_owned(),
+                format!(
+                    "{} has no folder to keep the Local AI engine in",
+                    iwr_core::words::this_pc()
+                ),
                 false,
             )
         })?;

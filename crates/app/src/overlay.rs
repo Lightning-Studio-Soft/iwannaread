@@ -187,7 +187,10 @@ impl Options {
 
 /// What the pipeline sends the overlay in the same process: the same commands
 /// as the control socket, plus raw frames (no file round trip).
-#[cfg_attr(not(any(target_os = "linux", windows)), allow(dead_code))] // used by `run` (not on macOS yet)
+#[cfg_attr(
+    not(any(target_os = "linux", target_os = "macos", windows)),
+    allow(dead_code)
+)] // used by `run`
 #[derive(Debug, Clone)]
 pub enum OverlayInput {
     Command(Command),
@@ -207,6 +210,11 @@ pub enum OverlayInput {
     /// The shortcuts the desktop bound to no key (action ids), and the
     /// provider's sentences for keys another program holds (Windows, X11).
     HotkeysKeyless(Vec<String>, Vec<String>),
+    /// macOS does not let iwannaread record the screen: the sentence that
+    /// says so, shown in Settings with a button that asks.
+    NeedsScreenRecording(&'static str),
+    /// What read on press cannot see (`PressWatch::note`), under its switch.
+    PressNote(Option<&'static str>),
 }
 
 /// What the overlay tells the pipeline.
@@ -1828,6 +1836,8 @@ impl Overlay {
             badge: self.badge.clone(),
             settings_open: self.settings_window.is_some(),
             card_trouble: self.form.card_trouble.clone(),
+            screen_recording: self.form.screen_recording.map(str::to_owned),
+            press_note: self.form.press_note.map(str::to_owned),
             card_fix: self.form.card_fix.clone(),
             card_fix_status: self.form.card_fix_status.clone(),
             settings_rect: self.settings_rect(),
@@ -3175,6 +3185,11 @@ impl Overlay {
                     self.form.update(SettingsMsg::ReadOn(r));
                     self.save_settings();
                     self.log(serde_json::json!({ "event": "read_on", "read_on": r.id() }));
+                    // The pipeline says again what it cannot see.
+                    self.form.press_note = None;
+                    if r == iwr_store::ReadOn::Presses {
+                        crate::shell::ask_input_monitoring();
+                    }
                     self.emit(OverlayEvent::ReadOn);
                 }
                 Task::none()
@@ -3257,6 +3272,18 @@ impl Overlay {
             }
             Message::Settings(SettingsMsg::SaveKey) => self.save_key(),
             Message::Settings(SettingsMsg::Quit) => Task::done(Message::QuitApp),
+            Message::Settings(SettingsMsg::AskScreenRecording) => {
+                self.log(serde_json::json!({ "event": "screen_recording_asked" }));
+                // Out of the way: macOS's prompt opens under the sheet. The
+                // setup stays, as it has more to ask.
+                let close = if self.form.wizard.is_none() {
+                    self.close_settings()
+                } else {
+                    Task::none()
+                };
+                crate::shell::ask_screen_recording();
+                close
+            }
             Message::Settings(SettingsMsg::FixCard) => {
                 let Some(device) = self.form.card_fix.clone() else {
                     return Task::none();
@@ -3421,6 +3448,18 @@ impl Overlay {
                 }
                 self.form.hotkeys_keyless = ids;
                 self.form.hotkeys_held = held;
+                Task::none()
+            }
+            // Shown at once, in Settings: nothing is translated until then.
+            Message::Input(OverlayInput::NeedsScreenRecording(why)) => {
+                self.log(serde_json::json!({ "event": "needs_screen_recording", "why": why }));
+                self.form.screen_recording = Some(why);
+                let open = self.open_settings();
+                Task::batch([open, self.sync_input_region()])
+            }
+            Message::Input(OverlayInput::PressNote(note)) => {
+                self.log(serde_json::json!({ "event": "press_note", "note": note }));
+                self.form.press_note = note;
                 Task::none()
             }
             Message::Input(OverlayInput::HotkeysBound) => {
@@ -3893,7 +3932,11 @@ impl Overlay {
                     .and_then(|s| s.set(provider, &key))
                     .map_err(|e| e.to_string())
             },
-            Err("the keyring did not answer".into()),
+            Err(iwr_core::words::mac_or(
+                "the Keychain did not answer",
+                "the keyring did not answer",
+            )
+            .into()),
             |r| Message::Settings(SettingsMsg::KeySaved(r)),
         )
     }
@@ -5551,7 +5594,10 @@ fn surface_backend() -> &'static dyn SurfaceBackend {
 
 /// Whether the backend keeps the translation overlay out of screen captures,
 /// which the pipeline's self-OCR guard reads ([`iwr_surface::overlay_in_capture`]).
-#[cfg_attr(not(any(target_os = "linux", windows)), allow(dead_code))] // used by `run` (not on macOS yet)
+#[cfg_attr(
+    not(any(target_os = "linux", target_os = "macos", windows)),
+    allow(dead_code)
+)] // used by `run`
 pub fn overlay_hidden_from_capture() -> bool {
     let spec = OverlaySurfaceSpec::translator_overlay(OutputSelector::Active);
     !iwr_surface::overlay_in_capture(false, surface_backend().capture_exclusion(&spec))
@@ -5646,6 +5692,7 @@ pub fn run(options: Options, pipe: Option<Pipe>) -> Result<(), iced_layershell::
         let form = if options.setup {
             SettingsForm {
                 capture_ask: crate::settings::CaptureAsk::detect(),
+                screen_recording: crate::shell::screen_recording_missing(),
                 ..SettingsForm::first_run(&stored)
             }
         } else {

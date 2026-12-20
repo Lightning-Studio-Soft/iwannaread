@@ -335,6 +335,12 @@ pub enum PipelineOutput {
         /// The whole frame, in frame pixels.
         rect: Rect,
     },
+    /// macOS may not let iwannaread record the screen, so nothing is read:
+    /// Settings says so (the sentence) and offers to ask.
+    NeedsScreenRecording(&'static str),
+    /// What read on press cannot see here (`PressWatch::note`: on macOS
+    /// without Input Monitoring, Enter), for Settings; `None`: it sees all.
+    PressNote(Option<&'static str>),
 }
 
 /// What the overlay tells the pipeline.

@@ -417,6 +417,14 @@ pub struct OverlayStatus {
     /// wakes, and what the fix said.
     #[serde(default)]
     pub card_trouble: Option<String>,
+    /// macOS does not let iwannaread record the screen: the sentence Settings
+    /// shows beside the button that asks.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub screen_recording: Option<String>,
+    /// What read on press cannot see (macOS without Input Monitoring), as
+    /// shown under "Read the text".
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub press_note: Option<String>,
     #[serde(default)]
     pub card_fix: Option<String>,
     #[serde(default)]

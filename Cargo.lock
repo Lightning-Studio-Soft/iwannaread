@@ -2935,6 +2935,9 @@ name = "iwannaread"
 version = "0.1.0"
 dependencies = [
  "ashpd",
+ "block2 0.6.2",
+ "dirs",
+ "dispatch2",
  "futures",
  "iced",
  "iced_layershell",
@@ -2952,6 +2955,10 @@ dependencies = [
  "iwr-translate",
  "iwr-ui",
  "iwr-vision",
+ "libc",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-foundation 0.3.2",
  "raw-window-handle",
  "rfd",
  "serde",

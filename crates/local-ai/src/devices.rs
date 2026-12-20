@@ -11,6 +11,8 @@ use std::path::Path;
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
 
+use iwr_core::words::{on_mac, this_pc};
+
 /// Test hook: a file with the text `--list-devices` would print. `none` or an
 /// empty file fakes a PC with no usable graphics card.
 pub const DEVICES_ENV: &str = "IWR_LOCAL_AI_DEVICES";
@@ -140,11 +142,22 @@ pub fn check(devices: &[GpuDevice], file_bytes: u64) -> Result<(), String> {
         Ok(())
     } else {
         Err(format!(
-            "needs a graphics card with {} of free memory; this PC has {} free ({})",
-            gib(need),
+            "needs {} of free memory; {} has {} free ({})",
+            mac_or_card(&gib(need)),
+            this_pc(),
             gib(d.free_mib),
             d.name
         ))
+    }
+}
+
+/// "a graphics card with 10.0 GB", or on a Mac, whose graphics share the
+/// memory, "10.0 GB".
+fn mac_or_card(need: &str) -> String {
+    if on_mac() {
+        need.to_owned()
+    } else {
+        format!("a graphics card with {need}")
     }
 }
 
@@ -214,7 +227,10 @@ fn no_card_reason(nothing_found: bool) -> String {
     } else {
         ok.join(" or ")
     };
-    format!("this PC has {card}, and only {ok} runs without one (on the processor)")
+    format!(
+        "{} has {card}, and only {ok} runs without one (on the processor)",
+        this_pc()
+    )
 }
 
 /// The threads llama-server gets on the processor: one fewer than the PC has,

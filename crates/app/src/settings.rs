@@ -11,6 +11,7 @@ use iced::widget::{
 };
 use iced::{Element, Length, Padding};
 use iwr_bus::Display;
+use iwr_core::words::{mac_or, this_pc, this_pc_start};
 use iwr_ui::{Theme, sheet};
 
 use iced::widget::Column;
@@ -129,6 +130,11 @@ pub struct SettingsForm {
     /// Why this session cannot watch Enter and clicks (`None`: it can, an
     /// X11 session). A console never can.
     pub presses_unavailable: Option<iwr_bus::press::Unavailable>,
+    /// macOS does not let iwannaread record the screen: the sentence that
+    /// says so, beside the button that asks (not stored).
+    pub screen_recording: Option<&'static str>,
+    /// What read on press cannot see here (`PressWatch::note`, not stored).
+    pub press_note: Option<&'static str>,
 }
 
 impl Default for SettingsForm {
@@ -182,6 +188,8 @@ impl Default for SettingsForm {
             hotkeys_held: Vec::new(),
             read_on: iwr_store::ReadOn::Changes,
             presses_unavailable: iwr_bus::press::session_allows().err(),
+            screen_recording: None,
+            press_note: None,
         }
     }
 }
@@ -299,9 +307,10 @@ impl Engine {
             Engine::ApiKey => {
                 "Reads the scene for context; the best translations. Needs an Anthropic or OpenRouter key; the model is yours to pick."
             }
-            Engine::LocalAi => {
-                "A model on this PC: private, free, no key. It runs through iwannaread, Ollama or a server you already have."
-            }
+            Engine::LocalAi => mac_or(
+                "A model on this Mac: private, free, no key. It runs through iwannaread, Ollama or a server you already have.",
+                "A model on this PC: private, free, no key. It runs through iwannaread, Ollama or a server you already have.",
+            ),
         }
     }
 }
@@ -383,7 +392,7 @@ impl Step {
 /// shows it before it comes, and on a window-listing backend asks the user
 /// to click the game window after "Start".
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-#[cfg_attr(not(target_os = "linux"), allow(dead_code))] // X11 and Compositor are detected on Linux
+#[allow(dead_code)] // each system detects its own
 pub enum CaptureAsk {
     /// The desktop's screen-sharing dialog (xdg-desktop-portal), where the
     /// user picks the game's window.
@@ -394,6 +403,9 @@ pub enum CaptureAsk {
     /// The compositor lets apps capture a window (ext-image-copy-capture);
     /// nothing is asked.
     Compositor,
+    /// macOS: Screen Recording, once for the app, in System Settings. The
+    /// windows are listed, so the user clicks the game's.
+    ScreenRecording,
 }
 
 impl CaptureAsk {
@@ -407,6 +419,9 @@ impl CaptureAsk {
             if iwr_capture::ext_capture_available() {
                 return CaptureAsk::Compositor;
             }
+        }
+        if cfg!(target_os = "macos") {
+            return CaptureAsk::ScreenRecording;
         }
         CaptureAsk::Portal
     }
@@ -469,7 +484,7 @@ impl Source {
     pub const ALL: [Source; 2] = [Source::Pc, Source::Console];
     fn label(self) -> &'static str {
         match self {
-            Source::Pc => "A game on this PC",
+            Source::Pc => mac_or("A game on this Mac", "A game on this PC"),
             Source::Console => "A console",
         }
     }
@@ -733,6 +748,8 @@ pub enum SettingsMsg {
     /// Wake the capture card that USB power saving stopped, and keep it
     /// awake (asks for the password). Handled by the overlay.
     FixCard,
+    /// Ask macOS to let iwannaread record the screen. Handled by the overlay.
+    AskScreenRecording,
     /// What the fix said.
     CardFixed(Result<String, String>),
     /// Close the app. Handled by the overlay.
@@ -888,6 +905,8 @@ impl SettingsForm {
             hotkeys_held: Vec::new(),
             read_on: s.advanced.read_on,
             presses_unavailable: iwr_bus::press::session_allows().err(),
+            screen_recording: None,
+            press_note: None,
         }
     }
 
@@ -1019,6 +1038,8 @@ impl SettingsForm {
             }),
             // The capture card's "Fix" button (USB power saving).
             "card" if value == "fix" => SettingsMsg::FixCard,
+            // The button that asks macOS for Screen Recording.
+            "screen-recording" if value == "ask" => SettingsMsg::AskScreenRecording,
             // The first-run setup's buttons.
             "setup" => SettingsMsg::Wizard(match value {
                 "next" => WizardMsg::Next,
@@ -1197,7 +1218,8 @@ impl SettingsForm {
             SettingsMsg::KeySaved(Ok(())) => {
                 self.api_key_entry.clear();
                 self.key_saved = Some(true);
-                self.key_status = Some("Saved in your system keyring.".into());
+                self.key_status =
+                    Some(mac_or("Saved in your Keychain.", "Saved in your system keyring.").into());
             }
             SettingsMsg::KeySaved(Err(e)) => {
                 self.key_status = Some(format!("Could not save the key: {e}"));
@@ -1233,6 +1255,7 @@ impl SettingsForm {
             SettingsMsg::SelectArea
             | SettingsMsg::Close
             | SettingsMsg::FindCards
+            | SettingsMsg::AskScreenRecording
             | SettingsMsg::Quit => {}
         }
     }
@@ -1379,7 +1402,10 @@ impl SettingsForm {
             );
         }
         shortcuts = shortcuts.push(
-            text("Your desktop may ask before it binds them, and can change them.")
+            text(mac_or(
+                "They work while the game has the keyboard. Another app's own shortcut on the same keys stops working while iwannaread runs.",
+                "Your desktop may ask before it binds them, and can change them.",
+            ))
                 .size(12)
                 .color(c.muted),
         );
@@ -1393,11 +1419,12 @@ impl SettingsForm {
             // KDE keeps shortcuts whose first dialog was not accepted with no
             // key, and does not ask again.
             shortcuts = shortcuts.push(
-                text(
+                text(mac_or(
+                    "These shortcuts have no key: another app already uses it.",
                     "These shortcuts have no key: your desktop has not given them one yet, \
                      or another program already uses it. On KDE, set them in System \
                      Settings → Keyboard → Shortcuts → iwannaread.",
-                )
+                ))
                 .size(13)
                 .color(c.accent),
             );
@@ -1430,8 +1457,11 @@ impl SettingsForm {
         // The way out, first: the overlay never has the keyboard, so Alt+F4
         // cannot close it (the real-card PC).
         // Only where the app puts up a tray icon (shell.rs).
-        let quit_note = if cfg!(any(target_os = "linux", windows)) {
-            "Closes the app; the tray icon has Quit too."
+        let quit_note = if cfg!(any(target_os = "linux", target_os = "macos", windows)) {
+            mac_or(
+                "Closes the app; its menu-bar icon has Quit too.",
+                "Closes the app; the tray icon has Quit too.",
+            )
         } else {
             "Closes the app."
         };
@@ -1497,12 +1527,17 @@ impl SettingsForm {
                 "Tip for visual novels: \"Enter / click\" reads each line right after you go on, and never the game's own animations."
             }
             (None, ReadOn::Changes) => "Whenever the text changes and stops.",
+            // macOS without Input Monitoring: what is watched, and how to allow the rest.
+            (None, ReadOn::Presses) if self.press_note.is_some() => {
+                self.press_note.unwrap_or_default()
+            }
             (None, ReadOn::Presses) => {
                 "Right after Enter, Space or a click in the game's window. Only those presses are noticed: no other key is looked at or kept."
             }
-            (None, ReadOn::Shortcut) => {
-                "Only when you press the read-now shortcut (Alt+Shift+R unless you changed it)."
-            }
+            (None, ReadOn::Shortcut) => mac_or(
+                "Only when you press the read-now shortcut (Control+Shift+R unless you changed it).",
+                "Only when you press the read-now shortcut (Alt+Shift+R unless you changed it).",
+            ),
         }
     }
 
@@ -1660,15 +1695,16 @@ impl SettingsForm {
                         .collect::<Vec<_>>()
                         .join(" or ");
                     format!(
-                        "This PC has no usable graphics card, so only {ok} runs here, on the processor."
+                        "{} has no usable graphics card, so only {ok} runs here, on the processor.",
+                        this_pc_start()
                     )
                 }
                 None if found.files.is_empty() => {
-                    "No model found on this PC yet. Choose a model file below.".into()
+                    format!("No model found on {} yet. Choose a model file below.", this_pc())
                 }
                 None => match found.files.len() {
-                    1 => "Found 1 model on this PC.".to_owned(),
-                    n => format!("Found {n} models on this PC."),
+                    1 => format!("Found 1 model on {}.", this_pc()),
+                    n => format!("Found {n} models on {}.", this_pc()),
                 },
             }
             .to_string()
@@ -1690,7 +1726,7 @@ impl SettingsForm {
             },
             LocalWay::Server => match found.servers.len() {
                 0 => "No server found on the usual ports. Type its address below.".into(),
-                n => format!("{n} server(s) answering on this PC."),
+                n => format!("{n} server(s) answering on {}.", this_pc()),
             },
         }
     }
@@ -1871,8 +1907,11 @@ impl SettingsForm {
         }
         if self.engine == Engine::ApiKey {
             let saved = match self.key_saved {
-                Some(true) => "a key is saved in your keyring",
-                _ => "kept in your system keyring",
+                Some(true) => mac_or(
+                    "a key is saved in your Keychain",
+                    "a key is saved in your keyring",
+                ),
+                _ => mac_or("kept in your Keychain", "kept in your system keyring"),
             };
             let mut save = button(text("Save").size(13))
                 .padding([7.0, 12.0])
@@ -1935,18 +1974,22 @@ impl SettingsForm {
     /// A game on this PC or a console, and the console's capture card.
     fn source_controls<'a>(&'a self, c: Colors) -> Column<'a, SettingsMsg> {
         let center = iced::Alignment::Center;
-        let mut game = column![sheet::stacked(
+        let mut game = column![].spacing(16);
+        // Nothing is read until it is allowed, so it comes first.
+        if self.screen_recording.is_some() && self.wizard.is_none() {
+            game = game.push(self.screen_recording_view(c));
+        }
+        game = game.push(sheet::stacked(
             "Translate",
             None,
             sheet::segmented(
                 &Source::ALL.map(|s| (s, s.label())),
                 self.source,
                 SettingsMsg::Source,
-                c
+                c,
             ),
-            c
-        )]
-        .spacing(16);
+            c,
+        ));
         macro_rules! list {
             ($selected:expr, $options:expr, $label:expr) => {
                 styled_list!(c, $selected, $options, $label)
@@ -1970,9 +2013,12 @@ impl SettingsForm {
                 .cloned();
             if options.is_empty() {
                 game = game.push(
-                    text("No capture card found. Connect it over USB, then look again.")
-                        .size(13)
-                        .color(c.muted),
+                    text(mac_or(
+                        "Consoles can't be read on a Mac yet.",
+                        "No capture card found. Connect it over USB, then look again.",
+                    ))
+                    .size(13)
+                    .color(c.muted),
                 );
             } else {
                 game = game.push(sheet::field(
@@ -2006,6 +2052,21 @@ impl SettingsForm {
             game = game.push(self.card_trouble_view(c));
         }
         game
+    }
+
+    /// macOS does not let iwannaread record the screen: why nothing is
+    /// translated, and the button that asks.
+    fn screen_recording_view<'a>(&self, c: Colors) -> Column<'a, SettingsMsg> {
+        column![
+            text(self.screen_recording.unwrap_or_default())
+                .size(13)
+                .color(c.accent),
+            button(text("Ask macOS to allow it").size(14))
+                .padding([8.0, 12.0])
+                .style(sheet::button_style(c, true))
+                .on_press(SettingsMsg::AskScreenRecording),
+        ]
+        .spacing(8)
     }
 
     /// Why the card cannot be read, and the button that fixes USB power
@@ -2161,10 +2222,15 @@ impl SettingsForm {
     /// What the desktop's permission dialog will look like (a sketch: each
     /// desktop draws its own), or that there is none.
     fn permission_preview<'a>(&self, c: Colors) -> Element<'a, SettingsMsg> {
+        if self.capture_ask == CaptureAsk::ScreenRecording && self.screen_recording.is_some() {
+            return self.screen_recording_view(c).into();
+        }
         if self.capture_ask != CaptureAsk::Portal {
             return column![
                 text(match self.capture_ask {
                     CaptureAsk::X11 => "X11 session: no dialog.",
+                    CaptureAsk::ScreenRecording =>
+                        "macOS already lets iwannaread record the screen.",
                     _ => "This compositor shares windows with apps: no dialog.",
                 })
                 .size(14)
@@ -2258,11 +2324,26 @@ impl SettingsForm {
                      permission dialog. After Start you click the game's window, and \
                      only that window is read.",
                 ),
+                CaptureAsk::ScreenRecording if self.screen_recording.is_some() => (
+                    "Allow Screen Recording",
+                    "To read the game, iwannaread needs macOS's permission to record the \
+                     screen. It reads only the game's window, and no picture leaves this \
+                     Mac. Press the button, then turn iwannaread on in System Settings.",
+                ),
+                CaptureAsk::ScreenRecording => (
+                    "Nothing to allow",
+                    "iwannaread may read a game's window here. After Start you click the \
+                     game's window, and only that window is read.",
+                ),
             },
             Step::Source => (
                 "What are you playing on?",
-                "A game on this PC is read from its window. A console is read through a \
-                 capture card between it and the TV; the TV keeps the live picture.",
+                mac_or(
+                    "A game on this Mac is read from its window. Consoles can't be read \
+                     on a Mac yet.",
+                    "A game on this PC is read from its window. A console is read through a \
+                     capture card between it and the TV; the TV keeps the live picture.",
+                ),
             ),
             Step::Engine => (
                 "Who translates?",
@@ -2293,15 +2374,18 @@ impl SettingsForm {
             Step::Phone => self.phone_controls(c).into(),
             Step::Done => column![
                 text(match self.source {
-                    Source::Console =>
+                    Source::Console => mac_or(
+                        "The translated picture shows on this screen. Settings, in the \
+                             menu-bar icon's menu, change anything later.",
                         "The translated picture shows on this screen. Settings, in the tray \
-                         menu, change anything later.",
+                             menu, change anything later.",
+                    ),
                     Source::Pc => match self.capture_ask {
                         CaptureAsk::Portal =>
                             "After Start: pick the game's window in your desktop's dialog. \
                              Then drag a box around the game's text, or keep the box \
                              iwannaread suggests.",
-                        CaptureAsk::X11 | CaptureAsk::Compositor =>
+                        CaptureAsk::X11 | CaptureAsk::Compositor | CaptureAsk::ScreenRecording =>
                             "After Start: click the game's window. Then drag a box around \
                              the game's text, or keep the box iwannaread suggests.",
                     },

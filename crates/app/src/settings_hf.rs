@@ -5,6 +5,7 @@
 
 use iced::widget::{Space, button, column, container, progress_bar, row, text, text_input};
 use iced::{Background, Border, Element, Length};
+use iwr_core::words::{mac_or, this_pc};
 use iwr_local_ai::hf::{self, Fit, Hit, Repo, size_text};
 use iwr_ui::sheet;
 use iwr_ui::theme::Colors;
@@ -98,7 +99,10 @@ impl HfUi {
             SettingsMsg::HfSignedOut(r) => match r {
                 Ok(()) => {
                     self.account = None;
-                    self.message = Some("Signed out. The token is deleted from this PC.".into());
+                    self.message = Some(format!(
+                        "Signed out. The token is deleted from {}.",
+                        this_pc()
+                    ));
                 }
                 Err(e) => self.message = Some(e),
             },
@@ -314,7 +318,13 @@ impl SettingsForm {
                     .spacing(8)
                     .align_y(iced::Alignment::Center),
                 );
-                col = col.push(note("Kept in your system keyring, never in a file.", c));
+                col = col.push(note(
+                    mac_or(
+                        "Kept in your Keychain, never in a file.",
+                        "Kept in your system keyring, never in a file.",
+                    ),
+                    c,
+                ));
             }
         }
         col.into()
@@ -358,15 +368,19 @@ impl SettingsForm {
         let busy = crate::hf::downloading();
         for (i, ch) in repo.choices.iter().enumerate() {
             let fit = match hf::fit(devices, ch.bytes) {
-                Fit::Yes => "fits this PC".to_owned(),
+                Fit::Yes => format!("fits {}", this_pc()),
                 // No usable graphics card: the models fine on the processor run there.
                 Fit::No(_) if no_card_but_fine(devices, &ch.main_file().path, ch.bytes) => {
-                    "runs on this PC's processor".to_owned()
+                    format!("runs on {}'s processor", this_pc())
                 }
                 Fit::No(_) if no_card(devices) => {
                     "needs a graphics card (only the small model runs without one)".to_owned()
                 }
-                Fit::No(_) => "too big for this PC's graphics card".to_owned(),
+                Fit::No(_) => mac_or(
+                    "too big for this Mac's memory",
+                    "too big for this PC's graphics card",
+                )
+                .to_owned(),
                 Fit::Unknown => String::new(),
             };
             let fit_color = if fit.starts_with("fits") || fit.starts_with("runs on") {

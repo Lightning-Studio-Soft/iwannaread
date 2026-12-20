@@ -26,11 +26,16 @@ mod cards;
 mod console;
 #[cfg(windows)]
 mod crash_log;
-// `run` and what only it uses are built where the overlay is (not on macOS
-// until its AppKit backend exists).
-#[cfg_attr(not(any(target_os = "linux", windows)), allow(dead_code))]
+// `run` and what only it uses are built where the overlay is.
+#[cfg_attr(
+    not(any(target_os = "linux", target_os = "macos", windows)),
+    allow(dead_code)
+)]
 mod first_run;
-#[cfg_attr(not(any(target_os = "linux", windows)), allow(dead_code))]
+#[cfg_attr(
+    not(any(target_os = "linux", target_os = "macos", windows)),
+    allow(dead_code)
+)]
 mod frames;
 #[cfg(target_os = "linux")]
 mod gpu;
@@ -38,12 +43,17 @@ mod hf;
 mod history;
 #[cfg(target_os = "linux")]
 mod id_move;
-#[cfg_attr(not(any(target_os = "linux", windows)), allow(dead_code))]
+#[cfg_attr(
+    not(any(target_os = "linux", target_os = "macos", windows)),
+    allow(dead_code)
+)]
 mod local_ai;
+#[cfg(any(target_os = "macos", test))]
+mod mac;
 mod overlay;
 mod phone;
 mod picture;
-#[cfg(any(target_os = "linux", windows))]
+#[cfg(any(target_os = "linux", target_os = "macos", windows))]
 mod run;
 mod settings;
 mod settings_hf;
@@ -76,6 +86,11 @@ fn main() -> ExitCode {
     crash_log::install();
     #[cfg(target_os = "linux")]
     STARTED.get_or_init(std::time::Instant::now);
+    // A start from Finder has nowhere to print: the log file (mac.rs).
+    #[cfg(target_os = "macos")]
+    let colours = !(mac::bundle().is_some() && mac::log_to_file());
+    #[cfg(not(target_os = "macos"))]
+    let colours = true;
     {
         use tracing_subscriber::Layer as _;
         use tracing_subscriber::layer::SubscriberExt as _;
@@ -87,6 +102,7 @@ fn main() -> ExitCode {
         let registry = tracing_subscriber::registry().with(
             tracing_subscriber::fmt::layer()
                 .with_writer(std::io::stderr)
+                .with_ansi(colours && std::env::var_os("NO_COLOR").is_none_or(|v| v.is_empty()))
                 .with_filter(filter),
         );
         let registry = registry.with(iwr_pipeline::span_log::from_env());
@@ -94,6 +110,9 @@ fn main() -> ExitCode {
     }
 
     let args: Vec<String> = std::env::args().skip(1).collect();
+    // Finder starts an app with no arguments: that is `run`.
+    #[cfg(target_os = "macos")]
+    let args = mac::arguments(args, mac::bundle().is_some());
     // The GPL's notices (about.rs), before anything starts.
     if let Some(notice) = args.first().and_then(|a| about::for_flag(a)) {
         // Not `print!`: `iwannaread --credits | head` closes the pipe early,
@@ -105,7 +124,7 @@ fn main() -> ExitCode {
     match args.first().map(String::as_str) {
         Some("overlay") => run_overlay(&args[1..]),
         Some("ctl") => ctl(&args[1..]),
-        #[cfg(any(target_os = "linux", windows))]
+        #[cfg(any(target_os = "linux", target_os = "macos", windows))]
         Some("run") => {
             if let Some(code) = hand_over() {
                 return code;
@@ -127,10 +146,9 @@ fn main() -> ExitCode {
             run::run(&args[1..])
         }
         Some("download-models") => first_run::download(&args[1..]),
-        // Known verbs that this platform does not have yet (macOS: no
-        // overlay until the AppKit backend): say so, rather than print the
-        // usage as if the verb were mistyped.
-        #[cfg(not(any(target_os = "linux", windows)))]
+        // Known verbs that this platform does not have: say so, rather than
+        // print the usage as if the verb were mistyped.
+        #[cfg(not(any(target_os = "linux", target_os = "macos", windows)))]
         Some(verb @ "run") => {
             eprintln!(
                 "iwannaread {verb}: {}",
@@ -184,7 +202,7 @@ fn main() -> ExitCode {
 /// instance would find the capture card busy and draw a second overlay, so
 /// the running one opens its settings instead. `None`: nothing answers on the
 /// control socket, so this is the only instance.
-#[cfg(any(target_os = "linux", windows))]
+#[cfg(any(target_os = "linux", target_os = "macos", windows))]
 fn hand_over() -> Option<ExitCode> {
     let path = iwr_bus::control::socket_path();
     match iwr_bus::control::send(&path, &Command::OpenSettings) {

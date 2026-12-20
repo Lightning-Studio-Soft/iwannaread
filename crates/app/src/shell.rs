@@ -2,7 +2,8 @@
 //! into Arrange (the grip pill is the first). Both only send commands to the
 //! overlay through its input channel; neither can block it.
 //!
-//! - Tray (StatusNotifierItem): click toggles Arrange; the menu has Arrange,
+//! - Tray (StatusNotifierItem; on Windows the notification area, on macOS the
+//!   menu bar): click toggles Arrange; the menu has Arrange,
 //!   Settings, Pause and Quit. No tray host on the desktop just means no tray.
 //! - Hotkeys: the GlobalShortcuts portal where the desktop has one (KDE,
 //!   GNOME); elsewhere (COSMIC, wlroots, niri) the user binds
@@ -17,9 +18,9 @@ use std::time::Duration;
 
 use iwr_bus::Command;
 use iwr_bus::hotkey::{DetectedProvider, Hotkey, PortalOptions, detect_provider};
-#[cfg(any(target_os = "linux", windows))]
+#[cfg(any(target_os = "linux", target_os = "macos", windows))]
 pub use iwr_bus::tray::TrayPause;
-#[cfg(any(target_os = "linux", windows))]
+#[cfg(any(target_os = "linux", target_os = "macos", windows))]
 use iwr_bus::tray::{TrayAction, TrayIcon, TrayOptions};
 
 use crate::overlay::OverlayInput;
@@ -34,17 +35,16 @@ pub static OVERLAY_GONE: std::sync::atomic::AtomicBool = std::sync::atomic::Atom
 
 /// Keeps the tray alive for as long as it is held.
 pub struct Shell {
-    #[cfg(any(target_os = "linux", windows))]
+    #[cfg(any(target_os = "linux", target_os = "macos", windows))]
     tray: Option<TrayIcon>,
 }
 
-/// The tray's Pause checkbox. Off Linux there is no tray yet, so there is
-/// never one.
-#[cfg(not(any(target_os = "linux", windows)))]
+/// The tray's Pause checkbox, on a system with no tray: there is never one.
+#[cfg(not(any(target_os = "linux", target_os = "macos", windows)))]
 #[derive(Debug, Clone)]
 pub enum TrayPause {}
 
-#[cfg(not(any(target_os = "linux", windows)))]
+#[cfg(not(any(target_os = "linux", target_os = "macos", windows)))]
 impl TrayPause {
     pub fn set_paused(&self, _paused: bool) {
         match *self {}
@@ -55,15 +55,15 @@ impl Shell {
     /// What keeps the tray's Pause checkbox in step with pauses from
     /// elsewhere (`ctl pause`, the phone): `None` without a tray.
     pub fn tray_pause(&self) -> Option<TrayPause> {
-        #[cfg(any(target_os = "linux", windows))]
+        #[cfg(any(target_os = "linux", target_os = "macos", windows))]
         return self.tray.as_ref().map(TrayIcon::pause_handle);
-        #[cfg(not(any(target_os = "linux", windows)))]
+        #[cfg(not(any(target_os = "linux", target_os = "macos", windows)))]
         None
     }
 }
 
 /// What a tray action asks the overlay to do.
-#[cfg(any(target_os = "linux", windows))]
+#[cfg(any(target_os = "linux", target_os = "macos", windows))]
 pub fn tray_command(action: TrayAction) -> Command {
     match action {
         TrayAction::Activate => Command::Toggle,
@@ -98,6 +98,27 @@ pub fn ctl_verb(id: &str) -> Option<&'static str> {
     }
 }
 
+/// Why the screen cannot be read, when macOS has not allowed it.
+pub fn screen_recording_missing() -> Option<&'static str> {
+    #[cfg(target_os = "macos")]
+    return (!iwr_capture::screen_recording_allowed()).then_some(iwr_capture::NO_PERMISSION);
+    #[cfg(not(target_os = "macos"))]
+    None
+}
+
+/// Ask macOS to let iwannaread record the screen (mac.rs); nothing elsewhere.
+pub fn ask_screen_recording() {
+    #[cfg(target_os = "macos")]
+    crate::mac::ask_screen_recording();
+}
+
+/// Read on press was turned on: ask macOS to let iwannaread see Enter in
+/// another app (mac.rs); nothing elsewhere.
+pub fn ask_input_monitoring() {
+    #[cfg(target_os = "macos")]
+    crate::mac::ask_input_monitoring();
+}
+
 fn describe(id: &str) -> &'static str {
     match id {
         "toggle-arrange" => "Move or resize the translation (Arrange)",
@@ -122,7 +143,7 @@ pub fn start(
     hotkeys: &BTreeMap<String, String>,
     after: Option<mpsc::Receiver<()>>,
 ) -> Shell {
-    #[cfg(any(target_os = "linux", windows))]
+    #[cfg(any(target_os = "linux", target_os = "macos", windows))]
     let tray = if off("IWR_NO_TRAY") {
         None
     } else {
@@ -141,6 +162,9 @@ pub fn start(
             }
         }
     };
+    // Opened again from Finder, or asked to quit by macOS.
+    #[cfg(target_os = "macos")]
+    crate::mac::app_events(tx.clone());
     if !off("IWR_NO_HOTKEYS") {
         let keys: Vec<Hotkey> = hotkeys
             .iter()
@@ -178,7 +202,7 @@ pub fn start(
         }
     }
     Shell {
-        #[cfg(any(target_os = "linux", windows))]
+        #[cfg(any(target_os = "linux", target_os = "macos", windows))]
         tray,
     }
 }
@@ -320,7 +344,7 @@ mod tests {
 
     #[test]
     fn tray_and_hotkeys_map_to_overlay_commands() {
-        #[cfg(any(target_os = "linux", windows))]
+        #[cfg(any(target_os = "linux", target_os = "macos", windows))]
         {
             assert_eq!(tray_command(TrayAction::Activate), Command::Toggle);
             assert_eq!(tray_command(TrayAction::Settings), Command::OpenSettings);

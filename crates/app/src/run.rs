@@ -137,7 +137,8 @@ fn key(provider: &str) -> Result<ApiKey, String> {
     match store.get(provider) {
         Ok(Some(k)) => Ok(ApiKey::new(k)),
         Ok(None) => Err(format!(
-            "no API key for {provider} (environment or keyring)"
+            "no API key for {provider} (environment or {})",
+            iwr_core::words::mac_or("Keychain", "keyring")
         )),
         Err(e) => Err(format!("no API key for {provider}: {e}")),
     }
@@ -380,6 +381,8 @@ fn parse(args: &[String], settings: &Settings) -> Result<RunOptions, String> {
 
 fn to_overlay(out: PipelineOutput) -> OverlayInput {
     match out {
+        PipelineOutput::NeedsScreenRecording(why) => OverlayInput::NeedsScreenRecording(why),
+        PipelineOutput::PressNote(note) => OverlayInput::PressNote(note),
         PipelineOutput::Command(c) => OverlayInput::Command(c),
         PipelineOutput::Frame {
             width,

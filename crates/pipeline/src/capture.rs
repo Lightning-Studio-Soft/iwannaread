@@ -316,6 +316,12 @@ fn open(
     shared: &Shared,
     config: &PipelineConfig,
 ) -> Result<(Box<dyn CaptureSource>, Option<WindowInfo>), String> {
+    // Asked first: without it macOS also hides the other apps' window titles,
+    // so the game would "not be open".
+    #[cfg(target_os = "macos")]
+    if config.capture != CaptureChoice::Card && !iwr_capture::screen_recording_allowed() {
+        return Err(iwr_capture::NO_PERMISSION.into());
+    }
     let backend =
         || iwr_capture::default_backend(Box::new(iwr_capture::MemoryTokenStore::default()));
     match config.capture {
@@ -329,7 +335,7 @@ fn open(
         CaptureChoice::Auto => open_source(backend(), config, false),
         CaptureChoice::Output => open_source(backend(), config, true),
         other => Err(format!(
-            "{other:?} capture exists on Linux only; use auto or output here"
+            "{other:?} capture does not exist here; use auto or output"
         )),
     }
 }
@@ -411,7 +417,11 @@ fn open_card(
     device: String,
 ) -> Result<(Box<dyn CaptureSource>, Option<WindowInfo>), String> {
     Err(format!(
-        "capture cards are read on Linux only so far ({device})"
+        "{} ({device})",
+        iwr_core::words::mac_or(
+            "capture cards can't be read on a Mac yet",
+            "capture cards are read on Linux only so far"
+        )
     ))
 }
 
@@ -1082,9 +1092,11 @@ fn start_press_watch(
     };
     match started {
         Ok(w) => {
-            shared
-                .log
-                .write(json!({"event": "press_watch", "watching": true, "backend": w.id()}));
+            shared.log.write(
+                json!({"event": "press_watch", "watching": true, "backend": w.id(),
+                "note": w.note()}),
+            );
+            shared.send(PipelineOutput::PressNote(w.note()));
             Some(w)
         }
         Err(e) => {
@@ -1257,6 +1269,23 @@ pub(crate) fn run(
     let (mut source, window) = match opened {
         Ok(v) => v,
         Err(e) => {
+            #[cfg(target_os = "macos")]
+            if e.contains(iwr_capture::NO_PERMISSION) {
+                shared.error("capture", iwr_capture::NO_PERMISSION);
+                shared.send(PipelineOutput::NeedsScreenRecording(
+                    iwr_capture::NO_PERMISSION,
+                ));
+                // No watcher runs to say this, and it is the other permission
+                // a person may want to give now.
+                if config.read_on == ReadOn::Presses
+                    && !iwr_bus::macpress::input_monitoring_allowed()
+                {
+                    shared.send(PipelineOutput::PressNote(Some(
+                        iwr_bus::macpress::NO_INPUT_MONITORING,
+                    )));
+                }
+                return;
+            }
             shared.error("capture", format!("capture failed: {e}"));
             return;
         }

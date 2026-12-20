@@ -86,9 +86,10 @@ impl Unavailable {
             Unavailable::CaptureCard => {
                 "A capture card sends pictures only: the controller's presses never reach this computer. The text is read when it changes, or on the read-now shortcut."
             }
-            Unavailable::NotAWindow => {
-                "Enter and clicks can be watched only for a game window read directly (on Windows, or on X11 under Linux). The text is read when it changes, or on the read-now shortcut."
-            }
+            Unavailable::NotAWindow => iwr_core::words::mac_or(
+                "Enter and clicks can be watched only for a game window read directly. The text is read when it changes, or on the read-now shortcut.",
+                "Enter and clicks can be watched only for a game window read directly (on Windows, or on X11 under Linux). The text is read when it changes, or on the read-now shortcut.",
+            ),
             Unavailable::NotYet => {
                 "Watching Enter and clicks isn't built for this system yet. Use the read-now shortcut instead."
             }

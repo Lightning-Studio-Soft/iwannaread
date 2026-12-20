@@ -340,7 +340,7 @@ fn commands(out: &Outputs) -> Vec<Command> {
         .iter()
         .filter_map(|o| match o {
             PipelineOutput::Command(c) => Some(c.clone()),
-            PipelineOutput::Frame { .. } | PipelineOutput::LiveFrame { .. } => None,
+            _ => None,
         })
         .collect()
 }

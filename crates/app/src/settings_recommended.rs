@@ -5,6 +5,7 @@
 
 use iced::widget::{Space, button, column, row, text};
 use iced::{Element, Length};
+use iwr_core::words::{this_pc, this_pc_start};
 use iwr_local_ai::devices;
 use iwr_local_ai::hf::size_text;
 use iwr_local_ai::known::{self, Known};
@@ -85,11 +86,11 @@ impl SettingsForm {
         let busy = crate::hf::downloading();
         let on_processor = rows.iter().any(|r| r.on_processor);
         let mut col = column![
-            text("Recommended for this PC").size(13),
+            text(format!("Recommended for {}", this_pc())).size(13),
             text(if on_processor {
-                "This PC has no usable graphics card, so the small model runs on its processor. \"Get\" downloads it; \"Use\" is for one already on this PC."
+                format!("{} has no usable graphics card, so the small model runs on its processor. \"Get\" downloads it; \"Use\" is for one already on {}.", this_pc_start(), this_pc())
             } else {
-                "Best first. \"Get\" downloads one; \"Use\" is for one already on this PC."
+                format!("Best first. \"Get\" downloads one; \"Use\" is for one already on {}.", this_pc())
             })
             .size(12)
             .color(c.muted),
@@ -98,11 +99,11 @@ impl SettingsForm {
         for r in rows {
             let in_use = r.on_disk.as_deref().is_some_and(|p| p == self.local_model);
             let tag = if r.on_processor {
-                "  ·  runs on the processor"
+                "  ·  runs on the processor".to_owned()
             } else if r.best {
-                "  ·  best for this PC"
+                format!("  ·  best for {}", this_pc())
             } else {
-                ""
+                String::new()
             };
             let action: Element<'a, SettingsMsg> = match (&r.on_disk, in_use) {
                 (Some(_), true) => text("In use").size(13).color(c.accent).into(),
@@ -200,14 +201,18 @@ impl SettingsForm {
         }
         let url = self.local_found.ollama.as_ref().map(|(u, _)| u.clone());
         let mut col = column![
-            text("Suggested for this PC").size(13),
+            text(format!("Suggested for {}", this_pc())).size(13),
             text("Ollama's own names, the best first. Not installed yet: run the command in a terminal, then press Look again.")
                 .size(12)
                 .color(c.muted),
         ]
         .spacing(6);
         for t in tags {
-            let tag = if t.best { "  ·  best for this PC" } else { "" };
+            let tag = if t.best {
+                format!("  ·  best for {}", this_pc())
+            } else {
+                String::new()
+            };
             let in_use = t.installed && self.local_model == t.tag;
             let action: Element<'a, SettingsMsg> = if in_use {
                 text("In use").size(13).color(c.accent).into()
