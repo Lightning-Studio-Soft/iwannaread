@@ -110,6 +110,12 @@ define_class!(
             }
         }
 
+        /// Test screenshots only (`TrayIcon::post_open_menu`).
+        #[unsafe(method(openMenu:))]
+        fn open_menu(&self, _sender: Option<&AnyObject>) {
+            show_menu(self.ivars().id, self.mtm());
+        }
+
         #[unsafe(method(menuItem:))]
         fn menu_item(&self, sender: Option<&NSMenuItem>) {
             if let Some(item) = sender {
@@ -424,6 +430,32 @@ impl TrayIcon {
             let (id, tag) = (self.id, *tag);
             on_main_later(move |_| menu_tag(id, tag));
         }
+    }
+
+    /// Open the menu as a right click does, and close it after `open_for`.
+    /// For test screenshots.
+    #[doc(hidden)]
+    pub fn post_open_menu(&self, open_for: Duration) {
+        let id = self.id;
+        // From a timer, not from the main queue: the menu's tracking loop runs
+        // the main queue only when it wasn't started from a block on it, and
+        // the close below needs that.
+        on_main_later(move |_| {
+            let target = TRAYS.with(|t| t.borrow().get(&id).map(|t| t._target.clone()));
+            if let Some(target) = target {
+                // SAFETY: a selector of this class, on the main thread.
+                let () = unsafe {
+                    msg_send![&*target, performSelector: sel!(openMenu:), withObject: None::<&AnyObject>, afterDelay: 0.0f64]
+                };
+            }
+        });
+        std::thread::sleep(open_for);
+        on_main_later(move |_| {
+            let menu = TRAYS.with(|t| t.borrow().get(&id).map(|t| t.menu.clone()));
+            if let Some(menu) = menu {
+                menu.cancelTracking();
+            }
+        });
     }
 
     /// The menu's labels and the Pause checkmark as the item shows them now.

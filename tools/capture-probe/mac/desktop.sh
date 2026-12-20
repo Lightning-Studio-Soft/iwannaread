@@ -1,0 +1,139 @@
+#!/bin/bash
+# The macOS platform runs (docs/phase4/platform.md), on the Mac's desktop. Run
+# it INSIDE the S6 runner app (run.sh starts it with `open`), so captures and
+# injected events inherit that bundle's privacy grants; never from SSH.
+#
+#   desktop.sh <dir with the binaries> <out-dir>
+#
+# Every click is guarded by the runner (the topmost window under the point must
+# be the test's), every key meant for the game by the frontmost app. PNGs are
+# crops of the test's windows.
+set -uo pipefail
+BIN=${1:?bin dir}
+OUT=${2:?out dir}
+R=${RUNNER:?run me through the runner app}
+CAP=$BIN/iwr-capture-probe
+PROBE=$BIN/mac_platform_probe
+mkdir -p "$OUT"
+exec >"$OUT/run.log" 2>&1
+RES=$OUT/results.jsonl
+: >"$RES"
+PIDS=()
+finish() {
+  for p in "${PIDS[@]}"; do kill "$p" 2>/dev/null; done
+  [ -n "${MOUSE0:-}" ] && "$R" warp $(jq -r '"\(.x) \(.y)"' <<<"$MOUSE0") >/dev/null
+  echo "${1:-}" >"$OUT/status"
+  exit "${2:-0}"
+}
+trap 'finish interrupted 1' INT TERM
+check() { # name jq-filter file [jq args]: passes when the filter is true over the slurped file
+  local name=$1 filter=$2 file=$3 v=false
+  shift 3
+  jq -s -e "$@" "$filter" "$file" >/dev/null 2>&1 && v=true
+  echo "{\"check\":\"$name\",\"pass\":$v}" | tee -a "$RES"
+}
+# An unlocked session has no CGSSessionScreenIsLocked key; the runner reads
+# absent as unlocked.
+locked() { [ "$("$R" session | jq .locked)" = true ]; }
+until_line() { # file jq-filter seconds
+  local end=$((SECONDS + $3))
+  while ((SECONDS <= end)); do
+    jq -s -e "$2" "$1" >/dev/null 2>&1 && return 0
+    sleep 0.1
+  done
+  return 1
+}
+DOCK=$(pgrep -x Dock | head -1)
+game() { # out-name args...: starts a test game, sets GPID
+  local log=$OUT/$1.jsonl
+  shift
+  "$CAP" game "$@" >"$log" 2>&1 &
+  GPID=$!
+  PIDS+=("$GPID")
+  until_line "$log" 'any(.step == "shown")' 10
+}
+bounds() { "$R" windows --pids "$1" | jq -c '[.[] | select(.layer == 0)][0].bounds'; }
+front() { # pid x y: a guarded click that makes the game frontmost
+  "$R" click "$2" "$3" --expect "$1" --skip "${DOCK:-0}"
+  sleep 0.5
+}
+
+locked && finish locked 4
+MOUSE0=$("$R" mouse)
+sw_vers >"$OUT/env.txt"
+"$R" preflight | jq -c '{screen_capture, post_event, ax_trusted, locked}' >"$OUT/preflight.json"
+"$CAP" displays >"$OUT/displays.json"
+SCALE=$(jq '[.displays[] | select(.main)][0].scale' "$OUT/displays.json")
+MAINH=$(jq '[.displays[] | select(.main)][0].bounds.height' "$OUT/displays.json")
+
+# --- window capture: pixels, geometry through the script, the window closing
+game game-script --script --overlay hidden
+"$CAP" window --title "GAME mac" --secs 14 --out "$OUT" >"$OUT/window.jsonl" 2>"$OUT/window.err"
+wait "$GPID"
+
+# --- display capture from the process that owns the panel, then from another
+game game-self --overlay hidden --self-capture
+until_line "$OUT/game-self.jsonl" 'any(has("self_capture"))' 20
+for mode in hidden shown; do
+  if [ $mode = shown ]; then
+    kill "$GPID"
+    sleep 1
+    game game-shown --overlay shown
+  fi
+  B=$(bounds "$GPID")
+  front "$GPID" $(jq -r '"\(.[0] + 60) \(.[1] + 200)"' <<<"$B") >>"$OUT/clicks.jsonl"
+  crop=$(jq -r --argjson s "$SCALE" 'map(. * $s | floor) | join(",")' <<<"$B")
+  # The game's fill, and the panel's centre (460,360 from the bottom left).
+  px=$(jq -r --argjson s "$SCALE" --argjson h "$MAINH" \
+    '"\((.[0] + 60) * $s | floor),\((.[1] + 200) * $s | floor);\(460 * $s | floor),\(($h - 360) * $s | floor)"' <<<"$B")
+  "$CAP" output --crop "$crop" --probe "$px" --out "$OUT/output-$mode.png" >"$OUT/output-$mode.json"
+done
+kill "$GPID"
+sleep 1
+locked && finish locked 4
+
+# --- hotkeys, the menu-bar item, read on press
+game game-press --overlay hidden
+GAME=$GPID
+game game-other --title "GAME other" --at 900,200
+OTHER=$GPID
+"$CAP" list >"$OUT/list.json"
+HANDLE=$(jq -r '.games[] | select(.title == "GAME mac") | .handle' "$OUT/list.json")
+GB=$(bounds "$GAME")
+OB=$(bounds "$OTHER")
+P=$OUT/platform.jsonl
+"$PROBE" --secs 14 --press "$HANDLE" --open-menu >"$P" 2>"$OUT/platform.err" &
+PP=$!
+PIDS+=("$PP")
+until_line "$P" 'any(.event == "press_watch" or .event == "press_error")' 20
+mark() { echo "{\"mark\":\"$1\",\"at_ms\":$(tail -1 "$OUT/inject.jsonl" | jq '.at_ms // 0')}" >>"$OUT/inject.jsonl"; }
+inject() { "$PROBE" --post "$@" >>"$OUT/inject.jsonl" 2>&1; }
+# Control 0x40000, Shift 0x20000, Option 0x80000: F13, F15 (held), F16.
+inject 0x69,0x60000
+inject 0x71,0x60000 --repeat 3
+inject 0x6A,0xE0000
+# In the game: Return (with auto-repeat), keypad Enter, Space, and a letter.
+front "$GAME" $(jq -r '"\(.[0] + 60) \(.[1] + 200)"' <<<"$GB") >>"$OUT/clicks.jsonl"
+mark game-keys
+inject 0x24 --front "$GAME" --repeat 3
+inject 0x4C --front "$GAME"
+inject 0x31 --front "$GAME"
+inject 0x00 --front "$GAME"
+# Through the click-through panel, then the same in another window: not counted.
+mark panel-click
+"$R" click 460 $(jq -n --argjson h "$MAINH" '$h - 360') --expect "$GAME" --skip "${DOCK:-0}" >>"$OUT/clicks.jsonl"
+sleep 0.5
+mark other
+front "$OTHER" $(jq -r '"\(.[0] + 400) \(.[1] + 200)"' <<<"$OB") >>"$OUT/clicks.jsonl"
+inject 0x24 --front "$OTHER"
+# The menu-bar item and its open menu, each a capture of its own rectangle.
+rect=$(jq -s -r --argjson h "$MAINH" '[.[] | select(.event == "tray")][0].rect | "\(.[0]),\($h - .[1] - .[3]),\(.[2]),\(.[3])"' "$P")
+echo "$rect" >"$OUT/item-rect.txt"
+screencapture -x -R "$rect" "$OUT/menu-bar-item.png"
+until_line "$P" 'any(.event == "menu_open")' 30
+sleep 1
+"$R" windows --pids "$PP" >"$OUT/menu-windows.json"
+MENU=$(jq '[.[] | select(.layer > 25)][0].number // empty' "$OUT/menu-windows.json")
+[ -n "$MENU" ] && screencapture -x -o -l "$MENU" "$OUT/menu.png"
+until_line "$P" 'any(.event == "done")' 15
+finish ok 0

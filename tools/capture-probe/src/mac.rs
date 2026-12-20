@@ -1,8 +1,8 @@
 //! macOS mode: ScreenCaptureKit checks on a real Mac desktop
 //! (docs/phase4/platform.md).
 //!
-//! - `game [--title T] [--overlay none|shown|hidden] [--script] [--self-capture]`: the test
-//!   game, an AppKit window of 640x400 points filled with 40,120,200 under a
+//! - `game [--title T] [--at x,y] [--overlay none|shown|hidden] [--script] [--self-capture]`: the test
+//!   game, an AppKit window of 640x400 points (at 200,200 from the bottom left) filled with 40,120,200 under a
 //!   10,20,40 strip 40 points high. `--overlay` adds a borderless panel over
 //!   it, an orange 255,128,0 square: `shown` with `sharingType = .readOnly`
 //!   (captures see it), `hidden` with `.none` (the overlay's setting). With
@@ -264,7 +264,11 @@ mod game {
         let title = arg(args, "--title").unwrap_or_else(|| "GAME mac".into());
         let app = NSApplication::sharedApplication(mtm);
         app.setActivationPolicy(NSApplicationActivationPolicy::Regular);
-        let rect = NSRect::new(NSPoint::new(200.0, 200.0), NSSize::new(640.0, 400.0));
+        let at = arg(args, "--at")
+            .and_then(|s| super::ints(&s).ok())
+            .filter(|v| v.len() == 2)
+            .map_or((200.0, 200.0), |v| (v[0] as f64, v[1] as f64));
+        let rect = NSRect::new(NSPoint::new(at.0, at.1), NSSize::new(640.0, 400.0));
         // SAFETY: a plain titled window, released by us (not on close).
         let w = unsafe {
             let w = NSWindow::initWithContentRect_styleMask_backing_defer(

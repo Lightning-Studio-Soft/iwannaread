@@ -13,10 +13,14 @@
 //!    each menu item the way AppKit would, and sets Pause from outside;
 //! 3. with `--press cg:N`, watches presses in that window;
 //! 4. logs every hot key, tray action and press as a JSON line for `--secs`
-//!    seconds (default 20), then exits.
+//!    seconds (default 20), then, with `--open-menu`, holds the menu open for
+//!    3 s (for a screenshot) and exits.
 //!
-//! Keys and clicks come from the person at the Mac, or from an injector the
-//! harness runs (posting events needs Accessibility for that app).
+//! `--post KEYCODE[,FLAGS] [--front PID] [--repeat N]` is the injector: it
+//! posts that key down (N more times as auto-repeat) and up, and exits. With
+//! `--front` it refuses unless that process is frontmost, so a key meant for
+//! the test game never lands in someone's window. Posting needs Accessibility
+//! for the app that runs it.
 
 #[cfg(target_os = "macos")]
 fn main() {
@@ -51,6 +55,49 @@ mod mac {
         let args: Vec<String> = std::env::args().collect();
         let i = args.iter().position(|a| a == name)?;
         args.get(i + 1).cloned()
+    }
+
+    /// The injector (`--post`); the exit code.
+    fn post(spec: &str) -> i32 {
+        use objc2_core_graphics::{CGEvent, CGEventField, CGEventFlags, CGEventTapLocation};
+        let mut it = spec.split(',').map(|v| {
+            v.strip_prefix("0x")
+                .map_or_else(|| v.parse().ok(), |h| u64::from_str_radix(h, 16).ok())
+        });
+        let Some(code) = it.next().flatten() else {
+            return 2;
+        };
+        let flags = it.next().flatten().unwrap_or(0);
+        if let Some(want) = arg("--front").and_then(|s| s.parse::<i32>().ok()) {
+            let front = objc2_app_kit::NSWorkspace::sharedWorkspace()
+                .frontmostApplication()
+                .map(|a| a.processIdentifier());
+            if front != Some(want) {
+                log(json!({"event": "post_refused", "why": "the test window is not frontmost"}));
+                return 3;
+            }
+        }
+        let repeats: u32 = arg("--repeat").and_then(|s| s.parse().ok()).unwrap_or(0);
+        let send = |down: bool, repeat: bool| {
+            let Some(e) = CGEvent::new_keyboard_event(None, code as u16, down) else {
+                return;
+            };
+            CGEvent::set_flags(Some(&e), CGEventFlags(flags));
+            CGEvent::set_integer_value_field(
+                Some(&e),
+                CGEventField::KeyboardEventAutorepeat,
+                i64::from(repeat),
+            );
+            CGEvent::post(CGEventTapLocation::HIDEventTap, Some(&e));
+            std::thread::sleep(Duration::from_millis(40));
+        };
+        send(true, false);
+        for _ in 0..repeats {
+            send(true, true);
+        }
+        send(false, false);
+        log(json!({"event": "posted", "keycode": code, "flags": flags, "repeats": repeats}));
+        0
     }
 
     fn checks() {
@@ -146,6 +193,13 @@ mod mac {
             }
         }
         drop(watch);
+        if std::env::args().any(|a| a == "--open-menu")
+            && let Ok(t) = &tray
+        {
+            log(json!({"event": "menu_open"}));
+            t.post_open_menu(Duration::from_secs(3));
+            std::thread::sleep(Duration::from_millis(300));
+        }
         drop(tray);
         drop(second);
         drop(hk);
@@ -157,6 +211,13 @@ mod mac {
         let Some(mtm) = MainThreadMarker::new() else {
             return;
         };
+        if let Some(spec) = arg("--post") {
+            std::process::exit(post(&spec));
+        }
+        log(json!({
+            "event": "permissions",
+            "input_monitoring": iwr_bus::macpress::input_monitoring_allowed(),
+        }));
         let app = NSApplication::sharedApplication(mtm);
         app.setActivationPolicy(NSApplicationActivationPolicy::Accessory);
         std::thread::spawn(checks);
