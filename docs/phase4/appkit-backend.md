@@ -33,6 +33,8 @@ scripts/notices.sh --check; scripts/packaging/flatpak-sources-check.sh
 
 The gates ran again after the review fixes (see the commit that adds this line) and passed: fmt, clippy, build, `cargo test --workspace`, `cargo deny check`, and `cargo check --workspace --all-targets --target x86_64-pc-windows-gnu` in `.#windows`.
 
+After merging `main` at 238a0670 they ran once more on the same code as the Mac run: fmt, clippy, build, deny and the `.#windows` check passed. `cargo test --workspace` first stopped at `iwr-pipeline`'s `a_name_plate_is_its_own_block_and_survives_a_dimmed_screen`, a 60 s wait that timed out at a load average of about 120; alone it passes in 9.6 s, and the whole suite with `--no-fail-fast` then gave 984 passed, 0 failed, 13 ignored. The notices, Flatpak source and patch checks passed, and so did `cargo clippy --workspace --all-targets -- -D warnings` on the Mac. The nested sway e2e below was also repeated on the merged build: 56 passed, 0 failed (its committed evidence is from the run before the merge).
+
 ### Linux: the nested overlay e2e
 
 `scripts/e2e/overlay.sh sway 170 <out>` on this branch (built with `cargo build --workspace`; load average 97.07 126.20 117.24 at the start, on a shared machine): 56 passed, 0 failed, the same count as `main` in [the Win32 report's run](../phase3/win32-backend.md#linux-the-nested-overlay-e2e-on-this-branch-and-on-main). `main` was not built again for this run: its streamed-line screenshot from that report is pixel-identical to this run's (`magick compare -metric AE -fuzz 2%`: 0). Evidence: [`nested/`](../verification/phase4/appkit-backend/nested/).
