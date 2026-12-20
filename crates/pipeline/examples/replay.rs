@@ -180,6 +180,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             PipelineOutput::LiveFrame { width, height, .. } => {
                 json!({"t_ms": t_ms, "live": {"width": width, "height": height}})
             }
+            PipelineOutput::NeedsScreenRecording(why) => {
+                json!({"t_ms": t_ms, "needs_screen_recording": why})
+            }
+            PipelineOutput::PressNote(note) => json!({"t_ms": t_ms, "press_note": note}),
         };
         if let Ok(mut f) = o.lock() {
             let _ = writeln!(f, "{line}");
