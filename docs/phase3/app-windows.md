@@ -4,7 +4,7 @@ Status, 2026-12-18: `iwannaread run` works on Windows as it does on Linux, with 
 
 ## What changed in the app
 
-- `run`, `download-models`, the setup sheet, Settings, the area picker, profiles and the phone view are built on Windows (`crates/app/src/main.rs`). Only macOS still refuses `run` (exit 3) until its AppKit backend exists.
+- `run`, `download-models`, the setup sheet, Settings, the area picker, profiles and the phone view are built on Windows (`crates/app/src/main.rs`). (macOS came later: [app-macos.md](../phase4/app-macos.md).)
 - Capture: `--window` and the window picker use Windows.Graphics.Capture, with DXGI for a monitor (`iwr_capture`'s Windows backend). The overlay has `WDA_EXCLUDEFROMCAPTURE`, so `excludes_overlays` is true. The overlay is placed with the capture's geometry, and OCR boxes are mapped with `Frame::to_logical`.
 - OCR runs on the CPU. GPU OCR is Linux-only, and Settings says so.
 - The app is two files. `iwannaread.exe` is a Windows GUI program: a start from Explorer, a shortcut, the Start menu or the tray opens no console, and if it was started from a console it writes there (`crates/app/src/console.rs`). An interactive cmd or PowerShell does not wait for a GUI program and sets no exit code for it, so `iwannaread.com` (`crates/cli`, built as `iwannaread-cli.exe`) sits beside it: a console program that cmd and PowerShell pick before the `.exe` when someone types `iwannaread` (PATHEXT). It starts `iwannaread.exe` from its own folder with the same arguments and standard handles, waits for it and exits with its code; Ctrl+C reaches the app, which shares the console, and the launcher goes on waiting. `download-models`, the first-run notice and llama-server start with `CREATE_NO_WINDOW`.

@@ -360,6 +360,7 @@ mod tests {
             loadavg: String::new(),
             at: 0,
         };
+        iwr_core::words::force_mac(Some(false));
         let mut ready = status(Phase::Ready, true, false);
         ready.speed = Some(speed);
         let j = status_to_json(&ready);

@@ -10,7 +10,9 @@
 //!   ([`log_to_file`]), where Console shows it;
 //! - ONNX Runtime is `Contents/Frameworks/libonnxruntime.1.dylib`, found
 //!   through the rpath build.rs adds; models, settings and the socket are
-//!   found from the home folder and `$TMPDIR`, never the working directory.
+//!   found from the home folder and `$TMPDIR`, never the working directory;
+//! - the Noto Sans CJK files may be in `Contents/Resources` ([`bundled_font`]);
+//!   without them the system's Japanese fonts draw the text.
 //!
 //! LaunchServices never starts a second copy of a running app: it sends the
 //! first one a "reopen" event, which opens Settings here ([`app_events`]), as
@@ -39,6 +41,17 @@ pub fn arguments(args: Vec<String>, in_bundle: bool) -> Vec<String> {
     } else {
         args
     }
+}
+
+/// A font the app looks for in `var` (`IWR_FONT_REGULAR`, `IWR_FONT_BOLD`),
+/// from the bundle's `Contents/Resources`, where an installer puts them.
+pub fn bundled_font(bundle: &Path, var: &str) -> Option<PathBuf> {
+    let file = match var {
+        "IWR_FONT_REGULAR" => "NotoSansCJK-Regular.ttc",
+        "IWR_FONT_BOLD" => "NotoSansCJK-Bold.ttc",
+        _ => return None,
+    };
+    Some(bundle.join("Contents/Resources").join(file)).filter(|p| p.is_file())
 }
 
 /// The log of earlier starts is kept up to here, then moved to `.old`.
@@ -269,6 +282,19 @@ mod tests {
         ] {
             assert_eq!(bundle_of(Path::new(p)), None, "{p}");
         }
+    }
+
+    #[test]
+    fn a_bundles_fonts_are_in_its_resources() {
+        let app = std::env::temp_dir().join(format!("iwr-fonts-{}.app", std::process::id()));
+        let res = app.join("Contents/Resources");
+        std::fs::create_dir_all(&res).unwrap();
+        assert_eq!(bundled_font(&app, "IWR_FONT_REGULAR"), None, "none there");
+        let font = res.join("NotoSansCJK-Regular.ttc");
+        std::fs::write(&font, "x").unwrap();
+        assert_eq!(bundled_font(&app, "IWR_FONT_REGULAR"), Some(font));
+        assert_eq!(bundled_font(&app, "IWR_FONT_BOLD"), None);
+        let _ = std::fs::remove_dir_all(&app);
     }
 
     #[test]

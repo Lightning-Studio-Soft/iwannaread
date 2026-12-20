@@ -62,7 +62,7 @@ The pipeline's area is in global coordinates, so every change of `self.area` mus
 
 ## `run` on Windows
 
-`iwannaread run` and `download-models` work on Windows as on Linux (report: `docs/phase3/app-windows.md`); macOS still refuses `run` with exit 3 until its overlay backend exists (`download-models` works there). What differs:
+`iwannaread run` and `download-models` work on Windows as on Linux (report: `docs/phase3/app-windows.md`). What differs:
 - Capture is `iwr_capture`'s Windows backend (WGC of the picked window, `--capture output` the monitor, DXGI as the fallback); the Linux names (`portal`, `ext`, `x11`) and capture cards refuse with a sentence (`crates/pipeline/src/capture.rs`). OCR runs on the CPU (`run.rs` `gpu_ocr_here`: the GPU probe is Linux-only).
 - `first_run::prepare` starts its `download-models` and notice children with `CREATE_NO_WINDOW`. The download tells the notice overlay its progress with `iwr_bus::control::send` from inside the downloader's tokio runtime: on Windows `send` makes its own runtime, so it moves to a thread of its own when called inside one (before that, the download panicked after its first file; test `send_works_inside_a_tokio_runtime`). ONNX Runtime is `onnxruntime.dll` next to the exe.
 - Tray and hotkeys: `shell.rs` spawns the Windows tray and uses `detect_provider` (the Windows provider); keys another program holds come back as sentences from `HotkeyProvider::unavailable()`, carried in `OverlayInput::HotkeysKeyless(ids, sentences)` and shown in Settings instead of the KDE hint.
@@ -70,8 +70,18 @@ The pipeline's area is in global coordinates, so every change of `self.area` mus
 - The exe is a Windows GUI program (`windows_subsystem`, not for test builds), so Explorer opens no console; `console.rs` attaches to the parent's console, so its output shows in cmd or PowerShell. Exit codes and waiting come from the console launcher `iwannaread.com` ("The binary and ctl"); started directly, the GUI exe is not waited for by an interactive prompt. Every child it starts that is a console program needs `CREATE_NO_WINDOW` (first_run.rs, local-ai's server.rs).
 - Read on press's Raw Input registration is per process: `winpress.rs` `Holder` gives each registration a generation, and only the current watcher's cleanup removes it (an old thread that outlives `Drop`'s 2 s wait would otherwise remove the new watcher's).
 - "Choose a model file…" is rfd's Open dialog, owned by the settings sheet's `IwrLayerSheet` window (unowned, it opens under the topmost sheet); `ctl setting local-choose x` presses it. `ctl status`'s `local_ai` has `engine_progress` and `engine_download` while the server downloads; `settings_fields` has `local_line` and `local_buttons` where they show in the sheet (the e2e wheels Settings down to them; `iwr-w32-probe input` has `wheel N`), and `settings_line`, what Settings draws under Local AI. At full speed the server's 39 MB take about a second, so the e2e holds the download to 4 MB/s with the test hook `IWR_LLAMA_DOWNLOAD_PACE` (bytes a second, `iwr_local_ai::runtime::PACE_ENV`) to see Settings show it.
-- Not yet: a lost compositor restart is Linux-only; macOS has no file dialog (type the path).
+- Not yet: a lost compositor restart is Linux-only.
 - The PC run: `scripts/windows/run-e2e.sh` (+ `run-e2e.ps1`), the guarded harness of `overlay-e2e.sh`; it pins the app to 4 logical processors and records the load.
+
+## `run` on macOS
+
+`iwannaread run` works on macOS (report: `docs/phase4/app-macos.md`; the platform pieces: `docs/phase4/platform.md`, the overlay: `docs/phase4/appkit-backend.md`). What differs:
+- **Words.** What a person reads on a Mac says Keychain, menu bar, this Mac, Control+Shift: use `iwr_core::words` (`mac_or`, `this_pc`) for any text that names a system's thing. `settings.rs` `a_mac_reads_only_a_macs_words` renders every sheet and setup step with a Mac's words on any system and fails on another system's. Tests that compare text or goldens call `words::force_mac(Some(false))` first, or they fail on a Mac.
+- **Screen Recording.** The pipeline checks it before it looks for the window (without it macOS hides window titles, so "no such window" would be the error) and sends `PipelineOutput::NeedsScreenRecording`; Settings opens with the sentence and "Ask macOS to allow it" (`ctl setting screen-recording ask`, `ctl status` `screen_recording`). The first press raises macOS's prompt, later ones open System Settings, because macOS asks only once for each app.
+- **Input Monitoring** is asked for only when a person turns read on press on. Without it clicks still read, and `PressWatch::note()` is the hint under the switch (`ctl status` `press_note`).
+- **A start from Finder** (`crates/app/src/mac.rs`) has no arguments, the working directory `/`, stderr on `/dev/null` and no `DYLD_*`: in a bundle no arguments means `run`, the log goes to `~/Library/Logs/iwannaread/iwannaread.log`, and ONNX Runtime is found by rpath (`build.rs`) next to the program or in `Contents/Frameworks`. Opening a running app again shows Settings; the quit event ends it like the menu's Quit.
+- **The Open panel** is our own `NSOpenPanel`, not rfd's: rfd's is modal, and the AppKit backend runs its own event loop, so a modal panel would stop the overlay.
+- The Mac run: `scripts/mac/run-e2e.sh` (agent-notes/testing.md "Commands").
 
 ## A second run hands over
 

@@ -2554,6 +2554,7 @@ mod tests {
 
     #[test]
     fn the_models_found_are_counted_in_plain_words() {
+        iwr_core::words::force_mac(Some(false));
         let mut f = SettingsForm {
             local_way: iwr_store::LocalWay::Managed,
             ..SettingsForm::default()
@@ -2879,6 +2880,31 @@ mod tests {
             Ok(SettingsMsg::Theme(t)) if t == "sakura"
         ));
         assert!(SettingsForm::parse_setting("colour", "red").is_err());
+        // The button that asks macOS, and nothing but "ask".
+        assert!(matches!(
+            SettingsForm::parse_setting("screen-recording", "ask"),
+            Ok(SettingsMsg::AskScreenRecording)
+        ));
+        assert!(SettingsForm::parse_setting("screen-recording", "on").is_err());
+    }
+
+    /// Read on press on a Mac without Input Monitoring: the watcher's note
+    /// is the hint under the switch, only while presses are what it reads on.
+    #[test]
+    fn the_press_note_is_the_hint_under_the_switch() {
+        use iwr_store::ReadOn;
+        let note = "Enter isn't watched: allow it.";
+        let form = SettingsForm {
+            press_note: Some(note),
+            read_on: ReadOn::Presses,
+            ..SettingsForm::default()
+        };
+        assert_eq!(form.read_on_hint(), note);
+        let changes = SettingsForm {
+            read_on: ReadOn::Changes,
+            ..form
+        };
+        assert_ne!(changes.read_on_hint(), note);
     }
 }
 
@@ -2916,6 +2942,8 @@ mod snapshots {
 
     #[test]
     fn sheet_in_every_theme() {
+        // The goldens have the words of Linux and Windows.
+        iwr_core::words::force_mac(Some(false));
         let Some(fonts) = fonts() else {
             eprintln!("skipping: IWR_FONT_REGULAR / IWR_FONT_BOLD not set");
             return;
@@ -3002,10 +3030,132 @@ mod snapshots {
         }
     }
 
+    /// Every text `form`'s sheet (or setup step) shows.
+    fn texts(form: &SettingsForm, fonts: &[Cow<'static, [u8]>]) -> Vec<String> {
+        let themes = iwr_ui::theme::builtin();
+        let t = themes.iter().find(|t| t.id == "midnight").unwrap();
+        let settings = Settings {
+            fonts: fonts.to_vec(),
+            default_font: Font {
+                family: Family::Name(FONT_FAMILY),
+                ..Font::DEFAULT
+            },
+            ..Settings::default()
+        };
+        let element = form.view(t, &themes).map(|_| ());
+        let mut sim = Simulator::with_size(settings, (SHEET_WIDTH as f32, H), element);
+        let seen = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+        let into = seen.clone();
+        let _ = sim.find(move |c: iced::widget::selector::Candidate<'_>| {
+            if let iced::widget::selector::Candidate::Text { content, .. } = c {
+                into.lock().unwrap().push(content.to_owned());
+            }
+            None::<()>
+        });
+        seen.lock().unwrap().clone()
+    }
+
+    /// On a Mac no text names another system's things, or its shortcuts;
+    /// without Screen Recording the sentence and its button are there.
+    #[test]
+    fn a_mac_reads_only_a_macs_words() {
+        let Some(fonts) = fonts() else {
+            eprintln!("skipping: IWR_FONT_REGULAR / IWR_FONT_BOLD not set");
+            return;
+        };
+        const OTHERS: [&str; 14] = [
+            "Linux",
+            "Windows",
+            "Wayland",
+            "X11",
+            "Alt+",
+            "tray",
+            "keyring",
+            "this PC",
+            "This PC",
+            "KDE",
+            "GNOME",
+            "PipeWire",
+            "portal",
+            "compositor",
+        ];
+        let others = |form: &SettingsForm| -> Vec<String> {
+            texts(form, &fonts)
+                .into_iter()
+                .filter(|t| OTHERS.iter().any(|w| t.contains(w)))
+                .collect()
+        };
+        const WHY: &str = "iwannaread may not record the screen";
+        let base = SettingsForm {
+            capture_ask: CaptureAsk::ScreenRecording,
+            screen_recording: Some(WHY),
+            advanced_open: true,
+            ..SettingsForm::default()
+        };
+        iwr_core::words::force_mac(Some(true));
+        for engine in [Engine::Online, Engine::ApiKey, Engine::LocalAi] {
+            for read_on in [
+                iwr_store::ReadOn::Changes,
+                iwr_store::ReadOn::Presses,
+                iwr_store::ReadOn::Shortcut,
+            ] {
+                for source in [Source::Pc, Source::Console] {
+                    let form = SettingsForm {
+                        engine,
+                        read_on,
+                        source,
+                        key_saved: Some(true),
+                        ..base.clone()
+                    };
+                    let found = others(&form);
+                    assert!(
+                        found.is_empty(),
+                        "{engine:?} {read_on:?} {source:?}: {found:#?}"
+                    );
+                }
+            }
+        }
+        for step in Step::ALL {
+            for why in [None, Some(WHY)] {
+                let form = SettingsForm {
+                    wizard: Some(step),
+                    screen_recording: why,
+                    ..base.clone()
+                };
+                let found = others(&form);
+                assert!(found.is_empty(), "{step:?}: {found:#?}");
+            }
+        }
+        let asks = |form: &SettingsForm| {
+            let t = texts(form, &fonts);
+            (
+                t.iter().any(|t| t == WHY),
+                t.iter().any(|t| t == "Ask macOS to allow it"),
+            )
+        };
+        assert_eq!(asks(&base), (true, true), "Settings");
+        let step = SettingsForm {
+            wizard: Some(Step::Permission),
+            ..base.clone()
+        };
+        assert_eq!(asks(&step), (true, true), "the setup's step");
+        let allowed = SettingsForm {
+            screen_recording: None,
+            ..base.clone()
+        };
+        assert_eq!(asks(&allowed), (false, false));
+        // The check sees the words it looks for.
+        iwr_core::words::force_mac(Some(false));
+        assert!(!others(&base).is_empty());
+        iwr_core::words::force_mac(None);
+    }
+
     /// The About section: the sheet shows every GPL notice (found as text in
     /// the whole sheet), and the section itself matches its golden.
     #[test]
     fn about_section() {
+        // The goldens have the words of Linux and Windows.
+        iwr_core::words::force_mac(Some(false));
         let Some(fonts) = fonts() else {
             eprintln!("skipping: IWR_FONT_REGULAR / IWR_FONT_BOLD not set");
             return;
@@ -3079,6 +3229,8 @@ mod snapshots {
     /// view on.
     #[test]
     fn setup_steps() {
+        // The goldens have the words of Linux and Windows.
+        iwr_core::words::force_mac(Some(false));
         let Some(fonts) = fonts() else {
             eprintln!("skipping: IWR_FONT_REGULAR / IWR_FONT_BOLD not set");
             return;

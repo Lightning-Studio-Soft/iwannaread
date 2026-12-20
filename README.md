@@ -66,7 +66,7 @@ each package (Flatpak, `.deb`, AppImage, AUR, Nix, from source) are in the guide
    and a translator ([the three engines](docs/guide/engines.md)).
 4. **Pick the game's window** when your desktop asks (nothing to allow on X11 and some desktops).
 5. **Play.** Translations appear as soon as the game shows text. **Alt+Shift+A** moves the
-   overlay; [the other shortcuts](docs/guide/shortcuts.md).
+   overlay (Control+Shift+A on a Mac); [the other shortcuts](docs/guide/shortcuts.md).
 
 More: [First start](docs/guide/first-start.md).
 
@@ -78,7 +78,7 @@ More: [First start](docs/guide/first-start.md).
 | Linux, X11 sessions | Works |
 | Linux, GNOME | Works through XWayland (GNOME has no way to draw a layer over other windows, so the overlay is an X11 window) |
 | Windows | Not yet: the overlay is a prototype ([ROADMAP](ROADMAP.md) Phase 3) |
-| macOS | Not yet ([ROADMAP](ROADMAP.md) Phase 4) |
+| macOS | No download yet: it runs when built from source ([ROADMAP](ROADMAP.md) Phase 4) |
 
 The Flatpak shows the overlay on KDE Plasma only, unless you
 [change one setting](docs/guide/troubleshooting.md#the-flatpak-shows-nothing-on-cosmic-sway-hyprland-or-niri)

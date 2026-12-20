@@ -211,6 +211,7 @@ mod tests {
             loadavg: String::new(),
             at: 0,
         };
+        iwr_core::words::force_mac(Some(false));
         assert_eq!(
             r.summary(),
             "A line takes 0.4 s on this PC (the first text in under 0.1 s)."
