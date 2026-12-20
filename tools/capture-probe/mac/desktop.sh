@@ -33,7 +33,8 @@ check() { # name jq-filter file [jq args]: passes when the filter is true over t
   jq -s -e "$@" "$filter" "$file" >/dev/null 2>&1 && v=true
   echo "{\"check\":\"$name\",\"pass\":$v}" | tee -a "$RES"
 }
-# Only a clear "false" from the runner counts as unlocked.
+# A second look from inside the session. The runner also says false when it gets no
+# session data: the strict check is run.sh's, before this starts.
 locked() { [ "$("$R" session | jq .locked)" != false ]; }
 until_line() { # file jq-filter seconds
   local end=$((SECONDS + $3))

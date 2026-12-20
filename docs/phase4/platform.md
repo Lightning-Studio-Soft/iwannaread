@@ -171,12 +171,16 @@ S6 runner app; every click is guarded by the window under it and every key by th
   window lists, `SCShareableContent` and the stream's status say the same (`window-states.txt`), so all three read as
   away and the capture waits. Only a released window leaves the lists, at its app's next event (`closed-windows.txt`),
   and ends the capture. So after closing a game window whose app keeps it, iwannaread waits for it until the app quits
-  or the person picks another window; no public signal we found tells that from a minimised game.
+  or the person picks another window; no public signal we found tells that from a minimised game (the window bounds
+  were not compared). **What the person reads is wrong in both cases:** after 2 s without a place the pipeline says "Your
+  desktop does not say where the game's window is, so translations show in this bar instead of over the game"
+  (`crates/pipeline/src/capture.rs` `UNPLACED`), written for compositors that never say. Windows takes the same path for a
+  minimised game. Read in the code, not seen in a run; the app work has to say that the window is minimised or closed.
 - **A second process of the same program can't start a capture** while a first one that captured a display and stopped
   is still alive: `startCapture` never answers (our 5 s timeout ends it), and later tries in that process start but may
   give no frame. A small Swift program (`second-process.swift`) does the same to its own second process and neither affects the other
   (`second-process.txt`), so this is macOS, it goes by program, and other apps' captures don't block ours. iwannaread
-  captures from one process; two copies running at once would meet it. Seen once, with three captures of one program
+  captures from one process; two copies running at once would meet it. Seen once (that run's log is not committed), with three captures of one program
   running: macOS stopped one stream (-3821) as another process ended its own.
 - **Function keys need the `fn` flag when injected**, as a keyboard sets it: the run posts Control-Shift-F13 with it and
   without it, and only the first fires (`inject.jsonl`, `platform.jsonl`).
