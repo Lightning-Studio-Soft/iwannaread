@@ -6,10 +6,6 @@
       "pass": true
     },
     {
-      "check": "no_settings_before_a_choice",
-      "pass": false
-    },
-    {
       "check": "a_choice_saves_the_settings",
       "pass": true
     },
@@ -19,6 +15,10 @@
     },
     {
       "check": "quit_setup_opens_again_at_the_next_start",
+      "pass": false
+    },
+    {
+      "check": "the_reopened_sheet_logs_settings_open",
       "pass": false
     },
     {
@@ -42,7 +42,7 @@
       "pass": true
     },
     {
-      "check": "the_next_start_has_no_setup_event",
+      "check": "the_next_start_logs_no_sheet",
       "pass": true
     }
   ]

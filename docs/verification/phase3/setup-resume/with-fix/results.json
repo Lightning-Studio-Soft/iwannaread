@@ -18,6 +18,10 @@
       "pass": true
     },
     {
+      "check": "the_reopened_sheet_logs_settings_open",
+      "pass": true
+    },
+    {
       "check": "the_choice_made_before_is_kept",
       "pass": true
     },
@@ -38,7 +42,7 @@
       "pass": true
     },
     {
-      "check": "the_next_start_has_no_setup_event",
+      "check": "the_next_start_logs_no_sheet",
       "pass": true
     }
   ]
