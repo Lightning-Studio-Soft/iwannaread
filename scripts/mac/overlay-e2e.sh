@@ -22,7 +22,9 @@ repo=$(cd "$(dirname "$0")/../.." && pwd)
 dir=iwannaread-phase0/current
 build=iwannaread-phase0/spikes/appkit-overlay/build
 mac() { ssh -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=30 "$host" "$@"; }
-locked=$(mac "ioreg -n Root -d1 -a | plutil -extract IOConsoleUsers.0.CGSSessionScreenIsLocked raw -o - -" 2>/dev/null)
+# The key is there only while the session is locked: no key means unlocked. An
+# SSH failure leaves nothing, which is not "unlocked".
+locked=$(mac "ioreg -n Root -d1 -a | plutil -extract IOConsoleUsers.0.CGSSessionScreenIsLocked raw -o - - 2>/dev/null | grep -x true || echo false" 2>/dev/null)
 if [ "$locked" != false ]; then
   echo "the Mac's session is locked (or unknown: '$locked'): not starting"
   exit 4
@@ -30,9 +32,10 @@ fi
 mac "test -x $dir/target/release/iwannaread" || { echo "build first: scripts/mac/sync.sh run build --release -p iwannaread"; exit 1; }
 mac "test -d \"$build/IWR S6 Runner.app\"" || { echo "no S6 runner app on the Mac (spikes/appkit-overlay/scripts/build.sh)"; exit 1; }
 out=$dir/.cache/overlay-e2e/$name
-mac "rm -rf $out && mkdir -p $out && cd ~ && open -W -n -g -a \"\$HOME/$build/IWR S6 Runner.app\" \
+mac "rm -rf $out && mkdir -p $out && cd ~ || exit 1; open -W -n -g -a \"\$HOME/$build/IWR S6 Runner.app\" \
   --stdout \"\$HOME/$out/runner.out\" --stderr \"\$HOME/$out/runner.err\" \
-  --args run \"\$HOME/$dir/scripts/mac/overlay-e2e-scenario.sh\" \"\$HOME/$out\" \"\$HOME/$dir\" \"\$HOME/$build\"; \
+  --args run \"\$HOME/$dir/scripts/mac/overlay-e2e-scenario.sh\" \"\$HOME/$out\" \"\$HOME/$dir\" \"\$HOME/$build\" & run=\$!; \
+  caffeinate -d -i -w \$run & wait \$run; \
   echo status: \$(cat $out/status)" || exit 1
 dst=$repo/.cache/mac/overlay-e2e/$name
 rm -rf "$dst"
