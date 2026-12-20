@@ -20,6 +20,12 @@
 //!   time, centre and strip pixels); the first frame as `DIR/window.png`.
 //! - `output [--name ID] [--crop x,y,w,h] [--out PNG] [--probe x,y;...]`: one
 //!   display frame, its geometry and the probed pixels; the crop as a PNG.
+//! - `restart [--title T] [--rounds N] [--hold SECS]`: start, take a frame and
+//!   stop N times (default 3) in one process, as switching source does, with
+//!   the time of each call; the display, or the window titled T. Then stay
+//!   alive for SECS, for a capture from another process meanwhile.
+//! - `--main-loop` with any of these runs an `NSApplication` loop on the main
+//!   thread and the command on another, as the app does.
 //!
 //! Captures need Screen Recording for the app that runs this (a Runner app
 //! bundle started with `open`, not an SSH shell).
@@ -159,6 +165,40 @@ fn window_cmd(args: &[String]) -> R<Value> {
     Ok(json!({"handle": handle, "frames": n, "started_ms": started, "stats": stats}))
 }
 
+fn restart_cmd(args: &[String]) -> R<Value> {
+    let rounds: u32 = arg(args, "--rounds")
+        .and_then(|s| s.parse().ok())
+        .unwrap_or(3);
+    let target = match arg(args, "--title") {
+        Some(t) => CaptureTarget::Window { handle: find(&t)? },
+        None => CaptureTarget::Output {
+            name: String::new(),
+        },
+    };
+    let mut ok = 0;
+    let mut c = SckCapture::new();
+    for round in 0..rounds {
+        let t0 = now_ms();
+        let started = c.start(target.clone(), 30).map_err(|e| e.to_string());
+        let t1 = now_ms();
+        let frame = started.is_ok()
+            && (0..10).any(|_| matches!(c.next_frame(Duration::from_millis(200)), Ok(Some(_))));
+        let t2 = now_ms();
+        c.stop();
+        ok += u32::from(frame);
+        println!(
+            "{}",
+            json!({"round": round, "start_ms": t1 - t0, "error": started.err(), "frame": frame, "stop_ms": now_ms() - t2})
+        );
+    }
+    println!("{}", json!({"rounds": rounds, "with_a_frame": ok}));
+    let hold: f64 = arg(args, "--hold")
+        .and_then(|s| s.parse().ok())
+        .unwrap_or(0.0);
+    std::thread::sleep(Duration::from_secs_f64(hold));
+    Ok(json!({"done": true}))
+}
+
 fn output_cmd(args: &[String]) -> R<Value> {
     let name = arg(args, "--name").unwrap_or_default();
     let mut c = SckCapture::new();
@@ -225,7 +265,10 @@ fn dispatch(args: &[String]) -> i32 {
         Some("displays") => displays_cmd(),
         Some("window") => window_cmd(rest),
         Some("output") => output_cmd(rest),
-        _ => Err("usage: iwr-capture-probe game|list|displays|window|output (macOS)".into()),
+        Some("restart") => restart_cmd(rest),
+        _ => {
+            Err("usage: iwr-capture-probe game|list|displays|window|output|restart (macOS)".into())
+        }
     };
     match r {
         Ok(v) => {
@@ -421,7 +464,9 @@ mod game {
             Err(e) => json!({"self_capture": {"error": e}}),
         };
         println!("{v}");
+        let t = now_ms();
         c.stop();
+        println!("{}", json!({"self_capture_stop_ms": now_ms() - t}));
     }
 
     /// Run `f` on the main queue `secs` from now.
