@@ -613,11 +613,13 @@ fresh_part() {
     sleep 1
     IFS=, read -r x y w h <<<"$(panel_rect)"
     shot 16-open-panel "$x,$y,$w,$h" panel
-    # "/" opens the panel's "go to folder" field.
-    "$TYPE" / --expect-front "$APID"
-    sleep 0.8
-    "$TYPE" "${gguf#/}" --expect-front "$APID"
+    # Command+Shift+G opens the panel's "go to folder" field.
+    key 0x05,0x120000 "$APID" --modkeys
     sleep 1
+    "$TYPE" "$gguf" --expect-front "$APID"
+    sleep 1
+    IFS=, read -r x y w h <<<"$(panel_rect)"
+    [ -n "$x" ] && shot 16b-typed-path "$x,$y,$w,$h" panel
     key 0x24 "$APID"
     sleep 1.5
     info "after Return the panel is $(panel_up && echo up || echo gone)"
