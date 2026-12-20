@@ -242,6 +242,11 @@ impl CleanContext {
     }
 }
 
+/// How far into the answer the `]` of a `[label]` may be. Streaming waits only
+/// this long for it, so a whole answer looks no further: otherwise what is shown
+/// would depend on how the answer arrived (the `stream_cleaner` fuzz target).
+const BRACKET_LABEL_BYTES: usize = 40;
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Form {
     Colon,
@@ -358,12 +363,14 @@ impl CleanContext {
         }
         if first == '[' {
             return match s.find(']') {
-                Some(end) if self.label_ok(&s[1..end], Form::Bracket) => {
+                Some(end)
+                    if end < BRACKET_LABEL_BYTES && self.label_ok(&s[1..end], Form::Bracket) =>
+                {
                     let after = lead + end + 1;
                     self.quote_after(head, after, Some(s[1..end].trim().to_string()), last)
                 }
                 Some(_) => none(lead),
-                None if !last && s.len() < 40 => Decision::Undecided,
+                None if !last && s.len() < BRACKET_LABEL_BYTES => Decision::Undecided,
                 None => none(lead),
             };
         }
@@ -1027,6 +1034,19 @@ mod tests {
         // Text that cannot be a label (lowercase start) streams at once on dialogue too.
         let mut c = StreamCleaner::new(mio);
         assert_eq!(c.push("...Haru"), "...Haru");
+    }
+
+    #[test]
+    fn a_bracket_label_closing_late_is_text_however_it_arrives() {
+        // A known label in brackets is dropped; one whose `]` comes after
+        // BRACKET_LABEL_BYTES is text, whole and streamed alike (found by the
+        // stream_cleaner fuzz target: a known label padded with spaces).
+        let mio = dialogue("美緒", "ねえハル。", &[("美緒", "Mio")]);
+        assert_eq!(all_chunkings("[Mio] Hey, Haru.", &mio), "Hey, Haru.");
+        let late = format!("[Mio{}] Hey, Haru.", " ".repeat(40));
+        let shown = all_chunkings(&late, &mio);
+        assert_eq!(shown, clean_answer(&late, &mio).text);
+        assert!(shown.starts_with("[Mio"), "{shown:?}");
     }
 
     #[test]
