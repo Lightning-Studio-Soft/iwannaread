@@ -247,6 +247,7 @@ impl Command {
                         .into_iter()
                         .chain(b.fill.into_iter().flatten())
                         .chain(b.color.into_iter().flatten())
+                        .chain(b.room.iter().flat_map(rect))
                         .chain(b.line_height)
                 })
                 .collect(),
@@ -1021,6 +1022,15 @@ mod tests {
             serde_json::from_str(r#"{"cmd":"set_area","x":0,"y":1,"width":100,"height":50}"#)
                 .unwrap();
         assert!(ok.validate().is_ok());
+        // A block's room is checked too (the fuzz target's input, 2026-12).
+        let room = |h: &str| {
+            serde_json::from_str::<Command>(&format!(
+                r#"{{"cmd":"blocks","generation":3,"blocks":[{{"rect":{{"x":1,"y":2,"width":3,"height":4}},"room":[0.1,0.2,0.3,{h}]}}]}}"#
+            ))
+            .unwrap()
+        };
+        assert!(room("1e125").validate().is_err());
+        assert!(room("40").validate().is_ok());
     }
 
     #[test]
