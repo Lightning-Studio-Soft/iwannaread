@@ -79,12 +79,19 @@ fn save_png(f: &Frame, crop: Option<Rect>, path: &str) -> R<()> {
         .map_err(|e| format!("{path}: {e}"))
 }
 
+/// The window titled `title`, waiting up to 5 s for it to appear.
 fn find(title: &str) -> R<String> {
-    iwr_capture::list_windows_macos()
-        .into_iter()
-        .find(|w| w.title == title)
-        .map(|w| w.handle)
-        .ok_or_else(|| format!("no window titled {title:?}"))
+    let end = Instant::now() + Duration::from_secs(5);
+    loop {
+        let found = iwr_capture::list_windows_macos()
+            .into_iter()
+            .find(|w| w.title == title);
+        match found {
+            Some(w) => return Ok(w.handle),
+            None if Instant::now() > end => return Err(format!("no window titled {title:?}")),
+            None => std::thread::sleep(Duration::from_millis(50)),
+        }
+    }
 }
 
 fn list_cmd() -> R<Value> {
@@ -200,6 +207,17 @@ fn output_cmd(args: &[String]) -> R<Value> {
 
 pub fn main() -> i32 {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    if flag(&args, "--main-loop")
+        && let Some(mtm) = objc2::MainThreadMarker::new()
+    {
+        std::thread::spawn(move || std::process::exit(dispatch(&args)));
+        objc2_app_kit::NSApplication::sharedApplication(mtm).run();
+        return 2;
+    }
+    dispatch(&args)
+}
+
+fn dispatch(args: &[String]) -> i32 {
     let rest = args.get(1..).unwrap_or(&[]);
     let r = match args.first().map(String::as_str) {
         Some("game") => return game::run(rest),

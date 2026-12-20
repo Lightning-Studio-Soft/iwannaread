@@ -77,6 +77,7 @@ mod mac {
                 return 3;
             }
         }
+        let modkeys = std::env::args().any(|a| a == "--modkeys");
         let repeats: u32 = arg("--repeat").and_then(|s| s.parse().ok()).unwrap_or(0);
         let send = |down: bool, repeat: bool| {
             let Some(e) = CGEvent::new_keyboard_event(None, code as u16, down) else {
@@ -91,11 +92,24 @@ mod mac {
             CGEvent::post(CGEventTapLocation::HIDEventTap, Some(&e));
             std::thread::sleep(Duration::from_millis(40));
         };
+        // The modifiers as real key presses, as a keyboard sends them.
+        let held: Vec<u16> = [(0x4_0000, 0x3B), (0x2_0000, 0x38), (0x8_0000, 0x3A)]
+            .iter()
+            .filter(|(bit, _)| modkeys && flags & bit != 0)
+            .map(|(_, k)| *k)
+            .collect();
+        let modifier = |k: u16, down: bool| {
+            let e = CGEvent::new_keyboard_event(None, k, down);
+            CGEvent::post(CGEventTapLocation::HIDEventTap, e.as_deref());
+            std::thread::sleep(Duration::from_millis(20));
+        };
+        held.iter().for_each(|k| modifier(*k, true));
         send(true, false);
         for _ in 0..repeats {
             send(true, true);
         }
         send(false, false);
+        held.iter().rev().for_each(|k| modifier(*k, false));
         log(json!({"event": "posted", "keycode": code, "flags": flags, "repeats": repeats}));
         0
     }
@@ -139,13 +153,24 @@ mod mac {
         // Option alone and Option-Shift: macOS 15 and later refuse them. The
         // Option sentence means eventInternalErr (-9868); any other status is
         // in the generic sentence.
-        if let Ok(mut o) = MacHotkeys::new() {
+        let mut options = MacHotkeys::new().ok();
+        if let Some(o) = options.as_mut() {
             let r = o.register(&[
                 Hotkey::new("option-only", "Option", "Alt+F13"),
-                Hotkey::new("option-shift", "Option-Shift", "Alt+Shift+F14"),
+                Hotkey::new("option-shift", "Option-Shift", "Alt+Shift+F16"),
             ]);
             log(
                 json!({"event": "option_keys", "result": format!("{r:?}"), "unavailable": o.unavailable()}),
+            );
+        }
+        // The same with a letter, which types a character; released at once.
+        if let Ok(mut o) = MacHotkeys::new() {
+            let r = o.register(&[
+                Hotkey::new("option-letter", "Option", "Alt+J"),
+                Hotkey::new("option-shift-letter", "Option-Shift", "Alt+Shift+J"),
+            ]);
+            log(
+                json!({"event": "option_letters", "result": format!("{r:?}"), "unavailable": o.unavailable()}),
             );
         }
         let (tx, rx) = mpsc::channel::<TrayAction>();
@@ -185,6 +210,9 @@ mod mac {
             if let Some(id) = hk.wait(Duration::from_millis(50)) {
                 log(json!({"event": "hotkey", "id": id}));
             }
+            while let Some(id) = options.as_mut().and_then(HotkeyProvider::poll) {
+                log(json!({"event": "hotkey", "id": id}));
+            }
             while let Ok(a) = rx.try_recv() {
                 log(json!({"event": "tray_action", "action": format!("{a:?}")}));
             }
@@ -202,6 +230,7 @@ mod mac {
         }
         drop(tray);
         drop(second);
+        drop(options);
         drop(hk);
         log(json!({"event": "done"}));
         std::process::exit(0);
