@@ -29,10 +29,11 @@ with 14.52; Microsoft's runtime is backwards compatible within v14, but a PC wit
 
 ### Sizes
 
-Measured here with the MinGW debug build (the release build comes from GitHub's runner; its sizes go here when
-the workflow first runs): setup 47.9 MB, portable .zip 38.9 MB with a small stand-in exe (the files other than
-the app: the fonts 39.5 MB, `onnxruntime.dll` 15.4 MB, notices 0.9 MB), installed 165 MB with the 114 MB debug
-`iwannaread.exe`. The release exe is expected at a third of that.
+The release build from GitHub's runner (`windows-package` run 50677117520): setup 36.4 MB, portable .zip
+52.4 MB, installed 95.7 MB (Apps & features gets `EstimatedSize` 93,156 KiB). Of that, `iwannaread.exe` is
+38.7 MB, the fonts 39.5 MB, `onnxruntime.dll` 15.4 MB, the notices 0.9 MB, and `iwannaread.com`,
+`iwannaread-start.exe` and `uninstall.exe` about 0.4 MB each. NSIS's LZMA packs the setup tighter than the
+zip's deflate. The Wine test's MinGW debug build is larger (an installed 165 MB with a 114 MB `iwannaread.exe`).
 
 ## What setup does
 
@@ -72,8 +73,8 @@ Nothing is signed: no code-signing certificate exists (signing is the maintainer
 - **Apps & features** shows the publisher from the registry, "Lightning Studio LLC", but UAC never shows a
   publisher because setup never asks to elevate. Microsoft's own Visual C++ installer, when needed, is signed
   by Microsoft.
-- Antivirus programs sometimes flag unsigned NSIS installers by heuristics; not seen on the runner's Defender
-  (to be confirmed by the first workflow run).
+- Antivirus programs sometimes flag unsigned NSIS installers by heuristics. On the runner nothing blocked the
+  setup program or the programs it installed; whether the runner's Defender scans in real time was not checked.
 
 ## Tests
 
@@ -108,7 +109,10 @@ Nothing is signed: no code-signing certificate exists (signing is the maintainer
   found by PATHEXT), file version resources and the icon, no Visual C++ runtime import in our programs, the
   EstimatedSize, nothing under HKLM, a saved key removed by `/REMOVEDATA` and another program's kept, the
   user's uninstall entries and PATH exactly as before, and the portable zip. It publishes nothing; the
-  packages are the run's artifacts for 7 days. **Not run yet** (it needs a push and a dispatch).
+  packages are the run's artifacts for 7 days. Run 50678914167 passed 44 of 44 checks (the evidence artifact:
+  the file lists, the registry values, `probe`'s JSON and the overlay's log). The run before it, 50677117520,
+  failed 2 checks through a bug in the test script itself: its `Check` helper named a parameter `$text`,
+  which hid the program output the checks compare.
 - `crates/cli`: unit tests for the PATH edits (a 15,000-character PATH, quotes, case, trailing `\`), the
   runtime version compare and the fonts (Linux and under Wine).
 
@@ -131,8 +135,8 @@ Each publishing step needs the maintainer's yes (docs/phase2/packaging.md "Relea
 
 ## Not checked
 
-- The release (MSVC) build, the runner test and real Windows' SmartScreen, Defender and Apps & features
-  window: they wait for the first workflow run.
+- SmartScreen, Defender and the Apps & features window on a desktop someone uses: the runner's files carry no
+  download mark, so SmartScreen never looked at them.
 - Windows on ARM (x64 emulation), Windows 10 before 1903, a non-English Windows, a user folder with
   non-ASCII letters, roaming profiles.
 - A machine with a runtime between 14.44 and 14.51 starting llama-server.
