@@ -12,12 +12,25 @@
 //! iwannaread probe
 //! iwannaread --version | --licence | --credits   (the GPL's notices; about.rs)
 //! ```
+//!
+//! On Windows the exe is a GUI program, so a start from Explorer opens no
+//! console window; started from a terminal it writes there (console.rs).
+//! At a prompt `iwannaread` runs `iwannaread.com` (crates/cli), which waits
+//! for this exe and gives its exit code.
+// Not for test builds: the test harness prints to the console.
+#![cfg_attr(all(windows, not(test)), windows_subsystem = "windows")]
 
 mod about;
 mod cards;
-#[cfg(target_os = "linux")]
+#[cfg(windows)]
+mod console;
+#[cfg(windows)]
+mod crash_log;
+// `run` and what only it uses are built where the overlay is (not on macOS
+// until its AppKit backend exists).
+#[cfg_attr(not(any(target_os = "linux", windows)), allow(dead_code))]
 mod first_run;
-#[cfg(target_os = "linux")]
+#[cfg_attr(not(any(target_os = "linux", windows)), allow(dead_code))]
 mod frames;
 #[cfg(target_os = "linux")]
 mod gpu;
@@ -25,14 +38,12 @@ mod hf;
 mod history;
 #[cfg(target_os = "linux")]
 mod id_move;
-// Parts used only by `run`, which is Linux-only for now, stay built on every
-// platform so wiring `run` there later is a matter of ungating it.
-#[cfg_attr(not(target_os = "linux"), allow(dead_code))] // used by `run` (Linux-only for now)
+#[cfg_attr(not(any(target_os = "linux", windows)), allow(dead_code))]
 mod local_ai;
 mod overlay;
 mod phone;
 mod picture;
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", windows))]
 mod run;
 mod settings;
 mod settings_hf;
@@ -57,6 +68,12 @@ fn usage() -> ExitCode {
 }
 
 fn main() -> ExitCode {
+    // Windows: print to the terminal this was started from, if any.
+    #[cfg(windows)]
+    console::attach_parent();
+    // Test runs: a native crash's stack to IWR_CRASH_LOG.
+    #[cfg(windows)]
+    crash_log::install();
     #[cfg(target_os = "linux")]
     STARTED.get_or_init(std::time::Instant::now);
     {
@@ -72,8 +89,6 @@ fn main() -> ExitCode {
                 .with_writer(std::io::stderr)
                 .with_filter(filter),
         );
-        // `run` (the pipeline) is Linux-only for now.
-        #[cfg(target_os = "linux")]
         let registry = registry.with(iwr_pipeline::span_log::from_env());
         registry.init();
     }
@@ -90,16 +105,19 @@ fn main() -> ExitCode {
     match args.first().map(String::as_str) {
         Some("overlay") => run_overlay(&args[1..]),
         Some("ctl") => ctl(&args[1..]),
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", windows))]
         Some("run") => {
             if let Some(code) = hand_over() {
                 return code;
             }
-            // A renamed Flatpak: bring the old app id's files over once.
-            id_move::move_once();
-            // The overlay's graphics API, while no other thread runs (gpu.rs).
-            let gpu = gpu::choose_backend();
-            tracing::info!(%gpu, "graphics");
+            #[cfg(target_os = "linux")]
+            {
+                // A renamed Flatpak: bring the old app id's files over once.
+                id_move::move_once();
+                // The overlay's graphics API, while no other thread runs (gpu.rs).
+                let gpu = gpu::choose_backend();
+                tracing::info!(%gpu, "graphics");
+            }
             // First run of a package: fetch the models before the pipeline
             // looks for them.
             if let Err(e) = first_run::prepare(&args[1..]) {
@@ -108,12 +126,12 @@ fn main() -> ExitCode {
             }
             run::run(&args[1..])
         }
-        #[cfg(target_os = "linux")]
         Some("download-models") => first_run::download(&args[1..]),
-        // Known verbs that this platform does not have yet: say so, rather
-        // than print the usage as if the verb were mistyped.
-        #[cfg(not(target_os = "linux"))]
-        Some(verb @ ("run" | "download-models")) => {
+        // Known verbs that this platform does not have yet (macOS: no
+        // overlay until the AppKit backend): say so, rather than print the
+        // usage as if the verb were mistyped.
+        #[cfg(not(any(target_os = "linux", windows)))]
+        Some(verb @ "run") => {
             eprintln!(
                 "iwannaread {verb}: {}",
                 iwr_core::NotYetImplemented::on_current_platform("translating a game")
@@ -166,7 +184,7 @@ fn main() -> ExitCode {
 /// instance would find the capture card busy and draw a second overlay, so
 /// the running one opens its settings instead. `None`: nothing answers on the
 /// control socket, so this is the only instance.
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", windows))]
 fn hand_over() -> Option<ExitCode> {
     let path = iwr_bus::control::socket_path();
     match iwr_bus::control::send(&path, &Command::OpenSettings) {

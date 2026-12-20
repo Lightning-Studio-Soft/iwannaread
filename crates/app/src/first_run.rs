@@ -136,6 +136,19 @@ fn close_notice(mut notice: std::process::Child) {
     let _ = notice.wait();
 }
 
+/// Windows: a child of a desktop-started app opens no console window of
+/// its own (`CREATE_NO_WINDOW`); its stderr still reaches ours.
+fn no_console_window(cmd: &mut std::process::Command) {
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+        cmd.creation_flags(CREATE_NO_WINDOW);
+    }
+    #[cfg(not(windows))]
+    let _ = cmd;
+}
+
 /// Before `iwannaread run`: download what is missing (in a child process,
 /// with the overlay showing a notice), then check what is installed. Missing
 /// OCR models are an error; a missing OPUS-MT only a warning (an LLM engine
@@ -157,7 +170,8 @@ pub fn prepare(args: &[String]) -> Result<(), String> {
         // Started from the desktop there is no terminal: the overlay alone
         // shows the download (the child updates its text), and quits before
         // the real overlay starts.
-        let notice = std::process::Command::new(&exe)
+        let mut notice = std::process::Command::new(&exe);
+        notice
             .args(["overlay", "--speaker", "iwannaread", "--text"])
             .arg(format!(
                 "Downloading the text-recognition and translation models ({})…",
@@ -165,11 +179,12 @@ pub fn prepare(args: &[String]) -> Result<(), String> {
             ))
             .env("IWR_NO_TRAY", "1")
             .env("IWR_NO_HOTKEYS", "1")
-            .stdin(std::process::Stdio::null())
-            .spawn()
-            .ok();
+            .stdin(std::process::Stdio::null());
+        no_console_window(&mut notice);
+        let notice = notice.spawn().ok();
         let mut child = std::process::Command::new(&exe);
         child.arg("download-models").env(NOTICE_ENV, "1");
+        no_console_window(&mut child);
         if let Some(d) = &explicit {
             child.arg("--models").arg(d);
         }

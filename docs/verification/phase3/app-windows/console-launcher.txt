@@ -1,0 +1,93 @@
+resolved: iwannaread.com
+iwannaread 0.1.0
+Copyright © 2026 Lightning Studio LLC
+Licence: GPL-3.0-or-later <https://www.gnu.org/licenses/gpl-3.0.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Source: https://github.com/Lightning-Studio-Soft/iwannaread
+ps version exit 0
+{
+  "backend": "win32",
+  "blur": null,
+  "implemented": true,
+  "layer_shell_version": null,
+  "reason": "Windows uses the win32 backend",
+  "surface": {
+    "available": true,
+    "capture_exclusion": "excluded",
+    "input_region": "exact",
+    "needs_compositing_manager": false,
+    "reserved_areas": "reachable",
+    "sheet": "topmost-window",
+    "stacking": "best-effort"
+  },
+  "wayland_display": null,
+  "x11_display": null
+}
+ps probe exit 0
+{"reply":"status","mode":"reading","panel":{"x":750.562,"y":654.3572,"width":692.876,"height":98.899994},"surface":{"wid
+th":2194.2856,"height":1234.2858},"input_region":[{"x":1085.0,"y":654.3572,"width":24.0,"height":24.0}],"pointer_presses
+":0,"key_presses":0,"text":"You're surprised, Miho!","backend":"win32","output":"\\\\.\\DISPLAY1","outputs":[["\\\\.\\DI
+SPLAY2",{"x":3840.0,"y":0.0,"width":2560.0,"height":1440.0}],["\\\\.\\DISPLAY1",{"x":0.0,"y":0.0,"width":2194.0,"height"
+:1234.0}]],"anchor":"stay","text_size":53.0,"generation":8589934595,"complete":true,"badge":null,"settings_open":false,"
+card_trouble":null,"card_fix":null,"card_fix_status":null,"settings_rect":null,"settings_fields":{},"api_key_chars":0,"m
+odel_entry":"","theme":"midnight","themes":["midnight","sakura","yozora","matcha","momiji","umi","fuji","washi","sumi","
+contrast"],"display":"subtitle","area":null,"external":null,"unplaced":null,"phone_url":null,"phone_viewers":0,"setup_st
+ep":null,"local_ai":null,"hf":{"account":null,"busy":null,"download":null,"downloaded":[],"free":null,"hits":[],"message
+":null,"model_list":[],"oauth":true,"open":false,"query":"","recommended":[],"repo":null,"sign_in":null},"blocks":[],"fa
+ding_out":0,"picking":false,"selection":null,"frame":{"width":3840.0,"height":2160.0},"live_frames":0,"toolbar":null,"cl
+ose_button":null,"filled":false,"picker_bar":null,"picker_hints":[],"blur":"frame","blur_region":[],"backdrops":[{"x":75
+0.562,"y":654.3572,"width":692.876,"height":98.899994}],"backplate_alpha":0.45,"backplate":"#080a0f","panel_backdrop":"f
+rame","tint_alpha":0.45,"panel_contrast":7.1028137,"panel_colors":["#ffffff","#ffd98c"],"paused":false,"peeking":false,"
+history_back":0,"history_len":8,"history_text":null,"settings_file":"C:\\Users\\USER\\AppData\\Roaming\\iwannaread\\con
+fig.toml","game":"app:iwr-stimulus","profile_applied":false}
+ps status exit 0
+usage:
+  iwannaread overlay [--text T] [--speaker S] [--panel X,Y,W,H] [--log FILE]
+  iwannaread ctl <verb> [args]   (see the module docs for verbs)
+  iwannaread run [--window TITLE] [--region dialogue|X,Y,W,H] [--translator opus-mt|llama|openrouter] ...
+  iwannaread download-models [--models DIR] [--all]
+  iwannaread probe
+  iwannaread --version | --licence | --credits
+ps bad verb exit 2
+iwannaread 0.1.0
+Copyright © 2026 Lightning Studio LLC
+Licence: GPL-3.0-or-later <https://www.gnu.org/licenses/gpl-3.0.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Source: https://github.com/Lightning-Studio-Soft/iwannaread
+cmd version errorlevel 0
+{"reply":"status","mode":"reading","panel":{"x":750.562,"y":654.3572,"width":692.876,"height":98.899994},"surface":{"wid
+th":2194.2856,"height":1234.2858},"input_region":[{"x":1085.0,"y":654.3572,"width":24.0,"height":24.0}],"pointer_presses
+":0,"key_presses":0,"text":"You're surprised, Miho!","backend":"win32","output":"\\\\.\\DISPLAY1","outputs":[["\\\\.\\DI
+SPLAY2",{"x":3840.0,"y":0.0,"width":2560.0,"height":1440.0}],["\\\\.\\DISPLAY1",{"x":0.0,"y":0.0,"width":2194.0,"height"
+:1234.0}]],"anchor":"stay","text_size":53.0,"generation":8589934595,"complete":true,"badge":null,"settings_open":false,"
+card_trouble":null,"card_fix":null,"card_fix_status":null,"settings_rect":null,"settings_fields":{},"api_key_chars":0,"m
+odel_entry":"","theme":"midnight","themes":["midnight","sakura","yozora","matcha","momiji","umi","fuji","washi","sumi","
+contrast"],"display":"subtitle","area":null,"external":null,"unplaced":null,"phone_url":null,"phone_viewers":0,"setup_st
+ep":null,"local_ai":null,"hf":{"account":null,"busy":null,"download":null,"downloaded":[],"free":null,"hits":[],"message
+":null,"model_list":[],"oauth":true,"open":false,"query":"","recommended":[],"repo":null,"sign_in":null},"blocks":[],"fa
+ding_out":0,"picking":false,"selection":null,"frame":{"width":3840.0,"height":2160.0},"live_frames":0,"toolbar":null,"cl
+ose_button":null,"filled":false,"picker_bar":null,"picker_hints":[],"blur":"frame","blur_region":[],"backdrops":[{"x":75
+0.562,"y":654.3572,"width":692.876,"height":98.899994}],"backplate_alpha":0.45,"backplate":"#080a0f","panel_backdrop":"f
+rame","tint_alpha":0.45,"panel_contrast":7.1028137,"panel_colors":["#ffffff","#ffd98c"],"paused":false,"peeking":false,"
+history_back":0,"history_len":8,"history_text":null,"settings_file":"C:\\Users\\USER\\AppData\\Roaming\\iwannaread\\con
+fig.toml","game":"app:iwr-stimulus","profile_applied":false}
+cmd status errorlevel 0
+usage:
+  iwannaread overlay [--text T] [--speaker S] [--panel X,Y,W,H] [--log FILE]
+  iwannaread ctl <verb> [args]   (see the module docs for verbs)
+  iwannaread run [--window TITLE] [--region dialogue|X,Y,W,H] [--translator opus-mt|llama|openrouter] ...
+  iwannaread download-models [--models DIR] [--all]
+  iwannaread probe
+  iwannaread --version | --licence | --credits
+cmd bad verb errorlevel 2
+ps gui exe exit 77
+usage:
+  iwannaread overlay [--text T] [--speaker S] [--panel X,Y,W,H] [--log FILE]
+  iwannaread ctl <verb> [args]   (see the module docs for verbs)
+  iwannaread run [--window TITLE] [--region dialogue|X,Y,W,H] [--translator opus-mt|llama|openrouter] ...
+  iwannaread download-models [--models DIR] [--all]
+  iwannaread probe
+  iwannaread --version | --licence | --credits
+

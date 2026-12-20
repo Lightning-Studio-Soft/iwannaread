@@ -20,9 +20,9 @@ iwr-store.workspace = true
 serde_json.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true
-# The overlay (`iwannaread overlay`) builds on every platform; `run`, the
-# capture side, portals, the tray and gpu.rs's Vulkan probe are Linux-only
-# for now.
+# The overlay (`iwannaread overlay`) builds on every platform, and `run` on
+# Linux and Windows (macOS waits for its overlay backend). Portals and
+# gpu.rs's Vulkan probe are Linux-only.
 iced = { workspace = true, features = ["image-without-codecs", "selector"] }
 iced_layershell.workspace = true
 futures.workspace = true
@@ -57,6 +57,14 @@ wgpu = { git = "https://github.com/playtron-os/wgpu.git", rev = "1b9a82c33", def
 wayland-client = { workspace = true, features = ["system"] }
 # gpu.rs: the same probe on a hidden depth-32 X window (X11 sessions, GNOME).
 x11rb = { version = "0.14", features = ["allow-unsafe-code", "dl-libxcb"] }
+
+[target.'cfg(windows)'.dependencies]
+# console.rs: a GUI exe that still prints in the terminal it was started from.
+# local_ai.rs: the settings sheet's window, the file dialog's owner.
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Storage_FileSystem", "Win32_System_Console", "Win32_System_Diagnostics_Debug", "Win32_System_Kernel", "Win32_System_LibraryLoader", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging"] }
+# "Choose a model file…": the native Open dialog (IFileOpenDialog; MIT, no winit).
+rfd = { version = "0.18", default-features = false }
+raw-window-handle = "0.6"
 
 [lints]
 workspace = true
