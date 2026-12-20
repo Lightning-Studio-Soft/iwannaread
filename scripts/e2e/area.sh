@@ -150,12 +150,25 @@ echo "rmse lyric=$changed score=$same"
 check block_pixels_replaced awk "BEGIN{exit !($changed > 0.05)}"
 check pixels_outside_blocks_unchanged awk "BEGIN{exit !($same < 0.01)}"
 
-# 5b. With the game's picture, each block gets a blurred backdrop of what it
-# covers, so the original is a smear under the tint, never a second text.
+# 5b. Each block gets a blur of what it covers, so the original is a smear
+# under the tint, never a second text: the compositor's own blur where it has
+# one (COSMIC, niri), exactly under the blocks, else ours of the game's picture.
 ctl frame "$out/00-game-only.png" 0 0 "$(jq '.outputs[0][1].width' <<<"$s")" "$(jq '.outputs[0][1].height' <<<"$s")" >/dev/null
 sleep 0.5
 s=$(status)
-check frame_blur_under_each_block test "$(jq -c '[.backdrops[] | [.x,.y,.width,.height] | map(round)] == [.blocks[].rect | [.x,.y,.width,.height] | map(round)]' <<<"$s")" = true
+if [ "$(jq -r .blur <<<"$s")" = compositor ]; then
+  # The region is a few strips per block (rounded corners): together they span
+  # each block, none lies outside, and our own blur is not drawn as well.
+  check blur_under_each_block test "$(jq '.blur_region as $strips | (.backdrops | length) == 0 and
+    ([.blocks[].rect as $b | [$strips[] | select(.y >= $b.y - 0.5 and .y + .height <= $b.y + $b.height + 0.5
+        and .x >= $b.x - 0.5 and .x + .width <= $b.x + $b.width + 0.5)]
+      | {n: length, ok: (length > 0 and ([(map(.x) | min) - $b.x, (map(.y) | min) - $b.y,
+          (map(.x + .width) | max) - $b.x - $b.width, (map(.y + .height) | max) - $b.y - $b.height]
+          | map(fabs < 1) | all))}]
+      | (map(.n) | add) == ($strips | length) and (map(.ok) | all))' <<<"$s")" = true
+else
+  check blur_under_each_block test "$(jq -c '[.backdrops[] | [.x,.y,.width,.height] | map(round)] == [.blocks[].rect | [.x,.y,.width,.height] | map(round)]' <<<"$s")" = true
+fi
 move 5 5
 shot 05b-in-place-blurred.png
 
@@ -333,7 +346,12 @@ url=$(jq -r '.phone_url // ""' <<<"$s")
 check phone_view_runs_on_this_pc_only test "${url#http://127.0.0.1:}" != "$url"
 check phone_page_needs_the_token test "$(curl -s -o /dev/null -w '%{http_code}' "${url%%\?*}")" = 403
 check phone_page_opens_with_the_token test "$(curl -s -o /dev/null -w '%{http_code}' "$url")" = 200
-"$(dirname "$0")/phone-shot.sh" "$url" "$out/11d-phone-view" || true
+# Chromium dumps the page after 4 s of virtual time, and on a busy machine the
+# WebSocket is still connecting by then: such a page is opened again.
+for _ in 1 2 3; do
+  "$(dirname "$0")/phone-shot.sh" "$url" "$out/11d-phone-view" || true
+  grep -q 'data-conn="connecting"' "$out/11d-phone-view.html" || break
+done
 check phone_shows_the_mirror_translations test "$(for t in "${tr[@]}"; do
   grep -qF "$t" "$out/11d-phone-view.html" && echo y; done | wc -l)" = "${#tr[@]}"
 # Picking on the mirror: the detector's boxes (frame pixels) appear where the

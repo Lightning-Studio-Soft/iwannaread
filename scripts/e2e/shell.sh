@@ -105,6 +105,13 @@ ctl read >/dev/null
 open_menu; pick 42; sleep 1.5
 check menu_settings_opens_window test "$(jq -r .settings_open <<<"$(status)")" = true
 shot 04-settings-from-tray.png
+# Close it (a click gives it the keyboard): while the sheet is open it has moved
+# the bar aside, and the overlay saves no per-game profile (section 5).
+read -r sx sy < <(jq -r '.settings_rect | [.x, .y] | map(floor) | @tsv' <<<"$(status)")
+click $((sx + 130)) $((sy + 62))
+press_escape
+sleep 0.5
+check escape_closes_settings test "$(jq -r .settings_open <<<"$(status)")" = false
 open_menu; pick 67; sleep 0.5
 s=$(status)
 check menu_pause test "$(jq -r .paused <<<"$s")" = true

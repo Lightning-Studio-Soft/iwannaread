@@ -63,15 +63,29 @@ jobs:
           key: ${{ hashFiles('flake.lock') }}
           save-if: false
       - name: Build
+        id: build
         run: nix develop -c cargo build --workspace
+      # Each test below runs even if an earlier one failed, so one night shows every failure.
       - name: Overlay e2e (software rendering)
         run: IWR_E2E_SOFTWARE=1 nix develop -c scripts/e2e/all.sh overlay "$PWD/e2e-out/overlay"
       - name: Area mode e2e (software rendering)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: IWR_E2E_SOFTWARE=1 nix develop -c scripts/e2e/all.sh area "$PWD/e2e-out/area"
       - name: Tray, settings and profiles (waybar on headless sway)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: WLR_RENDERER=pixman nix develop -c scripts/e2e/shell.sh 130 "$PWD/e2e-out/shell"
       - name: No panic without layer-shell (Weston)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: nix develop -c scripts/e2e/no-panic.sh 109 "$PWD/e2e-out/no-panic"
+      - name: Collect the compositor logs
+        if: failure()
+        run: |
+          for d in .cache/sessions/*/log; do
+            [ -d "$d" ] || continue
+            s=$(basename "$(dirname "$d")")
+            mkdir -p "e2e-out/session-logs/$s"
+            cp -r "$d/." "e2e-out/session-logs/$s/"
+          done
       - name: Upload evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -103,10 +117,13 @@ jobs:
       - name: Fuzz every target (ASan) for a time budget
         run: nix develop .#nightly -c scripts/fuzz.sh 120 "$PWD/l0-out/fuzz.txt"
       - name: Miri on the unsafe PipeWire buffer code
+        if: ${{ !cancelled() }}
         run: nix develop .#nightly -c cargo miri test -p iwr-capture copy_buffer
       - name: AddressSanitizer on the unit tests of the pure crates
+        if: ${{ !cancelled() }}
         run: nix develop .#nightly -c scripts/asan.sh "$PWD/l0-out/asan.txt"
       - name: Model download fault injection
+        if: ${{ !cancelled() }}
         run: nix develop -c cargo test -p iwr-models --test fault_injection
       - name: Upload
         if: always()

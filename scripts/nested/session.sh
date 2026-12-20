@@ -41,6 +41,8 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 # shellcheck source=/dev/null
 source "$here/../rt.sh"
+# shellcheck source=/dev/null
+source "$here/host-env.sh"
 cmd=${1:?usage: session.sh start|stop ...}
 
 wait_for() { # wait_for <seconds> <test command...>
@@ -51,8 +53,17 @@ wait_for() { # wait_for <seconds> <test command...>
   done
 }
 
-store_path() { # resolve a nixpkgs attribute to a store path once, quietly
-  nix build --builders "" --no-link --print-out-paths "nixpkgs#$1" 2>/dev/null | grep -v -- '-man$' | head -n1
+# On NixOS `nixpkgs#` is the system's own nixpkgs. Anywhere else it is whatever
+# nixpkgs-unstable is that day (KWin 6.8 came in that way and refuses Xvfb, which
+# has no DRI3), so there the compositors come from this repository's flake.lock.
+pin=()
+[ -e /etc/NIXOS ] || pin=(--inputs-from "$(cd "$here/../.." && pwd)")
+
+store_path() { # resolve a nixpkgs attribute to a store path
+  local paths
+  paths=$(nix build --builders "" --no-link --print-out-paths "${pin[@]}" "nixpkgs#$1" 2>"$state/log/nix-$1.log") ||
+    { echo "nix could not build or download nixpkgs#$1:" >&2; tail -n 20 "$state/log/nix-$1.log" >&2; return 1; }
+  grep -v -- '-man$' <<<"$paths" | head -n1
 }
 
 case "$cmd" in
@@ -73,7 +84,13 @@ start)
   # run on this display collides with a leaked Xvfb.
   started_ok=0
   # (A Hyprland stuck on a dead host socket ignores SIGTERM, hence the -9 pass.)
-  trap '[ "$started_ok" = 1 ] || { for p in "${pids[@]}"; do kill "$p" 2>/dev/null; done; sleep 0.5
+  # Several steps below just exit (set -e), so this is also where the
+  # compositor's own words reach the caller's log.
+  trap '[ "$started_ok" = 1 ] || {
+        if [ -s "$state/log/compositor.log" ]; then
+          echo "$comp did not start; the end of $state/log/compositor.log:"; tail -n 25 "$state/log/compositor.log"
+        else echo "$comp did not start, and its log is empty; see $state/log"; fi >&2
+        for p in "${pids[@]}"; do kill "$p" 2>/dev/null; done; sleep 0.5
         for p in "${pids[@]}"; do kill -9 "$p" 2>/dev/null; done; }' EXIT
   # Isolation from the real login session: a private session bus, and no
   # system bus. Without this, nested compositors register services on the
@@ -86,6 +103,8 @@ start)
   DBUS_SESSION_BUS_ADDRESS=$(sed -n 1p <<<"$dbus_out"); export DBUS_SESSION_BUS_ADDRESS
   pids+=("$(sed -n 2p <<<"$dbus_out")")
   xdisp=""
+  rm -f "$state/host-env"
+  iwr_host_env "$state"   # GL drivers and fonts where the host has none
 
   start_xvfb() {
     xdisp=":$disp"
@@ -93,7 +112,10 @@ start)
       echo "display $xdisp is already in use; stop that session or pick another number" >&2; exit 1
     fi
     rm -f "/tmp/.X11-unix/X$disp" "/tmp/.X$disp-lock"
-    Xvfb "$xdisp" -screen 0 1920x1080x24 +extension GLX -nolisten tcp >"$state/log/xvfb.log" 2>&1 &
+    # -noreset: otherwise Xvfb restarts whenever its last client leaves, and a
+    # compositor that connects at that moment is refused (cosmic-comp opens the
+    # display twice: XOpenDisplayFailed).
+    Xvfb "$xdisp" -screen 0 1920x1080x24 +extension GLX -nolisten tcp -noreset >"$state/log/xvfb.log" 2>&1 &
     pids+=($!)
     wait_for 10 xwininfo -display "$xdisp" -root || { echo "Xvfb failed" >&2; exit 1; }
   }
@@ -104,10 +126,19 @@ start)
     start_xvfb
     bin=$(store_path cosmic-comp)/bin/cosmic-comp
     # cosmic-comp always adds a journald logging layer; hide the journal socket.
-    DISPLAY=$xdisp bwrap --dev-bind / / --tmpfs /run/systemd/journal -- "$bin" >"$state/log/compositor.log" 2>&1 &
+    # Where bwrap may not make a namespace (Ubuntu 24.04's AppArmor rule) it runs
+    # bare: the test then writes to that machine's journal, and nothing else changes.
+    hide=(bwrap --dev-bind / / --tmpfs /run/systemd/journal --)
+    if ! "${hide[@]}" true 2>"$state/log/bwrap.log"; then
+      echo "bwrap cannot run here ($(head -n1 "$state/log/bwrap.log")): cosmic-comp logs to the journal" >&2
+      hide=()
+    fi
+    DISPLAY=$xdisp "${hide[@]}" "$bin" >"$state/log/compositor.log" 2>&1 &
     pids+=($!)
     # bwrap stays the parent: record the compositor too, so stop kills it first.
-    wait_for 5 pgrep -P "${pids[-1]}" && pids+=("$(pgrep -P "${pids[-1]}" | head -n1)")
+    if [ ${#hide[@]} -gt 0 ] && wait_for 5 pgrep -P "${pids[-1]}"; then
+      pids+=("$(pgrep -P "${pids[-1]}" | head -n1)")
+    fi
     wait_for 20 test -S "$rt/wayland-1"; sock=wayland-1
     ;;
   niri)
@@ -303,8 +334,10 @@ EOF
 
   [ -n "$sock" ] || { echo "compositor socket did not appear; see $state/log/compositor.log" >&2; exit 1; }
   # The socket can exist before the compositor serves clients (KWin resets early
-  # connections), so wait for a real registry round-trip.
-  wait_for 30 env WAYLAND_DISPLAY="$sock" wayland-info ||
+  # connections), so wait for a real registry round-trip. wayland-info exits 0
+  # on a connection that just closes, so look for a global in its output.
+  answering() { WAYLAND_DISPLAY=$sock wayland-info | grep wl_compositor; }
+  wait_for 30 answering ||
     { echo "compositor not answering; see $state/log/compositor.log" >&2; exit 1; }
   if [ -n "$xdisp" ]; then
     # Give the nested compositor's window X keyboard focus, or injected keys go
@@ -338,6 +371,7 @@ EOF
     # The scratch XDG_DATA_HOME hides the user Flatpak installation.
     echo "export FLATPAK_USER_DIR=$HOME/.local/share/flatpak"
     echo "unset DISPLAY"
+    cat "$state/host-env" 2>/dev/null || true
   } >"$state/env"
   printf '%s\n' "${pids[@]}" >"$state/pids"
   started_ok=1
