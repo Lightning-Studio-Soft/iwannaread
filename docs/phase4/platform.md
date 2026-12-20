@@ -4,9 +4,9 @@ Phase 4 gives macOS what Linux and Windows have below the overlay: window and di
 tray (a menu-bar item) and read on press. The overlay itself (the AppKit backend of the surface API) and the app's
 wiring are separate work; "What `crates/app` must call" lists what the app needs.
 
-**Status: built, unit-tested on Linux (the platform-free halves) and clippy-clean in a native build on the Mac.
-Nothing has run on a Mac yet**: the test Mac's session was locked for the whole of this work, and nothing is tested
-on a locked session (agent-notes/machines.md "Mac test machine"). "Runs left on the Mac" lists the exact steps.
+**Status: works on a Mac (Apple silicon, macOS 26.6, one 2x display).** The native unit tests pass and the desktop run
+passes 20 of 20 checks: window and display capture, the shortcuts, the menu-bar item, read on press. "What the runs
+found" has the surprises, "Not checked" what is left. The app itself has not run on macOS.
 
 ## What was built
 
@@ -39,8 +39,9 @@ on a locked session (agent-notes/machines.md "Mac test machine"). "Runs left on 
   (`iwr_bus::clock`) now uses the same clock on macOS. A stamp before the capture started or after the frame arrived
   is replaced by the arrival time (`maths::frame_time`).
 - **The overlay.** A window capture shows only the game's window, so nothing over it. A display capture leaves this
-  process out explicitly, because `sharingType = .none` is not enough: ScreenCaptureKit records such windows anyway on
-  macOS 15 and later (research_notes, "Real time screen translator design", screen_capture.md). The filter excludes
+  process out explicitly, because `sharingType = .none` is not a promise: ScreenCaptureKit is reported to record such windows anyway
+  since macOS 15 (research_notes, "Real time screen translator design", screen_capture.md). On macOS 26.6 a display
+  capture from another process did leave one out (`02-display-panel-sharing-none.png`). The filter excludes
   this app when ScreenCaptureKit lists it in `SCShareableContent.applications`: its later windows too, with no gap,
   and `excludes_overlays()` is true. Otherwise the filter excludes each of the app's windows
   (`SCContentFilter(display:excludingWindows:)`) as a best effort only: a window of ours the filter misses rebuilds it
@@ -76,14 +77,15 @@ the fallback when it cannot start.
 - **`unavailable()`** gives a sentence per key that cannot be bound: taken by another program, kept by macOS, one of
   macOS's own shortcuts (read from `CopySymbolicHotKeys`, such as Command-Space), which names System Settings,
   Keyboard, Keyboard Shortcuts, or refused for another reason. A refused key never unbinds the others.
-- **Option alone is refused.** macOS 15 and later answer `eventInternalErr` (-9868) for a combination whose only
+- **Option alone depends on the version.** macOS 15 answers `eventInternalErr` (-9868) for a combination whose only
   modifiers are Option or Option-Shift, on purpose, to keep key loggers from seeing typed characters (an Apple
   engineer on the Apple Developer Forums, thread 763878, "Using RegisterEventHotkey with option and shift modifiers
-  doesn't working anymore"). That key gets the sentence "can't be a shortcut: macOS 15 and later refuse Option and
-  Option-Shift alone; add Control or Command".
+  doesn't working anymore"). macOS 26.6 binds them, with a function key or a letter, and the function keys fired. Where
+  it is refused, that key gets the sentence "was refused by macOS: some versions refuse Option and Option-Shift alone;
+  add Control or Command".
 - **Default shortcuts on macOS** (`iwr_store::settings::DEFAULT_HOTKEYS_MACOS`): Control-Shift with the same letters
-  (A, H, R, S, P) instead of Option-Shift, since Option-Shift is refused and Control-Option is VoiceOver's
-  modifier. Whether they register on macOS 26 is one of the Mac runs left.
+  (A, H, R, S, P) instead of Option-Shift, since macOS 15 refuses Option-Shift and Control-Option is VoiceOver's
+  modifier. All five register on macOS 26.6.
 - **Hold keys.** `hold-peek` sends `hold-peek:released` from the key-up event. Auto-repeat is ignored while a key is
   down.
 
@@ -137,46 +139,50 @@ All of it is the code the app has for Linux and Windows, with the `cfg` widened 
 | What | Where | Result |
 |---|---|---|
 | Capture maths: scales, display choice, pixel sizes, window and display geometry, handles, `CMTime`, frame times, frame interval, which windows are pickable, the filter rebuild limiter | `cargo test -p iwr-capture --lib -- macos_maths` on Linux | 11 passed |
-| Key mapping to Carbon modifiers and key codes; registration outcomes (taken, kept by macOS, a macOS shortcut, Option and Option-Shift refused but not Shift alone, any other refusal leaving the other keys bound) with a fake registrar; press filtering (keys, auto-repeat, other apps, clicks through an overlay); handles; the menu | `cargo test -p iwr-bus --lib` on Linux | 56 passed |
+| Key mapping to Carbon modifiers and key codes; registration outcomes (taken, kept by macOS, a macOS shortcut, Option and Option-Shift refused but not Shift alone, any other refusal leaving the other keys bound) with a fake registrar; press filtering (keys, auto-repeat, other apps, clicks through an overlay); handles; the menu | `cargo test -p iwr-bus --lib` on Linux | 60 passed |
 | The macOS code compiles and passes clippy | `cargo clippy -p iwr-capture -p iwr-bus --lib --target aarch64-apple-darwin -- -D warnings`, `cargo clippy -p iwr-bus --all-targets --target aarch64-apple-darwin -- -D warnings`, `cargo clippy -p iwr-capture-probe --target aarch64-apple-darwin -- -D warnings` | clean |
 | The macOS defaults are the Linux ones with Control-Shift for Option-Shift | `cargo test -p iwr-store --lib settings` on Linux | passed |
 | Linux and Windows unchanged | `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test -p iwr-capture -p iwr-bus -p iwr-pipeline -p iwr-store`, `.#windows` `cargo check --workspace --all-targets --target x86_64-pc-windows-gnu`, `cargo deny check`, `scripts/notices.sh --check`, `scripts/packaging/flatpak-sources-check.sh` (after regenerating `cargo-sources.json`: seven new objc2 crates, nothing else changed) | all pass |
-| Native build on the Mac (compile only: its session was locked, so no test binary ran) | `scripts/mac/sync.sh run clippy -p iwr-capture -p iwr-bus -p iwr-pipeline -p iwr-store -p iwr-capture-probe --all-targets -- -D warnings`, then `scripts/mac/sync.sh run test --no-run` for the same crates | clippy clean (only the vendored `ort-sys` build-script warning); every test binary builds |
+| Native unit tests on the Mac | `scripts/mac/sync.sh test -p iwr-capture -p iwr-bus -p iwr-pipeline -p iwr-store -p iwr-capture-probe` | 330 passed, 0 failed, 8 ignored (`mac-tests.txt`) |
+| Capture, shortcuts, menu-bar item and presses on the Mac's desktop | `scripts/mac/sync.sh run build -p iwr-capture-probe -p iwr-bus --bins --examples`, then `tools/capture-probe/mac/run.sh <out-dir>` | 20 of 20 (`results.jsonl`) |
+| Without Screen Recording | `iwr-capture-probe output` as a fresh app bundle with no grants, started with `open` | `screen_recording` false, and the error is `NO_PERMISSION` word for word (`no-permission.jsonl`) |
 
-## Runs left on the Mac
+## What the runs found
 
-Tools for them are committed: `tools/capture-probe/src/mac.rs` (a test game, `list`, `displays`, `window`, `output`)
-and `crates/bus/examples/mac_platform_probe.rs` (hotkeys, the second provider, the menu-bar item, presses).
+Evidence is in [`docs/verification/phase4/platform/`](../verification/phase4/platform/). `desktop.sh` runs inside the
+S6 runner app; every click is guarded by the window under it and every key by the frontmost app.
 
-First, before the steps below: `mac_platform_probe` asks for Option+F13 and Option+Shift+F14 (its `option_keys`
-line) and records how macOS 26 refuses them. The sentence for this refusal is keyed on `eventInternalErr` (-9868), which the forum
-thread reports for macOS 15; if macOS 26 answers otherwise, change `machotkey::INTERNAL` handling to match.
+| Claim | Evidence |
+|---|---|
+| A window capture is the window in real pixels, title bar included, nothing over it (the panel is missing): 1280x864 for 640x432 points, fill exactly 40,120,200 | `01-window-capture.png`, `window.jsonl` |
+| The geometry follows a move and a resize, is `None` while minimised and returns on restore; closing the window ends the capture | `window.jsonl` against `game-script.jsonl` |
+| A display capture leaves out the process that takes it (`excludes_overlays` true, the panel's centre is not orange) | `self-capture.jsonl` |
+| Another process's panel is in a display capture when shared, and was left out with `sharingType = .none` | `03-display-panel-shared.png`, `02-display-panel-sharing-none.png`, `display.jsonl` |
+| Five starts and stops in one process, of a display and of a window, each give a frame | `restart.jsonl` |
+| Each shortcut fires once while its key is held, `hold-peek` reports its release, a second provider is told the key is held, the five defaults bind | `platform.jsonl` |
+| The menu-bar item shows, its menu opens with Pause ticked, the click and each menu item give their action (posted the way AppKit sends them, not clicked) | `04-menu-bar-item.png`, `05-menu.png`, `platform.jsonl` |
+| Return, keypad Enter, Space and a click in the game count, through the click-through panel too; auto-repeat, the letter A, and input in another window don't | `platform.jsonl`, `inject.jsonl` |
 
-1. `scripts/mac/sync.sh test -p iwr-capture -p iwr-bus -p iwr-pipeline`: the unit tests (they build already).
-2. From a Runner app with Screen Recording (agent-notes/machines.md "Mac test machine", "Privacy grants"):
-   `iwr-capture-probe game --script --overlay hidden &`, then `iwr-capture-probe window --title "GAME mac" --secs 12
-   --out <dir>`: frame size 2x the points, centre 40,120,200, strip 10,20,40, no orange 255,128,0; geometry following
-   the move at 3 s, the resize at 5 s, `None` at 7 s and back at 9 s; timestamps between start and arrival.
-3. `iwr-capture-probe game --overlay hidden --self-capture`: a display capture from the process that owns the panel;
-   `self_capture.orange` must be false and `excludes_overlays` true (the overlay exclusion). Then `output` from a
-   second process over the game with `--overlay hidden`: the panel, another process's `sharingType = .none` window,
-   shows or not (records what macOS 26 does with `.none`).
-4. Without Screen Recording (a fresh Runner): `window` fails with `NO_PERMISSION`.
-5. `mac_platform_probe --secs 30 --press cg:<game>`: also register the five macOS defaults (Control-Shift A, H, R, S, P)
-   and check none comes back keyless; three keys registered, the second provider told the key is
-   held; the menu-bar item's rect and menu, the posted click and menu items logged as actions; keys pressed on the
-   Mac (or injected by a Runner with Accessibility) logged as hot keys with `hold-peek:released`; Return in the game
-   logged as a press with Input Monitoring, only clicks without it (and the note).
-6. Screenshots of the menu bar item and its menu, only the test's windows visible, under
-   `docs/verification/phase4/platform/`.
+- **Bug fixed: minimising the game ended the capture** ("the window closed"). `CGWindowListCopyWindowInfo` with
+  `optionIncludingWindow` gives an empty list for a minimised window on macOS 26.6. `cg::window` now looks in the list of
+  all windows before it calls a window closed.
+- **A second process of the same program can't start a capture** while a first one that captured a display and stopped
+  is still alive: `startCapture` never answers (our 5 s timeout ends it), and later tries in that process start but may
+  give no frame. A 30-line Swift program does the same to its own second process and neither affects the other
+  (`second-process.txt`), so this is macOS, it goes by program, and other apps' captures don't block ours. iwannaread
+  captures from one process; two copies running at once would meet it.
+- **Function keys need the `fn` flag when injected.** Every keyboard sets it; without it no hot key fires.
+- **Option-Shift-F14 and F15 are macOS shortcuts** (display brightness), so they come back with that sentence.
+- macOS draws its "being shared" badge over the window's title-bar buttons while a window is captured, also in the frames.
 
 ## Not checked
 
-Everything that needs a Mac: none of the macOS code has run. In particular: whether ScreenCaptureKit's window
-capture includes a title bar exactly as described, whether clicks reach a listen-only tap without Input Monitoring
-on macOS 26, whether the annotated tap's target pid is the game for keys typed into it, and how the 5 s main-thread
-timeout behaves in the real app. Also: whether ScreenCaptureKit lists iwannaread in `SCShareableContent.applications`
-(else the per-window filter is used), that a display capture from the app never shows its own overlay, and that the
-Control-Shift defaults register on macOS 26. The Control-Shift defaults take Control-Shift-A, H and P (and the other two) from text fields in other
-apps while iwannaread runs: Cocoa binds Control-Shift-A to select to the start of the line, and similar; the user can
-rebind them in Settings.
+- Read on press without Input Monitoring: the runner app had it, so neither the clicks-only mode nor its note was seen.
+- Real mouse clicks on the menu-bar item, and the item on a crowded menu bar.
+- macOS before 26.6, Intel Macs, more than one display, a 1x display, moving a window between displays, full-screen
+  games and other Spaces (an off-screen window there now reads as away, not closed).
+- The per-window exclusion fallback: ScreenCaptureKit listed the probe, so it was not needed. Whether it lists
+  iwannaread itself, and how the 5 s main-thread timeout behaves, need the real app.
+- The Control-Shift defaults take Control-Shift-A, H and P (and the other two) from text fields in other apps while
+  iwannaread runs: Cocoa binds Control-Shift-A to select to the start of the line, and similar; the user can rebind
+  them in Settings.

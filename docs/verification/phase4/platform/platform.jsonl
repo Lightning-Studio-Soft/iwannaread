@@ -1,0 +1,28 @@
+{"at_ms":363727574.502583,"event":"permissions","input_monitoring":true}
+{"at_ms":363727600.532666,"bound":[["toggle-arrange","Ctrl+Shift+F13"],["hold-peek","Ctrl+Shift+F15"],["snapshot","Ctrl+Alt+Shift+F16"]],"event":"registered","unavailable":[]}
+{"at_ms":363727605.992166,"event":"second_provider","result":"Ok([(\"toggle-arrange\", \"\")])","unavailable":[["toggle-arrange","Ctrl+Shift+F13 (for toggle-arrange) is held by another program"]]}
+{"at_ms":363727612.991833,"event":"defaults","result":"Ok([(\"default-A\", \"Ctrl+Shift+A\"), (\"default-H\", \"Ctrl+Shift+H\"), (\"default-R\", \"Ctrl+Shift+R\"), (\"default-S\", \"Ctrl+Shift+S\"), (\"default-P\", \"Ctrl+Shift+P\")])","unavailable":[]}
+{"at_ms":363727614.738583,"event":"option_keys","result":"Ok([(\"option-only\", \"Alt+F13\"), (\"option-shift\", \"Alt+Shift+F16\")])","unavailable":[]}
+{"at_ms":363727616.408458,"event":"option_letters","result":"Ok([(\"option-letter\", \"Alt+J\"), (\"option-shift-letter\", \"Alt+Shift+J\")])","unavailable":[]}
+{"at_ms":363727633.247208,"event":"tray","menu":[["Arrange","Settings","Pause","","Quit"],false],"rect":[0.0,0.0,38.0,0.0]}
+{"at_ms":363727934.649041,"event":"tray_after","menu":[["Arrange","Settings","Pause","","Quit"],true],"rect":[1326.0,1073.0,38.0,34.0]}
+{"at_ms":363727944.323625,"event":"press_watch","id":"quartz-event-tap","note":null}
+{"action":"Activate","at_ms":363727999.387833,"event":"tray_action"}
+{"action":"Arrange","at_ms":363727999.40625,"event":"tray_action"}
+{"action":"Settings","at_ms":363727999.410208,"event":"tray_action"}
+{"action":"Pause { paused: true }","at_ms":363727999.414875,"event":"tray_action"}
+{"action":"Pause { paused: false }","at_ms":363727999.418208,"event":"tray_action"}
+{"action":"Quit","at_ms":363727999.421,"event":"tray_action"}
+{"at_ms":363728162.675,"event":"press","kind":"click"}
+{"at_ms":363728750.681541,"event":"hotkey","id":"toggle-arrange"}
+{"at_ms":363728973.934416,"event":"hotkey","id":"hold-peek"}
+{"at_ms":363729149.123375,"event":"hotkey","id":"hold-peek:released"}
+{"at_ms":363729364.697708,"event":"hotkey","id":"snapshot"}
+{"at_ms":363729631.783916,"event":"hotkey","id":"option-only"}
+{"at_ms":363729848.393875,"event":"hotkey","id":"option-shift"}
+{"at_ms":363730006.802583,"event":"press","kind":"key"}
+{"at_ms":363730279.187166,"event":"press","kind":"key"}
+{"at_ms":363730389.333083,"event":"press","kind":"key"}
+{"at_ms":363730766.747875,"event":"press","kind":"click"}
+{"at_ms":363742000.860875,"event":"menu_open"}
+{"at_ms":363745311.158666,"event":"done"}
