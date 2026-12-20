@@ -1,6 +1,6 @@
 # `iwannaread run` on macOS
 
-Status, 2026-12-20: in progress. `iwannaread run` is built and runs on macOS as on Linux and Windows. The last full run on a Mac passed 85 of 91 checks (bc0a6439). Its six failures came from one app bug, two test-script mistakes, and a typed path in the Open panel that chose nothing. The bug and the two mistakes are fixed, with the bug's fix checked on Linux. The typed path was changed in the script, but whether that fixes it is not known yet. A full rerun on the Mac, which also commits the evidence to `docs/verification/phase4/app-macos/`, has not run yet because the Mac's session was locked. Until it runs, this report has no screenshots and its claims are not ticked anywhere.
+Status, 2026-12-20: done. `iwannaread run` works on macOS as on Linux and Windows. The last full run on a Mac passed 93 of 93 checks, with a median latency of 666 ms. Evidence: [`docs/verification/phase4/app-macos/`](../verification/phase4/app-macos/) (`results.jsonl`, `run.log`, `latency.txt`, screenshots of what a person sees). Only the test's own windows are shown: the run greys out everything else in each shot.
 
 ## What changed in the app
 
@@ -43,27 +43,35 @@ IWR_MAC_HOST=user@host scripts/mac/run-e2e.sh <name> [main,finder,fresh]
 - **finder**: a bundle started with `open`, the way Finder starts it, with no grants of its own. It checks the working directory `/`, the log in `~/Library/Logs/iwannaread`, the setup with its permission step, the Screen Recording sentence and button, the note under read on press, that opening it again shows Settings and starts no second copy, and the quit event. The "Ask macOS to allow it" button is never pressed.
 - **fresh**: a copy of the program run from outside the checkout with empty models and llama.cpp folders. It covers the first-start download with its notice, Local AI's server download shown in Settings, Ready on Hy-MT3 1.8B, a line translated by it, the Open panel with a typed path, and that quitting leaves no llama-server.
 
-## The last full run (bc0a6439, 85 of 91)
+## The last full run (4743d775, 93 of 93)
 
-Mac: macOS 26.6 (25G72), Apple M5 with 10 cores, one screen of 1710x1107 points at scale 2. Release build.
+Mac: macOS 26.6 (25G72), Apple M5 with 10 cores, one screen of 1710x1107 points at scale 2. Release build of the committed tree. Command: `scripts/mac/run-e2e.sh r10 main,finder,fresh`.
 
-- **Latency**, from the game finishing a line to the overlay presenting its translation: median 660 ms over 12 lines (629 to 1727 ms). Two lines were slow because of the steps around them: 61 s during the failed minimise step, and 3.3 s while reading was paused. Load (`vm.loadavg`) was { 9.04 4.54 4.33 } at the start and { 3.93 4.20 4.23 } at the end of the main part. An earlier run measured a median of 649 ms over 9 lines.
-- **Passed**: all of these.
-  - 6 of 6 clicks on the game advanced it, and each new line was translated.
-  - The menu-bar item was at (1326, 1073, 38, 34), and choosing it opened Arrange.
-  - Settings and the setup sheet took the keyboard after a click, Escape closed them, and the game got the keyboard back.
-  - The picker selected the dialogue's text and translated it in place.
-  - The minimised game was reported as away after 2001 ms, with the message quoted above.
-  - The phone view, `ctl`, and read on press with Enter and with a click all worked.
-  - The finder part worked: working directory `/`, the log, the setup, the two permission sentences (quoted in "What changed"), a second open, and the quit event.
-  - Settings showed "Downloading llama.cpp's server: 2 of 18 MB…", Local AI was Ready on Hy-MT3 1.8B with llama-server as the app's child, and Hy-MT3 translated a line in 337 ms.
-  - Nothing was left running, and the app logged no panic.
-- **Failed, and fixed since**:
-  - After the minimise, the area did not go back over the text, and the next line was not translated. This is an app bug, described below.
-  - The finder part's second start showed no setup. This was the script: its first start had already saved settings, so the script now asks for the setup with `ctl setup`.
-  - The fresh part downloaded nothing and showed no notice. This was the script: the program found the checkout's `.cache/models` above its working directory and its own path. It now runs a copy from outside the checkout.
-  - A typed path in the Open panel chose no model. The path went through `..` and a hidden folder. The script now types the resolved path and records whether the panel is still up after each Return. Not confirmed yet.
-- **Screenshots**: shot 15 showed Settings still over the game rather than the Local AI line, and shot 14 showed only the top of Settings. The script now closes Settings before shot 15 and scrolls Settings to Local AI for shot 14. The Open panel's shot showed file names from outside the test, so it is greyed further.
+- **Latency**, from the game finishing a line to the overlay presenting its translation: median 666 ms over 12 lines, `[2014,680,657,646,650,642,666,642,460,3450,949,688]` ms ([`latency.txt`](../verification/phase4/app-macos/latency.txt)). The first line is cold (2014 ms). 460 ms was the picker reading a line again. 3450 ms was a line typed while reading was paused, timed until reading resumed. Load (`vm.loadavg`) was { 11.45 6.43 4.63 } at the start and { 12.30 7.45 5.12 } at the end of the main part. The two runs before had medians of 647 ms (load about 5) and 656 ms (load about 6).
+- **Local AI**: Hy-MT3 1.8B (Q4_K_M) through the app's own llama-server translated a line in 337 ms.
+
+| Claim | Checks in `results.jsonl` | Screenshot |
+|---|---|---|
+| The first line is read and translated by OPUS-MT, in a subtitle bar over the game | the app captures the game; the first line is translated | [00-game-only](../verification/phase4/app-macos/00-game-only.png) (before), [01-first-line](../verification/phase4/app-macos/01-first-line.png) |
+| Clicks go through the bar to the game, and each new line is translated | 6 of 6 clicks | [02-after-clicks](../verification/phase4/app-macos/02-after-clicks.png) |
+| Control+Shift hotkeys and the menu-bar item | Arrange by hotkey; the menu-bar item has a place in the menu bar and opens Arrange (test hook, no click) | [03-arrange-by-hotkey](../verification/phase4/app-macos/03-arrange-by-hotkey.png) |
+| Settings and the setup sheet take the keyboard after a click and give it back | a click gives it the keyboard; Escape closes it; the game has the keyboard again | [05-settings](../verification/phase4/app-macos/05-settings.png), [06-setup](../verification/phase4/app-macos/06-setup.png) |
+| The area picker and in place | the picker shows blocks; a block is selected; in place is translated | [07-picker](../verification/phase4/app-macos/07-picker.png), [08-picker-selected](../verification/phase4/app-macos/08-picker-selected.png), [09-in-place](../verification/phase4/app-macos/09-in-place.png) |
+| A minimised game: the right message, and the area comes back | away after 2001 ms; the message; the area is back over the text and the next line is translated | [10-game-minimised](../verification/phase4/app-macos/10-game-minimised.png) |
+| Phone view, pause, resume, toggle, peek, `ctl`, read on press with Enter and with a click, quit | one check each | none |
+| Started like Finder starts it: working directory `/`, the log, the setup with its permission step, the Screen Recording sentence and button, the note under read on press, a second open shows Settings, the quit event | finder part | [11-finder-setup-permission](../verification/phase4/app-macos/11-finder-setup-permission.png), [12-finder-no-screen-recording](../verification/phase4/app-macos/12-finder-no-screen-recording.png) |
+| First start downloads the models with a notice; Local AI downloads its server, gets to Ready and translates | fresh part: models in 5 s; "Downloading llama.cpp's server: 2 of 18 MB…"; Ready; its server is the app's child; a line by Local AI | [13-download-notice](../verification/phase4/app-macos/13-download-notice.png), [14-settings-local-ai](../verification/phase4/app-macos/14-settings-local-ai.png), [15-local-ai](../verification/phase4/app-macos/15-local-ai.png) |
+| The Open panel takes a typed path and chooses the model | the Open panel opens; a typed path chooses the model; Local AI is Ready on it | [16-open-panel](../verification/phase4/app-macos/16-open-panel.png), [17-open-panel-file-chosen](../verification/phase4/app-macos/17-open-panel-file-chosen.png) |
+| Nothing is left running, and there is no panic | no llama-server after quit; no panic | none |
+
+What the screenshots show beyond the checks:
+
+- 07: the picker also marks the game's title bar ("GAME-NOVEL") as a block. It is part of the captured window, so it is read as text.
+- 07 and 09: the dialogue line's block stops at が, so in place translates 「うん。消印は三十年前。でも、まだ封が and leaves 開いてない」 in Japanese. The text detector splits the line there. This is how the picker and OCR behave, not something specific to the Mac.
+- 13 and 15 show only the bar. The fresh app has no saved place for the game, so its bar sits below the game's window (at 353,868 here), and the shot is taken where the bar is.
+- 16: the Open panel starts in the test's own checkout folder, and the panel's left part is greyed out.
+
+Where to look in the run: one earlier run of the same tree (r9) failed 10 of the fresh part's checks because the Mac could not reach huggingface.co for 75 s ("could not connect to any download source; are you offline?"). The app said so, and the run after it passed. The main and finder parts passed in both runs.
 
 ## Bugs found and fixed
 
@@ -71,6 +79,8 @@ Mac: macOS 26.6 (25G72), Apple M5 with 10 cores, one screen of 1710x1107 points 
 - **A minimised game was described wrongly** (bb0832fc). On Windows and macOS the bar said "Your desktop does not say where the game's window is". There, no place means the window is minimised, hidden or closed. It now says so, keeps what was set up over the game, and puts it back when the window returns. Linux keeps its sentence. Covered by unit tests in `crates/pipeline/src/capture.rs` and `setup_flow.rs`.
 - **Three Local AI tests expected a PC's words on a Mac** (62aaac33). The app says "this Mac" there and never asks for a graphics card.
 - **A test-script mistake clicked a menu-bar item that was not the app's.** An earlier version looked for a new item in the menu bar and clicked one. It was macOS's own screen-recording indicator, and the click took the keyboard from the game for about a minute. The step is gone, and the run now uses the test hook. As far as the logs show, no setting changed.
+- **The Open panel in the script.** A synthetic "/" does not open the panel's go-to field, and Return in its file list does not press the default button. The script opens the field with Command+Shift+G, types the resolved path, and clicks "Use this model" after a guard checks that the panel is frontmost.
+- **Quitting during the first setup skipped the setup at the next start.** This is not fixed on this branch. PR #18 fixes it (`setup_complete` in the settings).
 
 ## Linux, Windows and the gates
 
@@ -80,7 +90,6 @@ Mac: macOS 26.6 (25G72), Apple M5 with 10 cores, one screen of 1710x1107 points 
 
 ## Not checked
 
-- The full run with the fixes above, on the Mac (session locked).
 - A real click on the menu-bar item. The run uses the test hook instead.
 - The prompt behind "Ask macOS to allow it", and the Input Monitoring prompt. Clicking either is the person's to do.
 - Opening the app from Finder with a real double click. The run uses `open`, which starts an app the same way.
