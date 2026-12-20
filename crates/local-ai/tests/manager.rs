@@ -108,10 +108,14 @@ fn the_three_ways_and_their_edges() {
     });
     // tiny.gguf is not a model that is fine without a card: refused, naming the one that is.
     let why = failed(&m);
-    assert!(
-        why.contains("this PC has no graphics card, and only Hy-MT3 1.8B runs without one"),
-        "{why}"
-    );
+    // A Mac's graphics share its memory: it is never asked for a card.
+    let (this, needs) = if cfg!(target_os = "macos") {
+        ("this Mac", "needs ")
+    } else {
+        ("this PC", "needs a graphics card with")
+    };
+    let words = format!("{this} has no graphics card, and only Hy-MT3 1.8B runs without one");
+    assert!(why.contains(&words), "{why}");
     assert!(!m.status().on_processor);
     assert!(
         !m.status().retry_helps,
@@ -185,10 +189,7 @@ fn the_three_ways_and_their_edges() {
     unsafe { std::env::set_var("IWR_LOCAL_AI_DEVICES", &small) };
     m.activate(Way::Managed { model: big });
     let why = failed(&m);
-    assert!(
-        why.contains("needs a graphics card with") && why.contains("free"),
-        "{why}"
-    );
+    assert!(why.contains(needs) && why.contains("free"), "{why}");
     assert!(
         m.status().retry_helps,
         "a card with too little free memory may have room later"
