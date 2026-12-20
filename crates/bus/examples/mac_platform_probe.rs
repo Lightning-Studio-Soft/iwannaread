@@ -186,7 +186,7 @@ mod mac {
                 }
                 t.set_paused(true);
                 std::thread::sleep(Duration::from_millis(300));
-                log(json!({"event": "tray_after", "menu": t.menu_state()}));
+                log(json!({"event": "tray_after", "menu": t.menu_state(), "rect": t.icon_rect()}));
             }
             Err(e) => log(json!({"event": "tray_error", "error": e.to_string()})),
         }

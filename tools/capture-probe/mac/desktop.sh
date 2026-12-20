@@ -51,8 +51,19 @@ game() { # out-name args...: starts a test game, sets GPID
   GPID=$!
   PIDS+=("$GPID")
   until_line "$log" 'any(.step == "shown")' 10
+  settled "$GPID" >/dev/null
 }
-bounds() { "$R" windows --pids "$1" | jq -c '[.[] | select(.layer == 0)][0].bounds'; }
+bounds() { "$R" windows --pids "$1" | jq -c '[.[] | select(.layer == 0)][0].bounds // empty'; }
+settled() { # pid: its window's bounds once the opening animation is over
+  local a= b i
+  for i in $(seq 50); do
+    b=$(bounds "$1")
+    [ -n "$b" ] && [ "$a" = "$b" ] && break
+    a=$b
+    sleep 0.2
+  done
+  echo "$b"
+}
 front() { # pid x y: a guarded click that makes the game frontmost
   "$R" click "$2" "$3" --expect "$1" --skip "${DOCK:-0}"
   sleep 0.5
@@ -80,7 +91,7 @@ for mode in hidden shown; do
     sleep 1
     game game-shown --overlay shown
   fi
-  B=$(bounds "$GPID")
+  B=$(settled "$GPID")
   front "$GPID" $(jq -r '"\(.[0] + 60) \(.[1] + 200)"' <<<"$B") >>"$OUT/clicks.jsonl"
   crop=$(jq -r --argjson s "$SCALE" 'map(. * $s | floor) | join(",")' <<<"$B")
   # The game's fill, and the panel's centre (460,360 from the bottom left).
@@ -99,8 +110,8 @@ game game-other --title "GAME other" --at 900,200
 OTHER=$GPID
 "$CAP" list >"$OUT/list.json"
 HANDLE=$(jq -r '.games[] | select(.title == "GAME mac") | .handle' "$OUT/list.json")
-GB=$(bounds "$GAME")
-OB=$(bounds "$OTHER")
+GB=$(settled "$GAME")
+OB=$(settled "$OTHER")
 P=$OUT/platform.jsonl
 "$PROBE" --secs 14 --press "$HANDLE" --open-menu >"$P" 2>"$OUT/platform.err" &
 PP=$!
@@ -108,12 +119,17 @@ PIDS+=("$PP")
 until_line "$P" 'any(.event == "press_watch" or .event == "press_error")' 20
 mark() { echo "{\"mark\":\"$1\",\"at_ms\":$(tail -1 "$OUT/inject.jsonl" | jq '.at_ms // 0')}" >>"$OUT/inject.jsonl"; }
 inject() { "$PROBE" --post "$@" >>"$OUT/inject.jsonl" 2>&1; }
-# Control 0x40000, Shift 0x20000, Option 0x80000: F13, F15 (held), F16.
-inject 0x69,0x60000
-inject 0x71,0x60000 --repeat 3
-inject 0x6A,0xE0000
-# In the game: Return (with auto-repeat), keypad Enter, Space, and a letter.
+# In the game, so a key nobody took lands in no one's window.
 front "$GAME" $(jq -r '"\(.[0] + 60) \(.[1] + 200)"' <<<"$GB") >>"$OUT/clicks.jsonl"
+# Control 0x40000, Shift 0x20000, Option 0x80000, and fn 0x800000, which every
+# keyboard sets on a function key (without it no hot key fires): F13, F15
+# (held), F16, then Option+F13 and Option+Shift+F16.
+inject 0x69,0x860000 --modkeys --front "$GAME"
+inject 0x71,0x860000 --modkeys --front "$GAME" --repeat 3
+inject 0x6A,0x8E0000 --modkeys --front "$GAME"
+inject 0x69,0x880000 --modkeys --front "$GAME"
+inject 0x6A,0x8A0000 --modkeys --front "$GAME"
+# Return (with auto-repeat), keypad Enter, Space, and a letter.
 mark game-keys
 inject 0x24 --front "$GAME" --repeat 3
 inject 0x4C --front "$GAME"
@@ -124,10 +140,11 @@ mark panel-click
 "$R" click 460 $(jq -n --argjson h "$MAINH" '$h - 360') --expect "$GAME" --skip "${DOCK:-0}" >>"$OUT/clicks.jsonl"
 sleep 0.5
 mark other
+"$R" windows --pids "$GAME,$OTHER" >"$OUT/before-other.json"
 front "$OTHER" $(jq -r '"\(.[0] + 400) \(.[1] + 200)"' <<<"$OB") >>"$OUT/clicks.jsonl"
 inject 0x24 --front "$OTHER"
 # The menu-bar item and its open menu, each a capture of its own rectangle.
-rect=$(jq -s -r --argjson h "$MAINH" '[.[] | select(.event == "tray")][0].rect | "\(.[0]),\($h - .[1] - .[3]),\(.[2]),\(.[3])"' "$P")
+rect=$(jq -s -r --argjson h "$MAINH" '[.[] | select(.event == "tray_after")][0].rect | "\(.[0]),\($h - .[1] - .[3]),\(.[2]),\(.[3])"' "$P")
 echo "$rect" >"$OUT/item-rect.txt"
 screencapture -x -R "$rect" "$OUT/menu-bar-item.png"
 until_line "$P" 'any(.event == "menu_open")' 30
@@ -136,4 +153,24 @@ sleep 1
 MENU=$(jq '[.[] | select(.layer > 25)][0].number // empty' "$OUT/menu-windows.json")
 [ -n "$MENU" ] && screencapture -x -o -l "$MENU" "$OUT/menu.png"
 until_line "$P" 'any(.event == "done")' 15
+
+# --- the checks
+near='def near($a): . as $p | ($p | length) == 3 and ([range(3) | ($p[.] - $a[.]) | fabs] | max) <= 12;'
+W=$OUT/window.jsonl
+check window-first-frame "$near"' .[0] | .size == [1280,864] and (.centre | near([40,120,200]))' "$W"
+check window-moves-without-resizing '[.[] | select(.size == [1280,864]) | .geometry.content | [.x, .y]] | unique | length >= 2' "$W"
+check window-resized "$near"' [.[] | select(.size == [1600,1064])] | length > 0 and (.[-1].centre | near([40,120,200]))' "$W"
+check window-close-is-an-error 'any(has("error"))' "$W"
+check own-process-left-out 'any(.self_capture? | .excludes_overlays == true and .orange == false)' "$OUT/game-self.jsonl"
+check display-from-another-process "$near"' .[0].probes[0].rgb | near([40,120,200])' "$OUT/output-shown.json"
+check display-shows-a-shared-panel "$near"' .[0].probes[1].rgb | near([255,128,0])' "$OUT/output-shown.json"
+check hotkeys-fire-once '[.[] | select(.event == "hotkey") | .id] == ["toggle-arrange","hold-peek","hold-peek:released","snapshot","option-only","option-shift"]' "$P"
+check held-key-refused 'any(.event == "second_provider" and (.unavailable | length) == 1)' "$P"
+check defaults-all-bound 'any(.event == "defaults" and .unavailable == [])' "$P"
+check tray-actions '[.[] | select(.event == "tray_action") | .action] == ["Activate","Arrange","Settings","Pause { paused: true }","Pause { paused: false }","Quit"]' "$P"
+check tray-in-the-menu-bar 'any(.event == "tray_after" and .rect[2] > 0 and .rect[3] > 0)' "$P"
+# Two clicks (the window, through the panel) and three keys; not the letter,
+# not the repeats, nothing from the other window.
+check presses-in-the-game-only '([.[] | select(.event == "press") | .kind]) as $k | ($k | map(select(. == "click")) | length) == 2 and ($k | map(select(. == "key")) | length) == 3' "$P"
+check other-window-got-its-input '(map(select(.mark == "other")) | length) == 1 and .[-1].event == "posted"' "$OUT/inject.jsonl"
 finish ok 0
