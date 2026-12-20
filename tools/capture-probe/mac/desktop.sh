@@ -86,11 +86,12 @@ wait "$GPID"
 game game-self --overlay hidden --self-capture
 until_line "$OUT/game-self.jsonl" 'any(has("self_capture"))' 20
 for mode in hidden shown; do
-  if [ $mode = shown ]; then
-    kill "$GPID"
-    sleep 1
-    game game-shown --overlay shown
-  fi
+  # A new game each time: while a process that has captured a display and
+  # stopped is still alive, no other process of the same app can start a
+  # capture (docs/phase4/platform.md "What the runs found").
+  kill "$GPID"
+  wait "$GPID" 2>/dev/null
+  game "game-$mode" --overlay $mode
   B=$(settled "$GPID")
   front "$GPID" $(jq -r '"\(.[0] + 60) \(.[1] + 200)"' <<<"$B") >>"$OUT/clicks.jsonl"
   crop=$(jq -r --argjson s "$SCALE" 'map(. * $s | floor) | join(",")' <<<"$B")
@@ -99,8 +100,10 @@ for mode in hidden shown; do
     '"\((.[0] + 60) * $s | floor),\((.[1] + 200) * $s | floor);\(460 * $s | floor),\(($h - 360) * $s | floor)"' <<<"$B")
   "$CAP" output --crop "$crop" --probe "$px" --out "$OUT/output-$mode.png" >"$OUT/output-$mode.json"
 done
+"$CAP" restart --rounds 5 --main-loop >"$OUT/restart-display.jsonl"
+"$CAP" restart --rounds 5 --title "GAME mac" --main-loop >"$OUT/restart-window.jsonl"
 kill "$GPID"
-sleep 1
+wait "$GPID" 2>/dev/null
 locked && finish locked 4
 
 # --- hotkeys, the menu-bar item, read on press
@@ -160,10 +163,19 @@ W=$OUT/window.jsonl
 check window-first-frame "$near"' .[0] | .size == [1280,864] and (.centre | near([40,120,200]))' "$W"
 check window-moves-without-resizing '[.[] | select(.size == [1280,864]) | .geometry.content | [.x, .y]] | unique | length >= 2' "$W"
 check window-resized "$near"' [.[] | select(.size == [1600,1064])] | length > 0 and (.[-1].centre | near([40,120,200]))' "$W"
-check window-close-is-an-error 'any(has("error"))' "$W"
+# Minimised at 7 s, back at 9 s, closed at 12 s: no geometry while it is
+# away, frames again after, and an error only once it is closed.
+t() { jq -s "[.[] | select(.step == \"$1\")][0].at_ms" "$OUT/game-script.jsonl"; }
+check window-minimised-has-no-geometry '[.[] | select(.size) | select(.arrival_ms > $a and .arrival_ms < $b)] | length > 0 and .[-1].geometry == null' "$W" --argjson a "$(t minimised)" --argjson b "$(t restored)"
+check window-restored "$near"' [.[] | select(.size) | select(.arrival_ms > $b + 1000)] | length > 0 and (.[-1] | .size == [1600,1064] and .geometry.content.width == 800 and (.centre | near([40,120,200])))' "$W" --argjson b "$(t restored)"
+check window-close-is-an-error '[.[] | select(has("error"))] | length == 1 and .[0].at_ms > $b + 2000' "$W" --argjson b "$(t restored)"
+check frame-times-are-in-order '(map(select(has("started_ms")))[0].started_ms) as $s | [.[] | select(.size)] | all(.timestamp_ms >= $s and .timestamp_ms <= .arrival_ms)' "$W"
 check own-process-left-out 'any(.self_capture? | .excludes_overlays == true and .orange == false)' "$OUT/game-self.jsonl"
 check display-from-another-process "$near"' .[0].probes[0].rgb | near([40,120,200])' "$OUT/output-shown.json"
 check display-shows-a-shared-panel "$near"' .[0].probes[1].rgb | near([255,128,0])' "$OUT/output-shown.json"
+check display-leaves-out-a-sharing-none-panel "$near"' .[0].probes[1].rgb | near([40,120,200])' "$OUT/output-hidden.json"
+check restart-in-one-process 'any(.rounds == 5 and .with_a_frame == 5)' "$OUT/restart-display.jsonl"
+check restart-a-window 'any(.rounds == 5 and .with_a_frame == 5)' "$OUT/restart-window.jsonl"
 check hotkeys-fire-once '[.[] | select(.event == "hotkey") | .id] == ["toggle-arrange","hold-peek","hold-peek:released","snapshot","option-only","option-shift"]' "$P"
 check held-key-refused 'any(.event == "second_provider" and (.unavailable | length) == 1)' "$P"
 check defaults-all-bound 'any(.event == "defaults" and .unavailable == [])' "$P"

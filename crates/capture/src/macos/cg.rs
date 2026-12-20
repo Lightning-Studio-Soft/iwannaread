@@ -78,12 +78,18 @@ pub fn on_screen_windows() -> Vec<WindowEntry> {
     )
 }
 
-/// One window, on screen or not (a minimised window is listed with
-/// `on_screen` false). `None` once it is closed.
+/// One window, on screen or not (a minimised window has `on_screen` false).
+/// `None` once it is closed.
 pub fn window(number: u32) -> Option<WindowEntry> {
-    entries(CGWindowListOption::OptionIncludingWindow, number)
-        .into_iter()
-        .find(|w| w.number == number)
+    let find = |option, relative| {
+        entries(option, relative)
+            .into_iter()
+            .find(|w: &WindowEntry| w.number == number)
+    };
+    // Asked for one window, macOS 26 answers with an empty list while it is
+    // minimised or hidden; only the list of all windows still has it.
+    find(CGWindowListOption::OptionIncludingWindow, number)
+        .or_else(|| find(CGWindowListOption::OptionAll, kCGNullWindowID))
 }
 
 /// The active displays with their bounds in points and their mode's pixels.
