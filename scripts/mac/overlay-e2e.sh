@@ -53,6 +53,7 @@ done
 # where the desktop shows, and the strip above a full-screen game (the menu
 # bar and the notch). Pixel checks ran on the Mac before this.
 magick() { if type -P magick >/dev/null; then command magick "$@"; else nix shell nixpkgs#imagemagick -c magick "$@"; fi; }
+jq() { if type -P jq >/dev/null; then command jq "$@"; else nix shell nixpkgs#jq -c jq "$@"; fi; }
 grey='rgb(128,128,128)'
 while IFS=$'\t' read -r shot kind rect; do
   f=$dst/$shot.png

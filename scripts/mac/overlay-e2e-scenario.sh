@@ -93,7 +93,8 @@ OPID=
 # becomes ~. The screenshots are greyed out on the Linux side.
 redact_text() {
     local files=() f n u script=
-    for f in "$OUT"/*.json "$OUT"/*.jsonl "$OUT"/*.log "$OUT"/*.txt; do [[ -f $f ]] && files+=("$f"); done
+    # overlay.log is a link to the current overlay-<tag>.log, already listed.
+    for f in "$OUT"/*.json "$OUT"/*.jsonl "$OUT"/*.log "$OUT"/*.txt; do [[ -f $f && ! -L $f ]] && files+=("$f"); done
     while read -r u n; do
         script+="s/$u/display-$n/g;"
     done < <(cat "${files[@]}" | grep -oiE '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' |
@@ -154,7 +155,12 @@ game_lost_focus() { since "$OUT/game.jsonl" "$1" | jq -s -e 'map(select(.ev=="ap
 game_clicks() { since "$OUT/game.jsonl" "$1" | jq -s 'map(select(.ev=="mouse_down"))|length'; }
 game_keys() { since "$OUT/game.jsonl" "$1" | jq -s -r 'map(select(.ev=="key_down")|.chars)|join("")'; }
 status() { "$IWR" ctl status 2>/dev/null; }
-S() { status | jq -c "$1"; }
+S() { status | jq -c "$@"; }
+# Polled by until_true. Functions, not `bash -c`: a new bash loses
+# DYLD_LIBRARY_PATH (see above), and iwannaread would not start.
+surface_up() { S -e '.surface.width > 0'; }
+settings_up() { S -e .settings_open; }
+overlay_gone() { ! kill -0 "$OPID"; }
 near() { # rgb-json rgb-json tolerance
     jq -n -e --argjson a "$1" --argjson b "$2" --argjson t "$3" \
         '[range(3)] | all(. as $i | (($a[$i] - $b[$i]) | fabs) <= $t)' >/dev/null
@@ -165,6 +171,23 @@ px() { "$R" pixel "$1" $((($2 - $4) * SCALE)) $((($3 - $5) * SCALE)) | jq -c '.p
 windows() { "$R" windows --pids "$OPID,$TPID"; }
 ov_windows() { windows | jq -c "[.[] | select(.pid == $OPID)]"; }
 backend_log() { since "$OUT/overlay.log" "$1" | sed 's/\x1b\[[0-9;]*m//g'; }
+
+# ScreenCaptureKit, as another app would capture: a display filter that leaves
+# no window out (scripts/mac/sck-shot.swift), built here on the first run.
+SCK=$OUT/../bin/sck-shot
+if [[ $DRY != 1 && ( ! -x $SCK || $REPO/scripts/mac/sck-shot.swift -nt $SCK ) ]]; then
+    mkdir -p "$(dirname "$SCK")"
+    swiftc -O -o "$SCK" "$REPO/scripts/mac/sck-shot.swift" || say "sck-shot did not build"
+fi
+sck() { # name: a capture of REGION; fails without one (a consent prompt?)
+    [[ $DRY != 1 && -x $SCK ]] || return 1
+    local sp
+    "$SCK" "$OUT/$1.png" "$TX" "$TY" "$TW" "$TH" &
+    sp=$!
+    for _ in $(seq 200); do kill -0 "$sp" 2>/dev/null || break; sleep 0.1; done
+    kill "$sp" 2>/dev/null && say "sck-shot timed out (a consent prompt?)"
+    [[ -f $OUT/$1.png ]] && printf '%s\twindow\t%s\n' "$1" "$REGION" >>"$OUT/shots.tsv"
+}
 
 start_overlay() { # tag [env assignments...]
     local tag=$1
@@ -177,7 +200,7 @@ start_overlay() { # tag [env assignments...]
     ) &
     OPID=$!
     ln -sf "overlay-$tag.log" "$OUT/overlay.log"
-    until_true 60 bash -c "'$IWR' ctl status | jq -e '.surface.width > 0' " || say "overlay $tag: no surface"
+    until_true 60 surface_up || say "overlay $tag: no surface"
 }
 
 # --- 1. the overlay opens over the game without taking anything from it ------
@@ -185,7 +208,7 @@ g_mark=$(lines "$OUT/game.jsonl")
 start_overlay visible IWR_APPKIT_SHOW_IN_CAPTURE=1
 sleep 1
 status >"$OUT/status-01.json"
-st() { jq -c "$1" "$OUT/status-01.json"; }
+st() { jq -c "$@" "$OUT/status-01.json"; }
 check backend_is_appkit "$(jqt '.backend == "appkit"' "$OUT/status-01.json")" "$(st .backend)"
 check every_screen_is_an_output "$(jqt ".outputs | length == $NSCREENS" "$OUT/status-01.json")" "$(st .outputs)"
 OUTR=$(jq -c --arg o "$(st -r .output)" '.outputs[] | select(.[0] == $o) | .[1]' "$OUT/status-01.json")
@@ -224,6 +247,12 @@ if [[ -f $OUT/01-reading.png ]]; then
     PLATE=$(px "$OUT/01-reading.png" $((PX + PW - 12)) $((PY + PH - 12)) "$TX" "$TY")
     check game_shows_beside_the_panel_exactly "$(near "$BESIDE" "$GAMEC" 3 && echo true || echo false)" "{\"beside\":$BESIDE,\"game\":$GAMEC}"
     check backplate_darker_than_game "$(darker "$PLATE" "$GAMEC" && echo true || echo false)" "{\"plate\":$PLATE}"
+fi
+if sck 01b-sck-control; then
+    q=$(px "$OUT/01b-sck-control.png" $((PX + PW - 12)) $((PY + PH - 12)) "$TX" "$TY")
+    check sck_control_sees_an_overlay_with_sharing_on "$(tf darker "$q" "$GAMEC")" "{\"at_panel\":$q}"
+else
+    check sck_control_sees_an_overlay_with_sharing_on false '"no ScreenCaptureKit capture"'
 fi
 SURF_Y0=$(jq -n --argjson o "$OUTR" '$o.y')
 SURF_X0=$(jq -n --argjson o "$OUTR" '$o.x')
@@ -288,7 +317,7 @@ if [[ $DRY != 1 ]]; then
     # --- 4. the settings sheet: key only on a click, handed back on close --
     g_mark=$(lines "$OUT/game.jsonl"); l_mark=$(lines "$OUT/overlay.log")
     "$IWR" ctl settings >/dev/null
-    until_true 5 bash -c "'$IWR' ctl status | jq -e .settings_open" || true
+    until_true 5 settings_up || true
     sleep 0.8
     status >"$OUT/status-04.json"
     check ctl_settings_opens_the_sheet "$(jqt .settings_open "$OUT/status-04.json")"
@@ -311,6 +340,12 @@ if [[ $DRY != 1 ]]; then
     check sheet_took_key_on_click "$(tf grep -q 'appkit key status role=Sheet key=true' < <(backend_log "$l_mark"))"
     record frontmost_after_sheet_click "{\"pid\":$(front),\"overlay\":$OPID,\"game\":$TPID}"
     shot 04-settings "$SX,$SY,$SW,$SH" sheet
+    # The sheet's background is the Midnight theme's near-black, as on Linux.
+    # An sRGB surface format would encode iced's colours twice (about 70,73,84).
+    if [[ -f $OUT/04-settings.png ]]; then
+        q=$(px "$OUT/04-settings.png" $((SX + 5)) $((SY + SH / 2)) "$SX" "$SY")
+        check sheet_background_is_the_themes_colour "$(tf near "$q" "[15,17,23]" 8)" "{\"at\":$q}"
+    fi
     k0=$(lines "$OUT/game.jsonl")
     # Keys go only to the test's own apps: the runner refuses when anything
     # else is frontmost, and a refusal fails the run (no keys sent proves nothing).
@@ -335,13 +370,13 @@ if [[ $DRY != 1 ]]; then
     check the_overlay_surface_got_no_key "$(tf [ "$(S .key_presses)" == 0 ])"
 fi
 
-# --- 5. hide and show (peek) ----------------------------------------------------
+# --- 5. hold-to-peek ----------------------------------------------------
 "$IWR" ctl peek on >/dev/null
 sleep 0.6
 ov_windows >"$OUT/windows-05-hidden.json"
 "$R" warp $PARK_X $PARK_Y >/dev/null
 shot 05-hidden "$REGION"
-check peek_on_hides_every_overlay_window "$(jqt 'map(select(.onscreen))|length == 0' "$OUT/windows-05-hidden.json")"
+# Peek draws an empty surface; the window itself stays, on every platform.
 [[ -f $OUT/05-hidden.png ]] && check hidden_panel_shows_the_game "$(near "$(px "$OUT/05-hidden.png" $((PX + PW - 12)) $((PY + PH - 12)) "$TX" "$TY")" "$GAMEC" 3 && echo true || echo false)"
 "$IWR" ctl peek off >/dev/null
 sleep 0.6
@@ -365,7 +400,9 @@ if [[ $DRY != 1 ]]; then
     "$R" warp 400 400 >/dev/null
     shot 07-over-fullscreen display
     if [[ -f $OUT/07-over-fullscreen.png ]]; then
-        q=$(px "$OUT/07-over-fullscreen.png" $((TX + 120 + 708)) $((TY + TH - 200 + 128)) 0 0)
+        # The bar hugs its text: ask where it is now.
+        read -r FX FY FW FH < <(S -r '.panel | [.x,.y,.width,.height] | map(floor) | @tsv')
+        q=$(px "$OUT/07-over-fullscreen.png" $((FX + FW - 12)) $((FY + FH - 12)) 0 0)
         check panel_drawn_over_the_fullscreen_game "$(darker "$q" "$GAMEC" && echo true || echo false)" "{\"plate\":$q,\"game_frame\":$FR}"
     fi
     echo fullscreen >"$CT/cmd"
@@ -382,7 +419,7 @@ fi
 
 # --- 8. capture exclusion: the product default ------------------------------------
 "$IWR" ctl quit >/dev/null
-until_true 10 bash -c "! kill -0 $OPID" && check overlay_exits_on_ctl_quit true || check overlay_exits_on_ctl_quit false
+check overlay_exits_on_ctl_quit "$(tf until_true 10 overlay_gone)"
 start_overlay excluded
 sleep 1
 "$IWR" ctl line 2 "物語はここから始まる。" >/dev/null
@@ -399,35 +436,21 @@ if [[ -f $OUT/08-excluded-capture.png ]]; then
     q=$(px "$OUT/08-excluded-capture.png" $((PX + PW - 12)) $((PY + PH - 12)) "$TX" "$TY")
     check capture_shows_only_the_game_under_the_panel "$(near "$q" "$GAMEC" 3 && echo true || echo false)" "{\"at_panel\":$q}"
 fi
-# ScreenCaptureKit, as another app would capture: a display filter that
-# leaves no window out. Recorded as found: from macOS 15 ScreenCaptureKit is
-# said to ignore sharingType, which is why iwr_surface reports NotExcluded.
-SCK=$OUT/../bin/sck-shot
-if [[ $DRY != 1 && ! -x $SCK ]]; then
-    mkdir -p "$(dirname "$SCK")"
-    swiftc -O -o "$SCK" "$REPO/scripts/mac/sck-shot.swift" || say "sck-shot did not build"
-fi
-if [[ $DRY != 1 && -x $SCK ]]; then
-    "$SCK" "$OUT/09-sck-capture.png" "$TX" "$TY" "$TW" "$TH" 2>>"$OUT/run.log" &
-    sp=$!
-    for _ in $(seq 200); do kill -0 "$sp" 2>/dev/null || break; sleep 0.1; done
-    kill "$sp" 2>/dev/null && say "sck-shot timed out (a consent prompt?)"
-    if [[ -f $OUT/09-sck-capture.png ]]; then
-        printf '09-sck-capture\twindow\t%s\n' "$REGION" >>"$OUT/shots.tsv"
-        q=$(px "$OUT/09-sck-capture.png" $((PX + PW - 12)) $((PY + PH - 12)) "$TX" "$TY")
-        b=$(px "$OUT/09-sck-capture.png" $((PX + PW + 20)) $((PY + PH / 2)) "$TX" "$TY")
-        seen=$(darker "$q" "$GAMEC" && echo true || echo false)
-        record screencapturekit_sees_the_overlay "{\"sees\":$seen,\"at_panel\":$q,\"beside\":$b,\"macos\":\"$(sw_vers -productVersion)\"}"
-        check sck_capture_shows_the_game_beside_the_panel "$(near "$b" "$GAMEC" 3 && echo true || echo false)"
-    else
-        record screencapturekit_sees_the_overlay '"no ScreenCaptureKit capture"'
-    fi
+# The same through ScreenCaptureKit, recorded as found. The control above
+# shows that the tool sees an overlay whose sharing is on.
+if sck 09-sck-capture; then
+    q=$(px "$OUT/09-sck-capture.png" $((PX + PW - 12)) $((PY + PH - 12)) "$TX" "$TY")
+    b=$(px "$OUT/09-sck-capture.png" $((PX + PW + 20)) $((PY + PH / 2)) "$TX" "$TY")
+    record screencapturekit_sees_the_overlay "{\"sees\":$(tf darker "$q" "$GAMEC"),\"at_panel\":$q,\"beside\":$b,\"macos\":\"$(sw_vers -productVersion)\"}"
+    check sck_capture_shows_the_game_beside_the_panel "$(tf near "$b" "$GAMEC" 3)"
+else
+    check sck_capture_shows_the_game_beside_the_panel false '"no ScreenCaptureKit capture"'
 fi
 check surface_reports_not_excluded_on_appkit "$(tf grep -q '"capture_exclusion": *"not-excluded"' < <("$IWR" probe 2>/dev/null))"
 HIT=$("$R" hit "$GX" "$GY")
 check excluded_overlay_still_on_screen_at_the_grip "$(jqt ".pid == $OPID" <<<"$HIT")" "$HIT"
 "$IWR" ctl quit >/dev/null
-until_true 10 bash -c "! kill -0 $OPID" || true
+until_true 10 overlay_gone || true
 OPID=
 check game_frontmost_at_the_end "$(tf [ "$(front)" == "$TPID" ])"
 # The game may lose the activation only between the click on the sheet and

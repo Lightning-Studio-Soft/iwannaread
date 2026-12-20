@@ -78,13 +78,10 @@ impl Gpu {
             }))
             .map_err(|e| format!("request_adapter: {e}"))?;
         let caps = surface.get_capabilities(&adapter);
-        let format = [
-            wgpu::TextureFormat::Bgra8UnormSrgb,
-            wgpu::TextureFormat::Rgba8UnormSrgb,
-        ]
-        .into_iter()
-        .find(|f| caps.formats.contains(f))
-        .ok_or_else(|| format!("no 8-bit sRGB surface format: {:?}", caps.formats))?;
+        let format = surface_formats(iced_graphics::color::GAMMA_CORRECTION)
+            .into_iter()
+            .find(|f| caps.formats.contains(f))
+            .ok_or_else(|| format!("no 8-bit surface format: {:?}", caps.formats))?;
         if !caps.alpha_modes.contains(&ALPHA) {
             return Err(format!(
                 "the surface cannot be transparent ({ALPHA:?}): {:?}",
@@ -170,6 +167,20 @@ impl Gpu {
             Box::new(r)
         };
         boxed.downcast::<R>().ok().map(|b| *b)
+    }
+}
+
+/// The surface formats to try, as iced_wgpu's own compositor picks them.
+/// Without gamma correction (iced's `web-colors`, a default feature) the
+/// pipelines write sRGB-encoded colours, and an sRGB format would encode them
+/// again: every dark colour comes out washed out. The layer's colour space is
+/// sRGB either way (`sys::metal_layer`).
+fn surface_formats(gamma_correction: bool) -> [wgpu::TextureFormat; 2] {
+    use wgpu::TextureFormat as F;
+    if gamma_correction {
+        [F::Bgra8UnormSrgb, F::Rgba8UnormSrgb]
+    } else {
+        [F::Bgra8Unorm, F::Rgba8Unorm]
     }
 }
 
