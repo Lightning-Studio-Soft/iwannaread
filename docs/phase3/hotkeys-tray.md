@@ -32,7 +32,7 @@ not done here: [What `crates/app` must call](#what-cratesapp-must-call).
   `HotkeyError::Unavailable`.
 - `hotkey::default_provider()` and `detect_provider()` return it on Windows (`Rung::Windows`) instead of `StubHotkeys`;
   when it cannot start they return `CliVerbHotkeys` (`Rung::CliVerbs`, reason says so), so the `iwannaread ctl <verb>`
-  message stays. macOS still gets the stub.
+  message stays. macOS gets the Carbon provider (docs/phase4/platform.md).
 - `Trigger::to_windows()` maps the portable syntax to `MOD_ALT 1 | MOD_CONTROL 2 | MOD_SHIFT 4 | MOD_WIN 8` and a
   virtual key: letters and digits are their ASCII codes (the key that types the letter on the active layout), `F1` to
   `F24` are 0x70 to 0x87, and the named keys their `VK_*`. It is pure and tested on every OS.

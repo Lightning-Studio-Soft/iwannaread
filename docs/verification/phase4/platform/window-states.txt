@@ -1,0 +1,52 @@
+120 STREAM mini status 0
+128 started mini ok
+175 STREAM out status 0
+185 started out ok
+227 STREAM closekeep status 0
+237 started closekeep ok
+287 STREAM closefree status 0
+295 started closefree ok
+329 mini incl=true all[Alpha=1,IsOnscreen=1,Layer=0,MemoryUsage=2368,Name=GAME mini,SharingState=1,StoreType=1] sc=onScreen=true,active=true
+330 out incl=true all[Alpha=1,IsOnscreen=1,Layer=0,MemoryUsage=2368,Name=GAME out,SharingState=1,StoreType=1] sc=onScreen=true,active=true
+331 closekeep incl=true all[Alpha=1,IsOnscreen=1,Layer=0,MemoryUsage=2368,Name=GAME closekeep,SharingState=1,StoreType=1] sc=onScreen=true,active=true
+332 closefree incl=true all[Alpha=1,IsOnscreen=1,Layer=0,MemoryUsage=2368,Name=GAME closefree,SharingState=1,StoreType=1] sc=onScreen=true,active=true
+972 STREAM mini status 1
+976 STREAM closekeep status 1
+981 STREAM closefree status 1
+987 STREAM out status 1
+2062 STREAM mini status 0
+2063 STREAM out status 0
+2064 STREAM closekeep status 0
+2065 STREAM closefree status 0
+4545 STREAM closekeep status 1
+4545 STREAM closefree status 1
+4563 STREAM closekeep status 0
+4563 STREAM closefree status 0
+4566 STREAM mini status 3
+4601 out incl=true all[Alpha=0.3664832711219788,IsOnscreen=1,Layer=0,MemoryUsage=2368,Name=GAME out,SharingState=1,StoreType=1] sc=onScreen=true,active=true
+4602 closekeep incl=true all[Alpha=0.3663168549537659,IsOnscreen=1,Layer=0,MemoryUsage=2368,Name=GAME closekeep,SharingState=1,StoreType=1] sc=onScreen=true,active=true
+4603 closefree incl=true all[Alpha=0.3660717606544495,IsOnscreen=1,Layer=0,MemoryUsage=2368,Name=GAME closefree,SharingState=1,StoreType=1] sc=onScreen=true,active=true
+4744 out incl=true all[Alpha=0.002047359943389893,IsOnscreen=1,Layer=0,MemoryUsage=2368,Name=GAME out,SharingState=1,StoreType=1] sc=onScreen=true,active=true
+4745 closekeep incl=true all[Alpha=0.002046167850494385,IsOnscreen=1,Layer=0,MemoryUsage=2368,Name=GAME closekeep,SharingState=1,StoreType=1] sc=onScreen=true,active=true
+4746 closefree incl=true all[Alpha=0.002044439315795898,IsOnscreen=1,Layer=0,MemoryUsage=2368,Name=GAME closefree,SharingState=1,StoreType=1] sc=onScreen=true,active=true
+4787 STREAM out status 1
+4791 STREAM closekeep status 1
+4791 STREAM closefree status 1
+4902 out incl=true all[Alpha=0.0002277493476867676,IsOnscreen=1,Layer=0,MemoryUsage=2368,Name=GAME out,SharingState=1,StoreType=1] sc=onScreen=true,active=true
+4904 closekeep incl=true all[Alpha=0.0002277493476867676,IsOnscreen=1,Layer=0,MemoryUsage=2368,Name=GAME closekeep,SharingState=1,StoreType=1] sc=onScreen=true,active=true
+4910 closefree incl=true all[Alpha=0.0002277493476867676,IsOnscreen=1,Layer=0,MemoryUsage=2368,Name=GAME closefree,SharingState=1,StoreType=1] sc=onScreen=true,active=true
+5106 STREAM closefree status 3
+5106 STREAM closekeep status 3
+5116 STREAM out status 3
+5244 mini incl=false all[Alpha=1,Layer=0,MemoryUsage=2368,Name=GAME mini,SharingState=1,StoreType=1] sc=onScreen=false,active=false
+5246 out incl=false all[Alpha=1,Layer=0,MemoryUsage=2368,Name=GAME out,SharingState=1,StoreType=1] sc=onScreen=false,active=false
+5247 closekeep incl=false all[Alpha=1,Layer=0,MemoryUsage=2368,Name=GAME closekeep,SharingState=1,StoreType=1] sc=onScreen=false,active=false
+5248 closefree incl=false all[Alpha=1,Layer=0,MemoryUsage=2368,Name=GAME closefree,SharingState=1,StoreType=1] sc=onScreen=false,active=false
+12038 STREAM out status 0
+12147 mini incl=true all[Alpha=1,IsOnscreen=1,Layer=0,MemoryUsage=2368,Name=GAME mini,SharingState=1,StoreType=1] sc=onScreen=true,active=true
+12149 out incl=true all[Alpha=1,IsOnscreen=1,Layer=0,MemoryUsage=2368,Name=GAME out,SharingState=1,StoreType=1] sc=onScreen=true,active=true
+12541 STREAM mini status 0
+12653 STREAM closefree status 5
+12665 STREAM closefree stopped -3815
+12670 closefree incl=false all[absent] sc=onScreen=false,active=false
+12836 closefree incl=false all[absent] sc=absent

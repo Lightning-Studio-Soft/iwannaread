@@ -36,10 +36,18 @@ pub mod yuv;
 
 #[cfg(target_os = "linux")]
 mod linux;
+#[cfg(target_os = "macos")]
+mod macos;
+// The macOS backend's platform-free maths, so its tests run everywhere.
+#[cfg(all(test, not(target_os = "macos")))]
+#[path = "macos/maths.rs"]
+#[allow(dead_code)]
+mod macos_maths;
 #[cfg(windows)]
 mod windows;
-// The Windows backends' platform-free maths, so its tests run everywhere.
-#[cfg(all(test, not(windows)))]
+// The Windows backends' platform-free maths, so its tests run everywhere;
+// the macOS backend uses its `changed_rect` for damage.
+#[cfg(any(target_os = "macos", all(test, not(windows))))]
 #[path = "windows/maths.rs"]
 #[allow(dead_code)]
 mod windows_maths;
@@ -84,6 +92,13 @@ pub use self::windows::{
     DxgiCapture, DxgiStats, Monitor, MonitorBackend, MonitorPx, PxRect, WgcCapture, WgcStats,
     Win32WindowProvider, WindowsCapture, find_monitor, list_windows as list_windows_win32,
     monitors, wgc_available,
+};
+
+#[cfg(target_os = "macos")]
+pub use self::macos::{
+    DisplayInfo, NO_PERMISSION, QuartzWindowProvider, SckCapture, SckStats, displays,
+    list_windows as list_windows_macos, request_screen_recording, screen_recording_allowed,
+    window_at as window_at_macos,
 };
 
 /// Capture devices (capture cards, cameras) found without opening any of
@@ -182,6 +197,10 @@ pub enum CaptureError {
     TargetNotFound(String),
     #[error("the user declined capture permission")]
     PermissionDenied,
+    /// Capture is not allowed, and the message says, in a plain sentence, what
+    /// to allow and where (macOS: Screen Recording in System Settings).
+    #[error("{0}")]
+    NotAllowed(String),
     #[error("not supported by this backend: {0}")]
     Unsupported(String),
     #[error("the capture source went away: {0}")]
@@ -297,7 +316,12 @@ pub fn default_backend(tokens: Box<dyn RestoreTokenStore>) -> Box<dyn CaptureSou
         let _ = tokens;
         Box::new(WindowsCapture::new())
     }
-    #[cfg(not(any(target_os = "linux", windows)))]
+    #[cfg(target_os = "macos")]
+    {
+        let _ = tokens;
+        Box::new(SckCapture::new())
+    }
+    #[cfg(not(any(target_os = "linux", windows, target_os = "macos")))]
     {
         let _ = tokens;
         Box::new(StubCapture)
@@ -324,7 +348,7 @@ mod tests {
         assert!(matches!(err, CaptureError::NotYetImplemented(_)));
     }
 
-    #[cfg(not(any(target_os = "linux", windows)))]
+    #[cfg(not(any(target_os = "linux", windows, target_os = "macos")))]
     #[test]
     fn default_backend_is_the_stub_elsewhere() {
         let b = default_backend(Box::new(MemoryTokenStore::default()));
@@ -341,6 +365,17 @@ mod tests {
         let caps = b.capabilities();
         assert!(caps.window_capture && caps.lists_windows && caps.excludes_overlay);
         assert_eq!(b.source_kind(), None);
+    }
+
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn default_backend_on_macos_is_screencapturekit_and_excludes_overlays() {
+        let b = default_backend(Box::new(MemoryTokenStore::default()));
+        assert_eq!(b.id(), "screencapturekit");
+        let caps = b.capabilities();
+        assert!(caps.window_capture && caps.lists_windows && caps.excludes_overlay);
+        assert_eq!(b.source_kind(), None);
+        assert!(!b.excludes_overlays(), "nothing captured yet");
     }
 
     #[test]

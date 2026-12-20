@@ -455,6 +455,9 @@ impl ChainProvider {
 /// On Windows the chain is [`Win32WindowProvider`]: user32 and DWM know
 /// every window's place, in physical pixels, converted with its monitor's
 /// own scale (docs/phase3/capture.md).
+///
+/// On macOS it is [`crate::QuartzWindowProvider`]: the window list gives
+/// every window's place in global points (docs/phase4/platform.md).
 pub fn detect_provider() -> ChainProvider {
     #[cfg(target_os = "linux")]
     {
@@ -467,7 +470,14 @@ pub fn detect_provider() -> ChainProvider {
             vec![Box::new(crate::windows::Win32WindowProvider)],
         )
     }
-    #[cfg(not(any(target_os = "linux", windows)))]
+    #[cfg(target_os = "macos")]
+    {
+        ChainProvider::new(
+            Compositor::Unknown,
+            vec![Box::new(crate::macos::QuartzWindowProvider)],
+        )
+    }
+    #[cfg(not(any(target_os = "linux", windows, target_os = "macos")))]
     {
         ChainProvider::new(Compositor::Unknown, vec![])
     }

@@ -1,0 +1,24 @@
+## baseline
+{"error":null,"frame":true,"round":0,"start_ms":77.85104203224182,"stop_ms":2.6328750252723694}
+{"ref_started":true,"error":"none","frame":true,"stopped":true,"ms":57}
+## T1 our holder, ours and ref after (all SSH)
+{"error":"capture backend failed: ScreenCaptureKit did not start: ScreenCaptureKit did not answer in time","frame":false,"round":0,"start_ms":5086.394958019257,"stop_ms":0.01854097843170166}
+{"error":null,"frame":false,"round":1,"start_ms":83.31591695547104,"stop_ms":12.42912495136261}
+{"error":null,"frame":false,"round":2,"start_ms":101.69075000286102,"stop_ms":9.584084033966064}
+{"rounds":3,"with_a_frame":0}
+{"ref_started":true,"error":"none","frame":true,"stopped":true,"ms":29}
+## T3 ref holder
+{"ref_started":true,"error":"none","frame":true,"stopped":true,"ms":41}
+{"error":null,"frame":true,"round":0,"start_ms":85.94216692447662,"stop_ms":3.4630829095840454}
+{"error":null,"frame":true,"round":1,"start_ms":49.785875022411346,"stop_ms":3.3100829124450684}
+{"error":null,"frame":true,"round":2,"start_ms":53.60112500190735,"stop_ms":8.119000017642975}
+{"rounds":3,"with_a_frame":3}
+{"ref_started":false,"error":"none","frame":false,"stopped":true,"ms":5018}
+## T2 our holder in the runner app, others from SSH
+{"error":"capture backend failed: ScreenCaptureKit did not start: ScreenCaptureKit did not answer in time","frame":false,"round":0,"start_ms":5097.913917005062,"stop_ms":0.012083053588867188}
+{"error":null,"frame":false,"round":1,"start_ms":53.42308408021927,"stop_ms":10.03125}
+{"error":null,"frame":false,"round":2,"start_ms":98.95875000953674,"stop_ms":9.56075006723404}
+{"rounds":3,"with_a_frame":0}
+{"ref_started":true,"error":"none","frame":true,"stopped":true,"ms":32}
+## after the holder ended
+{"error":null,"frame":true,"round":0,"start_ms":116.48779195547104,"stop_ms":6.639582991600037}

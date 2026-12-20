@@ -1,0 +1,7 @@
+closed at 2231
+event: applicationDefined 4239
+releasedWhenClosed left the list after 4267 ms
+noanim left the list after 4267 ms
+key-noanim left the list after 4267 ms
+event: another window shown 8503
+kept-control still listed at the end

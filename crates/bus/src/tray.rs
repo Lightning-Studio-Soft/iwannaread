@@ -8,6 +8,8 @@
 //! - Windows (`windows`): a notification-area icon (`Shell_NotifyIcon`) and a
 //!   popup menu, on a thread of its own with a hidden window and a message
 //!   loop.
+//! - macOS (`macos`): a menu-bar item (`NSStatusItem`) on the main thread;
+//!   a left click activates, a right click opens the menu.
 //!
 //! Left click (`Activate`) and each menu item are delivered to a callback the
 //! app supplies, as [`TrayAction`]s; the app maps them onto its own messages
@@ -19,11 +21,15 @@ use std::time::Duration;
 
 #[cfg(target_os = "linux")]
 mod linux;
+#[cfg(target_os = "macos")]
+mod macos;
 #[cfg(windows)]
 mod windows;
 
 #[cfg(target_os = "linux")]
 pub use linux::{TrayIcon, TrayPause, icon};
+#[cfg(target_os = "macos")]
+pub use macos::{TrayIcon, TrayPause};
 #[cfg(windows)]
 pub use windows::{TrayIcon, TrayPause};
 

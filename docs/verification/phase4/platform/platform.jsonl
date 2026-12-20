@@ -1,0 +1,29 @@
+{"at_ms":364958251.600666,"event":"permissions","input_monitoring":true}
+{"at_ms":364958288.96775,"bound":[["toggle-arrange","Ctrl+Shift+F13"],["hold-peek","Ctrl+Shift+F15"],["snapshot","Ctrl+Alt+Shift+F16"]],"event":"registered","unavailable":[]}
+{"at_ms":364958296.352458,"event":"second_provider","result":"Ok([(\"toggle-arrange\", \"\")])","unavailable":[["toggle-arrange","Ctrl+Shift+F13 (for toggle-arrange) is held by another program"]]}
+{"at_ms":364958302.399833,"event":"defaults","result":"Ok([(\"default-A\", \"Ctrl+Shift+A\"), (\"default-H\", \"Ctrl+Shift+H\"), (\"default-R\", \"Ctrl+Shift+R\"), (\"default-S\", \"Ctrl+Shift+S\"), (\"default-P\", \"Ctrl+Shift+P\")])","unavailable":[]}
+{"at_ms":364958305.043208,"event":"option_keys","result":"Ok([(\"option-only\", \"Alt+F13\"), (\"option-shift\", \"Alt+Shift+F16\")])","unavailable":[]}
+{"at_ms":364958307.188166,"event":"option_letters","result":"Ok([(\"option-letter\", \"Alt+J\"), (\"option-shift-letter\", \"Alt+Shift+J\")])","unavailable":[]}
+{"at_ms":364958309.28625,"event":"system_shortcuts","result":"Ok([(\"system-f14\", \"\"), (\"system-f15\", \"\")])","unavailable":[["system-f14","Alt+Shift+F14 (for system-f14) is a macOS shortcut; change it in System Settings, Keyboard, Keyboard Shortcuts, or pick another key"],["system-f15","Alt+Shift+F15 (for system-f15) is a macOS shortcut; change it in System Settings, Keyboard, Keyboard Shortcuts, or pick another key"]]}
+{"at_ms":364958326.554625,"event":"tray","menu":[["Arrange","Settings","Pause","","Quit"],false],"rect":[0.0,0.0,38.0,0.0]}
+{"at_ms":364958631.921333,"event":"tray_after","menu":[["Arrange","Settings","Pause","","Quit"],true],"rect":[1326.0,1073.0,38.0,34.0]}
+{"at_ms":364958641.579416,"event":"press_watch","id":"quartz-event-tap","note":null}
+{"action":"Activate","at_ms":364958696.690833,"event":"tray_action"}
+{"action":"Arrange","at_ms":364958696.750208,"event":"tray_action"}
+{"action":"Settings","at_ms":364958696.756291,"event":"tray_action"}
+{"action":"Pause { paused: true }","at_ms":364958696.763083,"event":"tray_action"}
+{"action":"Pause { paused: false }","at_ms":364958696.768083,"event":"tray_action"}
+{"action":"Quit","at_ms":364958696.771916,"event":"tray_action"}
+{"at_ms":364958806.848708,"event":"press","kind":"click"}
+{"at_ms":364959438.928666,"event":"hotkey","id":"toggle-arrange"}
+{"at_ms":364959908.981458,"event":"hotkey","id":"hold-peek"}
+{"at_ms":364960088.183083,"event":"hotkey","id":"hold-peek:released"}
+{"at_ms":364960394.846875,"event":"hotkey","id":"snapshot"}
+{"at_ms":364960882.559625,"event":"hotkey","id":"option-only"}
+{"at_ms":364961316.73225,"event":"hotkey","id":"option-shift"}
+{"at_ms":364962068.203041,"event":"press","kind":"key"}
+{"at_ms":364962442.195958,"event":"press","kind":"key"}
+{"at_ms":364962658.085416,"event":"press","kind":"key"}
+{"at_ms":364963198.750083,"event":"press","kind":"click"}
+{"at_ms":364972698.332916,"event":"menu_open"}
+{"at_ms":364976009.292458,"event":"done"}

@@ -1,0 +1,14 @@
+{"at_ms":364959807.793208,"event":"posted","flags":8781824,"flags_left":[0,0],"keycode":105,"repeats":3}
+{"at_ms":364960279.218166,"event":"posted","flags":8781824,"flags_left":[0,0],"keycode":113,"repeats":3}
+{"at_ms":364960784.756458,"event":"posted","flags":9306112,"flags_left":[0,0],"keycode":106,"repeats":3}
+{"at_ms":364961206.157208,"event":"posted","flags":8912896,"flags_left":[0,0],"keycode":105,"repeats":3}
+{"at_ms":364961668.095041,"event":"posted","flags":9043968,"flags_left":[0,0],"keycode":106,"repeats":3}
+{"at_ms":364962004.533208,"event":"posted","flags":393216,"flags_left":[0,0],"keycode":105,"repeats":0}
+{"mark":"game-keys","at_ms":364962004.533208}
+{"at_ms":364962357.355666,"event":"posted","flags":0,"flags_left":[0,0],"keycode":36,"repeats":3}
+{"at_ms":364962588.248041,"event":"posted","flags":0,"flags_left":[0,0],"keycode":76,"repeats":0}
+{"at_ms":364962822.677875,"event":"posted","flags":0,"flags_left":[0,0],"keycode":49,"repeats":0}
+{"at_ms":364963044.975458,"event":"posted","flags":0,"flags_left":[0,0],"keycode":0,"repeats":0}
+{"mark":"panel-click","at_ms":364963044.975458}
+{"mark":"other","at_ms":364963044.975458}
+{"at_ms":364964663.122333,"event":"posted","flags":0,"flags_left":[0,0],"keycode":36,"repeats":0}

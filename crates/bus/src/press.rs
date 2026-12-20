@@ -20,8 +20,10 @@
 //!   held up or swallowed; low-level hooks would sit in the input path, and
 //!   some anti-cheat software dislikes them. No admin rights. The focus test
 //!   is `GetForegroundWindow` (keys) and `WindowFromPoint` (clicks).
-//! - **macOS:** a `CGEventTap` listening only needs the Input Monitoring
-//!   permission, which the user grants in System Settings. Not built yet.
+//! - **macOS:** a listen-only Quartz event tap (`crate::macpress`) for the
+//!   captured window (`cg:` handle): clicks need no permission, Enter and
+//!   Space need Input Monitoring. Without it the watcher reads on clicks and
+//!   [`PressWatch::note`] says so; the read-now shortcut stays.
 //!
 //! **Privacy:** only presses of Return, keypad Enter and Space, and of the
 //! left button, count. Every other key is dropped where it arrives, without
@@ -51,6 +53,12 @@ pub type PressSink = Box<dyn Fn(Press) + Send>;
 /// A running watcher. Dropping it stops watching (its thread is joined).
 pub trait PressWatch: Send {
     fn id(&self) -> &'static str;
+
+    /// A sentence for Settings when the watcher sees less than it should
+    /// (on macOS without Input Monitoring: clicks only). `None` normally.
+    fn note(&self) -> Option<&'static str> {
+        None
+    }
 }
 
 /// Why presses cannot be watched here.
@@ -64,7 +72,7 @@ pub enum Unavailable {
     /// The capture is not of a window this platform can watch (a portal
     /// stream, a whole screen).
     NotAWindow,
-    /// This platform's watcher is not built yet (macOS).
+    /// This platform has no watcher.
     NotYet,
 }
 
@@ -104,7 +112,11 @@ pub fn session_allows() -> Result<(), Unavailable> {
     {
         Ok(())
     }
-    #[cfg(not(any(target_os = "linux", windows)))]
+    #[cfg(target_os = "macos")]
+    {
+        Ok(())
+    }
+    #[cfg(not(any(target_os = "linux", windows, target_os = "macos")))]
     {
         Err(Unavailable::NotYet)
     }
@@ -155,7 +167,16 @@ pub fn watch(
         let w = crate::winpress::WinPressWatch::start(game, sink).map_err(PressError::Backend)?;
         Ok(Box::new(w))
     }
-    #[cfg(not(any(target_os = "linux", windows)))]
+    // A ScreenCaptureKit window capture: the handle is the window number.
+    #[cfg(target_os = "macos")]
+    {
+        let _ = backend;
+        let game = crate::macpress::parse_handle(handle)
+            .ok_or(PressError::Unavailable(Unavailable::NotAWindow))?;
+        let w = crate::macpress::MacPressWatch::start(game, sink).map_err(PressError::Backend)?;
+        Ok(Box::new(w))
+    }
+    #[cfg(not(any(target_os = "linux", windows, target_os = "macos")))]
     {
         let _ = (backend, handle, sink);
         Err(PressError::Unavailable(Unavailable::NotYet))

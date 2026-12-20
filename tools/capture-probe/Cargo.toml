@@ -29,3 +29,11 @@ x11rb = { version = "0.14", features = ["allow-unsafe-code", "dl-libxcb"] }
 # geometry checks, and reads its client rectangle independently of iwr-capture.
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_UI_HiDpi", "Win32_UI_WindowsAndMessaging"] }
+
+# macOS mode (`src/mac.rs`): the test game and its overlay are AppKit windows
+# (objc2 bindings, Zlib OR Apache-2.0 OR MIT).
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+dispatch2 = "0.3"
+objc2-foundation = "0.3"
+objc2-app-kit = "0.3"
