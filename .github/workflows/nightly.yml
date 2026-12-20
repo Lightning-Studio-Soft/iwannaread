@@ -62,6 +62,12 @@ jobs:
           shared-key: linux
           key: ${{ hashFiles('flake.lock') }}
           save-if: false
+      # Ubuntu 24.04's AppArmor rule refuses the user namespaces that Chromium's sandbox (the
+      # phone view check) and bwrap (cosmic-comp) are made of. The runner is thrown away after.
+      - name: Allow user namespaces
+        run: |
+          k=kernel.apparmor_restrict_unprivileged_userns
+          if sysctl -n "$k" 2>/dev/null; then sudo sysctl -w "$k=0"; fi
       - name: Build
         id: build
         run: nix develop -c cargo build --workspace

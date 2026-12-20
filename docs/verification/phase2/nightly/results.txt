@@ -1,0 +1,29 @@
+The nightly e2e job's steps in an Ubuntu 24.04.5 root (bubblewrap: no /dev/dri,
+no /run/opengl-driver, no /etc/NIXOS, 4 cores), 2026-12-20. How to make one:
+agent-notes/testing.md "Machines without NixOS or without a GPU".
+Load average of the shared machine: 40 to 120 throughout.
+
+Passed/failed        runner, run 50606652335   Ubuntu root, before   after (two runs alike)
+overlay  cosmic      did not start             did not start         56/0
+         niri        did not start             did not start         56/0
+         kwin        did not start             did not start         56/0
+         sway        54/2                      52/4                  56/0
+area     cosmic      never ran                 -                     55/0
+         niri        never ran                 -                     55/0
+         kwin        never ran                 -                     55/0
+         sway        never ran                 -                     55/0
+         sway2       never ran                 -                     67/0
+shell                never ran                 25/5 (harness fixed)  31/0
+no-panic             never ran                 -                     pass
+
+The same scripts on NixOS with the GPU, after: overlay 56/0 on five compositors
+(Hyprland too), area 55/0 on five and 67/0 on two monitors, shell 31/0,
+capture-geometry all pass on cosmic, niri, kwin and sway.
+
+What the compositors said, before:
+  cosmic-comp 1.12.0  Error occured in main(): Failed to initilize winit backend: Egl(DisplayNotSupported)
+  niri 26.04          called `Result::unwrap()` on an `Err` value: Egl(DisplayNotSupported)
+  KWin 6.8.4          kwin_wayland_x11windowed: X11 server is missing support for DRI3 1.2+, which the nested X11 backend requires
+  sway 1.12 (pixman)  starts; the overlay has no GL adapter and paints the game black: luma game=0 panel=8 beside-panel=0
+
+cosmic-comp 1.9.0 with GL drivers, Xvfb without -noreset: 3 of 10 starts fail (XOpenDisplayFailed); with -noreset 0 of 10.
