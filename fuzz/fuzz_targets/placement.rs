@@ -27,7 +27,13 @@ fuzz_target!(|i: Input| {
     let outputs = [Output::new("A", o)];
     let _ = snap(a, &o, &[b, c], 10.0);
     let _ = clamp_to_outputs(a, &outputs);
-    let _ = resize(a, Handle::BottomRight, b.x, b.y, Size::new(c.width, c.height));
+    let _ = resize(
+        a,
+        Handle::BottomRight,
+        b.x,
+        b.y,
+        Size::new(c.width, c.height),
+    );
     let _ = fit_aspect(Size::new(a.width, a.height), &b);
     let _ = map_rect(&a, &b, &c);
     let _ = copy_panel_rect(&a, &outputs, &[b]);
@@ -36,13 +42,24 @@ fuzz_target!(|i: Input| {
     let _ = rounded_region(&a, b.x, u32::from(i.n % 8));
     let finite = |v: &[f32; 4]| v.iter().all(|x| x.is_finite() && x.abs() < 1.0e6);
     if finite(&i.out) && o.width > 1.0 && o.height > 1.0 && finite(&i.a) && finite(&i.b) {
+        // A hundredth of a pixel, or a few f32 steps where those are coarser
+        // (0.06 px apart at 800 000): `right()` re-adds a rounded width.
+        let biggest = (i.out.iter().chain(&i.a).chain(&i.b)).fold(0.0f32, |m, x| m.max(x.abs()));
+        let tol = (biggest * 4.0 * f32::EPSILON).max(1e-2);
         let s = selection(Point::new(a.x, a.y), Point::new(b.x, b.y), &o);
         assert!(s.width >= 0.0 && s.height >= 0.0);
-        assert!(s.x >= o.x && s.right() <= o.right() + 1e-2);
+        assert!(s.x >= o.x && s.right() <= o.right() + tol, "{s:?} in {o:?}");
+        assert!(
+            s.y >= o.y && s.bottom() <= o.bottom() + tol,
+            "{s:?} in {o:?}"
+        );
         if a.width > 0.0 && a.height > 0.0 {
             let f = fit_to_output(a, &o, i.n % 2 == 0);
-            assert!(f.x >= o.x - 1e-2 && f.y >= o.y - 1e-2, "{f:?} in {o:?}");
-            assert!(f.width <= o.width + 1e-2 && f.height <= o.height + 1e-2, "{f:?} in {o:?}");
+            assert!(f.x >= o.x - tol && f.y >= o.y - tol, "{f:?} in {o:?}");
+            assert!(
+                f.width <= o.width + tol && f.height <= o.height + tol,
+                "{f:?} in {o:?}"
+            );
         }
     }
 });
