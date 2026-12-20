@@ -178,6 +178,21 @@ close_sheet() { # what app-log
     elif [ -n "$GPID" ] && key 0x35 "$GPID"; then info "Escape posted with the game still named frontmost"; fi
     check "Escape closes $1" within 5 is '.settings_open | not'
 }
+# Scrolls the open Settings sheet down until a widget of ctl status's
+# settings_fields shows, with room below it for a line that appears. A status
+# measures again, so its answer is one status late: ask twice.
+scroll_settings_to() { # field
+    local x y w h
+    IFS=, read -r x y w h <<<"$(sheet_window)"
+    "$R" move $((x + w / 2)) $((y + h * 6 / 10)) >/dev/null
+    for _ in $(seq 40); do
+        S >/dev/null
+        sleep 0.2
+        is ".settings_rect as \$r | .settings_fields.$1 as \$f | \$f != null and \$f.height >= 8 and \$f.y >= \$r.y and \$f.y + \$f.height <= \$r.y + \$r.height - 160" && return 0
+        "$TYPE" --wheel -3 --expect-over "$APID" >/dev/null || return 1
+    done
+    return 1
+}
 translations() { n "$PLOG" translation; }
 advance() { # yes|no [x y]: one click (a key at a choice); yes = wait for its translation
     local l0 t0
@@ -563,6 +578,7 @@ fresh_part() {
     "$IWR" ctl setting local-way managed >/dev/null
     [ -d "$KEEP/hf" ] && mv "$KEEP/hf" "$m/hf" && info "the Local AI model is kept from an earlier run (its SHA-256 is checked)"
     "$IWR" ctl setting local-get hy-mt3-1.8b >/dev/null
+    info "Settings scrolled to Local AI: $(scroll_settings_to local_buttons && echo yes || echo no)"
     end=$(($(date +%s) + 2400))
     while (($(date +%s) < end)) && ! gone "$APID"; do
         S .local_ai >"$OUT/local-ai.json"
@@ -570,6 +586,7 @@ fresh_part() {
         if [ $prog = no ] && jq -e '.engine_progress[0] > 0 and (.settings_line | test("llama.cpp"))' "$OUT/local-ai.json" >/dev/null 2>&1; then
             prog=yes
             info "Settings says: $(jq -r .settings_line "$OUT/local-ai.json")"
+            sheet_shot 14-settings-local-ai
         fi
         [ "$phase" = ready ] || [ "$phase" = failed ] && break
         sleep 0.2
@@ -578,7 +595,8 @@ fresh_part() {
     check "Settings shows llama.cpp's server downloading" [ $prog = yes ]
     check "Local AI gets to Ready" [ "$phase" = ready ]
     check "its server is the app's child" [ "$(ps -o ppid= -p "$(pgrep -x llama-server | head -1)" | tr -d ' ')" = "$APID" ]
-    sheet_shot 14-settings-local-ai
+    close_sheet "Settings" "$OUT/app-fresh.log"
+    refocus
     t0=$(translations)
     click "$CX" "$CY" "$GPID"
     check "Local AI translates the game's next line" within 120 jq -s -e --argjson n "$t0" 'map(select(.event == "translation"))[$n:] | any(.translator != "opus-mt" and .translator != "translation-memory" and (.fallback | not))' "$PLOG"
@@ -588,6 +606,8 @@ fresh_part() {
     # The file chooser: a typed path.
     gguf=$(find "$m" -name '*.gguf' | head -1)
     gguf=$(cd "$(dirname "$gguf")" && pwd -P)/$(basename "$gguf")
+    "$IWR" ctl settings >/dev/null
+    within 10 sheet_shown
     "$IWR" ctl setting local-choose x >/dev/null
     check "the Open panel opens" within 15 panel_up
     sleep 1
