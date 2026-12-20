@@ -354,10 +354,11 @@ mod game {
         );
     }
 
-    pub fn run(args: &[String]) -> i32 {
-        let Some(mtm) = MainThreadMarker::new() else {
-            return 2;
-        };
+    /// The game window and, with `--overlay`, its panel.
+    fn windows(
+        mtm: MainThreadMarker,
+        args: &[String],
+    ) -> (Retained<NSWindow>, Option<Retained<NSPanel>>) {
         let title = arg(args, "--title").unwrap_or_else(|| "GAME mac".into());
         let app = NSApplication::sharedApplication(mtm);
         app.setActivationPolicy(NSApplicationActivationPolicy::Regular);
@@ -422,6 +423,17 @@ mod game {
             p.orderFrontRegardless();
             p
         });
+        (w, overlay)
+    }
+
+    pub fn run(args: &[String]) -> i32 {
+        let Some(mtm) = MainThreadMarker::new() else {
+            return 2;
+        };
+        let app = NSApplication::sharedApplication(mtm);
+        // AppKit autoreleases the window while showing it: without a pool
+        // here that reference would outlive a close.
+        let (w, overlay) = objc2::rc::autoreleasepool(|_| windows(mtm, args));
         if let Some(go) = arg(args, "--self-capture-when").filter(|_| overlay.is_some()) {
             std::thread::spawn(move || self_capture(&go));
         }
@@ -497,9 +509,6 @@ mod game {
                 }
             });
         }
-        after(13.0, |_| {
-            println!("{}", json!({"step": "still-alive", "at_ms": now_ms()}));
-        });
         after(14.0, |_| std::process::exit(0));
     }
 

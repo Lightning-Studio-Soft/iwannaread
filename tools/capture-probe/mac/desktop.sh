@@ -83,14 +83,14 @@ game game-script --script --overlay hidden
 wait "$GPID"
 
 # --- the window going away while its app lives on: closed and released, closed
-# but kept, ordered out
-ENDS=()
+# but kept, ordered out. One after another: macOS may stop the stream of one
+# process when another of the same program ends its own.
 for e in close close-kept order-out; do
   game "game-$e" --title "GAME $e" --end $e
-  "$CAP" window --title "GAME $e" --secs 9 >"$OUT/window-$e.jsonl" 2>&1 &
-  ENDS+=("$GPID" $!)
+  "$CAP" window --title "GAME $e" --secs 9 >"$OUT/window-$e.jsonl" 2>&1
+  kill "$GPID" && echo '{"step":"alive-after-the-capture"}' >>"$OUT/game-$e.jsonl"
+  wait "$GPID" 2>/dev/null
 done
-wait "${ENDS[@]}"
 
 # --- display capture from another process, then from the one that owns the panel
 for mode in hidden shown; do
@@ -188,7 +188,7 @@ check window-app-quit-is-an-error '[.[] | select(has("error"))] | length == 1 an
 check frame-times-are-in-order '(map(select(has("started_ms")))[0].started_ms) as $s | [.[] | select(.size)] | all(.timestamp_ms >= $s and .timestamp_ms <= .arrival_ms)' "$W"
 # at STEP NAME: when the game of that run took a step.
 at() { jq -s "[.[] | select(.step == \"$1\")][0].at_ms" "$OUT/game-$2.jsonl"; }
-check closed-and-released-ends-the-capture '[.[] | select(has("error"))] | length == 1 and .[0].at_ms > $a and .[0].at_ms < $b' "$OUT/window-close.jsonl" --argjson a "$(at closed close)" --argjson b "$(at still-alive close)"
+check closed-and-released-ends-the-capture '[.[] | select(has("error"))] | length == 1 and .[0].at_ms > $a and $alive == 1' "$OUT/window-close.jsonl" --argjson a "$(at closed close)" --argjson alive "$(grep -c alive-after "$OUT/game-close.jsonl")"
 for e in order-out:ordered-out close-kept:closed-kept; do
   check "${e#*:}-is-away-then-back" '(any(has("error")) | not) and ([.[] | select(.size)] | ([.[] | select(.arrival_ms > $a and .arrival_ms < $b)] | length > 0 and .[-1].geometry == null) and ([.[] | select(.arrival_ms > $b + 300)] | length > 0 and .[-1].geometry.content.width == 640))' "$OUT/window-${e%:*}.jsonl" --argjson a "$(at "${e#*:}" "${e%:*}")" --argjson b "$(at shown-again "${e%:*}")"
 done

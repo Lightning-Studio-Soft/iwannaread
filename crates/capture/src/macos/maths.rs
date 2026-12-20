@@ -216,7 +216,8 @@ pub enum WindowState {
     /// of them (docs/phase4/platform.md "What the runs found"), so none ends
     /// a capture.
     Away,
-    /// In no list: closed and released, or its app quit.
+    /// In no list: closed and released (gone at its app's next event), or its
+    /// app quit.
     Closed,
 }
 
