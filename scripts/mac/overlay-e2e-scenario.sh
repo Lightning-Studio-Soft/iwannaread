@@ -145,18 +145,21 @@ shot() { # name x,y,w,h|display [window|sheet]
     printf '%s\t%s\t%s\n' "$1" "${3:-$([[ $2 == display ]] && echo display || echo window)}" "$2" >>"$OUT/shots.tsv"
 }
 # The window opens with an animation that shows the desktop at its edges:
-# wait until two captures in a row are the same.
+# capture until the left and right edges have the colour of the middle.
 settled() {
-    screencapture -x -R"$REGION" "$OUT/.settle-b.png"
-    cmp -s "$OUT/.settle-a.png" "$OUT/.settle-b.png" && return 0
-    mv -f "$OUT/.settle-b.png" "$OUT/.settle-a.png"
-    return 1
+    local f=$OUT/00-game-only.png
+    screencapture -x -R"$REGION" "$f"
+    SCALE=$(($("$R" pixel "$f" | jq .width) / TW))
+    "$R" pixel "$f" $((TW * SCALE / 2)) $((TH * SCALE / 2)) 2 $((TH * SCALE / 2)) \
+        $((TW * SCALE - 3)) $((TH * SCALE / 2)) |
+        jq -e '[.pixels[].rgb] | .[0] as $m | all(. as $p | [range(3)] | all(($p[.] - $m[.]) | fabs <= 6))'
 }
-[[ $DRY == 1 ]] || until_true 5 settled || say "the game's window did not settle"
-rm -f "$OUT"/.settle-?.png
-shot 00-game-only "$REGION"
 SCALE=1
-[[ -f $OUT/00-game-only.png ]] && SCALE=$(( $("$R" pixel "$OUT/00-game-only.png" | jq .width) / TW ))
+if [[ $DRY != 1 ]]; then
+    check game_window_settled "$(tf until_true 5 settled)"
+    SCALE=$(($("$R" pixel "$OUT/00-game-only.png" | jq .width) / TW))
+    printf '00-game-only\twindow\t%s\n' "$REGION" >>"$OUT/shots.tsv"
+fi
 GAMEC=$("$R" pixel "$OUT/00-game-only.png" $((TW * SCALE / 2)) $((TH * SCALE / 2)) | jq -c '.pixels[0].rgb')
 record game "{\"pid\":$TPID,\"rect\":[$TX,$TY,$TW,$TH],\"scale\":$SCALE,\"colour\":$GAMEC,\"screens\":$NSCREENS}"
 lines() { [[ -f $1 ]] && wc -l <"$1" | tr -d ' ' || echo 0; }
@@ -182,13 +185,20 @@ windows() { "$R" windows --pids "$OPID,$TPID"; }
 ov_windows() { windows | jq -c "[.[] | select(.pid == $OPID)]"; }
 backend_log() { since "$OUT/overlay.log" "$1" | sed 's/\x1b\[[0-9;]*m//g'; }
 
-# ScreenCaptureKit, as another app would capture: a display filter that leaves
-# no window out (scripts/mac/sck-shot.swift), built here on the first run.
-SCK=$OUT/../bin/sck-shot
-if [[ $DRY != 1 && ( ! -x $SCK || $REPO/scripts/mac/sck-shot.swift -nt $SCK ) ]]; then
-    mkdir -p "$(dirname "$SCK")"
-    swiftc -O -o "$SCK" "$REPO/scripts/mac/sck-shot.swift" || say "sck-shot did not build"
-fi
+# Two helpers, built here when missing or older than their source. sck-shot
+# captures through ScreenCaptureKit as another app would (a display filter
+# that leaves no window out); type-keys types with no modifier held.
+BIN=$OUT/../bin
+helper() { # name
+    local src=$REPO/scripts/mac/$1.swift
+    [[ $DRY == 1 || ( -x $BIN/$1 && ! $src -nt $BIN/$1 ) ]] && return
+    mkdir -p "$BIN"
+    swiftc -O -o "$BIN/$1" "$src" || say "$1 did not build"
+}
+helper sck-shot
+helper type-keys
+SCK=$BIN/sck-shot
+TYPE=$BIN/type-keys
 sck() { # name: a capture of REGION; fails without one (a consent prompt?)
     [[ $DRY != 1 && -x $SCK ]] || return 1
     local sp
@@ -291,7 +301,7 @@ if [[ $DRY != 1 ]]; then
     click_case transparent_area $((TX + 80)) $((TY + 80)) game
     check game_still_frontmost_after_click_through "$(tf [ "$(front)" == "$TPID" ])"
     k0=$(lines "$OUT/game.jsonl")
-    "$R" keys "abc" --expect-front "$TPID" >/dev/null
+    "$TYPE" "abc" --expect-front "$TPID" >/dev/null
     sleep 0.4
     check keys_reach_the_game "$(tf [ "$(game_keys "$k0")" == abc ])" "\"$(game_keys "$k0")\""
     check overlay_got_no_key "$(tf [ "$(S .key_presses)" == 0 ])"
@@ -357,12 +367,12 @@ if [[ $DRY != 1 ]]; then
         check sheet_background_is_the_themes_colour "$(tf near "$q" "[15,17,23]" 8)" "{\"at\":$q}"
     fi
     k0=$(lines "$OUT/game.jsonl")
-    # Keys go only to the test's own apps: the runner refuses when anything
+    # Keys go only to the test's own apps: type-keys refuses when anything
     # else is frontmost, and a refusal fails the run (no keys sent proves nothing).
-    check sheet_keys_sent_to_a_test_app "$(tf "$R" keys "iwr" --expect-front "$TPID,$OPID")"
+    check sheet_keys_sent_to_a_test_app "$(tf "$TYPE" "iwr" --expect-front "$TPID,$OPID")"
     sleep 0.4
     check keys_while_sheet_is_key_do_not_reach_the_game "$(tf [ -z "$(game_keys "$k0")" ])" "\"$(game_keys "$k0")\""
-    check escape_sent_to_a_test_app "$(tf "$R" keys $'\e' --expect-front "$TPID,$OPID")"
+    check escape_sent_to_a_test_app "$(tf "$TYPE" $'\e' --expect-front "$TPID,$OPID")"
     sleep 1
     close_mark=$(lines "$OUT/game.jsonl")
     check escape_closes_the_sheet "$(tf [ "$(S .settings_open)" == false ])"
@@ -374,7 +384,7 @@ if [[ $DRY != 1 ]]; then
         check hand_back_asked_the_game_to_activate "$(tf grep -q "to_pid=$TPID accepted=true" <<<"$HB")"
     fi
     k0=$(lines "$OUT/game.jsonl")
-    "$R" keys "z" --expect-front "$TPID" >/dev/null
+    "$TYPE" "z" --expect-front "$TPID" >/dev/null
     sleep 0.4
     check after_the_sheet_closes_keys_reach_the_game_again "$(tf [ "$(game_keys "$k0")" == z ])" "\"$(game_keys "$k0")\""
     check the_overlay_surface_got_no_key "$(tf [ "$(S .key_presses)" == 0 ])"
