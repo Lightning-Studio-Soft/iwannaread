@@ -79,6 +79,7 @@ LOGS0=$([ -e "$LOGDIR" ] && echo yes || echo no)
 [ "$LOGS0" = yes ] && mv "$LOGDIR" "$SAVED/.logs"
 
 APID="" GPID="" BUNDLE=""
+FRESHBIN=$HOME/iwannaread-phase0/fresh-app
 # Only what the test's own app saved: the person's files are in $SAVED by now.
 clear_settings() {
     local f
@@ -105,6 +106,7 @@ cleanup() {
     stop_app
     [ -n "$GPID" ] && kill "$GPID" 2>/dev/null
     [ -n "$BUNDLE" ] && rm -rf "$BUNDLE"
+    rm -rf "$FRESHBIN"
     clear_settings
     for f in "$SAVED"/*; do [ -e "$f" ] && mv "$f" "$CFG/"; done
     rm -rf "$LOGDIR"
@@ -466,6 +468,8 @@ P
 
     # 2. The setup again, visible to the captures, up to its permission step.
     finder_open
+    # The first start saved its settings, so the setup is asked for.
+    "$IWR" ctl setup >/dev/null
     within 20 is '.setup_step != null'
     for _ in 1 2 3 4 5 6; do
         is '.setup_step == "permission"' && break
@@ -520,8 +524,11 @@ fresh_part() {
     PLOG=$OUT/pipeline-fresh.jsonl
     OLOG=$OUT/overlay-fresh.jsonl
     export IWR_CONTROL_SOCKET=$OUT/../fresh.sock
-    rm -rf "$OUT/../fresh"
-    mkdir -p "$m" "$l"
+    rm -rf "$OUT/../fresh" "$FRESHBIN"
+    mkdir -p "$m" "$l" "$FRESHBIN"
+    # The program looks for .cache/models above itself and its working directory
+    # (a developer's copy), so this one runs from outside the checkout.
+    cp "$IWR" "$FRESHBIN/iwannaread"
     [ -n "$GPID" ] || start_game
     [ "$(game_screen)" = title_card ] && advance no
     refocus
@@ -529,7 +536,8 @@ fresh_part() {
     (
         # llama.cpp's server at 4 MB/s, so its progress can be seen.
         export IWR_MODELS_DIR=$m IWR_LLAMA_DIR=$l IWR_LLAMA_DOWNLOAD_PACE=4000000 IWR_NO_SETUP=1 IWR_NO_TRAY=1 IWR_NO_HOTKEYS=1 IWR_APPKIT_SHOW_IN_CAPTURE=1
-        exec "$IWR" run --window GAME-NOVEL --translator opus-mt --tm "$OUT/../fresh/tm.sqlite" --log "$PLOG" --overlay-log "$OLOG" 2>"$OUT/app-fresh.log"
+        cd "$FRESHBIN" || exit 1
+        exec ./iwannaread run --window GAME-NOVEL --translator opus-mt --tm "$OUT/../fresh/tm.sqlite" --log "$PLOG" --overlay-log "$OLOG" 2>"$OUT/app-fresh.log"
     ) &
     APID=$!
     end=$(($(date +%s) + 900))
@@ -579,6 +587,7 @@ fresh_part() {
 
     # The file chooser: a typed path.
     gguf=$(find "$m" -name '*.gguf' | head -1)
+    gguf=$(cd "$(dirname "$gguf")" && pwd -P)/$(basename "$gguf")
     "$IWR" ctl setting local-choose x >/dev/null
     check "the Open panel opens" within 15 panel_up
     sleep 1
@@ -591,8 +600,11 @@ fresh_part() {
     sleep 1
     key 0x24 "$APID"
     sleep 1.5
+    info "after Return the panel is $(panel_up && echo up || echo gone)"
     panel_up && key 0x24 "$APID"
-    check "a typed path chooses the model" within 10 jq -s -e --arg m "$(cd "$(dirname "$gguf")" && pwd)/$(basename "$gguf")" 'map(select(.event == "local_ai_choice")) | last | .model == $m' "$OLOG"
+    sleep 1
+    info "after a second Return it is $(panel_up && echo up || echo gone)"
+    check "a typed path chooses the model" within 10 jq -s -e --arg m "$gguf" 'map(select(.event == "local_ai_choice")) | last | .model == $m' "$OLOG"
     check "Local AI is Ready on it" within 180 is '.local_ai.phase == "ready"'
     "$IWR" ctl quit >/dev/null
     check "ctl quit ends the app" within 20 gone "$APID"

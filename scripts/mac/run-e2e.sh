@@ -56,7 +56,7 @@ while IFS=$'\t' read -r shot kind rect; do
   case $kind in window) c=$((28 * k)) ;; panel) c=$((30 * k)) ;; sheet) c=$((16 * k)) ;; *) continue ;; esac
   draw=()
   for r in "0,0 $((c - 1)),$((c - 1))" "$((iw - c)),0 $((iw - 1)),$((c - 1))" "0,$((ih - c)) $((c - 1)),$((ih - 1))" "$((iw - c)),$((ih - c)) $((iw - 1)),$((ih - 1))"; do draw+=(-draw "rectangle $r"); done
-  [ "$kind" = panel ] && draw+=(-draw "rectangle 0,0 $((iw * 32 / 100)),$((ih - 1))")
+  [ "$kind" = panel ] && draw+=(-draw "rectangle 0,0 $((iw * 48 / 100)),$((ih - 1))")
   magick "$f" -fill 'rgb(128,128,128)' "${draw[@]}" "$f"
   echo "greyed $shot ($kind)"
 done < <(cat "$dst/shots.tsv" 2>/dev/null)
