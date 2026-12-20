@@ -22,9 +22,12 @@ repo=$(cd "$(dirname "$0")/../.." && pwd)
 dir=iwannaread-phase0/current
 build=iwannaread-phase0/spikes/appkit-overlay/build
 mac() { ssh -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=30 "$host" "$@"; }
-# The key is there only while the session is locked: no key means unlocked. An
-# SSH failure leaves nothing, which is not "unlocked".
-locked=$(mac "ioreg -n Root -d1 -a | plutil -extract IOConsoleUsers.0.CGSSessionScreenIsLocked raw -o - - 2>/dev/null | grep -x true || echo false" 2>/dev/null)
+# The key is there only while the session is locked: no key means unlocked, but
+# only when ioreg did list a console user. Anything else (ioreg or plutil
+# failing, nobody logged in, SSH down) is "unknown" or empty, never unlocked.
+# shellcheck disable=SC2016 # expands on the Mac
+locked=$(mac 'p=$(ioreg -n Root -d1 -a) && printf %s "$p" | plutil -extract IOConsoleUsers.0 xml1 -o - - >/dev/null 2>&1 || { echo unknown; exit; }
+  printf %s "$p" | plutil -extract IOConsoleUsers.0.CGSSessionScreenIsLocked raw -o - - 2>/dev/null | grep -x true || echo false' 2>/dev/null)
 if [ "$locked" != false ]; then
   echo "the Mac's session is locked (or unknown: '$locked'): not starting"
   exit 4

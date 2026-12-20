@@ -7,7 +7,7 @@ The contract between the app and each platform's overlay backend, frozen in Phas
 | Wayland layer-shell | Built | `iwr_surface::LayerShell`; iced_layershell |
 | X11, and GNOME through XWayland | Built (Phase 2) | `iwr_surface::X11`; `third_party/iced_layershell/src/x11/` |
 | Win32 | Built (Phase 3) | `iwr_surface::Win32`; `third_party/iced_layershell/src/win32/` (patch 0006) |
-| AppKit | Built (Phase 4; checked on Linux, the Mac e2e is pending: [appkit-backend](phase4/appkit-backend.md)) | `iwr_surface::AppKit`; `third_party/iced_layershell/src/appkit/` (patch 0007) |
+| AppKit | Built (Phase 4; run on macOS 26.6: [appkit-backend](phase4/appkit-backend.md)) | `iwr_surface::AppKit`; `third_party/iced_layershell/src/appkit/` (patch 0007) |
 
 ## Coordinates
 

@@ -48,7 +48,7 @@ IWR_MAC_HOST=user@host scripts/mac/sync.sh run build --release -p iwannaread
 IWR_MAC_HOST=user@host scripts/mac/overlay-e2e.sh <name>   # refuses on a locked session
 ```
 
-Characters are typed by `scripts/mac/type-keys.swift`, only while a test app is frontmost, from a private event source with no modifier flags. The S6 runner's own `keys` command uses the shared HID source: in one run another program's injected events had left Fn set, every typed character became Fn+A ("focus the Dock"), and three keyboard checks failed although the overlay had done nothing.
+Characters are typed by `scripts/mac/type-keys.swift`, only while a test app is frontmost, from a private event source with no modifier flags. The S6 runner's own `keys` command uses the shared HID source: in one run three keyboard checks failed with the Fn flag set in that source, which fits typed characters arriving as Fn shortcuts. What had set the flag was not found; another test's injected events are one candidate.
 
 It checks the following:
 
@@ -82,7 +82,7 @@ macOS 26.6 (25G72), Apple M5, one 1710×1107 pt screen at scale 2; release build
 
 **Capture.** With `sharingType = .none`, a ScreenCaptureKit screenshot of the whole display (`SCScreenshotManager`, no window left out) showed the game where the bar was: `[81,118,175]`, the game being `[82,120,175]`. The control, the same tool on an overlay with sharing on, showed the bar (`[16,22,33]`). So on macOS 26.6 the setting holds for this kind of ScreenCaptureKit capture, against the research note ("screen_capture.md" section 2). `SCStream` video and the system's own recorder were not measured, and Apple promises nothing here, so the backend still reports `NotExcluded`.
 
-**A bug this run found: washed-out colours.** The backend took an sRGB surface format, as the Win32 one does. iced's `web-colors` feature (on by default) makes its pipelines write colours that are already sRGB-encoded, so the GPU encoded them a second time: the sheet's background came out as `[70,73,84]` instead of `[15,17,22]` ([before](../verification/phase4/appkit-backend/mac/before-04-settings-srgb-surface.png), [after](../verification/phase4/appkit-backend/mac/04-settings.png)). `gpu.rs` now picks the format by `iced_graphics::color::GAMMA_CORRECTION`, as iced_wgpu's compositor does, and the e2e checks the colour. **The Win32 backend on `main` still has it**: its [committed sheet](../verification/phase3/win32-backend/08b-settings-sheet.png) is `[82,87,102]` where Linux draws about `[22,25,36]`. That fix is not in this branch.
+**A bug this run found: washed-out colours.** The backend took an sRGB surface format, as the Win32 one does. iced's `web-colors` feature (on by default) makes its pipelines write colours that are already sRGB-encoded, so the GPU encoded them a second time: the sheet's background came out as `[70,73,84]` instead of `[15,17,22]` ([before](../verification/phase4/appkit-backend/mac/before-04-settings-srgb-surface.png), [after](../verification/phase4/appkit-backend/mac/04-settings.png)). `gpu.rs` now picks the format by `iced_graphics::color::GAMMA_CORRECTION`, as iced_wgpu's compositor does, and the e2e checks the colour. **The Win32 backend on `main` still has it**: its [committed sheet](../verification/phase3/win32-backend/08b-settings-sheet.png) has the background `[69,73,85]` and cards `[86,91,106]`, where Linux draws `[15,17,23]` and `[24,27,37]`. That fix is not in this branch.
 
 ## Not checked
 

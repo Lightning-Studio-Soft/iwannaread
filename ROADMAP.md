@@ -433,7 +433,7 @@ The backend implements the frozen surface API's `SurfaceBackend` and runs inside
 
 ## Phase 4: macOS (AppKit backend)
 
-The backend implements the frozen surface API's `SurfaceBackend`; its duties are in [`docs/surface-api.md`](docs/surface-api.md) "Phase 4: what the AppKit backend must implement". Until then `iwr_surface::AppKit` is a stub that refuses every spec.
+The backend implements the frozen surface API's `SurfaceBackend`; its duties are in [`docs/surface-api.md`](docs/surface-api.md) "Phase 4: what the AppKit backend must implement". The overlay backend is built and ran on a Mac ([report](docs/phase4/appkit-backend.md)).
 
 **Spikes**
 - [ ] **S8 ·** AppKit backend overlay:
