@@ -207,6 +207,33 @@ pub struct WindowEntry {
     pub alpha: f32,
 }
 
+/// Where a window is, from the window list.
+#[derive(Debug, Clone, PartialEq)]
+pub enum WindowState {
+    OnScreen(WindowEntry),
+    /// Listed but off screen: minimised, hidden, on another Space, or closed
+    /// by an app that keeps the window. macOS gives the same answer for all
+    /// of them (docs/phase4/platform.md "What the runs found"), so none ends
+    /// a capture.
+    Away,
+    /// In no list: closed and released, or its app quit.
+    Closed,
+}
+
+/// `asked` is the answer for that one window, which macOS 26 leaves empty for
+/// every window off screen; `all` looks in the list of all windows and is
+/// called only then.
+pub fn window_state(
+    asked: Option<WindowEntry>,
+    all: impl FnOnce() -> Option<WindowEntry>,
+) -> WindowState {
+    match asked.or_else(all) {
+        Some(w) if w.on_screen => WindowState::OnScreen(w),
+        Some(_) => WindowState::Away,
+        None => WindowState::Closed,
+    }
+}
+
 impl WindowEntry {
     /// Whether the picker lists it: a normal, visible, not see-through
     /// window of another process, at least 32 points each way (the menu
@@ -419,6 +446,38 @@ mod tests {
         assert_eq!(frame_time(Some(Duration::from_secs(1_000)), s, a), a);
         assert_eq!(frame_time(Some(Duration::from_secs(10)), s, a), a);
         assert_eq!(frame_time(None, s, a), a);
+    }
+
+    #[test]
+    fn only_a_window_in_no_list_is_closed() {
+        let on = WindowEntry {
+            number: 10,
+            pid: 500,
+            layer: 0,
+            bounds: Rect::new(0.0, 0.0, 800.0, 600.0),
+            title: "GAME".into(),
+            owner: "Game".into(),
+            on_screen: true,
+            alpha: 1.0,
+        };
+        let off = WindowEntry {
+            on_screen: false,
+            ..on.clone()
+        };
+        // Minimised, ordered out, or closed but kept: only in the full list.
+        assert_eq!(window_state(None, || Some(off.clone())), WindowState::Away);
+        // Systems that answer for the one window even off screen.
+        assert_eq!(window_state(Some(off), || None), WindowState::Away);
+        // Closed and released, or its app quit.
+        assert_eq!(window_state(None, || None), WindowState::Closed);
+        // On screen: the full list is not read.
+        let state = window_state(Some(on.clone()), || panic!("read the full list"));
+        assert_eq!(state, WindowState::OnScreen(on.clone()));
+        // Back on screen between the two reads.
+        assert_eq!(
+            window_state(None, || Some(on.clone())),
+            WindowState::OnScreen(on)
+        );
     }
 
     #[test]

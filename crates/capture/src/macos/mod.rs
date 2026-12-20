@@ -98,7 +98,10 @@ impl GeometryProvider for QuartzWindowProvider {
     ) -> Result<Option<WindowGeometry>, GeometryError> {
         let own = std::process::id() as i32;
         let found = match window.handle.as_deref().and_then(maths::parse_handle) {
-            Some(n) => cg::window(n),
+            Some(n) => match cg::window(n) {
+                maths::WindowState::OnScreen(w) => Some(w),
+                _ => None,
+            },
             None => cg::on_screen_windows().into_iter().find(|w| {
                 w.pid != own
                     && w.layer == 0

@@ -273,8 +273,9 @@ fn not_allowed() -> CaptureError {
 }
 
 /// How a display capture leaves this process's windows (the overlay,
-/// Settings) out. `sharingType = .none` is not enough: ScreenCaptureKit
-/// records such windows anyway on macOS 15 and later.
+/// Settings) out. `sharingType = .none` is not a promise:
+/// ScreenCaptureKit is reported to record such windows on macOS 15 and later
+/// (macOS 26.6 did not in our run).
 #[derive(Debug, Clone, PartialEq, Eq)]
 enum Exclusion {
     /// The filter excludes this app, so its later windows too.
@@ -447,12 +448,14 @@ impl Default for SckCapture {
     }
 }
 
-/// The window's place and its display, read now.
+/// The window's place and its display, read now (no place while it is off
+/// screen); `None` once it is closed.
 fn read_window(number: u32) -> Option<(Option<Rect>, f32, Option<DisplayInfo>)> {
-    let w = cg::window(number)?;
-    if !w.on_screen {
-        return Some((None, 1.0, None));
-    }
+    let w = match cg::window(number) {
+        maths::WindowState::OnScreen(w) => w,
+        maths::WindowState::Away => return Some((None, 1.0, None)),
+        maths::WindowState::Closed => return None,
+    };
     let displays = cg::displays();
     let d = maths::display_for(&displays, &w.bounds).cloned();
     let scale = d.as_ref().map_or(1.0, DisplayInfo::scale);

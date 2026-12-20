@@ -16,7 +16,7 @@ use objc2_core_graphics::{
 };
 use objc2_foundation::{NSArray, NSDictionary, NSNumber, NSString, ns_string};
 
-use super::maths::{DisplayInfo, WindowEntry};
+use super::maths::{self, DisplayInfo, WindowEntry, WindowState};
 
 type Dict = NSDictionary<NSString, AnyObject>;
 
@@ -78,18 +78,17 @@ pub fn on_screen_windows() -> Vec<WindowEntry> {
     )
 }
 
-/// One window, on screen or not (a minimised window has `on_screen` false).
-/// `None` once it is closed.
-pub fn window(number: u32) -> Option<WindowEntry> {
+/// Where one window is now.
+pub fn window(number: u32) -> WindowState {
     let find = |option, relative| {
         entries(option, relative)
             .into_iter()
             .find(|w: &WindowEntry| w.number == number)
     };
-    // Asked for one window, macOS 26 answers with an empty list while it is
-    // minimised or hidden; only the list of all windows still has it.
-    find(CGWindowListOption::OptionIncludingWindow, number)
-        .or_else(|| find(CGWindowListOption::OptionAll, kCGNullWindowID))
+    maths::window_state(
+        find(CGWindowListOption::OptionIncludingWindow, number),
+        || find(CGWindowListOption::OptionAll, kCGNullWindowID),
+    )
 }
 
 /// The active displays with their bounds in points and their mode's pixels.
