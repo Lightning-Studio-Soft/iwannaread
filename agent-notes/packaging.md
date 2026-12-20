@@ -1,5 +1,5 @@
 # Packaging
-Read before working on the Flatpak and Flathub form, the Nix package, the .deb, AppImage and AUR package, the desktop file and metainfo, or the first-run model download.
+Read before working on the Flatpak and Flathub form, the Nix package, the .deb, AppImage and AUR package, the Windows installer, the desktop file and metainfo, or the first-run model download.
 
 ## Packaging: what to know
 
@@ -88,6 +88,15 @@ Report: docs/phase2/local-ai.md "Part 3". "Run by iwannaread" needs `llama-serve
 
 The shipped AppImage is the conventional one ("Native packages" above). The old nix-appimage bundle (`scripts/packaging/appimage.sh`) finds no GPU (`Available adapters: []`) and paints the game black: don't revive it. Rootless podman does not work in this sandbox (`Error: no such file or directory`, even with scratch `--root`/`--runroot`): use the VMs.
 
+## Windows installer
+
+Report: docs/phase3/windows-package.md; decision: docs/decisions/0006. Files: `packaging/windows/` (the NSIS script, README, finish bitmap), `scripts/packaging/windows.sh` (build|stage|setup|zip|tools), `scripts/packaging/windows-wine-test.sh`, `scripts/packaging/windows-test.ps1` (runner only), `.github/workflows/windows-package.yml`, `crates/cli` (`iwannaread-start`, `iwannaread-setup-helper`, `windows/resources.rs` and the `.ico`, also linked into `iwannaread.exe` by `crates/app/build.rs`).
+- Here, without Windows: build the programs with MinGW (`nix develop .#windows -c cargo build --target x86_64-pc-windows-gnu -p iwannaread -p iwannaread-cli`, with `ORT_LIB_LOCATION` from `scripts/ci/ort.sh win-x64`), then `scripts/packaging/windows.sh tools bash scripts/packaging/windows.sh stage|setup|zip …`. The Wine test needs an "older" setup: copy the stage dir to `<stage>-old` (and `<stage>.helper.exe` to `<stage>-old.helper.exe`), add `old-only.txt`, `setup <stage>-old OUT 0.0.9`; then `nix shell --inputs-from . nixpkgs#wineWow64Packages.stable -c scripts/packaging/windows-wine-test.sh NEW OLD`. The setup program is 32-bit: the `.#windows` shell's `wine64` cannot run it.
+- **No Microsoft runtime DLL in any package** (the FSF's GPL FAQ; 0006): our programs are `+crt-static` (`windows.sh build` sets it for MSVC), and `windows-test.ps1` fails if one imports `VCRUNTIME140`.
+- NSIS reads `/D=` and `_?=` to the end of the command line, unquoted: under Wine pass a path with a space as two arguments, or Wine quotes it. `_?=` runs an uninstaller in place, so the caller waits; without it the uninstaller copies itself to TEMP and returns at once.
+- The overlay does not run under Wine (`iced_wgpu image shader … E5008`, with vulkan, gl and tiny-skia alike): the "the app quits when asked" path is the runner's. A busy app for the forced close: `HTTPS_PROXY=http://10.255.255.1:9 wine iwannaread.exe download-models`.
+- Never run `windows-test.ps1` or a setup on a machine someone uses: it installs, edits the user's PATH and Credential Manager. It refuses outside a GitHub-hosted runner.
+- The app takes its font only from `IWR_FONT_*` and prints usage with no arguments, which is why `iwannaread-start.exe` exists; if the app learns both, the Start menu can point at `iwannaread.exe` and `iwannaread-start.exe` can go.
 ## Third-party notices and the release
 
 Report: docs/phase2/packaging.md "Third-party notices" and "Release steps".

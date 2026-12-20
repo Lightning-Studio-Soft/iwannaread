@@ -1,0 +1,135 @@
+# The Windows packages (docs/phase3/windows-package.md): built with MSVC on Windows, packed with the
+# flake's NSIS on Linux, then installed, upgraded over the running app and removed on a fresh
+# Windows runner. It publishes nothing: the files are this run's artifacts. A release workflow can
+# call it (`workflow_call`) and take the `windows-packages` artifact.
+#
+# It runs for a pull request that changes the packaging itself. Changes to the app are covered by
+# ci.yml's native job; ci.yml stays the one required check.
+name: windows-package
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/windows-package.yml
+      - packaging/windows/**
+      - scripts/packaging/windows*
+      - scripts/ci/ort.sh
+      - crates/cli/**
+      - crates/app/build.rs
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-package-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  CARGO_NET_RETRY: "5"
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: stable
+      - name: Cache the cargo registry and the built dependencies
+        uses: Swatinem/rust-cache@2201cc584a476d1b508be977bbe4b7d1c7a52e9c # v2.9.3
+        with:
+          shared-key: windows-package
+          save-if: ${{ github.event_name == 'workflow_dispatch' }}
+          cache-on-failure: true
+      - name: ONNX Runtime (Microsoft's NuGet package, sha256 checked)
+        run: |
+          scripts/ci/ort.sh win-x64 | tee ort.env
+          grep -v '^ORT_DIR=' ort.env >> "$GITHUB_ENV"
+          sed -n 's/^ORT_DIR=//p' ort.env >> "$GITHUB_PATH"
+      - name: Test the companion programs
+        run: cargo test --locked -p iwannaread-cli
+      - name: Build the programs (release, the C runtime linked in)
+        run: scripts/packaging/windows.sh build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-programs
+          path: |
+            target/x86_64-pc-windows-msvc/release/iwannaread.exe
+            target/x86_64-pc-windows-msvc/release/iwannaread-cli.exe
+            target/x86_64-pc-windows-msvc/release/iwannaread-start.exe
+            target/x86_64-pc-windows-msvc/release/iwannaread-setup-helper.exe
+          retention-days: 7
+          if-no-files-found: error
+
+  pack:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: DeterminateSystems/nix-installer-action@e50d5f73bfe71c2dd0aa4218de8f4afa59f8f81d # v16
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: windows-programs
+          path: bin
+      - name: Stage and pack
+        run: |
+          cat > pack.sh << 'EOF'
+          set -euo pipefail
+          w=scripts/packaging/windows.sh
+          bash $w stage bin stage
+          bash $w setup stage out
+          bash $w zip stage out
+          # The upgrade test's older version: the same files and one more.
+          cp -r stage stage-old && cp stage.helper.exe stage-old.helper.exe
+          echo old > stage-old/old-only.txt
+          bash $w setup stage-old out-old 0.0.9
+          (cd out && sha256sum -- * | tee SHA256SUMS)
+          EOF
+          scripts/packaging/windows.sh tools bash pack.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-packages
+          path: out
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-old-setup
+          path: out-old
+          retention-days: 1
+          if-no-files-found: error
+
+  test:
+    needs: pack
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          pattern: windows-*
+          path: got
+      - name: Install, upgrade, run, uninstall
+        shell: pwsh
+        run: >
+          scripts/packaging/windows-test.ps1
+          -Setup (Get-Item got/windows-packages/*-setup.exe).FullName
+          -Old (Get-Item got/windows-old-setup/*-setup.exe).FullName
+          -Zip (Get-Item got/windows-packages/*.zip).FullName
+          -Out evidence
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: windows-package-evidence
+          path: evidence
+          retention-days: 7
+          if-no-files-found: ignore

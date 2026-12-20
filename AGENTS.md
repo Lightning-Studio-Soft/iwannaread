@@ -93,7 +93,7 @@ Every e2e, live, VM, Wine, fuzz, snapshot and packaging command: agent-notes/tes
 | `app.md` | the binary and `ctl`, displays, external sources, Settings, setup, the overlay's GPU, picker, themes, auto-contrast |
 | `iced.md` | the iced forks, shaders, iced_test snapshots |
 | `phone-view.md` | iwr-remote and its headless Chromium tests |
-| `packaging.md` | Flatpak, Nix package, AppImage, first-run model download |
+| `packaging.md` | Flatpak, Nix package, AppImage, Windows installer, first-run model download |
 | `wine.md` | Windows tests and cross-checks, Textractor, the Win32 overlay |
 | `machines.md` | the KDE and Fedora VMs, real KDE desktops, Windows and Mac test machines |
 | `dev-env.md` | Nix shells and gotchas, toolchain, GPU, Python |

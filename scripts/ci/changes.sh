@@ -29,6 +29,8 @@ cross_pkgs="iwr-core iwr-capture iwr-translate iwr-bus iwr-surface iwr-ui"
 #   pkg:<name>   that member, for a file a test reads from outside its crate
 #   deny licences notices packaging   the check of that name
 #   q-cer q-mini q-mt                 the quality job's OCR CER gates, mini games OCR, MT eval
+#   -            nothing here (packaging/windows and scripts/packaging/windows* have their own
+#                workflow, windows-package.yml, which names its paths itself)
 #   docs         nothing runs; only here so a reader sees the path was thought about
 rules='
 ^\.github/(workflows|actions)/                          full
@@ -47,12 +49,14 @@ rules='
 ^tools/mt-eval/                                         q-mt
 ^(crates|tools)/[^/]+/.*\.md$                           docs
 ^crates/local-ai/src/runtime\.rs$                      pkg:iwr-local-ai packaging
+^crates/cli/windows/                                    pkg:iwannaread-cli pkg:iwannaread
 ^(crates|tools)/                                        crate
 ^eval/ocr/                                              pkg:iwr-vision q-cer
 ^eval/mt/                                               pkg:iwr-translate pkg:iwr-local-ai q-mt
 ^docs/verification/phase0/ocr/samples/                  pkg:iwr-vision q-cer
 ^docs/                                                  docs
 ^packaging/notices/                                     notices packaging
+^packaging/windows/                                     -
 ^packaging/                                             packaging
 ^scripts/notices\.sh$                                   notices
 ^scripts/packaging/(flatpak-sources-check|llama-pin)\.sh$   packaging

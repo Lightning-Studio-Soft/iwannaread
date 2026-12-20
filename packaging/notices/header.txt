@@ -12,7 +12,7 @@ and `iwannaread --credits` prints it.
 
   Part 1. ONNX Runtime and llama.cpp (the inference engines every package ships)
   Part 2. Models (downloaded on first use, never bundled)
-  Part 3. Fonts (bundled in the Flatpak and the AppImage)
+  Part 3. Fonts (bundled in the Flatpak, the AppImage and the Windows packages)
   Part 4. Rust crates (compiled into the binary)
 
 ================================================================================
@@ -20,12 +20,15 @@ PART 1. ONNX RUNTIME AND LLAMA.CPP
 ================================================================================
 
 ONNX Runtime (Microsoft) runs the OCR and OPUS-MT models. The .deb, the
-AppImage, the AUR package and the Flatpak ship its shared library; the Nix
-package uses nixpkgs' onnxruntime. Its licence is MIT. ONNX Runtime's own
+AppImage, the AUR package, the Flatpak and the Windows packages ship its shared
+library; the Nix package uses nixpkgs' onnxruntime. Its licence is MIT. ONNX Runtime's own
 ThirdPartyNotices.txt, which lists what is compiled into it, is installed next
 to its LICENSE by each package (share/doc/iwannaread/onnxruntime/ in the .deb
 and the AppImage, share/licenses/iwannaread/ in the AUR package,
-share/licenses/com.lightningstudiosoft.iwannaread/onnxruntime/ in the Flatpak).
+share/licenses/com.lightningstudiosoft.iwannaread/onnxruntime/ in the Flatpak,
+licenses/onnxruntime/ in the Windows packages). On Windows the library uses
+Microsoft's Visual C++ runtime, which no iwannaread package contains: it comes
+from Microsoft's own installer.
 
 MIT License
 
