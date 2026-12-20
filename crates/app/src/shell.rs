@@ -36,7 +36,7 @@ pub static OVERLAY_GONE: std::sync::atomic::AtomicBool = std::sync::atomic::Atom
 /// Keeps the tray alive for as long as it is held.
 pub struct Shell {
     #[cfg(any(target_os = "linux", target_os = "macos", windows))]
-    tray: Option<TrayIcon>,
+    tray: Option<std::sync::Arc<TrayIcon>>,
 }
 
 /// The tray's Pause checkbox, on a system with no tray: there is never one.
@@ -56,7 +56,7 @@ impl Shell {
     /// elsewhere (`ctl pause`, the phone): `None` without a tray.
     pub fn tray_pause(&self) -> Option<TrayPause> {
         #[cfg(any(target_os = "linux", target_os = "macos", windows))]
-        return self.tray.as_ref().map(TrayIcon::pause_handle);
+        return self.tray.as_ref().map(|t| t.pause_handle());
         #[cfg(not(any(target_os = "linux", target_os = "macos", windows)))]
         None
     }
@@ -154,6 +154,9 @@ pub fn start(
         match spawned {
             Ok(icon) => {
                 tracing::info!("tray item registered");
+                let icon = std::sync::Arc::new(icon);
+                #[cfg(target_os = "macos")]
+                tray_test_hook(&icon);
                 Some(icon)
             }
             Err(e) => {
@@ -204,6 +207,31 @@ pub fn start(
     Shell {
         #[cfg(any(target_os = "linux", target_os = "macos", windows))]
         tray,
+    }
+}
+
+/// Tests (`IWR_TRAY_TEST=FILE`, scripts/mac/run-e2e.sh): once FILE exists, log
+/// where the item is in the menu bar and choose it as a click would. The menu
+/// bar is the system's, and a test injects no clicks there.
+#[cfg(target_os = "macos")]
+fn tray_test_hook(icon: &std::sync::Arc<TrayIcon>) {
+    let Some(file) = std::env::var_os("IWR_TRAY_TEST").map(std::path::PathBuf::from) else {
+        return;
+    };
+    let icon = std::sync::Arc::downgrade(icon);
+    let spawned = std::thread::Builder::new()
+        .name("iwr-tray-test".into())
+        .spawn(move || {
+            while !file.exists() {
+                std::thread::sleep(Duration::from_millis(100));
+            }
+            if let Some(icon) = icon.upgrade() {
+                tracing::info!(rect = ?icon.icon_rect(), "tray item chosen by the test");
+                icon.post_select();
+            }
+        });
+    if let Err(e) = spawned {
+        tracing::warn!(%e, "cannot start the tray test thread");
     }
 }
 

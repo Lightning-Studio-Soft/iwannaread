@@ -79,6 +79,14 @@ LOGS0=$([ -e "$LOGDIR" ] && echo yes || echo no)
 [ "$LOGS0" = yes ] && mv "$LOGDIR" "$SAVED/.logs"
 
 APID="" GPID="" BUNDLE=""
+# Only what the test's own app saved: the person's files are in $SAVED by now.
+clear_settings() {
+    local f
+    [ -d "$SAVED" ] || return 1
+    for f in "$CFG"/*; do
+        [ -e "$f" ] && [ "$(basename "$f")" != models ] && rm -rf "$f"
+    done
+}
 gone() { ! kill -0 "$1" 2>/dev/null; }
 stop_app() {
     [ -n "$APID" ] || return 0
@@ -97,9 +105,7 @@ cleanup() {
     stop_app
     [ -n "$GPID" ] && kill "$GPID" 2>/dev/null
     [ -n "$BUNDLE" ] && rm -rf "$BUNDLE"
-    for f in "$CFG"/*; do
-        [ -e "$f" ] && [ "$(basename "$f")" != models ] && rm -rf "$f"
-    done
+    clear_settings
     for f in "$SAVED"/*; do [ -e "$f" ] && mv "$f" "$CFG/"; done
     rm -rf "$LOGDIR"
     [ -d "$SAVED/.logs" ] && mv "$SAVED/.logs" "$LOGDIR"
@@ -156,14 +162,16 @@ sheet_shot() { sleep 0.8; shot "$1" "$(sheet_window)" sheet; }
 # A click gives a sheet the keyboard, Escape closes it. The app is an accessory
 # (no Dock icon), so macOS may go on naming the game as the frontmost app while
 # the sheet is key: the app's log says who has the keyboard.
-sheet_keys() { grep -c 'key status role=Sheet key=true' "$1"; }
-sheet_key_since() { [ "$(sheet_keys "$1")" -gt "$2" ]; }
+plain() { sed $'s/\x1b\\[[0-9;]*m//g' "$1"; }
+sheet_has_keys() { plain "$1" | grep 'appkit key status' | tail -1 | grep -q 'role=Sheet key=true'; }
+tray_chosen() { plain "$OUT/app.log" | grep -q 'tray item chosen'; }
+# AppKit's rectangle: (x, y, width, height), the menu bar at the top of the screen.
+tray_placed() { plain "$OUT/app.log" | grep 'tray item chosen' | grep -Eq 'rect=Some\(\([1-9][0-9.]*, [1-9][0-9.]*, [1-9][0-9.]*, [1-9][0-9.]*\)\)'; }
 close_sheet() { # what app-log
-    local x y w h k0
-    k0=$(sheet_keys "$2")
+    local x y w h
     IFS=, read -r x y w h <<<"$(sheet_window)"
     click_app $((x + w / 2)) $((y + 12))
-    check "a click on $1 gives it the keyboard" within 3 sheet_key_since "$2" "$k0"
+    check "a click on $1 gives it the keyboard" within 3 sheet_has_keys "$2"
     if key 0x35 "$APID"; then info "Escape posted with the app frontmost"
     elif [ -n "$GPID" ] && key 0x35 "$GPID"; then info "Escape posted with the game still named frontmost"; fi
     check "Escape closes $1" within 5 is '.settings_open | not'
@@ -187,12 +195,6 @@ line_or_choice() { more_lines "$1" || [ "$(game_screen)" = choice ]; }
 past_choice() {
     jq -s -e 'map(select(.event == "text_complete" and .kind == "dialogue")) | last | .text | test("どうする")' "$OUT/game.jsonl" >/dev/null && advance yes
 }
-# Menu-bar items: macOS 26 draws every app's in Control Center's process, so the
-# app's own is the window that was not there before the app started.
-MENUPIDS=$(pgrep -x ControlCenter | head -1),$(pgrep -x SystemUIServer | head -1)
-menu_items() { "$R" windows --pids "$MENUPIDS${APID:+,$APID}" | jq -c '[.[] | select(.layer == 25 and .onscreen) | {number, pid, bounds}]'; }
-new_item() { jq -c --argjson old "$ITEMS0" '[.[] | select(.number as $n | $old | all(.number != $n))][0] // empty' <<<"$(menu_items)"; }
-item_shown() { [ -n "$(new_item)" ]; }
 refocus() { front_is "$GPID" || { click $((GX + GW / 2)) $((GY + 12)) "$GPID"; within 3 front_is "$GPID"; }; }
 
 start_game() {
@@ -222,10 +224,9 @@ main_part() {
     click "$CX" "$CY" "$GPID"
     within 10 more_lines "$l0"
     game_shot 00-game-only
-    ITEMS0=$(menu_items)
 
     (
-        export IWR_NO_SETUP=1 IWR_DEBUG_EVENTS="file:$OUT/events.jsonl" IWR_APPKIT_SHOW_IN_CAPTURE=1 IWR_PHONE_BIND=127.0.0.1:0
+        export IWR_NO_SETUP=1 IWR_DEBUG_EVENTS="file:$OUT/events.jsonl" IWR_APPKIT_SHOW_IN_CAPTURE=1 IWR_PHONE_BIND=127.0.0.1:0 IWR_TRAY_TEST="$OUT/tray-go"
         exec "$IWR" run --window GAME-NOVEL --translator opus-mt --tm "$OUT/tm.sqlite" --max-fps 30 \
             --log "$PLOG" --overlay-log "$OLOG" 2>"$OUT/app.log"
     ) &
@@ -269,18 +270,16 @@ main_part() {
     key 0x00,0x060000 "$GPID" --modkeys
     check "and again back to Reading" within 5 is '.mode == "reading"'
 
-    # The menu-bar item, with a real click.
-    b=$(new_item)
-    info "the menu-bar item's window: ${b:-none}"
-    check "the menu-bar item is in the menu bar" item_shown
-    if [ -n "$b" ]; then
-        IFS=, read -r x y w h <<<"$(jq -r '.bounds | map(floor) | join(",")' <<<"$b")"
-        shot 04-menu-bar-item "$x,$y,$w,$h" item
-        "$R" click $((x + w / 2)) $((y + h / 2)) --expect "$(jq .pid <<<"$b")" --skip "$DOCKPID,$APID" >>"$OUT/clicks.jsonl"
-        check "a click on it switches to Arrange" within 5 is '.mode == "arrange"'
-        "$IWR" ctl read >/dev/null
-        within 5 is '.mode == "reading"'
-    fi
+    # The menu-bar item: the app says where it is and chooses it itself. No
+    # click: the menu bar is the system's, and what looks like a new item there
+    # may be macOS's own screen-recording sign.
+    touch "$OUT/tray-go"
+    within 5 tray_chosen
+    info "the menu-bar item: $(plain "$OUT/app.log" | grep 'tray item chosen' | sed 's/.*chosen by the test//')"
+    check "the menu-bar item has a place in the menu bar" tray_placed
+    check "choosing it switches to Arrange" within 5 is '.mode == "arrange"'
+    "$IWR" ctl read >/dev/null
+    check "and ctl read goes back" within 5 is '.mode == "reading"'
 
     # Settings, with "Choose a model file" from it.
     refocus
@@ -430,6 +429,12 @@ finder_part() {
     local pid2 log=$LOGDIR/iwannaread.log
     BUNDLE="$OUT/../bundle/iwannaread run test.app"
     unset IWR_CONTROL_SOCKET
+    # A first start: without the settings the main part's app saved.
+    clear_settings
+    # The test game stays in front, so a key meant for the app can only land in it
+    # or in the game.
+    [ -n "$GPID" ] || start_game
+    refocus
     rm -rf "$BUNDLE"
     mkdir -p "$BUNDLE/Contents/MacOS" "$BUNDLE/Contents/Frameworks"
     cp "$IWR" "$BUNDLE/Contents/MacOS/iwannaread"
@@ -469,7 +474,7 @@ P
         sleep 0.5
     done
     check "the setup has a permission step" is '.setup_step == "permission"'
-    sheet_shot 10-finder-setup-permission
+    sheet_shot 11-finder-setup-permission
     "$IWR" ctl setting setup finish >/dev/null
     sleep 1
     # Read on press is saved, so the next start has its note to say.
@@ -486,7 +491,7 @@ read_on = "presses"/' "$CFG/config.toml"
     check "without Screen Recording Settings opens by itself" within 30 is '.settings_open and .setup_step == null and .screen_recording != null'
     check "read on press says why Enter is not watched" within 10 is '.press_note != null and (.press_note | test("Input Monitoring"))'
     info "what it says: $(S .press_note)"
-    sheet_shot 11-finder-no-screen-recording
+    sheet_shot 12-finder-no-screen-recording
     close_sheet "Settings without the permission" "$log"
     # Opened again from Finder while it runs.
     open "$BUNDLE"
@@ -535,7 +540,7 @@ fresh_part() {
             info "the notice: $(S -r .text)"
             sleep 1
             S -r '.panel | [.x - 20, .y - 20, .width + 40, .height + 40] | map(floor) | join(",")' >"$OUT/notice-rect.txt"
-            game_shot 12-download-notice
+            game_shot 13-download-notice
         fi
         [ $child = yes ] && ! pgrep -f '[i]wannaread download-models' >/dev/null && more "$PLOG" capture_started 0 && break
         sleep 0.3
@@ -565,12 +570,12 @@ fresh_part() {
     check "Settings shows llama.cpp's server downloading" [ $prog = yes ]
     check "Local AI gets to Ready" [ "$phase" = ready ]
     check "its server is the app's child" [ "$(ps -o ppid= -p "$(pgrep -x llama-server | head -1)" | tr -d ' ')" = "$APID" ]
-    sheet_shot 13-settings-local-ai
+    sheet_shot 14-settings-local-ai
     t0=$(translations)
     click "$CX" "$CY" "$GPID"
     check "Local AI translates the game's next line" within 120 jq -s -e --argjson n "$t0" 'map(select(.event == "translation"))[$n:] | any(.translator != "opus-mt" and .translator != "translation-memory" and (.fallback | not))' "$PLOG"
     info "by Local AI: $(jq -s -c 'map(select(.event == "translation" and .translator != "opus-mt")) | last | {translator, text, ms: .timing.total_ms}' "$PLOG")"
-    game_shot 14-local-ai
+    game_shot 15-local-ai
 
     # The file chooser: a typed path.
     gguf=$(find "$m" -name '*.gguf' | head -1)
@@ -578,7 +583,7 @@ fresh_part() {
     check "the Open panel opens" within 15 panel_up
     sleep 1
     IFS=, read -r x y w h <<<"$(panel_rect)"
-    shot 15-open-panel "$x,$y,$w,$h" panel
+    shot 16-open-panel "$x,$y,$w,$h" panel
     # "/" opens the panel's "go to folder" field.
     "$TYPE" / --expect-front "$APID"
     sleep 0.8

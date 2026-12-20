@@ -2895,6 +2895,8 @@ mod tests {
         use iwr_store::ReadOn;
         let note = "Enter isn't watched: allow it.";
         let form = SettingsForm {
+            // What a Mac's watcher says: nothing rules presses out there.
+            presses_unavailable: None,
             press_note: Some(note),
             read_on: ReadOn::Presses,
             ..SettingsForm::default()
@@ -3089,6 +3091,7 @@ mod snapshots {
         let base = SettingsForm {
             capture_ask: CaptureAsk::ScreenRecording,
             screen_recording: Some(WHY),
+            presses_unavailable: None,
             advanced_open: true,
             ..SettingsForm::default()
         };
