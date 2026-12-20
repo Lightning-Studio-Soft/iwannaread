@@ -23,11 +23,13 @@ $version = (Split-Path -Leaf $Setup) -replace '^iwannaread-(.*)-x86_64-setup\.ex
 
 $script:checks = 0
 $script:failed = @()
-function Check([string]$text, [scriptblock]$what) {
+# A script block sees the variables of the function that runs it, so the names here must not be
+# ones a check reads (a parameter called $text hid the program output the checks compare).
+function Check([string]$checkName, [scriptblock]$checkBlock) {
   $script:checks++
-  $ok = $false
-  try { $ok = [bool](& $what) } catch { "     $_" }
-  if ($ok) { "ok   $text" } else { "FAIL $text"; $script:failed += $text }
+  $checkOk = $false
+  try { $checkOk = [bool](& $checkBlock) } catch { "     $_" }
+  if ($checkOk) { "ok   $checkName" } else { "FAIL $checkName"; $script:failed += $checkName }
 }
 # Runs a program to its end (a GUI one too) and gives its exit code. Fails after 3 minutes.
 function Run([string]$exe, [string]$arguments) {
