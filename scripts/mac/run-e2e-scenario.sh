@@ -562,8 +562,11 @@ fresh_part() {
             notice=yes
             info "the notice: $(S -r .text)"
             sleep 1
-            S -r '.panel | [.x - 20, .y - 20, .width + 40, .height + 40] | map(floor) | join(",")' >"$OUT/notice-rect.txt"
-            game_shot 13-download-notice
+            # The notice has no game to follow and can sit outside its window:
+            # the shot is the notice itself.
+            S -r '.panel | [.x, .y, .width, .height] | map(floor) | join(",")' >"$OUT/notice-rect.txt"
+            park
+            shot 13-download-notice "$(cat "$OUT/notice-rect.txt")" sheet
         fi
         [ $child = yes ] && ! pgrep -f '[i]wannaread download-models' >/dev/null && more "$PLOG" capture_started 0 && break
         sleep 0.3
@@ -601,7 +604,12 @@ fresh_part() {
     click "$CX" "$CY" "$GPID"
     check "Local AI translates the game's next line" within 120 jq -s -e --argjson n "$t0" 'map(select(.event == "translation"))[$n:] | any(.translator != "opus-mt" and .translator != "translation-memory" and (.fallback | not))' "$PLOG"
     info "by Local AI: $(jq -s -c 'map(select(.event == "translation" and .translator != "opus-mt")) | last | {translator, text, ms: .timing.total_ms}' "$PLOG")"
-    game_shot 15-local-ai
+    # The bar itself: this app has no profile for the game, so it can sit
+    # outside the game's window.
+    S -r '.panel | [.x, .y, .width, .height] | map(floor) | join(",")' >"$OUT/bar-rect.txt"
+    info "the bar is at $(cat "$OUT/bar-rect.txt"), the game at $GX,$GY,$GW,$GH"
+    park
+    shot 15-local-ai "$(cat "$OUT/bar-rect.txt")" sheet
 
     # The file chooser: a typed path.
     gguf=$(find "$m" -name '*.gguf' | head -1)
