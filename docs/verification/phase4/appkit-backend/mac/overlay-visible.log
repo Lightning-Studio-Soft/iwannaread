@@ -1,0 +1,22 @@
+2026-12-20T18:54:08.414345Z  INFO iwannaread::overlay: control socket listening path=~/iwannaread-phase0/current/.cache/overlay-e2e/run4/iwannaread.sock
+2026-12-20T18:54:08.439411Z  INFO iced_layershell::appkit: appkit output name="display-1" display=1 frame=(0.0, 0.0, 1710.0, 1107.0) visible=(0.0, 34.0, 1710.0, 984.0) scale=2.0 primary=true
+2026-12-20T18:54:08.439574Z  INFO iced_layershell::appkit: appkit backend started outputs=1 frontmost_pid=59374
+2026-12-20T18:54:08.465099Z  INFO iced_layershell::appkit: appkit graphics gpu="Metal Apple M5 (IntegratedGpu), Bgra8Unorm, PostMultiplied, offered [Opaque, PostMultiplied]"
+2026-12-20T18:54:08.466233Z  INFO iced_layershell::appkit: appkit window opened namespace="iwannaread-overlay" role=Overlay x=0.0 y=0.0 width=1710.0 height=1107.0 output="display-1" scale=2.0 topmost=true level=1000 sharing_type=1 collection=262481 ignores_mouse=true can_become_key=false gpu="Metal Apple M5 (IntegratedGpu), Bgra8Unorm, PostMultiplied, offered [Opaque, PostMultiplied]"
+2026-12-20T18:54:08.469483Z  INFO iced_layershell::appkit: appkit backing properties changed
+2026-12-20T18:54:08.469582Z  INFO iced_layershell::appkit: appkit output name="display-1" display=1 frame=(0.0, 0.0, 1710.0, 1107.0) visible=(0.0, 34.0, 1710.0, 984.0) scale=2.0 primary=true
+2026-12-20T18:54:08.484277Z  INFO iced_layershell::appkit: appkit backing properties changed
+2026-12-20T18:54:08.484426Z  INFO iced_layershell::appkit: appkit output name="display-1" display=1 frame=(0.0, 0.0, 1710.0, 1107.0) visible=(0.0, 34.0, 1710.0, 984.0) scale=2.0 primary=true
+2026-12-20T18:54:16.514117Z  INFO iced_layershell::appkit: appkit window opened namespace="iwannaread-settings" role=Sheet x=1190.0 y=34.0 width=520.0 height=984.0 output="display-1" scale=2.0 topmost=true level=1002 sharing_type=1 collection=262481 ignores_mouse=false can_become_key=true gpu="Metal Apple M5 (IntegratedGpu), Bgra8Unorm, PostMultiplied, offered [Opaque, PostMultiplied]"
+2026-12-20T18:54:16.518033Z  INFO iced_layershell::appkit: appkit backing properties changed
+2026-12-20T18:54:16.518076Z  INFO iced_layershell::appkit: appkit output name="display-1" display=1 frame=(0.0, 0.0, 1710.0, 1107.0) visible=(0.0, 34.0, 1710.0, 984.0) scale=2.0 primary=true
+2026-12-20T18:54:17.584966Z  INFO iced_layershell::appkit: appkit key status role=Sheet key=true frontmost_pid=59374 app_active=true
+2026-12-20T18:54:18.964873Z  INFO iced_layershell::appkit: appkit key status handed back why="closed" was_active=false frontmost_pid=59374
+2026-12-20T18:54:18.964918Z  INFO iced_layershell::appkit: appkit window closed
+2026-12-20T18:54:27.346216Z  INFO iced_layershell::appkit: appkit window closed
+2026-12-20T18:54:27.354136Z  WARN calloop::sources::ping::pipe: Failed to write a ping: Os { code: 32, kind: BrokenPipe, message: "Broken pipe" }
+2026-12-20T18:54:27.354193Z  WARN calloop::sources::ping::pipe: Failed to write a ping: Os { code: 32, kind: BrokenPipe, message: "Broken pipe" }
+2026-12-20T18:54:27.354226Z  WARN calloop::sources::ping::pipe: Failed to write a ping: Os { code: 32, kind: BrokenPipe, message: "Broken pipe" }
+2026-12-20T18:54:27.354240Z  WARN calloop::sources::ping::pipe: Failed to write a ping: Os { code: 32, kind: BrokenPipe, message: "Broken pipe" }
+2026-12-20T18:54:27.354264Z  WARN calloop::sources::ping::pipe: Failed to write a ping: Os { code: 32, kind: BrokenPipe, message: "Broken pipe" }
+2026-12-20T18:54:27.354303Z  WARN calloop::sources::ping::pipe: Failed to write a ping: Os { code: 32, kind: BrokenPipe, message: "Broken pipe" }

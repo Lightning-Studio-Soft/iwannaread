@@ -1,0 +1,73 @@
+[13:54:06] CHECK game_frontmost_at_start = true 
+[13:54:06] CHECK game_window_settled = true 
+[13:54:06] game {"pid":59374,"rect":[160,120,960,600],"scale":2,"colour":[82,120,175],"screens":1}
+[13:54:09] CHECK backend_is_appkit = true "appkit"
+[13:54:09] CHECK every_screen_is_an_output = true [["display-1",{"x":0.0,"y":0.0,"width":1710.0,"height":1107.0}]]
+[13:54:09] CHECK surface_covers_its_screen = true {"output":{"x":0.0,"y":0.0,"width":1710.0,"height":1107.0},"surface":{"width":1710.0,"height":1107.0}}
+[13:54:09] CHECK starts_in_reading_mode = true 
+[13:54:09] CHECK game_still_frontmost_after_overlay_start = true 
+[13:54:09] CHECK game_kept_key_and_active_while_overlay_opened = true 
+[13:54:09] overlay_window "2026-12-20T18:54:08.466233Z  INFO iced_layershell::appkit: appkit window opened namespace=\"iwannaread-overlay\" role=Overlay x=0.0 y=0.0 width=1710.0 height=1107.0 output=\"display-1\" scale=2.0 topmost=true level=1000 sharing_type=1 collection=262481 ignores_mouse=true can_become_key=false gpu=\"Metal Apple M5 (IntegratedGpu), Bgra8Unorm, PostMultiplied, offered [Opaque, PostMultiplied]\""
+[13:54:09] CHECK overlay_level_1000 = true 
+[13:54:09] CHECK overlay_collection_all_spaces_fullscreen_aux_stationary = true 
+[13:54:09] CHECK overlay_ignores_mouse = true 
+[13:54:09] CHECK overlay_never_key = true 
+[13:54:09] CHECK overlay_window_layer_1000_on_screen = true [{"alpha":1,"bounds":[628,448,24,25],"layer":1001,"name":"iwannaread-input","number":3235,"onscreen":true,"owner":"IWR S6 Runner","pid":59436,"sharing_state":1},{"alpha":1,"bounds":[0,0,1710,1107],"layer":1000,"name":"iwannaread-overlay","number":3234,"onscreen":true,"owner":"IWR S6 Runner","pid":59436,"sharing_state":1}]
+[13:54:10] CHECK panel_shows_the_translation = true 
+[13:54:10] CHECK game_shows_beside_the_panel_exactly = true {"beside":[82,118,175],"game":[82,120,175]}
+[13:54:10] CHECK backplate_darker_than_game = true {"plate":[16,22,33]}
+[13:54:10] CHECK sck_control_sees_an_overlay_with_sharing_on = true {"at_panel":[16,22,33]}
+[13:54:10] CHECK reading_input_region_is_one_grip = true [{"x":628.0,"y":570.9,"width":24.0,"height":24.0}]
+[13:54:10] grip [640,582]
+[13:54:11] CHECK click_panel_body_reaches_game = true {"at":[467,623],"got":"game"}
+[13:54:12] CHECK click_transparent_area_reaches_game = true {"at":[240,200],"got":"game"}
+[13:54:12] CHECK game_still_frontmost_after_click_through = true 
+[13:54:13] CHECK keys_reach_the_game = true "abc"
+[13:54:13] CHECK overlay_got_no_key = true 
+[13:54:13] CHECK grip_window_is_the_overlays_input_panel = true {"layer":1001,"number":3235,"pid":59436,"x":640,"y":582}
+[13:54:14] CHECK click_grip_reaches_overlay = true {"at":[640,582],"got":"overlay"}
+[13:54:14] CHECK grip_click_enters_arrange = true "arrange"
+[13:54:14] CHECK arrange_input_region_covers_the_surface = true {"input_region":[{"x":0.0,"y":0.0,"width":1710.0,"height":1107.0}],"surface":{"width":1710.0,"height":1107.0}}
+[13:54:14] CHECK game_still_frontmost_after_grip_click = true 
+[13:54:14] CHECK game_kept_key_through_grip_click = true 
+[13:54:15] CHECK drag_moves_the_panel_by_180_-120 = true {"before":{"x":295.52,"y":570.9,"width":688.96,"height":89.1},"after":{"x":475.52,"y":450.90002,"width":688.96,"height":89.1}}
+[13:54:16] CHECK ctl_read_returns_to_reading = true 
+[13:54:16] CHECK game_still_frontmost_after_arrange = true 
+[13:54:17] CHECK ctl_settings_opens_the_sheet = true 
+[13:54:17] sheet_window "2026-12-20T18:54:16.514117Z  INFO iced_layershell::appkit: appkit window opened namespace=\"iwannaread-settings\" role=Sheet x=1190.0 y=34.0 width=520.0 height=984.0 output=\"display-1\" scale=2.0 topmost=true level=1002 sharing_type=1 collection=262481 ignores_mouse=false can_become_key=true gpu=\"Metal Apple M5 (IntegratedGpu), Bgra8Unorm, PostMultiplied, offered [Opaque, PostMultiplied]\""
+[13:54:17] CHECK sheet_level_1002_and_key_capable = true 
+[13:54:17] CHECK opening_the_sheet_leaves_the_game_frontmost = true 
+[13:54:17] CHECK game_kept_key_while_sheet_opened = true 
+[13:54:17] sheet_rect [1190,34,520,984]
+[13:54:18] CHECK sheet_took_key_on_click = true 
+[13:54:18] frontmost_after_sheet_click {"pid":59374,"overlay":59436,"game":59374}
+[13:54:18] CHECK sheet_background_is_the_themes_colour = true {"at":[15,17,22]}
+[13:54:18] CHECK sheet_keys_sent_to_a_test_app = true 
+[13:54:18] CHECK keys_while_sheet_is_key_do_not_reach_the_game = true ""
+[13:54:19] CHECK escape_sent_to_a_test_app = true 
+[13:54:20] CHECK escape_closes_the_sheet = true 
+[13:54:20] hand_back "2026-12-20T18:54:18.964873Z  INFO iced_layershell::appkit: appkit key status handed back why=\"closed\" was_active=false frontmost_pid=59374"
+[13:54:20] CHECK after_close_the_game_is_frontmost_again = true {"frontmost":59374}
+[13:54:20] CHECK after_close_our_app_is_not_active = true 
+[13:54:20] CHECK after_the_sheet_closes_keys_reach_the_game_again = true "z"
+[13:54:20] CHECK the_overlay_surface_got_no_key = true 
+[13:54:21] CHECK hidden_panel_shows_the_game = true 
+[13:54:22] CHECK peek_off_shows_the_overlay_again = true 
+[13:54:22] CHECK shown_panel_darker_again = true 
+[13:54:22] CHECK game_still_frontmost_after_peek = true 
+[13:54:24] CHECK fullscreen_game_frontmost = true 
+[13:54:25] CHECK overlay_on_screen_over_the_fullscreen_game = true 
+[13:54:25] CHECK panel_drawn_over_the_fullscreen_game = true {"plate":[16,22,33],"game_frame":[0,34,1710,1073]}
+[13:54:27] scale_move "one screen: the move between backing scales is not checked here"
+[13:54:27] CHECK overlay_exits_on_ctl_quit = true 
+[13:54:29] CHECK excluded_overlay_sharing_type_none = true 
+[13:54:29] CHECK excluded_overlay_window_sharing_state_none = true [{"alpha":1,"bounds":[628,570,24,25],"layer":1001,"name":"iwannaread-input","number":3273,"onscreen":true,"owner":"iwannaread","pid":60053,"sharing_state":0},{"alpha":1,"bounds":[0,0,1710,1107],"layer":1000,"name":"iwannaread-overlay","number":3272,"onscreen":true,"owner":"iwannaread","pid":60053,"sharing_state":0}]
+[13:54:29] CHECK capture_shows_only_the_game_under_the_panel = true {"at_panel":[81,118,175]}
+[13:54:29] screencapturekit_sees_the_overlay {"sees":false,"at_panel":[81,118,175],"beside":[82,118,175],"macos":"26.6"}
+[13:54:29] CHECK sck_capture_shows_the_game_beside_the_panel = true 
+[13:54:29] CHECK surface_reports_not_excluded_on_appkit = true 
+[13:54:29] CHECK excluded_overlay_still_on_screen_at_the_grip = true {"layer":1001,"number":3273,"pid":60053,"x":640,"y":582}
+[13:54:29] CHECK game_frontmost_at_the_end = true 
+[13:54:29] CHECK game_never_lost_active_outside_the_sheet = true 
+[13:54:29] cleanup
+[13:54:30] done in 24 s

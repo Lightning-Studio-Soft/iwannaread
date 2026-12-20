@@ -1,0 +1,24 @@
+{"event":"heartbeat","filled":false,"input_region":[],"live_frames":0,"mode":"reading","mono_ns":42,"outputs":[],"panel":{"height":140.0,"width":720.0,"x":280.0,"y":520.0},"presses":0,"surface":null}
+{"event":"layout","mono_ns":118917,"outputs":[{"id":"display-1","name":"display-1","rect":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0},"safe_area":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0},"scale":null,"work_area":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0}}]}
+{"event":"surface_requested","mono_ns":141750,"output":"display-1"}
+{"event":"surface","mono_ns":42480458,"output":"display-1","size":{"height":1107.0,"width":1710.0}}
+{"event":"layout","mono_ns":42501542,"outputs":[{"id":"display-1","name":"display-1","rect":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0},"safe_area":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0},"scale":null,"work_area":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0}}]}
+{"event":"layout","mono_ns":61917792,"outputs":[{"id":"display-1","name":"display-1","rect":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0},"safe_area":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0},"scale":null,"work_area":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0}}]}
+{"event":"pointer_enter","mono_ns":4920938167,"overlay":true,"x":0.0,"y":0.0}
+{"event":"pointer_press","mode":"reading","mono_ns":5023006625,"x":640.0,"y":582.0}
+{"event":"grip","mono_ns":5023030167}
+{"event":"mode","mode":"arrange","mono_ns":5023038500}
+{"event":"pointer_press","mode":"arrange","mono_ns":6295626833,"x":639.0,"y":614.0}
+{"area":null,"event":"drag_end","mono_ns":6769796708,"panel":{"height":89.0999984741211,"width":688.9600219726562,"x":475.5199890136719,"y":450.9000244140625}}
+{"event":"mode","mode":"reading","mono_ns":7487279917}
+{"event":"pointer_leave","mono_ns":7488091250,"overlay":true,"x":819.0,"y":494.0}
+{"event":"settings_open","mono_ns":8071760458,"right":true}
+{"event":"settings_saved","mono_ns":8102246625,"path":"~/Library/Application Support/iwannaread/config.toml"}
+{"event":"settings_sheet","mono_ns":8102339542,"size":{"height":984.0,"width":520.0}}
+{"event":"settings_saved","mono_ns":8120189542,"path":"~/Library/Application Support/iwannaread/config.toml"}
+{"event":"settings_saved","mono_ns":8129035000,"path":"~/Library/Application Support/iwannaread/config.toml"}
+{"event":"layout","mono_ns":8129056750,"outputs":[{"id":"display-1","name":"display-1","rect":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0},"safe_area":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0},"scale":null,"work_area":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0}}]}
+{"event":"pointer_enter","mono_ns":9025698583,"overlay":false,"x":819.0,"y":494.0}
+{"event":"settings_close","mono_ns":10522960000}
+{"event":"peek","mono_ns":12191409583,"on":true}
+{"event":"peek","mono_ns":12957347792,"on":false}
