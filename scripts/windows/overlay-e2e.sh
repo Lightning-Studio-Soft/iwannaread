@@ -153,6 +153,21 @@ for p in "$r"/shots/*.png; do
         test "$(magick "$p" -colorspace gray -format '%[fx:round(255*maxima)]' info:)" -ge 230 ;;
   esac
 done
+# The theme's colours on the screen (overlay-e2e.ps1 "colours:" checks read the
+# pixels live; these read the committed captures): the commonest colour that is
+# not the game's is the bar's backplate, and the settings sheet's background.
+# An sRGB surface format gave about 50,57,70 and 70,73,84 for these two.
+dominant() { magick "$1" -format %c histogram:info:- | sort -rn | grep -v 'srgb(40,120,200)' | head -1 | grep -o 'srgb([0-9,]*)' | tr -dc '0-9,'; }
+near3() { # got want tol
+  awk -F, -v w="$2" -v t="$3" 'BEGIN { split(w, a, ",") } { for (i = 1; i <= 3; i++) { d = $i - a[i]; if (d < 0) d = -d; if (d > t) exit 1 } }' <<<"$1"
+}
+for c in "01b-subtitle-opaque 8,10,15" "08b-settings-sheet 15,17,23"; do
+  set -- $c
+  [ -f "$r/shots/$1.png" ] || continue
+  got=$(dominant "$r/shots/$1.png")
+  echo "colour $1: commonest non-game colour $got, the theme's $2" >>"$summary"
+  pcheck "screen capture $1: its commonest non-game colour ($got) is the theme's $2 within 6" near3 "$got" "$2" 6
+done
 note "checks: $(grep -c '^PASS' "$r/checks.txt") passed, $(grep -c '^FAIL' "$r/checks.txt") failed"
 grep '^FAIL' "$r/checks.txt" | tee -a "$summary"
 ! grep -q '^FAIL' "$r/checks.txt"

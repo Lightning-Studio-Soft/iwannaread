@@ -357,6 +357,27 @@ Info "pixels: panel edge $(J $cap.pixels[0].bitblt), beside the panel $(J $cap.p
 Check 'the game shows beside the panel exactly (40,120,200): the transparent surface does not paint over it' { Near $cap.pixels[1].bitblt $GAMEC 0 }
 Check 'the panel backplate is drawn (darker than the game next to it)' { (Luma $cap.pixels[0].bitblt) -lt ((Luma $GAMEC) - 25) }
 
+# 3b. The theme's colours reach the screen as they are. iced's default
+# (web-colors) pipelines write sRGB-encoded values, so the surface must not be
+# an sRGB format: that encoded them a second time and every dark colour came
+# out light (Midnight's plate 8,10,15 as about 50,57,70). At opacity 1 the
+# bar's backplate is opaque, so its pixel is the theme's plate colour.
+$PLATE = @(8, 10, 15)    # Midnight: plate (0.03, 0.04, 0.06) as 8-bit
+$SHEETBG = @(15, 17, 23) # Midnight: background 0x0f1117
+$COLTOL = 6              # rounding of the 8-bit conversions plus the compositor's own
+Ctl setting opacity 1 | Out-Null
+Start-Sleep 1
+Inject "move $($park[0]) $($park[1])" | Out-Null
+Start-Sleep 0.5
+$cx0 = $P[0] + 4
+$cp = Probe pixels "$cx0,$($P[1] + [int]($P[3] / 2))" "$cx0,$($P[1] + [int]($P[3] / 4))" "$($P[0] + [int]($P[2] / 2)),$($P[1] + 4)" "$($P[0] + $P[2] - 8),$($P[1] + [int]($P[3] / 2))"
+Info "bar backplate at opacity 1 (left middle, left upper, top middle, right middle): $(($cp.pixels | ForEach-Object { J $_.bitblt }) -join ' | '); theme plate $(J $PLATE)"
+Shot 01b-subtitle-opaque (Around $P 60 $MR)
+Check "colours: the subtitle bar's backplate is the theme's plate colour ($(J $PLATE), within $COLTOL; an sRGB surface format gives about 50,57,70)" { Near $cp.pixels[0].bitblt $PLATE $COLTOL }
+Check 'colours: the backplate is the same colour at the top edge of the bar' { Near $cp.pixels[2].bitblt $PLATE $COLTOL }
+Ctl setting opacity 0.55 | Out-Null
+Start-Sleep 0.5
+
 # 4. In place: an area over the game with two translated blocks.
 $ax = [int]($ol.x + $ol.width * 0.15); $ay = [int]($ol.y + $ol.height * 0.15)
 $aw = [int]($ol.width * 0.5); $ah = [int]($ol.height * 0.3)
@@ -500,6 +521,9 @@ if ($sheet) {
   Inject "move $sx $sy; sleep 300; click; sleep 600" | Out-Null
   Check 'a click on the sheet makes it the foreground window' { (Fg).title -eq 'iwannaread-settings' }
   Shot 08b-settings-sheet (Around $SR 60 $MR)
+  $sp = Probe pixels "$($SR[0] + 8),$($SR[1] + [int]($SR[3] / 2))" "$($SR[0] + 8),$($SR[1] + [int]($SR[3] * 0.75))" "$($SR[0] + [int]($SR[2] / 2)),$($SR[1] + $SR[3] - 8)" "$($SR[0] + $SR[2] - 8),$($SR[1] + [int]($SR[3] / 2))"
+  Info "settings sheet background (left middle, left lower, bottom middle, right middle): $(($sp.pixels | ForEach-Object { J $_.bitblt }) -join ' | '); theme background $(J $SHEETBG)"
+  Check "colours: the settings sheet's background is the theme's ($(J $SHEETBG), within $COLTOL; an sRGB surface format gives about 70,73,84)" { Near $sp.pixels[0].bitblt $SHEETBG $COLTOL }
   $t_mark = (LineCount $script:gameLog) + 1
   Inject "type iwr; sleep 300" | Out-Null
   Check 'keys typed while the sheet is in front do not reach the game' { (TypedSince $script:gameLog $t_mark) -eq '' }
