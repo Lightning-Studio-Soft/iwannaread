@@ -1,3 +1,2 @@
-{"at_ms":363719614.12145805,"frame_points":[200.0,200.0,640.0,432.0],"step":"shown"}
-{"self_capture":{"excludes_overlays":true,"orange":false,"panel_centre_px":[920,1494],"rgb":[38,125,148],"stats":{"clock_arrival":0,"config_updates":0,"filter_updates":0,"first_present_ms":66.81212496757507,"frames_arrived":1,"frames_delivered":1,"frames_read":1,"geometry_changes":0,"height":2214,"idle_delivered":0,"start_timestamp_ms":363721673.712875,"status_skipped":0,"unchanged":0,"width":3420}}}
-{"self_capture_stop_ms":5.140042006969452}
+{"at_ms":364953493.474958,"frame_points":[200.0,200.0,640.0,432.0],"step":"shown"}
+{"self_capture":{"excludes_overlays":true,"shares":{"panel":0.0,"window":0.0},"stats":{"clock_arrival":0,"config_updates":0,"filter_updates":0,"first_present_ms":49.81183296442032,"frames_arrived":1,"frames_delivered":1,"frames_read":1,"geometry_changes":0,"height":2214,"idle_delivered":0,"start_timestamp_ms":364955216.673833,"status_skipped":0,"unchanged":0,"width":3420}}}

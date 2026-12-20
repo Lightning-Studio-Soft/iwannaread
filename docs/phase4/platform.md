@@ -5,7 +5,7 @@ tray (a menu-bar item) and read on press. The overlay itself (the AppKit backend
 wiring are separate work; "What `crates/app` must call" lists what the app needs.
 
 **Status: works on a Mac (Apple silicon, macOS 26.6, one 2x display).** The native unit tests pass and the desktop run
-passes 20 of 20 checks: window and display capture, the shortcuts, the menu-bar item, read on press. "What the runs
+passes 28 of 28 checks: window and display capture, the shortcuts, the menu-bar item, read on press. "What the runs
 found" has the surprises, "Not checked" what is left. The app itself has not run on macOS.
 
 ## What was built
@@ -138,13 +138,13 @@ All of it is the code the app has for Linux and Windows, with the `cfg` widened 
 
 | What | Where | Result |
 |---|---|---|
-| Capture maths: scales, display choice, pixel sizes, window and display geometry, handles, `CMTime`, frame times, frame interval, which windows are pickable, the filter rebuild limiter | `cargo test -p iwr-capture --lib -- macos_maths` on Linux | 11 passed |
+| Capture maths: scales, display choice, pixel sizes, window and display geometry, handles, `CMTime`, frame times, frame interval, which windows are pickable, when a window counts as closed, the filter rebuild limiter | `cargo test -p iwr-capture --lib -- macos_maths` on Linux | 12 passed |
 | Key mapping to Carbon modifiers and key codes; registration outcomes (taken, kept by macOS, a macOS shortcut, Option and Option-Shift refused but not Shift alone, any other refusal leaving the other keys bound) with a fake registrar; press filtering (keys, auto-repeat, other apps, clicks through an overlay); handles; the menu | `cargo test -p iwr-bus --lib` on Linux | 60 passed |
 | The macOS code compiles and passes clippy | `cargo clippy -p iwr-capture -p iwr-bus --lib --target aarch64-apple-darwin -- -D warnings`, `cargo clippy -p iwr-bus --all-targets --target aarch64-apple-darwin -- -D warnings`, `cargo clippy -p iwr-capture-probe --target aarch64-apple-darwin -- -D warnings` | clean |
 | The macOS defaults are the Linux ones with Control-Shift for Option-Shift | `cargo test -p iwr-store --lib settings` on Linux | passed |
-| Linux and Windows unchanged | `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test -p iwr-capture -p iwr-bus -p iwr-pipeline -p iwr-store`, `.#windows` `cargo check --workspace --all-targets --target x86_64-pc-windows-gnu`, `cargo deny check`, `scripts/notices.sh --check`, `scripts/packaging/flatpak-sources-check.sh` (after regenerating `cargo-sources.json`: seven new objc2 crates, nothing else changed) | all pass |
-| Native unit tests on the Mac | `scripts/mac/sync.sh test -p iwr-capture -p iwr-bus -p iwr-pipeline -p iwr-store -p iwr-capture-probe` | 330 passed, 0 failed, 8 ignored (`mac-tests.txt`) |
-| Capture, shortcuts, menu-bar item and presses on the Mac's desktop | `scripts/mac/sync.sh run build -p iwr-capture-probe -p iwr-bus --bins --examples`, then `tools/capture-probe/mac/run.sh <out-dir>` | 20 of 20 (`results.jsonl`) |
+| Linux and Windows unchanged | `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test -p iwr-capture -p iwr-bus -p iwr-pipeline -p iwr-store`, `.#windows` `cargo check --workspace --all-targets --target x86_64-pc-windows-gnu`, `cargo deny check`, `scripts/notices.sh --check`, `scripts/packaging/flatpak-sources-check.sh` (after regenerating `cargo-sources.json`: six new objc2 crates, nothing else changed) | all pass |
+| Native unit tests on the Mac | `scripts/mac/sync.sh test -p iwr-capture -p iwr-bus -p iwr-pipeline -p iwr-store -p iwr-capture-probe` | 331 passed, 0 failed, 8 ignored (`mac-tests.txt`) |
+| Capture, shortcuts, menu-bar item and presses on the Mac's desktop | `scripts/mac/sync.sh run build -p iwr-capture-probe -p iwr-bus --bins --examples`, then `tools/capture-probe/mac/run.sh <out-dir>` | 28 of 28, twice in a row (`results.jsonl` is the second) |
 | Without Screen Recording | `iwr-capture-probe output` as a fresh app bundle with no grants, started with `open` | `screen_recording` false, and the error is `NO_PERMISSION` word for word (`no-permission.jsonl`) |
 
 ## What the runs found
@@ -154,25 +154,37 @@ S6 runner app; every click is guarded by the window under it and every key by th
 
 | Claim | Evidence |
 |---|---|
-| A window capture is the window in real pixels, title bar included, nothing over it (the panel is missing): 1280x864 for 640x432 points, fill exactly 40,120,200 | `01-window-capture.png`, `window.jsonl` |
-| The geometry follows a move and a resize, is `None` while minimised and returns on restore; closing the window ends the capture | `window.jsonl` against `game-script.jsonl` |
-| A display capture leaves out the process that takes it (`excludes_overlays` true, the panel's centre is not orange) | `self-capture.jsonl` |
+| A window capture is the window in real pixels, title bar included, nothing over it (the panel is missing): 1280x864 for 640x432 points, fill 40,120,200 to within 1 | `01-window-capture.png`, `window.jsonl` |
+| The geometry follows a move and a resize, is `None` while minimised and returns on restore; the app quitting ends the capture | `window.jsonl` against `game-script.jsonl` |
+| With its app still running, a window closed and released ends the capture; one ordered out, or closed but kept by its app, is away (`None`) and comes back | `window-close.jsonl`, `window-order-out.jsonl`, `window-close-kept.jsonl` against `game-*.jsonl` |
+| A display capture leaves out the process that takes it (`excludes_overlays` true): another process sees all of the test game's window and its shared panel, the game's own capture neither | `shares` in `display.jsonl` and `self-capture.jsonl` |
 | Another process's panel is in a display capture when shared, and was left out with `sharingType = .none` | `03-display-panel-shared.png`, `02-display-panel-sharing-none.png`, `display.jsonl` |
 | Five starts and stops in one process, of a display and of a window, each give a frame | `restart.jsonl` |
-| Each shortcut fires once while its key is held, `hold-peek` reports its release, a second provider is told the key is held, the five defaults bind | `platform.jsonl` |
+| Each of five shortcuts fires once while its key is held with auto-repeat, `hold-peek` reports its release, a second provider is told the key is held, the five defaults bind | `platform.jsonl` |
 | The menu-bar item shows, its menu opens with Pause ticked, the click and each menu item give their action (posted the way AppKit sends them, not clicked) | `04-menu-bar-item.png`, `05-menu.png`, `platform.jsonl` |
 | Return, keypad Enter, Space and a click in the game count, through the click-through panel too; auto-repeat, the letter A, and input in another window don't | `platform.jsonl`, `inject.jsonl` |
 
 - **Bug fixed: minimising the game ended the capture** ("the window closed"). `CGWindowListCopyWindowInfo` with
   `optionIncludingWindow` gives an empty list for a minimised window on macOS 26.6. `cg::window` now looks in the list of
-  all windows before it calls a window closed.
+  all windows before it calls a window closed (`maths::window_state`).
+- **A closed window is not always closed.** For a window minimised, ordered out, or closed by an app that keeps it, the
+  window lists, `SCShareableContent` and the stream's status say the same (`window-states.txt`), so all three read as
+  away and the capture waits. Only a released window leaves the lists, at its app's next event (`closed-windows.txt`),
+  and ends the capture. So after closing a game window whose app keeps it, iwannaread waits for it until the app quits
+  or the person picks another window; no public signal we found tells that from a minimised game.
 - **A second process of the same program can't start a capture** while a first one that captured a display and stopped
   is still alive: `startCapture` never answers (our 5 s timeout ends it), and later tries in that process start but may
-  give no frame. A 30-line Swift program does the same to its own second process and neither affects the other
+  give no frame. A small Swift program (`second-process.swift`) does the same to its own second process and neither affects the other
   (`second-process.txt`), so this is macOS, it goes by program, and other apps' captures don't block ours. iwannaread
-  captures from one process; two copies running at once would meet it.
-- **Function keys need the `fn` flag when injected.** Every keyboard sets it; without it no hot key fires.
-- **Option-Shift-F14 and F15 are macOS shortcuts** (display brightness), so they come back with that sentence.
+  captures from one process; two copies running at once would meet it. Seen once, with three captures of one program
+  running: macOS stopped one stream (-3821) as another process ended its own.
+- **Function keys need the `fn` flag when injected**, as a keyboard sets it: the run posts Control-Shift-F13 with it and
+  without it, and only the first fires (`inject.jsonl`, `platform.jsonl`).
+- **An injected key's modifiers stay set in the shared event state**, from a private event source too, until a later
+  event clears them (`event-flags.txt`): an early run left `fn` set. The injector now ends every key with a
+  flags-cleared event and fails if a modifier is left; the run checks again at its end (`flags.jsonl`).
+- **Option-Shift-F14 and F15 are macOS shortcuts**, so they come back with that sentence (`system_shortcuts` in
+  `platform.jsonl`).
 - macOS draws its "being shared" badge over the window's title-bar buttons while a window is captured, also in the frames.
 
 ## Not checked

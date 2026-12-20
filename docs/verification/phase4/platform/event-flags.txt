@@ -1,0 +1,8 @@
+start hid 20000000 session 20000000
+nil source, F13 with fn+ctrl+shift hid 20860000 session 20860000
+  after a cleared flagsChanged hid 20000000 session 20000000
+private source, the same hid 20860000 session 20860000
+  after a cleared flagsChanged hid 20000000 session 20000000
+private source, key up with no flags hid 20000000 session 20000000
+  after a cleared flagsChanged hid 20000000 session 20000000
+  after a cleared flagsChanged hid 20000000 session 20000000

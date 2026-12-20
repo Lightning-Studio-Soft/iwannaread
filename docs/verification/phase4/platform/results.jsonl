@@ -3,8 +3,12 @@
 {"check":"window-resized","pass":true}
 {"check":"window-minimised-has-no-geometry","pass":true}
 {"check":"window-restored","pass":true}
-{"check":"window-close-is-an-error","pass":true}
+{"check":"window-app-quit-is-an-error","pass":true}
 {"check":"frame-times-are-in-order","pass":true}
+{"check":"closed-and-released-ends-the-capture","pass":true}
+{"check":"ordered-out-is-away-then-back","pass":true}
+{"check":"closed-kept-is-away-then-back","pass":true}
+{"check":"another-process-sees-the-window-and-panel","pass":true}
 {"check":"own-process-left-out","pass":true}
 {"check":"display-from-another-process","pass":true}
 {"check":"display-shows-a-shared-panel","pass":true}
@@ -12,6 +16,10 @@
 {"check":"restart-in-one-process","pass":true}
 {"check":"restart-a-window","pass":true}
 {"check":"hotkeys-fire-once","pass":true}
+{"check":"fn-less-function-key-was-posted","pass":true}
+{"check":"macos-shortcuts-refused","pass":true}
+{"check":"no-modifier-left-set","pass":true}
+{"check":"no-modifier-left-at-the-end","pass":true}
 {"check":"held-key-refused","pass":true}
 {"check":"defaults-all-bound","pass":true}
 {"check":"tray-actions","pass":true}
