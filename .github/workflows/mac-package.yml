@@ -1,0 +1,87 @@
+# The macOS package (docs/phase4/mac-package.md): iwannaread.app in iwannaread-<version>-macos-arm64.dmg,
+# built and ad-hoc signed on one runner, then mounted, copied to a temporary Applications folder, run
+# and removed on a fresh one with no Rust and no ONNX Runtime (scripts/packaging/mac-test.sh). It
+# publishes nothing: the DMG is this run's artifact. A release workflow can call it (`workflow_call`)
+# and take the `mac-package` artifact.
+#
+# It runs for a pull request that changes the packaging itself. Changes to the app are covered by
+# ci.yml's native job; ci.yml stays the one required check.
+name: mac-package
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/mac-package.yml
+      - packaging/macos/**
+      - scripts/packaging/mac*
+      - scripts/ci/ort.sh
+      - crates/app/build.rs
+      - crates/app/src/mac.rs
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mac-package-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  CARGO_NET_RETRY: "5"
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: stable
+          targets: aarch64-apple-darwin
+      - name: Cache the cargo registry and the built dependencies
+        uses: Swatinem/rust-cache@2201cc584a476d1b508be977bbe4b7d1c7a52e9c # v2.9.3
+        with:
+          shared-key: mac-package
+          save-if: ${{ github.event_name == 'workflow_dispatch' }}
+          cache-on-failure: true
+      - name: Build the program (release, arm64, macOS 14 and later)
+        run: scripts/packaging/mac.sh build
+      - name: Assemble and sign iwannaread.app (ad-hoc)
+        run: scripts/packaging/mac.sh app out
+      - name: The DMG
+        run: |
+          scripts/packaging/mac.sh dmg out/iwannaread.app out
+          rm -rf out/iwannaread.app
+          (cd out && shasum -a 256 -- * | tee SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mac-package
+          path: out
+          retention-days: 7
+          if-no-files-found: error
+
+  test:
+    needs: build
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: mac-package
+          path: got
+      - name: Mount, copy to Applications, run, remove
+        run: |
+          (cd got && shasum -a 256 -c SHA256SUMS)
+          scripts/packaging/mac-test.sh got/*.dmg evidence
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: mac-package-evidence
+          path: evidence
+          retention-days: 7
+          if-no-files-found: ignore

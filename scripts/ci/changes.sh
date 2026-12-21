@@ -30,7 +30,8 @@ cross_pkgs="iwr-core iwr-capture iwr-translate iwr-bus iwr-surface iwr-ui"
 #   deny licences notices packaging   the check of that name
 #   q-cer q-mini q-mt                 the quality job's OCR CER gates, mini games OCR, MT eval
 #   -            nothing here (packaging/windows and scripts/packaging/windows* have their own
-#                workflow, windows-package.yml, which names its paths itself)
+#                workflow, windows-package.yml; packaging/macos and scripts/packaging/mac* have
+#                mac-package.yml; each names its paths itself)
 #   docs         nothing runs; only here so a reader sees the path was thought about
 rules='
 ^\.github/(workflows|actions)/                          full
@@ -57,6 +58,7 @@ rules='
 ^docs/                                                  docs
 ^packaging/notices/                                     notices packaging
 ^packaging/windows/                                     -
+^packaging/macos/                                       -
 ^packaging/                                             packaging
 ^scripts/notices\.sh$                                   notices
 ^scripts/packaging/(flatpak-sources-check|llama-pin)\.sh$   packaging

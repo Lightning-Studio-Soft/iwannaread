@@ -18,8 +18,8 @@ accepted = [
   "CDLA-Permissive-2.0",
   "NCSA",
 ]
-# What the packages ship: Linux on x86_64 and aarch64 (the Nix package), and Windows.
-targets = ["x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu", "x86_64-pc-windows-msvc"]
+# What the packages ship: Linux on x86_64 and aarch64 (the Nix package), Windows, and macOS on Apple silicon.
+targets = ["x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu", "x86_64-pc-windows-msvc", "aarch64-apple-darwin"]
 # Tests and build scripts are not in the binary.
 ignore-dev-dependencies = true
 ignore-build-dependencies = true

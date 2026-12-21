@@ -90,6 +90,8 @@ expect "the programs' icon and version, linked into the app too" "crates/cli/win
     packages="iwannaread iwannaread-cli" rust=true full=false
 expect "a Windows-only test in the app runs natively (ci.yml's setup capture tests)" "crates/app/src/settings.rs" \
     native=true rust=true
+expect "the macOS package" "packaging/macos/Info.plist" packaging=false rust=false linux=false notices=false
+expect "the macOS package script" "scripts/packaging/mac.sh" packaging=false rust=false
 expect "notice texts" "packaging/notices/x.txt" notices=true linux=true rust=false
 expect "cargo-deny config" "deny.toml" deny=true linux=true rust=false full=false
 
