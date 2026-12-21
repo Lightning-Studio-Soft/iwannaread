@@ -1,5 +1,6 @@
-{"kind":"info","text":"load at the start: { 11.45 6.43 4.63 }"}
+{"kind":"info","text":"load at the start: { 7.82 3.96 2.89 }"}
 {"kind":"info","text":"game window 190,80 1120x732, title bar 32"}
+{"kind":"info","text":"backdrop: {\"event\":\"backdrop\",\"panels\":4}"}
 {"kind":"check","check":"the game is the frontmost app","pass":true}
 {"kind":"check","check":"the app answers ctl status","pass":true}
 {"kind":"check","check":"it captures the window through ScreenCaptureKit","pass":true}
@@ -19,7 +20,7 @@
 {"kind":"check","check":"the game is still frontmost","pass":true}
 {"kind":"check","check":"Control+Shift+A switches the overlay to Arrange","pass":true}
 {"kind":"check","check":"and again back to Reading","pass":true}
-{"kind":"info","text":"the menu-bar item:  rect=Some((1326.0, 1073.0, 38.0, 34.0))"}
+{"kind":"info","text":"the menu-bar item:  rect=Some((1323.0, 1073.0, 38.0, 34.0))"}
 {"kind":"check","check":"the menu-bar item has a place in the menu bar","pass":true}
 {"kind":"check","check":"choosing it switches to Arrange","pass":true}
 {"kind":"check","check":"and ctl read goes back","pass":true}
@@ -43,7 +44,7 @@
 {"kind":"check","check":"the translated blocks lie over the game's text","pass":true}
 {"kind":"check","check":"an area is shown in place before the game is minimised","pass":true}
 {"kind":"check","check":"a minimised game: the bar says so, in plain words","pass":true}
-{"kind":"info","text":"the game was away: {\"away\":true,\"after_ms\":2001}"}
+{"kind":"info","text":"the game was away: {\"away\":true,\"after_ms\":2102}"}
 {"kind":"check","check":"the game's window comes back","pass":true}
 {"kind":"check","check":"the message goes, and the area is back in its place","pass":true}
 {"kind":"check","check":"and the next line is translated","pass":true}
@@ -63,7 +64,7 @@
 {"kind":"check","check":"and translates the line it brought","pass":true}
 {"kind":"check","check":"a click reads the next line too","pass":true}
 {"kind":"check","check":"the trigger was the click","pass":true}
-{"kind":"info","text":"load at the end of the main part: { 12.30 7.45 5.12 }"}
+{"kind":"info","text":"load at the end of the main part: { 4.67 3.73 2.87 }"}
 {"kind":"check","check":"ctl quit ends the app","pass":true}
 {"kind":"check","check":"no iwannaread or llama-server is left","pass":true}
 {"kind":"check","check":"the game is frontmost after it","pass":true}
@@ -77,6 +78,7 @@
 {"kind":"info","text":"what it says: \"iwannaread may not record the screen: allow it in System Settings, Privacy & Security, Screen Recording, then start iwannaread again\""}
 {"kind":"check","check":"it quits and leaves nothing","pass":true}
 {"kind":"check","check":"the setup has a permission step","pass":true}
+{"kind":"check","check":"a right click skips the window click, and the setup is saved as finished","pass":true}
 {"kind":"check","check":"without Screen Recording Settings opens by itself","pass":true}
 {"kind":"check","check":"read on press says why Enter is not watched","pass":true}
 {"kind":"info","text":"what it says: \"Enter isn't watched: allow iwannaread in System Settings, Privacy & Security, Input Monitoring. Clicks in the game still read, and the read-now shortcut reads at any time.\""}
@@ -89,14 +91,14 @@
 {"kind":"check","check":"macOS's quit event ends it","pass":true}
 {"kind":"check","check":"its log has no panic","pass":true}
 {"kind":"info","text":"the notice: Downloading the text-recognition and translation models (134.2 MB)…"}
-{"kind":"info","text":"models ready after 5 s: opus-mt-ja-en ppocrv6-small-rec ppocrv6-tiny-det "}
+{"kind":"info","text":"models ready after 6 s: opus-mt-ja-en ppocrv6-small-rec ppocrv6-tiny-det "}
 {"kind":"check","check":"an empty models folder is filled by a download-models child","pass":true}
 {"kind":"check","check":"a notice says so on the overlay","pass":true}
 {"kind":"check","check":"then the app translates the game's line","pass":true}
 {"kind":"info","text":"the Local AI model is kept from an earlier run (its SHA-256 is checked)"}
 {"kind":"info","text":"Settings scrolled to Local AI: yes"}
 {"kind":"info","text":"Settings says: Downloading llama.cpp's server: 2 of 18 MB…"}
-{"kind":"info","text":"Local AI: {\"phase\":\"ready\",\"model\":\"Hy-MT3-1.8B-Q4_K_M\",\"device\":null}; load { 8.54 7.00 5.04 }"}
+{"kind":"info","text":"Local AI: {\"phase\":\"ready\",\"model\":\"Hy-MT3-1.8B-Q4_K_M\",\"device\":null}; load { 3.99 3.68 2.89 }"}
 {"kind":"check","check":"Settings shows llama.cpp's server downloading","pass":true}
 {"kind":"check","check":"Local AI gets to Ready","pass":true}
 {"kind":"check","check":"its server is the app's child","pass":true}
@@ -104,7 +106,7 @@
 {"kind":"info","text":"Escape posted with the game still named frontmost"}
 {"kind":"check","check":"Escape closes Settings","pass":true}
 {"kind":"check","check":"Local AI translates the game's next line","pass":true}
-{"kind":"info","text":"by Local AI: {\"translator\":\"Hy-MT3-1.8B-Q4_K_M\",\"text\":\"\\\"......It's too late. We're really going to the lighthouse, huh.\\\"\",\"ms\":336.74399999999997}"}
+{"kind":"info","text":"by Local AI: {\"translator\":\"Hy-MT3-1.8B-Q4_K_M\",\"text\":\"\\\"......It's too late. We're really going to the lighthouse, huh.\\\"\",\"ms\":337.154834}"}
 {"kind":"info","text":"the bar is at 353,868,1002,150, the game at 190,80,1120,732"}
 {"kind":"check","check":"the Open panel opens","pass":true}
 {"kind":"info","text":"after Return the panel is up"}

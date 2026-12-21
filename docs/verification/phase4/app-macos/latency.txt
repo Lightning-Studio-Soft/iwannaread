@@ -1,4 +1,4 @@
-line typed out to overlay_presented, ms: [2014,680,657,646,650,642,666,642,460,3450,949,688]
-lines 12, median 666
-load at the start: { 11.45 6.43 4.63 }
-load at the end of the main part: { 12.30 7.45 5.12 }
+line typed out to overlay_presented, ms: [1726,650,665,646,644,616,658,633,477,3530,661,641]
+lines 12, median 650
+load at the start: { 7.82 3.96 2.89 }
+load at the end of the main part: { 4.67 3.73 2.87 }
