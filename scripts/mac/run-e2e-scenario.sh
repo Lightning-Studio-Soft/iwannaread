@@ -508,6 +508,17 @@ P
     check "the setup has a permission step" is '.setup_step == "permission"'
     sheet_shot 11-finder-setup-permission
     "$IWR" ctl setting setup finish >/dev/null
+    # The setup's end asks for a click on the game's window; a right click
+    # skips it. Until that step is over the saved settings say the setup is
+    # unfinished, and the next start opens it again.
+    if within 10 is '.setup_step == "window"'; then
+        sleep 0.5
+        "$R" move $((GX + GW / 2)) $((GY + GH / 2)) >/dev/null
+        sleep 0.3
+        "$TYPE" --right-click --expect-over "$APID" >>"$OUT/clicks.jsonl"
+    fi
+    check "a right click skips the window click, and the setup is saved as finished" \
+        within 10 eval '! grep -q "^setup_complete = false" "$CFG/config.toml"'
     sleep 1
     # Read on press is saved, so the next start has its note to say.
     "$IWR" ctl setting display subtitle >/dev/null
