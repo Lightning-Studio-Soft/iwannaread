@@ -822,15 +822,13 @@ fn gb(bytes: u64) -> String {
 }
 
 impl SettingsForm {
-    /// The form for the first-run setup, on its first step. The engine starts
+    /// The form for the first-run setup. The engine starts
     /// on the one that works with nothing else installed (built in), not the
     /// stored default, a local model behind a llama.cpp server the user would
-    /// have to run (the setup offered that first on Fedora KDE).
+    /// have to run (the setup offered that first on Fedora KDE). The setup
+    /// itself is still closed: open it with [`Self::open_setup`].
     pub fn first_run(s: &iwr_store::Settings) -> Self {
-        let mut form = Self {
-            wizard: Some(Step::Welcome),
-            ..Self::from_store(s)
-        };
+        let mut form = Self::from_store(s);
         if form.engine == Engine::LocalAi {
             form.engine = Engine::Online;
         }
@@ -2613,7 +2611,8 @@ mod tests {
     fn the_first_run_starts_on_the_built_in_engine() {
         let fresh = iwr_store::Settings::default();
         let form = SettingsForm::first_run(&fresh);
-        assert_eq!(form.wizard, Some(Step::Welcome));
+        // Closed until `open_setup`, which detects what this system asks.
+        assert_eq!(form.wizard, None);
         assert_eq!(form.engine, Engine::Online);
         let mut saved = fresh.clone();
         form.apply_to(&mut saved);
