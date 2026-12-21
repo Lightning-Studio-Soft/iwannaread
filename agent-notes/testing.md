@@ -138,7 +138,23 @@ scripts/nested/session.sh stop .cache/sessions/cosmic
 
 Headless GNOME has its own session script: agent-notes/capture.md "Headless GNOME".
 
+## Machines without NixOS or without a GPU
+
+GitHub's Ubuntu runners are both. `scripts/nested/session.sh` supplies what is missing (`scripts/nested/host-env.sh`) and puts it in the session's `env` file for the clients; on NixOS it adds nothing.
+
+- **GL drivers.** nixpkgs' libglvnd and Mesa look for drivers only in `/run/opengl-driver`, which only NixOS makes. Without it cosmic-comp and niri exit with `Egl(DisplayNotSupported)`, and wgpu finds no adapter, so iced falls back to tiny-skia and the overlay paints the game black (every input check still passes; only the pixel probes see it). The harness points `__EGL_VENDOR_LIBRARY_FILENAMES`, `LIBGL_DRIVERS_PATH`, `GBM_BACKENDS_PATH`, `VK_DRIVER_FILES` and `LD_LIBRARY_PATH` at the Mesa of `flake.lock`. A script that starts a GL program without session.sh (the X11 ones, `scripts/x11/session.sh`) doesn't get this yet.
+- **Compositor versions.** Off NixOS `nixpkgs#…` is whatever nixpkgs-unstable is that day, so the harness takes the compositors from `flake.lock` there. KWin 6.8 refuses the nested X11 backend without DRI3 1.2 (`X11 server is missing support for DRI3 1.2+`), which Xvfb lacks: before moving the lock past KWin 6.7, the KWin session needs another backend (`--virtual` is the candidate, not tried).
+- **Fonts.** A bare Ubuntu has no Japanese font, so the fake game drew boxes. The harness writes a `fonts.conf` with the dev shell's Noto Sans CJK and DejaVu.
+- **User namespaces.** Ubuntu 24.04's AppArmor rule refuses them to bwrap and to Chromium's sandbox (`phone-shot.sh`). `sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0` allows them (the nightly does); without it cosmic-comp runs without bwrap and logs to the journal, and the phone view check fails.
+- **Speed.** `IWR_E2E_SOFTWARE=1` runs half as many sessions at once as there are cores. With five on 4 cores the overlay's own 6 s Arrange timeout ended between a screenshot and the next click.
+- **Nothing to skip:** cosmic, niri, KWin and sway pass every overlay and area check on llvmpipe. Only Hyprland needs a render node.
+- **When a session does not start**, the end of its compositor log is in the caller's output, and the nightly uploads every session's logs (`session-logs/` in the `e2e` artifact).
+- **Reproduce a runner locally** with bubblewrap: unpack `ubuntu-base-24.04.*-base-amd64.tar.gz` (cdimage.ubuntu.com, check its SHA256SUMS), then `bwrap --bind <rootfs> / --ro-bind /nix/store /nix/store --ro-bind /nix/var/nix /nix/var/nix --proc /proc --dev /dev --tmpfs /tmp --tmpfs /run --bind <checkout> <checkout> --unshare-pid --die-with-parent --clearenv …` with `NIX_REMOTE=daemon`, a CA bundle, `/etc/resolv.conf`, and nix and git on `PATH`. `--dev /dev` has no `/dev/dri` and `--tmpfs /run` no `/run/opengl-driver`. Add `taskset -c 0-3` for the runner's four cores, and `--unshare-user --disable-userns` for the AppArmor rule. From a worktree, also bind the main checkout's `.git`.
+
 ## Harness facts
+
+- **Xvfb runs with `-noreset`.** By default it restarts when its last client leaves, and a compositor that connects at that moment is refused: cosmic-comp opens the display twice and failed 3 of 10 starts with `XOpenDisplayFailed` (0 of 10 with `-noreset`).
+- **`wayland-info` exits 0 on a connection that just closes**, so session.sh looks for `wl_compositor` in its output before it calls a compositor ready.
 
 - Give each parallel job its own display number and state dir; the taken numbers are in AGENTS.md "Rules for every task".
 - `IWR_SWAY_OUTPUTS=2` gives headless sway a second monitor: HEADLESS-2, 1920x1080, at 1280,0. Then give `iwr-wl-input` the whole layout as its extent (3200 1080). Run `swaymsg focus output HEADLESS-1` before starting the game, because sway focuses the newest output.

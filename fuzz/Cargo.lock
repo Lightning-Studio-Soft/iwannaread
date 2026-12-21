@@ -1824,6 +1824,8 @@ dependencies = [
  "iced_program",
  "iced_renderer",
  "iced_runtime",
+ "iced_tiny_skia",
+ "iced_wgpu",
  "layershellev",
  "log",
  "mundy",
@@ -1834,7 +1836,9 @@ dependencies = [
  "wayland-backend",
  "wayland-client",
  "wayland-scanner",
+ "wgpu",
  "window_clipboard",
+ "windows-sys 0.61.2",
  "x11rb 0.14.0",
 ]
 
@@ -2194,6 +2198,7 @@ dependencies = [
  "wayland-client",
  "wayland-protocols",
  "wayland-protocols-wlr",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]

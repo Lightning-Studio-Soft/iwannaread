@@ -69,6 +69,9 @@ park_pointer() {
   elif [ -n "${IWR_XVFB_DISPLAY:-}" ]; then DISPLAY=$IWR_XVFB_DISPLAY xdotool mousemove 1279 799; fi
 }
 geo() { DISPLAY=${IWR_XWAYLAND_DISPLAY:-} "$bin/iwr-capture-probe" geometry "$@" 2>>"$log/probe.stderr"; }
+# The height of sway's title bar, from the decoration sway reports (the provider
+# reads other fields): it follows the machine's font, 25 px on one and 27 on another.
+sway_title() { swaymsg -t get_tree | jq '[.. | objects | select((.app_id? == "iwr-game") or (.name? == "iwr-game-x11")) | .deco_rect.height] | first // 0'; }
 dialog_at() { echo "$(($1 + 40)),$(($2 + 340)),720,120"; }
 # outline <tag> <rect>: draw the magenta outline there, screenshot, pixel check
 # (result in $log/check.json and the zoom/crop/thumb evidence images).
@@ -140,7 +143,7 @@ if [ -n "$IWR_XWAYLAND_DISPLAY" ]; then
   kwin) check 02-xwayland "$g" 300 236 ;;
   hyprland) check 02-xwayland "$g" 300 200 ;;
   cosmic) check 02-xwayland "$g" 240 136 ;;
-  sway) check 02-xwayland "$g" 2 25 ;;
+  sway) check 02-xwayland "$g" 2 "$(sway_title)" ;;
   esac
   # 03: the chain picks XWayland for an X11 game (IPC under satellite).
   g=$(geo --provider auto --title iwr-game-x11)
@@ -170,7 +173,7 @@ niri)
   check 05-ipc-wl "$(geo --provider niri --app-id iwr-game --repeat 5)" 130 70 ;;
 cosmic) check 05-ipc-wl "$(geo --provider cosmic --app-id iwr-game --repeat 5)" 240 136 ;;
 kwin) check 05-ipc-wl "$(geo --provider kwin --app-id iwr-game --repeat 5)" 240 168 ;;
-sway) check 05-ipc-wl "$(geo --provider sway --app-id iwr-game --repeat 5)" 2 25 ;;
+sway) check 05-ipc-wl "$(geo --provider sway --app-id iwr-game --repeat 5)" 2 "$(sway_title)" ;;
 hyprland) check 05-ipc-wl "$(geo --provider hyprland --app-id iwr-game --repeat 5)" 240 150 ;;
 esac
 g=$(geo --provider auto --app-id iwr-game)
@@ -180,7 +183,7 @@ check 06-auto-wl "$g"
 g1=$(geo --provider "$ipc" --app-id iwr-game)
 x1=$(jq -r '.geometry.global[0] | floor' <<<"$g1"); y1=$(jq -r '.geometry.global[1] | floor' <<<"$g1")
 case "$comp" in
-sway) swaymsg '[app_id="^iwr-game$"] floating enable, resize set 800 500, move position 150 120' >/dev/null; ex=152; ey=145 ;;
+sway) swaymsg '[app_id="^iwr-game$"] floating enable, resize set 800 500, move position 150 120' >/dev/null; ex=152; ey=$((120 + $(sway_title))) ;;
 niri) niri_bin msg action move-floating-window -x 300 -y 200 >/dev/null 2>&1; ex=300; ey=200 ;;
 kwin) "$B/kwin-geom" --move 150,120 >/dev/null; ex=150; ey=156 ;;
 hyprland) hyprctl dispatch 'hl.dsp.window.move({ x = 150, y = 120, window = "class:^iwr-game$" })' >/dev/null; ex=150; ey=120 ;;
