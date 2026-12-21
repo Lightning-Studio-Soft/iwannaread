@@ -110,8 +110,10 @@ pub struct SettingsForm {
     /// until the overlay asks), and what saving one said.
     pub key_saved: Option<bool>,
     pub key_status: Option<String>,
-    /// The first-run setup's step, while it is shown.
-    pub wizard: Option<Step>,
+    /// The setup's step, while it is shown. Private: the setup opens only
+    /// through [`SettingsForm::open_setup`] (or a first start), which detects
+    /// what this system asks; a form opened by hand kept the stored guess.
+    wizard: Option<Step>,
     /// What the desktop will ask for a PC game (the setup's preview).
     pub capture_ask: CaptureAsk,
     /// The capture card cannot be read: why (not stored).
@@ -844,6 +846,16 @@ impl SettingsForm {
         self.wizard = Some(Step::Welcome);
         self.capture_ask = CaptureAsk::detect();
         self.screen_recording = crate::shell::screen_recording_missing();
+    }
+
+    /// The setup's step on screen, or `None` while Settings shows.
+    pub fn wizard(&self) -> Option<Step> {
+        self.wizard
+    }
+
+    /// Closes the setup; whether it was open.
+    pub fn close_setup(&mut self) -> bool {
+        self.wizard.take().is_some()
     }
 
     /// The form for stored settings.

@@ -223,6 +223,13 @@ jobs:
         run: >
           cargo test --no-fail-fast -p iwr-core -p iwr-capture -p iwr-vision -p iwr-translate
           -p iwr-bus -p iwr-surface -p iwr-store -p iwr-models
+      # What each system asks before a game's window is read (the setup's permission step and
+      # the window click), detected on the system itself: Windows' own case runs only here.
+      # Only these tests: the app's others need fonts and render through iced_test.
+      - name: The setup's capture tests
+        run: >
+          cargo test --no-fail-fast -p iwannaread --bins --
+          what_this_system_asks windows_asks_nothing each_capture_has
 
   # Quality gates (docs/phase2/quality.md), each for the change that feeds it: OCR CER per
   # bucket with the shipped models, the mini games' OCR, the MT eval from replayed cassettes.

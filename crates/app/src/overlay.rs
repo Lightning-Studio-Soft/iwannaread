@@ -1875,7 +1875,7 @@ impl Overlay {
             hf: self.hf_status(),
             setup_step: self
                 .form
-                .wizard
+                .wizard()
                 .map(Step::id)
                 .or(self.setup_stage.id())
                 .map(str::to_owned),
@@ -3289,7 +3289,7 @@ impl Overlay {
                 self.log(serde_json::json!({ "event": "screen_recording_asked" }));
                 // Out of the way: macOS's prompt opens under the sheet. The
                 // setup stays, as it has more to ask.
-                let close = if self.form.wizard.is_none() {
+                let close = if self.form.wizard().is_none() {
                     self.close_settings()
                 } else {
                     Task::none()
@@ -3332,9 +3332,9 @@ impl Overlay {
             }
             Message::Settings(SettingsMsg::Wizard(w)) => {
                 self.form.update(SettingsMsg::Wizard(w));
-                let step = self.form.wizard.map(Step::id);
+                let step = self.form.wizard().map(Step::id);
                 self.log(serde_json::json!({ "event": "setup", "step": step }));
-                if self.form.wizard.is_none() {
+                if self.form.wizard().is_none() {
                     self.setup_done();
                     return self.close_settings();
                 }
@@ -4005,7 +4005,7 @@ impl Overlay {
 
     fn close_settings(&mut self) -> Task<Message> {
         // Closing the sheet during the setup skips the rest of it.
-        if self.form.wizard.take().is_some() {
+        if self.form.close_setup() {
             self.setup_done();
         }
         let Some(id) = self.settings_window.take() else {
@@ -4414,7 +4414,7 @@ impl Overlay {
                 self.badge = Some(message.clone());
                 self.form.card_trouble = Some(message);
                 self.form.card_fix = usb_power;
-                let open = if offer && self.form.wizard.is_none() {
+                let open = if offer && self.form.wizard().is_none() {
                     self.open_settings()
                 } else {
                     Task::none()
