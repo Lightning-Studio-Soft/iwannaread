@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- iwannaread.app's Info.plist. scripts/packaging/mac.sh `app` fills in @VERSION@ (Cargo.toml's
+     version without a pre-release part). What the program needs from its bundle: crates/app/src/mac.rs
+     and docs/phase4/mac-package.md "What ships". -->
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>iwannaread</string>
+	<key>CFBundleExecutable</key>
+	<string>iwannaread</string>
+	<key>CFBundleIconFile</key>
+	<string>iwannaread</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.lightningstudiosoft.iwannaread</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>iwannaread</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>@VERSION@</string>
+	<key>CFBundleVersion</key>
+	<string>@VERSION@</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
+	<!-- The program is built for this version (mac.sh `build`: MACOSX_DEPLOYMENT_TARGET). -->
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<!-- A menu-bar app: no Dock icon, no app menu. -->
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>© 2026 Lightning Studio LLC. GPL-3.0-or-later.</string>
+	<!-- ScreenCaptureKit's purpose string. Input Monitoring (read on press) has no key. -->
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>iwannaread reads the text in the game or window you choose so it can translate it.</string>
+</dict>
+</plist>

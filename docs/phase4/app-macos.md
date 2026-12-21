@@ -27,6 +27,7 @@ A double click gives the program no arguments, the working directory `/`, stderr
 - The log goes to `~/Library/Logs/iwannaread/iwannaread.log`.
 - Opening the app while it runs shows Settings and starts no second copy. The quit event macOS sends at log-out ends it like the menu's Quit.
 - macOS keeps a permission by the bundle's identity and signature. An ad-hoc signature changes with each build, so a release needs the Developer ID signature, or people are asked again after every update.
+- The package that holds these files, the DMG, and what Gatekeeper shows for it: docs/phase4/mac-package.md.
 
 Which app needs which permission: from a terminal, the terminal app needs them; from Finder, iwannaread itself does. Screen Recording is needed to read a game. Input Monitoring is needed only for keys in read on press. Hotkeys, the menu-bar item and the overlay need none.
 

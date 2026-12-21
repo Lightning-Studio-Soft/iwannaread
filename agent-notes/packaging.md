@@ -1,5 +1,5 @@
 # Packaging
-Read before working on the Flatpak and Flathub form, the Nix package, the .deb, AppImage and AUR package, the Windows installer, the desktop file and metainfo, or the first-run model download.
+Read before working on the Flatpak and Flathub form, the Nix package, the .deb, AppImage and AUR package, the Windows installer, the macOS app and DMG, the desktop file and metainfo, or the first-run model download.
 
 ## Packaging: what to know
 
@@ -97,11 +97,23 @@ Report: docs/phase3/windows-package.md; decision: docs/decisions/0006. Files: `p
 - The overlay does not run under Wine (`iced_wgpu image shader … E5008`, with vulkan, gl and tiny-skia alike): the "the app quits when asked" path is the runner's. A busy app for the forced close: `HTTPS_PROXY=http://10.255.255.1:9 wine iwannaread.exe download-models`.
 - Never run `windows-test.ps1` or a setup on a machine someone uses: it installs, edits the user's PATH and Credential Manager. It refuses outside a GitHub-hosted runner.
 - The app takes its font only from `IWR_FONT_*` and prints usage with no arguments, which is why `iwannaread-start.exe` exists; if the app learns both, the Start menu can point at `iwannaread.exe` and `iwannaread-start.exe` can go.
+
+## macOS app and DMG
+
+Report: `docs/phase4/mac-package.md`. Files: `scripts/packaging/mac.sh` (`build`, `app OUT`, `dmg APP OUT`, `all OUT`, `icon`), `scripts/packaging/mac-test.sh DMG OUT`, `packaging/macos/` (`Info.plist` template, `iwannaread.icns`, `icns.py`), `.github/workflows/mac-package.yml`.
+- **arm64 only**: ONNX Runtime's NuGet package (`scripts/ci/ort.sh`) has no `osx-x64`. The layout is the one `crates/app/src/mac.rs` reads: `Contents/MacOS/iwannaread`, `Contents/Frameworks/libonnxruntime.1.dylib` (the library's install name, a real file, found through build.rs's `@executable_path/../Frameworks` rpath), the Noto `.ttc` files in `Contents/Resources`.
+- **`build` does not take ort.sh's `RUSTFLAGS`**: its rpath names the download folder, and `mac-test.sh` fails any absolute `LC_RPATH`. It sets `MACOSX_DEPLOYMENT_TARGET=14.0` (Info.plist's `LSMinimumSystemVersion`) and remaps the checkout and home paths out of the program.
+- **Signing is ad hoc and without the hardened runtime**: the library first, then the bundle. With an ad-hoc signature the hardened runtime's library validation would refuse the Frameworks dylib; it belongs to Developer ID signing (report, "What signing and notarising need"). An ad-hoc signature changes per build, so macOS asks for Screen Recording again after every update.
+- **`DYLD_PRINT_LIBRARIES` must be set by bash itself**, not through `env`: SIP strips `DYLD_*` whenever a system program starts. dyld prints `dyld[PID]: PATH`.
+- **The icon is committed**, made from `packaging/icons/<id>.svg` by `mac.sh icon` (Nix's rsvg-convert, PNG entries 16 to 1024 px): macOS has no SVG renderer to make it at build time. Regenerate when the SVG changes.
+- **A test Mac**: a run on a shared Mac checks its session is unlocked first (`scripts/mac/overlay-e2e.sh`) and opens only test windows; the runner workflow needs neither. A workflow runs by `workflow_dispatch` only once it is on `main`; before that, a pull request that touches its paths runs it.
+- `scripts/ci/changes.sh` sends `packaging/macos/` and `scripts/packaging/` to no ci.yml job: `mac-package.yml` names its own paths.
+
 ## Third-party notices and the release
 
 Report: docs/phase2/packaging.md "Third-party notices" and "Release steps".
 - `THIRD-PARTY-NOTICES` is generated: `nix develop -c scripts/notices.sh` after any `Cargo.lock`, `models.toml` or `packaging/notices/` change; CI's `notices` job runs `--check`. The binary embeds it (`iwannaread --credits`, `crates/app/src/about.rs`), so the Nix package's fileset must list it and `LICENSE`.
-- Every package installs it (native-build.sh `stage`, the PKGBUILD, both Flatpak manifests' `license-files`, package.nix). File lists without a VM: `nix shell nixpkgs#dpkg nixpkgs#fakeroot nixpkgs#patchelf nixpkgs#unzip nixpkgs#binutils nixpkgs#file nixpkgs#squashfsTools -c scripts/packaging/host-contents.sh <binary>`.
+- Every package installs it (native-build.sh `stage`, the PKGBUILD, both Flatpak manifests' `license-files`, package.nix, `mac.sh app` in `Contents/Resources`). File lists without a VM: `nix shell nixpkgs#dpkg nixpkgs#fakeroot nixpkgs#patchelf nixpkgs#unzip nixpkgs#binutils nixpkgs#file nixpkgs#squashfsTools -c scripts/packaging/host-contents.sh <binary>`.
 - **Never execute an AppImage here to inspect it**: NixOS runs AppImages through appimage-run (binfmt), which starts the app (with your arguments). Unpack with `unsquashfs -o <runtime ELF size>`, as `host-contents.sh` does.
 - **`nix build` offloads to remote builders by default, one of them possibly a Windows PC you do not own**: build with `--builders ''`.
 - The metainfo `<release>` date is a stand-in under a `RELEASE_DATE` comment until the tagging step runs `scripts/packaging/release-date.sh VERSION DATE` (also CHANGELOG.md and `packaging/deb/changelog`); `flathub-lint` says NOT READY TO SUBMIT while it is there.

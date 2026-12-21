@@ -3,7 +3,8 @@ PART 3. FONTS
 ================================================================================
 
 Noto Sans CJK 2.004 (Regular and Bold), which the overlay draws with. The
-Flatpak, the AppImage and the Windows packages bundle it; the .deb, the AUR and the Nix packages use
+Flatpak, the AppImage, the Windows packages and the macOS app bundle it; the .deb, the AUR and the
+Nix packages use
 the distribution's copy.
 Copyright © 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name
 'Source'. Source: https://github.com/notofonts/noto-cjk

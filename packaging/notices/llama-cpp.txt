@@ -6,8 +6,8 @@ packaging/llama-cpp.toml; the Flatpak installs the licence in
 share/licenses/llama-cpp/); the .deb and the AppImage carry llama.cpp's own
 Vulkan build of the same release in lib/iwannaread/llama/ (licence in
 share/doc/iwannaread/llama-cpp/); the AUR package depends on Arch's llama-cpp
-and ggml-vulkan. The Windows packages do not carry it: the app downloads
-llama.cpp's own Windows build of the same release when Local AI first needs it.
+and ggml-vulkan. The Windows packages and the macOS app do not carry it: the app downloads
+llama.cpp's own build for that system, of the same release, when Local AI first needs it.
 No model comes with it. llama.cpp's licence is MIT:
 
 MIT License
