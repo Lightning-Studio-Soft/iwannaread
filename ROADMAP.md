@@ -307,7 +307,7 @@ The hosted engine is reported only: Claude Haiku 5.5 through OpenRouter had a p9
   - All five steps are built: preset cards, the permission preview, the window click (under the portal, KDE's own dialog), and the box suggested from the preset. Timed runs to the first translated line ([`docs/phase2/setup.md`](docs/phase2/setup.md) "First run under 60 seconds"): nested sway 41.0 s, X11 46.1 s (15/15 each), the KDE Plasma VM through the real ScreenCast portal 46.6 s (16/16). Under the portal the suggested box is drawn at the screen's corner rather than over the game (the window's position is unknown there); what is read is right.
 - [x] Presets: Visual novel, Game, Manga, Books & web, Learning. Each sets the display, the region read, timing, the furigana filter, the original shown and a note for the AI engines; plain descriptions in the setup and Settings. [`docs/phase2/presets.md`](docs/phase2/presets.md): 7 unit tests, and one e2e per preset (VN and Game on iwr-novel, Learning, Manga and Books on still pages through `card:frames:`). The manga mirror's drawing over vertical columns is still poor (see the report).
 - [x] Game glossaries (names and terms with fixed translations): a built-in glossary, user TOML files, Settings → GAME → "Names and terms". In every LLM prompt, substituted into OPUS-MT, shown as is in name boxes; speakers paired with their lines in area mode. [`docs/phase2/glossary.md`](docs/phase2/glossary.md): OPUS-MT names fixed on 6/6 lines, live Claude through the whole pipeline, KDE VM console runs 13/13.
-- [x] Enter/click-triggered capture (LunaTranslator mode): X11 only; Wayland has read-now instead. `advanced.read_on` = changes, presses or shortcut. On X11, XInput 2 raw presses (no root): a line is read right after Enter, Space or a click in the game's window and not otherwise, and no key is recorded beyond those. Elsewhere Settings says why, and the read-now shortcut (Alt+Shift+R, `ctl read-now`) reads without taking Enter from the game; capture cards have frames only. [`docs/phase2/read-on-press.md`](docs/phase2/read-on-press.md): X11 live run 15/15, sway 6/6, unit tests. Windows (Raw Input, no admin) and macOS (Input Monitoring) are still to build.
+- [x] Enter/click-triggered capture (LunaTranslator mode): on X11, Windows and macOS; Wayland has read-now instead. `advanced.read_on` = changes, presses or shortcut. On X11, XInput 2 raw presses (no root): a line is read right after Enter, Space or a click in the game's window and not otherwise, and no key is recorded beyond those. Elsewhere Settings says why, and the read-now shortcut (Alt+Shift+R, `ctl read-now`) reads without taking Enter from the game; capture cards have frames only. [`docs/phase2/read-on-press.md`](docs/phase2/read-on-press.md): X11 live run 15/15, sway 6/6, unit tests. Windows (Raw Input, no admin) is built and ran inside `iwannaread run` on a Windows 11 PC ([`docs/phase3/app-windows.md`](docs/phase3/app-windows.md), 92/92). macOS (Input Monitoring) is built and ran on a Mac as a library, 28/28 ([`docs/phase4/platform.md`](docs/phase4/platform.md)); the app does not call it there until `run` reaches `main`.
 - [ ] Local LLM tier via llama.cpp Vulkan with a first-run hardware benchmark. **Ships in 1.0** (2026-12-05; [ADR 0004](docs/decisions/0004-local-ai-ships-in-1.0.md)): the app runs the model itself, chosen in the setup or Settings. Which model per GPU size (2026-12-05 survey on llama.cpp b13007): [`docs/phase2/local-models-2026-12.md`](docs/phase2/local-models-2026-12.md). With no usable graphics card, Hy-MT3 1.8B runs on the processor (2026-12-05; [`docs/phase2/local-ai.md`](docs/phase2/local-ai.md) "Part 5"); the Ollama way suggests the official tags.
 
 **Consoles through a capture card** (added 2026-10-09: a player plays the console rhythm game on a Nintendo Switch)
@@ -387,7 +387,7 @@ The hosted engine is reported only: Claude Haiku 5.5 through OpenRouter had a p9
 
 ## Phase 3: Windows (Win32 backend)
 
-The backend implements the frozen surface API's `SurfaceBackend` and runs inside iced_layershell like X11; its duties are in [`docs/surface-api.md`](docs/surface-api.md) "Phase 3: what the Win32 backend must implement". Until then `iwr_surface::Win32` is a stub that refuses every spec.
+The backend implements the frozen surface API's `SurfaceBackend` and runs inside iced_layershell like X11; its duties are in [`docs/surface-api.md`](docs/surface-api.md) "Phase 3: what the Win32 backend must implement". The backend is built and ran on a real Windows 11 desktop ([report](docs/phase3/win32-backend.md)); `iwannaread run` works there too ([report](docs/phase3/app-windows.md)). What is left is signing and release, the device lab and the content matrix. Nothing in the Windows package is published yet.
 
 **Spikes**
 - [x] **S7 ·** Win32 backend overlay:
@@ -397,34 +397,45 @@ The backend implements the frozen surface API's `SurfaceBackend` and runs inside
   - `WDA_EXCLUDEFROMCAPTURE` holds. **Done** against GDI, Windows.Graphics.Capture (the monitor) and DXGI desktop duplication: with it on, all three read only the game at the panel, the grip and the block, and with it off all three see the overlay ([S7](docs/spikes/S7-win32-iced.md#presentmon-and-capture-exclusion));
   - PresentMon shows no lost independent flip under the overlay. **Done** (2026-12-02, PresentMon 2.6.0, on the 1440p monitor on the RTX at 143 Hz, not the 4K, which has since moved to the iGPU): the novel mini game (DX12 flip model) is `Hardware Composed: Independent Flip` on every frame, alone and under the Reading- and Arrange-mode overlay, with unchanged frame pacing. The game already had an MPO plane alone. An overlay that redraws during play, and setups without a free plane, are not measured.
   - First step on real Windows (2026-12-02, a Windows PC; [S7](docs/spikes/S7-win32-iced.md), 66/66 checks). iced_wgpu with iced_runtime's `UserInterface` (no winit) draws a subtitle panel and an in-place block into a raw `WS_EX_NOREDIRECTIONBITMAP` overlay. Pixel probes match the premultiplied blend, and a capture with exclusion on holds only the game. Reading-mode clicks reach the novel mini game. Focus never moved over 19 toggles and re-shows. A move between the 168 and 96 DPI monitors re-lays out after `WM_DPICHANGED`.
-- [ ] Hosted `windows-2025` runners can run WGC capture; if not, use a self-hosted auto-logon box
+- [ ] Hosted `windows-2025` runners can run WGC capture; if not, use a self-hosted auto-logon box. Not tried: [capture report](docs/phase3/capture.md) "Could GitHub's hosted windows-2025 runners run WGC?" reasons that a hosted runner has no desktop to capture. The `windows-package` workflow runs there but only installs and starts the app, with no capture
 
 **Build**
-- [ ] Win32 backend: overlay surface and normal window; Per-Monitor V2 DPI; `WM_DPICHANGED`; multi-monitor moves; snapping in the move loop
-- [ ] Capture:
-  - WGC per window (`windows-capture`);
-  - borderless capture on Windows 11;
-  - HDR tone-mapping;
-  - `DirtyRegions`;
-  - DXGI duplication fallback.
-- [ ] OCR: DirectML execution provider; WinRT OCR as the zero-download fallback
-- [ ] Hotkeys via `global-hotkey`; tray icon; optional DWM Acrylic backdrop
+- [ ] Win32 backend (overlay surface and Settings sheet done; two sub-items open):
+  - [x] Overlay surface and Settings sheet: `iwannaread overlay` on a real Windows 11 desktop passes 81 of 81 checks ([report](docs/phase3/win32-backend.md), [`checks.txt`](docs/verification/phase3/win32-backend/checks.txt)). The checks include the click-through hit matrix, focus never moving, the z-order over a fullscreen game and the sheet taking and returning the foreground.
+  - [x] Per-Monitor V2 DPI and multi-monitor moves: the overlay moves between a 168 DPI and a 96 DPI monitor and back, with the bar's size following the scale ([`checks.txt`](docs/verification/phase3/win32-backend/checks.txt), screenshots 08 and 09 next to it).
+  - [ ] `WM_DPICHANGED` on a window dragged across monitors: the app moves the overlay by opening a surface on the other monitor, so that is the path checked; the backend's own handling is proven in S6 and S7 only ([report](docs/phase3/win32-backend.md) "Not checked yet").
+  - [ ] Snapping in the move loop: not built.
+- [ ] Capture ([report](docs/phase3/capture.md), runs 21 and 22 at 1f558846, the final code: 31 of 31 each, on a real Windows 11 PC with an HDR primary monitor):
+  - [x] WGC per window (through the `windows` crate directly, not `windows-capture`): [`01-window-capture.png`](docs/verification/phase3/capture/run21-secondary-monitor/01-window-capture.png), geometry following moves, resizes and a move to another DPI.
+  - [x] Borderless capture on Windows 11: no yellow border, no cursor, client area only; a borderless fullscreen game is the whole frame (same report and run).
+  - [ ] HDR tone-mapping: the DXGI fallback converts an HDR monitor's FP16 picture at the SDR white level and was checked with SDR content on the HDR primary ([`02-monitor-dxgi.png`](docs/verification/phase3/capture/run22-primary-monitor/02-monitor-dxgi.png)). Not checked: an HDR game's highlights above SDR white, and WGC's frames of them ([report](docs/phase3/capture.md) "Not checked").
+  - [ ] `DirtyRegions`: not used. Damage is found by comparing each frame with the last.
+  - [x] DXGI duplication fallback for monitors: [`02-monitor-dxgi.png`](docs/verification/phase3/capture/run21-secondary-monitor/02-monitor-dxgi.png) on both monitors, and `03-overlay-exclude-dxgi.png` beside it.
+- [ ] OCR: DirectML execution provider; WinRT OCR as the zero-download fallback. Not started: OCR runs on the CPU on Windows ([report](docs/phase3/app-windows.md)).
+- [ ] Hotkeys, tray and the rest:
+  - [x] Global hotkeys, through `RegisterHotKey` directly rather than `global-hotkey`: the game does not get the bound combination, held keys, a taken combination coming back keyless while the others stay bound ([hotkeys-tray report](docs/phase3/hotkeys-tray.md), [`checks.txt`](docs/verification/phase3/hotkeys-tray/checks.txt); in the app, [`checks.txt`](docs/verification/phase3/app-windows/checks.txt) of `iwannaread run`, 92 of 92).
+  - [x] Tray icon: added and removed, its menu actions reach the app. The menu's commands were posted to the icon's window the way the shell sends them; a real click on the icon and the icon's pixels were not checked ([report](docs/phase3/hotkeys-tray.md) "Not checked").
+  - [ ] Optional DWM Acrylic backdrop: not started.
 - [ ] Hooked text from native Windows Textractor and Luna
-- [ ] L2 window-property tests:
-  - `GWL_EXSTYLE` flags;
-  - `WindowFromPoint` passes through;
-  - display affinity is set;
-  - WGC frames lack overlay pixels.
+- [ ] L2 window-property tests, on the Windows PC:
+  - [ ] `GWL_EXSTYLE` flags: not asserted by a check yet (the window behaviour they give is checked below).
+  - [x] `WindowFromPoint` passes through: [`hit-matrix.tsv`](docs/verification/phase3/win32-backend/hit-matrix.tsv).
+  - [x] Display affinity is set: every window reports `WDA_EXCLUDEFROMCAPTURE`, in [`checks.txt`](docs/verification/phase3/win32-backend/checks.txt).
+  - [x] WGC frames lack overlay pixels: WGC and DXGI captures hold only the game at the panel, grip and block, with the same overlay visible when affinity is off ([capture report](docs/phase3/capture.md) runs 21 and 22, `03-overlay-*` and `04-window-under-overlay.png`).
+- [x] `iwannaread run` end to end on Windows, on a real Windows 11 PC, 92 of 92 checks: capture, OPUS-MT and Local AI translation, the overlay, hotkeys, tray, Settings, setup, picker, phone view, read on press, a first start from an empty models folder, the console launcher ([report](docs/phase3/app-windows.md), [`checks.txt`](docs/verification/phase3/app-windows/checks.txt)). Left open: the first-start notice appeared on the secondary monitor, which the test did not capture; capture cards are Linux only.
 - [ ] Device lab:
-  - Windows 11 x64 with mixed-DPI dual monitors and HDR;
-  - a clean VM with Smart App Control;
-  - ARM64;
-  - a Windows 10 VM.
-- [ ] Content matrix: KiriKiri, Ren'Py, Unity, TyranoBuilder, RPG Maker, each in borderless, windowed and exclusive fullscreen. Document that exclusive fullscreen is unsupported.
+  - [x] Windows 11 x64 with mixed-DPI dual monitors: a 168 DPI and a 96 DPI monitor, in the overlay, capture and app runs above.
+  - [ ] HDR: the primary monitor is HDR, but only SDR content was captured (see HDR tone-mapping).
+  - [ ] A clean VM with Smart App Control
+  - [ ] ARM64
+  - [ ] A Windows 10 VM
+- [ ] Content matrix: KiriKiri, Ren'Py, Unity, TyranoBuilder, RPG Maker, each in borderless, windowed and exclusive fullscreen. Document that exclusive fullscreen is unsupported. Not started: every Windows run used a test game.
 
 **Ship**
-- [ ] Velopack or cargo-packager installer; sign every PE file, including `onnxruntime.dll`
-- [ ] Code signing (Artifact Signing if eligible, otherwise an OV certificate); Microsoft Store listing; winget
+- [ ] Installer; sign every PE file, including `onnxruntime.dll`:
+  - [x] Installer: an NSIS per-user setup program and a portable .zip (not Velopack or cargo-packager: [ADR 0006](docs/decisions/0006-windows-packages-nsis-no-microsoft-runtime.md)). Built, installed, upgraded over a running app and removed by the `windows-package` workflow on GitHub's windows-2025 runner (run 50678914167, 44 of 44 checks: [check lines](docs/verification/phase3/windows-package/runner-50678914167-checks.txt)) and under Wine ([report](docs/phase3/windows-package.md), [log](docs/verification/phase3/windows-package/wine-test.txt), [screenshots](docs/verification/phase3/windows-package/)). Not tried on a PC someone uses: SmartScreen, Defender, Apps & features on a desktop.
+  - [ ] Signing of every PE file: not possible yet, it needs a certificate the maintainer has to buy.
+- [ ] Code signing (Artifact Signing if eligible, otherwise an OV certificate); Microsoft Store listing; winget. None done ([report](docs/phase3/windows-package.md) "Release steps").
 - [ ] Windows release QA gates
 
 **Exit:** Windows release on par with Linux 1.0.
@@ -433,35 +444,43 @@ The backend implements the frozen surface API's `SurfaceBackend` and runs inside
 
 ## Phase 4: macOS (AppKit backend)
 
-The backend implements the frozen surface API's `SurfaceBackend`; its duties are in [`docs/surface-api.md`](docs/surface-api.md) "Phase 4: what the AppKit backend must implement". The overlay backend is built and ran on a Mac ([report](docs/phase4/appkit-backend.md)).
+The backend implements the frozen surface API's `SurfaceBackend`; its duties are in [`docs/surface-api.md`](docs/surface-api.md) "Phase 4: what the AppKit backend must implement". The overlay backend is built and ran on a Mac ([report](docs/phase4/appkit-backend.md)), and so did capture, shortcuts, the menu-bar item and read on press ([report](docs/phase4/platform.md)). `iwannaread run` works end to end on a Mac ([report](docs/phase4/app-macos.md)), and a DMG is built and tested by a workflow and on a Mac ([report](docs/phase4/mac-package.md)).
 
 **Spikes**
-- [ ] **S8 ·** AppKit backend overlay:
-  - `NSPanel` created with `.nonactivatingPanel`;
-  - accessory policy;
-  - `.screenSaver` level;
-  - `[.canJoinAllSpaces, .canJoinAllApplications, .fullScreenAuxiliary, .stationary]`;
-  - `orderFrontRegardless`;
-  - never becomes key after hide/show;
-  - floats over a fullscreen Space on macOS 26.
-- [ ] Hosted `macos-26` runners can run ScreenCaptureKit from a bash-launched binary
+- [ ] **S8 ·** AppKit backend overlay. Run as the backend's own e2e on a Mac (Apple M5, macOS 26.6): 62 of 62 checks ([report](docs/phase4/appkit-backend.md), [`results.jsonl`](docs/verification/phase4/appkit-backend/mac/results.jsonl)), except the accessory policy, which the spike used and the e2e does not assert:
+  - [x] `NSPanel` created with `.nonactivatingPanel`: the game stays frontmost and keeps the keyboard (`game_kept_key_and_active_while_overlay_opened`).
+  - [ ] Accessory policy: in the code and in [S6](docs/spikes/S6-appkit.md); no check asserts it.
+  - [x] `.screenSaver` level: `overlay_level_1000`.
+  - [x] `[.canJoinAllSpaces, .canJoinAllApplications, .fullScreenAuxiliary, .stationary]`: `overlay_collection_all_spaces_fullscreen_aux_stationary`.
+  - [x] `orderFrontRegardless`: the panel is on screen over the game without activating (`overlay_window_layer_1000_on_screen`).
+  - [x] Never becomes key after hide/show: `overlay_never_key`, and the game frontmost after peek off and on (`game_still_frontmost_after_peek`).
+  - [x] Floats over a fullscreen Space on macOS 26: `panel_drawn_over_the_fullscreen_game`, [`07-over-fullscreen.png`](docs/verification/phase4/appkit-backend/mac/07-over-fullscreen.png).
+- [ ] Hosted `macos-26` runners can run ScreenCaptureKit from a bash-launched binary. Not tried.
 
 **Build**
-- [ ] AppKit backend: overlay surface and normal window; Retina and external displays; Stage Manager
-- [ ] Capture:
-  - ScreenCaptureKit window capture with `SCContentFilter(excludingApplications: [self])`;
-  - `minimumFrameInterval`;
-  - skip `.idle` frames;
-  - `SCContentSharingPicker` first.
-- [ ] TCC UX: a pre-prompt screenshot of the dialog, and handling for the monthly re-consent
+- [ ] AppKit backend: overlay surface and normal window; Retina and external displays; Stage Manager.
+  - [x] Overlay surface and Settings sheet, on a Retina screen (scale 2): 62 of 62, with screenshots ([report](docs/phase4/appkit-backend.md)).
+  - [ ] External displays and a move between screens of different backing scales: the Mac had one screen.
+  - [ ] Stage Manager: not checked.
+- [ ] Capture ([report](docs/phase4/platform.md), 28 of 28 on the Mac's desktop, [evidence](docs/verification/phase4/platform/)):
+  - [x] ScreenCaptureKit window and display capture, the display filter excluding iwannaread's own app (`SCContentFilter(display:excludingApplications:…)`): `01-window-capture.png`, `shares` in `display.jsonl` and `self-capture.jsonl`. Not checked: whether ScreenCaptureKit lists iwannaread itself when it is the real app, which decides whether the exclusion is exact or best effort.
+  - [x] `minimumFrameInterval`: set from the frame rate (`crates/capture/src/macos/sck.rs`, unit-tested in `maths`).
+  - [ ] Skip `.idle` frames: ScreenCaptureKit's idle frames are not handed on (platform report "Capture"); no run on the Mac isolates it.
+  - [ ] `SCContentSharingPicker` first: not used. The app picks a window by click, as on the other systems.
+- [ ] TCC UX: a pre-prompt screenshot of the dialog, and handling for the monthly re-consent. Partly: without Screen Recording the error is one sentence naming the setting to change ([`no-permission.jsonl`](docs/verification/phase4/platform/no-permission.jsonl)). The screenshot, the dialog in the app and the re-consent are not done.
 - [ ] Swift shim for Vision OCR and Apple `TranslationSession` (headless on macOS 26; language-pack download flow on macOS 15)
 - [ ] CoreML execution provider; `NSGlassEffectView` or `NSVisualEffectView` behind the iced content
-- [ ] Hotkeys via `global-hotkey`; menu-bar item
-- [ ] L2 tests: `ignoresMouseEvents`, level and collection behaviour assertions
-- [ ] Device lab: macOS 26 with Retina, an external display and a fullscreen Space; macOS 15
+- [x] Hotkeys and menu-bar item:
+  - [x] Global shortcuts, through Carbon `RegisterEventHotKey` rather than `global-hotkey`: five shortcuts fire once with auto-repeat, a second provider is told a key is held ([`platform.jsonl`](docs/verification/phase4/platform/platform.jsonl)). The defaults are Control+Shift because macOS 15 refuses Option+Shift (26.6 binds it).
+  - [x] Menu-bar item: shows, its menu opens, each item gives its action ([`04-menu-bar-item.png`](docs/verification/phase4/platform/04-menu-bar-item.png), [`05-menu.png`](docs/verification/phase4/platform/05-menu.png)). The clicks were posted the way AppKit sends them; a real click on it is not checked.
+- [x] Read on press: Return, Enter, Space and a click in the game count and nothing else does ([report](docs/phase4/platform.md), `platform.jsonl`, `inject.jsonl`). Without Input Monitoring (clicks only) was not seen.
+- [x] `iwannaread run` on macOS and the app wiring of the pieces above: 94 of 94 on a Mac (Apple M5, macOS 26.6), with screenshots and a median latency of 650 ms ([report](docs/phase4/app-macos.md), [evidence](docs/verification/phase4/app-macos/)).
+- [x] L2 tests: `ignoresMouseEvents`, level and collection behaviour assertions
+  - [x] Done as checks in the Mac e2e: `overlay_ignores_mouse`, `overlay_level_1000`, `overlay_collection_all_spaces_fullscreen_aux_stationary` ([`results.jsonl`](docs/verification/phase4/appkit-backend/mac/results.jsonl)).
+- [ ] Device lab: macOS 26 with Retina, an external display and a fullscreen Space; macOS 15. Done: macOS 26.6, one Retina screen, a fullscreen Space. Not done: an external display, macOS 15, an Intel Mac.
 
 **Ship**
-- [ ] Developer ID signing, hardened runtime, notarisation (`rcodesign` from Linux CI), stapled DMG
+- [ ] Developer ID signing, hardened runtime, notarisation (`rcodesign` from Linux CI), stapled DMG. Not done: the DMG (`scripts/packaging/mac.sh`, 50 of 50 checks on a runner and on a Mac) is only ad-hoc signed ([report](docs/phase4/mac-package.md)); signing and notarising need the LLC's Developer ID certificate.
 - [ ] Homebrew cask; Sparkle 2 or Velopack updates
 - [ ] macOS release QA gates
 
