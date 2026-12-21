@@ -15,7 +15,9 @@ dmg=$(cd "$(dirname "${1:?DMG}")" && pwd)/$(basename "$1")
 out=$(mkdir -p "${2:?OUT}" && cd "$2" && pwd)
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 version=$(sed -n 's/^version = "\(.*\)"/\1/p' "$root/Cargo.toml" | head -1)
-work=$(mktemp -d "${TMPDIR:-/tmp}/iwr-mac-test.XXXXXX")
+# Resolved with `cd -P`: macOS's temp folder sits under /var, a link to /private/var, and dyld
+# reports the resolved path, so the bundle paths compared below must be resolved too.
+work=$(cd -P "$(mktemp -d "${TMPDIR:-/tmp}/iwr-mac-test.XXXXXX")" && pwd)
 mnt=$work/volume apps=$work/Applications
 app=$apps/iwannaread.app c=$apps/iwannaread.app/Contents exe=$apps/iwannaread.app/Contents/MacOS/iwannaread
 pass=0 fail=0 opid=
