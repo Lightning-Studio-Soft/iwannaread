@@ -128,8 +128,9 @@ keep spctl-assess spctl --assess --type execute --verbose=4 "$app"
 # --- running it from Applications ----------------------------------------------------------------
 # DYLD_PRINT_LIBRARIES names every library dyld loads, so the ONNX Runtime it found is on record.
 # Set by bash itself: /usr/bin/env is a system program, and SIP strips DYLD_* when one starts.
-DYLD_PRINT_LIBRARIES=1 keep version "$exe" --version
+DYLD_PRINT_LIBRARIES=1 "$exe" --version > "$work/version.raw" 2>&1
 rc=$?
+private < "$work/version.raw" > "$out/version.txt"
 check version_runs "$([ $rc = 0 ] && grep -q "^iwannaread $version" "$out/version.txt" && echo true || echo false)" \
     "$(grep -m1 '^iwannaread' "$out/version.txt")"
 # dyld prints `dyld[PID]: PATH` (older versions `dyld: loaded: PATH`).
