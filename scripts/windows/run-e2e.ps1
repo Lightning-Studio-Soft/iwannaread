@@ -215,6 +215,7 @@ function Advance($pt, $expect) {
 # cast never posts anything.
 Add-Type -Namespace Iwr -Name W -MemberDefinition @'
 [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindowW(string cls, string title);
+[DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int cmd);
 [DllImport("user32.dll", SetLastError = true)] public static extern bool PostMessageW(IntPtr h, uint msg, UIntPtr w, IntPtr l);
 [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
 [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindowExW(IntPtr parent, IntPtr after, string cls, string title);
@@ -521,6 +522,19 @@ if ($picked) {
   Inject "move $($park[0]) $($park[1])" | Out-Null
   Start-Sleep 0.5
   Shot 08-in-place @($MR[0], $MR[1], $MR[2], $MR[3])
+  # The game minimised for a while with the area in place. The desktop shows
+  # meanwhile: nothing is clicked or captured until the game is back.
+  $gw = [Iwr.W]::FindWindowW([NullString]::Value, 'GAME-VN')
+  $area0 = (Status).area | ConvertTo-Json -Compress
+  [void][Iwr.W]::ShowWindow($gw, 6)
+  $away = WaitFor 8 'the minimised message' { (Status).unplaced -match 'minimised, hidden or closed' }
+  $s = Status
+  Info "game minimised: $($s.unplaced)"
+  Check 'a minimised game: the bar says so, in plain words' { $away -and $s.badge -eq $s.unplaced -and -not $s.area }
+  [void][Iwr.W]::ShowWindow($gw, 9)
+  Check 'the game restored: the message goes, and the area is back in its place' { WaitFor 8 'the game placed again' { $t = Status; (-not $t.unplaced) -and (-not $t.badge) -and $t.display -eq 'in_place' -and ($t.area | ConvertTo-Json -Compress) -eq $area0 } }
+  [void](WaitFor 5 'the game in the foreground' { (Fg).title -eq 'GAME-VN' })
+  Check 'and the next line is translated' { (Fg).title -eq 'GAME-VN' -and (Advance @($cx, $cy) $true) }
   Ctl clear-area | Out-Null
   Ctl display subtitle | Out-Null
   Start-Sleep 1

@@ -22,20 +22,25 @@ use keyring_core::{CredentialStore, Entry};
 /// The keyring "service" every iwannaread secret is stored under.
 pub const SERVICE: &str = "iwannaread";
 
+/// What this system calls it, for the errors a person reads.
+fn keyring() -> &'static str {
+    iwr_core::words::mac_or("the Keychain", "the OS keyring")
+}
+
 #[derive(Debug, thiserror::Error)]
 pub enum SecretError {
     /// No keyring service could be reached (no Secret Service on the bus,
     /// headless session, sandbox without the portal).
-    #[error("the OS keyring is not available: {0}")]
+    #[error("{name} is not available: {0}", name = keyring())]
     Unavailable(String),
     /// The keyring exists but is locked or access was refused.
-    #[error("the OS keyring refused access (locked?): {0}")]
+    #[error("{name} refused access (locked?): {0}", name = keyring())]
     Locked(String),
     #[error("invalid provider id {0:?}: use 1-64 characters from a-z, 0-9, '-', '.' and '_'")]
     InvalidProvider(String),
     #[error("the stored secret is not valid UTF-8")]
     NotUtf8,
-    #[error("keyring error: {0}")]
+    #[error("{what}: {0}", what = iwr_core::words::mac_or("Keychain error", "keyring error"))]
     Backend(String),
 }
 

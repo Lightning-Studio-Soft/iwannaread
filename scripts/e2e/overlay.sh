@@ -22,6 +22,8 @@
 #      original text under it is smeared by blur, never shown through.
 #  12. Back in Reading mode, clicks reach the game again.
 #  13. The settings window opens (a normal window; it may take focus).
+#  14. An area pushed back onto the screen by an output change keeps its place
+#      in the game's window (sway only).
 # Writes screenshots, both apps' input logs and results.json to <out-dir>.
 set -uo pipefail
 
@@ -289,5 +291,24 @@ click $((sx + 130)) $((sy + 62))
 press_escape
 sleep 0.5
 check escape_closes_settings test "$(jq -r .settings_open <<<"$(status)")" = false
+
+# 14. The outputs change while the game's window is off the screen: the area is
+# pushed back inside, and goes back to its place when the window does.
+if [ "$comp" = sway ]; then
+  area() { jq -c '.area | [.x,.y,.width,.height] | map(round)' <<<"$(status)"; }
+  ctl game-rect 100 60 800 500 >/dev/null
+  ctl area 140 400 600 100 in-place >/dev/null
+  check area_starts_at_its_place test "$(area)" = "[140,400,600,100]"
+  ctl game-rect 1100 700 800 500 >/dev/null
+  check area_follows_the_window_off_the_screen test "$(area)" = "[1140,1040,600,100]"
+  l0=$(count "$out/overlay.jsonl" layout)
+  swaymsg output HEADLESS-1 resolution "${game_w%.*}x$((${game_h%.*} - 20))" >/dev/null
+  for _ in $(seq 50); do [ "$(count "$out/overlay.jsonl" layout)" -gt "$l0" ] && break; sleep 0.1; done
+  sleep 0.3
+  check an_output_change_pushes_the_area_inside test \
+    "$(jq -c '.area | .x + .width <= '"$game_w"' and .y + .height <= '"$game_h" <<<"$(status)")" = true
+  ctl game-rect 100 60 800 500 >/dev/null
+  check the_area_is_back_at_its_place_in_the_window test "$(area)" = "[140,400,600,100]"
+fi
 
 e2e_finish "\"game_size\":[${game_w:-0},${game_h:-0}]"

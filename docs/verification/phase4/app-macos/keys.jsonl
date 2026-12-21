@@ -1,0 +1,16 @@
+{"at_ms":432002078.247,"event":"posted","flags":393216,"flags_left":[0,0],"keycode":0,"repeats":0}
+{"at_ms":432002997.662708,"event":"posted","flags":393216,"flags_left":[0,0],"keycode":0,"repeats":0}
+{"at_ms":432006098.937291,"event":"posted","flags":0,"flags_left":[0,0],"keycode":53,"repeats":0}
+{"at_ms":432006556.738375,"event":"posted","flags":0,"flags_left":[0,0],"keycode":53,"repeats":0}
+{"at_ms":432007783.590791,"event":"post_refused","why":"the test window is not frontmost"}
+{"at_ms":432008000.029416,"event":"posted","flags":0,"flags_left":[0,0],"keycode":53,"repeats":0}
+{"at_ms":432008246.38475,"event":"posted","flags":0,"flags_left":[0,0],"keycode":105,"repeats":0}
+{"at_ms":432014077.30425,"event":"posted","flags":0,"flags_left":[0,0],"keycode":45,"repeats":0}
+{"at_ms":432023471.227208,"event":"posted","flags":0,"flags_left":[0,0],"keycode":18,"repeats":0}
+{"at_ms":432029807.490875,"event":"posted","flags":0,"flags_left":[0,0],"keycode":36,"repeats":0}
+{"at_ms":432042260.232041,"event":"post_refused","why":"the test window is not frontmost"}
+{"at_ms":432042485.182375,"event":"posted","flags":0,"flags_left":[0,0],"keycode":53,"repeats":0}
+{"at_ms":432061889.68375,"event":"post_refused","why":"the test window is not frontmost"}
+{"at_ms":432062104.66975,"event":"posted","flags":0,"flags_left":[0,0],"keycode":53,"repeats":0}
+{"at_ms":432065581.534625,"event":"posted","flags":1179648,"flags_left":[0,0],"keycode":5,"repeats":0}
+{"at_ms":432073743.652333,"event":"posted","flags":0,"flags_left":[0,0],"keycode":36,"repeats":0}

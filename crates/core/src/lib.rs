@@ -7,6 +7,7 @@ pub mod generation;
 pub mod geometry;
 pub mod spans;
 pub mod text;
+pub mod words;
 
 pub use generation::{Generation, GenerationCounter};
 pub use geometry::{Point, Rect, Size, clamp_f32};

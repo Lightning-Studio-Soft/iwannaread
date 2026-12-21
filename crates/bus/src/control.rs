@@ -113,9 +113,13 @@ pub enum Command {
     /// known (the desktop does not say: a portal pick it could not place).
     /// Nothing is drawn over the game, areas and their picker are off, and
     /// the subtitle bar shows the translations; `message` says so in words
-    /// for the user. A later [`Command::GameRect`] ends it.
+    /// for the user. A later [`Command::GameRect`] ends it. `away`: the desktop
+    /// does say, and the window is off the screen (minimised, hidden or
+    /// closed), so what was set up comes back with it.
     GameUnplaced {
         message: String,
+        #[serde(default)]
+        away: bool,
     },
     /// Show a game window that cannot be placed as a translated copy (the
     /// mirror of its frame) instead of in the subtitle bar
@@ -418,6 +422,14 @@ pub struct OverlayStatus {
     /// wakes, and what the fix said.
     #[serde(default)]
     pub card_trouble: Option<String>,
+    /// macOS does not let iwannaread record the screen: the sentence Settings
+    /// shows beside the button that asks.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub screen_recording: Option<String>,
+    /// What read on press cannot see (macOS without Input Monitoring), as
+    /// shown under "Read the text".
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub press_note: Option<String>,
     #[serde(default)]
     pub card_fix: Option<String>,
     #[serde(default)]

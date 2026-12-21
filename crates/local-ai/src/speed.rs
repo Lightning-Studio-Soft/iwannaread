@@ -60,8 +60,9 @@ impl Report {
     /// One plain sentence for Settings.
     pub fn summary(&self) -> String {
         let base = format!(
-            "A line takes {} on this PC (the first text in {}).",
+            "A line takes {} on {} (the first text in {}).",
             seconds(self.line_p50_ms),
+            iwr_core::words::this_pc(),
             seconds(self.first_text_p50_ms)
         );
         if self.slow() {
@@ -210,6 +211,7 @@ mod tests {
             loadavg: String::new(),
             at: 0,
         };
+        iwr_core::words::force_mac(Some(false));
         assert_eq!(
             r.summary(),
             "A line takes 0.4 s on this PC (the first text in under 0.1 s)."

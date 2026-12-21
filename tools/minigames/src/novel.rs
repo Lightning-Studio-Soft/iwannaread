@@ -119,7 +119,12 @@ pub enum Overlay {
 pub enum Message {
     Input(Input),
     Tick,
+    /// The window came back after `N`.
+    Restored,
 }
+
+/// How long `N` keeps the window minimised.
+const MINIMISED: std::time::Duration = std::time::Duration::from_secs(6);
 
 #[derive(Debug, Clone)]
 struct Save {
@@ -659,8 +664,14 @@ impl Novel {
 
     /// iced's update: inputs and ticks, then the log of what changed on screen.
     pub fn update(&mut self, m: Message) -> Task<Message> {
+        // N: minimise for a while, for tests of what an app says meanwhile.
+        if matches!(&m, Message::Input(Input::Key(Key::Char('n')))) {
+            self.log.event(serde_json::json!({"event": "minimised"}));
+            return common::minimise_for(MINIMISED).map(|()| Message::Restored);
+        }
         match m {
             Message::Input(i) => self.input(i),
+            Message::Restored => self.log.event(serde_json::json!({"event": "restored"})),
             Message::Tick => {
                 let ms = common::tick_ms(&mut self.last_tick, self.cfg.speed);
                 self.step(ms);

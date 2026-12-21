@@ -11,6 +11,8 @@ use std::path::Path;
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
 
+use iwr_core::words::{on_mac, this_pc};
+
 /// Test hook: a file with the text `--list-devices` would print. `none` or an
 /// empty file fakes a PC with no usable graphics card.
 pub const DEVICES_ENV: &str = "IWR_LOCAL_AI_DEVICES";
@@ -140,11 +142,22 @@ pub fn check(devices: &[GpuDevice], file_bytes: u64) -> Result<(), String> {
         Ok(())
     } else {
         Err(format!(
-            "needs a graphics card with {} of free memory; this PC has {} free ({})",
-            gib(need),
+            "needs {} of free memory; {} has {} free ({})",
+            mac_or_card(&gib(need)),
+            this_pc(),
             gib(d.free_mib),
             d.name
         ))
+    }
+}
+
+/// "a graphics card with 10.0 GB", or on a Mac, whose graphics share the
+/// memory, "10.0 GB".
+fn mac_or_card(need: &str) -> String {
+    if on_mac() {
+        need.to_owned()
+    } else {
+        format!("a graphics card with {need}")
     }
 }
 
@@ -214,7 +227,10 @@ fn no_card_reason(nothing_found: bool) -> String {
     } else {
         ok.join(" or ")
     };
-    format!("this PC has {card}, and only {ok} runs without one (on the processor)")
+    format!(
+        "{} has {card}, and only {ok} runs without one (on the processor)",
+        this_pc()
+    )
 }
 
 /// The threads llama-server gets on the processor: one fewer than the PC has,
@@ -253,11 +269,23 @@ mod tests {
         assert!(check(&d, 7_121_861_440).is_ok());
         let small = parse_list_devices("  Vulkan0: Radeon RX 580 (8192 MiB, 7500 MiB free)");
         let why = check(&small, 7_121_861_440).unwrap_err();
-        assert!(why.contains("needs a graphics card with 10.0 GB"), "{why}");
+        let needs = format!("needs {} of free memory", mac_or_card("10.0 GB"));
+        assert!(why.contains(&needs), "{why}");
         assert!(
             check(&small, 4_624_648_896).is_ok(),
             "the 7B model fits 7.3 GB free"
         );
+    }
+
+    /// A Mac's graphics share its memory: it is never told to get a card.
+    #[test]
+    fn only_a_pc_is_asked_for_a_graphics_card() {
+        let words = mac_or_card("10.0 GB");
+        if cfg!(target_os = "macos") {
+            assert_eq!(words, "10.0 GB");
+        } else {
+            assert_eq!(words, "a graphics card with 10.0 GB");
+        }
     }
 
     #[test]
@@ -325,7 +353,7 @@ mod tests {
         let small = parse_list_devices("  Vulkan0: Radeon RX 580 (4096 MiB, 3000 MiB free)");
         let r = place(&small, "gemma-4-12b-it-qat-q4_0.gguf", 6_975_879_296).unwrap_err();
         assert!(
-            r.retry_helps && r.why.contains("needs a graphics card with"),
+            r.retry_helps && r.why.contains(&format!("needs {}", mac_or_card(""))),
             "{}",
             r.why
         );

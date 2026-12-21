@@ -1,0 +1,16 @@
+00-game-only	window	190,80,1120,732
+01-first-line	window	190,80,1120,732
+02-after-clicks	window	190,80,1120,732
+03-arrange-by-hotkey	window	190,80,1120,732
+05-settings	sheet	1190,34,520,983
+06-setup	sheet	1190,34,520,983
+07-picker	window	190,80,1120,732
+08-picker-selected	window	190,80,1120,732
+09-in-place	window	190,80,1120,732
+11-finder-setup-permission	sheet	1190,34,520,983
+12-finder-no-screen-recording	sheet	1190,34,520,983
+13-download-notice	sheet	265,868,1178,150
+14-settings-local-ai	sheet	1190,34,520,983
+15-local-ai	sheet	353,868,1002,150
+16-open-panel	panel	415,168,880,448
+17-open-panel-file-chosen	panel	415,168,880,448

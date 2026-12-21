@@ -6,6 +6,7 @@ use std::path::PathBuf;
 use std::sync::mpsc::Sender;
 use std::sync::{Mutex, OnceLock};
 
+use iwr_core::words::this_pc;
 use iwr_local_ai::{Flavour, Manager, Notice, Phase, Way};
 use iwr_pipeline::TranslatorChoice;
 use iwr_store::{Engine, LocalWay};
@@ -208,9 +209,9 @@ pub fn status_line() -> String {
                 .as_ref()
                 .map_or_else(String::new, |r| format!(" {}", r.summary()));
             let place = if st.on_processor {
-                " It runs on this PC's processor."
+                format!(" It runs on {}'s processor.", this_pc())
             } else {
-                ""
+                String::new()
             };
             format!("Ready.{speed}{place}")
         }
@@ -359,6 +360,7 @@ mod tests {
             loadavg: String::new(),
             at: 0,
         };
+        iwr_core::words::force_mac(Some(false));
         let mut ready = status(Phase::Ready, true, false);
         ready.speed = Some(speed);
         let j = status_to_json(&ready);
@@ -444,12 +446,15 @@ mod tests {
     }
 }
 
-/// "Choose a model file…": the file chooser portal (it works in a Flatpak
-/// too). `None` when the user cancels or there is no portal. Blocking: run it
-/// off the UI thread.
-#[cfg(not(any(target_os = "linux", windows)))]
+/// "Choose a model file…" on macOS: the system's Open panel. Like the other
+/// systems' below it blocks until it is answered (run it off the UI thread)
+/// and gives `None` when the user cancels.
+#[cfg(target_os = "macos")]
+pub use crate::mac::choose_model_file;
+
+/// No file chooser on this system: the path can be typed in.
+#[cfg(not(any(target_os = "linux", target_os = "macos", windows)))]
 pub fn choose_model_file() -> Option<String> {
-    // No file chooser on macOS yet: the path can be typed in.
     None
 }
 

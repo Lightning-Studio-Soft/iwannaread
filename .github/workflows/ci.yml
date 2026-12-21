@@ -223,6 +223,24 @@ jobs:
         run: >
           cargo test --no-fail-fast -p iwr-core -p iwr-capture -p iwr-vision -p iwr-translate
           -p iwr-bus -p iwr-surface -p iwr-store -p iwr-models
+      # What each system asks before a game's window is read (the setup's permission step and
+      # the window click), detected on the system itself: Windows' own case runs only here.
+      # Only these tests: the app's others need fonts and render through iced_test. Named in
+      # full with --exact and counted, so a renamed test fails the step instead of matching none.
+      - name: The setup's capture tests
+        shell: bash
+        run: |
+          set -o pipefail
+          t=settings::tests
+          tests=("$t::a_reopened_setup_asks_what_this_system_asks"
+                 "$t::each_capture_has_its_permission_page_and_window_click")
+          if [ "$RUNNER_OS" = Windows ]; then
+            tests+=("$t::windows_asks_nothing_and_the_game_window_is_clicked")
+          fi
+          cargo test --no-fail-fast -p iwannaread --bins -- --exact "${tests[@]}" | tee setup-tests.log
+          ran=$(grep -c '^test .* \.\.\. ok$' setup-tests.log)
+          echo "ran $ran of ${#tests[@]}"
+          [ "$ran" -eq "${#tests[@]}" ]
 
   # Quality gates (docs/phase2/quality.md), each for the change that feeds it: OCR CER per
   # bucket with the shipped models, the mini games' OCR, the MT eval from replayed cassettes.

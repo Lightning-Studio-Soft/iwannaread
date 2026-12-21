@@ -8,7 +8,7 @@ What someone who is not a developer sees the first time they start iwannaread. T
   1. the language to read in;
   2. a preset card: Visual novel, Game, Manga, Books & web, Learning ([`presets.md`](presets.md));
   3. a game on this PC, or a console and its capture card;
-  4. on the PC path, the permission: a sketch of the desktop's "Share a window" dialog under the portal, or "nothing to allow" on X11 and on compositors with ext-image-copy-capture (`CaptureAsk::detect`);
+  4. on the PC path, the permission: a sketch of the desktop's "Share a window" dialog under the portal; "nothing to allow" on X11, on compositors with ext-image-copy-capture and on Windows, where the user clicks the game's window after Start; on macOS "Allow Screen Recording" with a button that asks macOS while iwannaread lacks that permission, "nothing to allow" and the window click once it has it (`CaptureAsk::detect`);
   5. who translates;
   6. a game glossary;
   7. the phone view;
@@ -20,7 +20,7 @@ What someone who is not a developer sees the first time they start iwannaread. T
 - **The controls:** each step uses the same controls as Settings, and every choice applies and saves at once.
   - A console cannot continue without its card.
   - "Skip setup", or the sheet's close button, ends it from any step.
-  - `ctl setup` (or the bus's `Setup`) opens it again later.
+  - `ctl setup` (or the bus's `Setup`) opens it again later. Opening it detects again what the system asks, as a first start does (`SettingsForm::open_setup`).
 - **Nothing is captured during setup.** The pipeline starts when the setup ends, reading the saved settings with the command line on top. Before, a first start on KDE opened the ScreenCast portal's window picker before the user had said they play on a console.
 - **Saving:** the setup saves as the person chooses, and writes `setup_complete = false` with the first save; it writes the key away again (absent means done) when the setup ends: the sheet's end, and on the PC path the window click and the area box (done, skipped with a right click, or not placeable). Quitting before that opens the setup again at the next start, with the choices already made; a file without the key (written by an earlier build) never does. Tests opt out with `IWR_NO_SETUP=1` (`pipeline.sh`, `pipeline-live.sh`).
 

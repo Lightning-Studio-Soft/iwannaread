@@ -17,6 +17,8 @@
 
 use std::path::{Path, PathBuf};
 
+use iwr_core::words::{mac_or, this_pc};
+
 /// The llama.cpp release (`packaging/llama-cpp.toml`).
 pub const TAG: &str = "b13007";
 
@@ -136,8 +138,12 @@ pub type OnProgress<'a> = &'a mut (dyn FnMut(u64, u64) + Send);
 /// unpacking of the pinned asset. Errors are in plain words, for the settings
 /// page. `Err` at once when there is no asset for this machine (`asset()` is `None`).
 pub async fn ensure(on_progress: OnProgress<'_>) -> Result<PathBuf, String> {
-    let base = base_dir().ok_or("this PC has no folder to keep the Local AI engine in")?;
-    let asset = asset().ok_or("there is no llama-server download for this kind of PC")?;
+    let base = base_dir()
+        .ok_or_else(|| format!("{} has no folder to keep the Local AI engine in", this_pc()))?;
+    let asset = asset().ok_or(mac_or(
+        "there is no llama-server download for Macs with an Intel processor",
+        "there is no llama-server download for this kind of PC",
+    ))?;
     fetch_into(&base, &asset, &url(&asset), on_progress).await
 }
 

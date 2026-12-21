@@ -55,8 +55,25 @@ pub(crate) const PRESS_WINDOW: Duration = Duration::from_secs(3);
 pub(crate) const PLACE_WITHIN: Duration = Duration::from_secs(2);
 
 /// What the user reads when the game's window cannot be placed.
-pub(crate) const UNPLACED: &str = "Your desktop does not say where the game's window is, \
+const UNPLACED: &str = "Your desktop does not say where the game's window is, \
 so translations show in this bar instead of over the game.";
+
+/// What the user reads when the game's window is off the screen. Nothing tells
+/// a minimised window from one its app closed but keeps (macOS).
+const AWAY: &str = "The game's window is minimised, hidden or closed. Translations start \
+again when it is back. If you closed it, quit the game or pick another window.";
+
+/// Whether a window without a place is off the screen. Windows and macOS always
+/// say where a window on screen is; a Linux desktop may never say.
+const NO_PLACE_IS_AWAY: bool = cfg!(any(windows, target_os = "macos"));
+
+/// The words for a window without a place, and whether it is off the screen.
+fn unplaced_command(away: bool) -> Command {
+    Command::GameUnplaced {
+        message: if away { AWAY } else { UNPLACED }.into(),
+        away,
+    }
+}
 
 /// Whether a settled change is read now: always when reading on changes,
 /// else only before `armed_until` (a press or read-now opened it).
@@ -316,6 +333,12 @@ fn open(
     shared: &Shared,
     config: &PipelineConfig,
 ) -> Result<(Box<dyn CaptureSource>, Option<WindowInfo>), String> {
+    // Asked first: without it macOS also hides the other apps' window titles,
+    // so the game would "not be open".
+    #[cfg(target_os = "macos")]
+    if config.capture != CaptureChoice::Card && !iwr_capture::screen_recording_allowed() {
+        return Err(iwr_capture::NO_PERMISSION.into());
+    }
     let backend =
         || iwr_capture::default_backend(Box::new(iwr_capture::MemoryTokenStore::default()));
     match config.capture {
@@ -329,7 +352,7 @@ fn open(
         CaptureChoice::Auto => open_source(backend(), config, false),
         CaptureChoice::Output => open_source(backend(), config, true),
         other => Err(format!(
-            "{other:?} capture exists on Linux only; use auto or output here"
+            "{other:?} capture does not exist here; use auto or output"
         )),
     }
 }
@@ -411,7 +434,11 @@ fn open_card(
     device: String,
 ) -> Result<(Box<dyn CaptureSource>, Option<WindowInfo>), String> {
     Err(format!(
-        "capture cards are read on Linux only so far ({device})"
+        "{} ({device})",
+        iwr_core::words::mac_or(
+            "capture cards can't be read on a Mac yet",
+            "capture cards are read on Linux only so far"
+        )
     ))
 }
 
@@ -822,11 +849,9 @@ impl Loop<'_> {
         self.last_game = None;
         self.last_source = None;
         self.shared.log.write(json!({
-            "event": "game_unplaced", "after_ms": since.elapsed().as_millis() as u64,
+            "event": "game_unplaced", "away": NO_PLACE_IS_AWAY, "after_ms": since.elapsed().as_millis() as u64,
         }));
-        self.shared.command(Command::GameUnplaced {
-            message: UNPLACED.into(),
-        });
+        self.shared.command(unplaced_command(NO_PLACE_IS_AWAY));
     }
 
     fn frame(&mut self, f: iwr_capture::Frame) {
@@ -1082,9 +1107,11 @@ fn start_press_watch(
     };
     match started {
         Ok(w) => {
-            shared
-                .log
-                .write(json!({"event": "press_watch", "watching": true, "backend": w.id()}));
+            shared.log.write(
+                json!({"event": "press_watch", "watching": true, "backend": w.id(),
+                "note": w.note()}),
+            );
+            shared.send(PipelineOutput::PressNote(w.note()));
             Some(w)
         }
         Err(e) => {
@@ -1257,6 +1284,23 @@ pub(crate) fn run(
     let (mut source, window) = match opened {
         Ok(v) => v,
         Err(e) => {
+            #[cfg(target_os = "macos")]
+            if e.contains(iwr_capture::NO_PERMISSION) {
+                shared.error("capture", iwr_capture::NO_PERMISSION);
+                shared.send(PipelineOutput::NeedsScreenRecording(
+                    iwr_capture::NO_PERMISSION,
+                ));
+                // No watcher runs to say this, and it is the other permission
+                // a person may want to give now.
+                if config.read_on == ReadOn::Presses
+                    && !iwr_bus::macpress::input_monitoring_allowed()
+                {
+                    shared.send(PipelineOutput::PressNote(Some(
+                        iwr_bus::macpress::NO_INPUT_MONITORING,
+                    )));
+                }
+                return;
+            }
             shared.error("capture", format!("capture failed: {e}"));
             return;
         }
@@ -1615,5 +1659,37 @@ mod settle_tests {
         let typed_reads: Vec<_> = reads.iter().filter(|r| r.1 > 0).collect();
         assert_eq!(typed_reads.len(), 1, "reads (ms, glyphs): {reads:?}");
         assert_eq!(typed_reads[0].1, 10, "reads (ms, glyphs): {reads:?}");
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn words(away: bool) -> (String, bool) {
+        match unplaced_command(away) {
+            Command::GameUnplaced { message, away } => (message, away),
+            c => panic!("{c:?}"),
+        }
+    }
+
+    #[test]
+    fn a_window_off_the_screen_is_not_blamed_on_the_desktop() {
+        let (gone, away) = words(true);
+        assert!(away);
+        assert!(gone.contains("minimised, hidden or closed"), "{gone}");
+        assert!(gone.contains("pick another window"), "{gone}");
+        assert!(!gone.contains("desktop"), "{gone}");
+        let (unknown, away) = words(false);
+        assert!(!away);
+        assert!(
+            unknown.starts_with("Your desktop does not say"),
+            "{unknown}"
+        );
+    }
+
+    #[test]
+    fn only_linux_desktops_may_never_say_where_a_window_is() {
+        assert_eq!(NO_PLACE_IS_AWAY, !cfg!(target_os = "linux"));
     }
 }

@@ -1,0 +1,118 @@
+{"kind":"info","text":"load at the start: { 7.82 3.96 2.89 }"}
+{"kind":"info","text":"game window 190,80 1120x732, title bar 32"}
+{"kind":"info","text":"backdrop: {\"event\":\"backdrop\",\"panels\":4}"}
+{"kind":"check","check":"the game is the frontmost app","pass":true}
+{"kind":"check","check":"the app answers ctl status","pass":true}
+{"kind":"check","check":"it captures the window through ScreenCaptureKit","pass":true}
+{"kind":"check","check":"the capture leaves the overlay out","pass":true}
+{"kind":"check","check":"the first line read is Japanese","pass":true}
+{"kind":"check","check":"it is translated offline by OPUS-MT","pass":true}
+{"kind":"check","check":"the overlay shows that translation","pass":true}
+{"kind":"check","check":"the overlay runs on the appkit backend","pass":true}
+{"kind":"check","check":"the subtitle bar opens at the bottom of the game's screen","pass":true}
+{"kind":"check","check":"ctl move puts it over the game's window","pass":true}
+{"kind":"check","check":"Screen Recording is allowed and nothing asks for it","pass":true}
+{"kind":"check","check":"the app left the game frontmost","pass":true}
+{"kind":"info","text":"clicks on the game whose new line was translated: 6 of 6"}
+{"kind":"check","check":"each of 6 clicks on the game brought a line that was translated","pass":true}
+{"kind":"check","check":"a click on the translation goes through to the game","pass":true}
+{"kind":"check","check":"the overlay got none of these clicks","pass":true}
+{"kind":"check","check":"the game is still frontmost","pass":true}
+{"kind":"check","check":"Control+Shift+A switches the overlay to Arrange","pass":true}
+{"kind":"check","check":"and again back to Reading","pass":true}
+{"kind":"info","text":"the menu-bar item:  rect=Some((1323.0, 1073.0, 38.0, 34.0))"}
+{"kind":"check","check":"the menu-bar item has a place in the menu bar","pass":true}
+{"kind":"check","check":"choosing it switches to Arrange","pass":true}
+{"kind":"check","check":"and ctl read goes back","pass":true}
+{"kind":"check","check":"ctl settings opens Settings","pass":true}
+{"kind":"check","check":"Choose a model file opens the system's Open panel","pass":true}
+{"kind":"check","check":"the app goes on answering while the panel is open","pass":true}
+{"kind":"check","check":"Escape closes the panel","pass":true}
+{"kind":"check","check":"and no model was chosen","pass":true}
+{"kind":"check","check":"a click on the Settings sheet gives it the keyboard","pass":true}
+{"kind":"info","text":"Escape posted with the app frontmost"}
+{"kind":"check","check":"Escape closes the Settings sheet","pass":true}
+{"kind":"check","check":"after it closes the game is frontmost again","pass":true}
+{"kind":"check","check":"ctl setup opens the setup sheet","pass":true}
+{"kind":"check","check":"a click on the setup sheet gives it the keyboard","pass":true}
+{"kind":"info","text":"Escape posted with the game still named frontmost"}
+{"kind":"check","check":"Escape closes the setup sheet","pass":true}
+{"kind":"check","check":"and the game has the keyboard again","pass":true}
+{"kind":"check","check":"ctl select opens the area picker","pass":true}
+{"kind":"check","check":"a click on the dialogue selects the block found there","pass":true}
+{"kind":"check","check":"Translate here sets the area and shows it in place","pass":true}
+{"kind":"check","check":"the translated blocks lie over the game's text","pass":true}
+{"kind":"check","check":"an area is shown in place before the game is minimised","pass":true}
+{"kind":"check","check":"a minimised game: the bar says so, in plain words","pass":true}
+{"kind":"info","text":"the game was away: {\"away\":true,\"after_ms\":2102}"}
+{"kind":"check","check":"the game's window comes back","pass":true}
+{"kind":"check","check":"the message goes, and the area is back in its place","pass":true}
+{"kind":"check","check":"and the next line is translated","pass":true}
+{"kind":"check","check":"the phone view serves its page","pass":true}
+{"kind":"check","check":"and stops when turned off","pass":true}
+{"kind":"check","check":"ctl pause pauses","pass":true}
+{"kind":"check","check":"while paused a new line is not translated","pass":true}
+{"kind":"check","check":"ctl resume translates the waiting line","pass":true}
+{"kind":"check","check":"ctl toggle: Arrange","pass":true}
+{"kind":"check","check":"ctl toggle: Reading","pass":true}
+{"kind":"check","check":"ctl peek on hides the translation","pass":true}
+{"kind":"check","check":"ctl peek off shows it","pass":true}
+{"kind":"check","check":"read on press watches with a Quartz event tap","pass":true}
+{"kind":"info","text":"its note: null"}
+{"kind":"check","check":"Return still reaches the game","pass":true}
+{"kind":"check","check":"and the app reads on it","pass":true}
+{"kind":"check","check":"and translates the line it brought","pass":true}
+{"kind":"check","check":"a click reads the next line too","pass":true}
+{"kind":"check","check":"the trigger was the click","pass":true}
+{"kind":"info","text":"load at the end of the main part: { 4.67 3.73 2.87 }"}
+{"kind":"check","check":"ctl quit ends the app","pass":true}
+{"kind":"check","check":"no iwannaread or llama-server is left","pass":true}
+{"kind":"check","check":"the game is frontmost after it","pass":true}
+{"kind":"check","check":"the app logged no panic","pass":true}
+{"kind":"check","check":"a double-clicked bundle runs the app","pass":true}
+{"kind":"check","check":"it answers ctl on the default socket","pass":true}
+{"kind":"check","check":"its working directory is /","pass":true}
+{"kind":"check","check":"its log is in Library/Logs/iwannaread","pass":true}
+{"kind":"check","check":"the first start opens the setup","pass":true}
+{"kind":"check","check":"ctl status says Screen Recording is missing","pass":true}
+{"kind":"info","text":"what it says: \"iwannaread may not record the screen: allow it in System Settings, Privacy & Security, Screen Recording, then start iwannaread again\""}
+{"kind":"check","check":"it quits and leaves nothing","pass":true}
+{"kind":"check","check":"the setup has a permission step","pass":true}
+{"kind":"check","check":"a right click skips the window click, and the setup is saved as finished","pass":true}
+{"kind":"check","check":"without Screen Recording Settings opens by itself","pass":true}
+{"kind":"check","check":"read on press says why Enter is not watched","pass":true}
+{"kind":"info","text":"what it says: \"Enter isn't watched: allow iwannaread in System Settings, Privacy & Security, Input Monitoring. Clicks in the game still read, and the read-now shortcut reads at any time.\""}
+{"kind":"check","check":"a click on Settings without the permission gives it the keyboard","pass":true}
+{"kind":"info","text":"Escape posted with the game still named frontmost"}
+{"kind":"check","check":"Escape closes Settings without the permission","pass":true}
+{"kind":"check","check":"opening the app again shows Settings","pass":true}
+{"kind":"check","check":"and starts no second copy","pass":true}
+{"kind":"check","check":"nothing asked for a permission","pass":true}
+{"kind":"check","check":"macOS's quit event ends it","pass":true}
+{"kind":"check","check":"its log has no panic","pass":true}
+{"kind":"info","text":"the notice: Downloading the text-recognition and translation models (134.2 MB)…"}
+{"kind":"info","text":"models ready after 6 s: opus-mt-ja-en ppocrv6-small-rec ppocrv6-tiny-det "}
+{"kind":"check","check":"an empty models folder is filled by a download-models child","pass":true}
+{"kind":"check","check":"a notice says so on the overlay","pass":true}
+{"kind":"check","check":"then the app translates the game's line","pass":true}
+{"kind":"info","text":"the Local AI model is kept from an earlier run (its SHA-256 is checked)"}
+{"kind":"info","text":"Settings scrolled to Local AI: yes"}
+{"kind":"info","text":"Settings says: Downloading llama.cpp's server: 2 of 18 MB…"}
+{"kind":"info","text":"Local AI: {\"phase\":\"ready\",\"model\":\"Hy-MT3-1.8B-Q4_K_M\",\"device\":null}; load { 3.99 3.68 2.89 }"}
+{"kind":"check","check":"Settings shows llama.cpp's server downloading","pass":true}
+{"kind":"check","check":"Local AI gets to Ready","pass":true}
+{"kind":"check","check":"its server is the app's child","pass":true}
+{"kind":"check","check":"a click on Settings gives it the keyboard","pass":true}
+{"kind":"info","text":"Escape posted with the game still named frontmost"}
+{"kind":"check","check":"Escape closes Settings","pass":true}
+{"kind":"check","check":"Local AI translates the game's next line","pass":true}
+{"kind":"info","text":"by Local AI: {\"translator\":\"Hy-MT3-1.8B-Q4_K_M\",\"text\":\"\\\"......It's too late. We're really going to the lighthouse, huh.\\\"\",\"ms\":337.154834}"}
+{"kind":"info","text":"the bar is at 353,868,1002,150, the game at 190,80,1120,732"}
+{"kind":"check","check":"the Open panel opens","pass":true}
+{"kind":"info","text":"after Return the panel is up"}
+{"kind":"info","text":"after a click on Use this model it is gone"}
+{"kind":"check","check":"a typed path chooses the model","pass":true}
+{"kind":"check","check":"Local AI is Ready on it","pass":true}
+{"kind":"check","check":"ctl quit ends the app","pass":true}
+{"kind":"check","check":"and no llama-server is left","pass":true}
+{"kind":"check","check":"the app logged no panic","pass":true}

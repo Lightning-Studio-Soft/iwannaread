@@ -1,0 +1,124 @@
+[09:00:25] INFO load at the start: { 7.82 3.96 2.89 }
+[09:00:28] INFO game window 190,80 1120x732, title bar 32
+[09:00:28] INFO backdrop: {"event":"backdrop","panels":4}
+[09:00:29] CHECK true the game is the frontmost app
+[09:00:30] CHECK true the app answers ctl status
+[09:00:30] CHECK true it captures the window through ScreenCaptureKit
+[09:00:30] CHECK true the capture leaves the overlay out
+[09:00:32] CHECK true the first line read is Japanese
+[09:00:32] CHECK true it is translated offline by OPUS-MT
+[09:00:32] CHECK true the overlay shows that translation
+[09:00:32] CHECK true the overlay runs on the appkit backend
+[09:00:32] CHECK true the subtitle bar opens at the bottom of the game's screen
+[09:00:32] CHECK true ctl move puts it over the game's window
+[09:00:32] CHECK true Screen Recording is allowed and nothing asks for it
+[09:00:32] CHECK true the app left the game frontmost
+[09:00:45] INFO clicks on the game whose new line was translated: 6 of 6
+[09:00:45] CHECK true each of 6 clicks on the game brought a line that was translated
+[09:00:47] CHECK true a click on the translation goes through to the game
+[09:00:48] CHECK true the overlay got none of these clicks
+[09:00:48] CHECK true the game is still frontmost
+[09:00:48] CHECK true Control+Shift+A switches the overlay to Arrange
+[09:00:49] CHECK true and again back to Reading
+[09:00:49] INFO the menu-bar item:  rect=Some((1323.0, 1073.0, 38.0, 34.0))
+[09:00:49] CHECK true the menu-bar item has a place in the menu bar
+[09:00:49] CHECK true choosing it switches to Arrange
+[09:00:49] CHECK true and ctl read goes back
+[09:00:49] CHECK true ctl settings opens Settings
+[09:00:51] CHECK true Choose a model file opens the system's Open panel
+[09:00:51] CHECK true the app goes on answering while the panel is open
+[09:00:52] CHECK true Escape closes the panel
+[09:00:52] CHECK true and no model was chosen
+[09:00:52] CHECK true a click on the Settings sheet gives it the keyboard
+[09:00:53] INFO Escape posted with the app frontmost
+[09:00:53] CHECK true Escape closes the Settings sheet
+[09:00:53] CHECK true after it closes the game is frontmost again
+[09:00:53] CHECK true ctl setup opens the setup sheet
+[09:00:54] CHECK true a click on the setup sheet gives it the keyboard
+[09:00:54] INFO Escape posted with the game still named frontmost
+[09:00:54] CHECK true Escape closes the setup sheet
+[09:00:54] CHECK true and the game has the keyboard again
+[09:00:54] CHECK true ctl select opens the area picker
+[09:00:56] CHECK true a click on the dialogue selects the block found there
+[09:00:56] CHECK true Translate here sets the area and shows it in place
+[09:00:57] CHECK true the translated blocks lie over the game's text
+[09:01:00] CHECK true an area is shown in place before the game is minimised
+[09:01:03] CHECK true a minimised game: the bar says so, in plain words
+"The game's window is minimised, hidden or closed. Translations start again when it is back. If you closed it, quit the game or pick another window."
+[09:01:03] INFO the game was away: {"away":true,"after_ms":2102}
+[09:01:06] CHECK true the game's window comes back
+[09:01:06] CHECK true the message goes, and the area is back in its place
+[09:01:08] CHECK true and the next line is translated
+[09:01:09] CHECK true the phone view serves its page
+[09:01:09] CHECK true and stops when turned off
+[09:01:09] CHECK true ctl pause pauses
+[09:01:13] CHECK true while paused a new line is not translated
+[09:01:13] CHECK true ctl resume translates the waiting line
+[09:01:13] CHECK true ctl toggle: Arrange
+[09:01:13] CHECK true ctl toggle: Reading
+[09:01:13] CHECK true ctl peek on hides the translation
+[09:01:13] CHECK true ctl peek off shows it
+[09:01:14] CHECK true read on press watches with a Quartz event tap
+[09:01:14] INFO its note: null
+[09:01:16] CHECK true Return still reaches the game
+[09:01:16] CHECK true and the app reads on it
+[09:01:17] CHECK true and translates the line it brought
+[09:01:20] CHECK true a click reads the next line too
+[09:01:20] CHECK true the trigger was the click
+[09:01:20] INFO load at the end of the main part: { 4.67 3.73 2.87 }
+[09:01:20] CHECK true ctl quit ends the app
+[09:01:21] CHECK true no iwannaread or llama-server is left
+[09:01:21] CHECK true the game is frontmost after it
+[09:01:21] CHECK true the app logged no panic
+~/iwannaread-phase0/current/.cache/run-e2e/r15/../bundle/iwannaread run test.app: replacing existing signature
+[09:01:21] CHECK true a double-clicked bundle runs the app
+[09:01:21] CHECK true it answers ctl on the default socket
+[09:01:21] CHECK true its working directory is /
+[09:01:21] CHECK true its log is in Library/Logs/iwannaread
+[09:01:21] CHECK true the first start opens the setup
+[09:01:21] CHECK true ctl status says Screen Recording is missing
+[09:01:21] INFO what it says: "iwannaread may not record the screen: allow it in System Settings, Privacy & Security, Screen Recording, then start iwannaread again"
+[09:01:22] CHECK true it quits and leaves nothing
+[09:01:24] CHECK true the setup has a permission step
+[09:01:26] CHECK true a right click skips the window click, and the setup is saved as finished
+[09:01:27] CHECK true without Screen Recording Settings opens by itself
+[09:01:27] CHECK true read on press says why Enter is not watched
+[09:01:27] INFO what it says: "Enter isn't watched: allow iwannaread in System Settings, Privacy & Security, Input Monitoring. Clicks in the game still read, and the read-now shortcut reads at any time."
+[09:01:28] CHECK true a click on Settings without the permission gives it the keyboard
+[09:01:29] INFO Escape posted with the game still named frontmost
+[09:01:29] CHECK true Escape closes Settings without the permission
+[09:01:29] CHECK true opening the app again shows Settings
+[09:01:29] CHECK true and starts no second copy
+[09:01:29] CHECK true nothing asked for a permission
+{"asked": true}
+[09:01:29] CHECK true macOS's quit event ends it
+[09:01:29] CHECK true its log has no panic
+[09:01:30] INFO the notice: Downloading the text-recognition and translation models (134.2 MB)…
+[09:01:35] INFO models ready after 6 s: opus-mt-ja-en ppocrv6-small-rec ppocrv6-tiny-det 
+[09:01:35] CHECK true an empty models folder is filled by a download-models child
+[09:01:35] CHECK true a notice says so on the overlay
+[09:01:35] CHECK true then the app translates the game's line
+[09:01:35] INFO the Local AI model is kept from an earlier run (its SHA-256 is checked)
+[09:01:37] INFO Settings scrolled to Local AI: yes
+[09:01:38] INFO Settings says: Downloading llama.cpp's server: 2 of 18 MB…
+[09:01:48] INFO Local AI: {"phase":"ready","model":"Hy-MT3-1.8B-Q4_K_M","device":null}; load { 3.99 3.68 2.89 }
+[09:01:48] CHECK true Settings shows llama.cpp's server downloading
+[09:01:48] CHECK true Local AI gets to Ready
+[09:01:48] CHECK true its server is the app's child
+[09:01:48] CHECK true a click on Settings gives it the keyboard
+[09:01:48] INFO Escape posted with the game still named frontmost
+[09:01:48] CHECK true Escape closes Settings
+[09:01:50] CHECK true Local AI translates the game's next line
+[09:01:50] INFO by Local AI: {"translator":"Hy-MT3-1.8B-Q4_K_M","text":"\"......It's too late. We're really going to the lighthouse, huh.\"","ms":337.154834}
+[09:01:50] INFO the bar is at 353,868,1002,150, the game at 190,80,1120,732
+[09:01:50] CHECK true the Open panel opens
+{"typed": 161}
+[09:02:01] INFO after Return the panel is up
+[09:02:03] INFO after a click on Use this model it is gone
+[09:02:03] CHECK true a typed path chooses the model
+[09:02:05] CHECK true Local AI is Ready on it
+[09:02:06] CHECK true ctl quit ends the app
+[09:02:06] CHECK true and no llama-server is left
+[09:02:06] CHECK true the app logged no panic
+[09:02:06] cleanup
+[09:02:06] done in 101 s

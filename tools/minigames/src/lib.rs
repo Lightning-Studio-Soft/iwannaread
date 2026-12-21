@@ -99,7 +99,8 @@
 //! - `screen`: `screen` (novel: `title_card`, `dialogue`, `choice`,
 //!   `backlog`, `menu`, `end_card`; rhythm: `song_select`, `play`, `results`).
 //! - `input`: `kind` (`key`, `click`, `right_click`, `wheel`), `key`, `x`, `y`.
-//! - `resized`, `focus`, `quit`; novel: `choice`; rhythm: `song_start`,
+//! - `resized`, `focus`, `quit`; novel: `choice`, and `minimised` and
+//!   `restored` around the 6 s the `N` key minimises the window for; rhythm: `song_start`,
 //!   `judgement` (`lane`, `judgement`, `dt_ms`, `combo`, `score`), `results`.
 //!
 //! The truth file (`--truth FILE`) has one object per text: `game`, `id`,

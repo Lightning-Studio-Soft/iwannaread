@@ -19,6 +19,8 @@ printf '#[cfg(windows)]\nfn win() {}\n' > "$tmp/crates/surface/src/lib.rs"
 printf 'pub fn plain() {}\n' > "$tmp/crates/vision/src/lib.rs"
 printf 'pub fn plain() {}\n' > "$tmp/crates/translate/src/lib.rs"
 printf '#[cfg(target_os = "macos")]\nfn mac() {}\n' > "$tmp/crates/ui/src/lib.rs"
+mkdir -p "$tmp/crates/app/src"
+printf '#[cfg(windows)]\n#[test]\nfn windows_asks_nothing() {}\n' > "$tmp/crates/app/src/settings.rs"
 
 fail=0
 checks=0
@@ -86,6 +88,8 @@ expect "the Windows installer (windows-package.yml tests it)" $'packaging/window
     packaging=false rust=false linux=false full=false
 expect "the programs' icon and version, linked into the app too" "crates/cli/windows/resources.rs" \
     packages="iwannaread iwannaread-cli" rust=true full=false
+expect "a Windows-only test in the app runs natively (ci.yml's setup capture tests)" "crates/app/src/settings.rs" \
+    native=true rust=true
 expect "notice texts" "packaging/notices/x.txt" notices=true linux=true rust=false
 expect "cargo-deny config" "deny.toml" deny=true linux=true rust=false full=false
 

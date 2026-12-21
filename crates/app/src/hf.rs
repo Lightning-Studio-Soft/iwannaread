@@ -16,6 +16,7 @@ use std::sync::{Mutex, OnceLock};
 use std::time::Duration;
 
 use futures::future::{AbortHandle, Abortable};
+use iwr_core::words::mac_or;
 use iwr_local_ai::hf::{self, Hub, Repo, Token, block_on, size_text};
 use iwr_local_ai::{hf_auth, hf_get};
 use iwr_store::{SecretError, SecretStore};
@@ -27,7 +28,12 @@ pub const REFRESH: &str = "huggingface-refresh";
 static MEMORY: OnceLock<SecretStore> = OnceLock::new();
 
 fn with_secrets<T>(f: impl FnOnce(&SecretStore) -> Result<T, SecretError>) -> Result<T, String> {
-    let keyring = |e: SecretError| format!("The system keyring did not take it: {e}");
+    let keyring = |e: SecretError| {
+        format!(
+            "{} did not take it: {e}",
+            mac_or("Your Keychain", "The system keyring")
+        )
+    };
     if std::env::var_os("IWR_HF_MEMORY_KEYRING").is_some() {
         return f(MEMORY.get_or_init(SecretStore::in_memory)).map_err(keyring);
     }

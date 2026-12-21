@@ -187,7 +187,10 @@ impl Options {
 
 /// What the pipeline sends the overlay in the same process: the same commands
 /// as the control socket, plus raw frames (no file round trip).
-#[cfg_attr(not(any(target_os = "linux", windows)), allow(dead_code))] // used by `run` (not on macOS yet)
+#[cfg_attr(
+    not(any(target_os = "linux", target_os = "macos", windows)),
+    allow(dead_code)
+)] // used by `run`
 #[derive(Debug, Clone)]
 pub enum OverlayInput {
     Command(Command),
@@ -207,6 +210,11 @@ pub enum OverlayInput {
     /// The shortcuts the desktop bound to no key (action ids), and the
     /// provider's sentences for keys another program holds (Windows, X11).
     HotkeysKeyless(Vec<String>, Vec<String>),
+    /// macOS does not let iwannaread record the screen: the sentence that
+    /// says so, shown in Settings with a button that asks.
+    NeedsScreenRecording(&'static str),
+    /// What read on press cannot see (`PressWatch::note`), under its switch.
+    PressNote(Option<&'static str>),
 }
 
 /// What the overlay tells the pipeline.
@@ -721,6 +729,8 @@ struct Overlay {
     /// ([`Command::GameUnplaced`]), and the words saying so: no area, no
     /// picker, the subtitle bar. A `GameRect` ends it.
     unplaced: Option<String>,
+    /// While that is because the window is off the screen: what comes back.
+    away: Option<setup_flow::Away>,
     source_rect: Option<Rect>,
 
     // Area mode.
@@ -1828,6 +1838,8 @@ impl Overlay {
             badge: self.badge.clone(),
             settings_open: self.settings_window.is_some(),
             card_trouble: self.form.card_trouble.clone(),
+            screen_recording: self.form.screen_recording.map(str::to_owned),
+            press_note: self.form.press_note.map(str::to_owned),
             card_fix: self.form.card_fix.clone(),
             card_fix_status: self.form.card_fix_status.clone(),
             settings_rect: self.settings_rect(),
@@ -1863,7 +1875,7 @@ impl Overlay {
             hf: self.hf_status(),
             setup_step: self
                 .form
-                .wizard
+                .wizard()
                 .map(Step::id)
                 .or(self.setup_stage.id())
                 .map(str::to_owned),
@@ -2189,7 +2201,7 @@ impl Overlay {
             }
         }
         // Displays changed: keep the panel visible, maybe on another output.
-        self.keep_visible();
+        self.keep_visible_unmoved();
         self.maybe_hand_off()
     }
 
@@ -2314,6 +2326,17 @@ impl Overlay {
             self.set_active_rect(fitted);
         }
         self.keep_clear_of_sheet();
+    }
+
+    /// [`Self::keep_visible`] when the person moved nothing: an area pushed
+    /// back inside keeps its place in the game's window, and goes back there
+    /// when the window moves. macOS slides a window it minimises down to the
+    /// Dock and reports the displays changed on the way: the area came back
+    /// beside the text.
+    fn keep_visible_unmoved(&mut self) {
+        let offset = self.area_offset;
+        self.keep_visible();
+        self.area_offset = offset;
     }
 
     /// Move the surface to the output under the active rect if needed.
@@ -2989,7 +3012,7 @@ impl Overlay {
                     let gone = self.surface.take().map(|s| s.output.id);
                     self.log(serde_json::json!({ "event": "surface_closed", "output": gone }));
                     self.outputs.retain(|o| Some(&o.id) != gone.as_ref());
-                    self.keep_visible();
+                    self.keep_visible_unmoved();
                     if self.pending.is_none() {
                         let next = placement::output_for_panel(&self.outputs, &self.active_rect())
                             .or(self.outputs.first())
@@ -3175,6 +3198,11 @@ impl Overlay {
                     self.form.update(SettingsMsg::ReadOn(r));
                     self.save_settings();
                     self.log(serde_json::json!({ "event": "read_on", "read_on": r.id() }));
+                    // The pipeline says again what it cannot see.
+                    self.form.press_note = None;
+                    if r == iwr_store::ReadOn::Presses {
+                        crate::shell::ask_input_monitoring();
+                    }
                     self.emit(OverlayEvent::ReadOn);
                 }
                 Task::none()
@@ -3257,6 +3285,18 @@ impl Overlay {
             }
             Message::Settings(SettingsMsg::SaveKey) => self.save_key(),
             Message::Settings(SettingsMsg::Quit) => Task::done(Message::QuitApp),
+            Message::Settings(SettingsMsg::AskScreenRecording) => {
+                self.log(serde_json::json!({ "event": "screen_recording_asked" }));
+                // Out of the way: macOS's prompt opens under the sheet. The
+                // setup stays, as it has more to ask.
+                let close = if self.form.wizard().is_none() {
+                    self.close_settings()
+                } else {
+                    Task::none()
+                };
+                crate::shell::ask_screen_recording();
+                close
+            }
             Message::Settings(SettingsMsg::FixCard) => {
                 let Some(device) = self.form.card_fix.clone() else {
                     return Task::none();
@@ -3292,9 +3332,9 @@ impl Overlay {
             }
             Message::Settings(SettingsMsg::Wizard(w)) => {
                 self.form.update(SettingsMsg::Wizard(w));
-                let step = self.form.wizard.map(Step::id);
+                let step = self.form.wizard().map(Step::id);
                 self.log(serde_json::json!({ "event": "setup", "step": step }));
-                if self.form.wizard.is_none() {
+                if self.form.wizard().is_none() {
                     self.setup_done();
                     return self.close_settings();
                 }
@@ -3421,6 +3461,18 @@ impl Overlay {
                 }
                 self.form.hotkeys_keyless = ids;
                 self.form.hotkeys_held = held;
+                Task::none()
+            }
+            // Shown at once, in Settings: nothing is translated until then.
+            Message::Input(OverlayInput::NeedsScreenRecording(why)) => {
+                self.log(serde_json::json!({ "event": "needs_screen_recording", "why": why }));
+                self.form.screen_recording = Some(why);
+                let open = self.open_settings();
+                Task::batch([open, self.sync_input_region()])
+            }
+            Message::Input(OverlayInput::PressNote(note)) => {
+                self.log(serde_json::json!({ "event": "press_note", "note": note }));
+                self.form.press_note = note;
                 Task::none()
             }
             Message::Input(OverlayInput::HotkeysBound) => {
@@ -3893,7 +3945,11 @@ impl Overlay {
                     .and_then(|s| s.set(provider, &key))
                     .map_err(|e| e.to_string())
             },
-            Err("the keyring did not answer".into()),
+            Err(iwr_core::words::mac_or(
+                "the Keychain did not answer",
+                "the keyring did not answer",
+            )
+            .into()),
             |r| Message::Settings(SettingsMsg::KeySaved(r)),
         )
     }
@@ -3949,7 +4005,7 @@ impl Overlay {
 
     fn close_settings(&mut self) -> Task<Message> {
         // Closing the sheet during the setup skips the rest of it.
-        if self.form.wizard.take().is_some() {
+        if self.form.close_setup() {
             self.setup_done();
         }
         let Some(id) = self.settings_window.take() else {
@@ -4293,7 +4349,7 @@ impl Overlay {
             }
             Command::OpenSettings => (self.open_settings(), ok),
             Command::Setup => {
-                self.form.wizard = Some(Step::Welcome);
+                self.form.open_setup();
                 self.log(serde_json::json!({ "event": "setup", "step": "welcome" }));
                 let open = if self.settings_window.is_some() {
                     Task::none()
@@ -4358,7 +4414,7 @@ impl Overlay {
                 self.badge = Some(message.clone());
                 self.form.card_trouble = Some(message);
                 self.form.card_fix = usb_power;
-                let open = if offer && self.form.wizard.is_none() {
+                let open = if offer && self.form.wizard().is_none() {
                     self.open_settings()
                 } else {
                     Task::none()
@@ -4392,6 +4448,7 @@ impl Overlay {
                     }
                     self.log(serde_json::json!({ "event": "game_placed" }));
                 }
+                self.game_back(g);
                 // The area follows the game window.
                 match (self.area_offset, self.area) {
                     (Some(off), Some(a)) => {
@@ -4415,9 +4472,12 @@ impl Overlay {
                 )
             }
             Command::GameUnplaced { .. } if self.external.is_some() => (Task::none(), ok),
-            Command::GameUnplaced { message } => (self.game_unplaced(message), ok),
+            Command::GameUnplaced { message, away } => (self.game_unplaced(message, away), ok),
             Command::MirrorUnplaced if self.unplaced.is_none() || self.external.is_some() => {
                 err("the game's window is placed, or already shown as a copy")
+            }
+            Command::MirrorUnplaced if self.away.is_some() => {
+                err("the game's window is minimised, hidden or closed")
             }
             Command::MirrorUnplaced => (self.mirror_unplaced(), ok),
             Command::Game {
@@ -4479,6 +4539,9 @@ impl Overlay {
             }
             Command::ClearArea => {
                 self.area = None;
+                if let Some(away) = self.away.as_mut() {
+                    away.forget_area();
+                }
                 self.area_offset = None;
                 self.blocks.clear();
                 self.frame = None;
@@ -4836,7 +4899,7 @@ impl Overlay {
                     // The unplaced message speaks of the bar: the copy says
                     // only why it shows here.
                     badge: match (&self.badge, &self.unplaced) {
-                        (Some(b), Some(u)) if b == u => Some(setup_flow::UNPLACED_NOTE),
+                        (Some(b), Some(u)) if b == u => Some(self.unplaced_words()),
                         (b, _) => b.as_deref().or(self.unplaced_note()),
                     },
                     blocks: views,
@@ -5132,7 +5195,9 @@ impl Overlay {
         match self.effective_display() {
             // A window that cannot be placed: no area to pick, but its
             // frame can be shown as a translated copy.
-            Display::Subtitle if self.unplaced.is_some() && self.external.is_none() => {
+            Display::Subtitle
+                if self.unplaced.is_some() && self.away.is_none() && self.external.is_none() =>
+            {
                 iwr_ui::tool_row(
                     vec![
                         Tool::new("Translated copy", Message::MirrorUnplaced),
@@ -5551,7 +5616,10 @@ fn surface_backend() -> &'static dyn SurfaceBackend {
 
 /// Whether the backend keeps the translation overlay out of screen captures,
 /// which the pipeline's self-OCR guard reads ([`iwr_surface::overlay_in_capture`]).
-#[cfg_attr(not(any(target_os = "linux", windows)), allow(dead_code))] // used by `run` (not on macOS yet)
+#[cfg_attr(
+    not(any(target_os = "linux", target_os = "macos", windows)),
+    allow(dead_code)
+)] // used by `run`
 pub fn overlay_hidden_from_capture() -> bool {
     let spec = OverlaySurfaceSpec::translator_overlay(OutputSelector::Active);
     !iwr_surface::overlay_in_capture(false, surface_backend().capture_exclusion(&spec))
@@ -5594,8 +5662,11 @@ pub fn run(options: Options, pipe: Option<Pipe>) -> Result<(), iced_layershell::
     });
     let mut fonts = Vec::new();
     for var in ["IWR_FONT_REGULAR", "IWR_FONT_BOLD"] {
-        match std::env::var(var).map(std::fs::read) {
-            Ok(Ok(bytes)) => fonts.push(std::borrow::Cow::Owned(bytes)),
+        let file = std::env::var_os(var).map(std::path::PathBuf::from);
+        #[cfg(target_os = "macos")]
+        let file = file.or_else(|| crate::mac::bundled_font(&crate::mac::bundle()?, var));
+        match file.map(std::fs::read) {
+            Some(Ok(bytes)) => fonts.push(std::borrow::Cow::Owned(bytes)),
             _ => tracing::warn!("{var} is not set or unreadable; falling back to system fonts"),
         }
     }
@@ -5644,10 +5715,9 @@ pub fn run(options: Options, pipe: Option<Pipe>) -> Result<(), iced_layershell::
         let now = Instant::now();
         let panel = options.panel.unwrap_or(Rect::new(0.0, 0.0, 896.0, 120.0));
         let form = if options.setup {
-            SettingsForm {
-                capture_ask: crate::settings::CaptureAsk::detect(),
-                ..SettingsForm::first_run(&stored)
-            }
+            let mut form = SettingsForm::first_run(&stored);
+            form.open_setup();
+            form
         } else {
             SettingsForm::from_store(&stored)
         };
@@ -5691,6 +5761,7 @@ pub fn run(options: Options, pipe: Option<Pipe>) -> Result<(), iced_layershell::
             blur_region: Vec::new(),
             candidates: Vec::new(),
             unplaced: None,
+            away: None,
             picker: None,
             orphans: Vec::new(),
             fit_cache: RefCell::new(HashMap::new()),

@@ -7,7 +7,9 @@
 | **Alt+Shift+R** | Read the text now |
 | **Alt+Shift+P** | Hold to hide the translations |
 
-The tray icon and Settings have the same actions, and Quit.
+On a Mac each is **Control+Shift** with the same letter.
+
+The tray icon (on a Mac, the menu-bar item) and Settings have the same actions, and Quit.
 
 ## What your desktop does
 

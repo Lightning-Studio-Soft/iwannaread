@@ -1,0 +1,182 @@
+{"event":"heartbeat","filled":false,"input_region":[],"live_frames":0,"mode":"reading","mono_ns":431984275779000,"outputs":[],"panel":{"height":120.0,"width":896.0,"x":0.0,"y":0.0},"presses":0,"surface":null}
+{"event":"layout","mono_ns":431984275856125,"outputs":[{"id":"uuid","name":"uuid","rect":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0},"safe_area":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0},"scale":null,"work_area":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0}}]}
+{"event":"surface_requested","mono_ns":431984275877375,"output":"uuid"}
+{"event":"surface","mono_ns":431984319058125,"output":"uuid","size":{"height":1107.0,"width":1710.0}}
+{"event":"layout","mono_ns":431984319101541,"outputs":[{"id":"uuid","name":"uuid","rect":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0},"safe_area":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0},"scale":null,"work_area":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0}}]}
+{"event":"profile","found":false,"game":"app:IWR S6 Runner","mono_ns":431984333601583}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":431984342594000}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":431984662734083}
+{"event":"frame","height":1464,"mono_ns":431984663910666,"rect":{"height":732.0,"width":1120.0,"x":190.0,"y":80.0},"width":2240}
+{"event":"layout","mono_ns":431984663947041,"outputs":[{"id":"uuid","name":"uuid","rect":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0},"safe_area":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0},"scale":null,"work_area":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0}}]}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":431984680706958}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":431984692725166}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":431984710670416}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":431984743749791}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":431984777717750}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":431986408035416}
+{"event":"frame","height":1464,"mono_ns":431988027435375,"rect":{"height":732.0,"width":1120.0,"x":190.0,"y":80.0},"width":2240}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":431988127606666}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":431988160794208}
+{"event":"frame","height":1464,"mono_ns":431989931080750,"rect":{"height":732.0,"width":1120.0,"x":190.0,"y":80.0},"width":2240}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":431990028787958}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":431990061762166}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":431990094373875}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":431990125429250}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":431990145507625}
+{"event":"frame","height":1464,"mono_ns":431991957217333,"rect":{"height":732.0,"width":1120.0,"x":190.0,"y":80.0},"width":2240}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":431992061741125}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":431992094750291}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":431992126744750}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":431992160819125}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":431992192985791}
+{"event":"frame","height":1464,"mono_ns":431994043012875,"rect":{"height":732.0,"width":1120.0,"x":190.0,"y":80.0},"width":2240}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":431994143886791}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":431994177121291}
+{"event":"frame","height":1464,"mono_ns":431995963635250,"rect":{"height":732.0,"width":1120.0,"x":190.0,"y":80.0},"width":2240}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":431996061623958}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":431996094672375}
+{"event":"frame","height":1464,"mono_ns":431997883059708,"rect":{"height":732.0,"width":1120.0,"x":190.0,"y":80.0},"width":2240}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":431997977294500}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":431998011363333}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":431998044303250}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":431998076269583}
+{"event":"frame","height":1464,"mono_ns":432000476644291,"rect":{"height":732.0,"width":1120.0,"x":190.0,"y":80.0},"width":2240}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432000578196166}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432000609330250}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432000648295666}
+{"event":"mode","mode":"arrange","mono_ns":432001838471666}
+{"event":"pointer_enter","mono_ns":432001846199208,"overlay":true,"x":0.0,"y":0.0}
+{"event":"mode","mode":"reading","mono_ns":432002757038500}
+{"event":"pointer_leave","mono_ns":432002758525958,"overlay":true,"x":1286.0,"y":130.0}
+{"event":"mode","mode":"arrange","mono_ns":432003052370291}
+{"event":"pointer_enter","mono_ns":432003060678166,"overlay":true,"x":1286.0,"y":130.0}
+{"event":"mode","mode":"reading","mono_ns":432003101263208}
+{"event":"pointer_leave","mono_ns":432003102275541,"overlay":true,"x":1286.0,"y":130.0}
+{"event":"settings_open","mono_ns":432003142140000,"right":true}
+{"event":"settings_saved","mono_ns":432003160302125,"path":"~/Library/Application Support/iwannaread/config.toml"}
+{"event":"settings_sheet","mono_ns":432003160321208,"size":{"height":983.0,"width":520.0}}
+{"event":"settings_saved","mono_ns":432003168124166,"path":"~/Library/Application Support/iwannaread/config.toml"}
+{"event":"settings_saved","mono_ns":432003176469916,"path":"~/Library/Application Support/iwannaread/config.toml"}
+{"event":"layout","mono_ns":432003176500750,"outputs":[{"id":"uuid","name":"uuid","rect":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0},"safe_area":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0},"scale":null,"work_area":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0}}]}
+{"event":"pointer_enter","mono_ns":432003177981500,"overlay":false,"x":1286.0,"y":130.0}
+{"event":"settings_close","mono_ns":432006366029916}
+{"event":"setup","mono_ns":432006631233875,"step":"welcome"}
+{"event":"settings_open","mono_ns":432006631286416,"right":true}
+{"event":"settings_saved","mono_ns":432006645314375,"path":"~/Library/Application Support/iwannaread/config.toml"}
+{"event":"settings_saved","mono_ns":432006654369500,"path":"~/Library/Application Support/iwannaread/config.toml"}
+{"event":"settings_saved","mono_ns":432006662172041,"path":"~/Library/Application Support/iwannaread/config.toml"}
+{"event":"settings_sheet","mono_ns":432006662192791,"size":{"height":983.0,"width":520.0}}
+{"event":"layout","mono_ns":432006662207250,"outputs":[{"id":"uuid","name":"uuid","rect":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0},"safe_area":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0},"scale":null,"work_area":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0}}]}
+{"event":"pointer_enter","mono_ns":432006663616916,"overlay":false,"x":1286.0,"y":130.0}
+{"event":"settings_saved","mono_ns":432007817433250,"path":"~/Library/Application Support/iwannaread/config.toml"}
+{"event":"setup_done","mono_ns":432007817470500}
+{"event":"settings_close","mono_ns":432007817479541}
+{"event":"mode","mode":"reading","mono_ns":432008285687250}
+{"event":"picker_open","mono_ns":432008285715083}
+{"event":"picker_surface","mono_ns":432008292428083,"output":"uuid","size":{"height":1107.0,"width":1710.0}}
+{"event":"layout","mono_ns":432008292458958,"outputs":[{"id":"uuid","name":"uuid","rect":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0},"safe_area":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0},"scale":null,"work_area":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0}}]}
+{"event":"layout","mono_ns":432008292480708,"outputs":[{"id":"uuid","name":"uuid","rect":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0},"safe_area":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0},"scale":null,"work_area":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0}}]}
+{"event":"pointer_enter","mono_ns":432008300219041,"overlay":false,"x":1286.0,"y":130.0}
+{"event":"frame","height":1464,"mono_ns":432008321793291,"rect":{"height":732.0,"width":1120.0,"x":190.0,"y":80.0},"width":2240}
+{"event":"pick_selection","mono_ns":432009862698500,"selection":{"height":36.0,"width":531.0,"x":283.0,"y":619.5}}
+{"event":"press_taken","mono_ns":432010149133791,"overlay":false,"x":1286.0,"y":130.0}
+{"area":{"height":36.0,"width":531.0,"x":283.0,"y":619.5},"display":"in_place","event":"pick_done","mono_ns":432010183686208}
+{"area":{"height":36.0,"width":531.0,"x":283.0,"y":619.5},"event":"area","mono_ns":432010183739416}
+{"event":"mode","mode":"reading","mono_ns":432010183748791}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432010195185708}
+{"display":"in_place","event":"display","mono_ns":432010195219583}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432010205161500}
+{"event":"layout","mono_ns":432010207921500,"outputs":[{"id":"uuid","name":"uuid","rect":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0},"safe_area":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0},"scale":null,"work_area":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0}}]}
+{"event":"frame","height":72,"mono_ns":432010398442458,"rect":{"height":36.0,"width":531.0,"x":283.0,"y":619.5},"width":1062}
+{"count":1,"event":"blocks","generation":4294967298,"mono_ns":432010398466541}
+{"display":"subtitle","event":"display","mono_ns":432012460043208}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432012469315458}
+{"display":"subtitle","event":"display","mono_ns":432012477612083}
+{"event":"frame","height":1464,"mono_ns":432012813083375,"rect":{"height":732.0,"width":1120.0,"x":190.0,"y":80.0},"width":2240}
+{"area":{"height":130.0,"width":700.0,"x":290.0,"y":612.0},"event":"area","mono_ns":432013533571833}
+{"event":"mode","mode":"reading","mono_ns":432013533604333}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432013543976125}
+{"display":"in_place","event":"display","mono_ns":432013543993375}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432013554037541}
+{"count":1,"event":"blocks","generation":4294967300,"mono_ns":432013735058416}
+{"event":"frame","height":260,"mono_ns":432013735074458,"rect":{"height":130.0,"width":700.0,"x":290.0,"y":612.0},"width":1400}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432014120240833}
+{"area":{"height":130.0,"width":700.0,"x":290.0,"y":614.0},"display":"in_place","event":"area_moved","mono_ns":432014120382916}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432014175314208}
+{"area":{"height":130.0,"width":700.0,"x":333.0,"y":723.0},"display":"in_place","event":"area_moved","mono_ns":432014175344208}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432014231294000}
+{"area":{"height":130.0,"width":700.0,"x":562.0,"y":892.0},"display":"in_place","event":"area_moved","mono_ns":432014231321791}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432014285228458}
+{"area":{"height":130.0,"width":700.0,"x":985.0,"y":1097.0},"display":"in_place","event":"area_moved","mono_ns":432014285256416}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432014340053791}
+{"area":{"height":130.0,"width":700.0,"x":1390.0,"y":1298.0},"display":"in_place","event":"area_moved","mono_ns":432014340077666}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432014396161250}
+{"area":{"height":130.0,"width":700.0,"x":1586.0,"y":1460.0},"display":"in_place","event":"area_moved","mono_ns":432014396202250}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432014450174833}
+{"area":{"height":130.0,"width":700.0,"x":1620.0,"y":1551.0},"display":"in_place","event":"area_moved","mono_ns":432014450197583}
+{"event":"layout","mono_ns":432014556373666,"outputs":[{"id":"uuid","name":"uuid","rect":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0},"safe_area":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0},"scale":null,"work_area":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0}}]}
+{"area":{"height":130.0,"width":700.0,"x":1010.0,"y":977.0},"display":"in_place","event":"area_moved","mono_ns":432014556397208}
+{"area_dropped":false,"away":true,"event":"game_unplaced","mono_ns":432016600618250,"setup_area_skipped":false}
+{"event":"frame","height":1464,"mono_ns":432017042051041,"rect":{"height":732.0,"width":1120.0,"x":1520.0,"y":1019.0},"width":2240}
+{"event":"game_placed","mono_ns":432019926686958}
+{"area":{"height":130.0,"width":700.0,"x":1620.0,"y":1558.0},"event":"game_back","mono_ns":432019926716875}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432019937062958}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432019979041541}
+{"area":{"height":130.0,"width":700.0,"x":1614.0,"y":1516.0},"display":"in_place","event":"area_moved","mono_ns":432019979070166}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432020031065041}
+{"area":{"height":130.0,"width":700.0,"x":1512.0,"y":1383.0},"display":"in_place","event":"area_moved","mono_ns":432020031108166}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432020085792458}
+{"area":{"height":130.0,"width":700.0,"x":1189.0,"y":1192.0},"display":"in_place","event":"area_moved","mono_ns":432020085809791}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432020140873666}
+{"area":{"height":130.0,"width":700.0,"x":743.0,"y":985.0},"display":"in_place","event":"area_moved","mono_ns":432020140899750}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432020197822958}
+{"area":{"height":130.0,"width":700.0,"x":349.0,"y":741.0},"display":"in_place","event":"area_moved","mono_ns":432020197848208}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432020247932458}
+{"area":{"height":130.0,"width":700.0,"x":297.0,"y":660.0},"display":"in_place","event":"area_moved","mono_ns":432020247953875}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432020301047416}
+{"area":{"height":130.0,"width":700.0,"x":290.0,"y":612.0},"display":"in_place","event":"area_moved","mono_ns":432020301076208}
+{"event":"blocks_gone","generation":4294967300,"indices":[0],"mono_ns":432020470090583}
+{"event":"layout","mono_ns":432020470525041,"outputs":[{"id":"uuid","name":"uuid","rect":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0},"safe_area":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0},"scale":null,"work_area":{"height":1107.0,"width":1710.0,"x":0.0,"y":0.0}}]}
+{"count":1,"event":"blocks","generation":4294967302,"mono_ns":432020506826916}
+{"event":"frame","height":260,"mono_ns":432020506849041,"rect":{"height":130.0,"width":700.0,"x":290.0,"y":612.0},"width":1400}
+{"event":"blocks_gone","generation":4294967302,"indices":[0],"mono_ns":432020547249333}
+{"count":1,"event":"blocks","generation":4294967303,"mono_ns":432021052805750}
+{"event":"frame","height":260,"mono_ns":432021052826083,"rect":{"height":130.0,"width":700.0,"x":290.0,"y":612.0},"width":1400}
+{"display":"subtitle","event":"display","mono_ns":432021877062833}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432021889752000}
+{"display":"subtitle","event":"display","mono_ns":432021905257833}
+{"event":"frame","height":1464,"mono_ns":432022274563291,"rect":{"height":732.0,"width":1120.0,"x":190.0,"y":80.0},"width":2240}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432022377771166}
+{"event":"settings_saved","mono_ns":432022963646541,"path":"~/Library/Application Support/iwannaread/config.toml"}
+{"at":"http://HOST:55818/","event":"phone","mono_ns":432022964867291,"on":true}
+{"event":"settings_saved","mono_ns":432023025476875,"path":"~/Library/Application Support/iwannaread/config.toml"}
+{"event":"phone","mono_ns":432023025527375,"on":false}
+{"event":"pause","mono_ns":432023049081291,"paused":true}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432023057449541}
+{"event":"pause","mono_ns":432026655310291,"paused":false}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432026667279583}
+{"event":"frame","height":1464,"mono_ns":432027040730208,"rect":{"height":732.0,"width":1120.0,"x":190.0,"y":80.0},"width":2240}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432027143599583}
+{"event":"mode","mode":"arrange","mono_ns":432027151084333}
+{"event":"pointer_enter","mono_ns":432027155261333,"overlay":true,"x":1286.0,"y":130.0}
+{"event":"mode","mode":"reading","mono_ns":432027185087833}
+{"event":"pointer_leave","mono_ns":432027185777875,"overlay":true,"x":750.0,"y":322.0}
+{"event":"peek","mono_ns":432027217671750,"on":true}
+{"event":"peek","mono_ns":432027250841291,"on":false}
+{"event":"settings_saved","mono_ns":432027298773041,"path":"~/Library/Application Support/iwannaread/config.toml"}
+{"event":"read_on","mono_ns":432027298791375,"read_on":"presses"}
+{"event":"press_note","mono_ns":432027422304625,"note":null}
+{"event":"frame","height":1464,"mono_ns":432027745863000,"rect":{"height":732.0,"width":1120.0,"x":190.0,"y":80.0},"width":2240}
+{"event":"frame","height":1464,"mono_ns":432030588181250,"rect":{"height":732.0,"width":1120.0,"x":190.0,"y":80.0},"width":2240}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432030695612166}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432030728660833}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432030759678583}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432030792558416}
+{"event":"frame","height":1464,"mono_ns":432033025301875,"rect":{"height":732.0,"width":1120.0,"x":190.0,"y":80.0},"width":2240}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432033126976000}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432033163835000}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432033194995166}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432033229851250}
+{"event":"profile_saved","game":"app:IWR S6 Runner","mono_ns":432033264143833}
+{"event":"settings_saved","mono_ns":432034101938041,"path":"~/Library/Application Support/iwannaread/config.toml"}
+{"event":"read_on","mono_ns":432034101966791,"read_on":"changes"}
