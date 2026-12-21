@@ -7,9 +7,77 @@ is tagged (`scripts/packaging/release-date.sh`, docs/phase2/packaging.md
 
 ## Unreleased
 
+Not in a release yet. Windows and macOS are being built toward the Linux
+0.1.0 level; the Windows package is built and tested by a workflow but not
+published.
+
+### Reading and translating
+
+- On Windows, iwannaread reads a game window or a whole monitor: the
+  window's own picture without its title bar, following it when it moves,
+  resizes, is minimised or goes to a monitor with a different scale. The
+  overlay is left out of what it reads. On a monitor set to HDR, the picture
+  is converted so that normal content is no longer about three times too
+  bright.
+- On Windows, `iwannaread run` now works as on Linux: it reads the game,
+  translates with the built-in translator or Local AI, and shows the result
+  in the overlay, with shortcuts, the tray icon, Settings, the setup, the area
+  picker, the phone view and `iwannaread ctl`. The first start downloads the
+  models, and Local AI downloads its server the first time it is used, with
+  its progress in Settings. Enter or a click in the game reads the next line,
+  and the key still reaches the game.
+- On macOS, screen capture of a window or a whole display, global shortcuts,
+  the menu-bar icon and read on Enter or click are built. The app does not
+  use them yet.
+- Two small fixes in what the app accepts: a control command whose block
+  holds a number too large to use is refused, and a speaker label in
+  brackets is dropped the same way whether the answer is read whole or as it
+  streams.
+
+### Overlay
+
+- The overlay works on Windows: over a game, including a full-screen one,
+  with clicks going through, Arrange mode to move it, and Settings taking the
+  keyboard only when you click it. It follows a game to a monitor with a
+  different scale, and stays out of screen captures.
+- The overlay works on macOS: over a game, including one on its own
+  full-screen desktop, with clicks going through, Arrange mode and Settings.
+  Dark colours are no longer washed out there.
+
+### Settings and first run
+
 - The Hugging Face sign-in reads the browser's answer whole even when it
   arrives in several pieces. Before, it could take the answer for an empty
   request, ignore it, and wait until the sign-in timed out.
+- If you quit in the middle of the first setup, the next start opens the setup
+  again. Before, it was skipped for good and left you with half-chosen
+  settings. A finished setup never reopens.
+- When Windows or X11 refuses one shortcut (a key the keyboard does not have,
+  or one the system keeps), only that shortcut is left unbound, with a
+  sentence in Settings saying why, and the others keep working. Before, one
+  odd shortcut turned them all off.
+- On macOS the shortcuts are Control+Shift plus the same letters as
+  elsewhere, because macOS 15 refuses Option+Shift and Control+Option belongs
+  to VoiceOver.
+
+### Platforms and packages
+
+- Windows: a setup program that installs for one user without administrator
+  rights (Start menu entry, removal under Settings, Apps, optional desktop
+  shortcut and `iwannaread` on the PATH), and a portable .zip. Neither is
+  signed or published yet, and Microsoft's Visual C++ runtime is not in them:
+  setup checks for it and offers Microsoft's installer.
+- Windows: typing `iwannaread` in a command prompt or PowerShell waits for
+  the app and gives its exit code, and starting it from the Start menu opens
+  no console window.
+
+### Known limits
+
+- Windows: tested on one Windows 11 PC. Not checked: Windows 10, ARM PCs,
+  HDR games, exclusive full-screen games. Capture cards and the OCR on the
+  graphics card are Linux only for now, and the app does not restart itself
+  when the desktop is lost.
+- macOS: `iwannaread run` and a package are not built yet.
 
 ## 0.1.0 (2026-12-18)
 

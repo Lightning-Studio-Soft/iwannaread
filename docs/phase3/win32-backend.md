@@ -1,6 +1,6 @@
 # Phase 3: the Win32 overlay backend
 
-Status: **built and verified on a real Windows 11 desktop.** `iwannaread overlay` runs on the Win32 backend over a fullscreen test game: 81 of 81 checks passed in the evidence run (2026-12-18, commit b80de0f6), including the settings sheet taking and returning the foreground and a z-order check that no longer misfires ("The z-order check" below). An earlier run (68 of 68, commit 8bbf8a67 with uncommitted changes) passed while that check logged a false cover every second. The nested Linux overlay e2e gives the same result on this branch as on `main`. `iwannaread run` (the pipeline) is still Linux-only.
+Status: **built and verified on a real Windows 11 desktop.** `iwannaread overlay` runs on the Win32 backend over a fullscreen test game: 81 of 81 checks passed in the evidence run (2026-12-18, commit b80de0f6), including the settings sheet taking and returning the foreground and a z-order check that no longer misfires ("The z-order check" below). An earlier run (68 of 68, commit 8bbf8a67 with uncommitted changes) passed while that check logged a false cover every second. The nested Linux overlay e2e gives the same result on this branch as on `main`. `iwannaread run` on Windows came later and is in [app-windows.md](app-windows.md).
 
 ## What is built
 
@@ -11,7 +11,7 @@ Status: **built and verified on a real Windows 11 desktop.** `iwannaread overlay
   - `cover.rs`: which windows count as covering an overlay in the z-order check, and the check's back-off (no Win32 calls; unit-tested in `crates/surface`). See "The z-order check" below.
 - Both vendored crates build off Linux: their Wayland and X11 parts are gated to Linux.
 - `iwr_surface::Win32` is implemented. Its `check` refuses only `keyboard: OnDemand` on an overlay surface. Its capture exclusion follows the Windows build (`crates/surface/src/win32_version.rs`).
-- `iwannaread overlay` runs on the detected backend on every OS. On Windows that is Win32. On macOS it refuses with "the appkit surface backend is not built yet (Phase 4)" and exits with code 3. `run` stays Linux-only. The parts it uses still build everywhere, so `run` only has to be ungated later.
+- `iwannaread overlay` runs on the detected backend on every OS. On Windows that is Win32. On macOS it is the AppKit backend ([phase4/appkit-backend.md](../phase4/appkit-backend.md)). `run` was ungated on Windows afterwards ([app-windows.md](app-windows.md)); on macOS it still refuses (exit 3) until the app is wired there.
 - `IWR_WIN32_SHOW_IN_CAPTURE=1` is a switch for evidence runs only: the backend then leaves its windows visible to screen captures (affinity `WDA_NONE`, logged as `affinity=Some(0)`), so a GDI capture shows what DWM composes, and `iwr_surface::Win32` reports the overlay as `NotExcluded`, so the OCR guard knows a screen capture holds it. Without it every window is excluded from capture, and a capture shows only the game (section 10 below).
 - **When the overlay takes the foreground.** Overlay surfaces never do: they are never activated. A surface that takes keys is activatable, and the foreground moves to it in two cases only. The settings sheet (`OnDemand`) opens without activating and takes the foreground when it is clicked (section 8b). An `Exclusive` surface calls `SetForegroundWindow` when it opens, because it has to take keys without a click: the app asks for one only for the area picker over a capture card's mirror, where no game window wants the keys (`crates/app/src/overlay.rs`, `open_picker`). When such a surface closes, the backend hands the foreground back to the window it took it from, but only if the surface is still the foreground window: if the person switched to another window meanwhile, the backend leaves the foreground alone (`remove_window` in `win32/mod.rs`).
 
@@ -108,7 +108,7 @@ After the z-order fixes (run at commit b80de0f6; 688a2364 also changed `iwr_surf
 
 ## Not checked yet
 
-- `iwannaread run` on Windows: capture, OCR and translation with the overlay (the capture source is another lane's; `run` is still gated to Linux).
+- `iwannaread run` on Windows was not run for this report; it was later, on the same PC: 92 of 92 checks ([app-windows.md](app-windows.md)). The area picker over a window capture passed there (`ctl select`).
 - The area picker on Windows, and with it the one `SetForegroundWindow` call on opening (an `Exclusive` surface). The app opens an `Exclusive` picker only over a capture card's mirror, and capture cards on Windows are another lane's work, so the harness cannot reach that path yet. Whether Windows grants that call (its foreground lock) is not measured.
 - Closing a keyboard surface after the person switched to another window: the backend then hands nothing back (`remove_window` checks that the surface is still the foreground window first). That is read from the code; no run switched windows while the sheet was open.
 - The hand-back skipping a hidden, cloaked or minimised window (it then takes the next window the foreground hook saw: `cover::hand_back_to`, `sys::can_take_foreground`): unit-tested only.

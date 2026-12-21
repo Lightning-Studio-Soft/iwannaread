@@ -3,7 +3,7 @@
 Phase 3 work item: iwannaread's global hotkeys and tray item on Windows, matching what Linux has (the
 GlobalShortcuts portal and `XGrabKey` providers; the StatusNotifierItem tray). The code is in `crates/bus`:
 `src/winhotkey.rs`, `src/tray/windows.rs`, `Trigger::to_windows` in `src/hotkey.rs`. The wiring in `crates/app` is
-not done here: [What `crates/app` must call](#what-cratesapp-must-call).
+not done here; it was done later, in [app-windows.md](app-windows.md) (the tray, the hotkeys and read on press run inside `iwannaread run`, 92 of 92 checks). What the app calls: [What `crates/app` must call](#what-cratesapp-must-call).
 
 ## What was built
 

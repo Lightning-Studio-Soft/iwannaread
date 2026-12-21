@@ -33,7 +33,7 @@ only the one you need.
 ## What you need
 
 - A **Linux** PC (64-bit): KDE Plasma, GNOME, COSMIC, sway, Hyprland, niri or an X11
-  desktop. Windows and macOS are not supported yet.
+  desktop. Windows 11 is being built (not released yet, see the README); macOS is not supported yet.
 - A game, visual novel, manga reader or e-book that shows Japanese text in a window on
   this PC, **or** a console and a USB capture card.
 - About 134 MB of disk and an internet connection for the first start. Local AI needs
