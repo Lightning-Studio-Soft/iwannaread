@@ -40,7 +40,7 @@ If `presses` is saved and the session can't watch them, the pipeline reads on ch
 
 **Privacy:** nothing says which key it was. A press is `Press::Key` or `Press::Click`, and the log line is `{"event":"trigger","from":"key"|"click"|"read-now"}`. No keycode, keysym or text is logged, stored or sent; the e2e check `no_key_contents_logged` greps for them.
 
-**The Visual novel and Learning presets suggest it** (`Preset::suggests_read_on_presses`). On a session that can watch presses, while reading on changes, Settings says: Tip for visual novels: "Enter / click" reads each line right after you go on, and never the game's own animations. The preset doesn't set it, because it works on X11 only.
+**The Visual novel and Learning presets suggest it** (`Preset::suggests_read_on_presses`). On a session that can watch presses, while reading on changes, Settings says: Tip for visual novels: "Enter / click" reads each line right after you go on, and never the game's own animations. The preset doesn't set it, because not every session can watch presses: X11, Windows and macOS can, Wayland sessions and capture cards cannot (Settings then says why and offers the read-now shortcut), so the choice stays with the person.
 
 ## Evidence (`docs/verification/phase2/read-on-press/`)
 

@@ -153,7 +153,7 @@ such toolbar; they are logged as `null`, not used as evidence.
 - A game that reads `WM_SYSKEYDOWN`: an Alt chord reaches a game as `WM_SYSKEYDOWN`, which the test game does not log.
   The Alt chord (F16) was proven to fire and not to come through as a plain `WM_KEYDOWN`; the unit test covers `MOD_ALT`.
 - Other keyboard layouts: letters and digits use the ASCII virtual keys, as `RegisterHotKey` users do.
-- macOS: untouched (`StubHotkeys`, no tray).
+- macOS: not part of this report. Its hotkeys (Carbon `RegisterEventHotKey`) and menu-bar item are built and ran on a Mac: [docs/phase4/platform.md](../phase4/platform.md).
 
 ## Nothing outlives a failure (review fixes)
 
