@@ -120,8 +120,14 @@ iced forks' GPU code.
 `scripts/packaging/mac-test.sh DMG OUT` writes `OUT/checks.txt`, one `PASS` or `FAIL` line per check and the
 count, and each command's output beside it, the home folder written as `<home>`. Run 50703579316 (commit
 6d1eb488) passed all **50, 0 failed**, on a fresh `macos-26` runner with no Rust and no ONNX Runtime; its lines
-are [`runner-50703579316-checks.txt`](../verification/phase4/mac-package/runner-50703579316-checks.txt). In
-order, with what that run saw:
+are [`runner-50703579316-checks.txt`](../verification/phase4/mac-package/runner-50703579316-checks.txt). The same
+50 passed on a real Mac too (2026-12-21, macOS 26.6, Apple M5, tree 4a6e85cd): `mac.sh all` built the DMG there
+(43,031,519 bytes; 112.1 MB installed) and `mac-test.sh` ran with no `DYLD_*`, font or ORT variables set, on a
+developer's Mac that has Rust and ONNX Runtime elsewhere. dyld still loaded ONNX Runtime from the bundle,
+the overlay's window opened on the Mac's screen (1710 by 1107) with no font warning, and `spctl` said `rejected`
+([`real-mac-checks.txt`](../verification/phase4/mac-package/real-mac-checks.txt)). That Mac already had an
+`~/Library/Application Support/iwannaread` from earlier runs, so it does not show whether the test left one. In
+order, with what the runner's run saw:
 
 - the DMG's name, `hdiutil verify`, it mounts (`-nobrowse`, no Finder window), holds only the app and the
   `Applications` link to `/Applications`, and detaches after the copy;
@@ -169,7 +175,6 @@ translation) was not started, so no Screen Recording request was made.
 
 ## Not checked
 
-- No build or test ran on a Mac outside GitHub's runners: the test Mac was locked.
 - The Gatekeeper dialogs and the Open Anyway path are Apple's documented text, not seen on a machine (above);
   only `spctl`'s `rejected` was.
 - No screenshots: neither the DMG's Finder window (the test mounts it with `-nobrowse`) nor the app was captured.

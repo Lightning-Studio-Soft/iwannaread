@@ -1,0 +1,63 @@
+# mac-package on a real Mac (macOS 26.6, Apple M5, a developer's Mac with Rust and ONNX Runtime elsewhere), tree 4a6e85cd.
+# scripts/packaging/mac.sh all OUT, then scripts/packaging/mac-test.sh with no DYLD_*, font or ORT variables set.
+# The test's temporary folder is <tmp>, the home folder <home>.
+
+## checks.txt
+PASS dmg_name: iwannaread-0.1.0-macos-arm64.dmg
+PASS dmg_checksum_verifies: 
+PASS dmg_mounts: Applications iwannaread.app 
+PASS dmg_has_applications_link: 
+PASS dmg_holds_only_the_app_and_the_link: 
+PASS dmg_detaches: 
+PASS info_plist_is_valid: 
+PASS plist_CFBundleIdentifier: com.lightningstudiosoft.iwannaread
+PASS plist_CFBundleExecutable: iwannaread
+PASS plist_CFBundlePackageType: APPL
+PASS plist_CFBundleShortVersionString: 0.1.0
+PASS plist_CFBundleVersion: 0.1.0
+PASS plist_LSUIElement: true
+PASS plist_LSMinimumSystemVersion: 14.0
+PASS plist_CFBundleIconFile: iwannaread
+PASS plist_NSScreenCaptureUsageDescription: iwannaread reads the text in the game or window you choose so it can translate it.
+PASS has_MacOS/iwannaread: 
+PASS has_Frameworks/libonnxruntime.1.dylib: 
+PASS has_Resources/NotoSansCJK-Regular.ttc: 
+PASS has_Resources/NotoSansCJK-Bold.ttc: 
+PASS has_Resources/iwannaread.icns: 
+PASS has_Resources/LICENSE: 
+PASS has_Resources/THIRD-PARTY-NOTICES: 
+PASS has_Resources/licenses/LICENSE-noto-cjk.txt: 
+PASS has_Resources/licenses/onnxruntime/LICENSE: 
+PASS has_Resources/licenses/onnxruntime/ThirdPartyNotices.txt: 
+PASS icon_is_a_valid_icns: icon_128x128.png icon_128x128@2x.png icon_16x16.png icon_16x16@2x.png icon_256x256.png icon_256x256@2x.png icon_32x32.png icon_32x32@2x.png icon_48x48.png icon_512x512.png icon_512x512@2x.png 
+PASS arm64_iwannaread: arm64
+PASS links_only_bundle_and_system_iwannaread: none outside
+PASS rpath_target_in_frameworks_libonnxruntime.1.dylib: 
+PASS rpaths_relative_iwannaread: @executable_path @executable_path/../Frameworks 
+PASS no_build_paths_in_load_commands_iwannaread: 
+PASS arm64_libonnxruntime.1.dylib: arm64
+PASS links_only_bundle_and_system_libonnxruntime.1.dylib: none outside
+PASS rpaths_relative_libonnxruntime.1.dylib: @loader_path 
+PASS no_build_paths_in_load_commands_libonnxruntime.1.dylib: 
+PASS codesign_verify_strict_deep: <tmp>/Applications/iwannaread.app: satisfies its Designated Requirement
+PASS signature_is_adhoc: 
+PASS signature_identifier: 
+PASS signature_binds_info_plist: 
+PASS signature_seals_resources: 
+PASS dylib_signature_verifies: 
+PASS version_runs: iwannaread 0.1.0
+PASS onnxruntime_loaded_from_the_bundle: <tmp>/Applications/iwannaread.app/Contents/Frameworks/libonnxruntime.1.dylib
+PASS credits_print_the_notices: 566820 bytes, same as Resources/THIRD-PARTY-NOTICES
+PASS probe_finds_appkit: 
+PASS overlay_window_opened: 
+PASS fonts_found_in_the_bundle: 
+PASS control_without_fonts_warns: 
+PASS removed: 
+50 passed, 0 failed
+
+## spctl-assess.txt
+<tmp>/Applications/iwannaread.app: rejected
+
+## installed-size.txt, dmg-size.txt
+112.1 MB
+43031519 bytes
