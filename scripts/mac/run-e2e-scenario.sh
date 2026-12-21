@@ -78,7 +78,7 @@ done
 LOGS0=$([ -e "$LOGDIR" ] && echo yes || echo no)
 [ "$LOGS0" = yes ] && mv "$LOGDIR" "$SAVED/.logs"
 
-APID="" GPID="" BUNDLE=""
+APID="" GPID="" BUNDLE="" BPID=""
 FRESHBIN=$HOME/iwannaread-phase0/fresh-app
 # Only what the test's own app saved: the person's files are in $SAVED by now.
 clear_settings() {
@@ -105,6 +105,7 @@ cleanup() {
     say cleanup
     stop_app
     [ -n "$GPID" ] && kill "$GPID" 2>/dev/null
+    backdrop_off
     [ -n "$BUNDLE" ] && rm -rf "$BUNDLE"
     rm -rf "$FRESHBIN"
     clear_settings
@@ -154,6 +155,17 @@ shot() { # name x,y,w,h window|sheet
     printf '%s\t%s\t%s\n' "$1" "${3:-window}" "$2" >>"$OUT/shots.tsv"
 }
 park() { "$R" move $((GX + GW - 24)) $((GY + 50)) >/dev/null; }
+# Plain panels of the test's own around the game's window (backdrop.swift): a
+# see-through bar outside the window then blurs them, not another app's window.
+backdrop_off() { [ -n "$BPID" ] && kill "$BPID" 2>/dev/null; BPID=; }
+backdrop_on() {
+    backdrop_off
+    [ -x "$BACKDROP" ] || { info "no backdrop: backdrop.swift did not build"; return 0; }
+    "$BACKDROP" "$GX,$GY,$GW,$GH" >"$OUT/backdrop.log" 2>&1 &
+    BPID=$!
+    if within 5 grep -q '"backdrop"' "$OUT/backdrop.log"; then info "backdrop: $(cat "$OUT/backdrop.log")"
+    else info "the backdrop did not start: $(cat "$OUT/backdrop.log")"; fi
+}
 game_shot() { park; sleep 0.4; shot "$1" "$GX,$GY,$GW,$GH"; }
 sheet_rect() { S -r '.settings_rect | [.x,.y,.width,.height] | map(floor) | join(",")'; }
 # The sheet keeps out of the menu bar and the Dock, so its window can sit a
@@ -224,6 +236,7 @@ start_game() {
     TB=$((GH - 700)) # the title bar
     CX=$((GX + GW / 2)); CY=$((GY + TB + 210))
     info "game window $GX,$GY ${GW}x$GH, title bar $TB"
+    backdrop_on
     front_is "$GPID" || click $((GX + GW / 2)) $((GY + 12)) "$GPID"
     within 3 front_is "$GPID"
 }
@@ -651,11 +664,12 @@ fresh_part() {
 # --- small tools, built here when older than their source ---------------------------
 BIN=$OUT/../bin
 mkdir -p "$BIN"
-for t in type-keys terminate; do
+for t in type-keys terminate backdrop; do
     [ -x "$BIN/$t" ] && [ ! "$REPO/scripts/mac/$t.swift" -nt "$BIN/$t" ] || swiftc -O -o "$BIN/$t" "$REPO/scripts/mac/$t.swift" || say "$t did not build"
 done
 TYPE=$BIN/type-keys
 TERMINATE=$BIN/terminate
+BACKDROP=$BIN/backdrop
 
 part main && main_part
 part finder && finder_part
