@@ -54,9 +54,21 @@ llama.cpp's pinned macOS asset is arm64 too.
 
 ### Sizes
 
-Known before the first runner build: `libonnxruntime.1.dylib` 38.5 MB, the fonts 39.5 MB, the notices 0.5 MB,
-the icon 50 KB. The program's size, the installed total and the DMG's size: the first `mac-package` run's
-`installed-size.txt`, `files.txt` and `dmg-size.txt` (not measured yet).
+From `mac-package` run 50703579316 (commit 6d1eb488; the build job's listing, in
+[`runner-50703579316-checks.txt`](../verification/phase4/mac-package/runner-50703579316-checks.txt)):
+
+| | Bytes | |
+|---|---:|---|
+| `iwannaread-0.1.0-macos-arm64.dmg` | 42,933,921 | 42.9 MB to download |
+| `iwannaread.app`, installed | | 112.0 MB (`du`) |
+| `MacOS/iwannaread` | 38,593,904 | the program |
+| `Frameworks/libonnxruntime.1.dylib` | 38,296,448 | Microsoft's 38,535,248-byte file with its signature replaced by the ad-hoc one |
+| `Resources/NotoSansCJK-{Regular,Bold}.ttc` | 39,535,544 | the two fonts |
+| `Resources/THIRD-PARTY-NOTICES` | 566,820 | |
+| `Resources/licenses/onnxruntime/ThirdPartyNotices.txt` | 331,175 | |
+| `Resources/iwannaread.icns` | 50,511 | |
+
+LZMA packs the 112 MB into 43 MB; the Windows setup program is 36.4 MB for comparable files.
 
 ## Gatekeeper: what a person sees
 
@@ -74,8 +86,12 @@ own documentation ("Safely open apps on your Mac") describes this path:
    does the same.
 
 Started from the mounted DMG or from Downloads while still quarantined, macOS runs it from a random read-only
-copy (App Translocation); dragging it to Applications first avoids that. `mac-test.sh` records
-`spctl --assess` (Gatekeeper's verdict) in `spctl-assess.txt`; it does not click through the dialogs.
+copy (App Translocation); dragging it to Applications first avoids that.
+
+These steps and their wording are Apple's documented text, **not seen on a machine**: the runner's DMG came as a
+workflow artifact, which carries no quarantine flag, and the tests click no system dialog. What was seen is
+Gatekeeper's verdict: `spctl --assess --type execute` on the copied app says `rejected` (run 50703579316), the
+answer for an app that is neither notarised nor signed with a Developer ID.
 
 Privacy permissions are kept by the bundle's identity and signature. An ad-hoc signature changes with every
 build, so after each update macOS asks again for Screen Recording (and Input Monitoring, when read on press uses
@@ -102,7 +118,10 @@ iced forks' GPU code.
 ## The checks
 
 `scripts/packaging/mac-test.sh DMG OUT` writes `OUT/checks.txt`, one `PASS` or `FAIL` line per check and the
-count, and each command's output beside it, the home folder written as `<home>`. In order:
+count, and each command's output beside it, the home folder written as `<home>`. Run 50703579316 (commit
+6d1eb488) passed all **50, 0 failed**, on a fresh `macos-26` runner with no Rust and no ONNX Runtime; its lines
+are [`runner-50703579316-checks.txt`](../verification/phase4/mac-package/runner-50703579316-checks.txt). In
+order, with what that run saw:
 
 - the DMG's name, `hdiutil verify`, it mounts (`-nobrowse`, no Finder window), holds only the app and the
   `Applications` link to `/Applications`, and detaches after the copy;
@@ -124,6 +143,21 @@ count, and each command's output beside it, the home folder written as `<home>`.
   a quiet log);
 - removing the bundle leaves it gone; what the runs left in `~/Library` is listed in `left-in-home.txt`.
 
+What the run showed for each: the DMG verified, mounted with only `Applications` and `iwannaread.app`, and
+detached; every Info.plist key held the value above; `iconutil` gave back every size to `icon_512x512@2x`;
+`otool -L` named nothing outside the bundle and the system, the program's rpaths were `@executable_path` and
+`@executable_path/../Frameworks`, the library's `@loader_path`; the signature was ad hoc with the bundle's
+identifier, `satisfies its Designated Requirement`; `--version` printed `iwannaread 0.1.0` and dyld loaded
+`<tmp>/Applications/iwannaread.app/Contents/Frameworks/libonnxruntime.1.dylib`; `--credits` printed 566,820
+bytes, the bundle's file; the overlay's window opened (an `appkit window opened` line, 1024 by 768 on the
+runner's screen) with no font warning, and the copy without fonts warned twice; nothing was left in
+`~/Library/Application Support`, `Logs` or `Caches`.
+
+What the run did not do, though a person's install does: the DMG was downloaded by the workflow, not a browser
+(no quarantine flag, so no Gatekeeper dialog and no App Translocation); the app was copied with `ditto`, not
+dragged in Finder; it was started from a shell, never through Finder or Launchpad, and `run` (capture and
+translation) was not started, so no Screen Recording request was made.
+
 ## Release steps
 
 1. Run `mac-package` (on a pull request touching its paths, or dispatched on `main`) and read `checks.txt` in
@@ -135,10 +169,10 @@ count, and each command's output beside it, the home folder written as `<home>`.
 
 ## Not checked
 
-- No runner run yet: every check above is written but has not passed on `macos-26`.
 - No build or test ran on a Mac outside GitHub's runners: the test Mac was locked.
-- The Gatekeeper dialogs and the Open Anyway path are Apple's documented behaviour, not seen on a test
-  machine: the tests click no system dialog.
+- The Gatekeeper dialogs and the Open Anyway path are Apple's documented text, not seen on a machine (above);
+  only `spctl`'s `rejected` was.
+- No screenshots: neither the DMG's Finder window (the test mounts it with `-nobrowse`) nor the app was captured.
 - A start from Finder or Launchpad of the installed copy, its Screen Recording request and a translated line:
   the `finder` part of `scripts/mac/run-e2e.sh` covers a bundle started with `open`, not this DMG's.
 - Intel Macs (no build, above), macOS 14 and 15 (the runner is 26), and Developer ID signing with the hardened
