@@ -444,7 +444,7 @@ The backend implements the frozen surface API's `SurfaceBackend` and runs inside
 
 ## Phase 4: macOS (AppKit backend)
 
-The backend implements the frozen surface API's `SurfaceBackend`; its duties are in [`docs/surface-api.md`](docs/surface-api.md) "Phase 4: what the AppKit backend must implement". The overlay backend is built and ran on a Mac ([report](docs/phase4/appkit-backend.md)), and so did capture, shortcuts, the menu-bar item and read on press ([report](docs/phase4/platform.md)). `iwannaread run` and a package are not on `main` yet (open pull requests).
+The backend implements the frozen surface API's `SurfaceBackend`; its duties are in [`docs/surface-api.md`](docs/surface-api.md) "Phase 4: what the AppKit backend must implement". The overlay backend is built and ran on a Mac ([report](docs/phase4/appkit-backend.md)), and so did capture, shortcuts, the menu-bar item and read on press ([report](docs/phase4/platform.md)). `iwannaread run` works end to end on a Mac ([report](docs/phase4/app-macos.md)), and a DMG is built and tested by a workflow and on a Mac ([report](docs/phase4/mac-package.md)).
 
 **Spikes**
 - [ ] **S8 ·** AppKit backend overlay. Run as the backend's own e2e on a Mac (Apple M5, macOS 26.6): 62 of 62 checks ([report](docs/phase4/appkit-backend.md), [`results.jsonl`](docs/verification/phase4/appkit-backend/mac/results.jsonl)), except the accessory policy, which the spike used and the e2e does not assert:
@@ -474,13 +474,13 @@ The backend implements the frozen surface API's `SurfaceBackend`; its duties are
   - [x] Global shortcuts, through Carbon `RegisterEventHotKey` rather than `global-hotkey`: five shortcuts fire once with auto-repeat, a second provider is told a key is held ([`platform.jsonl`](docs/verification/phase4/platform/platform.jsonl)). The defaults are Control+Shift because macOS 15 refuses Option+Shift (26.6 binds it).
   - [x] Menu-bar item: shows, its menu opens, each item gives its action ([`04-menu-bar-item.png`](docs/verification/phase4/platform/04-menu-bar-item.png), [`05-menu.png`](docs/verification/phase4/platform/05-menu.png)). The clicks were posted the way AppKit sends them; a real click on it is not checked.
 - [x] Read on press: Return, Enter, Space and a click in the game count and nothing else does ([report](docs/phase4/platform.md), `platform.jsonl`, `inject.jsonl`). Without Input Monitoring (clicks only) was not seen.
-- [ ] `iwannaread run` on macOS and the app wiring of the pieces above: not on `main` yet (open pull request).
+- [x] `iwannaread run` on macOS and the app wiring of the pieces above: 94 of 94 on a Mac (Apple M5, macOS 26.6), with screenshots and a median latency of 650 ms ([report](docs/phase4/app-macos.md), [evidence](docs/verification/phase4/app-macos/)).
 - [x] L2 tests: `ignoresMouseEvents`, level and collection behaviour assertions
   - [x] Done as checks in the Mac e2e: `overlay_ignores_mouse`, `overlay_level_1000`, `overlay_collection_all_spaces_fullscreen_aux_stationary` ([`results.jsonl`](docs/verification/phase4/appkit-backend/mac/results.jsonl)).
 - [ ] Device lab: macOS 26 with Retina, an external display and a fullscreen Space; macOS 15. Done: macOS 26.6, one Retina screen, a fullscreen Space. Not done: an external display, macOS 15, an Intel Mac.
 
 **Ship**
-- [ ] Developer ID signing, hardened runtime, notarisation (`rcodesign` from Linux CI), stapled DMG. A macOS package is not on `main` yet (open pull request).
+- [ ] Developer ID signing, hardened runtime, notarisation (`rcodesign` from Linux CI), stapled DMG. Not done: the DMG (`scripts/packaging/mac.sh`, 50 of 50 checks on a runner and on a Mac) is only ad-hoc signed ([report](docs/phase4/mac-package.md)); signing and notarising need the LLC's Developer ID certificate.
 - [ ] Homebrew cask; Sparkle 2 or Velopack updates
 - [ ] macOS release QA gates
 

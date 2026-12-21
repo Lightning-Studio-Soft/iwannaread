@@ -8,7 +8,7 @@ is tagged (`scripts/packaging/release-date.sh`, docs/phase2/packaging.md
 ## Unreleased
 
 Not in a release yet. Windows and macOS are being built toward the Linux
-0.1.0 level; the Windows package is built and tested by a workflow but not
+0.1.0 level; their packages are built and tested by workflows but not
 published.
 
 ### Reading and translating
@@ -24,6 +24,14 @@ published.
   models, and Local AI downloads its server the first time it is used, with
   its progress in Settings. Enter or a click in the game reads the next line,
   and the key still reaches the game.
+- On macOS, `iwannaread run` works the same way: it reads the game through
+  ScreenCaptureKit, translates with the built-in translator or Local AI, and
+  shows the overlay, with shortcuts (Control+Shift), the menu-bar icon,
+  Settings, the setup, the area picker, the phone view and `iwannaread ctl`.
+  Without Screen Recording, Settings opens with a sentence that says where
+  to allow it, also when it was started from Finder.
+- A minimised game on Windows and macOS gets a sentence saying so; the area
+  stays set up over the game and comes back with its window.
 - Two small fixes in what the app accepts: a control command whose block
   holds a number too large to use is refused, and a speaker label in
   brackets is dropped the same way whether the answer is read whole or as it
@@ -48,6 +56,9 @@ published.
   or one the system keeps), only that shortcut is left unbound, with a
   sentence in Settings saying why, and the others keep working. Before, one
   odd shortcut turned them all off.
+- The setup shows the right permission page on every system. Before, a setup
+  opened again showed the Linux desktop's sharing page and skipped the click
+  on the game's window, and on Windows even the first setup did.
 
 ### Platforms and packages
 
@@ -59,8 +70,10 @@ published.
 - Windows: typing `iwannaread` in a command prompt or PowerShell waits for
   the app and gives its exit code, and starting it from the Start menu opens
   no console window.
-- macOS: the overlay, screen capture, shortcuts and the menu-bar icon are in
-  place; the app itself does not run there yet.
+- macOS: `iwannaread.app` in a DMG for Apple-silicon Macs with macOS 14 or
+  later: drag it to Applications, and move it to the Bin to remove it. It is
+  ad-hoc signed, not notarised, so the first start has to be allowed in
+  System Settings, Privacy & Security (Open Anyway). It is not published yet.
 
 ### Known limits
 
@@ -70,7 +83,9 @@ published.
   HDR games, exclusive full-screen games. Capture cards and the OCR on the
   graphics card are Linux only for now, and the app does not restart itself
   when the desktop is lost.
-- macOS: `iwannaread run` and a package are in review, not merged yet.
+- macOS: tested on one Apple-silicon Mac with macOS 26.6 and one screen. Not
+  checked: macOS 14 and 15, Intel Macs (no build), a second screen. Capture
+  cards and the OCR on the graphics card are Linux only for now.
 
 ## 0.1.0 (2026-12-18)
 
