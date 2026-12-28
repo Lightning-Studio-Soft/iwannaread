@@ -432,10 +432,11 @@ The backend implements the frozen surface API's `SurfaceBackend` and runs inside
 - [ ] Content matrix: KiriKiri, Ren'Py, Unity, TyranoBuilder, RPG Maker, each in borderless, windowed and exclusive fullscreen. Document that exclusive fullscreen is unsupported. Not started: every Windows run used a test game.
 
 **Ship**
-- [ ] Installer; sign every PE file, including `onnxruntime.dll`:
+- [x] Installer; sign every PE file, including `onnxruntime.dll`:
   - [x] Installer: an NSIS per-user setup program and a portable .zip (not Velopack or cargo-packager: [ADR 0006](docs/decisions/0006-windows-packages-nsis-no-microsoft-runtime.md)). Built, installed, upgraded over a running app and removed by the `windows-package` workflow on GitHub's windows-2025 runner (run 50678914167, 44 of 44 checks: [check lines](docs/verification/phase3/windows-package/runner-50678914167-checks.txt)) and under Wine ([report](docs/phase3/windows-package.md), [log](docs/verification/phase3/windows-package/wine-test.txt), [screenshots](docs/verification/phase3/windows-package/)). Not tried on a PC someone uses: SmartScreen, Defender, Apps & features on a desktop.
-  - [ ] Signing of every PE file: not possible yet, it needs a certificate the maintainer has to buy.
-- [ ] Code signing (Artifact Signing if eligible, otherwise an OV certificate); Microsoft Store listing; winget. None done ([report](docs/phase3/windows-package.md) "Release steps").
+  - [x] Signing of every PE file, as Lightning Studio LLC with Microsoft's Artifact Signing: the four programs, the uninstaller and setup ([report](docs/phase3/windows-package.md) "Signing", [signatures](docs/verification/phase3/windows-package/signed-0.2.0.txt)). `onnxruntime.dll` keeps Microsoft's own signature.
+- [x] Code signing: Artifact Signing, from a PC ([report](docs/phase3/windows-package.md) "Signing").
+- [ ] Signing in the `windows-package` workflow; Microsoft Store listing; winget. None done ([report](docs/phase3/windows-package.md) "Release steps").
 - [ ] Windows release QA gates
 
 **Exit:** Windows release on par with Linux 1.0.

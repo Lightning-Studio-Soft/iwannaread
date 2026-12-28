@@ -1,6 +1,7 @@
 # Install
 
-**Version 0.1.0 is out**: the Flatpak bundle, the `.deb` and the AppImage are on the
+**Version 0.2.0 is out**: the Windows setup program and portable .zip, the Flatpak bundle, the
+`.deb` and the AppImage are on the
 [release page](https://github.com/Lightning-Studio-Soft/iwannaread/releases/latest), with a
 `SHA256SUMS` file to check them (`sha256sum -c --ignore-missing SHA256SUMS`). It is not on
 Flathub or the AUR yet. To build a package yourself, every build command is in the
@@ -9,16 +10,31 @@ the project tests, and they assume the package file (or the repository) is alrea
 
 ## Which package?
 
-| Your desktop | Pick |
+| Your system | Pick |
 |---|---|
+| Windows 11 | The setup program, or the portable .zip |
 | KDE Plasma | The Flatpak works as it is |
 | COSMIC, sway, Hyprland, niri | The `.deb`, AppImage, AUR or Nix package; or the Flatpak with [one extra setting](troubleshooting.md#the-flatpak-shows-nothing-on-cosmic-sway-hyprland-or-niri) |
 | GNOME, or an X11 desktop | The `.deb`, AppImage, AUR or Nix package (the Flatpak cannot draw the overlay there) |
 
-All packages are for 64-bit PCs (x86_64). Every package includes what Local AI needs, so
-there is nothing else to install.
+All packages are for 64-bit PCs (x86_64). Every Linux package includes what Local AI needs; on
+Windows the app downloads it (39 MB) the first time you use Local AI.
 
 ## The commands
+
+### Windows 11
+
+Run `iwannaread-0.2.0-x86_64-setup.exe`, then start iwannaread from the Start menu. It installs
+for you only and never asks for an administrator. Or unpack
+`iwannaread-0.2.0-x86_64-portable.zip` anywhere and start `iwannaread-start.exe`.
+
+- **"Windows protected your PC"** can show on the first start, until enough people have run this
+  version. Check that the publisher is **Lightning Studio LLC**, then choose More info, Run anyway.
+- **Setup asks for Microsoft's Visual C++ runtime** when your PC has none or an old one: Yes opens
+  Microsoft's download. Install it, go back to setup and click Retry.
+- To type `iwannaread` in a terminal, tick that option in setup.
+
+Tested on Windows 11. Windows 10 and ARM PCs are not checked.
 
 ### Flatpak
 
@@ -32,7 +48,7 @@ flatpak run com.lightningstudiosoft.iwannaread
 For Ubuntu 22.04 and newer, Debian 12 and newer:
 
 ```sh
-sudo apt install ./iwannaread_0.1.0_amd64.deb
+sudo apt install ./iwannaread_0.2.0_amd64.deb
 ```
 
 Then start iwannaread from your applications menu.
@@ -44,8 +60,8 @@ Fedora 36 and later) and PipeWire (`libpipewire-0.3.so.0`). It uses your system'
 drivers. It needs FUSE 3, or set `APPIMAGE_EXTRACT_AND_RUN=1`.
 
 ```sh
-chmod +x iwannaread-0.1.0-x86_64.AppImage
-./iwannaread-0.1.0-x86_64.AppImage
+chmod +x iwannaread-0.2.0-x86_64.AppImage
+./iwannaread-0.2.0-x86_64.AppImage
 ```
 
 ### Arch Linux (AUR)

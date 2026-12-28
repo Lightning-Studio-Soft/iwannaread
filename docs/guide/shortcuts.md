@@ -15,7 +15,7 @@ The tray icon (on a Mac, the menu-bar item) and Settings have the same actions, 
 
 - **KDE Plasma, GNOME and Hyprland** ask your permission before they bind the shortcuts. On
   a first start the shortcuts are bound after the setup ends.
-- **X11** binds them directly. A key another program holds is left unbound, and Settings
+- **X11 and Windows** bind them directly. A key another program holds is left unbound, and Settings
   says so.
 - **COSMIC, sway and niri** have no shortcut service for apps. Bind these commands in your
   compositor's config instead:

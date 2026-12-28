@@ -1,0 +1,28 @@
+# The signed 0.2.0 packages, 2026-12-28, programs built with MSVC on a Windows 11 PC at 8a1f75b8
+# scripts/packaging/windows.sh sign|stage|setup (IWR_SIGN=1)|zip. sign.ps1 passed every file: valid for Windows
+# (Get-AuthenticodeSignature, signtool verify /pa /all), signer Lightning Studio LLC, timestamped.
+
+## Packages
+66a37d0d9d4ca1c5944c43deef4bc77e052f33c00c988d5b3519aa137fe24fee  iwannaread-0.2.0-x86_64-portable.zip
+59311aced7af6b825fefa21c7785f2710e4012d69bf4f88d7a7566ebefb162a1  iwannaread-0.2.0-x86_64-setup.exe
+
+## Signer and timestamp of what a silent install left on disk (Wine), of setup, and of the zip (osslsigncode)
+installed/iwannaread.com: CN=Lightning Studio LLC, Dec 28 21:14:40 2026 GMT, SHA256
+installed/iwannaread.exe: CN=Lightning Studio LLC, Dec 28 21:14:47 2026 GMT, SHA256
+installed/iwannaread-start.exe: CN=Lightning Studio LLC, Dec 28 21:14:44 2026 GMT, SHA256
+installed/onnxruntime.dll: CN=Microsoft Corporation, Jul 9 17:47:54 2026 GMT, SHA256
+installed/uninstall.exe: CN=Lightning Studio LLC, Dec 28 21:15:04 2026 GMT, SHA256
+out/iwannaread-0.2.0-x86_64-setup.exe: CN=Lightning Studio LLC, Dec 28 21:17:03 2026 GMT, SHA256
+zip/iwannaread-0.2.0/iwannaread.exe: CN=Lightning Studio LLC, Dec 28 21:14:47 2026 GMT, SHA256
+zip/iwannaread-0.2.0/iwannaread-start.exe: CN=Lightning Studio LLC, Dec 28 21:14:44 2026 GMT, SHA256
+zip/iwannaread-0.2.0/iwannaread.com: CN=Lightning Studio LLC, Dec 28 21:14:40 2026 GMT, SHA256
+zip/iwannaread-0.2.0/onnxruntime.dll: CN=Microsoft Corporation, Jul 9 17:47:54 2026 GMT, SHA256
+same in setup and zip: iwannaread.exe
+same in setup and zip: iwannaread-start.exe
+same in setup and zip: iwannaread.com
+
+## The signed programs against the unsigned build: bytes that differ inside the program (checksum and signature place)
+iwannaread-cli.exe: 7
+iwannaread.exe: 9
+iwannaread-setup-helper.exe: 7
+iwannaread-start.exe: 7

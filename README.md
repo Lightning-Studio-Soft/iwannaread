@@ -5,7 +5,7 @@
 **Play a game in Japanese and read it in English, live: on your PC, or from a console through a capture card.**
 
 [![GPL-3.0-or-later licence](https://img.shields.io/badge/licence-GPL--3.0--or--later-blue)](LICENSE)
-![Linux](https://img.shields.io/badge/platform-Linux-555)
+![Linux and Windows](https://img.shields.io/badge/platform-Linux%20%7C%20Windows-555)
 ![Written in Rust](https://img.shields.io/badge/written%20in-Rust-dea584)
 
 [Get it](#get-it) · [Quick start](#quick-start) · [Guide](docs/guide/README.md) ·
@@ -50,16 +50,17 @@ from the game.
 
 ## Get it
 
-**Version 0.1.0 is out** (2026-12-18): download the Flatpak bundle, the `.deb` or the AppImage
-from the [release page](https://github.com/Lightning-Studio-Soft/iwannaread/releases/latest),
+**Version 0.2.0 is out**: for Windows 11 a setup program or a portable .zip, signed by
+Lightning Studio LLC; for Linux the Flatpak bundle, the `.deb` or the AppImage. All are on the
+[release page](https://github.com/Lightning-Studio-Soft/iwannaread/releases/latest),
 with a `SHA256SUMS` file to check them. It is not on Flathub or the AUR yet. The commands for
-each package (Flatpak, `.deb`, AppImage, AUR, Nix, from source) are in the guide:
+each package (Windows, Flatpak, `.deb`, AppImage, AUR, Nix, from source) are in the guide:
 [Install](docs/guide/install.md).
 
 ## Quick start
 
-1. **Install** a package for your desktop: [Install](docs/guide/install.md).
-2. **Start** iwannaread from your applications menu, or run `iwannaread run`. The first start
+1. **Install** a package for your system: [Install](docs/guide/install.md).
+2. **Start** iwannaread from your applications menu or the Start menu, or run `iwannaread run`. The first start
    downloads the text recogniser and the built-in translator, about 134 MB.
 3. **Answer the short setup:** the language, a preset (visual novel, game, manga, books,
    learning), a game on this PC or [a console](docs/guide/consoles.md) with its capture card,
@@ -77,7 +78,7 @@ More: [First start](docs/guide/first-start.md).
 | Linux, KDE Plasma, COSMIC, sway and other wlroots desktops, Hyprland, niri | Works |
 | Linux, X11 sessions | Works |
 | Linux, GNOME | Works through XWayland (GNOME has no way to draw a layer over other windows, so the overlay is an X11 window) |
-| Windows 11 | Works in tests, not released yet. `iwannaread run` works end to end on a Windows 11 PC: it captures a game window, reads and translates the text (built-in translator or Local AI), and draws the overlay over the game, with shortcuts, the tray icon, setup and Settings (92 of 92 checks, [report](docs/phase3/app-windows.md)). A setup program and a portable .zip are built and tested by a workflow on GitHub's Windows runner and under Wine, not on a PC someone uses; they are not signed, and no release has them yet ([report](docs/phase3/windows-package.md)) |
+| Windows 11 | Works: reading a game window, the built-in translator and Local AI, the overlay over the game, shortcuts, the tray icon, setup and Settings (92 of 92 checks on a Windows 11 PC, [report](docs/phase3/app-windows.md)). A signed setup program and a portable .zip ([report](docs/phase3/windows-package.md)) |
 | macOS | Works in tests, not released yet. `iwannaread run` works end to end on an Apple-silicon Mac with macOS 26.6: it captures a game window, reads and translates the text (built-in translator or Local AI), and draws the overlay over the game, with shortcuts, the menu-bar icon, setup and Settings (94 of 94 checks, [report](docs/phase4/app-macos.md)). A DMG with the app is built and tested by a workflow on GitHub's Mac runners and on a Mac; it is ad-hoc signed, not notarised, and no release has it yet ([report](docs/phase4/mac-package.md)) |
 
 The Windows runs were on one Windows 11 PC (two monitors at different scales, an NVIDIA

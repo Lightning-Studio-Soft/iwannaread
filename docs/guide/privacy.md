@@ -66,6 +66,9 @@ on a webcam by itself.
 | Downloaded models | `~/.local/share/iwannaread/models` |
 | API keys and the Hugging Face token | Your desktop's keyring, under the service name `iwannaread` |
 
+On Windows the first three are in `%APPDATA%\iwannaread`, the next two in `%LOCALAPPDATA%\iwannaread`,
+and the keys are in Credential Manager.
+
 The Flatpak keeps its files under `~/.var/app/com.lightningstudiosoft.iwannaread/`
 instead. Delete `config.toml` and the setup runs again on the next start.
 
