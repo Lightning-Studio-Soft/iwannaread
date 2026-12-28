@@ -66,6 +66,23 @@ The backend re-raises its topmost windows when another program's window comes to
 
 The driver now proves the overlay is on top rather than only above the game: its z-order lists every window above the overlay ("foreign <class>" for Windows' shell classes, "foreign app" for any other program's, with "(cloaked)" where it applies), a check fails if another program's window that a person could see overlaps the overlay above it, and two checks read the backend's log: no z-order line names `ThumbnailDeviceHelperWnd`, and at most two lines per covering window. In the evidence run (81 of 81) the backend logged no z-order line at all, in either overlay run; the list above the overlay was the three cloaked helpers and the test's own windows.
 
+## The colours
+
+**What was wrong.** Until this fix every dark colour of the overlay and of Settings came out washed out on Windows. iced is built with its default `web-colors`, so its pipelines write colours that are already sRGB-encoded. The backend chose an sRGB surface format, which encodes them a second time. `gpu.rs` now chooses the format the way iced_wgpu's own compositor does (`surface_formats`): a plain 8-bit format while `GAMMA_CORRECTION` is off, an sRGB one if it is ever on. A unit test holds both cases.
+
+**The check.** `overlay-e2e.ps1` reads the pixels of the bar at opacity 1 and of the Settings background from the screen and compares them with the Midnight theme's own colours, within 6 a channel; `overlay-e2e.sh` then counts how much of the two captures has that colour.
+
+| Read from the screen | Midnight's own colour | Before | After |
+|---|---|---|---|
+| The bar at opacity 1 | 8,10,15 | 48,56,69 | 8,10,15 |
+| Settings, between its cards | 15,17,23 | 69,73,85 | 15,17,23 |
+
+Before: [`before/`](../verification/phase3/win32-colours/before/) (`checks.txt`, [the bar](../verification/phase3/win32-colours/before/01b-subtitle-opaque.png), [Settings](../verification/phase3/win32-colours/before/08b-settings-sheet.png)), 2026-12-21, on the 168 DPI primary monitor. After: [`after-second-screen/`](../verification/phase3/win32-colours/after-second-screen/) (`checks.txt`, [the bar in Arrange mode](../verification/phase3/win32-colours/after-second-screen/04-arrange.png), [Settings](../verification/phase3/win32-colours/after-second-screen/08b-settings-sheet.png)), 2026-12-28, on the 96 DPI second monitor, because another program's always-on-top window covered the primary one. The "after" program also has the changes merged between the two runs; they leave the Win32 drawing code (`win32/`) and the themes (`crates/ui`) as they were.
+
+**Five checks of the "after" run failed (67 passed), all from one other bug.** `--output \\.\DISPLAY2` opened the overlay on the second monitor, and the app moved it to the primary one 40 ms later, because the bar's default place is on the primary monitor. It came to the game's monitor 4 s later, when the driver placed the bar. So the checks of the start monitor and its size failed, and the first two captures were skipped (the primary monitor showed other programs). `--output` with a monitor other than the first is not fixed here.
+
+Pictures taken before this fix show the old colours: `win32-backend/`, `s7-win32/`, `capture/` and `app-windows/shots/` under `docs/verification/`, and the `Bgra8UnormSrgb` in their logs. What S7 (item 4) and [`capture.md`](capture.md) say about blending in linear light was measured with that sRGB format.
+
 ## Failures on the way
 
 The backend ran correctly on its first start on Windows: the first full run (54 of 64) failed only in the driver, never in the backend or the app. What failed, and the fix:
