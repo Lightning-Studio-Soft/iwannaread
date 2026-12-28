@@ -92,7 +92,7 @@ rm -rf "$out/run"
 mkdir -p "$out/run"
 scp -q -r "$host:iwannaread-test/.cache/win32-e2e/*" "$out/run/" 2>/dev/null
 r=$out/run
-rm -rf "$r/bin" "$r/launch.vbs" "$r"/*.ps1
+rm -rf "${r:?}/bin" "$r/launch.vbs" "$r"/*.ps1
 for f in "$r"/*.txt "$r"/*.log "$r"/*.tsv "$r"/*.json "$r"/*.jsonl; do
   [ -f "$f" ] || continue
   # PowerShell writes a BOM with -Encoding UTF8, and CRLF.
@@ -154,19 +154,28 @@ for p in "$r"/shots/*.png; do
   esac
 done
 # The theme's colours on the screen (overlay-e2e.ps1 "colours:" checks read the
-# pixels live; these read the committed captures): the commonest colour that is
-# not the game's is the bar's backplate, and the settings sheet's background.
-# An sRGB surface format gave about 50,57,70 and 70,73,84 for these two.
-dominant() { magick "$1" -format %c histogram:info:- | sort -rn | grep -v 'srgb(40,120,200)' | head -1 | grep -o 'srgb([0-9,]*)' | tr -dc '0-9,'; }
-near3() { # got want tol
-  awk -F, -v w="$2" -v t="$3" 'BEGIN { split(w, a, ",") } { for (i = 1; i <= 3; i++) { d = $i - a[i]; if (d < 0) d = -d; if (d > t) exit 1 } }' <<<"$1"
+# pixels live; these read the committed captures): the bar's backplate covers
+# much of 01b, and the settings sheet's background shows between its cards in
+# 08b (the cards are the commonest colour there). An sRGB surface format drew
+# about 50,57,70 and 70,73,84 instead: 50 % and 14 % of those two captures, and
+# none of the theme's colours.
+# A histogram line is "count: (r,g,b[,a]) #hex name", the name `srgba(...)`
+# for a capture with alpha or a word like `black`: read the numbers.
+dominant() {
+  magick "$1" -format %c histogram:info:- | sort -rn |
+    sed -E 's/^ *[0-9]+: \(([0-9]+),([0-9]+),([0-9]+).*/\1,\2,\3/' | grep -v -x '40,120,200' | head -1
 }
-for c in "01b-subtitle-opaque 8,10,15" "08b-settings-sheet 15,17,23"; do
+share() { # image want tol: the whole percentage of pixels within tol of want on each channel
+  magick "$1" -format %c histogram:info:- |
+    sed -E 's/^ *([0-9]+): \(([0-9]+),([0-9]+),([0-9]+).*/\1 \2 \3 \4/' |
+    awk -v w="$2" -v t="$3" 'BEGIN { split(w, a, ",") } { n += $1; ok = 1; for (i = 1; i <= 3; i++) { d = $(i + 1) - a[i]; if (d < 0) d = -d; if (d > t) ok = 0 } if (ok) m += $1 } END { printf "%d\n", n ? 100 * m / n : 0 }'
+}
+for c in "01b-subtitle-opaque 8,10,15 20" "08b-settings-sheet 15,17,23 5"; do
   set -- $c
   [ -f "$r/shots/$1.png" ] || continue
-  got=$(dominant "$r/shots/$1.png")
-  echo "colour $1: commonest non-game colour $got, the theme's $2" >>"$summary"
-  pcheck "screen capture $1: its commonest non-game colour ($got) is the theme's $2 within 6" near3 "$got" "$2" 6
+  pct=$(share "$r/shots/$1.png" "$2" 6)
+  echo "colour $1: the theme's $2 (within 6) covers $pct %; the commonest non-game colour is $(dominant "$r/shots/$1.png")" >>"$summary"
+  pcheck "screen capture $1: the theme's $2 (within 6) covers $pct % of it, at least $3 %" test "$pct" -ge "$3"
 done
 note "checks: $(grep -c '^PASS' "$r/checks.txt") passed, $(grep -c '^FAIL' "$r/checks.txt") failed"
 grep '^FAIL' "$r/checks.txt" | tee -a "$summary"
