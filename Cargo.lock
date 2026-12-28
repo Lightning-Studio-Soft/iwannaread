@@ -2932,7 +2932,7 @@ checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
 
 [[package]]
 name = "iwannaread"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "ashpd",
  "block2 0.6.2",
@@ -2976,14 +2976,14 @@ dependencies = [
 
 [[package]]
 name = "iwannaread-cli"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "windows-sys 0.61.2",
 ]
 
 [[package]]
 name = "iwr-bus"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "ashpd",
  "dispatch2",
@@ -3010,7 +3010,7 @@ dependencies = [
 
 [[package]]
 name = "iwr-capture"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "ashpd",
  "block2 0.6.2",
@@ -3047,7 +3047,7 @@ dependencies = [
 
 [[package]]
 name = "iwr-capture-probe"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "dispatch2",
  "image",
@@ -3063,7 +3063,7 @@ dependencies = [
 
 [[package]]
 name = "iwr-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -3072,7 +3072,7 @@ dependencies = [
 
 [[package]]
 name = "iwr-cosmic-activate"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "wayland-backend",
  "wayland-client",
@@ -3082,7 +3082,7 @@ dependencies = [
 
 [[package]]
 name = "iwr-hdmi-sim"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "ab_glyph",
  "image",
@@ -3092,7 +3092,7 @@ dependencies = [
 
 [[package]]
 name = "iwr-local-ai"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "dirs",
  "flate2",
@@ -3118,7 +3118,7 @@ dependencies = [
 
 [[package]]
 name = "iwr-minigames"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "futures",
  "iced",
@@ -3132,7 +3132,7 @@ dependencies = [
 
 [[package]]
 name = "iwr-models"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "dirs",
  "futures",
@@ -3151,7 +3151,7 @@ dependencies = [
 
 [[package]]
 name = "iwr-pipeline"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "ab_glyph",
  "criterion",
@@ -3176,7 +3176,7 @@ dependencies = [
 
 [[package]]
 name = "iwr-pipeline-report"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "image",
  "iwr-core",
@@ -3187,7 +3187,7 @@ dependencies = [
 
 [[package]]
 name = "iwr-remote"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "data-encoding",
  "futures",
@@ -3210,7 +3210,7 @@ dependencies = [
 
 [[package]]
 name = "iwr-stimulus"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "futures",
  "iced",
@@ -3224,7 +3224,7 @@ dependencies = [
 
 [[package]]
 name = "iwr-store"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "apple-native-keyring-store",
  "dirs",
@@ -3244,7 +3244,7 @@ dependencies = [
 
 [[package]]
 name = "iwr-surface"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "iced_layershell",
  "iwr-core",
@@ -3260,7 +3260,7 @@ dependencies = [
 
 [[package]]
 name = "iwr-translate"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "futures",
  "iwr-core",
@@ -3277,7 +3277,7 @@ dependencies = [
 
 [[package]]
 name = "iwr-ui"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "iced",
  "iced_test",
@@ -3286,7 +3286,7 @@ dependencies = [
 
 [[package]]
 name = "iwr-vision"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "ab_glyph",
  "criterion",
@@ -3309,7 +3309,7 @@ dependencies = [
 
 [[package]]
 name = "iwr-wl-input"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "rustix 1.1.6",
  "wayland-client",
@@ -3320,7 +3320,7 @@ dependencies = [
 
 [[package]]
 name = "iwr-x11-probe"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "serde_json",
  "x11rb 0.14.0",

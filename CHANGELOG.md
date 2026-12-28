@@ -5,11 +5,10 @@ Each release lists what it contains, checked against the ticked items of
 is tagged (`scripts/packaging/release-date.sh`, docs/phase2/packaging.md
 "Release steps").
 
-## Unreleased
+## 0.2.0 (RELEASE_DATE)
 
-Not in a release yet. Windows and macOS are being built toward the Linux
-0.1.0 level; their packages are built and tested by workflows but not
-published.
+The first release for Windows 11, signed by Lightning Studio LLC. The Linux packages get
+the fixes below too. macOS works in tests and has no download yet.
 
 ### Reading and translating
 
@@ -64,8 +63,8 @@ published.
 
 - Windows: a setup program that installs for one user without administrator
   rights (Start menu entry, removal under Settings, Apps, optional desktop
-  shortcut and `iwannaread` on the PATH), and a portable .zip. Neither is
-  signed or published yet, and Microsoft's Visual C++ runtime is not in them:
+  shortcut and `iwannaread` on the PATH), and a portable .zip. Both are signed
+  by Lightning Studio LLC. Microsoft's Visual C++ runtime is not in them:
   setup checks for it and offers Microsoft's installer.
 - Windows: typing `iwannaread` in a command prompt or PowerShell waits for
   the app and gives its exit code, and starting it from the Start menu opens
@@ -77,8 +76,8 @@ published.
 
 ### Known limits
 
-- Windows: the overlay draws dark colours lighter than on Linux (washed
-  out). A fix is in progress.
+- Windows: SmartScreen can still warn about the download until enough people
+  have run it.
 - Windows: tested on one Windows 11 PC. Not checked: Windows 10, ARM PCs,
   HDR games, exclusive full-screen games. Capture cards and the OCR on the
   graphics card are Linux only for now, and the app does not restart itself

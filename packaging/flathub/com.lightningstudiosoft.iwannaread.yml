@@ -99,7 +99,7 @@ modules:
       # which cargo fetches without LFS).
       - type: git
         url: https://github.com/Lightning-Studio-Soft/iwannaread.git
-        tag: v0.1.0
+        tag: v0.2.0
         commit: RELEASE_COMMIT
       - cargo-sources.json
     # → /app/share/licenses/com.lightningstudiosoft.iwannaread/iwannaread/: the GPL and

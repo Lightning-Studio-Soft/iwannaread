@@ -12,7 +12,7 @@
 # llama.cpp 1.0.0 as of 2026-12-05, not the release named in
 # packaging/llama-cpp.toml; docs/phase2/local-ai.md "Part 3" has the run.
 pkgname=iwannaread
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 _ortver=1.27.0
 pkgdesc='Translate games, visual novels and manga on your screen'
