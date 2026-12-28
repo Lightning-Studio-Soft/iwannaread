@@ -436,8 +436,7 @@ Every PNG was looked at: each shows only the test game, the S7 overlay, or a cro
   monitors.
 - Window targets have no fallback when WGC is missing: there is no DXGI-crop path for a
   single window.
-- The full app (`iwannaread run` on Windows) was not run. The overlay backend is another
-  lane's work; this report covers `iwr-capture` and the pipeline's capture path.
+- The full app was not run for this report; `iwannaread run` on the same PC later passed 92 of 92 checks ([app-windows.md](app-windows.md)). This report covers `iwr-capture` and the pipeline's capture path.
 - Why WGC delivered no frame in a buffer of the new size within 1.5 s after the move to the
   other monitor: whether the test game repainted after its DPI resize was not logged. The
   frame it did deliver is now described as the part it holds ("Frames in an older, smaller
