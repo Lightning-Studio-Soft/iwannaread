@@ -1,7 +1,7 @@
 ; The Windows setup program (docs/phase3/windows-package.md). Built by
 ; scripts/packaging/windows.sh, which defines VERSION, NUMERIC_VERSION, STAGE,
 ; HELPER, ICON, SIDE_BITMAP, OUTFILE, SIZE_KB and FILES (the generated install and
-; uninstall lists).
+; uninstall lists), and SIGN for a signed release: the program that signs the file it is given.
 ;
 ; Per user, never elevated. Options:
 ;   /S                silent
@@ -36,6 +36,10 @@ SetCompressorDictSize 64
 
 Name iwannaread
 OutFile "${OUTFILE}"
+!ifdef SIGN
+  !uninstfinalize '"${SIGN}" "%1"' = 0
+  !finalize '"${SIGN}" "%1"' = 0
+!endif
 InstallDir "$LOCALAPPDATA\Programs\iwannaread"
 InstallDirRegKey HKCU "${UNINSTALL_KEY}" InstallLocation
 BrandingText "iwannaread ${VERSION}"
