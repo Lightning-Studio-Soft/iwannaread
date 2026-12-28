@@ -1,0 +1,20 @@
+# win32 overlay e2e 2026-12-21T09:25:18-05:00
+commit bbded233+dirty
+free memory: Available Physical Memory: 37,201 MB
+built -p iwannaread:     Finished `dev` profile [unoptimized + debuginfo] target(s) in 9.49s
+built --manifest-path spikes/win32-overlay/Cargo.toml --target-dir target/w32-spike:     Finished `dev` profile [unoptimized] target(s) in 0.01s
+  42f04bc3ba7ea4b3582c7405ac6a33d51ade3f362e5a5e1e9f3d903fee17c3ce  iwannaread.exe
+  a18c1d616854c1b80ae67129609d3987fccddfb657c94257057993cd268936bd  iwr-w32-game.exe
+  c795999d648d214eb2666ad51e316e9732c3b779dba212d18026e91b402cdf9a  iwr-w32-probe.exe
+  b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a  NotoSansCJK-Regular.ttc
+font: NotoSansCJK-Regular.ttc (b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a)
+session: done
+colour 01b-subtitle-opaque: commonest non-game colour , the theme's 8,10,15
+colour 08b-settings-sheet: commonest non-game colour , the theme's 15,17,23
+checks: 82 passed, 6 failed
+FAIL colours: the subtitle bar's backplate is the theme's plate colour (8,10,15, within 6; an sRGB surface format gives about 50,57,70)
+FAIL colours: the backplate is the same colour at the top edge of the bar
+FAIL colours: the settings sheet's background is the theme's (15,17,23, within 6; an sRGB surface format gives about 70,73,84)
+FAIL closing the sheet hands the foreground back to the game
+FAIL screen capture 01b-subtitle-opaque: its commonest non-game colour () is the theme's 8,10,15 within 6
+FAIL screen capture 08b-settings-sheet: its commonest non-game colour () is the theme's 15,17,23 within 6
