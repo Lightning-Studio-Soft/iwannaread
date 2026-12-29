@@ -83,8 +83,7 @@
   </supports>
   <content_rating type="oars-1.1"/>
   <releases>
-    <!-- RELEASE_DATE: a stand-in until scripts/packaging/release-date.sh sets it. -->
-    <release version="0.2.0" date="2026-12-28" type="stable">
+    <release version="0.2.0" date="2026-12-29" type="stable">
       <url type="details">https://github.com/Lightning-Studio-Soft/iwannaread/blob/v0.2.0/CHANGELOG.md</url>
       <description>
         <p>The first release that also runs on Windows 11, and fixes for Linux.</p>
@@ -92,6 +91,7 @@
           <li>A setup you quit in the middle opens again at the next start</li>
           <li>A shortcut the system refuses no longer turns the others off</li>
           <li>The Hugging Face sign-in no longer waits until it times out</li>
+          <li>A malformed message on the desktop bus can no longer cut the app off from it</li>
         </ul>
       </description>
     </release>

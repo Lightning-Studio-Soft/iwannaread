@@ -5,7 +5,7 @@ Each release lists what it contains, checked against the ticked items of
 is tagged (`scripts/packaging/release-date.sh`, docs/phase2/packaging.md
 "Release steps").
 
-## 0.2.0 (RELEASE_DATE)
+## 0.2.0 (2026-12-29)
 
 The first release for Windows 11, signed by Lightning Studio LLC. The Linux packages get
 the fixes below too. macOS works in tests and has no download yet.
@@ -42,6 +42,8 @@ the fixes below too. macOS works in tests and has no download yet.
   with clicks going through, Arrange mode to move it, and Settings taking the
   keyboard only when you click it. It follows a game to a monitor with a
   different scale, and stays out of screen captures.
+- On Windows with two monitors, `--output` opens the overlay on the monitor you
+  name. Before, a slow start could put it on the main one for a few seconds.
 
 ### Settings and first run
 
@@ -73,6 +75,11 @@ the fixes below too. macOS works in tests and has no download yet.
   later: drag it to Applications, and move it to the Bin to remove it. It is
   ad-hoc signed, not notarised, so the first start has to be allowed in
   System Settings, Privacy & Security (Open Anyway). It is not published yet.
+- Linux: a malformed message on the desktop bus can no longer cut the app off
+  from it (its shortcuts, tray icon and screen sharing use it): `zbus` 5.19.1,
+  RUSTSEC-2026-0724.
+- Building from source works again: the forks of iced it needs have a new
+  address. The source of 0.1.0 still names the old one and no longer builds.
 
 ### Known limits
 

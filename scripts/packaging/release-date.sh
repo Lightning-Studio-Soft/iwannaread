@@ -38,9 +38,10 @@ rfc=$(date -u -d "$d 12:00" '+%a, %d %b %Y %H:%M:%S +0000')
 
 grep -q "<release version=\"$v\"" "$meta" || { echo "metainfo has no <release version=\"$v\">" >&2; exit 1; }
 # The date, then the marker comment (the comment's lines start with
-# "<!-- RELEASE_DATE" and end at the first "-->").
+# "<!-- RELEASE_DATE" and end at the first "-->"; a range alone would run to the
+# end of the file when that is on the same line).
 sed -i -e "s/<release version=\"$v\" date=\"[0-9-]*\"/<release version=\"$v\" date=\"$d\"/" \
-  -e '/<!-- RELEASE_DATE/,/-->/d' "$meta"
+  -e '/<!-- RELEASE_DATE.*-->/d' -e '/<!-- RELEASE_DATE/,/-->/d' "$meta"
 sed -i "s/^## $v (RELEASE_DATE)$/## $v ($d)/" "$log"
 sed -i -E "0,/^ -- (.*)  .*\$/s// -- \\1  $rfc/" "$deb"
 echo "set $v to $d:"
