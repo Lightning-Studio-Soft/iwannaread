@@ -30,9 +30,11 @@
 //!     the keys. Windows may refuse the call (its foreground lock); then it
 //!     activates on a click like a sheet.
 //!
-//!   When it is activated it remembers the window that lost the foreground
-//!   (`WM_ACTIVATE`; Windows gives no handle across processes, so then the
-//!   newest of the last other-process windows the foreground hook saw).
+//!   When it is activated it remembers the window that lost the foreground:
+//!   the one in front when the click came (`WM_MOUSEACTIVATE`, before the
+//!   activation) or when `SetForegroundWindow` was called. `WM_ACTIVATE` has
+//!   no handle across processes; without a click the newest of the last
+//!   other-process windows the foreground hook saw stands in.
 //!   When it closes, and only if it is still the foreground window itself,
 //!   it hands the foreground back to the first of those that is alive,
 //!   visible, not cloaked and not minimised. If the person switched to
@@ -110,9 +112,10 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
     SW_SHOWNOACTIVATE, SWP_NOACTIVATE, SWP_NOZORDER, SetForegroundWindow,
     SetLayeredWindowAttributes, SetWindowPos, ShowWindow, TranslateMessage, WA_INACTIVE,
     WM_ACTIVATE, WM_CHAR, WM_DISPLAYCHANGE, WM_DPICHANGED, WM_KEYDOWN, WM_KEYUP, WM_LBUTTONDOWN,
-    WM_LBUTTONUP, WM_MBUTTONDOWN, WM_MBUTTONUP, WM_MOUSEHWHEEL, WM_MOUSEMOVE, WM_MOUSEWHEEL,
-    WM_RBUTTONDOWN, WM_RBUTTONUP, WM_SYSKEYDOWN, WM_SYSKEYUP, WS_EX_LAYERED, WS_EX_NOACTIVATE,
-    WS_EX_NOREDIRECTIONBITMAP, WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_EX_TRANSPARENT, WS_POPUP,
+    WM_LBUTTONUP, WM_MBUTTONDOWN, WM_MBUTTONUP, WM_MOUSEACTIVATE, WM_MOUSEHWHEEL, WM_MOUSEMOVE,
+    WM_MOUSEWHEEL, WM_RBUTTONDOWN, WM_RBUTTONUP, WM_SYSKEYDOWN, WM_SYSKEYUP, WS_EX_LAYERED,
+    WS_EX_NOACTIVATE, WS_EX_NOREDIRECTIONBITMAP, WS_EX_TOOLWINDOW, WS_EX_TOPMOST,
+    WS_EX_TRANSPARENT, WS_POPUP,
 };
 
 use self::sys::{Role, WM_MOUSELEAVE};
@@ -761,6 +764,12 @@ where
                     self.events.push((id, IcedEvent::Mouse(Mouse::CursorLeft)));
                 }
             }
+            // Before a click activates a sheet: the window in front is the one
+            // to give the foreground back to. The hook's history alone is not
+            // enough: it also hears of windows that never really came to the
+            // front, and the newest of those got the keyboard instead of the
+            // game when Settings closed.
+            WM_MOUSEACTIVATE => self.came_from(raw.lp as HWND),
             WM_ACTIVATE => {
                 let Some(id) = self.by_hwnd(raw.hwnd) else {
                     return Ok(());
@@ -769,8 +778,9 @@ where
                 let active = (raw.wp & 0xffff) as u32 != WA_INACTIVE;
                 // Windows passes no handle when the window losing the
                 // foreground belongs to another process (the game: seen on
-                // Windows 11), so fall back to the last other-process window
-                // the foreground hook saw that can still take it.
+                // Windows 11), so fall back to the newest other-process window
+                // that can still take it: the one `came_from` just noted, else
+                // the last the foreground hook saw.
                 let from = cover::hand_back_to(
                     std::iter::once(other).chain(self.foreign_fg.iter().copied()),
                     |h| !self.ours(h) && sys::can_take_foreground(h),
@@ -1409,6 +1419,7 @@ where
             self.dispatch_events();
             self.draw(id);
             if exclusive {
+                self.came_from(sys::foreground());
                 // SAFETY: our own window; the keyboard is what it asked for.
                 unsafe {
                     ShowWindow(hwnd, SW_SHOW);
@@ -1455,6 +1466,13 @@ where
             )
             .ok_or("the program's renderer is not iced_wgpu's")?;
         Ok((surface, renderer))
+    }
+
+    /// The window that is in front just before one of ours is activated.
+    fn came_from(&mut self, hwnd: HWND) {
+        if !self.ours(hwnd) && sys::can_take_foreground(hwnd) {
+            cover::remember(&mut self.foreign_fg, hwnd);
+        }
     }
 
     fn remove_window(&mut self, id: IcedId) {

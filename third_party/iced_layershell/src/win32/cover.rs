@@ -234,6 +234,23 @@ mod tests {
         assert_eq!(hand_back_to([4, 5], usable), Some(4));
     }
 
+    #[test]
+    fn the_window_in_front_at_the_click_wins_over_a_stale_event() {
+        // Seen on Windows 11 with the game on a second monitor: the hook told
+        // of another program's window (9) while the game (1) stayed in front
+        // the whole time, and 9 got the keyboard when Settings closed.
+        let mut history = Vec::new();
+        remember(&mut history, 1);
+        remember(&mut history, 9);
+        let usable = |h: i32| h != 0; // 0: WM_ACTIVATE names no window
+        let to =
+            |hist: &[i32]| hand_back_to(std::iter::once(0).chain(hist.iter().copied()), usable);
+        assert_eq!(to(&history), Some(9));
+        // The click notes who is in front, just before the activation.
+        remember(&mut history, 1);
+        assert_eq!(to(&history), Some(1));
+    }
+
     const ME: (i32, i32, i32, i32) = (0, 0, 1920, 1080);
 
     fn window(rect: (i32, i32, i32, i32)) -> Above {

@@ -542,6 +542,20 @@ fn common(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM, role: Role) -> Option<LR
         // Never activate an overlay or input window on a click: with
         // DefWindowProc answering, one click activated it (S6).
         WM_MOUSEACTIVATE if role != Role::Sheet => Some(MA_NOACTIVATE as LRESULT),
+        // A click is about to activate the sheet, and the window the person
+        // came from is still in front: tell the backend which one, so that
+        // closing the sheet gives it the foreground back. Afterwards nobody
+        // says (WM_ACTIVATE has no handle for another process's window).
+        WM_MOUSEACTIVATE => {
+            push(Raw {
+                hwnd,
+                msg,
+                wp,
+                lp: foreground() as LPARAM,
+                screen: (0, 0),
+            });
+            None
+        }
         WM_SETCURSOR if (lp & 0xffff) as u32 == HTCLIENT => {
             let c = CURSOR.with(Cell::get);
             if c.is_null() {
