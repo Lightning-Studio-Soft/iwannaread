@@ -61,15 +61,46 @@ zip's deflate. The Wine test's MinGW debug build is larger (an installed 165 MB 
 - The portable folder runs as it is (`iwannaread-start.exe`, or `iwannaread.com` in a terminal); its settings
   and models are in the same user folders as an installed copy's.
 
-## What isn't signed, and what Windows shows
+## Signing
 
-Nothing is signed: no code-signing certificate exists (signing is the maintainer's to buy, below). So:
+A release's programs are signed as **Lightning Studio LLC** with Microsoft's Artifact Signing: the four
+programs we build, the uninstaller and the setup program. `onnxruntime.dll` keeps Microsoft's own signature.
+There is no key or password: Microsoft keeps the key and signs for whoever is signed in with `az login` on a
+Windows PC and has the role "Artifact Signing Certificate Profile Signer". The packages of the
+`windows-package` workflow are **not** signed: GitHub has no access to the signing account.
+
+```sh
+export IWR_WIN_HOST=user@host IWR_WIN_SIGNING=<the metadata file>
+scripts/windows/sign.sh --check                     # signs a scratch file: tools, sign-in, account
+w=scripts/packaging/windows.sh
+$w sign bin                                         # bin: the workflow's `windows-programs` artifact
+$w tools bash $w stage bin stage
+IWR_SIGN=1 $w tools bash $w setup stage out         # signs the uninstaller, then the setup program
+$w tools bash $w zip stage out
+```
+
+- **The metadata file** is what SignTool's library reads: `Endpoint`, `CodeSigningAccountName`,
+  `CertificateProfileName`, and `ExcludeCredentials` with every sign-in but the Azure CLI's. It holds no
+  secret; it stays out of the repository because it names one maintainer's account.
+- **The PC needs** SignTool of Windows SDK 22621 or newer, the x64 .NET 8 runtime, the Azure CLI, and
+  Microsoft's client library (`winget install -e --id Microsoft.Azure.ArtifactSigningClientTools`).
+- **`sign.sh`** copies the files to a folder of their own on the PC; `sign.ps1` signs them there and checks
+  each one: valid for Windows, our name, a timestamp (a certificate lasts three days, the timestamp keeps the
+  signature good). They come back only if nothing but the signature changed: at most 12 bytes of the program
+  itself, the header's checksum and the place of the signature.
+- **Azure's token lasts about an hour**, and Windows renews it only in the desktop session, not over SSH.
+  When it has run out, `sign.sh` renews it there with a hidden one-shot task, so someone has to be signed in
+  on the PC.
+
+## What Windows shows
+
+A signature says who made the file; it does not remove every warning:
 
 - **Microsoft Edge and Chrome** may say the download "isn't commonly downloaded" and ask to keep it.
-- **SmartScreen** shows "Windows protected your PC" with "Unknown publisher" on the first start of the setup
-  program (and of `iwannaread-start.exe` from the zip, since Windows marks unpacked files from a download);
-  "More info", then "Run anyway" goes on. A downloaded file's reputation grows with downloads; an Authenticode
-  signature (an EV certificate at once, an OV one with time) removes the warning.
+- **SmartScreen** may show "Windows protected your PC" on the first start of the setup program (and of
+  `iwannaread-start.exe` from the zip, since Windows marks unpacked files from a download), until enough people
+  have run files with this signature; "More info", then "Run anyway" goes on. For a signed release it names
+  Lightning Studio LLC, for an unsigned build "Unknown publisher".
 - **Apps & features** shows the publisher from the registry, "Lightning Studio LLC", but UAC never shows a
   publisher because setup never asks to elevate. Microsoft's own Visual C++ installer, when needed, is signed
   by Microsoft.
@@ -122,14 +153,14 @@ Each publishing step needs the maintainer's yes (docs/phase2/packaging.md "Relea
 
 1. Run `windows-package` on the release commit (Actions, "Run workflow", or `gh workflow run
    windows-package.yml --ref <tag>`), and read its evidence artifact.
-2. Download `windows-packages` (setup, zip, `SHA256SUMS`) and add them to the GitHub release next to the Linux
-   files. (A release workflow can call this one with `workflow_call` and attach them.)
-3. Not yet possible, each the maintainer's: **code signing** (an OV or EV Authenticode certificate, a hardware
-   token, or a cloud signing service such as Microsoft's Trusted Signing, which checks the company's identity first;
-   prices and who qualifies change, so check them when buying; then `signtool sign /fd sha256 /tr <timestamp URL>` on the four
-   programs before packing and on the setup program after); **winget** (a manifest pull request to
+2. Download its `windows-programs` artifact, sign and pack it ("Signing" above), check the signatures, write
+   `SHA256SUMS`, and add the setup, the zip and the sums to the GitHub release next to the Linux files. The
+   workflow's own `windows-packages` are the same programs unsigned: never publish those.
+3. Not done, each the maintainer's: **signing in the workflow** (an Azure app registration that lets in this
+   repository's release environment, with the signer role on the one certificate profile; then no PC is needed and
+   the runner tests the signed files); **winget** (a manifest pull request to
    `microsoft/winget-pkgs` naming the setup's URL and sha256, `InstallerType: nullsoft`, `Scope: user`, a
-   dependency on `Microsoft.VCRedist.2015+.x64`; possible unsigned, but SmartScreen still applies); the
+   dependency on `Microsoft.VCRedist.2015+.x64`; SmartScreen still applies); the
    **Microsoft Store** (a Partner Center developer account in the company's name, whose fee is on Microsoft's page,
    and an MSIX or a signed setup); and the **runtime question** of decision 0006.
 

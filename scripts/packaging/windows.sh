@@ -4,6 +4,7 @@
 # Report: docs/phase3/windows-package.md.
 #
 #   scripts/packaging/windows.sh build                  # on Windows (Git Bash, MSVC): the programs, in target/<triple>/release
+#   scripts/packaging/windows.sh sign  BIN              # signs the programs in BIN, in place (scripts/windows/sign.sh)
 #   scripts/packaging/windows.sh stage BIN STAGE        # STAGE: what is installed, from the programs in BIN
 #   scripts/packaging/windows.sh setup STAGE OUT [VER]  # OUT/iwannaread-VER-x86_64-setup.exe
 #   scripts/packaging/windows.sh zip   STAGE OUT        # OUT/iwannaread-<version>-x86_64-portable.zip
@@ -11,6 +12,9 @@
 #
 # `stage`, `setup` and `zip` run on Linux inside `tools`:
 #   scripts/packaging/windows.sh tools scripts/packaging/windows.sh stage BIN STAGE
+#
+# With IWR_SIGN=1, `setup` signs the uninstaller and the setup program too, so a signed release is
+# sign, stage, `IWR_SIGN=1 … setup`, zip. Signing needs sign.sh's IWR_WIN_HOST and IWR_WIN_SIGNING.
 #
 # VER is for the upgrade test (an "older" setup of the same files); a release
 # never gives it. Downloads are pinned by SHA-256 and kept in
@@ -45,6 +49,11 @@ build)
     export CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS="-C target-feature=+crt-static"
     cd "$root"
     cargo build --release --locked --target $triple -p iwannaread -p iwannaread-cli
+    ;;
+sign)
+    bin=$(cd "${2:?BIN}" && pwd)
+    # Before `stage`, which copies them: the console launcher becomes iwannaread.com there.
+    "$root/scripts/windows/sign.sh" "$bin"/iwannaread{,-cli,-start,-setup-helper}.exe
     ;;
 stage)
     bin=${2:?BIN}
@@ -93,11 +102,13 @@ setup)
         done
         echo '!macroend'
     } > "$work/files.nsh"
+    sign=()
+    [ "${IWR_SIGN:-}" != 1 ] || sign=(-DSIGN="$root/scripts/windows/sign.sh")
     makensis -V2 -WX -INPUTCHARSET UTF8 \
         -DVERSION="$v" -DNUMERIC_VERSION="$core.0" -DSIZE_KB="$(du -sk --apparent-size "$stage" | cut -f1)" \
         -DHELPER="$stage.helper.exe" -DICON="$root/crates/cli/windows/iwannaread.ico" \
         -DSIDE_BITMAP="$root/packaging/windows/finish.bmp" \
-        -DFILES="$work/files.nsh" -DOUTFILE="$out/iwannaread-$v-x86_64-setup.exe" \
+        "${sign[@]}" -DFILES="$work/files.nsh" -DOUTFILE="$out/iwannaread-$v-x86_64-setup.exe" \
         "$root/packaging/windows/iwannaread.nsi"
     stat -c '%s %n' "$out/iwannaread-$v-x86_64-setup.exe"
     ;;
@@ -117,7 +128,7 @@ tools)
     exec nix shell --builders '' --inputs-from "$root" nixpkgs#nsis nixpkgs#zip nixpkgs#unzip -c "$@"
     ;;
 *)
-    sed -n '2,20s/^# \{0,1\}//p' "${BASH_SOURCE[0]}" >&2
+    sed -n '2,24s/^# \{0,1\}//p' "${BASH_SOURCE[0]}" >&2
     exit 2
     ;;
 esac
