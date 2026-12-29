@@ -5,11 +5,10 @@ Each release lists what it contains, checked against the ticked items of
 is tagged (`scripts/packaging/release-date.sh`, docs/phase2/packaging.md
 "Release steps").
 
-## Unreleased
+## 0.2.0 (2026-12-29)
 
-Not in a release yet. Windows and macOS are being built toward the Linux
-0.1.0 level; their packages are built and tested by workflows but not
-published.
+The first release for Windows 11, signed by Lightning Studio LLC. The Linux packages get
+the fixes below too. macOS works in tests and has no download yet.
 
 ### Reading and translating
 
@@ -43,6 +42,9 @@ published.
   with clicks going through, Arrange mode to move it, and Settings taking the
   keyboard only when you click it. It follows a game to a monitor with a
   different scale, and stays out of screen captures.
+- `--output` opens the overlay on the monitor you name even when the system is
+  slow to list its monitors. Before, it could move to another one for a few
+  seconds.
 
 ### Settings and first run
 
@@ -64,8 +66,8 @@ published.
 
 - Windows: a setup program that installs for one user without administrator
   rights (Start menu entry, removal under Settings, Apps, optional desktop
-  shortcut and `iwannaread` on the PATH), and a portable .zip. Neither is
-  signed or published yet, and Microsoft's Visual C++ runtime is not in them:
+  shortcut and `iwannaread` on the PATH), and a portable .zip. Both are signed
+  by Lightning Studio LLC. Microsoft's Visual C++ runtime is not in them:
   setup checks for it and offers Microsoft's installer.
 - Windows: typing `iwannaread` in a command prompt or PowerShell waits for
   the app and gives its exit code, and starting it from the Start menu opens
@@ -74,11 +76,16 @@ published.
   later: drag it to Applications, and move it to the Bin to remove it. It is
   ad-hoc signed, not notarised, so the first start has to be allowed in
   System Settings, Privacy & Security (Open Anyway). It is not published yet.
+- Linux: a malformed message on the desktop bus can no longer cut the app off
+  from it (its shortcuts, tray icon and screen sharing use it): `zbus` 5.19.1,
+  RUSTSEC-2026-0724.
+- Building from source works again: the forks of iced it needs have a new
+  address. The source of 0.1.0 still names the old one and no longer builds.
 
 ### Known limits
 
-- Windows: the overlay draws dark colours lighter than on Linux (washed
-  out). A fix is in progress.
+- Windows: SmartScreen can still warn about the download until enough people
+  have run it.
 - Windows: tested on one Windows 11 PC. Not checked: Windows 10, ARM PCs,
   HDR games, exclusive full-screen games. Capture cards and the OCR on the
   graphics card are Linux only for now, and the app does not restart itself

@@ -52,7 +52,7 @@ body:
     attributes:
       label: Version
       description: What `iwannaread --version` prints, or the commit you built.
-      placeholder: iwannaread 0.1.0
+      placeholder: iwannaread 0.2.0
     validations:
       required: true
   - type: textarea

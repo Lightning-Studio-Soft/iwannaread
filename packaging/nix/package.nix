@@ -61,7 +61,7 @@ let
 in
 rustPlatform.buildRustPackage {
   pname = "iwannaread";
-  version = "0.1.0";
+  version = "0.2.0";
   inherit src;
 
   cargoLock = {
@@ -71,12 +71,12 @@ rustPlatform.buildRustPackage {
     # fork update, set the changed one to lib.fakeHash and copy the hash Nix
     # reports.
     outputHashes = {
-      "cosmic-text-0.18.0" = "sha256-UXyfbx6insKWpzpT98z87LwIG5RafvbHfk4Ji+ialgU=";
-      "cryoglyph-0.1.0" = "sha256-pFqA48pD1q8jEUaEHR6l7bPYHst/6nJNi4K2xbjLSdQ=";
-      "iced_exdevtools-0.15.0-rc1" = "sha256-hNe8EmeEQbsMcBPYaEw1uq5IU6mo3MuDB5LcLjXqKzw="; # exwlshelleventloop
-      "iced-0.15.0-dev" = "sha256-NJloYwV45z4AaPwO+hnkgrVuv/Gzk8uaBEkHdhkK+LA=";
+      "cosmic-text-0.18.0" = "sha256-myKUhMRAx0iEgyadCc+7tkqesKVPHTr3GxrmzeBbdYo=";
+      "cryoglyph-0.1.0" = "sha256-zdhaT5w1vr20Pdt9rgh+eZOjG/8iwHcDFuU4y6QBdmU=";
+      "iced_exdevtools-0.15.0-rc1" = "sha256-PDWzZPq1mTui+Yvf0rLEeRSXMbr5nYZs0Xr/2wHP2ww="; # exwlshelleventloop
+      "iced-0.15.0-dev" = "sha256-VklqAxRnQxu81T+jVXdz5IvbiIh1+L2+VWIbomdf5as=";
       "naga-28.0.1" = "sha256-vfjEyCASZIXvenlcHBvmANL7HFaeV7s3f6zVpGZHO3A="; # wgpu
-      "dpi-0.1.1" = "sha256-HOaAqEWzsPoXuhjUXmp72X+sZ8/YyDVCmTsb7Dn4kFU="; # winit
+      "dpi-0.1.1" = "sha256-99geSmDJZiVmgOp6NbSgu69mvfxxCGMgj36QBOg7rCc="; # winit
     };
   };
 

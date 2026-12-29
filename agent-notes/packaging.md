@@ -41,7 +41,7 @@ Report: `docs/phase2/packaging.md`. Files: `packaging/` (desktop file, metainfo,
 ## Nix package
 
 `packaging/nix/package.nix`:
-- The fork git dependencies need `cargoLock.outputHashes`; after a fork update, set the changed one to `lib.fakeHash` and copy the hash from the error. (`allowBuiltinFetchGit` re-fetched every repository at evaluation whenever `XDG_CACHE_HOME` changed, e.g. under the harness.)
+- The fork git dependencies need `cargoLock.outputHashes`; after a fork update, set the changed one to `lib.fakeHash` and copy the hash from the error. No CI job builds this package: run `nix build --builders '' .#iwannaread` after every fork update. (`allowBuiltinFetchGit` re-fetched every repository at evaluation whenever `XDG_CACHE_HOME` changed, e.g. under the harness.)
 - `ort-sys` copies the ONNX Runtime it linked next to the binary and the cargo install hook ships it; `postInstall` deletes `$out/lib` so the RUNPATH keeps nixpkgs' onnxruntime.
 - **Build the package with a toolchain without `rust-src`** (`rust-bin.stable.latest.minimal`). With `rust-src` present, rustc writes the toolchain's store path into std's panic locations, and the closure gained the whole toolchain, docs included (3.5 GiB instead of 1.0). `disallowedReferences` now fails such a build.
 - **The dev shell leaks into package tests**: `IWR_FONT_*` and `LD_LIBRARY_PATH` (with onnxruntime) would hide a broken package. `packaging.sh` unsets them for the app.

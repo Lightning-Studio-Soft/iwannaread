@@ -1,0 +1,32 @@
+# The signed 0.2.0 packages, 2026-12-28, programs built with MSVC on a Windows 11 PC from the code of the v0.2.0 tag
+# scripts/packaging/windows.sh sign|stage|setup (IWR_SIGN=1)|zip. sign.ps1 passed every file: valid for Windows
+# (Get-AuthenticodeSignature, signtool verify /pa /all), signer Lightning Studio LLC, timestamped.
+# The uninstaller is signed while setup is packed (sign.ps1 checked it like the others).
+
+## Packages
+52d406607aa8b771a6b0b83aabbd73341af18867d90d59284828a1d7fe04d618  iwannaread-0.2.0-x86_64-portable.zip
+4df7da3fe349e26070c5270e5907402f9a35ee7a2a0ae917d56fdf2e30cb9e59  iwannaread-0.2.0-x86_64-setup.exe
+
+## Signer and timestamp in the zip and in setup (osslsigncode)
+zip/iwannaread-0.2.0/iwannaread.exe: CN=Lightning Studio LLC, Dec 29 03:41:08 2026 GMT
+zip/iwannaread-0.2.0/iwannaread-start.exe: CN=Lightning Studio LLC, Dec 29 03:41:01 2026 GMT
+zip/iwannaread-0.2.0/iwannaread.com: CN=Lightning Studio LLC, Dec 29 03:40:49 2026 GMT
+zip/iwannaread-0.2.0/onnxruntime.dll: CN=Microsoft Corporation, Jul  9 17:47:54 2026 GMT
+setup/iwannaread.exe: CN=Lightning Studio LLC, Dec 29 03:41:08 2026 GMT
+setup/iwannaread-start.exe: CN=Lightning Studio LLC, Dec 29 03:41:01 2026 GMT
+setup/iwannaread.com: CN=Lightning Studio LLC, Dec 29 03:40:49 2026 GMT
+setup/onnxruntime.dll: CN=Microsoft Corporation, Jul  9 17:47:54 2026 GMT
+out/iwannaread-0.2.0-x86_64-setup.exe: CN=Lightning Studio LLC, Dec 29 03:43:11 2026 GMT
+same in setup and zip: iwannaread.exe
+same in setup and zip: iwannaread-start.exe
+same in setup and zip: iwannaread.com
+
+## The signed programs against the unsigned build: bytes that differ inside the program (checksum and signature place)
+iwannaread-cli.exe: 7
+iwannaread.exe: 9
+iwannaread-setup-helper.exe: 7
+iwannaread-start.exe: 7
+
+## The programs the desktop tests ran (overlay 75 of 75, app 97 of 97)
+8f4c562892095ac33942704f167afa442c408ddc39e282949f4d2ae232df47f6  iwannaread.exe
+963d0c0cd7d9cb6e7ddba34233c98e34984f44be460252feafe7fffb39418366  iwannaread-cli.exe
