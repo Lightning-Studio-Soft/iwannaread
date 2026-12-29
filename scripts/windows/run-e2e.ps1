@@ -7,12 +7,14 @@
 # spikes/win32-overlay/scripts/windows-session.ps1 (programs started over SSH
 # have no desktop):
 #
-#   powershell -File run-e2e.ps1 -Run DIR
+#   powershell -File run-e2e.ps1 -Run DIR [-Monitor N]
 #
 #   -Run  RUN\bin holds iwannaread.exe, iwannaread.com (the console launcher),
 #         iwr-stimulus.exe, iwr-w32-probe.exe,
 #         onnxruntime.dll, NotoSansCJK-Regular.ttc and pipeline-vn.txt; logs,
 #         checks and captures go to RUN
+#   -Monitor  the monitor (EnumDisplayMonitors index) for the game and the clicks;
+#         default: the primary one
 #
 # This runs on a person's desktop, with the same guards as overlay-e2e.ps1: it
 # refuses to start if the desktop was used in the last 60 s, nothing is
@@ -26,7 +28,7 @@
 # Writes RUN\checks.txt (PASS / FAIL / INFO), RUN\driver.log, RUN\pipeline.jsonl,
 # RUN\overlay.jsonl, RUN\events.jsonl, RUN\app.log, RUN\game.jsonl,
 # RUN\status-*.json, RUN\ctl.log, RUN\shots\NN-*.bmp, RUN\done.txt.
-param([Parameter(Mandatory)][string]$Run)
+param([Parameter(Mandatory)][string]$Run, [int]$Monitor = -1)
 $ErrorActionPreference = 'Continue'
 $env:IWR_PROBE_OURS = 'iwannaread,iwr-stimulus'
 $bin = "$Run\bin"
@@ -334,12 +336,20 @@ Info "load at the start: $(Load)"
 Info "settings folder existed before: $cfgExisted; data folder held: $($dataBefore -join ', ')"
 $mons = Probe monitors
 $mons | ConvertTo-Json -Depth 6 -Compress | Set-Content "$Run\monitors.json"
-$Monitor = 0; for ($i = 0; $i -lt $mons.monitors.Count; $i++) { if ($mons.monitors[$i].primary) { $Monitor = $i } }
+if ($Monitor -lt 0) { for ($i = 0; $i -lt $mons.monitors.Count; $i++) { if ($mons.monitors[$i].primary) { $Monitor = $i } } }
 $M = $mons.monitors[$Monitor]; $MR = $M.rect
-Info "monitor: $($M.device) rect [$(J $MR)] dpi $($M.dpi[0]) (the primary; $($mons.monitors.Count) monitors)"
+$PM = $mons.monitors | Where-Object { $_.primary } | Select-Object -First 1
+Info "monitor: $($M.device) rect [$(J $MR)] dpi $($M.dpi[0]) (primary: $($M.primary); $($mons.monitors.Count) monitors)"
 
-# 1. The game: iwr-stimulus, fullscreen on the primary monitor, the VN script.
-$g = Spawn "$bin\iwr-stimulus.exe" "--fullscreen --cjk-font --title GAME-VN --script `"$bin\pipeline-vn.txt`" --log `"$gameLog`""
+# 1. The game: iwr-stimulus over the whole monitor, the VN script. Its --fullscreen
+# always takes the primary monitor; on another one it is a borderless window
+# placed there (never shown on the primary), its position in the primary's
+# logical pixels.
+$where = if ($M.primary) { "--fullscreen" } else {
+  $ps = $PM.dpi[0] / 96.0; $ms = $M.dpi[0] / 96.0; $inv = [Globalization.CultureInfo]::InvariantCulture
+  "--at " + ($MR[0] / $ps).ToString($inv) + "," + ($MR[1] / $ps).ToString($inv) + " --size " + ($MR[2] / $ms).ToString($inv) + "x" + ($MR[3] / $ms).ToString($inv)
+}
+$g = Spawn "$bin\iwr-stimulus.exe" "$where --cjk-font --title GAME-VN --script `"$bin\pipeline-vn.txt`" --log `"$gameLog`""
 if (-not (WaitFor 60 'the game shows its first line' { (Count $gameLog line_shown) -ge 1 })) { Fatal 'the game did not start' }
 Start-Sleep 2
 if (-not (WaitFor 10 'the game covers the monitor' { Covered $MR })) { Fatal "a window that is not the test's covers the monitor; nothing was clicked or captured" }
