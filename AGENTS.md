@@ -12,7 +12,7 @@ iwannaread is a real-time screen translator for visual novels, games, manga and 
 
 - Targets: desktop Linux first (Wayland layer-shell compositors, then X11 and GNOME via XWayland), then Windows, then macOS.
 - Out of scope: gamescope, Steam Deck and other handhelds.
-- UI stack: the playtron-os forks of `iced` and `iced_layershell` (exwlshelleventloop), and no other crate from their organisation.
+- UI stack: the forks of `iced` and `iced_layershell` (exwlshelleventloop) that `Cargo.toml` names, and no other crate from their organisation.
 - The overlay runs on iced_layershell on every platform. Other platforms are added as new backends behind a platform-neutral surface API, never through winit.
 
 ## Correctness bar: verify everything, keep the evidence
@@ -28,7 +28,7 @@ The goal is to verify correctness 100%. A claim without evidence is not done.
 
 1. **Every change reaches `main` through a pull request**: branch from `main`, push, open the PR (CONTRIBUTING.md "Sending a pull request"). Never push to `main`; never merge without the go-ahead of the person you work for (with a merge queue, add an approved PR to the queue instead of merging it directly). The repo squash-merges, so **the PR title is the commit subject and its description the commit message**: fill in every section of `.github/PULL_REQUEST_TEMPLATE.md` (Summary, Problem, Fix, Steps to reproduce, How it was tested, Screenshots, Not checked) in plain words, and delete its comments.
 2. **A pull request that changes anything a person sees carries before-and-after screenshots in its description**. Commit them as evidence under `docs/verification/` and embed them with `https://github.com/Lightning-Studio-Soft/iwannaread/blob/<commit>/<path>?raw=true`, or attach them on GitHub. Read each PNG first; blur anything personal.
-3. **Don't commit or push unless the person you work for asks**; commit by explicit path. Never push to the playtron-os fork repositories: changes for them go in `patches/` (plus a vendored copy in `third_party/` if the build needs it now).
+3. **Don't commit or push unless the person you work for asks**; commit by explicit path. Never push to the fork repositories: changes for them go in `patches/` (plus a vendored copy in `third_party/` if the build needs it now).
 4. **Nothing personal goes into any tracked line**: commits, PR text, code comments, test names, fixtures, docs. No person's name, email, account, home folder, machine name or address, no chat or agent session link, nothing about a particular person's machine or what someone said. Write the case in general words.
 5. **Never touch your own live desktop.** Test in the nested harness (agent-notes/testing.md "Test in nested sessions, not on the live desktop"). Open no windows, overlays or fullscreen surfaces on a session people use (no screenshots, no test clients) unless the person you work for said so for that run.
 6. **Your shell points at the live session** (`WAYLAND_DISPLAY`, `DISPLAY`, the session bus). Always `source <state>/env` from the harness before a client. Never write `start && source env && client &`: the `&` backgrounds the whole chain, so the client connects to the live session. Never run `loginctl` lock or unlock, nor call logind, nor a desktop's internal D-Bus API on a live session before the same call has worked in a VM.

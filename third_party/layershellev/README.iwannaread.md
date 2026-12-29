@@ -1,7 +1,7 @@
 # Vendored layershellev
 
-- **Upstream:** https://github.com/playtron-os/exwlshelleventloop, crate `layershellev`.
-- **Rev:** `04047ad77f3035c58c78da390f6da01189931ae0` (2026-10-07).
+- **Upstream:** https://github.com/kora-desktop/exwlshelleventloop, crate `layershellev`.
+- **Rev:** `2c4fa37c6d01e4f127a0bdbc102fae924c8eda32` (2026-10-07).
 - **Patches:** `patches/exwlshelleventloop/0001-return-error-without-layer-shell.patch`, `0002-return-error-when-the-connection-is-lost.patch`, `0003-keep-the-pointer-when-capabilities-are-announced-again.patch`, `0004-x11-backend.patch` (iced_layershell only), `0005-bind-ext-background-effect-and-follow-its-capabilities.patch` (layershellev), `0006-win32-backend-and-wayland-gated-to-linux.patch` (both crates), `0007-appkit-backend.patch` (iced_layershell only).
 
 ## What the patch changes
@@ -70,7 +70,7 @@ macOS needs a backend too (ADR 0002), and iced_layershell gets it the way Window
 The root `Cargo.toml` has:
 
 ```toml
-[patch."https://github.com/playtron-os/exwlshelleventloop.git"]
+[patch."https://github.com/kora-desktop/exwlshelleventloop.git"]
 layershellev = { path = "third_party/layershellev" }
 iced_layershell = { path = "third_party/iced_layershell" }
 ```

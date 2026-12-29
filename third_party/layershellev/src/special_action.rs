@@ -1,7 +1,7 @@
 //! Client-side implementation of the special action protocol
 //! (zcosmic_special_action_v1)
 //!
-//! The device's special key — the HUMAIN button — is a gesture the compositor
+//! The device's special key — the assistant button — is a gesture the compositor
 //! resolves, because it is usually bound to a modifier the compositor also
 //! needs for its own chords. A surface registers as a receiver and is told the
 //! meaning rather than the key.

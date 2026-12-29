@@ -159,7 +159,7 @@ dependencies = [
 [[package]]
 name = "cosmic-text"
 version = "0.18.0"
-source = "git+https://github.com/playtron-os/cosmic-text.git?rev=f1791a34a0f888442d343b0c4403f9eed9cf12f5#f1791a34a0f888442d343b0c4403f9eed9cf12f5"
+source = "git+https://github.com/kora-desktop/cosmic-text.git?rev=665b7033cddc345101ba4482ff8f90d1149ca09e#665b7033cddc345101ba4482ff8f90d1149ca09e"
 dependencies = [
  "bitflags",
  "font-types 0.11.3",
@@ -190,7 +190,7 @@ checksum = "460fbee9c2c2f33933d720630a6a0bac33ba7053db5344fac858d4b8952d77d5"
 [[package]]
 name = "cryoglyph"
 version = "0.1.0"
-source = "git+https://github.com/playtron-os/cryoglyph.git?rev=678ae002d7c4f0fa992f4494fc20bbd71eed79a2#678ae002d7c4f0fa992f4494fc20bbd71eed79a2"
+source = "git+https://github.com/kora-desktop/cryoglyph.git?rev=7e16c4b81002fbee0b7817a4629307b80f85712f#7e16c4b81002fbee0b7817a4629307b80f85712f"
 dependencies = [
  "cosmic-text",
  "etagere",
@@ -543,7 +543,7 @@ checksum = "dfa686283ad6dd069f105e5ab091b04c62850d3e4cf5d67debad1933f55023df"
 [[package]]
 name = "iced_core"
 version = "0.15.0-dev"
-source = "git+https://github.com/playtron-os/iced.git?rev=00fd4d44ae7fea7da48c6df6db35e21933d2498b#00fd4d44ae7fea7da48c6df6db35e21933d2498b"
+source = "git+https://github.com/kora-desktop/iced.git?rev=a31d9b411ed0358a9ac2e5f4db636018ab60fd9f#a31d9b411ed0358a9ac2e5f4db636018ab60fd9f"
 dependencies = [
  "bitflags",
  "bytes",
@@ -560,7 +560,7 @@ dependencies = [
 [[package]]
 name = "iced_debug"
 version = "0.15.0-dev"
-source = "git+https://github.com/playtron-os/iced.git?rev=00fd4d44ae7fea7da48c6df6db35e21933d2498b#00fd4d44ae7fea7da48c6df6db35e21933d2498b"
+source = "git+https://github.com/kora-desktop/iced.git?rev=a31d9b411ed0358a9ac2e5f4db636018ab60fd9f#a31d9b411ed0358a9ac2e5f4db636018ab60fd9f"
 dependencies = [
  "iced_core",
  "iced_futures",
@@ -570,7 +570,7 @@ dependencies = [
 [[package]]
 name = "iced_futures"
 version = "0.15.0-dev"
-source = "git+https://github.com/playtron-os/iced.git?rev=00fd4d44ae7fea7da48c6df6db35e21933d2498b#00fd4d44ae7fea7da48c6df6db35e21933d2498b"
+source = "git+https://github.com/kora-desktop/iced.git?rev=a31d9b411ed0358a9ac2e5f4db636018ab60fd9f#a31d9b411ed0358a9ac2e5f4db636018ab60fd9f"
 dependencies = [
  "futures",
  "iced_core",
@@ -583,7 +583,7 @@ dependencies = [
 [[package]]
 name = "iced_graphics"
 version = "0.15.0-dev"
-source = "git+https://github.com/playtron-os/iced.git?rev=00fd4d44ae7fea7da48c6df6db35e21933d2498b#00fd4d44ae7fea7da48c6df6db35e21933d2498b"
+source = "git+https://github.com/kora-desktop/iced.git?rev=a31d9b411ed0358a9ac2e5f4db636018ab60fd9f#a31d9b411ed0358a9ac2e5f4db636018ab60fd9f"
 dependencies = [
  "bitflags",
  "bytemuck",
@@ -601,7 +601,7 @@ dependencies = [
 [[package]]
 name = "iced_renderer"
 version = "0.15.0-dev"
-source = "git+https://github.com/playtron-os/iced.git?rev=00fd4d44ae7fea7da48c6df6db35e21933d2498b#00fd4d44ae7fea7da48c6df6db35e21933d2498b"
+source = "git+https://github.com/kora-desktop/iced.git?rev=a31d9b411ed0358a9ac2e5f4db636018ab60fd9f#a31d9b411ed0358a9ac2e5f4db636018ab60fd9f"
 dependencies = [
  "iced_graphics",
  "iced_wgpu",
@@ -612,7 +612,7 @@ dependencies = [
 [[package]]
 name = "iced_runtime"
 version = "0.15.0-dev"
-source = "git+https://github.com/playtron-os/iced.git?rev=00fd4d44ae7fea7da48c6df6db35e21933d2498b#00fd4d44ae7fea7da48c6df6db35e21933d2498b"
+source = "git+https://github.com/kora-desktop/iced.git?rev=a31d9b411ed0358a9ac2e5f4db636018ab60fd9f#a31d9b411ed0358a9ac2e5f4db636018ab60fd9f"
 dependencies = [
  "bytes",
  "iced_core",
@@ -625,7 +625,7 @@ dependencies = [
 [[package]]
 name = "iced_wgpu"
 version = "0.15.0-dev"
-source = "git+https://github.com/playtron-os/iced.git?rev=00fd4d44ae7fea7da48c6df6db35e21933d2498b#00fd4d44ae7fea7da48c6df6db35e21933d2498b"
+source = "git+https://github.com/kora-desktop/iced.git?rev=a31d9b411ed0358a9ac2e5f4db636018ab60fd9f#a31d9b411ed0358a9ac2e5f4db636018ab60fd9f"
 dependencies = [
  "bitflags",
  "bytemuck",
@@ -644,7 +644,7 @@ dependencies = [
 [[package]]
 name = "iced_widget"
 version = "0.15.0-dev"
-source = "git+https://github.com/playtron-os/iced.git?rev=00fd4d44ae7fea7da48c6df6db35e21933d2498b#00fd4d44ae7fea7da48c6df6db35e21933d2498b"
+source = "git+https://github.com/kora-desktop/iced.git?rev=a31d9b411ed0358a9ac2e5f4db636018ab60fd9f#a31d9b411ed0358a9ac2e5f4db636018ab60fd9f"
 dependencies = [
  "iced_renderer",
  "log",
@@ -847,7 +847,7 @@ dependencies = [
 [[package]]
 name = "naga"
 version = "28.0.1"
-source = "git+https://github.com/playtron-os/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
+source = "git+https://github.com/kora-desktop/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
 dependencies = [
  "arrayvec",
  "bit-set",
@@ -1431,7 +1431,7 @@ dependencies = [
 [[package]]
 name = "wgpu"
 version = "28.0.1"
-source = "git+https://github.com/playtron-os/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
+source = "git+https://github.com/kora-desktop/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
 dependencies = [
  "arrayvec",
  "bitflags",
@@ -1460,7 +1460,7 @@ dependencies = [
 [[package]]
 name = "wgpu-core"
 version = "28.0.1"
-source = "git+https://github.com/playtron-os/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
+source = "git+https://github.com/kora-desktop/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
 dependencies = [
  "arrayvec",
  "bit-set",
@@ -1491,7 +1491,7 @@ dependencies = [
 [[package]]
 name = "wgpu-core-deps-apple"
 version = "28.0.1"
-source = "git+https://github.com/playtron-os/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
+source = "git+https://github.com/kora-desktop/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
 dependencies = [
  "wgpu-hal",
 ]
@@ -1499,7 +1499,7 @@ dependencies = [
 [[package]]
 name = "wgpu-core-deps-emscripten"
 version = "28.0.1"
-source = "git+https://github.com/playtron-os/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
+source = "git+https://github.com/kora-desktop/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
 dependencies = [
  "wgpu-hal",
 ]
@@ -1507,7 +1507,7 @@ dependencies = [
 [[package]]
 name = "wgpu-core-deps-windows-linux-android"
 version = "28.0.1"
-source = "git+https://github.com/playtron-os/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
+source = "git+https://github.com/kora-desktop/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
 dependencies = [
  "wgpu-hal",
 ]
@@ -1515,7 +1515,7 @@ dependencies = [
 [[package]]
 name = "wgpu-hal"
 version = "28.0.1"
-source = "git+https://github.com/playtron-os/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
+source = "git+https://github.com/kora-desktop/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
 dependencies = [
  "android_system_properties",
  "arrayvec",
@@ -1562,7 +1562,7 @@ dependencies = [
 [[package]]
 name = "wgpu-types"
 version = "28.0.1"
-source = "git+https://github.com/playtron-os/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
+source = "git+https://github.com/kora-desktop/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
 dependencies = [
  "bitflags",
  "bytemuck",
