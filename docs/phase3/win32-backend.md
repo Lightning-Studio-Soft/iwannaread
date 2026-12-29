@@ -66,6 +66,29 @@ The backend re-raises its topmost windows when another program's window comes to
 
 The driver now proves the overlay is on top rather than only above the game: its z-order lists every window above the overlay ("foreign <class>" for Windows' shell classes, "foreign app" for any other program's, with "(cloaked)" where it applies), a check fails if another program's window that a person could see overlaps the overlay above it, and two checks read the backend's log: no z-order line names `ThumbnailDeviceHelperWnd`, and at most two lines per covering window. In the evidence run (81 of 81) the backend logged no z-order line at all, in either overlay run; the list above the overlay was the three cloaked helpers and the test's own windows.
 
+## The colours
+
+**What was wrong.** Until this fix every dark colour of the overlay and of Settings came out washed out on Windows. iced is built with its default `web-colors`, so its pipelines write colours that are already sRGB-encoded. The backend chose an sRGB surface format, which encodes them a second time. `gpu.rs` now chooses the format the way iced_wgpu's own compositor does (`surface_formats`): a plain 8-bit format while `GAMMA_CORRECTION` is off, an sRGB one if it is ever on. A unit test holds both cases.
+
+**The check.** `overlay-e2e.ps1` reads the pixels of the bar at opacity 1 and of the Settings background from the screen and compares them with the Midnight theme's own colours, within 6 a channel; `overlay-e2e.sh` then counts how much of the two captures has that colour.
+
+| Read from the screen | Midnight's own colour | Before | After |
+|---|---|---|---|
+| The bar at opacity 1 | 8,10,15 | 48,56,69 | 8,10,15 |
+| Settings, between its cards | 15,17,23 | 69,73,85 | 15,17,23 |
+
+Both runs are of 2026-12-28 on the 96 DPI second monitor of the PC, minutes apart, with the same code except `gpu.rs`: [`before-second-screen/`](../verification/phase3/win32-colours/before-second-screen/) (70 passed, 5 failed: the five colour checks, nothing else) and [`after-second-screen/`](../verification/phase3/win32-colours/after-second-screen/) (75 of 75). The part of the test on the other monitor was off, so as not to cover it.
+
+| | Before | After |
+|---|---|---|
+| The bar at opacity 1 | ![](../verification/phase3/win32-colours/before-second-screen/01b-subtitle-opaque.png) | ![](../verification/phase3/win32-colours/after-second-screen/01b-subtitle-opaque.png) |
+| Arrange mode | ![](../verification/phase3/win32-colours/before-second-screen/04-arrange.png) | ![](../verification/phase3/win32-colours/after-second-screen/04-arrange.png) |
+| Settings | ![](../verification/phase3/win32-colours/before-second-screen/08b-settings-sheet.png) | ![](../verification/phase3/win32-colours/after-second-screen/08b-settings-sheet.png) |
+
+The same colours came out on the 168 DPI primary monitor a week earlier, before the fix: [`before/`](../verification/phase3/win32-colours/before/).
+
+Pictures taken before this fix show the old colours: `win32-backend/`, `s7-win32/`, `capture/` and `app-windows/shots/` under `docs/verification/`, and the `Bgra8UnormSrgb` in their logs. What S7 (item 4) and [`capture.md`](capture.md) say about blending in linear light was measured with that sRGB format.
+
 ## Failures on the way
 
 The backend ran correctly on its first start on Windows: the first full run (54 of 64) failed only in the driver, never in the backend or the app. What failed, and the fix:

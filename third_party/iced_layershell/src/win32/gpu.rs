@@ -78,13 +78,10 @@ impl Gpu {
             }))
             .map_err(|e| format!("request_adapter: {e}"))?;
         let caps = surface.get_capabilities(&adapter);
-        let format = [
-            wgpu::TextureFormat::Bgra8UnormSrgb,
-            wgpu::TextureFormat::Rgba8UnormSrgb,
-        ]
-        .into_iter()
-        .find(|f| caps.formats.contains(f))
-        .ok_or_else(|| format!("no 8-bit sRGB surface format: {:?}", caps.formats))?;
+        let format = surface_formats(iced_graphics::color::GAMMA_CORRECTION)
+            .into_iter()
+            .find(|f| caps.formats.contains(f))
+            .ok_or_else(|| format!("no 8-bit surface format: {:?}", caps.formats))?;
         if !caps
             .alpha_modes
             .contains(&wgpu::CompositeAlphaMode::PreMultiplied)
@@ -175,6 +172,20 @@ impl Gpu {
     }
 }
 
+/// The surface formats to try, as iced_wgpu's own compositor picks them.
+/// Without gamma correction (iced's `web-colors`, a default feature) the
+/// pipelines write sRGB-encoded colours, and an sRGB format would encode them
+/// again: every dark colour comes out washed out. DirectComposition takes the
+/// swap chain's values as sRGB either way.
+fn surface_formats(gamma_correction: bool) -> [wgpu::TextureFormat; 2] {
+    use wgpu::TextureFormat as F;
+    if gamma_correction {
+        [F::Bgra8UnormSrgb, F::Rgba8UnormSrgb]
+    } else {
+        [F::Bgra8Unorm, F::Rgba8Unorm]
+    }
+}
+
 /// The iced_wgpu renderer inside the program's renderer.
 pub fn wgpu_renderer<R: 'static>(r: &mut R) -> Option<&mut iced_wgpu::Renderer> {
     let any = r as &mut dyn Any;
@@ -197,4 +208,28 @@ pub fn present<R: 'static>(
     let r = wgpu_renderer(renderer).ok_or("not an iced_wgpu renderer")?;
     iced_wgpu::window::compositor::present(r, surface, viewport, background, || {})
         .map_err(|e| format!("{e:?}"))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_surface_format_matches_how_the_pipelines_write_colours() {
+        use wgpu::TextureFormat as F;
+        // web-colors: the pipelines write encoded values, so no sRGB format.
+        assert_eq!(surface_formats(false), [F::Bgra8Unorm, F::Rgba8Unorm]);
+        // gamma-correct pipelines write linear values: the format encodes.
+        assert_eq!(
+            surface_formats(true),
+            [F::Bgra8UnormSrgb, F::Rgba8UnormSrgb]
+        );
+        // This build uses iced's defaults, so the choice is the first one.
+        assert!(!iced_graphics::color::GAMMA_CORRECTION);
+        assert!(
+            !surface_formats(iced_graphics::color::GAMMA_CORRECTION)
+                .iter()
+                .any(|f| f.is_srgb())
+        );
+    }
 }

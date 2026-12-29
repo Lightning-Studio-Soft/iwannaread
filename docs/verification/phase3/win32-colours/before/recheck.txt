@@ -1,0 +1,6 @@
+# The capture colour checks of scripts/windows/overlay-e2e.sh as fixed, run again on this run's shots.
+# The run's own lines for them read an empty colour: the parser it ran with missed the srgba names.
+colour 01b-subtitle-opaque: the theme's 8,10,15 (within 6) covers 0 %; the commonest non-game colour is 48,56,69
+colour 08b-settings-sheet: the theme's 15,17,23 (within 6) covers 0 %; the commonest non-game colour is 86,91,106
+FAIL screen capture 01b-subtitle-opaque: the theme's 8,10,15 (within 6) covers 0 % of it, at least 20 %
+FAIL screen capture 08b-settings-sheet: the theme's 15,17,23 (within 6) covers 0 % of it, at least 5 %
