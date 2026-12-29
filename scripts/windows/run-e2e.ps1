@@ -545,17 +545,21 @@ if ($picked) {
   Check 'the game restored: the message goes, and the area is back in its place' { WaitFor 8 'the game placed again' { $t = Status; (-not $t.unplaced) -and (-not $t.badge) -and $t.display -eq 'in_place' -and ($t.area | ConvertTo-Json -Compress) -eq $area0 } }
   # Windows decides who gets the foreground then: with a person's programs open
   # on another monitor it can stay with them. The overlay must never have it,
-  # and the click goes to the game once the game is all that shows here.
+  # and a click on the game brings it back in front (the probe refuses a click
+  # that would land on another program's window; the taskbar may show over the
+  # game's lower edge until then).
   $back = WaitFor 5 'the game in the foreground' { (Fg).title -eq 'GAME-VN' }
   $fgw = Fg
   Info "after the restore the foreground is: $(SafeTitle $fgw) (the game's again within 5 s: $back)"
   Check 'the game restored: the overlay did not take the foreground' { $fgw.title -notmatch '^iwannaread' }
-  Check 'and the next line is translated' { (Covered $MR) -and (Advance @($cx, $cy) $true) }
+  Check 'and the next line is translated' { Advance @($cx, $cy) $true }
   Ctl clear-area | Out-Null
   Ctl display subtitle | Out-Null
   Start-Sleep 1
 }
-if ((Fg).title -ne 'GAME-VN') { Advance @($cx, $cy) $false | Out-Null }
+# Its line is translated before the next step: one still being translated when
+# the pause below comes would be counted as a line translated while paused.
+if ((Fg).title -ne 'GAME-VN') { Advance @($cx, $cy) $true | Out-Null }
 Check 'the picker and the in-place step left the game the foreground window' { (Fg).title -eq 'GAME-VN' }
 
 # 8. The phone view (loopback only).
