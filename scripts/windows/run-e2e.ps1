@@ -7,12 +7,14 @@
 # spikes/win32-overlay/scripts/windows-session.ps1 (programs started over SSH
 # have no desktop):
 #
-#   powershell -File run-e2e.ps1 -Run DIR
+#   powershell -File run-e2e.ps1 -Run DIR [-Monitor N]
 #
 #   -Run  RUN\bin holds iwannaread.exe, iwannaread.com (the console launcher),
 #         iwr-stimulus.exe, iwr-w32-probe.exe,
 #         onnxruntime.dll, NotoSansCJK-Regular.ttc and pipeline-vn.txt; logs,
 #         checks and captures go to RUN
+#   -Monitor  the monitor (EnumDisplayMonitors index) for the game and the clicks;
+#         default: the primary one
 #
 # This runs on a person's desktop, with the same guards as overlay-e2e.ps1: it
 # refuses to start if the desktop was used in the last 60 s, nothing is
@@ -26,7 +28,7 @@
 # Writes RUN\checks.txt (PASS / FAIL / INFO), RUN\driver.log, RUN\pipeline.jsonl,
 # RUN\overlay.jsonl, RUN\events.jsonl, RUN\app.log, RUN\game.jsonl,
 # RUN\status-*.json, RUN\ctl.log, RUN\shots\NN-*.bmp, RUN\done.txt.
-param([Parameter(Mandatory)][string]$Run)
+param([Parameter(Mandatory)][string]$Run, [int]$Monitor = -1)
 $ErrorActionPreference = 'Continue'
 $env:IWR_PROBE_OURS = 'iwannaread,iwr-stimulus'
 $bin = "$Run\bin"
@@ -334,12 +336,20 @@ Info "load at the start: $(Load)"
 Info "settings folder existed before: $cfgExisted; data folder held: $($dataBefore -join ', ')"
 $mons = Probe monitors
 $mons | ConvertTo-Json -Depth 6 -Compress | Set-Content "$Run\monitors.json"
-$Monitor = 0; for ($i = 0; $i -lt $mons.monitors.Count; $i++) { if ($mons.monitors[$i].primary) { $Monitor = $i } }
+if ($Monitor -lt 0) { for ($i = 0; $i -lt $mons.monitors.Count; $i++) { if ($mons.monitors[$i].primary) { $Monitor = $i } } }
 $M = $mons.monitors[$Monitor]; $MR = $M.rect
-Info "monitor: $($M.device) rect [$(J $MR)] dpi $($M.dpi[0]) (the primary; $($mons.monitors.Count) monitors)"
+$PM = $mons.monitors | Where-Object { $_.primary } | Select-Object -First 1
+Info "monitor: $($M.device) rect [$(J $MR)] dpi $($M.dpi[0]) (primary: $($M.primary); $($mons.monitors.Count) monitors)"
 
-# 1. The game: iwr-stimulus, fullscreen on the primary monitor, the VN script.
-$g = Spawn "$bin\iwr-stimulus.exe" "--fullscreen --cjk-font --title GAME-VN --script `"$bin\pipeline-vn.txt`" --log `"$gameLog`""
+# 1. The game: iwr-stimulus over the whole monitor, the VN script. Its --fullscreen
+# always takes the primary monitor; on another one it is a borderless window
+# placed there (never shown on the primary), its position in the primary's
+# logical pixels.
+$where = if ($M.primary) { "--fullscreen" } else {
+  $ps = $PM.dpi[0] / 96.0; $ms = $M.dpi[0] / 96.0; $inv = [Globalization.CultureInfo]::InvariantCulture
+  "--at " + ($MR[0] / $ps).ToString($inv) + "," + ($MR[1] / $ps).ToString($inv) + " --size " + ($MR[2] / $ms).ToString($inv) + "x" + ($MR[3] / $ms).ToString($inv)
+}
+$g = Spawn "$bin\iwr-stimulus.exe" "$where --cjk-font --title GAME-VN --script `"$bin\pipeline-vn.txt`" --log `"$gameLog`""
 if (-not (WaitFor 60 'the game shows its first line' { (Count $gameLog line_shown) -ge 1 })) { Fatal 'the game did not start' }
 Start-Sleep 2
 if (-not (WaitFor 10 'the game covers the monitor' { Covered $MR })) { Fatal "a window that is not the test's covers the monitor; nothing was clicked or captured" }
@@ -533,13 +543,23 @@ if ($picked) {
   Check 'a minimised game: the bar says so, in plain words' { $away -and $s.badge -eq $s.unplaced -and -not $s.area }
   [void][Iwr.W]::ShowWindow($gw, 9)
   Check 'the game restored: the message goes, and the area is back in its place' { WaitFor 8 'the game placed again' { $t = Status; (-not $t.unplaced) -and (-not $t.badge) -and $t.display -eq 'in_place' -and ($t.area | ConvertTo-Json -Compress) -eq $area0 } }
-  [void](WaitFor 5 'the game in the foreground' { (Fg).title -eq 'GAME-VN' })
-  Check 'and the next line is translated' { (Fg).title -eq 'GAME-VN' -and (Advance @($cx, $cy) $true) }
+  # Windows decides who gets the foreground then: with a person's programs open
+  # on another monitor it can stay with them. The overlay must never have it,
+  # and a click on the game brings it back in front (the probe refuses a click
+  # that would land on another program's window; the taskbar may show over the
+  # game's lower edge until then).
+  $back = WaitFor 5 'the game in the foreground' { (Fg).title -eq 'GAME-VN' }
+  $fgw = Fg
+  Info "after the restore the foreground is: $(SafeTitle $fgw) (the game's again within 5 s: $back)"
+  Check 'the game restored: the overlay did not take the foreground' { $fgw.title -notmatch '^iwannaread' }
+  Check 'and the next line is translated' { Advance @($cx, $cy) $true }
   Ctl clear-area | Out-Null
   Ctl display subtitle | Out-Null
   Start-Sleep 1
 }
-if ((Fg).title -ne 'GAME-VN') { Advance @($cx, $cy) $false | Out-Null }
+# Its line is translated before the next step: one still being translated when
+# the pause below comes would be counted as a line translated while paused.
+if ((Fg).title -ne 'GAME-VN') { Advance @($cx, $cy) $true | Out-Null }
 Check 'the picker and the in-place step left the game the foreground window' { (Fg).title -eq 'GAME-VN' }
 
 # 8. The phone view (loopback only).

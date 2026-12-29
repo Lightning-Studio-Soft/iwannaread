@@ -22,7 +22,8 @@
 # (agent-notes/machines.md "Windows test machine"): run-e2e.ps1 will not start
 # if the desktop was used in the last minute, and every injected click or key
 # lands only on the test's own windows. Env: W32E_SKIP_BUILD=1, W32E_PROFILE=release
-# (the app and the game; the default is debug), W32E_CARGO_EXTRA (more cargo
+# (the app and the game; the default is debug), W32E_MONITOR (monitor index;
+# default: the primary one), W32E_CARGO_EXTRA (more cargo
 # arguments for the app's build, e.g. `--config profile.release.debug=1` for a
 # release build whose crash stacks in crash.log have function names and lines).
 set -uo pipefail
@@ -79,7 +80,7 @@ scp -q "$repo/scripts/windows/run-e2e.ps1" "$repo/spikes/win32-overlay/scripts/w
   "$host:iwannaread-test/.cache/win-run-e2e/" 2> >(quiet)
 
 # 3. Run on the desktop.
-ssh_ "powershell -NoProfile -ExecutionPolicy Bypass -File \"$run\\windows-session.ps1\" -Script \"$run\\run-e2e.ps1\" -Done \"$run\\done.txt\" -Timeout 4800 -ScriptArgs \"-Run $run\"" |
+ssh_ "powershell -NoProfile -ExecutionPolicy Bypass -File \"$run\\windows-session.ps1\" -Script \"$run\\run-e2e.ps1\" -Done \"$run\\done.txt\" -Timeout 4800 -ScriptArgs \"-Run $run${W32E_MONITOR:+ -Monitor $W32E_MONITOR}\"" |
   tr -d '\r' | sed 's/^/session: /' | tee -a "$summary"
 sleep 3
 ssh_ 'tasklist /fi "imagename eq iwannaread.exe" /fo csv /nh & tasklist /fi "imagename eq iwr-stimulus.exe" /fo csv /nh & tasklist /fi "imagename eq llama-server.exe" /fo csv /nh' |
