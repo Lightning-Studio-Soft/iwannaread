@@ -1,0 +1,143 @@
+INFO Windows: Microsoft Windows 11 Home 10.0.26300 build 26300; CPU: AMD Ryzen 9 7950X3D 16-Core Processor          ; GPUs: Meta Virtual Monitor; AMD Radeon(TM) Graphics; NVIDIA GeForce RTX 4080 SUPER
+INFO load at the start: cpu 26%, processor queue 0, free memory 37423 MB
+INFO settings folder existed before: False; data folder held: models
+INFO monitor: \\.\DISPLAY2 rect [3840,0,2560,1440] dpi 96 (primary: False; 2 monitors)
+PASS the game is the foreground window
+INFO app pinned to logical processors 0-3
+INFO app pid 101240; ctl answered 2746 ms after the start
+INFO capture_started: {"backend":"wgc","event":"capture_started","excludes_overlays":true,"external":false,"source":"window","t_ns":731319299975800,"window":{"app_id":"iwr-stimulus","handle":"0x2340368","title":"GAME-VN"}}
+PASS the pipeline captures the game window with Windows.Graphics.Capture (source window)
+PASS the capture excludes the overlay (excludes_overlays true: WDA_EXCLUDEFROMCAPTURE)
+PASS the picked window is the game (GAME-VN)
+INFO first line read: ?????????????????????? / translated: It's finally stopped raining. Shall we walk along the river? (by opus-mt)
+PASS the first line on screen is read (line_found has text; run-e2e.sh checks that it is Japanese)
+PASS and translated offline by OPUS-MT into English
+PASS the overlay shows that translation
+PASS the overlay runs on the win32 backend, on the game's monitor
+INFO status: mode reading, display subtitle, anchor stay, game app:iwr-stimulus, panel [4472.216,688.2 1295.568x192.59999], output [3840.0,0.0 2560.0x1440.0]
+PASS the translation panel is over the game (inside its monitor, which the fullscreen game covers)
+PASS the profile follows the picked game (status.game is set)
+PASS each of 4 clicks on the game showed a new line that was translated (4 of 4)
+INFO window under the translation's middle: GAME-VN
+PASS a click on the translation goes through to the game (it advanced)
+PASS the overlay received none of these clicks (pointer presses unchanged)
+PASS the game stayed the foreground window
+PASS the game never lost focus while the app ran and read lines
+INFO app log, hotkeys: 2026-12-29T04:02:21.403500Z  INFO iwannaread::shell: hotkeys provider="windows-registerhotkey" reason=RegisterHotKey on a message-loop thread | 2026-12-29T04:02:21.405713Z  INFO iwannaread::shell: hotkey id=hold-peek how=Alt+Shift+P | 2026-12-29T04:02:21.405747Z  INFO iwannaread::shell: hotkey id=retranslate how=Alt+Shift+R | 2026-12-29T04:02:21.405759Z  INFO iwannaread::shell: hotkey id=snapshot how=Alt+Shift+S | 2026-12-29T04:02:21.405770Z  INFO iwannaread::shell: hotkey id=toggle-arrange how=Alt+Shift+A
+PASS the hotkey Alt+Shift+A switches the overlay to Arrange
+PASS and again back to Reading
+INFO tray window: found True, its process 101240, the app 101240
+PASS the tray icon's window exists and belongs to the app
+INFO WM_COMMAND 2 posted to the tray window: True (last error 183)
+PASS the tray menu's Settings opens the Settings sheet
+INFO app log, tray: 2026-12-29T04:02:21.402885Z  INFO iwannaread::shell: tray item registered | 2026-12-29T04:02:37.121620Z  INFO iwr_bus::tray::windows: tray action action=Settings
+PASS Choose a model file opens the system's Open dialog, a window of the app
+PASS Cancel closes the dialog
+PASS after Cancel the app answers and no model was chosen
+INFO the Settings sheet [5880,48 520x1392]; foreground before a click on it: iwannaread-settings
+PASS a click on the Settings sheet gives it the keyboard (it is the foreground window)
+PASS Escape closes the Settings sheet
+INFO foreground after the Settings sheet closed: GAME-VN
+PASS ctl setup opens the setup sheet (setup_step set)
+INFO setup step: welcome
+INFO the setup sheet [5880,48 520x1392]; foreground before a click on it: GAME-VN
+PASS a click on the setup sheet gives it the keyboard (it is the foreground window)
+PASS Escape closes the setup sheet
+INFO foreground after the setup sheet closed: GAME-VN
+PASS the game is the foreground window again
+PASS ctl select opens the area picker
+INFO picker selection after a click on the dialogue box: {"x":3983.0,"y":1062.0,"width":660.0,"height":38.0}; bar {"x":3983.0,"y":1108.0,"width":520.0,"height":46.0}
+PASS a click on the dialogue box selects the box the picker found there
+INFO after Translate here: picking False, area {"x":3983.0,"y":1062.0,"width":660.0,"height":38.0}, display in_place
+PASS "Translate here" sets the area and shows it in place
+INFO in place: blocks [3983,1062 572x38] Hey, why don't you come to school with me tomorrow morning?
+PASS in place: the translated blocks lie over the game's text (inside the picked area)
+INFO game minimised: The game's window is minimised, hidden or closed. Translations start again when it is back. If you closed it, quit the game or pick another window.
+PASS a minimised game: the bar says so, in plain words
+PASS the game restored: the message goes, and the area is back in its place
+INFO after the restore the foreground is: (a window that is not the test's) (the game's again within 5 s: False)
+PASS the game restored: the overlay did not take the foreground
+PASS and the next line is translated
+PASS the picker and the in-place step left the game the foreground window
+INFO phone view url (host part not recorded): http://HOST/?t=CN7kHiIbBGDT9310m4LeuQ
+PASS the phone view serves its page on loopback (HTTP 200, HTML)
+PASS and stops when turned off
+PASS ctl pause: status says paused
+PASS while paused a new line is not translated
+PASS ctl resume: the waiting line is translated
+PASS ctl toggle: Arrange
+PASS ctl toggle: Reading again
+PASS ctl peek on hides the translation
+PASS ctl peek off shows it again
+INFO load at the end: cpu 4%, processor queue 0, free memory 34639 MB
+PASS over the run the overlay never got a key or a click
+INFO press watch: {"backend":"windows-rawinput","event":"press_watch","note":null,"t_ns":731370731765000,"watching":true}
+PASS read on press: the pipeline watches presses with Raw Input
+PASS Enter in the game: the game shows its next line (the key still reached it)
+PASS and the app reads that line on the press (a trigger from a key, then its translation)
+PASS a click in the game reads the next line too (a trigger from a click)
+INFO triggers: key 1, click 1
+INFO PE subsystem of iwannaread.com: 3 (2 = Windows GUI, 3 = console)
+PASS iwannaread.com is a console program (PE subsystem 3)
+INFO launcher console: 93 lines; resolved: iwannaread.com | ps version exit 0 | ps probe exit 0 | ps status exit 0 | ps bad verb exit 2 | cmd version errorlevel 0 | cmd status errorlevel 0 | cmd bad verb errorlevel 2 | ps gui exe exit 77
+PASS typed as iwannaread, PowerShell runs iwannaread.com (PATHEXT picks .com)
+PASS iwannaread.com --version prints, is waited for, and sets $LASTEXITCODE 0
+PASS iwannaread.com probe prints its JSON, is waited for, and sets $LASTEXITCODE 0
+PASS iwannaread.com ctl status prints the reply, is waited for, and sets $LASTEXITCODE 0
+PASS iwannaread.com ctl with a bad verb prints the usage and sets $LASTEXITCODE 2
+PASS in cmd, iwannaread --version and ctl status give %ERRORLEVEL% 0
+PASS in cmd, iwannaread ctl with a bad verb gives %ERRORLEVEL% 2
+INFO control, the GUI exe typed with its path: ps gui exe exit 77 (77 = PowerShell did not wait and set no exit code)
+PASS the launcher left no iwannaread process but the running app
+PASS ctl quit ends the app within 15 s
+PASS no llama-server and no iwannaread process is left
+PASS the tray icon's window is gone
+PASS after the app quit the game is the foreground window
+INFO app log: 44 lines, 0 ERROR or panic lines
+PASS the app logged no panic
+INFO PE subsystem of iwannaread.exe: 2 (2 = Windows GUI, 3 = console)
+PASS iwannaread.exe is a Windows GUI program (PE subsystem 2)
+INFO control: cmd.exe started with ShellExecute has 1 console host(s)
+PASS control: the console check sees the console a console program gets
+PASS started from a terminal (PowerShell in a console), --version prints there
+PASS and probe, through cmd /c, prints its JSON there
+INFO the notice overlay's text: Downloading the text-recognition and translation models: 24.7 MB of 134.2 MB (18%); on \\.\DISPLAY2 (the test's monitor: \\.\DISPLAY2), panel @{x=4430.557; y=1052.9; width=1378.8859; height=271.9}
+INFO fresh start: answered True after 8 s; processes seen: run, notice overlay, download-models; at most 3 iwannaread processes; console hosts seen 0; console windows 1 before, 1 after
+INFO models downloaded: opus-mt-ja-en, ppocrv6-small-rec, ppocrv6-tiny-det
+PASS from an empty models folder the first start downloaded the OCR and OPUS-MT models
+PASS the download ran as a download-models child beside the notice overlay
+PASS started as Explorer starts it, neither the app nor its children opened a console
+PASS the freshly started app translates the game's line
+INFO Settings scrolled to Local AI's buttons before the download: True
+INFO Local AI model: kept from an earlier run (the download verifies its SHA-256 and does not fetch it again)
+INFO local ai phases: starting > checking > ready; server download 34616995,38612993 bytes; line: Downloading llama.cpp's server: 35 of 39 MB…; last: {"engine_download":null,"engine_progress":null,"model":"Hy-MT3-1.8B-Q4_K_M","on_processor":false,"phase":"ready","pid":113088,"reason":null,"retry_helps":null,"settings_line":"Ready. A line takes 0.1 s on this PC (the first text in under 0.1 s).","speed":{"cold_ms":261,"first_text_p50_ms":20,"line_p50_ms":99,"line_p95_ms":731,"loadavg":"","slow":false,"summary":"A line takes 0.1 s on this PC (the first text in under 0.1 s)."},"url":"http://HOST:50715/v1","way":"managed"}
+INFO load after Local AI: cpu 6%, processor queue 0, free memory 33394 MB
+PASS Local AI downloads llama.cpp's server, with its progress in ctl status
+INFO Settings' Local AI line during the server's download: at [3872,1213 276x17] in the sheet [3840,48 520x1392]; Settings' line before the shot: Downloading llama.cpp's server: 8 of 39 MB…; after it: Downloading llama.cpp's server: 10 of 39 MB…
+PASS Settings shows the download's progress: its Local AI line says it, in view, when shot 10 is taken
+PASS Local AI reaches Ready with the smallest recommended model
+INFO llama-server: 1 process(es), parent 90300, the app 90300
+INFO llama-server's console hosts: 1, their visible windows: 0; console windows on the desktop: 1 before the fresh start, 1 now
+PASS llama-server runs as a child of the app with no console window
+INFO Local AI translation: translator Hy-MT3-1.8B-Q4_K_M, 286 ms: Then I'll go with you halfway too.
+PASS Local AI translates the game's next line (not OPUS-MT, no fallback)
+INFO downloaded model file: \models\hf\tencent--Hy-MT3-1.8B-GGUF\02969629feae5b30a9c084179517a5de188f8862\Hy-MT3-1.8B-Q4_K_M.gguf
+PASS the Open dialog takes a typed path: the downloaded model becomes the Local AI model
+PASS and Local AI is Ready on it
+PASS ctl quit ends the fresh app, and no llama-server is left
+PASS screen capture 00-game-only is a picture (more than 16 colours)
+PASS screen capture 01-first-line is a picture (more than 16 colours)
+PASS screen capture 02-second-line is a picture (more than 16 colours)
+PASS screen capture 03-after-clicks is a picture (more than 16 colours)
+PASS screen capture 04-arrange-by-hotkey is a picture (more than 16 colours)
+PASS screen capture 05-settings-from-tray is a picture (more than 16 colours)
+PASS screen capture 06-setup is a picture (more than 16 colours)
+PASS screen capture 07b-picker-selected is a picture (more than 16 colours)
+PASS screen capture 07-picker is a picture (more than 16 colours)
+PASS screen capture 08-in-place is a picture (more than 16 colours)
+PASS screen capture 09-download-notice is a picture (more than 16 colours)
+PASS screen capture 10-engine-download is a picture (more than 16 colours)
+PASS screen capture 11-local-ai-ready is a picture (more than 16 colours)
+PASS screen capture 12-file-chooser-local-ai is a picture (more than 16 colours)
+PASS the first line the pipeline read is Japanese (kana or kanji)
+PASS every translation is English by OPUS-MT or the translation memory

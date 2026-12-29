@@ -1,0 +1,13 @@
+# iwannaread run e2e on Windows 2026-12-28T23:02:08-05:00
+commit 5088e294
+profile: release
+  8f4c562892095ac33942704f167afa442c408ddc39e282949f4d2ae232df47f6  iwannaread.exe
+  1b06a079e95295d6937f830c7aa9f5be6b7b5760fe69f32614063db1e740d28a  iwr-stimulus.exe
+  b62fbee5e82352afa7e3abe8652823c9e2231f4909740ff489eb17dc0641d498  iwr-w32-probe.exe
+  963d0c0cd7d9cb6e7ddba34233c98e34984f44be460252feafe7fffb39418366  iwannaread.com
+  79df49bcbefb604c019785925daef859c0348280616364e28103d73d4152f6d7  onnxruntime.dll
+models on the PC: opus-mt-ja-en ppocrv6-small-rec ppocrv6-tiny-det
+session: done
+greyed out 2 regions in 12-file-chooser-local-ai.png
+line_shown to overlay_presented (ms), lines 2+: [391,381,397,363,423,222,3743,387,394]; median 391.1468
+checks: 97 passed, 0 failed

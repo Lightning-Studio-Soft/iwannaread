@@ -22,6 +22,7 @@ Commands, run from Linux, take the PC's lock and use the guarded session harness
 
 ```sh
 W32E_PROFILE=release scripts/windows/run-e2e.sh <out dir>   # builds, stages, runs, fetches, checks
+W32E_MONITOR=0 scripts/windows/run-e2e.sh <out dir>          # on another monitor than the primary one (its index)
 ```
 
 `scripts/windows/run-e2e.sh` builds `iwannaread`, `iwr-stimulus` and `iwr-w32-probe` on the PC, one cargo process at a time with `-j 8`. It stages them with `onnxruntime.dll` and a CJK font, then runs `scripts/windows/run-e2e.ps1` on the signed-in desktop. Afterwards it fetches the logs with home paths, hosts and window titles that are not the test's redacted, greys out the Open dialog's address bar and navigation pane, and checks that nothing is left running. The script backs up the app's settings folder and restores it, and removes only what the run created. Part 12 starts a second app the way Explorer does, with empty models and llama.cpp folders; Local AI's model (Hy-MT3 1.8B, 1.1 GB) is kept between runs, and the download verifies its SHA-256 instead of fetching it again.
@@ -29,6 +30,8 @@ W32E_PROFILE=release scripts/windows/run-e2e.sh <out dir>   # builds, stages, ru
 Machine: Windows 11 Home (build 26300), a 16-core desktop CPU, an NVIDIA GPU (the overlay's adapter is in `app.log`), a 3840x2160 monitor at 168 dpi (the test's) with a second monitor beside it. The app was pinned to logical processors 0-3. Load: CPU 25 %, processor queue 0, 13.9 GB free at the start; CPU 31 %, 11.8 GB free after Local AI started; CPU 84 %, 11.6 GB free at the end (other work on the PC).
 
 Evidence (run of 2026-12-18, 92 of 92, release build of c8141362, the branch with `main` (#9 to #12) merged and the review fixes; the runs at 2d6eec3d and at the merge commit 3f2d000f passed the 82 checks the script had then): [`docs/verification/phase3/app-windows/`](../verification/phase3/app-windows/). `checks.txt` lists every check and `driver.log` every step; the logs sit next to them: `pipeline.jsonl`, `overlay.jsonl`, `events.jsonl`, `app.log`, `game.jsonl`, `ctl.log`, `console.txt` and `console-launcher.txt` (the launcher typed at a PowerShell prompt and through cmd) for the first app, `pipeline-fresh.jsonl`, `overlay-fresh.jsonl` and `data-llama-server.log` for the fresh start, and `crash.log` (no exception record). The screenshots are the primary monitor's, scaled from 3840 to 1920 pixels wide.
+
+Second run (2026-12-28, 97 of 97, the signed 0.2.0 candidate) with the game on the second monitor, 2560x1440 at 96 dpi, and other programs open on the primary one: [`second-screen/`](../verification/phase3/app-windows/second-screen/) (`checks.txt`, `summary.txt`, [the first line](../verification/phase3/app-windows/second-screen/01-first-line.png), [Settings](../verification/phase3/app-windows/second-screen/05-settings-from-tray.png), [Local AI](../verification/phase3/app-windows/second-screen/11-local-ai-ready.png)). The game there is a borderless window that fills the monitor (`iwr-stimulus --at`). Two earlier tries that evening failed one and two checks, all in the script: it wanted Windows to give a restored game the foreground, which Windows leaves with a program on the other monitor, and it paused the app while the line before was still being translated.
 
 | Claim | Result | Evidence |
 |---|---|---|
