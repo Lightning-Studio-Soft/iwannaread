@@ -355,10 +355,10 @@ index cc1c57a1..c3585771 100644
  /// iwannaread patch 0004: options of the X11 backend.
 diff --git a/third_party/iced_layershell/src/win32/cover.rs b/third_party/iced_layershell/src/win32/cover.rs
 new file mode 100644
-index 00000000..e65e37ed
+index 00000000..90303058
 --- /dev/null
 +++ b/third_party/iced_layershell/src/win32/cover.rs
-@@ -0,0 +1,340 @@
+@@ -0,0 +1,357 @@
 +//! The z-order check's rules (iwannaread patch 0006), kept free of Win32
 +//! calls so they are unit-tested on every platform (`crates/surface`
 +//! includes this file in its tests).
@@ -593,6 +593,23 @@ index 00000000..e65e37ed
 +        assert_eq!(to, Some(27));
 +        assert_eq!(hand_back_to(std::iter::once(5), usable), None);
 +        assert_eq!(hand_back_to([4, 5], usable), Some(4));
++    }
++
++    #[test]
++    fn the_window_in_front_at_the_click_wins_over_a_stale_event() {
++        // Seen on Windows 11 with the game on a second monitor: the hook told
++        // of another program's window (9) while the game (1) stayed in front
++        // the whole time, and 9 got the keyboard when Settings closed.
++        let mut history = Vec::new();
++        remember(&mut history, 1);
++        remember(&mut history, 9);
++        let usable = |h: i32| h != 0; // 0: WM_ACTIVATE names no window
++        let to =
++            |hist: &[i32]| hand_back_to(std::iter::once(0).chain(hist.iter().copied()), usable);
++        assert_eq!(to(&history), Some(9));
++        // The click notes who is in front, just before the activation.
++        remember(&mut history, 1);
++        assert_eq!(to(&history), Some(1));
 +    }
 +
 +    const ME: (i32, i32, i32, i32) = (0, 0, 1920, 1080);
@@ -942,10 +959,10 @@ index 00000000..028f8f2b
 +}
 diff --git a/third_party/iced_layershell/src/win32/mod.rs b/third_party/iced_layershell/src/win32/mod.rs
 new file mode 100644
-index 00000000..2a8bfa63
+index 00000000..ae3bf84c
 --- /dev/null
 +++ b/third_party/iced_layershell/src/win32/mod.rs
-@@ -0,0 +1,1785 @@
+@@ -0,0 +1,1803 @@
 +//! The Win32 backend of iced_layershell (iwannaread patch 0006).
 +//!
 +//! It runs the same daemon program as the layer-shell and X11 backends and
@@ -978,9 +995,11 @@ index 00000000..2a8bfa63
 +//!     the keys. Windows may refuse the call (its foreground lock); then it
 +//!     activates on a click like a sheet.
 +//!
-+//!   When it is activated it remembers the window that lost the foreground
-+//!   (`WM_ACTIVATE`; Windows gives no handle across processes, so then the
-+//!   newest of the last other-process windows the foreground hook saw).
++//!   When it is activated it remembers the window that lost the foreground:
++//!   the one in front when the click came (`WM_MOUSEACTIVATE`, before the
++//!   activation) or when `SetForegroundWindow` was called. `WM_ACTIVATE` has
++//!   no handle across processes; without a click the newest of the last
++//!   other-process windows the foreground hook saw stands in.
 +//!   When it closes, and only if it is still the foreground window itself,
 +//!   it hands the foreground back to the first of those that is alive,
 +//!   visible, not cloaked and not minimised. If the person switched to
@@ -1058,9 +1077,10 @@ index 00000000..2a8bfa63
 +    SW_SHOWNOACTIVATE, SWP_NOACTIVATE, SWP_NOZORDER, SetForegroundWindow,
 +    SetLayeredWindowAttributes, SetWindowPos, ShowWindow, TranslateMessage, WA_INACTIVE,
 +    WM_ACTIVATE, WM_CHAR, WM_DISPLAYCHANGE, WM_DPICHANGED, WM_KEYDOWN, WM_KEYUP, WM_LBUTTONDOWN,
-+    WM_LBUTTONUP, WM_MBUTTONDOWN, WM_MBUTTONUP, WM_MOUSEHWHEEL, WM_MOUSEMOVE, WM_MOUSEWHEEL,
-+    WM_RBUTTONDOWN, WM_RBUTTONUP, WM_SYSKEYDOWN, WM_SYSKEYUP, WS_EX_LAYERED, WS_EX_NOACTIVATE,
-+    WS_EX_NOREDIRECTIONBITMAP, WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_EX_TRANSPARENT, WS_POPUP,
++    WM_LBUTTONUP, WM_MBUTTONDOWN, WM_MBUTTONUP, WM_MOUSEACTIVATE, WM_MOUSEHWHEEL, WM_MOUSEMOVE,
++    WM_MOUSEWHEEL, WM_RBUTTONDOWN, WM_RBUTTONUP, WM_SYSKEYDOWN, WM_SYSKEYUP, WS_EX_LAYERED,
++    WS_EX_NOACTIVATE, WS_EX_NOREDIRECTIONBITMAP, WS_EX_TOOLWINDOW, WS_EX_TOPMOST,
++    WS_EX_TRANSPARENT, WS_POPUP,
 +};
 +
 +use self::sys::{Role, WM_MOUSELEAVE};
@@ -1709,6 +1729,12 @@ index 00000000..2a8bfa63
 +                    self.events.push((id, IcedEvent::Mouse(Mouse::CursorLeft)));
 +                }
 +            }
++            // Before a click activates a sheet: the window in front is the one
++            // to give the foreground back to. The hook's history alone is not
++            // enough: it also hears of windows that never really came to the
++            // front, and the newest of those got the keyboard instead of the
++            // game when Settings closed.
++            WM_MOUSEACTIVATE => self.came_from(raw.lp as HWND),
 +            WM_ACTIVATE => {
 +                let Some(id) = self.by_hwnd(raw.hwnd) else {
 +                    return Ok(());
@@ -1717,8 +1743,9 @@ index 00000000..2a8bfa63
 +                let active = (raw.wp & 0xffff) as u32 != WA_INACTIVE;
 +                // Windows passes no handle when the window losing the
 +                // foreground belongs to another process (the game: seen on
-+                // Windows 11), so fall back to the last other-process window
-+                // the foreground hook saw that can still take it.
++                // Windows 11), so fall back to the newest other-process window
++                // that can still take it: the one `came_from` just noted, else
++                // the last the foreground hook saw.
 +                let from = cover::hand_back_to(
 +                    std::iter::once(other).chain(self.foreign_fg.iter().copied()),
 +                    |h| !self.ours(h) && sys::can_take_foreground(h),
@@ -2357,6 +2384,7 @@ index 00000000..2a8bfa63
 +            self.dispatch_events();
 +            self.draw(id);
 +            if exclusive {
++                self.came_from(sys::foreground());
 +                // SAFETY: our own window; the keyboard is what it asked for.
 +                unsafe {
 +                    ShowWindow(hwnd, SW_SHOW);
@@ -2403,6 +2431,13 @@ index 00000000..2a8bfa63
 +            )
 +            .ok_or("the program's renderer is not iced_wgpu's")?;
 +        Ok((surface, renderer))
++    }
++
++    /// The window that is in front just before one of ours is activated.
++    fn came_from(&mut self, hwnd: HWND) {
++        if !self.ours(hwnd) && sys::can_take_foreground(hwnd) {
++            cover::remember(&mut self.foreign_fg, hwnd);
++        }
 +    }
 +
 +    fn remove_window(&mut self, id: IcedId) {
@@ -2733,10 +2768,10 @@ index 00000000..2a8bfa63
 +}
 diff --git a/third_party/iced_layershell/src/win32/sys.rs b/third_party/iced_layershell/src/win32/sys.rs
 new file mode 100644
-index 00000000..199d01dd
+index 00000000..24a14262
 --- /dev/null
 +++ b/third_party/iced_layershell/src/win32/sys.rs
-@@ -0,0 +1,648 @@
+@@ -0,0 +1,662 @@
 +//! Win32 calls of the Win32 backend (iwannaread patch 0006): window classes
 +//! and procedures, the queue that carries window messages to the backend,
 +//! monitors, stacking and display affinity.
@@ -3281,6 +3316,20 @@ index 00000000..199d01dd
 +        // Never activate an overlay or input window on a click: with
 +        // DefWindowProc answering, one click activated it (S6).
 +        WM_MOUSEACTIVATE if role != Role::Sheet => Some(MA_NOACTIVATE as LRESULT),
++        // A click is about to activate the sheet, and the window the person
++        // came from is still in front: tell the backend which one, so that
++        // closing the sheet gives it the foreground back. Afterwards nobody
++        // says (WM_ACTIVATE has no handle for another process's window).
++        WM_MOUSEACTIVATE => {
++            push(Raw {
++                hwnd,
++                msg,
++                wp,
++                lp: foreground() as LPARAM,
++                screen: (0, 0),
++            });
++            None
++        }
 +        WM_SETCURSOR if (lp & 0xffff) as u32 == HTCLIENT => {
 +            let c = CURSOR.with(Cell::get);
 +            if c.is_null() {
