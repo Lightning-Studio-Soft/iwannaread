@@ -33,9 +33,9 @@ resolver = "3"
 [dependencies]
 # The same fork commits as the product's Cargo.lock (iced 00fd4d4, which pins
 # wgpu 28 at playtron-os/wgpu 1b9a82c3).
-iced_wgpu = { git = "https://github.com/playtron-os/iced.git", rev = "00fd4d44ae7fea7da48c6df6db35e21933d2498b" }
-iced_widget = { git = "https://github.com/playtron-os/iced.git", rev = "00fd4d44ae7fea7da48c6df6db35e21933d2498b", features = ["wgpu"] }
-iced_runtime = { git = "https://github.com/playtron-os/iced.git", rev = "00fd4d44ae7fea7da48c6df6db35e21933d2498b" }
+iced_wgpu = { git = "https://github.com/kora-desktop/iced.git", rev = "a31d9b411ed0358a9ac2e5f4db636018ab60fd9f" }
+iced_widget = { git = "https://github.com/kora-desktop/iced.git", rev = "a31d9b411ed0358a9ac2e5f4db636018ab60fd9f", features = ["wgpu"] }
+iced_runtime = { git = "https://github.com/kora-desktop/iced.git", rev = "a31d9b411ed0358a9ac2e5f4db636018ab60fd9f" }
 
 [target.'cfg(windows)'.dependencies]
 iwr-w32-overlay = { path = "../win32-overlay" }

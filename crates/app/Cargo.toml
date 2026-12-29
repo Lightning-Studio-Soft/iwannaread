@@ -52,7 +52,7 @@ tokio = { version = "1.53", features = ["rt", "time"] }
 ashpd = { version = "0.13", default-features = false, features = ["tokio", "file_chooser", "open_uri"] }
 # gpu.rs: asks a hidden Vulkan surface whether it can be transparent (the
 # same wgpu as iced's), on a raw Wayland surface (libwayland, `system`).
-wgpu = { git = "https://github.com/playtron-os/wgpu.git", rev = "1b9a82c33", default-features = false, features = ["vulkan"] }
+wgpu = { git = "https://github.com/kora-desktop/wgpu.git", rev = "1b9a82c33", default-features = false, features = ["vulkan"] }
 wayland-client = { workspace = true, features = ["system"] }
 # gpu.rs: the same probe on a hidden depth-32 X window (X11 sessions, GNOME).
 x11rb = { version = "0.14", features = ["allow-unsafe-code", "dl-libxcb"] }
@@ -81,5 +81,5 @@ workspace = true
 
 [dev-dependencies]
 # Headless renders of the settings sheet in every theme (L1 goldens).
-iced_test = { git = "https://github.com/playtron-os/iced.git" }
+iced_test = { git = "https://github.com/kora-desktop/iced.git" }
 tempfile = "3.27"

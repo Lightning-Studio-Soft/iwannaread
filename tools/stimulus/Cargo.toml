@@ -23,7 +23,7 @@ iwr-bus.workspace = true
 
 [dev-dependencies]
 # tests/ocr_dialogue.rs: render the scene headlessly and OCR the dialogue box.
-iced_test = { git = "https://github.com/playtron-os/iced.git" }
+iced_test = { git = "https://github.com/kora-desktop/iced.git" }
 image = { version = "0.25", default-features = false, features = ["png"] }
 iwr-core.workspace = true
 iwr-vision.workspace = true

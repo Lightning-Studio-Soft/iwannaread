@@ -1,5 +1,5 @@
 # Vendored from playtron-os/exwlshelleventloop at rev
-# 04047ad77f3035c58c78da390f6da01189931ae0 (layershellev 0.15.0-rc1), with
+# 2c4fa37c6d01e4f127a0bdbc102fae924c8eda32 (layershellev 0.15.0-rc1), with
 # patches/exwlshelleventloop/0001-return-error-without-layer-shell.patch
 # applied. Workspace-inherited fields are expanded to the fork's values.
 # Remove this copy once the patch lands in the fork; see ./README.iwannaread.md.
@@ -50,7 +50,7 @@ wayland-protocols-misc = { version = "0.3.5", features = ["client"] }
 wayland-backend = { version = "0.3.7", features = ["client_system"] }
 wayland-scanner = "0.31.5"
 calloop-wayland-source = "0.4.0"
-waycrate_xkbkeycode = { git = "https://github.com/playtron-os/exwlshelleventloop.git" }
-cosmic-protocols = { git = "https://github.com/playtron-os/cosmic-protocols", default-features = false, features = [
+waycrate_xkbkeycode = { git = "https://github.com/kora-desktop/exwlshelleventloop.git" }
+cosmic-protocols = { git = "https://github.com/kora-desktop/cosmic-protocols", default-features = false, features = [
   "client",
 ], optional = true }

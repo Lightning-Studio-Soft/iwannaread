@@ -24,7 +24,7 @@
   </copyright>
 
   <description summary="special action key routing">
-    Routes the device's special action key — the HUMAIN button — to a client.
+    Routes the device's special action key — the assistant button — to a client.
 
     The compositor owns the gesture, because the key is usually a modifier
     (Super) that it must also keep for its own chords, and only the compositor

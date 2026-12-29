@@ -1,5 +1,5 @@
 # iced fork
-Read before working on UI code on the playtron-os `iced` / `iced_layershell` forks, shaders, or iced_test snapshots.
+Read before working on UI code on the `iced` / `iced_layershell` forks, shaders, or iced_test snapshots.
 
 ## iced fork gotchas
 
@@ -15,7 +15,7 @@ Read before working on UI code on the playtron-os `iced` / `iced_layershell` for
 - The image widget needs `image-without-codecs` (or `image`) on iced; decode PNGs with the `image` crate.
 - The fork's layer-shell settings can request KWin blur (`blur`, `blur_radius`, …), which is useful for Phase 2's frosted backplate.
 - **Never use `ICED_BACKEND=tiny-skia` for the overlay.** softbuffer presents without alpha, so the transparent overlay paints the game black.
-- Never push to the playtron-os forks; patches and vendored copies: AGENTS.md "Rules for every task".
+- Never push to the forks; patches and vendored copies: AGENTS.md "Rules for every task".
 
 ## iced_test snapshots
 
