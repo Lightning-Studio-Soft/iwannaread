@@ -42,8 +42,9 @@ the fixes below too. macOS works in tests and has no download yet.
   with clicks going through, Arrange mode to move it, and Settings taking the
   keyboard only when you click it. It follows a game to a monitor with a
   different scale, and stays out of screen captures.
-- On Windows with two monitors, `--output` opens the overlay on the monitor you
-  name. Before, a slow start could put it on the main one for a few seconds.
+- `--output` opens the overlay on the monitor you name even when the system is
+  slow to list its monitors. Before, it could move to another one for a few
+  seconds.
 
 ### Settings and first run
 
