@@ -370,8 +370,9 @@ Start-Sleep 1
 Inject "move $($park[0]) $($park[1])" | Out-Null
 Start-Sleep 0.5
 $cx0 = $P[0] + 4
-$cp = Probe pixels "$cx0,$($P[1] + [int]($P[3] / 2))" "$cx0,$($P[1] + [int]($P[3] / 4))" "$($P[0] + [int]($P[2] / 2)),$($P[1] + 4)" "$($P[0] + $P[2] - 8),$($P[1] + [int]($P[3] / 2))"
-Info "bar backplate at opacity 1 (left middle, left upper, top middle, right middle): $(($cp.pixels | ForEach-Object { J $_.bitblt }) -join ' | '); theme plate $(J $PLATE)"
+$cp = Probe pixels "$cx0,$($P[1] + [int]($P[3] / 2))" "$cx0,$($P[1] + [int]($P[3] / 4))" "$($P[0] + [int]($P[2] / 4)),$($P[1] + 4)" "$($P[0] + $P[2] - 8),$($P[1] + [int]($P[3] / 2))"
+# The top edge a quarter along: the grip is in the middle.
+Info "bar backplate at opacity 1 (left middle, left upper, top, right middle): $(($cp.pixels | ForEach-Object { J $_.bitblt }) -join ' | '); theme plate $(J $PLATE)"
 Shot 01b-subtitle-opaque (Around $P 60 $MR)
 Check "colours: the subtitle bar's backplate is the theme's plate colour ($(J $PLATE), within $COLTOL; an sRGB surface format gives about 50,57,70)" { Near $cp.pixels[0].bitblt $PLATE $COLTOL }
 Check 'colours: the backplate is the same colour at the top edge of the bar' { Near $cp.pixels[2].bitblt $PLATE $COLTOL }
