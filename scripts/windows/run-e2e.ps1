@@ -543,8 +543,14 @@ if ($picked) {
   Check 'a minimised game: the bar says so, in plain words' { $away -and $s.badge -eq $s.unplaced -and -not $s.area }
   [void][Iwr.W]::ShowWindow($gw, 9)
   Check 'the game restored: the message goes, and the area is back in its place' { WaitFor 8 'the game placed again' { $t = Status; (-not $t.unplaced) -and (-not $t.badge) -and $t.display -eq 'in_place' -and ($t.area | ConvertTo-Json -Compress) -eq $area0 } }
-  [void](WaitFor 5 'the game in the foreground' { (Fg).title -eq 'GAME-VN' })
-  Check 'and the next line is translated' { (Fg).title -eq 'GAME-VN' -and (Advance @($cx, $cy) $true) }
+  # Windows decides who gets the foreground then: with a person's programs open
+  # on another monitor it can stay with them. The overlay must never have it,
+  # and the click goes to the game once the game is all that shows here.
+  $back = WaitFor 5 'the game in the foreground' { (Fg).title -eq 'GAME-VN' }
+  $fgw = Fg
+  Info "after the restore the foreground is: $(SafeTitle $fgw) (the game's again within 5 s: $back)"
+  Check 'the game restored: the overlay did not take the foreground' { $fgw.title -notmatch '^iwannaread' }
+  Check 'and the next line is translated' { (Covered $MR) -and (Advance @($cx, $cy) $true) }
   Ctl clear-area | Out-Null
   Ctl display subtitle | Out-Null
   Start-Sleep 1
