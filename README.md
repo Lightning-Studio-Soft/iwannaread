@@ -77,8 +77,14 @@ More: [First start](docs/guide/first-start.md).
 | Linux, KDE Plasma, COSMIC, sway and other wlroots desktops, Hyprland, niri | Works |
 | Linux, X11 sessions | Works |
 | Linux, GNOME | Works through XWayland (GNOME has no way to draw a layer over other windows, so the overlay is an X11 window) |
-| Windows | Not yet: the overlay is a prototype ([ROADMAP](ROADMAP.md) Phase 3) |
-| macOS | No download yet: it runs when built from source ([ROADMAP](ROADMAP.md) Phase 4) |
+| Windows 11 | Works in tests, not released yet. `iwannaread run` works end to end on a Windows 11 PC: it captures a game window, reads and translates the text (built-in translator or Local AI), and draws the overlay over the game, with shortcuts, the tray icon, setup and Settings (92 of 92 checks, [report](docs/phase3/app-windows.md)). A setup program and a portable .zip are built and tested by a workflow on GitHub's Windows runner and under Wine, not on a PC someone uses; they are not signed, and no release has them yet ([report](docs/phase3/windows-package.md)) |
+| macOS | Works in tests, not released yet. `iwannaread run` works end to end on an Apple-silicon Mac with macOS 26.6: it captures a game window, reads and translates the text (built-in translator or Local AI), and draws the overlay over the game, with shortcuts, the menu-bar icon, setup and Settings (94 of 94 checks, [report](docs/phase4/app-macos.md)). A DMG with the app is built and tested by a workflow on GitHub's Mac runners and on a Mac; it is ad-hoc signed, not notarised, and no release has it yet ([report](docs/phase4/mac-package.md)) |
+
+The Windows runs were on one Windows 11 PC (two monitors at different scales, an NVIDIA
+graphics card). Not checked yet: Windows 10, ARM PCs, HDR games, capture cards (Linux only
+for now) and the usual game engines beyond a test game. The Mac runs were on one Apple-silicon
+Mac with macOS 26.6 and one screen. Not checked yet: macOS 14 and 15, Intel Macs, a second
+screen. Capture cards and text recognition on the graphics card are Linux only for now.
 
 The Flatpak shows the overlay on KDE Plasma only, unless you
 [change one setting](docs/guide/troubleshooting.md#the-flatpak-shows-nothing-on-cosmic-sway-hyprland-or-niri)

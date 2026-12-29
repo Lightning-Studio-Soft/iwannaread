@@ -1,0 +1,56 @@
+# windows-package run 50678914167 (workflow windows-package, job test, windows-2025): the test step's check lines and summary, from `gh run view 50678914167 --job 156385460151 --log`. The run's build and pack jobs also succeeded.
+# Taken 2026-12-20 because the run's artifacts expire after 7 days. Timestamps are cut; user folders are <home>.
+ok   nothing of iwannaread is here before
+--- the older version, with both choices
+ok   it installs silently, exit 0
+ok   its extra file is there
+ok   the desktop shortcut is there
+ok   the folder is at the end of the PATH and nothing is cut
+ok   the PATH still expands variables
+--- the app runs during the upgrade
+overlay: answers=True, exited=False
+ok   the app is running
+ok   the new version installs over it silently, exit 0
+ok   the running app was closed
+the app's exit code: 0 (0: it quit when asked; 1: it was ended)
+ok   the old version's extra file is gone
+ok   both choices were kept
+--- what is installed
+ok   Apps & features: iwannaread 0.1.0 by Lightning Studio LLC
+ok   its folder, icon and uninstall commands exist
+ok   its size is within 10% of the files
+ok   nothing was written for all users
+ok   the Start menu entry starts iwannaread-start.exe
+ok   iwannaread.exe: version 0.1.0, publisher and product are in the file
+ok   iwannaread.com: version 0.1.0, publisher and product are in the file
+ok   iwannaread-start.exe: version 0.1.0, publisher and product are in the file
+ok   the setup program names its version and publisher
+ok   the exe carries the blue icon
+ok   no Microsoft runtime DLL is in the package
+ok   iwannaread.exe does not import the Visual C++ runtime
+ok   iwannaread.com does not import the Visual C++ runtime
+ok   iwannaread-start.exe does not import the Visual C++ runtime
+ok   uninstall.exe does not import the Visual C++ runtime
+--- the commands, found through the new PATH
+ok   typed as iwannaread, it is iwannaread.com of the installed folder
+ok   iwannaread --version prints 0.1.0, exit 0
+ok   iwannaread probe prints the Win32 backend, exit 0
+ok   iwannaread --credits, exit 0
+--- uninstall, keeping the settings
+ok   the quiet uninstall finishes
+ok   only the user's own file is left in the folder
+ok   the shortcuts are gone
+ok   the PATH is exactly what it was, and still expands
+ok   the user's uninstall entries are what they were
+ok   settings and models are kept
+--- install again, then uninstall with everything
+ok   it installs on a clean folder, exit 0
+ok   no desktop shortcut and no PATH entry unless asked
+ok   uninstall with /REMOVEDATA finishes
+ok   the folder, the settings and the models are gone
+ok   the saved key is gone, another program's is not
+--- the portable folder
+ok   the zip has one folder at its top, with the programs
+ok   it runs from there, exit 0
+ok   it left nothing in the registry
+44 of 44 checks passed
