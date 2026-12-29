@@ -66,7 +66,7 @@ rustPlatform.buildRustPackage {
 
   cargoLock = {
     lockFile = src + "/Cargo.lock";
-    # The playtron-os forks are git dependencies pinned by commit in
+    # The iced forks are git dependencies pinned by commit in
     # Cargo.lock; one crate per repository names its checkout's hash. After a
     # fork update, set the changed one to lib.fakeHash and copy the hash Nix
     # reports.

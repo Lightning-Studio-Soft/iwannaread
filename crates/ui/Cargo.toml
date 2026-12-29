@@ -16,4 +16,4 @@ workspace = true
 
 [dev-dependencies]
 # Headless rendering for snapshot tests: same fork, no window or compositor.
-iced_test = { git = "https://github.com/playtron-os/iced.git" }
+iced_test = { git = "https://github.com/kora-desktop/iced.git" }

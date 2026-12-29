@@ -727,7 +727,7 @@ dependencies = [
 [[package]]
 name = "cosmic-text"
 version = "0.18.0"
-source = "git+https://github.com/playtron-os/cosmic-text.git?rev=f1791a34a0f888442d343b0c4403f9eed9cf12f5#f1791a34a0f888442d343b0c4403f9eed9cf12f5"
+source = "git+https://github.com/kora-desktop/cosmic-text.git?rev=665b7033cddc345101ba4482ff8f90d1149ca09e#665b7033cddc345101ba4482ff8f90d1149ca09e"
 dependencies = [
  "bitflags 2.13.2",
  "font-types 0.11.3",
@@ -788,7 +788,7 @@ checksum = "460fbee9c2c2f33933d720630a6a0bac33ba7053db5344fac858d4b8952d77d5"
 [[package]]
 name = "cryoglyph"
 version = "0.1.0"
-source = "git+https://github.com/playtron-os/cryoglyph.git?rev=678ae002d7c4f0fa992f4494fc20bbd71eed79a2#678ae002d7c4f0fa992f4494fc20bbd71eed79a2"
+source = "git+https://github.com/kora-desktop/cryoglyph.git?rev=7e16c4b81002fbee0b7817a4629307b80f85712f#7e16c4b81002fbee0b7817a4629307b80f85712f"
 dependencies = [
  "cosmic-text",
  "etagere",
@@ -948,6 +948,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1e0e367e4e7da84520dedcac1901e4da967309406d1e51017ae1abfb97adbd38"
 dependencies = [
  "bitflags 2.13.2",
+ "block2 0.6.2",
+ "libc",
  "objc2 0.6.5",
 ]
 
@@ -989,7 +991,7 @@ checksum = "75b325c5dbd37f80359721ad39aca5a29fb04c89279657cffdda8736d0c0b9d2"
 [[package]]
 name = "dpi"
 version = "0.1.1"
-source = "git+https://github.com/playtron-os/winit.git?branch=feat%2Frebase-v0.30.12#615b0895294d5e26876504fda60bfec9333e9e59"
+source = "git+https://github.com/kora-desktop/winit.git?branch=feat%2Frebase-v0.30.12#9e9422546d6708b510e59949fe3390e93a5ecb45"
 
 [[package]]
 name = "dtor"
@@ -1037,7 +1039,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -1715,7 +1717,7 @@ dependencies = [
 [[package]]
 name = "iced"
 version = "0.15.0-dev"
-source = "git+https://github.com/playtron-os/iced.git#00fd4d44ae7fea7da48c6df6db35e21933d2498b"
+source = "git+https://github.com/kora-desktop/iced.git#a31d9b411ed0358a9ac2e5f4db636018ab60fd9f"
 dependencies = [
  "iced_core",
  "iced_debug",
@@ -1730,7 +1732,7 @@ dependencies = [
 [[package]]
 name = "iced_core"
 version = "0.15.0-dev"
-source = "git+https://github.com/playtron-os/iced.git#00fd4d44ae7fea7da48c6df6db35e21933d2498b"
+source = "git+https://github.com/kora-desktop/iced.git#a31d9b411ed0358a9ac2e5f4db636018ab60fd9f"
 dependencies = [
  "bitflags 2.13.2",
  "bytes",
@@ -1747,7 +1749,7 @@ dependencies = [
 [[package]]
 name = "iced_debug"
 version = "0.15.0-dev"
-source = "git+https://github.com/playtron-os/iced.git#00fd4d44ae7fea7da48c6df6db35e21933d2498b"
+source = "git+https://github.com/kora-desktop/iced.git#a31d9b411ed0358a9ac2e5f4db636018ab60fd9f"
 dependencies = [
  "iced_core",
  "iced_futures",
@@ -1757,7 +1759,7 @@ dependencies = [
 [[package]]
 name = "iced_devtools"
 version = "0.15.0-dev"
-source = "git+https://github.com/playtron-os/iced.git#00fd4d44ae7fea7da48c6df6db35e21933d2498b"
+source = "git+https://github.com/kora-desktop/iced.git#a31d9b411ed0358a9ac2e5f4db636018ab60fd9f"
 dependencies = [
  "iced_debug",
  "iced_program",
@@ -1768,7 +1770,7 @@ dependencies = [
 [[package]]
 name = "iced_exdevtools"
 version = "0.15.0-rc1"
-source = "git+https://github.com/playtron-os/exwlshelleventloop.git#04047ad77f3035c58c78da390f6da01189931ae0"
+source = "git+https://github.com/kora-desktop/exwlshelleventloop.git#2c4fa37c6d01e4f127a0bdbc102fae924c8eda32"
 dependencies = [
  "iced_debug",
  "iced_devtools",
@@ -1780,7 +1782,7 @@ dependencies = [
 [[package]]
 name = "iced_futures"
 version = "0.15.0-dev"
-source = "git+https://github.com/playtron-os/iced.git#00fd4d44ae7fea7da48c6df6db35e21933d2498b"
+source = "git+https://github.com/kora-desktop/iced.git#a31d9b411ed0358a9ac2e5f4db636018ab60fd9f"
 dependencies = [
  "futures",
  "iced_core",
@@ -1793,7 +1795,7 @@ dependencies = [
 [[package]]
 name = "iced_graphics"
 version = "0.15.0-dev"
-source = "git+https://github.com/playtron-os/iced.git#00fd4d44ae7fea7da48c6df6db35e21933d2498b"
+source = "git+https://github.com/kora-desktop/iced.git#a31d9b411ed0358a9ac2e5f4db636018ab60fd9f"
 dependencies = [
  "bitflags 2.13.2",
  "bytemuck",
@@ -1812,6 +1814,7 @@ dependencies = [
 name = "iced_layershell"
 version = "0.15.0-rc1"
 dependencies = [
+ "block2 0.6.2",
  "enumflags2",
  "futures",
  "iced_core",
@@ -1829,6 +1832,11 @@ dependencies = [
  "layershellev",
  "log",
  "mundy",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-core-graphics",
+ "objc2-foundation 0.3.2",
+ "objc2-quartz-core 0.3.2",
  "raw-window-handle",
  "thiserror 2.0.21",
  "tracing",
@@ -1845,7 +1853,7 @@ dependencies = [
 [[package]]
 name = "iced_layershell_macros"
 version = "0.15.0-rc1"
-source = "git+https://github.com/playtron-os/exwlshelleventloop.git#04047ad77f3035c58c78da390f6da01189931ae0"
+source = "git+https://github.com/kora-desktop/exwlshelleventloop.git#2c4fa37c6d01e4f127a0bdbc102fae924c8eda32"
 dependencies = [
  "darling",
  "manyhow",
@@ -1857,7 +1865,7 @@ dependencies = [
 [[package]]
 name = "iced_program"
 version = "0.15.0-dev"
-source = "git+https://github.com/playtron-os/iced.git#00fd4d44ae7fea7da48c6df6db35e21933d2498b"
+source = "git+https://github.com/kora-desktop/iced.git#a31d9b411ed0358a9ac2e5f4db636018ab60fd9f"
 dependencies = [
  "iced_graphics",
  "iced_runtime",
@@ -1866,7 +1874,7 @@ dependencies = [
 [[package]]
 name = "iced_renderer"
 version = "0.15.0-dev"
-source = "git+https://github.com/playtron-os/iced.git#00fd4d44ae7fea7da48c6df6db35e21933d2498b"
+source = "git+https://github.com/kora-desktop/iced.git#a31d9b411ed0358a9ac2e5f4db636018ab60fd9f"
 dependencies = [
  "iced_graphics",
  "iced_tiny_skia",
@@ -1878,7 +1886,7 @@ dependencies = [
 [[package]]
 name = "iced_runtime"
 version = "0.15.0-dev"
-source = "git+https://github.com/playtron-os/iced.git#00fd4d44ae7fea7da48c6df6db35e21933d2498b"
+source = "git+https://github.com/kora-desktop/iced.git#a31d9b411ed0358a9ac2e5f4db636018ab60fd9f"
 dependencies = [
  "bytes",
  "iced_core",
@@ -1891,7 +1899,7 @@ dependencies = [
 [[package]]
 name = "iced_tiny_skia"
 version = "0.15.0-dev"
-source = "git+https://github.com/playtron-os/iced.git#00fd4d44ae7fea7da48c6df6db35e21933d2498b"
+source = "git+https://github.com/kora-desktop/iced.git#a31d9b411ed0358a9ac2e5f4db636018ab60fd9f"
 dependencies = [
  "bytemuck",
  "cosmic-text",
@@ -1907,7 +1915,7 @@ dependencies = [
 [[package]]
 name = "iced_wgpu"
 version = "0.15.0-dev"
-source = "git+https://github.com/playtron-os/iced.git#00fd4d44ae7fea7da48c6df6db35e21933d2498b"
+source = "git+https://github.com/kora-desktop/iced.git#a31d9b411ed0358a9ac2e5f4db636018ab60fd9f"
 dependencies = [
  "as-raw-xcb-connection",
  "bitflags 2.13.2",
@@ -1936,7 +1944,7 @@ dependencies = [
 [[package]]
 name = "iced_widget"
 version = "0.15.0-dev"
-source = "git+https://github.com/playtron-os/iced.git#00fd4d44ae7fea7da48c6df6db35e21933d2498b"
+source = "git+https://github.com/kora-desktop/iced.git#a31d9b411ed0358a9ac2e5f4db636018ab60fd9f"
 dependencies = [
  "iced_renderer",
  "log",
@@ -2111,9 +2119,16 @@ name = "iwr-bus"
 version = "0.1.0"
 dependencies = [
  "ashpd",
+ "dispatch2",
  "futures",
  "iwr-core",
  "ksni",
+ "libc",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-core-foundation",
+ "objc2-core-graphics",
+ "objc2-foundation 0.3.2",
  "rustix 1.1.5",
  "serde",
  "serde_json",
@@ -2613,7 +2628,7 @@ dependencies = [
 [[package]]
 name = "naga"
 version = "28.0.1"
-source = "git+https://github.com/playtron-os/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
+source = "git+https://github.com/kora-desktop/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
 dependencies = [
  "arrayvec",
  "bit-set",
@@ -2931,7 +2946,9 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2a180dd8642fa45cdb7dd721cd4c11b1cadd4929ce112ebd8b9f5803cc79d536"
 dependencies = [
  "bitflags 2.13.2",
+ "block2 0.6.2",
  "dispatch2",
+ "libc",
  "objc2 0.6.5",
 ]
 
@@ -2942,10 +2959,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e022c9d066895efa1345f8e33e584b9f958da2fd4cd116792e15e07e4720a807"
 dependencies = [
  "bitflags 2.13.2",
+ "block2 0.6.2",
  "dispatch2",
+ "libc",
  "objc2 0.6.5",
  "objc2-core-foundation",
  "objc2-io-surface",
+ "objc2-metal 0.3.2",
 ]
 
 [[package]]
@@ -2957,7 +2977,7 @@ dependencies = [
  "block2 0.5.1",
  "objc2 0.5.3",
  "objc2-foundation 0.2.2",
- "objc2-metal",
+ "objc2-metal 0.2.2",
 ]
 
 [[package]]
@@ -3075,6 +3095,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "objc2-metal"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a0125f776a10d00af4152d74616409f0d4a2053a6f57fa5b7d6aa2854ac04794"
+dependencies = [
+ "bitflags 2.13.2",
+ "objc2 0.6.5",
+ "objc2-foundation 0.3.2",
+]
+
+[[package]]
 name = "objc2-quartz-core"
 version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3084,7 +3115,7 @@ dependencies = [
  "block2 0.5.1",
  "objc2 0.5.3",
  "objc2-foundation 0.2.2",
- "objc2-metal",
+ "objc2-metal 0.2.2",
 ]
 
 [[package]]
@@ -3094,9 +3125,14 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "96c1358452b371bf9f104e21ec536d37a650eb10f7ee379fff67d2e08d537f1f"
 dependencies = [
  "bitflags 2.13.2",
+ "block2 0.6.2",
+ "libc",
  "objc2 0.6.5",
  "objc2-core-foundation",
+ "objc2-core-graphics",
+ "objc2-core-video",
  "objc2-foundation 0.3.2",
+ "objc2-metal 0.3.2",
 ]
 
 [[package]]
@@ -3245,7 +3281,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7d8fae84b431384b68627d0f9b3b1245fcf9f46f6c0e3dc902e9dce64edd1967"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -3511,7 +3547,7 @@ dependencies = [
  "once_cell",
  "socket2",
  "tracing",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -3834,7 +3870,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys 0.12.1",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -3891,7 +3927,7 @@ dependencies = [
  "security-framework",
  "security-framework-sys",
  "webpki-root-certs",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -4464,10 +4500,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.4.3",
+ "getrandom 0.3.4",
  "once_cell",
  "rustix 1.1.5",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -5104,7 +5140,7 @@ dependencies = [
 [[package]]
 name = "waycrate_xkbkeycode"
 version = "0.15.0-rc1"
-source = "git+https://github.com/playtron-os/exwlshelleventloop.git#04047ad77f3035c58c78da390f6da01189931ae0"
+source = "git+https://github.com/kora-desktop/exwlshelleventloop.git#2c4fa37c6d01e4f127a0bdbc102fae924c8eda32"
 dependencies = [
  "bitflags 2.13.2",
  "calloop 0.14.5",
@@ -5292,7 +5328,7 @@ dependencies = [
 [[package]]
 name = "wgpu"
 version = "28.0.1"
-source = "git+https://github.com/playtron-os/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
+source = "git+https://github.com/kora-desktop/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
 dependencies = [
  "arrayvec",
  "bitflags 2.13.2",
@@ -5321,7 +5357,7 @@ dependencies = [
 [[package]]
 name = "wgpu-core"
 version = "28.0.1"
-source = "git+https://github.com/playtron-os/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
+source = "git+https://github.com/kora-desktop/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
 dependencies = [
  "arrayvec",
  "bit-set",
@@ -5352,7 +5388,7 @@ dependencies = [
 [[package]]
 name = "wgpu-core-deps-apple"
 version = "28.0.1"
-source = "git+https://github.com/playtron-os/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
+source = "git+https://github.com/kora-desktop/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
 dependencies = [
  "wgpu-hal",
 ]
@@ -5360,7 +5396,7 @@ dependencies = [
 [[package]]
 name = "wgpu-core-deps-emscripten"
 version = "28.0.1"
-source = "git+https://github.com/playtron-os/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
+source = "git+https://github.com/kora-desktop/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
 dependencies = [
  "wgpu-hal",
 ]
@@ -5368,7 +5404,7 @@ dependencies = [
 [[package]]
 name = "wgpu-core-deps-windows-linux-android"
 version = "28.0.1"
-source = "git+https://github.com/playtron-os/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
+source = "git+https://github.com/kora-desktop/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
 dependencies = [
  "wgpu-hal",
 ]
@@ -5376,7 +5412,7 @@ dependencies = [
 [[package]]
 name = "wgpu-hal"
 version = "28.0.1"
-source = "git+https://github.com/playtron-os/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
+source = "git+https://github.com/kora-desktop/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
 dependencies = [
  "android_system_properties",
  "arrayvec",
@@ -5423,7 +5459,7 @@ dependencies = [
 [[package]]
 name = "wgpu-types"
 version = "28.0.1"
-source = "git+https://github.com/playtron-os/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
+source = "git+https://github.com/kora-desktop/wgpu.git?rev=1b9a82c33#1b9a82c33f62634cb4cc9f498747769588bc908e"
 dependencies = [
  "bitflags 2.13.2",
  "bytemuck",
@@ -5438,7 +5474,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -5674,7 +5710,7 @@ checksum = "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
 [[package]]
 name = "winit"
 version = "0.30.12"
-source = "git+https://github.com/playtron-os/winit.git?branch=feat%2Frebase-v0.30.12#615b0895294d5e26876504fda60bfec9333e9e59"
+source = "git+https://github.com/kora-desktop/winit.git?branch=feat%2Frebase-v0.30.12#9e9422546d6708b510e59949fe3390e93a5ecb45"
 dependencies = [
  "ahash",
  "android-activity",
@@ -5878,9 +5914,9 @@ dependencies = [
 
 [[package]]
 name = "zbus"
-version = "5.19.0"
+version = "5.19.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5db4be7c075cb421e4b7ee645541604239bd243ba7c357511f4ff3a74b555907"
+checksum = "2da099b19fd41254aef284ef9072100ec53f8f456bad64bd819155c333253b0b"
 dependencies = [
  "async-broadcast",
  "async-executor",
@@ -5925,9 +5961,9 @@ dependencies = [
 
 [[package]]
 name = "zbus_macros"
-version = "5.19.0"
+version = "5.19.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2990635d09ade6df1868f72f8cac69a876a90981e8bd3c40b1be413f8dc88f40"
+checksum = "6dc816465340e04d4ee24d162b2884cc783a034fa2ab235a7542a6cc6250abdb"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",

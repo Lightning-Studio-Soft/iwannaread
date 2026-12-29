@@ -45,11 +45,15 @@ wildcards = "allow"
 [sources]
 unknown-registry = "deny"
 unknown-git = "deny"
-allow-git = []
-
-[sources.allow-org]
-# The UI forks (iced, winit, wgpu, cosmic-text, cryoglyph, exwlshelleventloop, cosmic-protocols).
-github = ["playtron-os"]
+# The UI forks, by exact address: a git dependency from anywhere else fails.
+allow-git = [
+    "https://github.com/kora-desktop/cosmic-text.git",
+    "https://github.com/kora-desktop/cryoglyph.git",
+    "https://github.com/kora-desktop/exwlshelleventloop.git",
+    "https://github.com/kora-desktop/iced.git",
+    "https://github.com/kora-desktop/wgpu.git",
+    "https://github.com/kora-desktop/winit.git",
+]
 
 [advisories]
 yanked = "warn"

@@ -4860,7 +4860,7 @@ impl<T: 'static> Dispatch<WlDataDevice, ()> for WindowState<T> {
                     // colour, an image off a web page — emitting `DndDrop` and
                     // then nothing, ever. No leave means no end: any state a
                     // destination holds for the length of a drag is stranded with
-                    // nothing left to release it, which in humainos-home pinned
+                    // nothing left to release it, which in the home app pinned
                     // the chat input over the user's window for the session.
                     //
                     // After the uri-list read, so the order a destination sees is

@@ -28,7 +28,7 @@ iwr-bus.workspace = true
 
 [dev-dependencies]
 # tests/ocr.rs: render the games headlessly and OCR them.
-iced_test = { git = "https://github.com/playtron-os/iced.git" }
+iced_test = { git = "https://github.com/kora-desktop/iced.git" }
 image = { version = "0.25", default-features = false, features = ["png"] }
 iwr-core.workspace = true
 iwr-vision.workspace = true

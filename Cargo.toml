@@ -26,10 +26,10 @@ iwr-surface = { path = "crates/surface" }
 iwr-remote = { path = "crates/remote" }
 iwr-local-ai = { path = "crates/local-ai" }
 
-# The playtron-os forks. No `rev` here on purpose: every crate must name the
+# The forks of iced and iced_layershell. No `rev` here on purpose: every crate must name the
 # exact same source so there is one copy of iced; Cargo.lock pins the commits.
-iced = { git = "https://github.com/playtron-os/iced.git" }
-iced_layershell = { git = "https://github.com/playtron-os/exwlshelleventloop.git" }
+iced = { git = "https://github.com/kora-desktop/iced.git" }
+iced_layershell = { git = "https://github.com/kora-desktop/exwlshelleventloop.git" }
 
 futures = "0.3.31"
 serde = { version = "1.0.219", features = ["derive"] }
@@ -48,7 +48,7 @@ unsafe_op_in_unsafe_fn = "deny"
 unwrap_used = "warn"
 expect_used = "warn"
 
-[patch."https://github.com/playtron-os/exwlshelleventloop.git"]
+[patch."https://github.com/kora-desktop/exwlshelleventloop.git"]
 # Return an error instead of panicking when layer-shell is missing.
 # See third_party/layershellev/README.iwannaread.md.
 layershellev = { path = "third_party/layershellev" }
@@ -63,7 +63,7 @@ opt-level = 2
 # layout. See third_party/ort-sys/README.iwannaread.md.
 ort-sys = { path = "third_party/ort-sys" }
 
-[patch."https://github.com/playtron-os/iced.git"]
+[patch."https://github.com/kora-desktop/iced.git"]
 # The fork's iced_winit did not compile for Windows or macOS (a non-Linux
 # clipboard branch named a missing enum variant). See third_party/iced_winit.
 iced_winit = { path = "third_party/iced_winit" }
