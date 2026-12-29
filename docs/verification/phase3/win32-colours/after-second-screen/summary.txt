@@ -1,16 +1,12 @@
-# win32 overlay e2e 2026-12-28T16:21:44-05:00
-commit 8c4a9a7f
-free memory: Available Physical Memory: 40,172 MB
-  d9cdfa960fa8b778be994568a66a6d2def4190e69b495368f0df6b1d51cf83f3  iwannaread.exe
+# win32 overlay e2e 2026-12-28T22:43:21-05:00
+commit 55e3ca13
+free memory: Available Physical Memory: 22,322 MB
+  8f4c562892095ac33942704f167afa442c408ddc39e282949f4d2ae232df47f6  iwannaread.exe
   a18c1d616854c1b80ae67129609d3987fccddfb657c94257057993cd268936bd  iwr-w32-game.exe
   c795999d648d214eb2666ad51e316e9732c3b779dba212d18026e91b402cdf9a  iwr-w32-probe.exe
   b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a  NotoSansCJK-Regular.ttc
 font: NotoSansCJK-Regular.ttc (b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a)
 session: done
+colour 01b-subtitle-opaque: the theme's 8,10,15 (within 6) covers 41 %; the commonest non-game colour is 8,10,15
 colour 08b-settings-sheet: the theme's 15,17,23 (within 6) covers 11 %; the commonest non-game colour is 24,27,37
-checks: 67 passed, 5 failed
-FAIL the overlay opens on the game's monitor (\\.\DISPLAY2)
-FAIL the surface covers its output (logical size = monitor pixels / scale)
-FAIL screen capture 01-line-ja-en skipped: a window that is not the test's shows in its rectangle
-FAIL the game shows beside the panel exactly (40,120,200): the transparent surface does not paint over it
-FAIL screen capture 01b-subtitle-opaque skipped: a window that is not the test's shows in its rectangle
+checks: 75 passed, 0 failed
