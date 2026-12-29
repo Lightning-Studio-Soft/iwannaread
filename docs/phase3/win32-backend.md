@@ -77,9 +77,15 @@ The driver now proves the overlay is on top rather than only above the game: its
 | The bar at opacity 1 | 8,10,15 | 48,56,69 | 8,10,15 |
 | Settings, between its cards | 15,17,23 | 69,73,85 | 15,17,23 |
 
-Before: [`before/`](../verification/phase3/win32-colours/before/) (`checks.txt`, [the bar](../verification/phase3/win32-colours/before/01b-subtitle-opaque.png), [Settings](../verification/phase3/win32-colours/before/08b-settings-sheet.png)), 2026-12-21, on the 168 DPI primary monitor. After: [`after-second-screen/`](../verification/phase3/win32-colours/after-second-screen/) (`checks.txt`, [the bar in Arrange mode](../verification/phase3/win32-colours/after-second-screen/04-arrange.png), [Settings](../verification/phase3/win32-colours/after-second-screen/08b-settings-sheet.png)), 2026-12-28, on the 96 DPI second monitor, because another program's always-on-top window covered the primary one. The "after" program also has the changes merged between the two runs; they leave the Win32 drawing code (`win32/`) and the themes (`crates/ui`) as they were.
+Both runs are of 2026-12-28 on the 96 DPI second monitor of the PC, minutes apart, with the same code except `gpu.rs`: [`before-second-screen/`](../verification/phase3/win32-colours/before-second-screen/) (70 passed, 5 failed: the five colour checks, nothing else) and [`after-second-screen/`](../verification/phase3/win32-colours/after-second-screen/) (75 of 75). The part of the test on the other monitor was off, so as not to cover it.
 
-**Five checks of the "after" run failed (67 passed), all from one other bug.** `--output \\.\DISPLAY2` opened the overlay on the second monitor, and the app moved it to the primary one 40 ms later, because the bar's default place is on the primary monitor. It came to the game's monitor 4 s later, when the driver placed the bar. So the checks of the start monitor and its size failed, and the first two captures were skipped (the primary monitor showed other programs). `--output` with a monitor other than the first is not fixed here.
+| | Before | After |
+|---|---|---|
+| The bar at opacity 1 | ![](../verification/phase3/win32-colours/before-second-screen/01b-subtitle-opaque.png) | ![](../verification/phase3/win32-colours/after-second-screen/01b-subtitle-opaque.png) |
+| Arrange mode | ![](../verification/phase3/win32-colours/before-second-screen/04-arrange.png) | ![](../verification/phase3/win32-colours/after-second-screen/04-arrange.png) |
+| Settings | ![](../verification/phase3/win32-colours/before-second-screen/08b-settings-sheet.png) | ![](../verification/phase3/win32-colours/after-second-screen/08b-settings-sheet.png) |
+
+The same colours came out on the 168 DPI primary monitor a week earlier, before the fix: [`before/`](../verification/phase3/win32-colours/before/).
 
 Pictures taken before this fix show the old colours: `win32-backend/`, `s7-win32/`, `capture/` and `app-windows/shots/` under `docs/verification/`, and the `Bgra8UnormSrgb` in their logs. What S7 (item 4) and [`capture.md`](capture.md) say about blending in linear light was measured with that sRGB format.
 
