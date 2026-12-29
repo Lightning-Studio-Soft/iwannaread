@@ -92,12 +92,6 @@ $w tools bash $w zip stage out
   When it has run out, `sign.sh` renews it there with a hidden one-shot task, so someone has to be signed in
   on the PC.
 
-**Signed so far:** the 0.2.0 candidate, whose signatures, sums and unchanged program bytes are in
-[signed-0.2.0.txt](../verification/phase3/windows-package/signed-0.2.0.txt), and whose signed setup passes the Wine test
-([wine-test-0.2.0.txt](../verification/phase3/windows-package/wine-test-0.2.0.txt), 51 of 51). Its programs were built with
-MSVC on a PC, not by the workflow. The machine's paths are kept out of such a build with `--remap-path-prefix`
-(the source tree, `.cargo`, `.rustup`) and `/PDBALTPATH:%_PDB%`.
-
 ## What Windows shows
 
 A signature says who made the file; it does not remove every warning:
@@ -152,6 +146,12 @@ A signature says who made the file; it does not remove every warning:
   which hid the program output the checks compare.
 - `crates/cli`: unit tests for the PATH edits (a 15,000-character PATH, quotes, case, trailing `\`), the
   runtime version compare and the fonts (Linux and under Wine).
+
+**The signed files:** the 0.2.0 candidate, whose signatures, sums and unchanged program bytes are in
+[signed-0.2.0.txt](../verification/phase3/windows-package/signed-0.2.0.txt), and whose signed setup passes the Wine test
+([wine-test-0.2.0.txt](../verification/phase3/windows-package/wine-test-0.2.0.txt), 51 of 51). Its programs were built with
+MSVC on a PC, not by the workflow. The machine's paths are kept out of such a build with `--remap-path-prefix`
+(the source tree, `.cargo`, `.rustup`) and `/PDBALTPATH:%_PDB%`.
 
 ## Release steps
 
