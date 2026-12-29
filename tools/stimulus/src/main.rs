@@ -4,7 +4,7 @@
 //!
 //! ```text
 //! iwr-stimulus [--fullscreen] [--log FILE] [--title T] [--line TEXT] [--size WxH] [--scene vn|rhythm]
-//!              [--animate-fps N] [--script FILE]
+//!              [--animate-fps N] [--script FILE] [--at X,Y]
 //! ```
 //!
 //! `--script FILE` plays one line per row (`speaker<TAB>line`, or just the
@@ -15,6 +15,11 @@
 //! set by the dev shell), as the headless OCR test renders the scene. Without
 //! it, Japanese falls back to whatever the system offers (a pixel font in the
 //! dev shell).
+//!
+//! `--at X,Y` opens a window without borders there (with `--size`, a game that
+//! fills a monitor other than the primary one, where `--fullscreen` always
+//! goes). X and Y are in the primary monitor's logical pixels, the size in
+//! those of the monitor the window lands on.
 
 use iced::window;
 use iwr_stimulus::{DEFAULT_LINE, Game, ScriptLine, parse_script};
@@ -29,6 +34,7 @@ struct Args {
     animate_fps: u32,
     script: Vec<ScriptLine>,
     cjk_font: bool,
+    at: Option<(f32, f32)>,
 }
 
 fn parse_args() -> Result<Args, String> {
@@ -42,6 +48,7 @@ fn parse_args() -> Result<Args, String> {
         animate_fps: 0,
         script: Vec::new(),
         cjk_font: false,
+        at: None,
     };
     let mut it = std::env::args().skip(1);
     while let Some(flag) = it.next() {
@@ -59,6 +66,13 @@ fn parse_args() -> Result<Args, String> {
                 if let Some((w, h)) = it.next().as_deref().and_then(|s| s.split_once('x')) {
                     a.size = (w.parse().unwrap_or(a.size.0), h.parse().unwrap_or(a.size.1));
                 }
+            }
+            "--at" => {
+                let at = it.next().ok_or("--at needs X,Y")?;
+                let p = at
+                    .split_once(',')
+                    .and_then(|(x, y)| Some((x.parse().ok()?, y.parse().ok()?)));
+                a.at = Some(p.ok_or(format!("--at {at}: not X,Y"))?);
             }
             "--script" => {
                 let path = it.next().ok_or("--script needs a file")?;
@@ -120,6 +134,11 @@ fn main() -> iced::Result {
     .window(window::Settings {
         size: iced::Size::new(args.size.0, args.size.1),
         fullscreen: args.fullscreen,
+        position: args.at.map_or(window::Position::Default, |(x, y)| {
+            window::Position::Specific(iced::Point::new(x, y))
+        }),
+        decorations: args.at.is_none(),
+        resizable: args.at.is_none(),
         ..window::Settings::default()
     });
     if !fonts.is_empty() {

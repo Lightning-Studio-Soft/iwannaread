@@ -2344,7 +2344,9 @@ impl Overlay {
         let Some(cur) = &self.surface else {
             return Task::none();
         };
-        let Some(target) = OutputSelector::Containing(self.active_rect()).resolve(&self.outputs)
+        let named = self.preferred_output.as_deref().filter(|_| self.auto_place);
+        let Some(target) =
+            hand_off_target(&cur.output.id, named, &self.active_rect(), &self.outputs)
         else {
             return Task::none();
         };
@@ -2683,6 +2685,27 @@ impl Overlay {
             }
         }
     }
+}
+
+/// The output the overlay's surface belongs on, when it is on `cur` and draws
+/// at `rect`: the one that holds `rect`.
+///
+/// Before the monitors are known the backend picks the output, and the surface
+/// has no name (`cur` is empty). The bar was then placed as if that monitor
+/// were at 0,0, so `rect` says nothing: the surface goes to `named`, the
+/// monitor the person asked for (`--output`), when it is there. Following
+/// `rect` moved it to the primary monitor for the seconds until something
+/// placed the bar again.
+fn hand_off_target<'a>(
+    cur: &str,
+    named: Option<&str>,
+    rect: &Rect,
+    outputs: &'a [Output],
+) -> Option<&'a Output> {
+    named
+        .filter(|_| cur.is_empty())
+        .and_then(|n| outputs.iter().find(|o| o.id == n))
+        .or_else(|| placement::output_for_panel(outputs, rect))
 }
 
 /// Where an unreadable `config.toml` is kept: `config.toml.unreadable-<unix
@@ -5974,6 +5997,37 @@ mod tests {
         let (r, f) = place_vertical("Wait!", &column, &column, 20.0, &page, &[], fit_in);
         assert!(f.fits && f.size >= 19.5, "{f:?}");
         assert_eq!(r.width, column.width, "{r:?}");
+    }
+
+    #[test]
+    fn a_surface_opened_before_the_monitors_were_known_goes_to_the_named_one() {
+        // Two monitors, the second one asked for with `--output`. The surface
+        // opened there before the layout came, so its output has no name and
+        // the bar was placed as on a monitor at 0,0: inside the first one.
+        let two = [
+            Output::new("DISPLAY1", Rect::new(0.0, 0.0, 2194.0, 1234.0)),
+            Output::new("DISPLAY2", Rect::new(3840.0, 0.0, 2560.0, 1440.0)),
+        ];
+        let bar = Rect::new(832.0, 1100.0, 896.0, 120.0);
+        let to = |cur: &str, named: Option<&str>, r: &Rect| {
+            hand_off_target(cur, named, r, &two).map(|o| o.id.clone())
+        };
+        assert_eq!(to("", Some("DISPLAY2"), &bar).as_deref(), Some("DISPLAY2"));
+        // Nothing asked for, or a monitor that is not there: where the bar is.
+        assert_eq!(to("", None, &bar).as_deref(), Some("DISPLAY1"));
+        assert_eq!(to("", Some("gone"), &bar).as_deref(), Some("DISPLAY1"));
+        // A surface with a name follows the bar, wherever the person or the
+        // game took it: `--output` only says where the overlay starts.
+        assert_eq!(
+            to("DISPLAY2", Some("DISPLAY2"), &bar).as_deref(),
+            Some("DISPLAY1")
+        );
+        let moved = Rect::new(4600.0, 1200.0, 896.0, 120.0);
+        assert_eq!(
+            to("DISPLAY1", Some("DISPLAY1"), &moved).as_deref(),
+            Some("DISPLAY2")
+        );
+        assert!(hand_off_target("", Some("DISPLAY2"), &bar, &[]).is_none());
     }
 
     #[test]
